@@ -3,7 +3,8 @@
 **Tree [3.2.3-O](../../../../docs/TREE.md)** · open · 3 Quantum › 3.2 Spin and i
 
 *Nov 28 2026. Not versioned, not proved in Lean, not pushed to the repo. Round 4 of `spin-i-tie/`, a lean
-follow-up to `info-causality/`. Brennan: "Test if it forces it".* Checks: `checks.py` → `checks_output.txt` (**3 / 3
+follow-up to `info-causality/`. The task: test whether the operation forces the exponent.* Checks: `checks.py` →
+`checks_output.txt` (**3 / 3
 pass**), `results.json`. Picture: `figures.py` → `figures/fc1_exponent.png`. Colour key: blue = the operation's own reading;
 orange = textbook; grey = reference.
 

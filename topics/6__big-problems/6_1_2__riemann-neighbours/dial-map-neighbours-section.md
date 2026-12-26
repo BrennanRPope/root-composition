@@ -2,7 +2,7 @@
 
 ## 8. Neighbours: finding associated work on the map (DRAFT, Nov 26)
 
-Brennan: "I feel the map will be most useful for finding associated work". Every problem placed on the map gets a short **Neighbours** table: the other problems on the same layer with the same shape of statement. Proved neighbours come first, because those are the ones we can learn a method from; then false ones, because they rule methods out; then open ones.
+The map's main use is finding associated work. Every problem placed on the map gets a short **Neighbours** table: the other problems on the same layer with the same shape of statement. Proved neighbours come first, because those are the ones we can learn a method from; then false ones, because they rule methods out; then open ones.
 
 | Column | What goes in it |
 |---|---|

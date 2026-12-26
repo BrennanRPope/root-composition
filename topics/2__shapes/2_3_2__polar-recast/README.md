@@ -5,7 +5,8 @@
 > **Names:** some words or symbols on this page (⊛, mult-add, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-The question: "Please look at everything we have proved through the lens of the polar hypercoordinate system", and then: "And please use the right shape for the job."
+The question: look at everything proved here through the lens of the polar hypercoordinate system, using the right shape
+for each job.
 
 Builds on `polar-coordinates/` (the many-dimensional polar system) and does not repeat it. Checks: `checks.py` →
 `checks_output.txt`, **24 of 24 pass** (numpy, scipy, sympy). Family counts: `inventory.py` → `inventory.md`.

@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (fused, rung, wall, trace monoid) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 27 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Not reviewed.
-The question: "can we look at some of the newer things we've found and see if anything ties them together?", "I'm trying to see if we can build anything with the new things", and "It doesn't
-have to be a North Star problem, just curious if we can do anything new, even more new … with our new stuff … in tandem."
+The question: does anything tie the newer findings together, and can anything be built with them in tandem? It doesn't have to
+be one of the main goals; the point is to see whether something new comes out.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **24 of 24 pass** (numpy, scipy, sympy;
 counts in exact rational arithmetic). Numbers: [`union_ifs.py`](union_ifs.py) → `union_ifs.json`. Pictures:
@@ -40,7 +40,7 @@ states always have a non-positive triple overlap). The other new pieces showed n
 
 Every result the repo marks "not found in print", "ours" or "maybe folklore", gathered from
 [`new-facts-levers/`](../../9__reviews/9_3_4__new-facts-levers/README.md) (which already lists L1 to L11), the write-ups since, and the
-derived-dial catalogue Brennan asked to include.
+derived-dial catalogue.
 
 | Piece | Where | Status in the repo |
 |---|---|---|
@@ -737,7 +737,7 @@ coverage, random sets) has a union-fractal state space, with the exact count and
 
 ## 10. Round 6 (DRAFT): no accidental collisions for the original examples
 
-The maintainer said "Yes, prove it": prove that different words never give the same map for the original examples (walls ±2,
+The task: prove that different words never give the same map for the original examples (walls ±2,
 ±3 and ±12), not only for the round-5 family. Script: `nocollide.py`. Checks: `checks6.py`, 13/13 (V1–V11). Figures
 17–18. Lean: six more theorems, 22 in all, all build.
 
@@ -885,7 +885,7 @@ lower bound at ±3 are ours (DRAFT). The dimension statements still rest on Solo
 
 ## 11. Round 7 (DRAFT): the true size of the plane union fractal
 
-The maintainer said "Let's keep going!", and the biggest open piece was the plane (complex) union fractal of round 2, whose
+The biggest open piece was the plane (complex) union fractal of round 2, whose
 size was only estimated at about 1.19. Script: `plane.py` → `plane.json`. Checks: `checks7.py`, 14/14 (W1–W13).
 Figures 19–22. Lean: seven more theorems, 29 in all, all build.
 
@@ -1207,7 +1207,7 @@ is Bárány and Verma's (2025), with a three-map case in Bárány and Szvák (20
 
 ## 13. Round 9 (DRAFT): exactly which cases break the formula
 
-The maintainer said "Let's keep pushing!" Section 12.7 named the most interesting open question: which parameters break the
+Section 12.7 named the most interesting open question: which parameters break the
 formula? Script: `breaks.py` → `breaks.json`. Checks: `checks9.py`, 12/12 (Y1–Y12). Figures 27–30. Lean: four more
 theorems, 41 in all, all build.
 
@@ -1536,7 +1536,7 @@ original break. Hochman's theorem is used as stated; we did not check its proof.
 
 ## 15. Round 11 (DRAFT): the original break, closed run by run but not exactly
 
-answering "Should I try to close the original break exactly next?" with "Yes".
+The next step: close the original break exactly.
 Scripts: [`original.py`](original.py) → `original_descent.json`, log [`original_output.txt`](original_output.txt);
 [`original_bracket.py`](original_bracket.py) → `original_bracket.json`. Checks: [`checks11.py`](checks11.py) →
 [`checks11_output.txt`](checks11_output.txt), **8 of 8 pass**. Pictures: [`figures11.py`](figures11.py).
@@ -1672,8 +1672,8 @@ the reduction of the original break to one equation per bad pair, the exact sett
 
 ## 16. Round 12 (DRAFT): whole ranges of bad pairs at once, and where that stops
 
-The question: "I really want this to be a new theorem. Can we use a best fit rule to find the line as a
-step function and then test to see if the function works?" Scripts: [`cover12.py`](cover12.py) → `cover12.json`, log
+The question: can this become a new theorem? A best-fit rule could find the line as a step function, which can
+then be tested. Scripts: [`cover12.py`](cover12.py) → `cover12.json`, log
 [`cover12_output.txt`](cover12_output.txt); [`cluster12.py`](cluster12.py) → `cluster12_*.txt`. Checks:
 [`checks12.py`](checks12.py) → [`checks12_output.txt`](checks12_output.txt), **9 of 9 pass**. Pictures:
 [`figures12.py`](figures12.py). No new Lean this round.
@@ -1758,7 +1758,7 @@ scaled piece N. The branch h = NN m^n, g = N K^n keeps the touching point for ev
 states never repeat: after peeling NNm^(p−2) and NK^(q−1) the slope is ρ·19·20^(p−2)/10^(q−1), and these are all
 different. ∎
 
-So the picture Brennan asked for is exactly right: **on any closed range that avoids R, finitely many steps do it; the
+So the picture is exactly right: **on any closed range that avoids R, finitely many steps do it; the
 steps get shorter and shorter only as they approach R.** Checks Y3 and Y8 confirm that no touching point and no sampled
 ratio point of R falls inside a proved step.
 
@@ -1977,8 +1977,7 @@ for R. No fresh literature search this round beyond recalling those standard res
 
 ## 18. Round 14 (DRAFT): looking for an arithmetic reason a second collision can't happen
 
-The question: "I'm headed off for bed, you have my authorization to increment the version and follow any
-thread you deem worthy", with the thread chosen as: look for a reason a second collision can't happen, from the exact
+The question: look for a reason a second collision can't happen, from the exact
 sizes of its terms at the primes 2, 5 and 19. Scripts: [`psi14.py`](psi14.py) → [`psi14.json`](psi14.json),
 [`nb14.py`](nb14.py) → `nb14.json` (not committed, rebuilt in a few seconds), [`unif14.py`](unif14.py) →
 [`unif14.json`](unif14.json). Checks: [`checks14.py`](checks14.py) → [`checks14_output.txt`](checks14_output.txt),
@@ -3213,7 +3212,7 @@ neighbouring ratios.
 
 ## 26. Round 22 (DRAFT): an independent recheck of round 21, and the smallest cases of Conjecture 21.2
 
-*Round 22, DRAFT. the maintainer's approval after round 21 ("Yes let's do it!!"). Code: `explore22.py`, `checks22.py` (5/5, a few
+*Round 22, DRAFT. It follows round 21. Code: `explore22.py`, `checks22.py` (5/5, a few
 seconds, under 0.1 GB), `figures22.py`; the referee's files are in `referee22/`. Pictures: Figures 71 and 72.*
 
 ### 26.1 The short answer
@@ -3336,7 +3335,6 @@ and 6 are the referee's searches.*
 
 | Piece | Who |
 |---|---|
-| The go-ahead to push on round 21 | **Brennan** |
 | Recheck of Proposition 21.1, Lemmas 21.3 and 21.4, Theorem 21.5 and the 21.2 search, with wording fixes | Independent referee session (DRAFT), `referee22/` |
 | Proposition 22.2 (the cone) | **New here** (DRAFT), by hand, Q1; not independently refereed |
 | Proposition 22.1 (2 against 1) | **New here** (DRAFT), by hand, Q2; not independently refereed |

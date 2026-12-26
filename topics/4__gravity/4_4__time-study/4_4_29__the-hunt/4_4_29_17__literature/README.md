@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.17-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md)
 
-> Brennan, Dec 1, 2026, 19:57: "Let's in tandem. Let's be doing a literature check just to make sure there's nothing else that we're missing. Because I don't want to kind of go down a path that's already been well trodden." 20:08 (clock sync): "I feel like this is key to figuring out how everything works."
+> **Purpose (Dec 1, 2026).** A literature check run alongside the clock-sync work, so the hunt doesn't miss known results or go down a path that is already well trodden. The working conjecture is that clock sync is the key piece.
 
 *Literature only: no new results here. Every link was found by search on Dec 1, 2026; anything from memory is marked. Written with two research helpers; the rope's own tests are on 4.4.29.16 (slack and springs) and 4.4.29.18 (clock sync).*
 

@@ -2,13 +2,11 @@
 
 **Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean`, `Lean_9_2_5_2__Euler.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-*Dec 10, 2026.* Brennan: "any proof that's already geometrical, that's a nice geometrical proof, I think
-would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
-people might think, 'Oh, of course, a geometric proof' ... what I'm trying to show is not only does ... our system
-make ... porting geometric proofs in easy, it also is good for ... just standard proofs, like ... just doing the job
-of proving things."
+*Dec 10, 2026.* A proof that is already geometric makes a good showcase of how the language works. But
+the showcase should also show that the language is robust: it makes geometric proofs easy to port, and it is just as good
+for standard proofs.
 
-*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* yield part bound and yield root of zero were dropped as copies (Mathlib's `le_add_of_nonneg_right`, `List.prod_eq_zero_iff`); their lemmas are now `sq_le_of_add_sq_eq`, `fst_sq_le_size2` and `root_of_P_eq_zero`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0):* yield part bound and yield root of zero were dropped as copies (Mathlib's `le_add_of_nonneg_right`, `List.prod_eq_zero_iff`); their lemmas are now `sq_le_of_add_sq_eq`, `fst_sq_le_size2` and `root_of_P_eq_zero`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
 **The result.** Seven known theorems, each proved in Lean, most of them twice: as a chain of moves and as a plain
 core-Lean proof. On the three picture proofs the moves say what the picture says, at about the plain proof's length.
@@ -32,8 +30,8 @@ top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now 
 still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
 [Round 3](#round-3-gausslucas-and-the-fundamental-theorems-leash-dec-10).
 
-**Round 4 (Dec 10, evening): Rouché's theorem is proved in moves, and the angle reader is built.** Brennan: start
-step two with a proof that is mostly ours and might help Lee–Yang. Rouché (a big term holding a smaller one on a
+**Round 4 (Dec 10, evening): Rouché's theorem is proved in moves, and the angle reader is built.** The
+pick: start step two with a proof that is mostly ours and might help Lee–Yang. Rouché (a big term holding a smaller one on a
 leash keeps the turn count) is four steps: yield within 45, a bridge, the new **yield octants at most one apart by closeness within eighth turn**, and morph. Three
 of the four were already built; the fourth is the reader round 3 was missing, which reads a point as one of eight
 directions exactly over the fractions. See [Round 4](#round-4-rouchés-theorem-and-the-angle-reader-dec-10).
@@ -55,8 +53,8 @@ multiply, so a polynomial turns once round a loop for every root inside. With it
 of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield winding number of product equal sum of winding numbers**.
 See [Round 7](#round-7-rouché-counting-zeros-dec-11).
 
-**Round 8 (Dec 11): Euler's identity, reworked in moves.** Brennan: "I know we do have a proof of Euler already ...
-we might just need to rework that one." The old proof (0.3.4) walks (1 + iπ/n)ⁿ in coordinates and needs five steps,
+**Round 8 (Dec 11): Euler's identity, reworked in moves.** The
+old proof (0.3.4) walks (1 + iπ/n)ⁿ in coordinates and needs five steps,
 two of them a triangle inequality and chord ≤ arc. In moves the walk is a helix: the stretches multiply, the turns
 add, and the point is read by its size and its turn. Those two steps drop out. The moves proof is 2 lines on top of
 four reads of 21 lines; the old proof is about 35 lines of written argument. See
@@ -165,8 +163,7 @@ covering the whole range of p in one argument is what the continuous morph would
 
 ## Round 2: the missing moves, built (Dec 10)
 
-Brennan, Dec 10, asked which moves to build next: "Both" (the three missing moves first, then hull, push and bisect
-from 9.2.5.1). The three are in
+The three missing moves came first, then hull, push and bisect from 9.2.5.1. The three are in
 [`Lean_9_2_5_2__Missing.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_2__Missing.lean) (core
 Lean, no `sorry`), each registered on [9.2.5](../README.md) with a use count, a level and a checked example, and on
 `try_moves`.
@@ -204,8 +201,8 @@ hypothesis; proving it needs real numbers.
 
 ## Round 3: Gauss–Lucas and the fundamental theorem's leash (Dec 10)
 
-Brennan, Dec 10: "Do those two" (Gauss–Lucas, built with hull and our moves; finish the fundamental theorem of
-algebra by winding so that the push/morph leash is no longer a hypothesis). Everything below is in
+Two proofs: Gauss–Lucas, built with hull and our moves, and the fundamental theorem of algebra by winding, finished so
+that the push/morph leash is no longer a hypothesis. Everything below is in
 `Lean_9_2_5_2__Roots.lean`, core Lean, over pairs of fractions as complex numbers.
 
 **Gauss–Lucas (`gauss_lucas`).** Picture first: the roots of a polynomial are pins in the plane; its critical points
@@ -272,8 +269,7 @@ The maintainer named Jensen without saying which; both are listed.
 
 ## Round 4: Rouché's theorem and the angle reader (Dec 10)
 
-Brennan: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
-for Li Yang, that would be a great one to start on." Rouché was the pick: the Lee–Yang far piece is a big term with a
+The pick should be a proof that is mostly ours and might help Lee–Yang. Rouché was it: the Lee–Yang far piece is a big term with a
 smaller one on a leash.
 
 **The plain picture.** Walk a dog round a lamp post. If the leash is always shorter than your distance to the post,
@@ -394,12 +390,13 @@ slanted floor are the new pieces. That matches the guess of about 85%.
 **What could carry over to Lee–Yang.** Little directly. Jensen bounds an average from below; the far-piece bound needs
 a size at every point of the middle region, not on average. Two things may matter later. Yield bound by line is a
 lower bound from a line under a curve, and if log of the far piece's size is convex along a path in s (not checked),
-it would give a one-argument lower bound along that path from its ends, which is the global shape Brennan wants. And
+it would give a one-argument lower bound along that path from its ends, which is the global shape a proof here should
+have. And
 Jensen's formula, not built, is the zero-counting tool closest to the argument principle Lee–Yang needs.
 
 ## Round 7: Rouché counting zeros (Dec 11)
 
-Brennan, Dec 11: "Let's work on the rouche proof now." Rounds 4 and 5 proved Rouché as "f and g turn the same number
+Rounds 4 and 5 proved Rouché as "f and g turn the same number
 of times round the loop". The theorem as it is usually stated says more: f and g have the same number of zeros inside.
 The link between turns and zeros is the argument principle, and that is what this round builds.
 
@@ -422,8 +419,9 @@ all, no root is inside.
 3. **The argument principle** (`argument_principle`): a **fold** of yield winding number of product equal sum of winding numbers over the root list, starting from
    the constant 1, which turns zero times (**yield winding number of constant loop equal zero**, round 5; its second use).
 4. **Rouché counting zeros** (`yield_zero_count_by_pointwise_closeness_within_quarter_turn`, 4 lines; recorded Dec 11 as the candidate move **yield
-   zero count by leash**, Brennan's "Yes." to keeping "compare with a simpler polynomial and borrow its zero count"
-   as a move; it has no use yet beyond its worked check, and the Lee–Yang comparison would be its first): round 4's `rouche` gives equal turns; the argument principle
+   zero count by leash**, which keeps "compare with a simpler polynomial and
+   borrow its zero count" as a move; it has no use yet beyond its worked check, and the Lee–Yang comparison would be its
+   first): round 4's `rouche` gives equal turns; the argument principle
    turns each side into 8 times the number of roots inside. And `no_root_inside`: zero turns means no root inside.
 
 A worked check: the square of side 4 round 0, sampled at 64 points; g has roots at 1/2 and −1/2 + i/2 (inside) and 5
@@ -445,7 +443,7 @@ coefficients" into "it is this product of root arrows" needs the factorisation, 
 algebra, and the core has that only with analytic hypotheses (`fta_huge`, round 2). So for Lee–Yang the chain is:
 far-piece bound (open) → equal turns (proved) → equal zeros (proved, given the factorisation).
 
-**The Mathlib side (Dec 11).** Brennan, on which way to close that gap: "Use Mathlib". Mathlib v4.37.0-rc1 has no
+**The Mathlib side (Dec 11).** That gap is closed on the Mathlib side. Mathlib v4.37.0-rc1 has no
 argument principle and no Rouché theorem by name, but it has every part, including the factorisation the core
 lacks: `extract_zeros_poles` writes a function analytic on a closed disc as ∏ (z − u)ⁿ times a function with no
 zeros there. [`MathlibMap/ArgPrinciple.lean`](../../9_1_4__mathlib-map/MathlibMap/ArgPrinciple.lean) puts the parts
@@ -457,15 +455,15 @@ calls it a polynomial, which was loose. The comparison function is already there
 proves the Kummer model has no zeros in the right half-plane when a ≤ p. So the Lee–Yang chain is now: the bound
 ‖F − M‖ < ‖M‖ on circles in the half-plane (open; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
 (proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves. Later on Dec 11
-The maintainer said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
+The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
 real axis (`rouche_slit`, `no_zero_of_rouche_slit`), and with a Kummer model whose A is set by one formula,
 A = 1 + (p − 1)(a + 1)/2 with B = a, that hypothesis holds numerically across the whole open strip for every p
 tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../../2__shapes/2_2_5__shape-dial-survey/README.md)).
 
 ## Round 8: Euler's identity, reworked in moves (Dec 11)
 
-Brennan, Dec 11: "Well, I know we do have a proof of Euler already, so I'm not sure if, um we might just need to
-rework that one." The proof index lists the old one ([0.3.4](../../../0__trunk/0_3_4__euler-identity/README.md),
+The repo already had a proof of Euler's identity, so this round reworks it. The proof index lists the old one
+([0.3.4](../../../0__trunk/0_3_4__euler-identity/README.md),
 section 3) and the discrete Lean version (3.1.5); both stay as they are. This round writes the first one again in
 moves, in `Lean_9_2_5_2__Euler.lean`.
 

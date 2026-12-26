@@ -5,10 +5,10 @@
 > **Names:** some words or symbols on this page (wall, growth dial, E) also mean something else elsewhere.
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Dec 1 2026.* after the growth dial page ([1.2.5](../1_2_5__growth-dial/)) kept a miss: world
-population rides the dial's blow-up side from 1750 to 1960 and then leaves it. On a call he added that Moore's law "is
-going to be susceptible to that as well", and agreed to a page that puts real data next to the dial's curves, finds
-where each one leaves, and tests whether the break is just k slowly turning. He worried the piece is neither pure math
+*Dec 1 2026.* This follows the growth dial page ([1.2.5](../1_2_5__growth-dial/)), which kept a miss: world
+population rides the dial's blow-up side from 1750 to 1960 and then leaves it. Moore's law should be
+open to the same break. So this page puts real data next to the dial's curves, finds where each one leaves, and tests
+whether the break is just k slowly turning. The piece is neither pure math
 nor physics; it is applied mathematics, and it is here because it tests where the operation stops. Checks: `checks.py`,
 `checks_population.py`, `checks_moore.py` → `*_output.txt` (**12/12 pass**, numpy, scipy and sympy, under a second
 each). Pictures: `figures.py` → `figures/1` to `figures/6`. Data: `data/` (sources in

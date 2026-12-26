@@ -6,10 +6,13 @@
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition), then called Affine Composition Theory.
 
-**Update (Dec 1, 2026): renamed Root Composition.** the maintainer renamed the theory Root Composition and the repo root-composition. The Nov 26 decision below is kept as the record; the README says why the new name fits (a root is what things grow from, and the operation's half-step is a functional square root).
+**Update (Dec 1, 2026): renamed Root Composition.** The maintainer renamed the theory Root Composition and the repo root-composition. The Nov 26 decision below is kept as the record; the README says why the new name fits (a root is what things grow from, and the operation's half-step is a functional square root).
 
-**Decision (Nov 26, 2026): the maintainer picked Affine Composition Theory** ("Affine composition theory."). It replaces the interim name Hypercube Composition Theory (Nov 25), which replaced Fused Hyperoperation Algebra. Then, the same day, to keep "fused": Fused Hyperoperation Algebra stays as its own layer, and the theory is built on it (`LAYERS.md`).
-The question: "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." He said yes to looking for a name, and asked: "do we still feel like composition, the order of composition, is a key part of this theory?"
+**Decision (Nov 26, 2026): Affine Composition Theory.** It replaces the interim name Hypercube Composition Theory (Nov
+25), which replaced Fused Hyperoperation Algebra. Then, the same day, to keep "fused": Fused Hyperoperation Algebra
+stays as its own layer, and the theory is built on it (`LAYERS.md`).
+The question: "hypercube" doesn't fit any more, because the theory now has hyper shapes both round and pointy, so what should
+it be called? And is composition, and the order of composition, still a key part of the theory?
 Prose across the topic folders said Affine Composition Theory from Nov 26 (Root Composition Theory since Dec 1). The repo name, CITATION.cff and .zenodo.json were unchanged then; they now carry the Dec 1 name.
 Builds on `names-review/THEORY-NAME.md` (the Nov 25 interim-name review, not repeated), `affine-names/`, `affine-sphere/`, `conics/`, `order-dial/`, `shape-dial-survey/`, `named-functions/`.
 Checks: `checks.py` → `checks_output.txt` (4 of 4, sympy exact). Pictures: `figures.py`.
@@ -23,7 +26,7 @@ Checks: `checks.py` → `checks_output.txt` (4 of 4, sympy exact). Pictures: `fi
 - **Geometry:** every (k, d) is one conic x² + kxy + dy² = y with the operation as its chord rule; one affine sphere per setting (DRAFT).
 - **Rungs:** the hyperoperation ladder carried over by the shift x ↦ 1 + x, with the hypernatural log and exponential.
 
-## On "composition" and order (his question; corrected Nov 26)
+## On "composition" and order (corrected Nov 26)
 
 Order isn't required, but a dial turns it on when it's needed, and the repo already shows how:
 
@@ -42,7 +45,7 @@ Effect on the pick: none, or a stronger case. Affine geometry keeps area, and or
 1. **Affine Composition Theory (my pick).** Every dial name already comes from affine geometry (homothety, affine curvature, the Fubini–Pick cubic form, affine spheres), and the core operation is literally composing homotheties, which are affine maps. Covers the core, k, d and its readings, conics, C, the affine sphere, and order as something a dial switches on. Leaves out: p has no affine name (ℓp is a norm idea; Blaschke's affine perimeter only measures it), and for d ≠ 0 the maps being composed are projective, not affine (the readings stay affine). Clash check: no field or book uses the phrase (search Nov 26). Neighbours: composing affine maps is textbook; "Calabi composition" is a named product of affine spheres in affine differential geometry, worth citing, not a clash.
 2. **Conic Composition Theory.** The safest true name for the plane: each (k, d) is a conic and the operation is its chord rule, which is the classical group law on a conic (Lemmermeyer 2003; Bellini, Di Scala, Elia, Murru 2021). Covers the core, k, d, readings, walls. Leaves out the round-to-pointy shapes, C, the simplex and rungs. Clash: none as a phrase; "conic" also means conic optimisation.
 3. **Affine Sphere Composition Theory.** The one existing shape family that holds round and pointy together: every convex cone has its own affine sphere (Cheng–Yau), a hyperboloid sheet for the round cone (cubic form zero) and Țițeica's surface xyz = 1 for the corner of a cube (Figure 3). Covers both plane dials (our DRAFT: one affine sphere per setting), C, and every shape through its cone. Leaves out the rungs, and it rests on a DRAFT result: our laws on non-round affine spheres are not worked out yet, so the name would promise more than is proved today.
-4. **Unit Ball Composition Theory.** The plain name for exactly the round-to-pointy family: the ℓp unit balls (Minkowski: every norm is a convex body). Covers the shapes he named. Leaves out the conic plane, C, rungs, and the simplex (not centrally symmetric, so not a norm's ball).
+4. **Unit Ball Composition Theory.** The plain name for exactly the round-to-pointy family: the ℓp unit balls (Minkowski: every norm is a convex body). Covers the shapes named above. Leaves out the conic plane, C, rungs, and the simplex (not centrally symmetric, so not a norm's ball).
 
 ![Figure 3](fig3-affine-spheres.png)
 

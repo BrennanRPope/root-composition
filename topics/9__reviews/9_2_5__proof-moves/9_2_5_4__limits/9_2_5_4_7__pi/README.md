@@ -39,7 +39,7 @@ its odd denominator is at most 1, so the gap is at most 20/(4N + 1) (right). Tha
 - **cos (π/2) = 0: done Dec 13, 2026** on [9.2.5.4.12](../9_2_5_4_12__cos-half-pi/README.md), with sin (π/2) = 1,
   cos π = −1 and sin π = 0. The step from Gregory's series to the turning is
   [9.2.5.4.11](../9_2_5_4_11__arctan-angle/README.md) (in the Mathlib build it is Mathlib's `Real.hasSum_arctan`).
-- **π as the first zero of cos**: that cos has no zero between 0 and π/2 is not proved yet.
+- **π/2 as the first zero of cos**: that cos has no zero between 0 and π/2 is not proved yet.
 
 ## Assumptions
 

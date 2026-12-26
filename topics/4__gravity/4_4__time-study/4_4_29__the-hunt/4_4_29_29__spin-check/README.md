@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.29-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> Brennan, Dec 2, 2026, on the throat page's ringdown coming out about 4% below Einstein's: "Yeah, let's do the spin check. I think that's a good plan." Then, at 03:18, "yes" to reading the signal with our own equations, since LIGO's mass was fitted with Einstein's and might be off. Then, at 03:20, a standing rule for every test: compare against what was observed, not against numbers another theory already inferred. Background: the exponential clock and rulers went in as a flagged patch (C74), and the throat page ([4.4.29.26](../4_4_29_26__the-throat/README.md)) tested it without spin. GW250114's remnant spins at 0.68, so the non-spinning number was only a first look.
+> **Question (Dec 2, 2026).** The throat page's ringdown came out about 4% below Einstein's; does spin close the gap? The signal is read with the model's own equations, since LIGO's mass was fitted with Einstein's and might be off. A standing rule for every test dates from here: compare against what was observed, not against numbers another theory already inferred. Background: the exponential clock and rulers went in as a flagged patch (C74), and the throat page ([4.4.29.26](../4_4_29_26__the-throat/README.md)) tested it without spin. GW250114's remnant spins at 0.68, so the non-spinning number was only a first look.
 
 **Result. Spin doesn't close the ringdown gap; it widens it, from about 4% to about 15%. Reading the signal with our metric can't rescue it either: our hole rings out about a third too fast whatever its mass and spin, and mass cancels out of that number.**
 
@@ -32,7 +32,7 @@ Here is the difference spin makes. For Kerr, spin pulls the prograde orbit inwar
 
 GW250114's joint fit gives δf₂₂₀ = 0.02 ± 0.02 (credible level read as 90%). Ours is 9 half-widths outside that; at zero spin it was 3. The earlier, wider GWTC-4.0 joint bound (0.00 +0.03/−0.02) misses it too.
 
-**4. Reading the signal with our metric (S6).** a follow-up question: LIGO reads the remnant's mass with Einstein's equations, so read with ours, might it shift enough to close the gap? There are two numbers in a ringdown, the tone and how many cycles it lasts.
+**4. Reading the signal with our metric (S6).** A follow-up question: LIGO reads the remnant's mass with Einstein's equations, so read with ours, might it shift enough to close the gap? There are two numbers in a ringdown, the tone and how many cycles it lasts.
 - **The tone** scales as 1/mass. A lighter remnant raises it. At spin 0.68 ours needs 0.847 of the mass: 53.1 instead of 62.7 solar masses.
 - **The cycles**, Q = π f τ, don't depend on mass at all. The ratio cancels it. Q depends only on spin, so we scanned every spin. Kerr's Q rises with spin, because the prograde orbit nears the horizon and peels off slowly. Ours peaks at spin 0.45, at 0.68 of the observed Q. The fit allows 0.90 and up.
 

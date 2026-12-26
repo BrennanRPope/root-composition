@@ -8,11 +8,11 @@
 > other. "Borrowed fluid net" is the Gross–Pitaevskii equation, put in by hand for contrast, as on 4.4.29.36. See
 > [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 3, 2026.* Brennan had said "I think particles are like waves on the lattice", then "A knotted wave", then "We
-should probably start with just solitons though." Plain solitons failed on one row
+*Dec 3, 2026.* The conjecture is that particles are like waves on the lattice, perhaps knotted waves,
+with plain solitons first. Plain solitons failed on one row
 ([4.4.29.35](../../4_4_29_35__travelling-wave/README.md), C100) and every smoke ring shrank away in 3D
-([4.4.29.36](../README.md), C101). Asked "Should I test a knotted wave next, starting with whether anything in the
-axioms stops a 3D knot from shrinking away?", he said "Yes" (07:41 UTC). A ring can shrink to a point without
+([4.4.29.36](../README.md), C101). The next test is a knotted wave, starting with whether
+anything in the axioms stops a 3D knot from shrinking away. A ring can shrink to a point without
 crossing itself; a trefoil can't. So the question is whether being knotted is enough to stop the shrinking. It
 changes no axiom.
 

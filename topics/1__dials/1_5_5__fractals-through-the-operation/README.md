@@ -7,12 +7,10 @@
 
 **open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-The question: "I'd like to do a deep dive on fractals with this law and see if we can find
-some things out, maybe the way fractals can be used to represent fluid flow in Navier–Stokes in 3D ... something we just
-weren't expecting, because we haven't really done the deep dive on fractals yet. I'm hoping to sharpen the law a little
-bit." Then: "the link to chaos theory, I think, would be really cool to explore as well." And: "I'm recognizing there
-may be some connection between our dial from randomness to order and the amount of iteration that's been done on the
-fractal."
+The question: a deep dive on fractals through the operation, for instance how fractals can represent fluid flow in
+Navier–Stokes in 3D. The work had not looked at fractals closely before, so it may turn up something unexpected and
+sharpen the operation. Two links to explore: chaos theory, and a possible tie between the dial from randomness to order
+and the amount of iteration done on the fractal.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **33 of 33 pass** in about a second
 (numpy, sympy). Helpers: [`fractals.py`](fractals.py). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/)
@@ -113,7 +111,7 @@ whole family of laws is the whole affine group. A fractal needs maps from at lea
 
 ## Step 4. The address system and the k dial
 
-The voice assistant on the call put it well: "every point on the fractal is a long stack of composed maps, so the
+In one line: "every point on the fractal is a long stack of composed maps, so the
 composition rule is the fractal's address system." The test is what an address *is* in the operation's terms.
 
 - **A word is one map with one wall.** Composing two maps gives a map whose wall is a weighted average of the two walls,

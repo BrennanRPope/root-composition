@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.12-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 6.4 (three bodies)
 
-> Brennan, Dec 1, 2026, 18:56: "I'd also like to use the topology that we were using for three body problem like the um words if, if that is something we could do to determine stable orbits of particles". 18:59: "yeah let's take a look at it", on his happy-valley hunch: particles "stay in a happy valley ... something could knock it off of its happy valley and it would then fall apart."
+> **Question (Dec 1, 2026).** Can the words that label three-body orbits (their topology) pick out stable orbits of particles? Behind it is the happy-valley conjecture: a particle stays in a valley until something knocks it out, and then it falls apart.
 
 **Result.** The held electron's three tangles do sit in a happy valley, but its edge is energy, not topology. No kick below a sharp edge breaks them, however it is aimed; just above the edge they wander for a long time and then one leaves; well above, they fly apart at once. The braid words don't help pick stable orbits here: the figure-eight (aBAb) dies before the tangles' pull is even a tenth switched on, and the orbits that do close never change order (empty word) and are unstable. And nothing topological locks the electron shut: the bodies that leave are whole tangles, and the edge is only the binding energy, about 3% of the tangles' own energy.
 

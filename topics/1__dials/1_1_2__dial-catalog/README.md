@@ -2,8 +2,7 @@
 
 **Tree [1.1.2-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.1 Dial map, catalog, audit
 
-*Nov 26 2026.* Shared by the dial surveys asked for by the maintainer ("I'd like similar surveys for the other dials as
-well", after the shape-dial survey).
+*Nov 26 2026.* Shared by the dial surveys that followed the shape-dial survey.
 
 - [`catalog.py`](catalog.py): 65 law groups. Groups 1–49 are the shape-dial survey's list, copied unchanged; groups 50–65
   cover the Lean module families that list left out. `python3 catalog.py` checks that every module family in
@@ -14,7 +13,7 @@ The surveys that use it: [`trace-dial-survey/`](../1_2_1__trace-dial-survey/) (k
 [`determinant-dial-survey/`](../1_3_1__determinant-dial-survey/) (d), [`order-dial-survey/`](../1_6_2__order-dial-survey/) (q),
 [`odds-dial-survey/`](../1_4_1__odds-dial-survey/) (t) and
 [`ratio-dial-survey/`](../1_5_1__ratio-dial-survey/) (r). The roundness dial p has its own,
-[`shape-dial-survey/`](../../2__shapes/2_2_5__shape-dial-survey/). The cubic form C has none: Brennan settled that it is derived from k and d,
+[`shape-dial-survey/`](../../2__shapes/2_2_5__shape-dial-survey/). The cubic form C has none: it is derived from k and d,
 not a free dial (see [`dial-map/`](../1_1_1__dial-map/)).
 
 ## Assumptions

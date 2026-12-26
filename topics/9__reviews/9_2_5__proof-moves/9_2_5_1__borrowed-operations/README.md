@@ -2,11 +2,9 @@
 
 **Tree [9.2.5.1-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · round 1 of [9.2.5](../README.md) · draft catalogue · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-*Dec 10, 2026.* Brennan: "let's look at ... some of the functional languages and the SQL, and then also
-the graphing languages, the shader languages, to ... compile a list of possible operations that might be useful in
-proofs." About graphics: "We could at least look to those for inspiration as far as the set of operations that might
-be useful." And the reason: "what I'm trying to do is ... use some of the applied mathematics work that's already been
-done in the world, come back to pure mathematics and then apply it again."
+*Dec 10, 2026.* The goal: go through functional languages, SQL, the graphics libraries and the
+shader languages, and compile a list of operations that might be useful in proofs. The reason: to take applied mathematics
+that has already been done in the world, bring it back to pure mathematics, and then apply it again.
 
 **Disciplines (Dec 14, 2026).** The names are now checked against mathematics (with Mathlib), computer science
 (programming languages, SQL), computer graphics (shaders, WebGL, Three.js), physics and other engineering fields such
@@ -26,7 +24,9 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and zip and scan as a thin veneer
 over Lean's list functions (map, filter and flatMap keep Lean's own names). Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
-Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of aggregate** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
+Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**,
+**yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of aggregate**
+(renamed Dec 10; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
 **Names (Dec 10, evening).** the naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
@@ -98,7 +98,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
    the elementary symmetric functions weighted by powers of k.
 2. **Big composition with fusion.** One definition of ∘ over a list and one theorem that the lift goes through it.
    Then every "n elements" statement (inclusion–exclusion for n events, n-step chains) is one proof, not one per n.
-   This is Brennan's "one proof for the whole range" applied to the number of elements.
+   This is the rule "one proof for the whole range" applied to the number of elements.
 3. **Homogeneous coordinates.** Keep slope and intercept as a pair and divide once, at the end. The wall stops being
    a case split and becomes a point at infinity, which is how the picture on 9.2.5 already draws it.
 4. **Scan for the comparison.** A running composite (or running turn) with one certificate covering every prefix,
@@ -112,7 +112,7 @@ Items 1 and 5 are tried below. The others aren't tried yet, so none of them is c
 
 ## Tried in Lean: GROUP BY and the cross product
 
-Brennan, Dec 10, 2026, on these two: "Try those two in Lean". Both work. The file is
+Both were tried in Lean on Dec 10, 2026, and both work. The file is
 [`Lean_9_2_5_1__GroupByCross.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__GroupByCross.lean),
 core Lean, no `sorry`.
 
@@ -151,12 +151,11 @@ now swap and carry the shift, where before it had to stop. The picture is geomet
 
 ## Round 2: LINQ and C# records (survey, Dec 10, 2026)
 
-Brennan, Dec 10: "let's look at some other things like that from different languages ... especially, like,
-stuff that's been borrowed from functional languages and then ported into object-oriented languages. Like C# ...
-there's records ... look at LINQ, I think for an for possible function candidates ... Because there's a lotta good
-stuff there." LINQ is C#'s query library: functional list operations under SQL-like names. Records are C# data types
+The goal: look for more function candidates in other languages, above all what has been borrowed from functional languages
+and ported into object-oriented ones, such as C#'s records and LINQ. LINQ is C#'s query library: functional list
+operations under SQL-like names. Records are C# data types
 compared by value. A few cousins from Java streams, Kotlin and Python's itertools are added where LINQ has no name for
-the same idea. Nothing here is built yet: the candidates wait for his pick. Where one duplicates something we have,
+the same idea. Nothing here is built yet: the candidates wait for a pick. Where one duplicates something we have,
 it is only noted.
 
 **The picture.** Most of LINQ is already here under other names. What is new comes in three kinds: ways to cut a
@@ -212,8 +211,8 @@ equal by regrouped composition, in
 [`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean)
 (`Moves.Veneer`), with an example beside it.
 
-**Built: probe (Any) and cut (Take, Skip, TakeWhile, SkipWhile).** Brennan, Dec 10, on the top three: "Yes. I'd like
-to do all of those." **probe** asks a whole chain a yes-or-no question by asking its pieces: any test that a
+**Built: probe (Any) and cut (Take, Skip, TakeWhile, SkipWhile).** These are the top three. **probe** asks a whole chain
+a yes-or-no question by asking its pieces: any test that a
 composition passes exactly when one of its two pieces does, and that 0 fails, holds for a chain exactly when it holds
 for some piece (`probe`, a query move). Being on the wall −1/k is such a test, since the slope of a chain is the
 product of the slopes, so a chain lands on the wall exactly when some piece does (`probe_wall`; it needs values where a
@@ -221,22 +220,21 @@ product is 0 only when a factor is, such as whole numbers and fractions). **cut*
 it back: the chain is the chain of the first n pieces composed with the chain of the rest (`cut`), or cut where a test
 first fails (`cut_while`), such as the rising side of a one-peak list (a camera move: the value is kept). Both are in
 the same file, registered with examples and use counts, and `try_moves` closes cut goals with `cut`. Partition,
-OrderBy and the rest wait for his pick.
+OrderBy and the rest wait for a pick.
 
 Left out on purpose: SelectMany is monadic bind for lists, but here it is only "flatten after map", with no monad in
-sight, as page 9.2.5 asks. Pattern matching (switch expressions) is the case split Brennan avoids; the one place it
+sight, as page 9.2.5 asks. Pattern matching (switch expressions) is the case split this work avoids; the one place it
 belongs, picking the number system from the dial's sign, is already page
 [0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 
 ## Round 3: the wider graphics toolbox, animation included (survey, Dec 10, 2026)
 
-Brennan, Dec 10: "what's a useful operation that engineers have decided ... gets into a language"; "I do
-like the camera stuff ... maybe there's some more in that arena". He first set animation aside ("all the animation
-stuff, I don't feel like does"), then put it back: "I'm actually thinking animation absolutely belongs now", because
-"a lotta times we were trying to prove things about flows". So animation is read here as proof moves: a tween is a
+The question: which operations have engineers found useful enough to put into a language or a library? Cameras come
+first. Animation was set aside at first and then put back, because many of the proofs here are about flows. So animation
+is read here as proof moves: a tween is a
 deformation over time, an easing curve is a change of the clock, a blend is a weighted average. Round 1 covered the
 shader built-ins (GLSL, HLSL); this round is cameras, projections, geometry and animation, as engines and libraries
-such as Three.js offer them. His pick (Dec 10, "let's build all 4"): slide, zoom, morph and unwrap are built
+such as Three.js offer them. The four picked on Dec 10: slide, zoom, morph and unwrap are built
 (below); the rest wait.
 
 **The picture.** A camera mostly does things we already have: moving, scaling and turning are lifts, the perspective
@@ -262,8 +260,8 @@ keep needing.
 
 ### Candidates, likeliest first
 
-Brennan, Dec 10, on the call: "I definitely wanna look at Three.js as a very fertile ground for us to look find
-ideas." So the list walks the Three.js documentation by section (Geometries, Cameras, Math, Curves, Animation, the
+Three.js looks like fertile ground for ideas, so the list walks the Three.js documentation by section (Geometries,
+Cameras, Math, Curves, Animation, the
 Object3D scene graph) and gives each candidate its Three.js name beside our proposed verb. The verbs are proposals,
 to be settled when one is built: slide, mirror and wind are already Lean names on other pages (0.3.3, 4.1.5, 2.1.1),
 so those three would need another verb or a namespace, checked against docs/NAMING-COLLISIONS.md.
@@ -302,9 +300,8 @@ gimbal lock is why turns go through quaternions; `Color`, the cube, array and st
 
 ### Built: slide, zoom, unwrap and morph (Dec 10)
 
-Brennan, Dec 10, 18:10: "Yeah, let's build all 4", and on Morph: "I wanna build Morph, but I also wanna know what it
-is exactly"; then "I can see it being useful to have versions of Morph that are more continuous, and a version of
-Morph that's more finite." All four are in `Lean_9_2_5_1__Animate.lean`, registered on page 9.2.5 with an example
+Morph is wanted in two versions, one more continuous and one more finite. All four are in `Lean_9_2_5_1__Animate.lean`,
+registered on page 9.2.5 with an example
 each, and on the try list (try_moves closes a slide goal and an unwrap goal by the new moves).
 
 - **slide** (`circK_eq_right_add_left_mul_slope`, any commutative semiring): a ∘ b = b + a·(1 + k·b), b moved by a and scaled by b's
@@ -351,7 +348,7 @@ theorem takes the readings as given.
 the finite form's job: sample the path at fraction points, check each step is short, and add the short steps
 (unwrap), all in exact arithmetic. Covering the whole range of p as one argument is the continuous form's job: a
 blend in p that never touches zero. Doing it with the finite form across many sampled values of p would be the
-piece-by-piece kind of proof Brennan has ruled out, so for the range the corner work needs the continuous form, and
+piece-by-piece kind of proof this work rules out, so for the range the corner work needs the continuous form, and
 the finite form is the check at each fraction.
 
 **Levels, the Three.js way.** Three.js is a simpler layer over WebGL: a `Mesh` or a `PerspectiveCamera` is built from
@@ -360,9 +357,9 @@ moves built on the operation alone; that is the same layering, with our level-0 
 
 ### Built: hull, push and bisect (Dec 10)
 
-Hull is now **yield bound by hull** and bisect **yield crossing** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)); push keeps its verb, since it changes a shape. In the review of Dec 13, 2026, hull became a named setting of **yield weighted average on same side of line** ("Merge them"), and yield crossing became **yield zero crossing witness**, rebuilt on yield minimum witness ("Keep it, renamed").
+Hull is now **yield bound by hull** and bisect **yield crossing** (renamed Dec 10; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)); push keeps its verb, since it changes a shape. In the review of Dec 13, 2026, hull became a named setting of **yield weighted average on same side of line**, and yield crossing became **yield zero crossing witness**, rebuilt on yield minimum witness.
 
-Brennan, Dec 10, on the next moves: "Both" (the showcase's three missing moves first, then these three). All three
+The showcase's three missing moves came first, then these three. All three
 are in [`Lean_9_2_5_1__Curves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean)
 (core Lean, no `sorry`), registered with a use count, a level and a checked example on [9.2.5](../README.md), and on
 `try_moves`.
@@ -394,21 +391,21 @@ need to locate a crossing once morph has said one exists.
 
 ## Round 4: splines, the Three.js curves (survey, Dec 10, 2026)
 
-Brennan, Dec 10, 18:11: "Let's look at Spline now." Round 3 left splines out because the usual ones are built
+Round 3 left splines out because the usual ones are built
 piece by piece. Read again for proof moves, the Bézier family has one property that is the opposite of piecewise:
 **a Bézier curve never leaves the hull of its control points** (its weights, the Bernstein polynomials, are never
-negative and add to 1). So checking a handful of control points bounds the whole curve at once. That is the picture
-he described on the call: "there are these 2 lines and if the intersection ... is lower than a certain place then
-you're good." A quadratic Bézier's control polygon is exactly two lines meeting at the middle control point; the curve
+negative and add to 1). So checking a handful of control points bounds the whole curve at once. The
+picture is two lines: if their intersection is lower than a certain place, the bound holds. A quadratic Bézier's control
+polygon is exactly two lines meeting at the middle control point; the curve
 stays inside that triangle, so if both ends and the meeting point are above a level, the whole curve is.
 
 The list walks Three.js's `Curve` family (`Curve`, `CurvePath`, `LineCurve`, `QuadraticBezierCurve(3)`,
 `CubicBezierCurve(3)`, `SplineCurve`, `CatmullRomCurve3`, `EllipseCurve`, `ArcCurve`, and the `Interpolations`
-helpers). Nothing is built: the candidates wait for his pick.
+helpers). Nothing is built: the candidates wait for a pick.
 
 | Order | Our verb (proposed) | Three.js name | Proof use here | Likely gain |
 |---|---|---|---|---|
-| 1 | hull (built) | the Bézier curves' control points (`QuadraticBezierCurve`, `CubicBezierCurve`); OpenSCAD's `hull()` | a curve written with control points stays in their hull: to show it never dips below a line, check the control points only. For a polynomial on an interval, all Bernstein coefficients positive proves it positive on the whole interval | yes, a strong one: one finite check gives a bound for the whole range, a global proof; the bound move his "two lines" picture asks for |
+| 1 | hull (built) | the Bézier curves' control points (`QuadraticBezierCurve`, `CubicBezierCurve`); OpenSCAD's `hull()` | a curve written with control points stays in their hull: to show it never dips below a line, check the control points only. For a polynomial on an interval, all Bernstein coefficients positive proves it positive on the whole interval | yes, a strong one: one finite check gives a bound for the whole range, a global proof; the bound move the "two lines" picture asks for |
 | 2 | elevate | degree elevation (not a Three.js call; the textbook companion of the Bézier curves) | write the same curve with one more control point; the hull shrinks toward the curve | yes, paired with hull: a bound that fails at first can be sharpened without cutting the range |
 | 3 | steer | `Curve.getTangent` (for a Bézier, the hodograph) | a Bézier curve's slope is the Bézier curve of the differences of its control points, so all differences positive proves the curve only rises (no turning back) | yes: one-peak and no-twist arguments from a finite check |
 | 4 | trace | `Interpolations.QuadraticBezier`, `CubicBezier` (de Casteljau) | a point of the curve is lerps of lerps of the control points: repeated **slide** | maybe-yes: makes curves a level above slide; the bridge from the operation to the curve moves |
@@ -430,8 +427,8 @@ does not apply directly. This is a lead to test, not a finding.
 
 ## Round 5: alternatives to Three.js (survey, Dec 10, 2026)
 
-Brennan, Dec 10, 18:11: "I kinda wanna look at the alternatives of Three.js to see if there's anything out there that
-might also be useful." Read: Manim (math animation), D3 (scales, interpolators, map projections), GeoGebra and Desmos
+The question: do the alternatives to Three.js hold anything else useful? Read: Manim (math animation), D3 (scales,
+interpolators, map projections), GeoGebra and Desmos
 (constructions, sliders), Blender (modifiers, shape keys, geometry nodes), Godot and Unity (tweens, curves, angle
 helpers), OpenSCAD (constructive solid geometry), and Babylon.js and PlayCanvas. Only operations new to this page are
 listed, likeliest first. Push and bisect (1 and 2) and hull are built (next section); the rest are not.
@@ -461,12 +458,10 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 
 ## Round 6: slicing and gluing, the sheaf pattern (Dec 16, 2026)
 
-Brennan (relayed from his main chat): "decompose into higher dimensions into lower dimensions into simpler
-ways of displaying things"; a 3D shape as 2D slices, 4D as a grid of slices; and in polar terms, fixing the radius
-gives a circle and fixing the angle gives a ray. Then "put it back together": "slice it apart make some
-transformation and then put it all back together". He liked building it on the sheaf pattern ("I like it"; "it'll be
-more accessible to everyone"; "I'm not trying to like come up with something that no one's ever thought of before").
-This is a standard idea, credited below, not a new one.
+The goal: break a high-dimensional shape into lower-dimensional pieces that are simpler to show: a 3D shape as 2D slices,
+4D as a grid of slices; and in polar terms, fixing the radius gives a circle and fixing the angle gives a ray. Then slice
+it apart, transform the pieces and put them back together. The sheaf pattern is the standard way to do that, and using it
+makes the work more accessible. This is a standard idea, credited below, not a new one.
 
 **The pattern.** Cover the space with pieces, restrict a function to each piece, act on each piece, and glue the
 pieces back where their overlaps agree. The slicing kind is a parameter: slicing is *fixing the value of a function*

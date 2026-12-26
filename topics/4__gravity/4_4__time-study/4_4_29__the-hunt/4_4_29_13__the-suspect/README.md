@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.13-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md)
 
-> Brennan, Dec 1, 2026, 19:17: "Yes.", to writing a one-page definition of the hunt's suspect, after asking whether the object had been defined or wasn't clear enough yet. It wasn't. This page pins it down.
+> **Question (Dec 1, 2026).** What exactly is the hunt's suspect? The object had not been defined clearly enough, so this page pins it down.
 
 **The suspect, in one sentence: a woven rope, where every point of space holds two of the operation's coils, one stiff and one stretchy, joined to its neighbours by one shared turn; particles are the places where the rope is tangled.**
 
@@ -13,9 +13,9 @@
 - **The coil.** The operation a ∘ₖ b = a + b + k·ab at k = i makes each element a coil u = w·e^{iθ}: a width w and an angle θ ([4.4.28](../../4_4_28__collapse-as-write/README.md), [4.4.29.2](../4_4_29_2__where-odds-come-from/README.md)).
 - **Two coils per point.** ψ₁ and ψ₂, the qubit's two ([4.4.29.6](../4_4_29_6__tangles-in-3d/README.md)): one stiff, with width cost (8/8)(|ψ₁|² − 1)², one stretchy, (1/32)(|ψ₂|² − 1)² ([4.4.29.10](../4_4_29_10__held-electron/README.md)).
 - **One shared turn per link.** Each link carries a law element of width 1, U = e^{−ihA}, and both coils compare across it; each little square costs its leftover twist, ½(h²B)² ([4.4.29.8](../4_4_29_8__stretchy-rope/README.md)). In physics language this is the two-component abelian Higgs model.
-- **Empty space.** Both coils at width 1 and lined up everywhere (Brennan's "empty space = all coils aligned", [4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)).
+- **Empty space.** Both coils at width 1 and lined up everywhere (empty space = all coils aligned, [4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)).
 - **A particle.** A spot (in 2D) or a line or knot (in 3D) that the coils turn round; it is labelled by its whole turns in each coil, (n₁, n₂). The electron is three (1, 1) tangles held together.
-- **Added by hand, not yet from the axioms:** the link turns, the second coil, and the two stiffness values. The woven background Brennan asked for (19:06: "everything is kind of connected together in some little way") isn't built yet; the gravity run will build it.
+- **Added by hand, not yet from the axioms:** the link turns, the second coil, and the two stiffness values. The woven background, where everything is connected in some small way, isn't built yet; the gravity run will build it.
 
 ## What it already does
 

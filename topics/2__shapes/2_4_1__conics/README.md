@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (fused, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-The question: look at all of the conic sections, not just one, since "the conics may already be hiding in the
-catalog as the dial itself."
+The question: look at all of the conic sections, not just one, since the conics may already be hiding in the
+catalog as the dial itself.
 Builds on `why-i/cayley-klein/` (curvature −Δ/4 = d − k²/4, with Δ = k² − 4d; see `affine-names/`), `polar-recast/` (section 3, the conics as the determinant dial's shape),
 `simplex/` (section 7, the cubic-form dial), `hypersphere/` (section 5) and `gravity-from-theory/` (section N.3, Kepler).
 Checks: `checks.py` → `checks_output.txt`, **22 of 22 pass** (sympy for the exact identities, numpy for the rest).
@@ -32,7 +32,7 @@ are, and it is itself a parabola. The dashed curves, lines of the same geometry 
 
 A note on signs before the details. In the repo the plane number obeys ε² = kε − d, so with k = 0 it squares to
 **−d**. That is why **d > 0 is the round (elliptic) side** and d < 0 the hyperbolic side, the reverse of a convention
-that writes i² = d. The picture on the call ("positive, zero, negative look like hyperbolic, parabolic, elliptic")
+that writes i² = d. The starting picture ("positive, zero, negative look like hyperbolic, parabolic, elliptic")
 is right in the i² = d convention and flips in ours. Nothing else changes.
 
 ---
@@ -114,7 +114,7 @@ same plane, with the same circles. A hyperbola gives it only with both branches 
 
 **Not literal: "one conic per geometry".**
 
-- The background on the call is right that **an ellipse as the absolute, with Hilbert's distance, gives the
+- The starting picture is right that **an ellipse as the absolute, with Hilbert's distance, gives the
   hyperbolic disc** (C2: matches the Klein-model formula on 30 random pairs).
 - But **a parabola gives the same hyperbolic plane** (C3: the distances agree to 10⁻⁶ after a projective map). In
   projective geometry ellipse, parabola and hyperbola are one conic. They differ only in how they meet the line at

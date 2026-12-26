@@ -2,7 +2,7 @@
 
 **Tree [3.2.6-O](../../../../docs/TREE.md)** · open · 3 Quantum › 3.2 Spin and i
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "And flow the tiny lead please", about round 20's
+**Not versioned, not proved in Lean, not pushed.** This follows round 20's
 small lead (the operation's single complex step forces the Born square by itself).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy). Numbers in

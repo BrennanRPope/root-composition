@@ -345,7 +345,7 @@ a{color:var(--g1)}
 
 <section class="band" id="lean">
 <h2>The formal version, in Lean 4</h2>
-<p class="warn">Checked. Compiled against mathlib v4.37.0-rc1 on Lean 4.37.0-rc1 on Brennan's Mac Studio (Nov 25, 2026), with zero errors and no "sorry".</p>
+<p class="warn">Checked. Compiled against mathlib v4.37.0-rc1 on Lean 4.37.0-rc1 on a local machine (Nov 25, 2026), with zero errors and no "sorry".</p>
 <p>It defines corners, grade, the from-and-back maps, the value map, box coordinates, the union product and the soliton weights. It states and proves that the circle operation is associative and commutative, that there are n choose k corners of grade k, that the corners sum to the box ∏(1+aᵢ), and that box coordinates turn the axis-wise circle operation into multiplication. Lean already uses ⊕ for sum types and mathlib uses ⊞ for biproducts, so the circle operation is written ◯ (typed \bigcirc), the ring-theory circle. The file was renamed after that compile and has not been rechecked since. To recheck it, drop it in a Lean project that uses mathlib and run <span class="math">lake env lean TesseractCoords.lean</span>.</p>
 <div class="codehead"><b>TesseractCoords.lean</b><button data-copy="leancode">Copy</button></div>
 <pre id="leancode">/-
@@ -353,7 +353,7 @@ a{color:var(--g1)}
   ================================================
 
   STATUS: checked. Compiled against mathlib v4.37.0-rc1 on Lean 4.37.0-rc1
-  on Brennan&#x27;s Mac Studio (Nov 25, 2026) with zero errors and no `sorry`.
+  on a local machine (Nov 25, 2026) with zero errors and no `sorry`.
   An earlier compile failed only because `⊞`, the circle-operation symbol used
   here before, is mathlib&#x27;s global notation for biproducts; it was then
   written with the eight-spoked asterisk (U+2733), which mathlib does not
