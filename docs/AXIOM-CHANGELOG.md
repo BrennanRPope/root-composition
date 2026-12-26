@@ -15,6 +15,19 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 26, 2026: a proposal for core result 2.11, one result with two halves, listed under review
+
+- **What changed:** AXIOMS.md's "Under review" section now holds a proposal that core result 2.11 become one result, that a
+  far step leaves a rule only fixed shares and a rest, with a readings half (today's pull) and an arrows half. No axiom or
+  core result changes: 2.11 keeps its text, its named reading and its place.
+- **Why:** 2.11 was looked at as two results, one for clocks and one for arrows. Each alone would serve one theory only,
+  and the two turned out to have one short proof under them.
+- **What it fixed:** nothing yet, being a proposal. It would give 2.11 a proved result on the quantum side.
+- **What it broke or put at risk:** none known yet. If adopted, the bridge to averages over many runs has to be made.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review), page 3.3.3.4.24 (new), docs/shared-pieces.tsv. No claims row,
+  since none may rest on a proposal.
+- **Commit:** this push.
+
 ## Dec 25, 2026: complex values and threads rest on turns as multiplications, not on core result 2.11
 
 - **What changed:** AXIOMS.md (2.9, the entanglement corollary under 2.10, the corollaries of 2.11, core result 2.5's note in Part I,
