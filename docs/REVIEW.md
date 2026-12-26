@@ -47,8 +47,10 @@ A fact that is taken out because another one says the same or more doesn't hold 
 
 1. **The change names the fact that stays,** in a new row of [repeats.tsv](naming/repeats.tsv): both full names with their
    files, the date and what the fact says. The one that stays was there before the change, is still there after it, and is on
-   main. It is in the core library, or in the Mathlib edition when the dropped one was there too.
-2. **The review confirms it** in the latest review of the last commit, one line for each repeat, in exactly these words:
+   main with the same statement as when the branch began. It is a fact that other files can cite, in the mathematics library,
+   or in the physics library when the dropped one wasn't mathematics, or in the Mathlib edition when the dropped one was there.
+2. **The review confirms it:** the latest review of the last commit approves, wasn't dismissed, and has one line for each
+   repeat, on its own and outside any code block, in exactly these words:
 
    ```
    Repeat: `Name.of.dropped` in `path/of/dropped.lean` is covered by `Name.of.kept` in `path/of/kept.lean`, assumptions included.
@@ -56,6 +58,7 @@ A fact that is taken out because another one says the same or more doesn't hold 
 
    It means that the reviewer has put the two statements side by side, and the one that stays says at least as much: the same
    conclusion or a stronger one, on the same numbers or wider ones, with no assumption that the dropped one didn't have.
+   The script can't tell a line that is meant from one that is quoted, so never write it for a repeat you don't confirm.
    `python3 tools/maintainer_call.py` prints the lines still to be written, and with `--review review.json` it says what waits
    once that review is posted.
 

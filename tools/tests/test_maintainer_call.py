@@ -213,7 +213,7 @@ class MaintainerCall(SmallRepo):
 
     def test_a_repeat_that_the_review_confirms_goes(self):
         self.drop_two()
-        for line in (self.line(), "- " + self.line(), "  " + self.line() + "\r"):
+        for line in (self.line(), "- " + self.line(), self.line() + "  \r", "```\nsome code\n```\n" + self.line()):
             self.assertEqual(self.reviewed("What holds up.", line, "The rest."), NOTHING)
 
     def test_a_repeat_that_the_review_does_not_confirm_waits(self):
@@ -225,7 +225,9 @@ class MaintainerCall(SmallRepo):
     def test_only_the_exact_sentence_confirms(self):
         self.drop_two()
         for line in (self.line(stays="Circle.one", stays_in=LEAN), self.line(dropped="two"), self.line(file=OTHER), self.line(stays_in=LEAN),
-                     self.line().replace(", assumptions included", ""), self.line() + " Nearly.", "Not so: " + self.line(), "> " + self.line(),
+                     self.line().replace(", assumptions included", ""), self.line() + " Nearly.", "Not so: " + self.line(), "> " + self.line(), "    " + self.line(),
+                     f"```\n{self.line()}\n```", f"````\n```\n{self.line()}\n````", f"~~~\n{self.line()}", f"<!--\n{self.line()}\n-->",
+                     self.line().replace(" is covered", "\nis covered"), "All\x0b" + self.line(), "All\u2028" + self.line(),
                      self.line().replace("is covered", "isn't covered"), self.line().lower()):
             with self.subTest(line):
                 self.assertIn("doesn't confirm (Circle.two)", self.reviewed(line))
@@ -269,14 +271,54 @@ class MaintainerCall(SmallRepo):
         self.git("checkout", "-q", "main")
         self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
 
+    def meanwhile(self, path, text):
+        """Commit the change, then write this file on main, which moved on after the branch began."""
+        self.commit()
+        self.git("checkout", "-q", "before")
+        self.write(path, text)
+        self.commit()
+        self.git("checkout", "-q", "main")
+
+    def test_a_fact_that_main_reworded_meanwhile_does_not_stay(self):
+        for text in ("theorem four (h : 0 = 0) : 4 = 4 := rfl\n", "variable (h : 0 = 0)\ntheorem four : 4 = 4 := rfl\n",
+                     "private theorem four : 4 = 4 := rfl\n"):
+            with self.subTest(text):
+                self.git("checkout", "-q", "-f", "-B", "main", "before")
+                self.git("branch", "-f", "start")
+                self.drop_two()
+                self.meanwhile(OTHER, text)
+                self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
+                self.git("branch", "-f", "before", "start")
+
+    def test_a_new_proof_on_main_changes_nothing(self):
+        self.drop_two()
+        self.meanwhile(OTHER, "theorem  four :\n    4 = 4 := by decide\n")
+        self.assertEqual(self.reviewed(self.line()), NOTHING)
+
+    def test_a_fact_that_both_sides_added_did_not_stay(self):
+        five = self.read(OTHER) + "theorem five : 5 = 5 := rfl\n"
+        self.drop_two(stays="five")
+        self.write(OTHER, five)
+        self.meanwhile(OTHER, five)
+        self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line(stays="five")))
+
+    def test_a_private_fact_does_not_stay(self):
+        self.write(OTHER, "@[simp]\nprivate theorem four : 4 = 4 := rfl\n")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.drop_two()
+        self.assertIn("Lean facts (Circle.two)", self.reviewed(self.line()))
+
     def test_where_the_fact_that_stays_may_be(self):
-        physics, ported, topic = "lean-causal-composition/P.lean", "lean-library-mathlib/M.lean", "topics/0__trunk/T.lean"
-        for path in (physics, ported, topic):
+        physics, ported, topic = "lean-causal-composition/CausalComposition/P.lean", "lean-library-mathlib/FusedAlgebra/M.lean", "topics/0__trunk/T.lean"
+        beside = "lean-library/FusedAlgebraTest/Lean_0_2__Other.lean"
+        for path in (physics, ported, topic, beside):
             self.write(path, "theorem four : 4 = 4 := rfl\ntheorem two : 2 = 2 := rfl\n")
         self.commit()
         self.git("branch", "-f", "before")
-        for file, stays_in, goes in ((LEAN, physics, True), (topic, OTHER, True), (ported, OTHER, True), (LEAN, ported, False),
-                                     (LEAN, topic, False), (topic, ported, False)):
+        for file, stays_in, goes in ((physics, OTHER, True), (topic, OTHER, True), (topic, physics, True), (ported, OTHER, True),
+                                     (LEAN, physics, False), (LEAN, ported, False), (LEAN, topic, False), (LEAN, beside, False),
+                                     (topic, ported, False), (topic, topic, False)):
             with self.subTest(file=file, stays_in=stays_in):
                 self.git("checkout", "-q", "-f", "-B", "main", "before")
                 dropped = "Circle.two" if file == LEAN else "two"
@@ -284,6 +326,23 @@ class MaintainerCall(SmallRepo):
                 self.write(REPEATS, DROPS + f"{dropped}\t{file}\tfour\t{stays_in}\tDec 26, 2026\tx\n")
                 said = self.reviewed(self.line(dropped, file, "four", stays_in))
                 self.assertEqual(said, NOTHING) if goes else self.assertIn(f"Lean facts ({dropped})", said)
+
+    def test_two_lost_facts_of_one_name_need_a_row_each(self):
+        first, second = "topics/0__trunk/First.lean", "topics/0__trunk/Second.lean"
+        for path in (first, second):
+            self.write(path, "theorem two : 2 = 2 := rfl\n")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.write(first, "")
+        self.write(second, "")
+        row = f"two\t{first}\tfour\t{OTHER}\tDec 26, 2026\t"
+        self.write(REPEATS, DROPS + row + "x\n" + row + "the same again\n")
+        self.assertIn("Lean facts (two)", self.reviewed(self.line("two", first), self.line("two", second)))
+        self.write(REPEATS, DROPS + row + "x\n" + row.replace(first, second) + "x\n")
+        self.assertEqual(self.reviewed(self.line("two", first), self.line("two", second)), NOTHING)
+        self.write(second, "theorem two : 2 = 2 := rfl\n")      # this one is still there, so its row answers for nothing
+        self.write(REPEATS, DROPS + row.replace(first, second) + "x\n")
+        self.assertIn("Lean facts (two)", self.reviewed(self.line("two", second)))
 
     def test_one_row_answers_for_one_fact(self):
         self.edit(LEAN, "theorem one : 1 = 1 := rfl\n", "")
@@ -314,14 +373,40 @@ class MaintainerCall(SmallRepo):
         return self.reviewed(self.line())
 
     def test_a_proof_index_row_goes_with_its_repeat(self):
-        stays = ("P2", "K1", "lean", OTHER, "four")
-        self.assertEqual(self.index_row_goes(("P1", "K1", "lean", LEAN, "two"), stays), NOTHING)
+        for stays in (("P2", "K1", "lean", OTHER, "four"), ("P2", "K1", "both", f"{OTHER}; topics/README.md", "three, four")):
+            with self.subTest(stays):
+                self.assertEqual(self.index_row_goes(("P1", "K1", "lean", LEAN, "two"), stays), NOTHING)
+
+    def test_a_proof_index_row_waits_unless_the_kept_row_is_here_and_on_main(self):
+        row, stays = ("P1", "K1", "lean", LEAN, "two"), ("P2", "K1", "lean", OTHER, "four")
+        for before, after, on_main in (((row,), (stays,), (row,)), ((row, stays), (), (row, stays)), ((row, stays), (stays,), (row,))):
+            with self.subTest(before=before, after=after, on_main=on_main):
+                self.git("checkout", "-q", "-f", "-B", "main", "before")
+                self.index(*before)
+                self.commit()
+                self.git("branch", "-f", "before")
+                self.drop_two()
+                self.index(*after)
+                table = self.read("docs/proof-index.tsv")
+                self.index(*on_main)
+                there = self.read("docs/proof-index.tsv")
+                self.write("docs/proof-index.tsv", table)
+                self.meanwhile("docs/proof-index.tsv", there)
+                self.assertIn("P1", self.reviewed(self.line()))
+
+    def test_a_proof_index_name_that_fits_two_facts_waits(self):
+        self.edit(LEAN, "end Circle", "theorem Other.two : 2 = 2 := rfl\nend Circle")
+        self.commit()
+        self.git("branch", "-f", "before")
+        self.assertIn("(P1)", self.index_row_goes(("P1", "K1", "lean", LEAN, "two"), ("P2", "K1", "lean", OTHER, "four")))
 
     def test_a_proof_index_row_that_says_more_waits(self):
         stays = ("P2", "K1", "lean", OTHER, "four")
         for row, left in ((("P1", "K1", "lean", LEAN, "two, one"), stays),            # it names a fact that is still there
                           (("P1", "K1", "lean", LEAN, "two, gone"), stays),           # and one that never was
+                          (("P1", "K1", "lean", LEAN, "wo"), stays),
                           (("P1", "K1", "lean", LEAN, ""), stays),
+                          (("P1", "K1", "lean", LEAN + "; topics/README.md", "two"), stays),
                           (("P1", "K1", "lean", OTHER, "two"), stays),
                           (("P1", "K1", "both", LEAN, "two"), stays),                 # a proof on a page goes with it
                           (("P1", "K2", "lean", LEAN, "two"), stays),                 # no row is left for its claim

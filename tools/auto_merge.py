@@ -29,6 +29,7 @@ ON_MAIN = ("ci.yml", "reality-check.yml")       # what a push to main starts, ap
 # let the change in and words seen by mistake only leave it to the maintainer.
 WORDS = r"maintainer\W{0,3}s\W{1,5}call"
 CALL = re.compile(rf"(?:^[\W\d_]*{WORDS}\b|{WORDS}\W{{0,3}}?:)[^\w\n]*(.*?)[ \t\r]*$", re.M | re.I)
+APPROVAL = re.compile(r"Fable review: approve\r?\nRead by claude-fable-[0-9a-z.-]+\r?(?:\n|\Z)")      # the first two lines, as fable-review.yml wants them
 
 
 class GitHub:
@@ -81,19 +82,23 @@ def not_passed(checks):
 
 
 def fable_reviews(reviews, commit):
-    """The text of every Fable review of this commit from the maintainer's account, the oldest first."""
-    return [r["body"] for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
+    """Every Fable review of this commit from the maintainer's account, the oldest first."""
+    return [r for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
             and (r["body"] or "").startswith("Fable review:")]
 
 
 def named_by_review(reviews, commit):
     """What any Fable review of this commit leaves to the maintainer."""
-    return [why or "no reason given" for body in fable_reviews(reviews, commit) for why in CALL.findall(body)]
+    return [why or "no reason given" for r in fable_reviews(reviews, commit) for why in CALL.findall(r["body"])]
 
 
 def confirmed_by_review(reviews, commit):
-    """The repeats that the latest Fable review of this commit confirms."""
-    return maintainer_call.confirmed((fable_reviews(reviews, commit) or [""])[-1])
+    """The repeats that the latest Fable review of this commit confirms. It counts only if it is what set the mark: an approval
+    by a Fable model, as fable-review.yml reads it, that wasn't dismissed since."""
+    latest = (fable_reviews(reviews, commit) or [None])[-1]
+    if not latest or latest["state"] == "DISMISSED" or not APPROVAL.match(latest["body"]):
+        return set()
+    return maintainer_call.confirmed(latest["body"])
 
 
 def why_not(github, pr, main):

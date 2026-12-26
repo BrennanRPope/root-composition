@@ -25,6 +25,7 @@ import subprocess
 import sys
 from collections import Counter, namedtuple
 
+import lean_packages
 import names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,6 +40,9 @@ TABLES = (("docs/claims.csv", "id", ",", "claim"), ("docs/supporting-claims.tsv"
 RENAMES = "docs/naming/renames.tsv"
 REPEATS = "docs/naming/repeats.tsv"
 PROOFS = "docs/proof-index.tsv"
+# Where the fact that stays may be, for each side the dropped one can come from: a place that can be cited from there and that
+# holds the same bar. Not every topic file is built, and the Mathlib edition uses real numbers and choice.
+KEEPERS = {"math": ("math",), "physics": ("math", "physics"), "topics": ("math", "physics"), "mathlib": ("math", "physics", "mathlib")}
 Repeat = namedtuple("Repeat", "dropped file stays stays_in")        # two facts by full name, each with its Lean file
 SENTENCE = "Repeat: `{0.dropped}` in `{0.file}` is covered by `{0.stays}` in `{0.stays_in}`, assumptions included."
 CONFIRMED = re.compile("(?:[-*] )?" + re.sub(r"\\\{0\\\.\w+\\\}", "([^`]+)", re.escape(SENTENCE)))
@@ -114,29 +118,47 @@ def lost_for_good(lost, gained, renamed):
     return out
 
 
+def statements_at(ref, path):
+    """{full name: what it says} for the facts in a Lean file that other files can cite. What it says is its statement and the
+    file's `variable` lines, which can hold a part of it."""
+    text = names.plain(text_at(ref, path))
+    lines, given = text.split("\n"), re.findall(r"^[ \t]*variable\b[^\n]*(?:\n[ \t]+[^\n]*)*", text, re.M)
+    return {d["full"]: (" ".join(d["sig"].split()), *given) for d in names.read(text, side_of(path), path) if d["kind"] == "fact"
+            and not re.search(r"\bprivate\b", "\n".join(lines[d["line"] - 1:d["line"] + 9]).split(d["name"], 1)[0])}
+
+
+def in_library(path):
+    """Whether a file is one of a package's own modules, not a test or a tool beside them."""
+    packages = (*lean_packages.PACKAGES.values(), ("lean-library-mathlib", "FusedAlgebra"))
+    return path.startswith(tuple(f"{folder}/{root}/" for folder, root in packages))
+
+
 def repeats_named(main, base, head):
     """The repeats that this change takes out, from the rows it adds to docs/naming/repeats.tsv, where a row is true: the
-    dropped fact was in its file and is gone from it, and the one that stays is in its own file before and after, and on main
-    now, since main may have dropped it meanwhile. It has to stay in a package, and in the core for one dropped from the core."""
-    def there(ref, name, path):
-        return facts_at(ref, [path])[side_of(path), name] > 0
-
+    dropped fact was in its file and is gone from it, and the one that stays is in its own file, in a library that KEEPERS
+    allows, before and after. It is on main now too, with the statement it had when the branch began, since main may have
+    dropped or reworded it meanwhile and the review read the branch."""
     older, found = rows_at(base, REPEATS, "\t"), []
     for r in rows_at(head, REPEATS, "\t"):
         if r in older:
             continue
         row = Repeat(r["dropped"], r["from"], r["stays"], r["in"])
-        kept, was = side_of(row.stays_in), side_of(row.file)
-        if ((kept in ("math", "physics") or kept == was == "mathlib")
-                and there(base, row.dropped, row.file) and not there(head, row.dropped, row.file)
-                and all(there(ref, row.stays, row.stays_in) for ref in (base, head, main))):
+        side = side_of(row.file)
+        if side_of(row.stays_in) not in KEEPERS[side] or not in_library(row.stays_in):
+            continue
+        if not facts_at(base, [row.file])[side, row.dropped] or facts_at(head, [row.file])[side, row.dropped]:
+            continue
+        said = statements_at(base, row.stays_in).get(row.stays)
+        if said and said == statements_at(main, row.stays_in).get(row.stays) and row.stays in statements_at(head, row.stays_in):
             found.append(row)
     return found
 
 
 def confirmed(review):
-    """The repeats that a review's text confirms, each in a line of its own that is exactly SENTENCE."""
-    return {Repeat(*m.groups()) for line in review.splitlines() if (m := CONFIRMED.fullmatch(line.strip()))}
+    """The repeats that a review's text confirms, each in a line of its own that is exactly SENTENCE. What is in a code block or
+    in a comment, which GitHub doesn't show, doesn't count."""
+    shown = re.sub(r"^[ \t]*(`{3,}|~{3,}).*?(?:^[ \t]*\1|\Z)|<!--.*?(?:-->|\Z)", "", review, flags=re.M | re.S)
+    return {Repeat(*m.groups()) for line in shown.split("\n") if (m := CONFIRMED.fullmatch(line.rstrip(" \r")))}
 
 
 def went_with_repeats(row, repeats, main, base, head):
@@ -148,9 +170,9 @@ def went_with_repeats(row, repeats, main, base, head):
     def says(name, full):       # the index gives a fact's name without its namespace, or with a part of it
         return full == name or full.endswith("." + name)
 
-    def listed(ref, fact):
-        return any(r["claim"] == row["claim"] and r["file"] == fact.stays_in and any(says(n, fact.stays) for n in named(r))
-                   for r in rows_at(ref, PROOFS, "\t"))
+    def listed(ref, fact):      # a row may name several files, with ; between them
+        return any(r["claim"] == row["claim"] and fact.stays_in in re.split(r"\s*;\s*", r["file"])
+                   and any(says(n, fact.stays) for n in named(r)) for r in rows_at(ref, PROOFS, "\t"))
 
     gone = {r.dropped: r for r in repeats if r.file == row.get("file")}
     if not gone or not named(row) or row.get("form") != "lean":       # a row for a proof on a page too would lose that one
