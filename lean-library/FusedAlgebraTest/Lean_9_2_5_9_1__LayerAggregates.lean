@@ -90,6 +90,7 @@ private def corners : Nat → Nat → Int
   | 0 => rightAndUp 10 20 | 1 => rightAndUp 12 21 | 2 => rightAndUp 11 24 | _ => rightAndUp 15 22
 
 #guard [[0], [1], [0, 1], [1, 0], [0, 1, 0]].map (layerAggregatesThroughCorners 2 corners 3).entry = [5, 2, 8, 30, 96]
+#guard [[0], [0, 1], [1, 0], [0, 1, 0]].map (layerAggregatesThroughCorners (-1) corners 3).entry = [5, -4, -15, 24]
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesThroughCorners 2 corners 1).entry = [2, 1, 0, 0]
 #guard [[0], [0, 1]].map (layerAggregatesThroughCorners 2 corners 0).entry = [0, 0]
 
