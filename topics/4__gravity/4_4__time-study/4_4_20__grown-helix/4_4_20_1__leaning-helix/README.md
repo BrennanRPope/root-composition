@@ -276,7 +276,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       checkerboard's grid equation weights the neighbours by the chance of not turning, while the log subtracts the
       cell's own entry, so they are two grid versions of the same wave equation that agree only without mass. Closing
       that gap (or finding a log rule that is a checkerboard exactly) is what would turn the reading into a proof.
-11. **Closing the gap** (asked on, 06:50; section I, `Zigzag`).
+11. **Closing the gap** (section I, `Zigzag`).
     - **The old mass rule can't be a zigzag.** Every channel of a light-speed zigzag (keep direction with weight a,
       turn with weight b, one cell per tick) obeys "next entry plus the entry two rows back equals a times the two
       neighbours" exactly when a² − b² = 1 (`channel_rule`, `channel_rule_left`). Any rule of that shape keeps a
@@ -295,7 +295,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       doesn't build by composing (it gives whole-number powers), and its entries are complex. So the gap closes for a
       changed log, not for the old one, and the changed log steps outside what the operation alone writes. 4.4.20 did not
       take this rule: on Dec 4 it took finding 16's smooth four-part rule instead.
-12. **Whole-number powers only** (asked on, 06:55; section J, in `Zigzag`).
+12. **Whole-number powers only** (section J, in `Zigzag`).
     - **No growth: no mass.** With whole-number weights the circle's turn has cos θ = ±1 or 0 (`whole_circle_turns`):
       a zigzag that never turns (massless, the old massless log) or one that turns every tick and so never travels
       (`always_turning_still`). A mass needs cos θ strictly between 0 and 1, and whole numbers skip that gap. Lean
@@ -317,7 +317,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       is a reading: the growth is a steady change of scale shared by every cell, and whether that is physical (a
       change of units, as the local k work suggests) is open.
     - **Not changed:** no axiom or core result; 4.4.20's log keeps its rule. Both zigzag rules are on this page.
-13. **Is the growth only a change of units?** (asked on, 07:01; section K, in `Zigzag`).
+13. **Is the growth only a change of units?** (section K, in `Zigzag`).
     - **Yes, at each tick.** In the log the operation is plain adding, and the only changes of units that respect
       adding are scalings (`additive_is_scaling`, whole numbers; over the rationals it is the same known fact). The
       growth of finding 12 is exactly such a scaling, by 5 each tick, and a factor shared by every cell drops out of

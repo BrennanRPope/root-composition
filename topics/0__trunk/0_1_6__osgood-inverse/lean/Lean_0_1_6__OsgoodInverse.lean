@@ -9,8 +9,7 @@
   (Nov 25, 2026). Written for core Lean 4.37.0-rc1 in the style of the shared
   library (FusedAlgebra), no mathlib, no `sorry`.
 
-  STATUS: NOT COMPILED. No Lean toolchain was available in the session that
-  wrote this file. To check it, copy it to
+  STATUS: NOT COMPILED when written: no Lean toolchain was at hand. To check it, copy it to
   lean-library/FusedAlgebra/Topics/Lean_0_1_6__OsgoodInverse.lean, add it to
   FusedAlgebra.lean's imports, and run bash build.sh.
 

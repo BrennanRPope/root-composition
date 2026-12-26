@@ -165,8 +165,8 @@ one weak conduit (L4).*
 - **Riemann.** L4 is the only real contact. Newman (1976) tied the Riemann hypothesis to the Lee–Yang theorem: ξ is the
   Fourier transform of a positive even kernel, and the de Bruijn–Newman programme asks when such transforms keep only real
   zeros. The ℓp-ball family is a new set of kernels with a sharp real-zero rule, so it could serve as a calibration family
-  for that machinery (inferred, not tested). It does not touch ξ's own kernel. **Weak; passed to the running Riemann
-  thread through the coordinator, not pursued here.** L1–L3, L5, L6: no contact.
+  for that machinery (inferred, not tested). It does not touch ξ's own kernel. **Weak; left to the Riemann
+  pages, not pursued here.** L1–L3, L5, L6: no contact.
 - **Yang–Mills and the mass gap.** L3 uses Griffiths' inequalities, which also hold in some lattice gauge models, but the
   mass gap needs exponential decay of correlations in a four-dimensional continuum non-abelian theory, and monogamy of
   boundary entropies says nothing about that. L4's Lee–Yang zeros concern magnetic fields in spin models, not the pure

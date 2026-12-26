@@ -15,7 +15,7 @@ smooth "quantum soup", they interact only where they are frayed, soup grains gra
 soup itself needs to have the spring tensions". Two later asks joined the round: what the scientists who thought of
 particles as knots got to ("it's okay if things are borrowed as long as we get a full picture by the end"), and
 whether radioactive decay could be soup hits tearing a knot, with the hit rate telling us how dense the soup is and how
-thick its threads are. His hunches are logged in [INTUITIONS.md](../../../../../docs/INTUITIONS.md). Nothing here
+thick its threads are. These hunches are logged in [INTUITIONS.md](../../../../../docs/INTUITIONS.md). Nothing here
 changes an axiom.
 
 Tools: [`knots.py`](knots.py). Runs: [`runs.py`](runs.py) → `runs_*.txt`, `runs_*.json` (four runs, 5 to 35 minutes

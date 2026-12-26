@@ -14,7 +14,7 @@ FinanceMultAdd.am_hm	FinanceMultAdd.inv_arith_mean_le_arith_mean_inv	EQUIV	high	
 FinanceMultAdd.average_factors	FinanceMultAdd.average_factors	EQUIV	high	Uses ⁻¹ for x, y, d; d*((u+v)/2)^n=1 forces d = (((u+v)/2)^n)⁻¹. Same chain AM-HM, then pow mono, then power mean.
 mall	MultAdd.multAddList	MATHLIB	high	mall (r::rs) = multAdd r (mall rs), mall [] = 0; matches multAddList_cons/nil.
 growth	List.prod (rs.map (1 + ·))	MATHLIB	high	growth (r::rs) = (1+r)*growth rs, growth [] = 1; this is the product of the mapped list.
-FinanceMultAdd.mall_growth	FinanceMultAdd.multAddList_eq_growth	GENERAL	high	ℚ → any field (only needs a ring). route: one line from his Base lemma one_add_multAddList rather than its own induction.
+FinanceMultAdd.mall_growth	FinanceMultAdd.multAddList_eq_growth	GENERAL	high	ℚ → any field (only needs a ring). route: one line from the library's Base lemma one_add_multAddList rather than its own induction.
 FinanceMultAdd.gsum_le	FinanceMultAdd.gsum_le	GENERAL	high	ℚ → linearly ordered field; same hypotheses.
 FinanceMultAdd.gsum_pole	FinanceMultAdd.gsum_pole	GENERAL	high	ℚ → linearly ordered field. route: induction → sum_le_sum with one_le_pow₀.
 FinanceMultAdd.lowest_rate_wins	FinanceMultAdd.lowest_rate_wins	GENERAL	high	ℚ → linearly ordered field; identical conjunction.

@@ -50,7 +50,7 @@ theorem wall_absorbs (k a : Rat) (hk : k ≠ 0) : wmul k a (-1 / k) = -1 / k := 
 theorem amplitude_damping (g h : Rat) : 1 - wmul (-1) g h = (1 - g) * (1 - h) := by unfold wmul; grind
 theorem bit_flip (p q : Rat) : 1 - 2 * wmul (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by unfold wmul; grind
 theorem depolarizing (p q : Rat) : 1 - 4/3 * wmul (-4/3) p q = (1 - 4/3 * p) * (1 - 4/3 * q) := by unfold wmul; grind
-/-- The rule from the call, p + q − pq, is the k = −1 rule. It is right for amplitude
+/-- The first rule tried, p + q − pq, is the k = −1 rule. It is right for amplitude
     damping. For bit-flips it is off by exactly p·q. -/
 theorem call_rule_gap (p q : Rat) : wmul (-1) p q - wmul (-2) p q = p * q := by unfold wmul; grind
 

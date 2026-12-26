@@ -6,6 +6,6 @@ MultAdd.Rulecraft.fused_price_step	MultAdd.Rulecraft.fused_price_step	SAME	high	
 MultAdd.Rulecraft.fused_price_expand	MultAdd.Rulecraft.fused_price_expand	SAME	high	squares as ^2
 MultAdd.Rulecraft.boundary	MultAdd.Rulecraft.boundary	GENERAL	high	foldMA → multAddList (same right fold); CommRing → NonUnitalSemiring; term multAddList_append (as orig used foldMA_append)
 MultAdd.Rulecraft.recovery	MultAdd.Rulecraft.recovery	SAME	high	Field, same hypothesis n + 1 ≠ 0
-MultAdd.Rulecraft.sq_nonneg'	mul_self_nonneg	MATHLIB	high	mul_self_nonneg d : 0 ≤ d * d, exactly the statement (any linearly ordered ring). route: his case proof replaced
+MultAdd.Rulecraft.sq_nonneg'	mul_self_nonneg	MATHLIB	high	mul_self_nonneg d : 0 ≤ d * d, exactly the statement (any linearly ordered ring). route: the library's case proof replaced
 MultAdd.Rulecraft.balance_le	MultAdd.Rulecraft.balance_le	GENERAL	high	ℤ → linearly ordered comm ring; s*s as s^2
 MultAdd.Rulecraft.fexp_not_comm_values	MultAdd.Rulecraft.fexp_not_comm_values	SAME	high	fexp same def ((a+1)^(b+1)-1, rung 3); values 7 and 8

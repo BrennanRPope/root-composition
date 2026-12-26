@@ -10,7 +10,7 @@ Definitions checked:
 - `S` became `signedSum`: the same sum, over any commutative ring.
 - Small checks have the same numbers: 6! = 720; carries 3 5 4 0 = 2; C(9,4) = 126; v₃(126) = 2.
 
-Statements that match mathlib, as the user asked:
+Statements that match mathlib, as the review asked:
 - `wilson`: `((p-1)! : ℤ) ≡ -1 [ZMOD p]`, the same as the original `MEq p (fact (p-1)) (-1)`. The proof is now `ZMod.wilsons_lemma`.
 - `wilson_iff`: the same iff, for 2 ≤ n. The proof is now `Nat.prime_iff_fac_equiv_neg_one`.
 - `kummer`: the same two-part statement (p^c divides C(j+k,k), p^(c+1) does not).

@@ -79,7 +79,7 @@ exist on [7.2.9](../topics/7__pure-math/7_2_9__jet-solver/README.md):
 | Plucked string | d'Alembert's formula | one cell per step is exact | Step 13 |
 
 **Now done for a first run: [7.2.10](../topics/7__pure-math/7_2_10__textbook-side-by-side/).** 39 of Stewart's
-worked examples, in his order from limits to series, each worked both ways, with a check on every answer. The operation
+worked examples, in the book's order from limits to series, each worked both ways, with a check on every answer. The operation
 helps on 15, does the same work on 14 and doesn't help on 10. Where it helps it mostly gives a reason (11 of the 15:
 the corner behind the product rule, lines composing behind the chain rule, the telescope behind the fundamental
 theorem, Euler's method as the operation itself); only 4 are shortcuts (two 0/0 limits in one jet pass, an exact Riemann

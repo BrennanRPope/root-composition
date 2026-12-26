@@ -32,8 +32,8 @@ strong{color:inherit}
 whole model), and whether that gives a clearer picture of what action really is. The page calls it <strong>quantum
 action</strong>
 and folds in quantum gravity: might action minimization yield a theory of quantum gravity? Checks: <code>checks.py</code> → <code>checks_output.txt</code>, <strong>27/27 pass</strong>
-(numpy, scipy, sympy, mpmath). Lean: <code>lean/QuantumAction.lean</code>, 18 theorems plus 2 ext lemmas, <strong>uncompiled here</strong> (no Lean toolchain in
-this session); every identity in it is checked by <code>lean_identities_check.py</code> (10/10). Pictures: <code>figures.py</code> → <code>figures/</code>.</p>
+(numpy, scipy, sympy, mpmath). Lean: <code>lean/QuantumAction.lean</code>, 18 theorems plus 2 ext lemmas, compiled in the physics library's build (no Lean toolchain was
+available when this page was written); every identity in it is checked by <code>lean_identities_check.py</code> (10/10). Pictures: <code>figures.py</code> → <code>figures/</code>.</p>
 <p>Builds on and does not repeat: <code>quantum-to-classical/</code> (the action coordinate a = E(ks)/k with k = i/ħ, the path-sum dial),
 <code>why-i/</code> (Feynman's dial, Wick rotation, Maslov phase for the oscillator), <code>precession/</code> (turn = d × area),
 <code>hypersphere/</code> (d = 1/R², Kepler orbits are great circles on S³, Archimedes), <code>polar-coordinates/</code> (moment maps),

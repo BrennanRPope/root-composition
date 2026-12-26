@@ -8,7 +8,7 @@
 > keeps a rate of turning, and sync pulls on that rate; "loss" is how fast the rates fade (γ); "motion" is the mean
 > squared rate per cell. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards the maintainer added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2, 01:05; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
+**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards the maintainer added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
 
 The task: add momentum. It may be another thing the axioms need, which is the maintainer's call.
 

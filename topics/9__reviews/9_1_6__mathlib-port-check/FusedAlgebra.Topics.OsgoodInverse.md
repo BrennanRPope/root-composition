@@ -14,11 +14,11 @@ Theorems (53): SAME 20, GENERAL 16, MATHLIB 14, DROPPED-OK 2, WEAKER 1. No DIFFE
 - `pow2_succ` → `Nat.two_pow_succ` (medium): the port never uses this name, so the name itself is unchecked.
 
 ## Route changes
-- The squeezes `dsum_le_csum`, `csum_le_dsum` and `condensation` keep his own block-by-block proofs. Mathlib's condensation lemmas are only cited in doc comments.
-- `fsum_le_dsum` (now `sum_Ico_le_dsum`): his split with `fsum_append` is replaced by mathlib's `sum_le_sum_of_subset_of_nonneg`.
-- `harm_anti` and `isq_anti`: his `PiMultAdd.div_le_div_of` is replaced by mathlib's `one_div_le_one_div_of_le`.
+- The squeezes `dsum_le_csum`, `csum_le_dsum` and `condensation` keep the library's own block-by-block proofs. Mathlib's condensation lemmas are only cited in doc comments.
+- `fsum_le_dsum` (now `sum_Ico_le_dsum`): the library's split with `fsum_append` is replaced by mathlib's `sum_le_sum_of_subset_of_nonneg`.
+- `harm_anti` and `isq_anti`: the library's `PiMultAdd.div_le_div_of` is replaced by mathlib's `one_div_le_one_div_of_le`.
 - `time_left_pos`, `harm_nonneg`: hand proofs replaced by `positivity`. `csum_harm`: induction replaced by `simp`.
 - `block_start`: the NSContinuum induction is replaced by `Cube.mpow_one_add_one`, which goes through the monoid-hom proof of `one_add_mpow`.
-- `rung1_never_wall`: his own induction is replaced by `rung1_lift` plus `mul_pos`/`pow_pos`. `blk_const` is proved by `sum_const`/`card_Ico` rather than by doubling induction.
+- `rung1_never_wall`: the library's own induction is replaced by `rung1_lift` plus `mul_pos`/`pow_pos`. `blk_const` is proved by `sum_const`/`card_Ico` rather than by doubling induction.
 
 New port theorems with no original: 1 (`csum_succ`).

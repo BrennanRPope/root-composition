@@ -1,6 +1,6 @@
 # Road to 1.0
 
-Last updated: 2026-11-29, 04:20 UTC. Current version: 0.3.0, released Nov 28 (see VERSION and CHANGELOG.md).
+Last updated: 2026-11-29. Current version: 0.3.0, released Nov 28 (see VERSION and CHANGELOG.md).
 
 ## What 1.0 means
 
