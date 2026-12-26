@@ -684,6 +684,10 @@ private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : N
 -- Twice x − 1 is 2x − 2. The scale and the factors share no number: 2x − 2 is once 2x − 2, not twice of it by 2.
 #guard Field.groebnerCofactors #[[(2, [1]), (-2, [])]] [(1, [1]), (-1, [])] = some (2, #[[(1, [])]])
 #guard Field.groebnerCofactors #[[(2, [1]), (-2, [])]] [(2, [1]), (-2, [])] = some (1, #[[(1, [])]])
+-- The same when the scale is negative: −1 times 2x − 2 is −2x + 2. And twice (2x − 1)(2y + 1) is 2y + 1 times 4x − 2.
+#guard Field.groebnerCofactors #[[(-2, [1]), (2, [])]] [(2, [1]), (-2, [])] = some (-1, #[[(1, [])]])
+#guard (Field.groebnerCofactors #[[(4, [1]), (-2, [])]] [(4, [1, 1]), (2, [1]), (-2, [0, 1]), (-1, [])]).any
+  fun (scale, factors) => scale = 2 && sameSums factors.toList [[(2, [0, 1]), (1, [])]]
 -- An empty fact is passed over, nothing is needed for 0, and x = 1 says nothing about y.
 #guard Field.groebnerCofactors #[[], [(1, [1]), (-1, [])]] [(3, [1]), (-3, [])] = some (1, #[[], [(3, [])]])
 #guard Field.groebnerCofactors #[[(1, [1]), (-1, [])]] [] = some (1, #[[]])
