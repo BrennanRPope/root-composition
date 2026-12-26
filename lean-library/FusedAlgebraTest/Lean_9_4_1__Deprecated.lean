@@ -18,3 +18,17 @@ run_cmd do
   -- One from the 1.0 rename, with no day on its line, gives that rename's day, and the name the fact has now.
   unless warningOf environment `MultAdd.mpow_lift == some (some `CircleOp.slope_of_circ_power_equal_power_of_slope, some "2026-11-25") do
     throwError "MultAdd.mpow_lift: {warningOf environment `MultAdd.mpow_lift}"
+  -- A name for one number system, given up for one that works on any, gives the new name and the day too.
+  unless warningOf environment `OrderDial.M2.add == some (some `CircleOp.TwoByTwoMatrix.add, some "2026-12-26") do
+    throwError "OrderDial.M2.add: {warningOf environment `OrderDial.M2.add}"
+
+-- That old name keeps its number system: on whole numbers it is the new one, for a function and for a fact.
+set_option linter.deprecated false in
+example : OrderDial.M2.add = (CircleOp.TwoByTwoMatrix.add : OrderDial.M2 → OrderDial.M2 → CircleOp.TwoByTwoMatrix Int) := rfl
+set_option linter.deprecated false in
+example (x y : CircleOp.TwoByTwoMatrix Int) (first : x.topLeft = y.topLeft) (second : x.topRight = y.topRight)
+    (third : x.bottomLeft = y.bottomLeft) (fourth : x.bottomRight = y.bottomRight) : x = y :=
+  OrderDial.M2.ext' first second third fourth
+
+-- The words `on` and `since` in those lines stay free to be names everywhere else.
+example (on since : Nat) (same : on = since) : since = on := same.symm
