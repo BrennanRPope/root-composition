@@ -703,6 +703,11 @@ private def sameTracked (found : Field.Tracked) (sum : Poly) (record : List Poly
     [(1, 0)] 2).toList with
   | [_, _, third] => sameTracked third [(-2, [2]), (3, [0, 1])] [[(-3, [0, 1])], [(2, [1])]]
   | _ => false
+-- With the first taken first, 3y times it less 2x times the other is 2x² − 3y.
+#guard match (Field.complete #[([(2, [1, 1]), (-1, [])], #[[(1, [])], []]), ([(3, [0, 2]), (-1, [1])], #[[], [(1, [])]])]
+    [(0, 1)] 1).toList with
+  | [_, _, third] => sameTracked third [(2, [2]), (-3, [0, 1])] [[(3, [0, 1])], [(-2, [1])]]
+  | _ => false
 
 /-- The sums that the completion of these facts holds, with this many steps allowed. The records are left empty. -/
 private def completed (facts : List Poly) (pairs : List (Nat × Nat)) (steps : Nat) : List Poly :=
