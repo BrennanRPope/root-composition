@@ -12,7 +12,7 @@
      Total limitation combines by the "or" law (dial −1).
   4. Saturation: θ = S/(K + S) = 1 + inv(K/S), and the free fraction is −inv(K/S).
   LIBRARY NOTE: first compiled in the shared library. 2 exact twins removed (star_def,
-  monod_mult); each is marked where it stood. No proof step or statement changed.
+  monod_mult); each is marked where it stood. No proof step or statement changed. Later removed the same way: circK_comm'.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing

@@ -34,7 +34,8 @@ ruled out (`onsite_zero_iff`). That has a sharp consequence:
 
 - **Every connected cluster keeps exactly one ghost, its common motion.** No meeting pull can touch it
   (`common_ghost`); on a connected ring it is the only ghost (`connected_only_common`); cut the ring twice and each
-  piece keeps its own (`two_clusters`). Checked on 200 random rings: ghosts = clusters, exactly.
+  piece keeps its own (`two_clusters`). Checked on 200 random rings: ghosts = clusters, exactly. For any finite net, in
+  whole numbers, it is proved on [3.3.3.4.26](../../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_26__total-of-clocks/README.md).
 - **So the picture becomes:** a pulled region turns (complex) in its relative motions and drifts (dual) as a whole;
   an unpulled grain is a lone cluster, all ghost. A single meeting across the boundary merges two ghosts into one, and
   a weak meeting e leaves a near-ghost whose pull shrinks like e (checked, floats).

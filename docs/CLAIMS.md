@@ -1031,7 +1031,7 @@ A pull is a meeting (core result 2.11; axiom 6 until Dec 18, 2026): on values co
 With axiom 2's own zero covering a frame's motion (the relativity principle, read into axiom 2 on Dec 6, 2026), a change of frame is a turn that can't tell the zero: speed is ruler part over clock part, the walls are speeds every frame shares, the old ruler v = c(s − 1)/(s + 1) is the walls' stretch ratio, and with no time direction a moving clock runs at r² = 1 − v²/c²; only c is observed.
 
 - **Page:** [4.1.5-S](../topics/4__gravity/4_1_5__speed-ruler/README.md) The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026) (write-up ready)
-- **Lean:** `SpeedRuler.frame_change_is_turn`, `SpeedRuler.turns_chain`, `SpeedRuler.clock_on_line`, `SpeedRuler.speed_chain`, `SpeedRuler.einstein`, `SpeedRuler.galileo`, `SpeedRuler.undo_reverses`, `SpeedRuler.reset_far_clocks`, `SpeedRuler.wall_absorbs`, `SpeedRuler.light_iff_wall`, `SpeedRuler.below_light_iff`, `SpeedRuler.light_stays_light`, `SpeedRuler.below_chain`, `SpeedRuler.lift_mul`, `SpeedRuler.ruler_is_operation`, `SpeedRuler.speed_from_lift`, `SpeedRuler.speed_of_element`, `SpeedRuler.size_one_of_no_time_direction`, `SpeedRuler.one_wall_family`, `SpeedRuler.clock_rate`, `SpeedRuler.interval_kept`, `SpeedRuler.lift_is_doppler_sq`, `SpeedRuler.speed_is_wall_speed`
+- **Lean:** `SpeedRuler.frame_change_is_turn`, `SpeedRuler.pmul_assoc`, `SpeedRuler.clock_on_line`, `SpeedRuler.speed_chain`, `SpeedRuler.einstein`, `SpeedRuler.galileo`, `SpeedRuler.undo_reverses`, `SpeedRuler.reset_far_clocks`, `SpeedRuler.wall_absorbs`, `SpeedRuler.light_iff_wall`, `SpeedRuler.below_light_iff`, `SpeedRuler.light_stays_light`, `SpeedRuler.below_chain`, `SpeedRuler.lift_mul`, `SpeedRuler.ruler_is_operation`, `SpeedRuler.speed_from_lift`, `SpeedRuler.speed_of_element`, `SpeedRuler.size_one_of_no_time_direction`, `SpeedRuler.one_wall_family`, `SpeedRuler.clock_rate`, `SpeedRuler.interval_kept`, `SpeedRuler.lift_is_doppler_sq`, `SpeedRuler.speed_is_wall_speed`
 - **Checks:** [`topics/4__gravity/4_1_5__speed-ruler/checks.py`](../topics/4__gravity/4_1_5__speed-ruler/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies: the dial's lift, the Doppler ruler of C114 and the number planes of C115 become one picture, and the ruler stops being read in; known physics, Ignatowski's route). *Hinges on:* Stays at base 2: speeds are what the operation was first fitted to. Rises only if boosts in different directions (L3) or boosted histories (L2) come out of the same reading.
 - **Uses:** C27, C115, C119
@@ -1170,14 +1170,14 @@ Grains that each carry their own new unit square keep their own number systems s
 
 ### C139 · theorem · unsure · bound
 
-With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion (proved for four grains, checked on rings of 4 to 14), so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
+With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion (proved for four grains, and for any finite net in whole numbers), so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
 
 - **Page:** [0.4.4.5.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md) Pull by position: a number system whose knob varies from grain to grain (Dec 8, 2026) (write-up ready)
-- **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`
+- **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`, `TotalOfClocks.no_pull_if_and_only_if_linked_clocks_agree`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: under the own-zero rule the dual part can't be removed by any pull, one dual direction per cluster; bounds stop at 2).
 - **Uses:** C121, C136
-- **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains, checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
+- **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains over any ordered field and for every finite net in whole numbers, page 3.3.3.4.26; also checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
 
 ### C140 · theorem · reframing
 

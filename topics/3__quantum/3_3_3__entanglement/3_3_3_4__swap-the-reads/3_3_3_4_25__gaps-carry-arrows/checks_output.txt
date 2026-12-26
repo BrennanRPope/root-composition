@@ -1,0 +1,6 @@
+PASS  W1 one number short: on rings of 2, 3, 5 and 8 clocks at three strengths, values make 3 of 4, 5 of 6, 9 of 10 and 15 of 16 independent arrows: always one missing, the total across
+PASS  W2 the look opens the stairs: ring of 6, four strengths: after a tick the parts across total nought; found in cell 0 or 1, what is left doesn't. At strength one half cell 0 has along 1/2, across 1/2, and cell 1 has along 0, across -1/2
+PASS  W3 whose clocks they are: strength one half: unread, the clock next door has motion 1/2 and gap -1; found at cell 0, both are nought. So these are the strand's own clocks, not the world's
+PASS  W4 motions and gaps keep up: 200 random starts, 8 ticks or looks each in random order: the readings give the arrow every time
+PASS  W5 the far look takes the rest: of 3125 rules, 25 trade places with a far gap that ticks, weights 1, 1 and -1, or with a far clock that coasts, weights 2 and -1: straight lines, any rest. With a far look as well, 5: no rest
+5/5 pass

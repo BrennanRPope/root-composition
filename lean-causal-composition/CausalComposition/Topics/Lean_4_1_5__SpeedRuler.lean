@@ -16,7 +16,7 @@
   page says so. Everything below is proved for any p and q.
 
   A. `frame_change_is_turn`: such a change multiplies by one fixed value of the plane (C119 on the plane), so
-     changes chain by multiplying (`turns_chain`), are straight (`turn_adds`, `turn_scales`) and are undone
+     changes chain by multiplying (`pmul_assoc`), are straight (`turn_adds`, `turn_scales`) and are undone
      (`turn_undone`).
   B. The ruler. The turned clock's ticks lie on the line x = v·t with v = (ruler part)/(clock part) of the
      turn's value (`clock_line`, `clock_on_line`): that is `speed`. It doesn't depend on units (`speed_units`).
@@ -84,9 +84,8 @@ theorem frame_change_is_turn (p q : Moves.Fraction) (T : V → V) (h : ∀ c v, 
     ∀ v, T v = pmul p q v (T tick) :=
   NoSharedZero.rezero_is_mult (pmul p q) tick (pmul_tick p q) T h
 
-/-- Two changes in a row are one change, by the product of their values. -/
-theorem turns_chain (p q : Moves.Fraction) (z w v : V) : pmul p q (pmul p q v z) w = pmul p q v (pmul p q z w) :=
-  pmul_assoc p q v z w
+-- `turns_chain` (two changes in a row are one change, by the product of their values): same statement as `pmul_assoc`
+-- above, kept there (one proof per fact, Dec 26, 2026).
 
 /-- A change of frame is straight: it adds. -/
 theorem turn_adds (p q : Moves.Fraction) (z a b : V) :

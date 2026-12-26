@@ -107,7 +107,7 @@ The clock net on this repo's pages holds a clock in each cell, a unit complex va
 - As on 3.3.3.4.21: one table with a value for each thing read here and there, and the same rule at both ends.
 - For the no: a clock goes on turning as before when nothing pulls, and its pull is worked out from the sines of the gaps, in any way.
 - "The pull, taken twice, is the pull with no gap, taken twice" leaves room for a pull of half a turn on gaps that are not twice another gap. On a full circle every gap is twice another.
-- For the pushed tick: strengths and arrows in fractions, or in any field where two isn't nought (counting by threes, strength one slips through); a clock at rest with level neighbours stays at rest, one that turned with its neighbours turns on alike, and the sine of the next turn is the last sine plus the strengths times the sines. The order is asked about only on tables that hold no turn and one gap. With one neighbour alone, strength one passes that table; it shows the order on others (check M6, floating point).
+- For the pushed tick: strengths and arrows in fractions, or in any field where neither two nor three is nought (counting by threes, strength one slips through); a clock at rest with level neighbours stays at rest, one that turned with its neighbours turns on alike, and the sine of the next turn is the last sine plus the strengths times the sines. The order is asked about only on tables that hold no turn and one gap. With one neighbour alone, strength one passes that table; it shows the order on others (check M6, floating point).
 - The mirror is checked in exact fractions at 37 strengths, and dividing by the length in floating point at one. Neither is proved.
 - That far-apart steps never show their order is a given here.
 

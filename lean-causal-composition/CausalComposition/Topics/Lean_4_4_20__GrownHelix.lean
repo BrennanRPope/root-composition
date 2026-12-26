@@ -55,8 +55,8 @@ set_option linter.unusedSectionVars false
 section Law
 variable {R : Type} [CommSemiring R]
 
-private theorem zero_circK (k a : R) : circK k 0 a = a := by
-  rw [circK_comm]; exact circK_zero k a
+-- `zero_circK` (composing 0 with a gives a, on any dial): same statement as `Moves.Borrowed.zero_compose`,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-- 1. Undoing respects the operation: if a' undoes a and b' undoes b, then a' ∘ b' undoes a ∘ b. -/
 theorem undo_comp (k a a' b b' : R) (ha : circK k a a' = 0) (hb : circK k b b' = 0) :
@@ -69,7 +69,7 @@ theorem undo_unique (k a a' a'' : R) (h1 : circK k a a' = 0) (h2 : circK k a a''
     a' = a'' := by
   have : circK k (circK k a' a) a'' = a' := by
     rw [circK_assoc, h2, circK_zero]
-  rw [← this, circK_comm k a' a, h1, zero_circK]
+  rw [← this, circK_comm k a' a, h1, Moves.Borrowed.zero_compose]
 
 /-- 5a. The self-writing rule in undo-free form, at one cell:
     `next ∘ prev = left ∘ right`. -/
@@ -87,7 +87,7 @@ theorem writes_prev_unique (k next next' p q left right : R) (hn : circK k next 
     (hp : writes k next p left right) (hq : writes k next q left right) : p = q := by
   unfold writes at hp hq
   have e : ∀ x, circK k next' (circK k next x) = x := fun x => by
-    rw [← circK_assoc, circK_comm k next' next, hn, zero_circK]
+    rw [← circK_assoc, circK_comm k next' next, hn, Moves.Borrowed.zero_compose]
   rw [← e p, ← e q, hp, hq]
 
 /-- 7. Every `f(i − t) ∘ g(i + t)` solves the self-writing rule: one signal running each way
