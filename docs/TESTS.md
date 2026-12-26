@@ -119,8 +119,9 @@ judged. The last are named with the reason: they ran out of time, called themsel
 or took Lean down. "2 more can't use a copy" means that two examples fail on a copy of the definition as it stands, mostly
 because they reach it in another way, so they were set aside. A definition that can't be copied is named, to be looked at by hand.
 
-The script ends with exit code 1 when it couldn't do all its work: at once when Lean can't run at all, as before `lake test`,
-and at the end when Lean went down on a wrong version or a definition's own examples took too long.
+The script ends with exit code 1 when it couldn't do all its work: at once when it doesn't know the page or the name, or when
+Lean can't run at all, as before `lake test`; and at the end when Lean went down on a wrong version or a definition's own
+examples took too long.
 
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
@@ -135,7 +136,8 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`;
   on page 9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
-- **Numbers as shrinking brackets** (π, powers, areas): that a bracket holds the number its name says.
+- **Numbers as shrinking brackets** (powers, areas, the exp, sin and cos of such a number): that a
+  bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
 - **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
