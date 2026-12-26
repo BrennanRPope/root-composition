@@ -188,9 +188,11 @@ class AutoMerge(unittest.TestCase):
                 return f.read()
         jobs = dict(re.findall(r"^  ([\w-]+):\n((?:    .*\n|\n)+)", workflow("ci.yml").split("\njobs:\n")[1], re.M))
         last = jobs.pop("next-merge")
-        self.assertIn("    needs: [" + ", ".join(jobs) + "]\n", last)       # after every other job, and only if they all passed
+        needs = re.search(r"^    needs: \[(.*)\]$", last, re.M).group(1).split(", ")
+        self.assertEqual(sorted(needs), sorted(jobs))       # after every other job, and only if they all passed
         self.assertIn("    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'\n", last)
-        self.assertIn("/actions/workflows/auto-merge.yml/dispatches\" -X POST -f ref=main\n", last)
+        self.assertEqual(re.findall(r"^ +(?:- )?(?:run|uses): (.*)$", last, re.M),       # its only step
+                         ['gh api "repos/$GITHUB_REPOSITORY/actions/workflows/auto-merge.yml/dispatches" -X POST -f ref=main'])
         self.assertEqual(re.findall(r"^      (\w[\w-]*: \w+)", last, re.M), ["actions: write"])       # its only permission
         self.assertIn("\n  workflow_dispatch:\n", workflow("auto-merge.yml"))
 

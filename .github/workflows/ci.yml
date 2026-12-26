@@ -156,8 +156,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      actions: write        # start auto-merge.yml, and nothing else
+      actions: write        # used only to start auto-merge.yml
     steps:
-      - env:
+      - name: Start auto-merge.yml (a failure here, as when it is switched off, doesn't fail main's checks)
+        continue-on-error: true
+        env:
           GH_TOKEN: ${{ github.token }}
         run: gh api "repos/$GITHUB_REPOSITORY/actions/workflows/auto-merge.yml/dispatches" -X POST -f ref=main
