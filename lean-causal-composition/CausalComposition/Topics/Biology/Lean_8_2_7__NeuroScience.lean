@@ -15,10 +15,11 @@
      is the dial a + b + k·ab, the rule Hao et al. (2009) measured in CA1 pyramidal cells.
   4. Release from n sites, each with chance p, is wpow(−1).
   LIBRARY NOTE: first compiled in the shared library. 3 exact twins removed (star_def,
-  release, weber); each is marked where it stood. No proof step or statement changed.
+  release, weber); each is marked where it stood. No proof step or statement changed. Later removed the same way: div_mul_cancel'.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace NeuroScience
 open CircleOp
@@ -66,10 +67,7 @@ end Ring
 section Field
 variable {K : Type} [Lean.Grind.Field K]
 
-/-- x / y · y = x for y ≠ 0. -/
-theorem div_mul_cancel' (x y : K) (hy : y ≠ 0) : x / y * y = x := by
-  rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Semiring.mul_assoc,
-    Lean.Grind.Field.inv_mul_cancel hy, Lean.Grind.Semiring.mul_one]
+-- `div_mul_cancel'` (x / y · y = x for y ≠ 0): same statement as `OrderedFieldFacts.div_mul_cancel`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- The lens law: the dial a + b + k·ab, divided by 1 − q·ab. -/
 def lens (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
@@ -121,7 +119,7 @@ theorem T_mul (A B a b : K) (h : 1 - A * B * a * b ≠ 0) (ha : 1 - B * a ≠ 0)
   have iD := Lean.Grind.Field.inv_mul_cancel h
   have e : (1 - B * a) * (1 - B * b) / (1 - A * B * a * b) ≠ 0 := by
     intro c
-    have := div_mul_cancel' ((1 - B * a) * (1 - B * b)) _ h
+    have := OrderedFieldFacts.div_mul_cancel (a := (1 - B * a) * (1 - B * b)) h
     rw [c] at this; constructive_arith
   have iE := Lean.Grind.Field.inv_mul_cancel e
   simp only [Lean.Grind.Field.div_eq_mul_inv] at *

@@ -45,7 +45,7 @@ R = {
  28: ("no", "", "Born rule is a p = 2 / p = 1 matter (shape-dial survey C3)"),
  29: ("no", "", "CHSH lives on the roundness dial; the 22.5 degree coincidence is checked in N2 and is not a law"),
  30: ("no", "", "region-entropy cones and soft min cuts move on k and a softness (Maslov) dial, not on t"),
- 31: ("slides", "C2", "selection multiplies an allele's odds by (1+s) each generation; Elo odds multiply (CircleOp.mpow_add, GameTheory.odds_circ)"),
+ 31: ("slides", "C2", "selection multiplies an allele's odds by (1+s) each generation; Elo odds multiply (CircleOp.slope_of_circ_power_equal_power_of_slope, GameTheory.odds_circ)"),
  32: ("slides", "C8", "tilting a point process by t^N multiplies each mode's odds mu/(1+k mu) by t: same family (DialPointProcesses; L-ensembles)"),
  33: ("no", "", "strain triangle; no per-element weight"),
  34: ("no", "", "no per-element weight"),

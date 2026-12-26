@@ -2833,7 +2833,6 @@ Moves.Borrowed.cross_same_dial name
 Moves.Borrowed.cross_swap name
 Moves.Borrowed.decline_none name
 Moves.Borrowed.decline_some name+variables
-Moves.Borrowed.div_mul_cancel' name+variables
 Moves.Borrowed.dotParts_slide name
 Moves.Borrowed.esymm name
 Moves.Borrowed.fin2_cases name
