@@ -18,7 +18,7 @@ open CircFound.Independence
 /-! ## Two-by-two matrices, where order matters -/
 
 #guard Mat.add ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 9⟩ = ⟨6, 8, 10, 13⟩
-#guard Mat.neg ⟨1, -2, 3, 0⟩ = ⟨-1, 2, -3, 0⟩
+#guard Mat.neg ⟨1, -2, 3, -4⟩ = ⟨-1, 2, -3, 4⟩
 -- Rows times columns: 1·5 + 2·7 = 19, 1·6 + 2·8 = 22, 3·5 + 4·7 = 43, 3·6 + 4·8 = 50. The other order gives another matrix.
 #guard Mat.mul ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 8⟩ = ⟨19, 22, 43, 50⟩
 #guard Mat.mul ⟨5, 6, 7, 8⟩ ⟨1, 2, 3, 4⟩ = ⟨23, 34, 31, 46⟩
@@ -31,12 +31,12 @@ open CircFound.Independence
 #guard matOps.zero = ⟨0, 0, 0, 0⟩
 #guard matOps.wall = ⟨-1, 0, 0, -1⟩
 #guard matOps.add ⟨1, 2, 3, 4⟩ ⟨5, 6, 7, 9⟩ = ⟨6, 8, 10, 13⟩
-#guard matOps.neg ⟨1, -2, 3, 0⟩ = ⟨-1, 2, -3, 0⟩
+#guard matOps.neg ⟨1, -2, 3, -4⟩ = ⟨-1, 2, -3, 4⟩
 
 /-! ## Numbers p + q·x + r·y, where grouping matters -/
 
 #guard Tri.add ⟨2, 3, 4⟩ ⟨5, 6, 8⟩ = ⟨7, 9, 12⟩
-#guard Tri.neg ⟨2, -3, 0⟩ = ⟨-2, 3, 0⟩
+#guard Tri.neg ⟨2, -3, 4⟩ = ⟨-2, 3, -4⟩
 -- What defines them: x·x = y, y·y = x and x·y = 0, in either order.
 #guard Tri.mul ⟨0, 1, 0⟩ ⟨0, 1, 0⟩ = ⟨0, 0, 1⟩
 #guard Tri.mul ⟨0, 0, 1⟩ ⟨0, 0, 1⟩ = ⟨0, 1, 0⟩
@@ -55,4 +55,4 @@ open CircFound.Independence
 #guard triOps.zero = ⟨0, 0, 0⟩
 #guard triOps.wall = ⟨-1, 0, 0⟩
 #guard triOps.add ⟨2, 3, 4⟩ ⟨5, 6, 8⟩ = ⟨7, 9, 12⟩
-#guard triOps.neg ⟨2, -3, 0⟩ = ⟨-2, 3, 0⟩
+#guard triOps.neg ⟨2, -3, 4⟩ = ⟨-2, 3, -4⟩
