@@ -133,10 +133,9 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- **yield area monotone in curve** (candidate move, query level; merges the number-curve and fraction-curve forms,
-    Brennan's move review, Dec 14, 2026). Settings: curves whose heights are numbers (this theorem); fraction curves
+    in the move review of Dec 14, 2026). Settings: curves whose heights are numbers (this theorem); fraction curves
     (`IntegralRules.yield_area_monotone_in_curve_of_fraction_curves`); box heights
-    (`SwapOrder.yield_area_monotone_in_curve_of_box_heights`, page 9.2.5.4.38; merged Brennan, Dec 14, 2026: "Just
-    having different parameters").
+    (`SwapOrder.yield_area_monotone_in_curve_of_box_heights`, page 9.2.5.4.38; merged Dec 14, 2026).
     Was: yield area of number curve monotone in heights; for the box-heights setting, yield area of box heights
     monotone in heights.
 
@@ -197,7 +196,7 @@ theorem three_errBars_half (a b c L : α) (j : Nat) :
   constructive_linarith
 
 /-- **yield equal area and sum of areas split at point** (candidate move, query level; merges the number-curve,
-    fraction-curve and box-heights forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose
+    fraction-curve and box-heights forms, in the move review of Dec 14, 2026). Settings: curves whose
     heights are numbers (this theorem); fraction curves
     (`IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve`); box heights
     (`GammaOfNumber.yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights`, was yield area over joined
@@ -317,7 +316,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- **yield equal area of sum and sum of areas** (candidate move, query level; merges the number-curve and
-    fraction-curve forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose heights are
+    fraction-curve forms, in the move review of Dec 14, 2026). Settings: curves whose heights are
     numbers (this theorem); fraction curves (`IntegralRules.yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves`).
     Was: yield equal area of sum of number curves and sum of areas.
 
@@ -336,7 +335,7 @@ theorem yield_equal_area_of_sum_and_sum_of_areas {a b : α} (c d : NumberCurve a
       add_holds (c.area_holds hab (Nat.le_refl n)) (d.area_holds hab (Nat.le_refl n))⟩
 
 /-- **yield equal area of scaled curve and scaled area** (candidate move, query level; merges the number-curve and
-    fraction-curve forms, Brennan's move review, Dec 14, 2026: "Merge all three"). Settings: curves whose heights are
+    fraction-curve forms, in the move review of Dec 14, 2026). Settings: curves whose heights are
     numbers (this theorem); fraction curves
     (`IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve`).
     Was: yield equal area of scaled number curve and scaled area.

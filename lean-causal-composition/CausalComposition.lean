@@ -145,3 +145,4 @@ import CausalComposition.Topics.Lean_3_3_3_4_24__FarStepAndRest
 import CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows
 import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks
 import CausalComposition.Topics.Lean_3_3_3_4_27__HeldLength
+import CausalComposition.Topics.Lean_3_3_3_4_28__SineFromWholeSteps

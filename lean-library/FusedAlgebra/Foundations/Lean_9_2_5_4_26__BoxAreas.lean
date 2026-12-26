@@ -41,6 +41,7 @@ section MaxFacts
 variable {α : Type} [LE α] [Std.IsLinearOrder α] [DecidableLE α]
 attribute [local instance] maxOfLe
 
+/-- When b ≤ a, the larger of the two is a. -/
 theorem max_eq_left {a b : α} (h : b ≤ a) : max a b = a := by
   show (if a ≤ b then b else a) = a
   split

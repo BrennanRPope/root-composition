@@ -83,6 +83,7 @@ theorem pow_step_between {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n : Nat
     rw [Semiring.natCast_succ, e1, e2, e3]
     constructor <;> gregory_arith
 
+/-- A power of −1 is 1 or −1, in any number system of the page. -/
 theorem neg_one_pow_cases : ∀ n : Nat, ((-1 : α)) ^ n = 1 ∨ ((-1 : α)) ^ n = -1
   | 0 => Or.inl (OrderedFieldFacts.pow_zero _)
   | n + 1 => by

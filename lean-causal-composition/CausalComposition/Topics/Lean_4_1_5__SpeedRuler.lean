@@ -67,6 +67,7 @@ def tick : V := ⟨1, 0⟩
 theorem pmul_tick (p q : Moves.Fraction) (v : V) : pmul p q v tick = v := by
   simp only [pmul, tick]; ext <;> simp <;> constructive_arith
 
+/-- Multiplying in the plane u² = p·u + q can be grouped either way. For frames: two changes of frame in a row are one change, by the product of their values. -/
 theorem pmul_assoc (p q : Moves.Fraction) (a b c : V) : pmul p q (pmul p q a b) c = pmul p q a (pmul p q b c) := by
   simp only [pmul]; ext <;> simp <;> constructive_arith
 

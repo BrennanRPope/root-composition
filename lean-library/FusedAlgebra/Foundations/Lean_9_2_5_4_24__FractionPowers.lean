@@ -75,6 +75,7 @@ theorem powNum_nonneg {x : Bracket α} (hx : ofRat (0 : α) ≤ x) (k : Nat) : o
 
 /-! ## Equal powers, equal numbers -/
 
+/-- Powers keep order for numbers that aren't negative: 0 ≤ b ≤ a gives bᵏ ≤ aᵏ. -/
 theorem pow_le_pow_of_le {a b : α} (hb : 0 ≤ b) (h : b ≤ a) (k : Nat) : b ^ k ≤ a ^ k :=
   (pow_between hb h k).2
 
@@ -124,7 +125,7 @@ theorem le_of_powNum_le {x y : Bracket α} (_hx : ofRat (0 : α) ≤ x) (hy : of
     equal. If one were above the other, their powers would be kept apart by a fixed gap.
     Formal: 0 ≤ x → 0 ≤ y → x^q ≈ y^q → x ≈ y, q = Q + 1 ≥ 1. Familiar name: injectivity of x ↦ x^q on [0, ∞), the
     uniqueness of nonnegative q-th roots. Mathlib: `pow_left_injective`, `NNReal.pow_left_injective`.
-    Was: yield equal nonnegative numbers by equal powers (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield equal nonnegative numbers by equal powers (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
 theorem yield_equal_nonnegative_numbers_by_equal_positive_powers {x y : Bracket α} (hx : ofRat (0 : α) ≤ x) (hy : ofRat (0 : α) ≤ y)
     (Q : Nat) (h : powNum x (Q + 1) ≈ powNum y (Q + 1)) : x ≈ y :=

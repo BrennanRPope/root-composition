@@ -364,7 +364,7 @@ theorem tsirelson_not_exact : ¬ ∃ s : Moves.Fraction, s * s = 8 := by
 
 -- `mul_pow'`: same statement as `OrderedFieldFacts.mul_pow`, kept there (one proof per fact, Dec 17, 2026).
 
--- `one_pow'`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
+-- `one_pow'`: same statement as `OrderedFieldFacts.one_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 section OrderedFieldE
 open Lean.Grind

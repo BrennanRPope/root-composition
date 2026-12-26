@@ -45,7 +45,7 @@ theorem sq_nonneg (s : α) : 0 ≤ s * s := by
     rwa [show (-s) * (-s) = s * s by constructive_ring] at this
 
 /-- **sq_le_of_add_sq_eq** (was drop): if x² + y² = S then x² ≤ S (drop the second part).
-    Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `le_add_of_nonneg_right`. -/
+    Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy. Mathlib: `le_add_of_nonneg_right`. -/
 theorem sq_le_of_add_sq_eq {x y S : α} (h : x * x + y * y = S) : x * x ≤ S := by
   have := sq_nonneg y; constructive_linarith
 
@@ -88,8 +88,7 @@ section OrderedField
 variable {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α]
 
-/-- **yield discriminant sign of quadratic** (merges yield bound by discriminant, _above and _stretch, Brennan's move
-    review, Dec 14, 2026: "Merge all three").
+/-- **yield discriminant sign of quadratic** (merges yield bound by discriminant, _above and _stretch, in the move review of Dec 14, 2026).
     Plain words: A quadratic that touches zero has a discriminant at least zero; one that never dips below zero has a
     discriminant at most zero.
     Formal: in any ordered field, for a setting r, r.premise a s p → r.discriminantSign a s p. Settings: has a root,
@@ -152,7 +151,7 @@ end OrderedField
 /-! ### descent: a property that always has a smaller witness has none -/
 
 /-- **yield property holds nowhere by descent along well-founded order** (merges descent, descent_pos and descent
-    along well-founded order, Brennan's move review, Dec 14, 2026: "Merge all three").
+    along well-founded order, in the move review of Dec 14, 2026).
     Plain words: If every case where something holds gives a smaller case where it holds, and the order has no
     endless way down, it holds nowhere.
     Formal: WellFounded lt → (∀ x, P x → ∃ y, lt y x ∧ P y) → ∀ x, ¬ P x.

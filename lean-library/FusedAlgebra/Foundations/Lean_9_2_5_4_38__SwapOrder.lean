@@ -161,6 +161,7 @@ theorem sub_le_of_le_add {A B C : Bracket α} (h : C ≤ add A B) : sub C A ≤ 
 
 theorem col_q (t s : α) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by constructive_linarith
 
+/-- 1 + s² is above zero for every s. -/
 theorem col_c_pos (s : α) : 0 < 1 + s * s := by have := Moves.Missing.sq_nonneg s; constructive_linarith
 
 theorem col_q_mono {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (s : α) :

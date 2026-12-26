@@ -162,12 +162,11 @@ theorem area_holds (hab : a ≤ b) {n m : Nat} (h : n ≤ m) :
 end NumberCurve
 
 /-- **yield area equal by antiderivative** (candidate move, query level; merges the number-curve and fraction-curve
-    forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose heights are numbers (this theorem, one
+    forms, in the move review of Dec 14, 2026). Settings: curves whose heights are numbers (this theorem, one
     antiderivative F k per fraction curve of the run); one fraction curve with one F
     (`Integral.yield_area_equal_by_antiderivative_of_fraction_curve`); a rising part times a falling part, with Φ
     climbing between the lowest and highest box over every piece
-    (`HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling`, page 9.2.5.4.37; merged Brennan, Dec 14, 2026:
-    "Just having different parameters").
+    (`HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling`, page 9.2.5.4.37; merged Dec 14, 2026).
     Was: yield area of number curve equal by antiderivatives; for the rising-falling setting, yield area of rising
     falling equal by antiderivative.
 
@@ -302,6 +301,7 @@ theorem secondCoef_nonneg {X : α} (hX : 0 ≤ X) : ∀ k, 0 ≤ secondCoef X k
     have h2 := expTerm_nonneg hX k
     exact yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ expTerm X k + X * secondCoef X k by constructive_linarith) hw
 
+/-- The first-power term of the exponential series is x itself: x¹/1! = x. -/
 theorem expTerm_one_eq_self (x : α) : expTerm x 1 = x := by
   have h : (((0:Nat):α) + 1)⁻¹ = 1 := by rw [Semiring.natCast_zero, OrderedFieldFacts.zero_add, OrderedFieldFacts.inv_one]
   show 1 * (x * (((0:Nat):α) + 1)⁻¹) = x

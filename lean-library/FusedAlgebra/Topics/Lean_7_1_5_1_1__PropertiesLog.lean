@@ -43,6 +43,7 @@ instance (P : Log) (i j : Nat) : Decidable (mem P i j) := by
 
 theorem mem_lt {P : Log} {i j : Nat} (h : mem P i j) : i < j := h.1
 
+/-- No entry of a log is a member of itself: members come strictly earlier. -/
 theorem not_mem_self (P : Log) (j : Nat) : ¬ mem P j j := fun h => Nat.lt_irrefl j h.1
 
 theorem no_two_cycle (P : Log) (i j : Nat) : ¬ (mem P i j ∧ mem P j i) :=

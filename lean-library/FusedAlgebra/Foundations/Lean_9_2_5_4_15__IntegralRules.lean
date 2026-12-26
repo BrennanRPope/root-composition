@@ -62,7 +62,7 @@ theorem area_independent_of_slope_bound {f : α → α} {a b L L' : α} (hab : a
       by constructive_linarith, by constructive_linarith⟩
 
 /-- **The fraction-curve setting of yield equal area of sum and sum of areas** (the move itself, for curves whose
-    heights are numbers, is `NumberCurveRules.yield_equal_area_of_sum_and_sum_of_areas`) (Brennan's move review, Dec 14, 2026: "Merge them").
+    heights are numbers, is `NumberCurveRules.yield_equal_area_of_sum_and_sum_of_areas`) (merged in the move review of Dec 14, 2026).
 
     Plain words: the area under f + g is the area under f plus the area under g.
 
@@ -82,7 +82,7 @@ theorem yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves {f g : α �
 
 /-- **The fraction-curve setting of yield equal area of scaled curve and scaled area** (the move itself, for curves
     whose heights are numbers, is `NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area`)
-    (Brennan's move review, Dec 14, 2026: "Merge all three").
+    (merged in the move review of Dec 14, 2026).
 
     Plain words: stretch a curve's height by c and its area stretches by c (and flips sign when c is negative).
 
@@ -99,7 +99,7 @@ theorem yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve {f : 
       scale_holds c (area_holds_leftSum hab hL hf n), by constructive_linarith, by constructive_linarith⟩
 
 /-- **The fraction-curve setting of yield area monotone in curve** (the move itself, for curves whose heights are
-    numbers, is `NumberCurveRules.yield_area_monotone_in_curve`) (Brennan's move review, Dec 14, 2026).
+    numbers, is `NumberCurveRules.yield_area_monotone_in_curve`) (merged in the move review of Dec 14, 2026).
 
     Plain words: a curve that is never above another has no more area under it.
 
@@ -465,7 +465,7 @@ theorem exists_grid_edge_near {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) (j : 
 
 /-- **The fraction-curve setting of yield equal area and sum of areas split at point** (the move itself, for curves
     whose heights are numbers, is `NumberCurveRules.yield_equal_area_and_sum_of_areas_split_at_point`)
-    (Brennan's move review, Dec 14, 2026).
+    (merged in the move review of Dec 14, 2026).
 
     Plain words: the area from a to c is the area from a to b plus the area from b to c, for any b in between.
     Picture: walk the graph to b and then on to c. Composing the two sets of layer aggregates makes one new rectangle, the rise up to b

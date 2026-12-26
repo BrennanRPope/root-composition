@@ -168,7 +168,7 @@ theorem le_of_le_at_ends_within_tails {L₁ L₂ : Bracket α} (a b : Nat → Br
     Formal: for outward areas A and any j, A.area j ≤ A.toInfinity + A.tail j and A.toInfinity ≤ A.area j +
     A.tail j. Known: ∫₀^X f is within ∫_X^∞ |f| of ∫₀^∞ f. Mathlib: `MeasureTheory.integral_Ioi_eq_integral_Ioc_add_Ioi`
     (for the split; the bound is then `norm_integral_le_integral_norm`).
-    Was: yield area within tail of area to infinity (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was: yield area within tail of area to infinity (renamed in the move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Was also the helper `area_near_toInfinity` here, the same statement (one proof per fact, Dec 17, 2026).
   -/
 theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardAreas α) (j : Nat) :
@@ -184,8 +184,8 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
     exact runMax_le A.cutLo n (fun i _ => by
       simp only [OutwardAreas.cutLo]; exact A.pair_cuts_never_cross _ _ j n)
 
-/-- **yield area to infinity equal by shrinking bound** (candidate; merges the tail-bound and shrinking-bound forms, Brennan's move
-    review, Dec 14, 2026: "Merge them"): if a number Y is within b j of the area out to the j-th end, and the tail and b j together get as small as you like, then the area out to infinity is Y.
+/-- **yield area to infinity equal by shrinking bound** (candidate; merges the tail-bound and shrinking-bound forms, in the move review of
+    Dec 14, 2026): if a number Y is within b j of the area out to the j-th end, and the tail and b j together get as small as you like, then the area out to infinity is Y.
     Interface: takes outward areas A, a number Y and bounds b : ℕ → ℚ with, for every ε > 0, some j where
     tail j + b j ≤ ε, and area j within b j of Y for every j; returns A.toInfinity ≈ Y.
     Plain words: The areas out to farther and farther ends close in on Y, so the whole area is Y. The gap to Y can be the tail itself (the tail-bound setting,
@@ -220,7 +220,7 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas α) (Y
     Plain words: When the area out to each end is close to Y, and the leftover past that end is what keeps them
     apart, the whole area out to infinity is exactly Y.
     Formal: for A : OutwardAreas and Y : Bracket, (∀ j, A.area j ≤ Y + A.tail j ∧ Y ≤ A.area j + A.tail j) →
-    A.toInfinity ≈ Y. Was: yield area to infinity equal by tail bound (merged, Brennan's move review, Dec 14, 2026). -/
+    A.toInfinity ≈ Y. Was: yield area to infinity equal by tail bound (merged in the move review of Dec 14, 2026). -/
 theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas α) (Y : Bracket α)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (A.tail j)) ∧ Y ≤ add (A.area j) (ofRat (A.tail j))) :
     A.toInfinity ≈ Y :=
