@@ -177,7 +177,7 @@ A core result since Dec 4. Picking from A, from B or from both counts (1+a)(1+b)
 
 ### 2.5 Fourier: waves turn the operation into a product (C109 · Lean; the integral form checked)
 
-The Fourier transform: waves turn the operation into a product, and its convolution into a product of transforms (a core result since Dec 3, because what is central to mathematics belongs in the core results). Derived from axiom 1 alone, through the lift: for any map φ that turns multiplying into multiplying, χ(a) = φ(1 + k·a) gives χ(a ∘ₖ b) = χ(a)·χ(b); against such a wave the transform of the operation's convolution is the product of the two transforms; sliding by a keeps the weighting da/(1 + k·a); and at k = 1 mod a prime the elements off the wall form one cycle (checked for 7 and 13). *Originally from* Fourier analysis on groups (Weil 1940) and the Mellin transform (Mellin 1896). In Lean for weighted points; the integral form, its reading as the Mellin transform on the log ruler and ordinary Fourier at k = 0 are checked numerically (core Lean has no integrals). Not included: reading the mod-p form as quantum amplitudes, which stays unproven (axioms 6 and 7, now core results 2.11 and 2.13 to 2.15). Lean: `FourierBridge.wave_op`, `transform_conv`, `transform_conv_wave`, `weight_kept`, `cycle_mod13`. Page: [7.2.11](../topics/7__pure-math/7_2_11__fourier-from-the-operation/README.md).
+The Fourier transform: waves turn the operation into a product, and its convolution into a product of transforms (a core result since Dec 3, because what is central to mathematics belongs in the core results). Derived from axiom 1 alone, through the lift: for any map φ that turns multiplying into multiplying, χ(a) = φ(1 + k·a) gives χ(a ∘ₖ b) = χ(a)·χ(b); against such a wave the transform of the operation's convolution is the product of the two transforms; sliding by a keeps the weighting da/(1 + k·a); and at k = 1 mod a prime the elements off the wall form one cycle (checked for 7 and 13). *Originally from* Fourier analysis on groups (Weil 1940) and the Mellin transform (Mellin 1896). In Lean for weighted points; the integral form, its reading as the Mellin transform on the log ruler and ordinary Fourier at k = 0 are checked numerically (core Lean has no integrals). Not included: reading the mod-p form as quantum amplitudes, which stays unproven (axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15). Lean: `FourierBridge.wave_op`, `transform_conv`, `transform_conv_wave`, `weight_kept`, `cycle_mod13`. Page: [7.2.11](../topics/7__pure-math/7_2_11__fourier-from-the-operation/README.md).
 
 ### 2.12 The undo: the operation run backwards (C145 · Lean; from axiom 1, nothing new assumed)
 
@@ -437,11 +437,11 @@ chain 3a to 3c (3c since Dec 19, 2026).
   trade with an outsider breaks it.** It was chosen to match entanglement: without it the axioms stop at Bell's 2 (C71,
   Lean), with it a pair reaches exactly 2√2 and sends nothing (C72). All three parts are now results. The no-sync part
   follows from the thread part, 3D space and one light cone (C95,
-  [3.3.3.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_1__no-sync-threads/README.md); flag narrowed Dec 2). The thread and one-cell parts follow from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, with the half-turn
+  [3.3.3.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_1__no-sync-threads/README.md); flag narrowed Dec 2). The thread and one-cell parts follow from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15, with the half-turn
   chances (C44) and readings that keep their entry: any meeting beyond local turns ties a pair's one record into a thread
   that local turns can't open or close, and such a reading settles the far end and sends nothing (C98,
   [3.3.3.2](../topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md), Lean for the algebra).
-  So entanglement no longer has a patch of its own: it stands on axioms 6 and 7, and their flag now carries it.
+  So entanglement no longer has a patch of its own: it stands on turns as multiplications and on how two cells combine.
 - **Axiom 5, the log reads its last x entries: folded into axiom 6, Dec 4, 2026**, by counting a frame's tick as one
   of axiom 6's turns. It is no longer an axiom
   of its own; the number stays empty and axioms 6 and 7 keep theirs. A frame's tick is one of axiom 6's turns, a multiplication by a value of a two-part plane, and such a turn
@@ -742,9 +742,9 @@ Sync of rates sees only differences, so it can't stretch space at first order; f
 - **The link turn (from local clocks, now an axiom) and the second coil (quaternion level)** (4.4.29.15 · Lean): `RopeFromLaw.link_covariant`, `ClockSync.relink_covariant`, `left_turn_shared`, `shared_turn_keeps_width`. Page: [4.4.29.15](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_15__rope-from-operation/README.md).
 - **Kept turn counts; the cheapest state with its counts can't decay** (4.4.29.14 · Lean): `KeptTurns.total_append`, `cheapest_cannot_decay`. Page: 4.4.29.14.
 
-### 2.9 Values are complex, and one complex dial is one time and three space directions (C82 · Lean, over the constructive reals and free of choice; C47 · checked; rests on core results 2.11 and 2.13 to 2.15, which were axioms 6 and 7 until Dec 18, 2026)
+### 2.9 Values are complex, and one complex dial is one time and three space directions (C82 · Lean, over the constructive reals and free of choice; C47 · checked; rests on turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026))
 
-Values are complex: axioms 1 to 3 with core results 2.11 and 2.13 to 2.15 (axioms 6 and 7 until Dec 18, 2026) rule out real, quaternion and octonion values (Dec 2). In Lean over the constructive reals, free of choice (Dec 20, 2026; with fraction parts since Dec 7): a quarter turn shared by every value makes the complex numbers the values' scalars, for any ring of values (`ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn`); octonions don't group, no constructive real squares to −1, two quaternion cells share no central quarter turn and two complex cells do (`WhyComplex.rungs_picked`); and two complex cells hide nothing from local reads, 16 of 16 (`WhyComplex.local_reads_see_every_joint_value`). Still argued on the page, not derived: that each cell has a quarter turn with J·J = −1 (the clock axioms' reading, 3.1.8) and that neighbouring cells' quarter turns agree exactly (axiom 3b read as exact agreement, section 5). The complex numbers themselves are built from the constructive reals, choice-free, on page 9.2.5.4.54. One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
+Values are complex: axioms 1 to 3 with turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 rule out real, quaternion and octonion values (Dec 2). C119 and 2.13 to 2.15 come in as the setting of the Lean statements and in the page's argument, not as imported theorems; the same holds for threads (C98) below. In Lean over the constructive reals, free of choice (Dec 20, 2026; with fraction parts since Dec 7): a quarter turn shared by every value makes the complex numbers the values' scalars, for any ring of values (`ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn`); octonions don't group, no constructive real squares to −1, two quaternion cells share no central quarter turn and two complex cells do (`WhyComplex.rungs_picked`); and two complex cells hide nothing from local reads, 16 of 16 (`WhyComplex.local_reads_see_every_joint_value`). Still argued on the page, not derived: that each cell has a quarter turn with J·J = −1 (the clock axioms' reading, 3.1.8) and that neighbouring cells' quarter turns agree exactly (axiom 3b read as exact agreement, section 5). The complex numbers themselves are built from the constructive reals, choice-free, on page 9.2.5.4.54. One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
 
 ### 2.10 Two cells combine as the tensor product (C120 · Lean, from axiom 2b and core results 2.13 to 2.15, which were axioms 7a to 7c until Dec 18, 2026, any number of cells; earlier routes C108, C111)
 
@@ -753,7 +753,7 @@ the side corners (2.15, step 2); that the pair block is the universal bilinear m
 
 A core result since Dec 3. For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, in Lean, for any number of cells since Dec 8 (`ManyCells.multi_is_mix`). Since the Dec 15 split those rules are axioms 2b and 7a to 7c, so the product is partly derived: it follows from axioms 2b and 7a to 7c, two of which (7b, 7c) are flagged readings; the older reading above is no longer needed. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_fraction_root2`).
 
-- **Entanglement from core results 2.11 and 2.13 to 2.15 (axioms 6 and 7 until Dec 18, 2026)** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2); the algebra is in Lean. The tensor product (from axiom 2b and core results 2.13 to 2.15, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
+- **Entanglement from turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026)** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2); the algebra is in Lean. The tensor product (from axiom 2b and core results 2.13 to 2.15, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
 ### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axiom 2b and ensemble additivity, read from axioms 1b and 3a)
 
@@ -799,7 +799,7 @@ reading, and on dial k the values along a step are evenly spaced only when k·g�
 (`dialMultiple_evenly_spaced_iff`); that this reading must be used is not yet a theorem. *Originally from* nonlinear
 updates signalling (Gisin 1990, Polchinski 1991) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993);
 ours the derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's
-tick as a turn (C121, section 1), complex values (2.9) and entanglement's threads (C98, under 2.10). Page:
+tick as a turn (C121, section 1). Page:
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
 
 ### 2.13 Records are values: a meeting is the operation (C146 · Lean; from axiom 1, with 2b picking the build)
@@ -1002,7 +1002,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   loose coil has one (λ = 1/4), so its pull is screened. *Might come from:* a separate, massless mode of the rope
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
-  1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with core results 2.11 and 2.13 to 2.15, which were axioms 6 and 7 until Dec 18, 2026 (C82).
+  1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026) (C82).
 - **The two named readings of section 1, where axioms 6, 7b and 7c stood: ensemble additivity (behind 2.11) and meetings are combined picks (behind 2.13 to 2.15)** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
   Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, replacing "values are complex"); rounds 6 and 7 below derived both from
@@ -1107,8 +1107,8 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   pending the maintainer's review. **What C80 leans on** (4.4.29.31, C81, Dec 2): of Lovelock's conditions, the axioms give a metric with one
   time direction, locality, and fairness to turning each frame (no shared clock forces loop turns; a plain sync sum
   fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex
-  values, derived (C82) from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 (which rest on the named readings of
-  section 1). Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
+  values, derived (C82) from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (which rest on the named reading that meetings are
+  combined picks, section 1). Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
   first order on every grid (`SlideFairGrid.curvature_of_slide_eq_curvature`), cannot hold exactly past first order on
   a fixed curved grid (Bahr and Dittrich 2009, kept), and holds for whole-region loop-turn totals as the grid refines
   (Cheeger, Müller and Schrader 1984, proved for positive signature; spacetime signature still unproven here). Lovelock also leaves a cosmological
@@ -1134,7 +1134,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   grid of 6.2.9.3.1, and whether it keeps the 1:2:3 ringing of 4.4.29.23 stable.
 - **Entanglement: derived from axioms 6 and 7** (added as flagged axiom 4, Dec 1; its no-sync part derived
   Dec 2, C95; the rest derived and axiom 4 retired the same day, C98). Entanglement now stands or falls with
-  axioms 6 and 7, now core results 2.11 and 2.13 to 2.15. Axiom 7 is the tensor product, which is where entanglement comes from in ordinary quantum
+  axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15. Axiom 7 is the tensor product, which is where entanglement comes from in ordinary quantum
   theory, so this sorts entanglement under axioms 6 and 7 rather than explaining it. Still open: deriving 6 and 7 themselves, and the assumption that a reading keeps its entry
   (motivated by the log erasing nothing, C25, but not proved from it) (3.3.3.2).
 - **What sets a mass?** Nothing in the axioms yet (4.4.29.34, C89). A lone charge's cost grows as π·ln(box) without

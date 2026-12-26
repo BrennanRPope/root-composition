@@ -24,7 +24,7 @@ the flat one (Lean). So axiom 7's flag stays, but the one reading
 it rests on can now be said in algebra, and the step from it to adding is proved, where round 4's step was cited
 representation theory checked only for 2 × 2 cells. **Lead: worth following.** It turns the last gap in the tensor
 product into an algebraic statement about how the joint is built, the same kind of statement ("only the operation's own
-moves") that axiom 6, now core result 2.11, already reduces to (C104).
+moves") that axiom 6, now turns as multiplications (C119), already reduces to (C104).
 
 ## The journey
 

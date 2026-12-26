@@ -3,7 +3,7 @@
   ============================================================================
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_2__threads-from-products/README.md and its checks.py.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base only.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base and the ring prover.
 
   Setting. Under axiom 7 a pair of cells has one joint record, a 2 × 2 table T (rows: A's two values, columns: B's).
   Two separate frames make an outer product, whose determinant is 0 (Entanglement.two_frames_det), so the
