@@ -71,7 +71,7 @@ So the identity is offered as a [shared piece](../../../../../docs/BOTH-SIDES.md
 
 ## 6. What this could become
 
-**The lead: let histories add up as a strand's arrows do, not as shares.** Shares alone give the sine and lose the length. The strand has the same shares and an across part, and holds the total. So the clock net's pull may be the *along* half of a tick whose *across* half was left out. To try: give each clock's hand an across part of its own, tick it as a strand does, and see what the pull on the hands is after many ticks, and what the across part would be for a clock. One guess is the clock's motion, since on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) motions and gaps carry a strand's arrow on a line.
+**The lead: let histories add up as a strand's arrows do, not as shares.** Shares alone give the sine and lose the length. The strand has the same shares and an across part, and holds the total. So the clock net's pull may be the *along* half of a tick whose *across* half was left out. To try: give each clock's hand an across part of its own, tick it as a strand does, and see what the pull on the hands is after many ticks, and what the across part would be for a clock. One guess is the clock's motion, since on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) motions and gaps carry a strand's arrow on a line. (Tried on [3.3.3.4.29](../3_3_3_4_29__clocks-with-an-across-part/README.md): the sine stays and nothing fades, but no clock keeps its length.)
 
 ## How it was found
 

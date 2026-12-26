@@ -28,7 +28,7 @@ variable [Entries Δ] [DecidableEq Δ]
 /-- **In a square table, columns at right angles and equally long make such rows too.** Plain words: as many columns as rows. If the columns all have squared length q and stand at right angles, so do the rows.
 
 *Shape:* add up the squares of all that the rows miss by. The total comes out as nought, whatever the number of rows, so none misses. -/
-theorem rows_of_columns {M : Tab Δ Δ} {q : Int} (columns : times (transpose M) M = scaled q still) : times M (transpose M) = scaled q still := by
+theorem columns_at_right_angles_make_rows_at_right_angles {M : Tab Δ Δ} {q : Int} (columns : times (transpose M) M = scaled q still) : times M (transpose M) = scaled q still := by
   let P : Tab Δ Δ := times M (transpose M)
   -- the diagonal's total is the same for both products, and the product with itself is q times itself
   have diagonal : (total fun a => P a a) = q * total fun _ : Δ => 1 := by
@@ -57,10 +57,10 @@ theorem rows_of_columns {M : Tab Δ Δ} {q : Int} (columns : times (transpose M)
   exact Int.sub_eq_zero.1 ((Int.mul_eq_zero.1 entry).elim id id)
 
 /-- What stands at right angles to every column of such a table is nought. -/
-theorem eq_zero_of_dot_columns_eq_zero {M : Tab Δ Δ} {q : Int} (some : q ≠ 0) (columns : times (transpose M) M = scaled q still) {v : Δ → Int} (angles : ∀ a, dot v (fun k => M k a) = 0) (part : Δ) : v part = 0 := by
+theorem eq_zero_of_dot_eq_zero_of_transpose_times {M : Tab Δ Δ} {q : Int} (some : q ≠ 0) (columns : times (transpose M) M = scaled q still) {v : Δ → Int} (angles : ∀ a, dot v (fun k => M k a) = 0) (part : Δ) : v part = 0 := by
   have grown : q * v part = 0 := by
     have h : (total fun k => times M (transpose M) part k * v k) = q * v part := by
-      rw [rows_of_columns columns, show (fun k => scaled q still part k * v k) = fun k => q * v k * unit part k from funext fun k => by
+      rw [columns_at_right_angles_make_rows_at_right_angles columns, show (fun k => scaled q still part k * v k) = fun k => q * v k * unit part k from funext fun k => by
         show q * still part k * v k = _
         by_cases e : k = part
         · rw [show (still part k : Int) = 1 from ite_eq_left e.symm, show (unit part k : Int) = 1 from ite_eq_left e]; constructive_ring
@@ -104,7 +104,7 @@ theorem cellsHeld_layInto {plane : ι → Bool → Δ} (two : ∀ i, plane i fal
   rw [total_congr each, total_add, total_unit (fun _ => w (i, false) * w (i, false)), total_unit (fun _ => w (i, true) * w (i, true))]; exact face i
 
 /-- Read only two parts of every cell, and the hands' result applies. -/
-theorem columns_in_planes {rest : Δ → Int} {share : Δ → ι × Δ → Int} (held : WritesOneLength fun w k => rest k + total fun x => share k x * w x) {plane : ι → Bool → Δ} (two : ∀ i, plane i false ≠ plane i true) :
+theorem dot_eq_zero_and_dot_eq_of_writesOneLength {rest : Δ → Int} {share : Δ → ι × Δ → Int} (held : WritesOneLength fun w k => rest k + total fun x => share k x * w x) {plane : ι → Bool → Δ} (two : ∀ i, plane i false ≠ plane i true) :
     (∀ x : ι × Bool, dot rest (fun k => share k (x.1, plane x.1 x.2)) = 0) ∧ (∀ x y : ι × Bool, x ≠ y → dot (fun k => share k (x.1, plane x.1 x.2)) (fun k => share k (y.1, plane y.1 y.2)) = 0) ∧
       ∀ i, dot (fun k => share k (i, plane i false)) (fun k => share k (i, plane i false)) = dot (fun k => share k (i, plane i true)) fun k => share k (i, plane i true) := by
   have same : ∀ w, (fun k => rest k + total fun x => share k x * layInto plane w x) = restAndShares rest (fun k x => share k (x.1, plane x.1 x.2)) w := fun w => funext fun k => congrArg (rest k + ·) (by
@@ -134,7 +134,7 @@ theorem one_cell_at_most_is_read_when_order_hidden_and_length_held {p r : Δ} (t
     by_cases e : c = p
     · exact two_parts (e.symm.trans (h.trans (ite_eq_left e)))
     · exact e (h.trans (ite_eq_right e))
-  have planes := fun plane two => columns_in_planes (plane := plane) (line ▸ held) two
+  have planes := fun plane two => dot_eq_zero_and_dot_eq_of_writesOneLength (plane := plane) (line ▸ held) two
   -- two parts of one cell
   have inside : ∀ c d, c ≠ d → dot (fun k => share k (i, c)) (fun k => share k (i, d)) = 0 ∧ dot (fun k => share k (i, c)) (fun k => share k (i, c)) = dot (fun k => share k (i, d)) fun k => share k (i, d) := fun c d e =>
     have h := planes (fun _ part => if part then d else c) fun _ => e
@@ -167,7 +167,7 @@ theorem one_cell_at_most_is_read_when_order_hidden_and_length_held {p r : Δ} (t
   · refine .inr fun w w' same => same_shares w w' fun (j, c) => ?_
     by_cases e : j = i
     · exact .inr (by rw [e]; exact same c)
-    · exact .inl fun part => eq_zero_of_dot_columns_eq_zero none columns (fun d => between j e d c) part
+    · exact .inl fun part => eq_zero_of_dot_eq_zero_of_transpose_times none columns (fun d => between j e d c) part
 
 end Room
 
@@ -189,24 +189,24 @@ theorem mul_pulls_sub_mul_pulls (s : Nat → K) (o : Nat → Row C) (f g : C →
 /-- **The sine is felt, tick after tick.** Plain words: give each of a hand's two parts across parts of its own, and tick each as a strand ticks, in any number of directions. How far the hand turns in a tick is counted by the area it sweeps: its value now against its value next. At every tick that area is what it was before, plus the strengths times how far each neighbour's hand stands to the side. For hands of one length that is the sine of each gap. (Every tick grows both parts by the whole, so the area by its square.)
 
 *Shape:* a planet's hand sweeps equal areas when nothing pulls sideways. Here each neighbour pulls sideways by the sine of its gap, and the swept area changes by just that. -/
-theorem turning_changes_by_sines_tick_after_tick (c : K) (s : Nat → K) (o : Nat → Row C) (n : Nat) (h : Space o n) (first second : Corner n → C → K) (p : Corner n) (j : C) :
+theorem turning_changes_by_sines_tick_after_tick (c : K) (s : Nat → K) (o : Nat → Row C) (n : Nat) (any_order : Space o n) (first second : Corner n → C → K) (p : Corner n) (j : C) :
     let next := tick c s o n
     next first p j * next (next second) p j - next second p j * next (next first) p j = whole c s n * whole c s n * (first p j * next second p j - second p j * next first p j) + sines s o n (next first p) (next second p) j := by
   intro next
-  rw [show next (next second) p j = _ from two_mirrors_tick c s o n h second p j, show next (next first) p j = _ from two_mirrors_tick c s o n h first p j, ← mul_pulls_sub_mul_pulls]
+  rw [show next (next second) p j = _ from two_mirrors_tick c s o n any_order second p j, show next (next first) p j = _ from two_mirrors_tick c s o n any_order first p j, ← mul_pulls_sub_mul_pulls]
   constructive_ring
 
 /-! ## 3. Arrows that add don't go on turning -/
 
 /-- Where all cells show the same, it makes no difference to a mirror whether it reads the next cell or its own. -/
-theorem mirror_eq_mirror_stay_of_cells_alike (c : K) (s : Nat → K) (o : Nat → Row C) : ∀ n (ψ : Corner n → C → K), (∀ p j k, ψ p j = ψ p k) → mirror c s o n ψ = mirror c s (stay C) n ψ
+theorem mirror_eq_mirror_stay (c : K) (s : Nat → K) (o : Nat → Row C) : ∀ n (ψ : Corner n → C → K), (∀ p j k, ψ p j = ψ p k) → mirror c s o n ψ = mirror c s (stay C) n ψ
   | 0, _, _ => rfl
   | n + 1, ψ, alike => funext fun (b, p) => funext fun j => by
     cases b
     · show mirror c s o n (fun q => ψ (false, q)) p j + s n * ψ (true, p) ((o n).back j) = mirror c s (stay C) n (fun q => ψ (false, q)) p j + s n * ψ (true, p) j
-      rw [mirror_eq_mirror_stay_of_cells_alike c s o n _ fun q => alike (false, q), alike (true, p) _ j]
+      rw [mirror_eq_mirror_stay c s o n _ fun q => alike (false, q), alike (true, p) _ j]
     · show s n * ψ (false, p) ((o n).next j) - mirror c s o n (fun q => ψ (true, q)) p j = s n * ψ (false, p) j - mirror c s (stay C) n (fun q => ψ (true, q)) p j
-      rw [mirror_eq_mirror_stay_of_cells_alike c s o n _ fun q => alike (true, q), alike (false, p) _ j]
+      rw [mirror_eq_mirror_stay c s o n _ fun q => alike (true, q), alike (false, p) _ j]
 
 /-- **With no gap a strand's hand stands still.** Plain words: let all cells show the same, whatever stands in their across parts. One tick of a strand, in any number of directions, then leaves every part as it was, but for the common growth. So an across part gives a hand no turn of its own. -/
 theorem tick_of_cells_alike_stands_still (c : K) (s : Nat → K) (o : Nat → Row C) (n : Nat) (ψ : Corner n → C → K) (alike : ∀ p j k, ψ p j = ψ p k) (p : Corner n) (j : C) : tick c s o n ψ p j = whole c s n * ψ p j := by
@@ -222,7 +222,7 @@ theorem tick_of_cells_alike_stands_still (c : K) (s : Nat → K) (o : Nat → Ro
       · show s n * ψ (false, p) j - mirror c s (stay C) n (fun q => ψ (true, q)) p j = s n * ψ (false, p) k - mirror c s (stay C) n (fun q => ψ (true, q)) p k
         rw [before _ (fun q => alike (true, q)) p j k, alike (false, p) j k]
   show mirror c s o n (mirror c s (stay C) n ψ) p j = _
-  rw [mirror_eq_mirror_stay_of_cells_alike c s o n _ (inside n ψ alike), mirror_twice c s (stay C) n still]
+  rw [mirror_eq_mirror_stay c s o n _ (inside n ψ alike), mirror_twice c s (stay C) n still]
 
 end Sine
 
