@@ -1,4 +1,4 @@
-"""3.3.3.4.32 figures. ms1: one strand more in a cell, and nobody can see it. ms2: motion over the count, if a crowd draws no more and if it doubles. ms3: what comes over between two uneven cells of the page before."""
+"""3.3.3.4.32 figures. ms1: one strand more in a cell, and nobody can see it. ms2: motion over the count, if a crowd draws no more and if it doubles. ms3: what comes over between two uneven cells of 3.3.3.4.30."""
 import os, sys, pathlib, runpy
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -52,6 +52,6 @@ save(fig, "ms2_motion_over_the_count.png")
 fig, ax = plt.subplots(figsize=(8, 6)); fig.subplots_adjust(left=.12, right=.96, top=.77, bottom=.14); u = np.linspace(0, 1, 300)
 ax.plot([0, 1], [1, 1], color=GREY, lw=2, ls=(0, (5, 4))); ax.plot(u, np.sqrt(1 - u ** 2), color=PALE, lw=7, solid_capstyle="round"); ax.plot(checks["uneven"], checks["drawn"], "o", color=BLUE, ms=11, clip_on=False, zorder=3)
 bare(ax); ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.1); ax.set_xticks([0, .5, 1]); ax.set_xticklabels(["even", "half", "all in one"], va="top"); ax.tick_params(axis="x", pad=12); ax.set_yticks([0, 1]); ax.set_yticklabels(["none", "as if\neven"])
-ax.text(.98, 1.03, "a clock whose crowd draws no more", ha="right", color=GREY, fontsize=14); ax.text(.1, .55, "200 strands of the\npage before: a\nquarter circle", color=BLUE, linespacing=1.3); ax.set_xlabel("how uneven the two cells are", color=GREY, fontsize=14)
+ax.text(.98, 1.03, "a clock whose crowd draws no more", ha="right", color=GREY, fontsize=14); ax.text(.1, .55, "200 strands of\n3.3.3.4.30: a\nquarter circle", color=BLUE, linespacing=1.3); ax.set_xlabel("how uneven the two cells are", color=GREY, fontsize=14)
 fig.text(.03, .93, "A slow clock can't tell the difference", fontsize=20); fig.text(.03, .845, "How much one and the same gap brings over. The more uneven the cells,\nthe faster the clock between them runs.", color=GREY, fontsize=14, va="center", linespacing=1.3)
 save(fig, "ms3_uneven_cells.png")

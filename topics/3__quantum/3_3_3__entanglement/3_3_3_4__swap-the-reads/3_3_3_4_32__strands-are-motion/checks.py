@@ -55,7 +55,7 @@ def turned_part(strands, uneven):
     share = .5 * (1 + uneven); return .5 * (come_over(strands, share, angle, go) - come_over(strands, share, -angle, go))
 uneven = [0, .1, .25, .5, .75, .9]; even_pull = turned_part(200, 0); drawn = [turned_part(200, u) / even_pull for u in uneven]
 one_more = {n: turned_part(2 * n + 1, 1 / (2 * n + 1)) / turned_part(2 * n, 0) - 1 for n in (10, 40, 160)}
-check("M4 the strands of the page before meet it only nearly", np.allclose(drawn, np.sqrt(1 - np.array(uneven) ** 2), atol=1e-6) and all(abs(v * 2 * n - 1) < .06 for n, v in one_more.items()), "200 strands in two cells at one and the same turn: with a tenth, a quarter, a half, three quarters or nine tenths of the unevenness there can be, what comes over is " + ", ".join(f"{d:.3f}" for d in drawn[1:]) + f" of what it is when they stand evenly, a quarter circle. One strand more in a cell of 10, 40 or 160 draws {one_more[10]:.4f}, {one_more[40]:.4f} or {one_more[160]:.4f} more")
+check("M4 the strands of 3.3.3.4.30 meet it only nearly", np.allclose(drawn, np.sqrt(1 - np.array(uneven) ** 2), atol=1e-6) and all(abs(v * 2 * n - 1) < .06 for n, v in one_more.items()), "200 strands in two cells at one and the same turn: with a tenth, a quarter, a half, three quarters or nine tenths of the unevenness there can be, what comes over is " + ", ".join(f"{d:.3f}" for d in drawn[1:]) + f" of what it is when they stand evenly, a quarter circle. One strand more in a cell of 10, 40 or 160 draws {one_more[10]:.4f}, {one_more[40]:.4f} or {one_more[160]:.4f} more")
 
 data = {"passes": sum(results.values()), "checks": results, "M4": {"uneven": uneven, "drawn": [round(d, 6) for d in drawn], "one_more": {n: round(v, 6) for n, v in one_more.items()}}}
 if __name__ == "__main__":
