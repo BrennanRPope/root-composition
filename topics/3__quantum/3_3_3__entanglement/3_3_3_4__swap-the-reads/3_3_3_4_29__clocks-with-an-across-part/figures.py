@@ -1,4 +1,4 @@
-"""3.3.3.4.29 figures. ax1: with no gap a clock goes on turning, an adding arrow goes straight, a strand's hand stands still. ax2: the lengths wander while the total stays. ax3: the turn changes by the sines, at every tick."""
+"""3.3.3.4.29 figures. ax1: with no gap a clock goes on turning, an adding arrow goes straight, a strand's hand stands still. ax2: the lengths wander while the total stays. ax3: the area a hand sweeps changes by the sideways pulls, at every tick."""
 import os, sys, pathlib, runpy
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -48,6 +48,6 @@ x, y = np.concatenate([a[::3, ::3].ravel() for a in checks["sines"][::25]]), np.
 fig, ax = plt.subplots(figsize=(8, 7.6)); fig.subplots_adjust(left=.06, right=.97, top=.8, bottom=.1); r = 1.05 * np.abs(x).max()
 ax.plot((-r, r), (-r, r), color=PALE, lw=2); ax.plot(x, y, "o", color=ORANGE, ms=8, mec="white", mew=.8); ax.axhline(0, color=PALE, lw=1); ax.axvline(0, color=PALE, lw=1)
 for side in ax.spines.values(): side.set_visible(False)
-ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("equal"); ax.set_xlabel("the neighbours' sideways pull, added up", color=GREY); ax.set_ylabel("how the turn changed", color=GREY)
-fig.text(.03, .94, "The turn changes by the sideways pull, every tick", fontsize=19); fig.text(.03, .865, "Nine cells of a grid, four neighbours each, at forty of a thousand ticks.\nFor hands of one length the sideways pull is the sine of the gap.", color=GREY, fontsize=15, va="center", linespacing=1.3)
+ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("equal"); ax.set_xlabel("the neighbours' sideways pull, added up", color=GREY); ax.set_ylabel("how the swept area changed", color=GREY)
+fig.text(.03, .94, "The swept area changes by the sideways pull", fontsize=19); fig.text(.03, .865, "Nine cells of a grid, four neighbours each, at forty of a thousand ticks.\nFor hands of one length the sideways pull is the sine of the gap.", color=GREY, fontsize=15, va="center", linespacing=1.3)
 save(fig, "ax3_the_sine_is_felt.png")

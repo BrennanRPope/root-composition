@@ -2,7 +2,7 @@
 
 # Can a clock keep its hand if it is given an across part?
 
-**What this is.** The clock net pulls by the sine of the gap. A hand that goes on straight and is pulled like that can't keep its length, if its tick hides its order from a far step that adds weighted pages ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)). A strand of quantum theory keeps what it loses in an across part. So this page gives each clock's hand an across part and ticks it as a strand. **No, it doesn't keep its hand.** The sine is felt at every tick, over long runs and with any number of directions. The total is held and doesn't fade. But no clock keeps its own length, and with no gap and no mass a hand stands still where a clock goes on turning. The reason is short: *a clock adds turns, a strand adds arrows.* All three answers are proved in Lean. Parent: [3.3.3.4](../README.md).
+**What this is.** The clock net pulls by the sine of the gap. A hand that goes on straight and is pulled like that can't keep its length, if its tick hides its order from a far step that adds weighted pages ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)). A strand of quantum theory keeps what it loses in an across part. So this page gives each clock's hand an across part and ticks it as a strand. **No, it doesn't keep its hand.** The sine is felt at every tick, over long runs and with any number of directions, though in the area a hand sweeps and not in the angle it turns. The total is held and doesn't fade. But no clock keeps its own length, and with no gap and no mass a hand stands still where a clock goes on turning. The reason is short: *a clock adds turns, a strand adds arrows.* All three answers are proved in Lean. Parent: [3.3.3.4](../README.md).
 
 ![Three rows. A clock's hand goes on round the circle. An arrow that adds, from the same two hands, goes off along a straight line and gets longer. The hand of a strand with no mass stands still](figures/ax1_who_goes_on_turning.png)
 
@@ -16,7 +16,7 @@
 
 | With no gap | What happens at the next tick | Its rate |
 |---|---|---|
-| A clock, a mark on a dial | it goes on by its last turn, with its hand whole (X8) | any rate, its own |
+| A clock, a mark on a dial | it goes on by its last turn, with its hand whole: that is what going on means for a mark | any rate, its own |
 | A strand's hand with no mass, whatever stands across | it stands still (`tick_of_cells_alike_stands_still`) | none |
 | A strand's hand with a mass, read as a turn inside the cell | it turns (X5) | one rate either way, the same for all |
 | An arrow that goes on straight from its last two places | it runs off along a line, and never gets past half a turn (X4) | it slows down |
@@ -52,7 +52,9 @@ Twelve hands in a ring, nothing across at first, 2000 ticks. Nothing fades, unli
 > **The sine is felt, tick after tick.** Count a hand's turn by the area it sweeps from now to next. For a strand's tick in any number of directions, that area is what it was a tick before, plus the strengths times how far each neighbour's hand stands to the side.
 > (`turning_changes_by_sines_tick_after_tick`)
 
-For hands of one length "how far to the side" is the sine of the gap. Since the lengths wander, the sine comes multiplied by both lengths. The clock net's own pull has the bare sine.
+For hands of one length "how far to the side" is the sine of the gap. Since the lengths wander, the sine comes multiplied by both lengths.
+
+**Area, not angle.** The clock net's own pull adds its strength times the bare sine to the *angle* its hand turns, and keeps the hand whole. Here the sine is in the *area*, which also grows when the hand gets longer. The two agree for hands of one length while the pull and the turn are small. Take a hand at rest, one neighbour a quarter turn ahead and a strength of one half. The area changes by one half, as it should, and the hand turns by 0.79 of a radian where the clock net's turns by 0.5 (X8).
 
 This is [3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)'s account of a straight pull. New here is that a strand's tick, across parts and all, keeps it at every tick.
 
@@ -105,9 +107,9 @@ The third question was asked last and turned out to be the one that matters. A s
 
 ## How the bars came out
 
-- **No.** Of the three things asked, one holds.
+- **No.** Of the three things asked, one holds, and that one for the area and not for the angle.
 - *The length:* no, by an argument for any finite number of parts. Held in its place: the total over all cells.
-- *The sine:* yes, at every tick, for any number of directions, multiplied by the two hands' lengths.
+- *The sine:* yes, at every tick, for any number of directions, in the area a hand sweeps and so multiplied by the two hands' lengths. As the angle that the clock net turns, only for small pulls and turns.
 - *Turning:* no, by an argument. A strand's hand stands still, and remembering the hand before doesn't help.
 - *The first way to miss happened:* it is a quantum tick under another name.
 - What was said beforehand held on all three counts.
@@ -129,6 +131,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_29__ClocksWithAnAcrossP
 - For turning: the same hidden order. The step reads the hand before and now and any finite number of neighbours that show the same hand now. A clock's hand is drawn as an arrow, and its marks are whole-number arrows, so four rates are used.
 - For the sine and for standing still: the numbers may be of any kind that adds and multiplies in any order. Every tick grows all parts by one number. The steps along the directions can be taken in any order, as on a grid; standing still doesn't need that.
 - The strand of these results has no mass. The one with a mass (X5) is a trial with all cells alike, where the mass is read as a turn inside the cell.
+- In Lean the sine is a sideways part, and no angle is used.
 - Checked and not proved: X1, X4, X5, X8.
 
 ## Known vs new

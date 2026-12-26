@@ -52,10 +52,16 @@ rate = .2; straight = [np.exp(-1j * rate), 1 + 0j]
 for _ in range(50): straight.append(2 * straight[-1] - straight[-2])
 check("X4 going on straight isn't turning", abs(straight[-1]) > 10 and max(np.angle(straight)) < TURN / 4, f"a hand that moved {rate} of a radian: after 50 more ticks a clock has turned {50 * rate:.1f} radians, and the arrow that goes on straight {np.angle(straight[-1]):.2f}, and is {abs(straight[-1]):.1f} times as long")
 
-# X5: a mass turns every strand by one rate. All cells alike, so only the turn inside the cell is left: hand and across part turned into each other by the mass
-mass = .3; inside = np.array([[np.cos(mass), -np.sin(mass)], [np.sin(mass), np.cos(mass)]]); found = np.sort(np.angle(np.linalg.eigvals(inside)))
-hand = np.array([1, 1j]); turned = np.linalg.matrix_power(inside, 7) @ hand
-check("X5 a mass gives one rate, the same for all", np.allclose(found, [-mass, mass]) and np.allclose(np.abs(turned), 1), f"with no gap a hand can turn steadily at {mass} of a radian a tick, either way, and at no other rate")
+# X5: a mass gives one rate. The same tick on a ring, and at each tick a hand and its across part are turned into each other by a fixed angle, the mass
+mass = .3
+def heavy(parts): a, b = tick(np.sqrt(.9), [np.sqrt(.1)], parts); return [np.cos(mass) * a - np.sin(mass) * b, np.sin(mass) * a + np.cos(mass) * b]
+def misses(start_parts, rate):
+    run = [start_parts]
+    for _ in range(60): run.append(heavy(run[-1]))
+    z = [p[0] for p in run]; return max(np.abs(c - 2 * np.cos(rate) * b + a).max() for a, b, c in zip(z, z[1:], z[2:]))
+starts = [[np.full(12, z) for z in rng.normal(size=2) + 1j * rng.normal(size=2)] for _ in range(20)]
+check("X5 a mass gives one rate, the same for all", all(misses(p, mass) < 1e-9 for p in starts) and all(misses(p, r) > .01 for p in starts for r in (0, .2, .4, 1)) and misses(ring[0], mass) > 1e-4,
+      f"a ring with no gaps, twenty starts of hand and across part, 60 ticks: every hand is made of turns at {mass} of a radian a tick, one way and the other, and of no other rate. With gaps it isn't")
 
 # X6: every rate at once. Hands at N evenly spaced rates, all from one hand: their sum is N, then nought for N - 1 ticks, then N again
 ranks = {}
@@ -70,12 +76,13 @@ a, b, c, d = 1, 2, 2, 4; M = np.array([[a, -b, -c, -d], [b, a, -d, c], [c, d, a,
 at_right_angles = [v for v in itertools.product(range(-4, 5), repeat=4) if not (np.array(v) @ M).any()]
 check("X7 four parts leave no room either", (M.T @ M == 25 * np.eye(4)).all() and (M @ M.T == 25 * np.eye(4)).all() and at_right_angles == [(0, 0, 0, 0)], "a table of four parts, columns 5 long and at right angles: the rows are too, and of 6561 small arrows only nought stands at right angles to every column")
 
-# X8: a clock is a mark on a dial. With no gap it goes on at every rate
-D = 360; ok = True
-for rate in range(D):
-    before, now = -rate % D, 0
-    for n in range(1, 30): before, now = now, (2 * now - before) % D; ok &= now == rate * n % D
-check("X8 a clock goes on at every rate", ok, "a dial of 360 marks, all 360 rates, 29 ticks: twice now less before, counted in marks, goes on turning. The hand is always whole")
+# X8: area, not angle. The sine changes the area a hand sweeps. The clock net's pull changes the angle, and keeps the hand whole
+def one_tick(gap, strength, turned_before):
+    before, now, beside = np.exp(-1j * turned_before), np.complex128(1), np.exp(1j * gap); then = 2 * now - before + strength * (beside - now)
+    return side(now, then) - side(before, now), np.angle(then) - turned_before, strength * np.sin(gap)
+small, large = one_tick(.1, .01, 0), one_tick(TURN / 4, .5, 0)
+check("X8 the sine is in the area, not in the angle", all(abs(area - sine) < 1e-12 for area, _, sine in (small, large)) and abs(small[1] - small[2]) < 1e-5 and abs(large[1] - large[2]) > .2,
+      f"a hand at rest, one neighbour a quarter turn ahead, strength one half: the swept area changes by the strength times the sine, {large[0]:.2f}, and the hand turns by {large[1]:.2f} of a radian, where the clock net's turns by {large[2]:.2f}. With a small gap and a small strength the two agree")
 
 data = {"passes": sum(results.values()), "checks": results, "X1 lengths": [float(f"{x:.4f}") for x in (lengths.min(), lengths.max(), both.min(), both.max())]}
 if __name__ == "__main__":

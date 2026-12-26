@@ -2,8 +2,8 @@ PASS  X1 the total is held and no clock's length is: ring of 12, 2000 ticks: the
 PASS  X2 the sine is felt at every tick: 8 by 8 cells, four neighbours each, 1000 ticks: the largest miss is 8e-16, while the hands' lengths run from 0.18 to 1.88
 PASS  X3 with no gap a strand's hand stands still: all cells alike, anything across, 50 ticks in two directions: every part is where it was
 PASS  X4 going on straight isn't turning: a hand that moved 0.2 of a radian: after 50 more ticks a clock has turned 10.0 radians, and the arrow that goes on straight 1.37, and is 10.1 times as long
-PASS  X5 a mass gives one rate, the same for all: with no gap a hand can turn steadily at 0.3 of a radian a tick, either way, and at no other rate
+PASS  X5 a mass gives one rate, the same for all: a ring with no gaps, twenty starts of hand and across part, 60 ticks: every hand is made of turns at 0.3 of a radian a tick, one way and the other, and of no other rate. With gaps it isn't
 PASS  X6 all rates at once make a pulse: hands at 4, 8 or 12 evenly spaced rates add up to a pulse every 4, 8 or 12 ticks, and an adding step needs 4, 8 or 12 numbers in the cell to write it
 PASS  X7 four parts leave no room either: a table of four parts, columns 5 long and at right angles: the rows are too, and of 6561 small arrows only nought stands at right angles to every column
-PASS  X8 a clock goes on at every rate: a dial of 360 marks, all 360 rates, 29 ticks: twice now less before, counted in marks, goes on turning. The hand is always whole
+PASS  X8 the sine is in the area, not in the angle: a hand at rest, one neighbour a quarter turn ahead, strength one half: the swept area changes by the strength times the sine, 0.50, and the hand turns by 0.79 of a radian, where the clock net's turns by 0.50. With a small gap and a small strength the two agree
 8 of 8 pass
