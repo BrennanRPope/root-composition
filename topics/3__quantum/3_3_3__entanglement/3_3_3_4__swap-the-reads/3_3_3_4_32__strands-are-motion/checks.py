@@ -1,4 +1,4 @@
-"""3.3.3.4.32: are strands a clock's motion? M1 to M3 are exact, in whole numbers; the strands of M4 are floats."""
+"""3.3.3.4.32: are strands a clock's motion? M1 to M3 are exact, in whole numbers; M4 and M5 are floats."""
 import itertools, json, os
 from math import lgamma
 import numpy as np
@@ -56,6 +56,22 @@ def turned_part(strands, uneven):
 uneven = [0, .1, .25, .5, .75, .9]; even_pull = turned_part(200, 0); drawn = [turned_part(200, u) / even_pull for u in uneven]
 one_more = {n: turned_part(2 * n + 1, 1 / (2 * n + 1)) / turned_part(2 * n, 0) - 1 for n in (10, 40, 160)}
 check("M4 the strands of 3.3.3.4.30 meet it only nearly", np.allclose(drawn, np.sqrt(1 - np.array(uneven) ** 2), atol=1e-6) and all(abs(v * 2 * n - 1) < .06 for n, v in one_more.items()), "200 strands in two cells at one and the same turn: with a tenth, a quarter, a half, three quarters or nine tenths of the unevenness there can be, what comes over is " + ", ".join(f"{d:.3f}" for d in drawn[1:]) + f" of what it is when they stand evenly, a quarter circle. One strand more in a cell of 10, 40 or 160 draws {one_more[10]:.4f}, {one_more[40]:.4f} or {one_more[160]:.4f} more")
+
+# M5: axiom 3c on the turn for two. Turned the other way round, two crowds move apart; a straight pull has a floor between nought and four
+def gap_of_crowds(strands, strength, rate, angle, ticks):
+    """Two even cells of 3.3.3.4.30: the gap between their average hands. A strength below nought turns each two strands the other way."""
+    n = np.arange(strands + 1); hop = np.sqrt(n[1:] * (strands - n[:-1])); values, vectors = np.linalg.eigh(np.diag(hop, 1) + np.diag(hop, -1)); step = (vectors * np.exp(.5j * np.arcsin(abs(strength) / (2 * rate)) * values)) @ vectors.T
+    turn = np.exp(-1j * np.sign(strength) * rate / strands * (n * (n - 1) + (strands - n) * (strands - n - 1))); record, seen = start(strands, .5, angle), []
+    for _ in range(ticks + 1): seen.append(np.angle((record[:-1].conj() * hop * record[1:]).sum())); record = turn * (step @ record)
+    return np.array(seen)
+def straight_pull(strength, ticks=60):
+    """The gap on a clock pulled straight: how far it gets, and the least of what is kept."""
+    before = now = .1; most = least = 0
+    for _ in range(ticks): before, now = now, 2 * now - before - strength * now; most = max(most, abs(now)); least = min(least, before ** 2 + now ** 2 - (2 - strength) * before * now)
+    return most, least
+together, other_way, half_turn = gap_of_crowds(800, .04, .7, .1, 40), gap_of_crowds(800, -.04, .7, .1, 40), gap_of_crowds(800, -.04, .7, np.pi - .1, 40)
+line = {s: straight_pull(s) for s in (-.04, .04, 2, 3.9, 4.1)}
+check("M5 a floor picks the side, near no gap", np.abs(together).max() < .11 and np.abs(other_way).max() > 2 and (np.pi - np.abs(half_turn)).max() < .15 and all((line[s][0] < 1) == (0 <= s <= 4) and (line[s][1] > -1e-12) == (0 <= s <= 4) for s in line), f"800 strands in two cells, a tenth of a radian apart, strength 0.04, 40 ticks: turned one way the gap stays within {np.abs(together).max():.2f}, turned the other way it gets to {np.abs(other_way).max():.2f}, and there half a turn apart is where it stays, within {(np.pi - np.abs(half_turn)).max():.2f}. A straight pull of strength 0.04, 2 or 3.9 keeps a gap small and has a floor; at -0.04 and 4.1 the gap runs away and there is none")
 
 data = {"passes": sum(results.values()), "checks": results, "M4": {"uneven": uneven, "drawn": [round(d, 6) for d in drawn], "one_more": {n: round(v, 6) for n, v in one_more.items()}}}
 if __name__ == "__main__":

@@ -12,8 +12,9 @@
   3. `strands_are_motion_when_strands_are_kept`: then, if some gaps bring one strand to an empty cell and the pull isn't always nought (axiom 3b), the candidate sentence "strands are motion" follows. In between stands an equivalence, `strands_are_motion_if_and_only_if_crowd_draws_no_more`.
   4. `pulls_cancel_round_ring_when_strands_are_kept`: for the clocks, what one gains in motion its neighbours lose.
   5. `clock_made_of_strands_that_are_not_motion`: a clock that meets all of this but that its strands are kept, and the sentence fails for it. Its crowd doubles. In general, if a crowd draws k more for each that stands there, the motion counts the steps of dial k that built the crowd (`motion_counts_steps_when_more_come_to_a_crowd`).
+  6. `some_two_strands_get_a_turn_when_pull_is_not_always_nought`: that the pull isn't always nought gives, by itself, a turn for some two strands.
 
-  Not used: the clock net's rule or its sine, core result 2.11's straight pull, a hidden order, or a turn for each two strands.
+  Of the pull this uses only that it isn't always nought. Not used: the clock net's rule or its sine, core result 2.11's straight pull, a hidden order, or a turn for each two strands.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoStrands
 
@@ -64,6 +65,25 @@ theorem motion_gained_is_same_for_any_count {D : StepCoords X} {step : X → X �
   have went : moved D (D.ofSteps (D.toSteps now - motion count)) now = motion count := by show D.toSteps now - D.toSteps (D.ofSteps _) = _; rw [D.to_of]; constructive_ring
   rw [← made count _ now left right enough went, reads, reads]
   simp only [moved, tick, D.to_op, StepCoords.undo, D.to_of]; constructive_ring
+
+/-- **A pull gives a turn for two.** Plain words: take a clock made of strands, with its own zero and motion. If its pull isn't always nought (axiom 3b), its motion changes at some tick. Its motion goes by the count, so it goes at two rates, and then some two strands in the cell get a turn that they don't have alone. It isn't said that each two get the same one.
+
+*Shape:* a curve of the motion that is flat everywhere has nowhere to go up. -/
+theorem some_two_strands_get_a_turn_when_pull_is_not_always_nought {D : StepCoords X} {step : X → X → X → X → X} (keeps : KeepsZeroAndMotion D step) {marks : Nat → Int} {after : Nat → X → X → X → Nat} {needed : X → X → X → Nat} (made : MadeOfStrands D step (rateAt marks) after needed)
+    {still beside other : X} (pulled : step still still beside other ≠ still) : ∃ strands, turnForTwo marks strands ≠ 0 := by
+  have gained := motion_gained_is_same_for_any_count keeps made (Nat.le_refl (needed still beside other))
+  let count := needed still beside other
+  if first : rateAt marks count = rateAt marks 0 then
+    if second : rateAt marks (after count still beside other) = rateAt marks 0 then
+      refine absurd (D.ext ?_) pulled
+      change _ = rateAt marks count + (D.toSteps _ - D.toSteps still) at gained
+      rw [second, first] at gained; constructive_linarith
+    else
+      have ⟨strands, _, turned⟩ := clock_with_two_rates_has_a_turn_for_two second
+      exact ⟨strands, turned⟩
+  else
+    have ⟨strands, _, turned⟩ := clock_with_two_rates_has_a_turn_for_two first
+    exact ⟨strands, turned⟩
 
 /-- **Strands are motion exactly when a crowd draws no more.** Plain words: take a clock made of strands, with its own zero and motion. Say that some gaps bring one strand to an empty cell, and that the clock's pull isn't always nought. How the motion goes by the count is left open. Then strands are its motion exactly when the same gaps bring as many strands over whoever stands by. So a sentence about a clock's motion comes down to one about strands moving over.
 

@@ -34,7 +34,7 @@ width.
 
 ## What is still open
 
-- **π is the first zero of cos.** That cos has no zero between 0 and π/2 is not proved here (page 9.2.5.4.12).
+- **π/2 is the first zero of cos.** That cos has no zero between 0 and π/2 is not proved here (page 9.2.5.4.12).
 - **exp of a complex number.** e^(iX) is reached through cos X and sin X; exp of a general point x + iy, and
   e^(a + b) = e^a e^b for points, are not built.
 

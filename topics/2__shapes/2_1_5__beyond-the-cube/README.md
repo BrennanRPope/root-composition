@@ -4,10 +4,10 @@
 
 > **Names:** some words or symbols on this page (rung, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 26, 2026. The question: "is it possible that different shapes other than the hypercube
-could help bridge some of the gaps that we're looking at?" He said yes to looking into it.
+Nov 26, 2026. The question: could shapes other than the hypercube
+help bridge some of the gaps?
 Checks: `checks.py` → `checks_output.txt`, **30 of 30 pass** (numpy, scipy, sympy, mpmath). Pictures: `figures.py` →
-`figures/`. Data for the 3D associahedron: `assoc6.json`. Second pass (section 3b, random geodesics, the maintainer's approval on
+`figures/`. Data for the 3D associahedron: `assoc6.json`. Second pass (section 3b, random geodesics,
 Nov 26): `checks2.py` → `checks2_output.txt`, **10 of 10 pass**, pictures from `figures2.py` (figs 9 to 13). DRAFT: everything is known work unless marked **ours**, and
 the "ours" items are readings and small derivations, not theorems.
 
@@ -111,7 +111,7 @@ stays at or under 1, {x ∘ₖ y ≤ 1}.
 **What it is.** The associahedron is the shape whose corners are the ways to cut a polygon into triangles. The cluster
 pass found that coupling three directions bends the cube into it. Arkani-Hamed, Bai, He and Yan (ABHY, arXiv 1711.09102,
 Nov 2017) put it inside the space of particle momenta: its canonical form is the tree-level amplitude of φ³ theory.
-(Verified: the voice assistant's dates are right; the amplituhedron is Arkani-Hamed and Trnka, arXiv 1312.2007, Dec 2013.)
+(Verified: the dates are right; the amplituhedron is Arkani-Hamed and Trnka, arXiv 1312.2007, Dec 2013.)
 
 ![Left: the ABHY pentagon in the (X₁₃, X₁₄) plane with its five edges labeled X₁₃ = 0 to X₃₅ = 0. Right: a pentagon with chord 13 in blue and the crossing chords 24 and 25 dashed orange, and the equation u₁₃ = p₂₄ ∘₋₁ p₂₅](figures/fig4-pentagon-union.png)
 

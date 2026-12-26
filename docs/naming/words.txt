@@ -37,6 +37,7 @@ alone
 along
 alpha
 alternating
+always
 among
 amount
 amplitude
@@ -813,6 +814,7 @@ normals
 north
 not
 nothing
+nought
 now
 nowhere
 null

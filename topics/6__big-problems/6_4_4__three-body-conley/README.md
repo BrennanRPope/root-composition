@@ -240,7 +240,7 @@ d-signs and so loses them in four dimensions. No new dial: k = 0 throughout and 
 
 ## 8. Follow-up: the index pair by pair (Conley–Zehnder iteration)
 
-*Added Nov 27, after the first draft, on the go-ahead to follow the lead named above.*
+*Added Nov 27, after the first draft, following the lead named above.*
 
 **Answer: yes, the per-pair index tells every stable orbit from every unstable one, on all 692 catalog orbits. It
 does so because it is built from the same unit-circle multipliers as the Floquet class: this is the known
@@ -321,7 +321,7 @@ question is tested in section 9: it does not.
 
 ## 9. Follow-up: does the word count the mean index?
 
-*Added Nov 29, on the go-ahead to test the question section 8 ends with.*
+*Added Nov 29, to test the question section 8 ends with.*
 
 **Answer: no, not closely enough to matter. Each orbit's mean index grows by about 1.13 per letter of its word, but
 the word's runs predict it only to about 4% on held-out orbits (a typical miss of 3.4), 15 times looser than they

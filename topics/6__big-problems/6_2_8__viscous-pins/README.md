@@ -7,13 +7,11 @@
 
 **open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-right after [6.2.7](../6_2_7__vortex-pins/README.md): "using the trick of
-putting polar coordinates on the vortices can we use that same trick to look at navier stokes". Later on the same call
-he widened it: "having a new polar coordinate on each vortex means that we need a way to have a life cycle of a
-coordinate system. Because anytime a vortex gets created, it needs a new coordinate system. And each time a vortex goes
-away, that coordinate system goes away", one environment "but it can have a variable number of coordinate systems".
-And: "We could use something from quantum mechanics a wick rotation ... this might be the reverse case. I'm trying to
-figure out how to model 3D flows from something in quantum."
+This follows [6.2.7](../6_2_7__vortex-pins/README.md). The question: can the same trick, polar
+coordinates on each vortex, be used on Navier–Stokes? If each vortex has its own coordinates, then a coordinate system
+needs a life cycle: a new vortex brings a new one, and when a vortex goes away its coordinates go with it. So there is
+one environment with a variable number of coordinate systems. A second idea is a Wick rotation run the other way, to
+model 3D flows from something in quantum mechanics.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **30 of 30 pass** in about 2.5 s
 (numpy; every check under a second). Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json) and
@@ -86,7 +84,7 @@ stripped. The operation composes only the turn part. Past affine, nothing compos
    profile, not the shape (3% with the measured profile, 11% with a Gaussian). A weak vortex being stripped needs high
    modes, up to m = 8 (filaments). These steps cost hundreds of numbers per vortex, so they measure how much shape
    there is, not a compact chart.
-3. **The encounters Brennan listed.** Same spin squashes each vortex along the line between them, opposite spin across
+3. **The encounters.** Same spin squashes each vortex along the line between them, opposite spin across
    it (figures 8, 9). Unequal pairs squash the weak one far more (axis ratio up to 4.7 at 2 : 1). Dipoles and far pairs
    stay mildly oval and one oval each is enough for them.
 4. **Each oval read off its neighbours.** The steady elliptical patch in the neighbour's strain (Moore–Saffman, Kida)
@@ -201,7 +199,7 @@ spin field, faint ones included: maxima + minima − saddles stays exactly 0.*
 - **The chart count is not fixed** (D4): six charts fall to three by t = 10. Opposite pairs fly off as dipoles, two
   same-spin vortices merge, and the weakest is stripped into a filament and dies.
 
-This is the point Brennan made on the call: one environment, a varying number of coordinate systems.
+The point is one environment, a varying number of coordinate systems.
 
 ## 6. A life cycle for charts: four events
 
@@ -310,14 +308,13 @@ flow with a two-component ψ; and a hydrodynamic Schrödinger equation adds visc
 the same idea those papers chase. This page says where the gap is: the partial Wick angle that keeps vortices loses
 real-valued spin, and the one that gets viscosity loses vortices.
 
-## 10. Round 2: Brennan asks how vortices deform each other
+## 10. Round 2: how vortices deform each other
 
-After round 1, the maintainer said he wouldn't assume vortices stay round: "It's more the question of it's being able to
-understand how they deform each other", like per-object collision physics in a 3D game. He added that they "would
-squash each other in different ways depending on which direction that they ran into each other ... from orthogonal to
-almost parallel ... spinning in different directions", and that it "might be pinching it" too, not only turning into an
-oval: "all of these are transformations that I can understand could be programmed into a graphics model, so it seems
-like we could also be able to figure out the math behind it."
+Vortices don't have to stay round. The question for round 2 is how they deform each other, like per-object collision
+physics in a 3D game. They should squash each other in different ways depending on the direction they meet from, from
+orthogonal to almost parallel, and on which way each one spins, and the squash may pinch and not only turn a vortex into
+an oval. All of these are transformations a graphics model could be programmed with, so the mathematics behind them
+should be within reach.
 
 So this round gives each vortex a chart that can stretch and shear, not only turn, and climbs a ladder of deformations
 past that. Six 2D encounters (the same solver as round 1, N = 128, ν = 5 × 10⁻⁴, cores 0.15, vortex 1 of spin 1):

@@ -78,5 +78,4 @@ Build line for build.sh, after ZoomDial: `FusedAlgebra/Topics/Lean_9_4_1__Conven
 
 ## What this does not change
 
-No definition, theorem name or VERSION changes are made here. These are recommendations; adopting them is Brennan's
-call, and once adopted they are what 1.0 freezes.
+No definition, theorem name or VERSION changes are made here. These are recommendations; adopting them is the maintainer's call, and once adopted they are what 1.0 freezes.

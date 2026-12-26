@@ -2,7 +2,7 @@
 
 **Tree [3.3.3.1-O](../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3 entanglement](../README.md) · also at 4.4 (the time study)
 
-> Brennan, Dec 2, 2026, answering "Should I try to derive axiom 4's no-sync rule from space staying 3D? If it works, the rule could lose its flag.": "Look for it". Background: on the other-nets page ([4.4.29.34.2.1](../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_34__masses/4_4_29_34_2__how-hot/4_4_29_34_2_1__other-nets/README.md), C93) brain-like long links that sync made the clock net a small world, not 3D, while long links read as axiom-4 threads kept it 3D.
+> **Question (Dec 2, 2026).** Can axiom 4's no-sync rule be derived from space staying 3D? If it can, the rule could lose its flag. Background: on the other-nets page ([4.4.29.34.2.1](../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_34__masses/4_4_29_34_2__how-hot/4_4_29_34_2_1__other-nets/README.md), C93) brain-like long links that sync made the clock net a small world, not 3D, while long links read as axiom-4 threads kept it 3D.
 
 **Result. Axiom 4's no-sync part is not a free choice once its threads exist. Two rule-it-out tests both fail for syncing threads. A small share of syncing long links ends 3D at large scales, however small the share: rarer links only push the break further out, and at any real density of threads it comes within metres. And one syncing long link of any strength moves a far clock long before the light cone gets there, by an amount that shrinks with the strength but never reaches zero. So threads that outlive their meeting must carry exactly no sync, which is what axiom 4 says. The rest of axiom 4 (that meetings leave threads, and that reading one end settles both) is still a patch.**
 
@@ -21,7 +21,7 @@
 ## What it means
 
 - **Derived, on conditions:** axiom 4's part (b), no trade or sync along a thread, follows from part (a) plus two things the theory already has: space 3D at large scales (observed) and one light cone (C47, through the axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15, via C82). So part (b) need not be assumed separately.
-- **Still a patch:** part (a), that meetings leave threads at all, and part (c), that reading one end settles both. These are what make entanglement work (C72), and they are chosen to match it. The flag on axiom 4 should stay on for them. *Later (Dec 2, 19:19 UTC onward):* both follow from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 ([3.3.3.2](../3_3_3_2__threads-from-products/README.md), C98).
+- **Still a patch:** part (a), that meetings leave threads at all, and part (c), that reading one end settles both. These are what make entanglement work (C72), and they are chosen to match it. The flag on axiom 4 should stay on for them. *Later (from Dec 2):* both follow from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 ([3.3.3.2](../3_3_3_2__threads-from-products/README.md), C98).
 - **Not new as physics:** a link that carries nothing is exactly what no-signalling demands, and C73 already showed the light-cone half. What this page adds is the second, independent reason (3D space), and the step that the two together leave no room for partial sync.
 - **A proposal, not a change:** narrow axiom 4's flag so that only parts (a) and (c) are unproven. That waits for the maintainer's approval; this page changes no axiom and no core result.
 
@@ -31,7 +31,7 @@ Nothing is fitted and no measurement is compared. The cosmic average of one part
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48 (axiom 4 as written there). A thread that syncs is modelled as an ordinary link of strength ε between its two ends; "sync" is the clocks' small-turn wave, θ'' = −Lθ with L the net's Laplacian, run with time step 0.02.
+- The axioms as on docs/AXIOMS.md at Dec 2, 2026, before axiom 4 was retired (axiom 4 as written there). A thread that syncs is modelled as an ordinary link of strength ε between its two ends; "sync" is the clocks' small-turn wave, θ'' = −Lθ with L the net's Laplacian, run with time step 0.02.
 - The nets are random 3D nets (points uniform in a periodic box, each joined to its neighbours within a radius set for 12 on average, largest connected piece kept). Long links join uniformly random pairs. Real thread lengths would be set by how far ends drift before an outside trade; the 3D step (R1) holds for any length spread falling slower than length⁻⁶ (long-range percolation, Benjamini and Berger 2001, Biskup 2004), and fails for spreads that fall faster. The light-cone step (R2) holds for any thread longer than the distance light covers in the time considered.
 - Mean distance from 24 starting clocks per net, one net per size; light-cone arrival read as the first time a clock's turn passes 10⁻⁶ (a threshold, so the arrival curve bends a little; the signal through the long link is proportional to ε at every time checked).
 - Step 4's density is a rough illustration, not a measurement.

@@ -103,9 +103,9 @@ sharp = np.zeros(41); sharp[20] = 1; hop = np.sqrt((np.arange(40) + 1) * (40 - n
 check("S8 a sharp count has no direction", abs((sharp[:-1] * sharp[1:] * hop).sum()) == 0 and abs(many_run(40, .02, 1, 0, 1.)[0][0, 1] - 1) < 1e-9, "with exactly 20 of 40 strands in each cell the average hand between the cells is nought; it takes many counts side by side to point one way")
 
 # S9: at a fixed number of strands, a full cell that turns faster makes the average hand lose the clock net sooner
-def off_by(strands, rate): run, _ = many_run(strands, .02, rate, 60, 1.); return float(np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))).max())
-faster = {rate: follow[800][1] if rate == 1 else off_by(800, rate) for rate in (1, 3, 10)}; fewer = off_by(200, 10)
-check("S9 a faster full cell needs more strands", faster[1] < faster[3] < faster[10] < fewer, "800 strands, 60 ticks: when a full cell turns by 1, 3 or 10 radians a tick the average hand is off the clock net by " + ", ".join(f"{x:.2f}" for x in faster.values()) + f" of a radian. At ten, 200 strands are off by {fewer:.2f}")
+def off_by(strands, rate): run, _ = many_run(strands, .02, rate, 60, 1.); return float(np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))).max()), float(run[-1, 1]), float(run[2, 1])
+faster = {rate: off_by(800, rate) for rate in (1, 3, 10)}; fewer = off_by(200, 10)
+check("S9 a faster full cell needs more strands", faster[1][0] < faster[3][0] < faster[10][0] and faster[1][1] > faster[3][1] > faster[10][1] and fewer[2] < .1 < faster[10][2], "800 strands, 60 ticks: when a full cell turns by 1, 3 or 10 radians a tick the average hand is off the clock net by " + ", ".join(f"{x[0]:.2f}" for x in faster.values()) + " of a radian, and its length ends at " + ", ".join(f"{x[1]:.2f}" for x in faster.values()) + f". At ten, the hand of 200 strands is down to {fewer[2]:.2f} of its length after two ticks, and that of 800 to {faster[10][2]:.2f}")
 
 data = {"passes": sum(results.values()), "checks": results, "S4 misses": {str(r): [round(x, 4) for x in v] for r, v in misses.items()}, "S7 many strands": {str(s): [round(x, 3) for x in v] for s, v in follow.items()}}
 if __name__ == "__main__":

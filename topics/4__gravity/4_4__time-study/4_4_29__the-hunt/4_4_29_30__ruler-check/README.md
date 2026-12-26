@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.30-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity)
 
-> Brennan, Dec 2, 2026, 03:52: "Start the ruler check". Background: the spin check ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) found that the flagged exponential frame (C74) rings too low and fades too fast for GW250114, and that the miss sits in how far rulers stretch near the hole: the second-order term c in rulers e^(2U − cU²) must be at least 1/3, and the patch has 0. The question here is whether the frame-sync axiom we already have can supply that stretch, with nothing added.
+> **Question (Dec 2, 2026).** Can frame sync alone supply the ruler stretch that the spin check asks for? Background: the spin check ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) found that the flagged exponential frame (C74) rings too low and fades too fast for GW250114, and that the miss sits in how far rulers stretch near the hole: the second-order term c in rulers e^(2U − cU²) must be at least 1/3, and the patch has 0. The question here is whether the frame-sync axiom we already have can supply that stretch, with nothing added.
 
 **Result. Yes: whole-frame sync, kept fair to relabelling at every order, gives the near-hole stretch by itself, and it gives exactly Einstein's (c = 1/2). That frame rings exactly as GW250114 did; the exponential patch is the same frame with gravity's own energy counted a second time, as a negative source.**
 
@@ -15,10 +15,9 @@
 
 ## On a finite grid (Dec 15, 2026)
 
-> Brennan, Dec 15, 2026, after axiom 2a (finitely many points) was kept: "The ones we know have an issue,
-> let's go ahead and start working on those." This page was one: it needs a sync cost fair to sliding the points
-> around, and on a finite net that fairness was the open piece [4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md)
-> names (C81).
+> **Why now (Dec 15, 2026).** After axiom 2a (finitely many points) was kept, the pages known to have an issue with
+> it came first. This page was one: it needs a sync cost fair to sliding the points around, and on a finite net
+> that fairness was the open piece [4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md) names (C81).
 
 **Result. The open step is now split in two, and each half is settled. At first order, the rung Fierz–Pauli's cost
 (C69) and Deser's route stand on, the loop-turn sync cost is exactly fair to sliding the points on any finite grid:
@@ -66,10 +65,10 @@ convergence theorem for spacetime (one time direction), and whether the axioms k
 
 ## The one fair field equation (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
-> then "Keep pushing on all open threads". The ledger on [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md)
-> listed γ = 1 as half done: the section above proves that loop turns are fair to sliding the points, but not that
-> fairness picks them. The Fierz–Pauli uniqueness that would close it was cited, not proved.
+> **Goal (Dec 17, 2026):** the physics models should not use axioms chosen so that known physics comes out. The
+> ledger on [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md) listed γ = 1 as half done:
+> the section above proves that loop turns are fair to sliding the points, but not that fairness picks them. The
+> Fierz–Pauli uniqueness that would close it was cited, not proved.
 
 **Result. Two plain rules pick the field equation, and γ = 1 follows, proved in core Lean with whole numbers. A
 field equation with two derivatives, linear in the ruler table, has five coefficients. Being fair to sliding the
@@ -103,9 +102,9 @@ source in the time-time entry only. This changes no axiom and no core result.
 
 ## Energy kept, derived (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026: "Keep pushing on all open threads". The one-job audit on
-> [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md) listed *energy and momentum kept* as one
-> of the seven pieces under γ = 1, with axiom 7c (meetings lose nothing) as the hoped-for source.
+> **Where this came from (Dec 17, 2026).** The one-job audit on
+> [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md) listed *energy and momentum kept* as
+> one of the seven pieces under γ = 1, with axiom 7c (meetings lose nothing) as the hoped-for source.
 
 **Result. Energy and momentum kept no longer has to be put in. If the field equation is the slope of one sync cost,
 which is what the frame-sync page already uses, it is reciprocal, and fair plus reciprocal gives the same one equation
@@ -160,7 +159,7 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 - The near-hole stretch doesn't need a new axiom. The frame-sync axiom with the fairness assumption it already carries gives it, and gives Einstein's value.
 - Taken at every order, the frame sync reproduces general relativity in empty space. That is known math (Deser, Lovelock). What is ours is the route: the frames come from one complex dial (C47), and the sync from axioms 2 and 3.
 - The cost is the throat. With Einstein's frame there is a horizon again. The pages built on the exponential's throat (4.4.29.26's tide past the throat, and 4.4.29.28's record held behind it, C77) assumed no horizon.
-- The flagged exponential patch (C74) stays where it is until the maintainer decides. (Since retired, Dec 2, 04:28; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6.) This page changes no axiom and no core result.
+- The flagged exponential patch (C74) stays where it is until the maintainer decides. (Since retired, Dec 2; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6.) This page changes no axiom and no core result.
 
 ## Raw or unproven
 

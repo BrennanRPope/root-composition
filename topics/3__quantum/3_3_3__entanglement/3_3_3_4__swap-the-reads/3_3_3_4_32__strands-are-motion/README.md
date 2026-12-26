@@ -2,7 +2,7 @@
 
 **Tree [3.3.3.4.32-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3.3.4 Swap the reads
 
-**What this is.** [3.3.3.4.31](../3_3_3_4_31__turn-for-each-two-strands/README.md) ended on a candidate sentence: *strands that stand by in a cell show only as that cell's own zero running, and they do make it run.* This page asks whether it has to be assumed. **For a clock made of strands it doesn't.** Say only that a clock's motion goes by how many strands stand in its cell, by any rule at all. If strands are kept, and neighbours see where a clock's hand stands and not how many strands it has, the sentence follows from own zero and own motion (axioms 2b and 2c) and a pull that isn't always nought (3b), as long as some gaps bring one strand to an empty cell. It is proved in Lean. The quantum strands of [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) meet this nearly and not exactly, since a bigger crowd of them draws more. Nothing is added to the axioms. Parent: [3.3.3.4](../README.md).
+**What this is.** [3.3.3.4.31](../3_3_3_4_31__turn-for-each-two-strands/README.md) ended on a candidate sentence: *strands that stand by in a cell show only as that cell's own zero running, and they do make it run.* This page asks whether it has to be assumed. **For a clock made of strands it doesn't.** Say only that a clock's motion goes by how many strands stand in its cell, by any rule at all. If strands are kept, and neighbours see where a clock's hand stands and not how many strands it has, the sentence follows from own zero and own motion (axioms 2b and 2c) and a pull that isn't always nought (3b), as long as some gaps bring one strand to an empty cell. It is proved in Lean. Of the pull it takes only that there is one. So it can't explain why neighbouring clocks pull on each other. The quantum strands of [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) meet this nearly and not exactly, since a bigger crowd of them draws more. Nothing is added to the axioms. Parent: [3.3.3.4](../README.md).
 
 ![Three cells before and after a tick, and the same three cells with one strand more: the neighbours do as before, and the strand is still in its cell](figures/ms1_one_strand_more.png)
 
@@ -37,13 +37,31 @@ Leave everything as it is and let one strand more stand by in a cell (first pict
 > **So strands are motion.** For a clock made of strands that are kept, strands standing by show in nothing but a zero of the cell's own that runs, and each one more makes it run faster or slower.
 > (`strands_are_motion_when_strands_are_kept`)
 
-**Is it a circle?** What this was meant to give was not used: not the clock net's rule or its sine, not a turn for each two strands, not core result 2.11's straight pull, and no hidden order. How motion goes by the count was left open at the start, and came out as the straight stair.
+**What does it use, and is it a circle?** It uses the clock's own zero and motion, that strands are kept, that neighbours see the hand and not the count, and one thing about the pull: it isn't always nought. It doesn't use the clock net's rule or its sine, core result 2.11's straight pull, a turn for each two strands, or a hidden order. How motion goes by the count was left open at the start, and came out as the straight stair.
+
+Still, the clock net's rule is made of a pull, and *that there is one* goes in here. Without it, a clock could run at one rate whoever stands in its cell. On 3.3.3.4.30 it goes the other way: there the turn for each two strands is put in, and the pull comes out. **Each gives the other. So the two pages together don't get both from nothing**, and one of the two has to come from somewhere else. Read this way round, axiom 3b gives the pull, and the strands give its shape.
 
 **Can the keeping be spared? No.** The clock of the right-hand picture has its own zero and motion, is made of strands, and is pulled. Its neighbours see only its hand. But its crowd doubles out of nothing, and the sentence fails for it (`clock_made_of_strands_that_are_not_motion`). In general, if a crowd draws k more for each that stands there, the motion counts the steps of dial k that built the crowd: the count itself on dial 0, and its logarithm in kind on any other (`motion_counts_steps_when_more_come_to_a_crowd`).
 
 **And there is such a clock.** On a ring of six, in whole numbers, M2 runs one for 60 ticks: each clock's motion is its strands' at every tick, and none is made or lost. Let 25 more stand by in every cell, and every clock runs 25 marks a tick faster, with every gap as before.
 
-## 3. The quantum strands meet it nearly
+## 3. What axioms 3b and 3c say about the turn of two strands
+
+3.3.3.4.31 asked whether the axioms give two strands in one cell a turn, and left these two untried. Here is what they say, on a clock made of strands.
+
+> **Axiom 3b gives some two strands a turn.** If the clock's pull isn't always nought, its motion changes at some tick. Its motion goes by the count, so it can go at two rates, and then there is a turn for some two. Neither the keeping nor what the neighbours see is needed for that.
+> (`some_two_strands_get_a_turn_when_pull_is_not_always_nought`)
+
+So a tick that turns each strand alone can't be the tick of such a clock. That each two get *the same* turn is more, and takes section 2.
+
+**Axiom 3c gives no turn and forbids none.** It says that what a tick keeps (the motion squared, plus the pull's strength times the stretch squared) has a least value. Without a pull it has one. With a pull it says two things about the turn, near no gap, where the pull is nearly straight:
+
+- *Which way round.* 3.3.3.4.30 left open whether the turn goes with the quarter turn or against it. Only one of the two pulls the clocks together, and that is the one with a floor.
+- *How much.* In two cells the pull's strength is at most four. (`OwnZeroTick.scaledKept_floor_iff` has both for a straight pull. That it is the strands' pull near no gap is by hand.)
+
+Round the whole circle 3c doesn't choose. Turned the other way, two crowds move apart until they are half a turn apart, and there the kept quantity has a floor again (M5).
+
+## 4. The quantum strands meet it nearly
 
 The strands of 3.3.3.4.30 are kept, but a hand they pass on is longer when more of them stand there. So their neighbours do see how many there are, and a crowd draws more.
 
@@ -58,7 +76,7 @@ Two readings of it:
 
 A pull that weakens near a fastest rate sounds like relativity. **It isn't that.** Call the rate, as a share of the fastest, u. Here the same gap changes it by the root of 1 less u², and in relativity a steady push changes a speed by the cube of that root. (By hand.)
 
-## 4. What it does for each side
+## 5. What it does for each side
 
 - **For quantum theory:** in a clock made of kept strands, each two strands in a cell get one and the same turn, and it isn't nought (by [3.3.3.4.31](../3_3_3_4_31__turn-for-each-two-strands/README.md), the same demand). There the turn doesn't have to be put in by hand. For the strands of 3.3.3.4.30 it still is.
 - **For relativity:** each strand carries the same motion, whoever has it. So what one clock gains, its neighbours lose.
@@ -70,7 +88,7 @@ On [3.3.3.4.26](../3_3_3_4_26__total-of-the-clocks/README.md) that is proved for
 
 It is listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)). Both results speak about a clock made of strands, and the strands we have meet it only nearly.
 
-## 5. Against what was set down
+## 6. Against what was set down
 
 **Partly.** Both halves of the sentence follow, for every rule by which the motion may go by the count, with these conditions:
 
@@ -78,7 +96,7 @@ It is listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../
 |---|---|
 | a clock's motion goes by how many strands stand in its cell | the setting; not on the axioms page |
 | the clock's step has its own zero and motion, and reads its neighbours only as they show now | axioms 2b and 2c, in the setting of 3.3.3.4.21 |
-| the pull isn't always nought | axiom 3b |
+| the pull isn't always nought | axiom 3b; nothing else is taken from the pull |
 | strands are kept | true of the strands of 3.3.3.4.30 on average, where the total is held; taken as a condition here |
 | neighbours don't see how many stand in a cell | the strands of 3.3.3.4.30 miss this one, by the quarter circle |
 | some gaps bring one strand to an empty cell, and none need stand there for it | a condition |
@@ -130,11 +148,11 @@ The setting is a cell whose clock is made of strands: how the clock moves goes b
 ## Assumptions
 
 - That a clock is made of strands: how far it moves in a tick goes by how many stand in its cell, by a rule left open. This is the setting, and it isn't on the axioms page.
-- The conditions in the table of section 5. "Strands are kept" is asked for on a ring of three cells, where each cell sees the other two, and only where enough strands stand for the tick.
+- The conditions in the table of section 6. "Strands are kept" is asked for on a ring of three cells, where each cell sees the other two, and only where enough strands stand for the tick.
 - Counts are whole and clocks show values that can be counted in whole steps (dial 0, or any dial through its own steps). For a page with a sharp count, a hand has no direction (3.3.3.4.30), so for quantum strands this is a statement about averages, and it holds nearly.
 - "The pulls cancel" is proved for a ring of three.
-- By hand and not in Lean: that no other rule for the rate mends section 3, and the comparison with relativity.
-- Checked and not proved: M2 and M4. M1 goes through every rule of a small kind.
+- By hand and not in Lean: that no other rule for the rate mends section 4, the comparison with relativity, and what axiom 3c says about the turn.
+- Checked and not proved: M2, M4 and M5. M1 goes through every rule of a small kind.
 - "Strands are motion" isn't adopted, and AXIOMS.md is not changed.
 
 ## Files

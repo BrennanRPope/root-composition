@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.11-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 18:56: "Yes, try a quark".
+> **Question (Dec 1, 2026).** Can a quark be held the way 4.4.29.10 holds an electron?
 
 **Result.** A quark held the way 4.4.29.10 holds an electron keeps its odd strand, and the odd strand always takes the middle of a row of three. But it does not keep one of three places: from each of the three starting places the quark settles into the same state, turned. So colour as three distinct states does not come out of this crowd. Two other misses come with it: the faithful uncharged odd strand falls apart, and the quark that does hold carries 5/6 of the electron's charge, not Bilson-Thompson's 2/3. *Superseded for charge (Dec 21, 2026):* the 5/6 belongs to this braided-strand model; the three colour slots of page 4.4.29.32.1.4 (round 57) give the known 1/3 and 2/3, so this page's charge count is kept as a dead end of this model.
 
@@ -10,7 +10,7 @@
 
 ## What we asked
 
-Brennan, 18:56 UTC, Dec 1 2026: "Yes, try a quark". In Bilson-Thompson's ribbon model an electron is three twisted strands and an up quark is two twisted strands and one untwisted one. Colour, in that model, is *which* of the three is the odd one. 4.4.29.10 found a crowd where three like tangles sit close without merging: two of the operation's coils per site, one stiff (λ = 8) and one stretchy (λ = 1/4), sharing link turns. A tangle there is labelled by how many turns it makes in each coil, (n1, n2); the electron's strands are (1, 1). So the question is: put one odd strand among two (1, 1) strands, at each of the three places in turn, and see whether it stays put.
+In Bilson-Thompson's ribbon model an electron is three twisted strands and an up quark is two twisted strands and one untwisted one. Colour, in that model, is *which* of the three is the odd one. 4.4.29.10 found a crowd where three like tangles sit close without merging: two of the operation's coils per site, one stiff (λ = 8) and one stretchy (λ = 1/4), sharing link turns. A tangle there is labelled by how many turns it makes in each coil, (n1, n2); the electron's strands are (1, 1). So the question is: put one odd strand among two (1, 1) strands, at each of the three places in turn, and see whether it stays put.
 
 ## What happened
 

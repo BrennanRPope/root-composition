@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (wall) also mean something else elsewhere.
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Nov 30 2026.* The question: "did we have smooth ways to dial between hyperspheres and hypercubes
-because i don't remember if we did". Background he gave on the same call: you know what you're giving up when you go from
+*Nov 30 2026.* The question: is there a smooth way to dial between hyperspheres and hypercubes?
+Background: it is known what is given up in going from
 hypercube to simplex, and from simplex to hypersphere. Checks: `checks.py` → `checks_output.txt` (**12/12 pass**, numpy
 only, about 0.5 s). Pictures: `figures.py` → `figures/fig1`–`fig3`. Notation: the operation is a ∘ₖ b = a + b + k·ab; as a map
 in x it is y = mx + b with m = 1 + k·a, b = a, and its wall is at −1/k.

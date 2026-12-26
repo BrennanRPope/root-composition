@@ -483,8 +483,8 @@ constant part. The reading that gives every record 1 totals 4 in both frames (`c
 yet reads 1 for one empty record against 0 for none, which have the same mix (`constant_reading_signals`). So G(0) = 0
 does not come from steering. A candidate: the far cell's values that share nothing with this cell are not an input
 either, so a far cell of two linked values reads here the same as one padded with two unlinked values; that gives
-G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). the maintainer chose to read it
-into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on records
+G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). The maintainer chose to read it
+into locality (Dec 18, 2026), so axiom 3a is now read on records
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 **Refactor flagged.** `reading_on_line` and `reading_is_quadratic` now take the parallelogram rule
@@ -6027,7 +6027,7 @@ own zero builds the displacement as the one thing a tick may read, and meetings 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
 cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
-The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+The maintainer moved axiom 6's tick flag to that reading (Dec 5; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Forced fit
 

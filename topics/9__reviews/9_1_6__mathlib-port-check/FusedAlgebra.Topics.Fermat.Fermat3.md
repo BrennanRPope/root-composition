@@ -23,7 +23,7 @@ Definitions checked: Eis, Eis.N, Eis.conj, Eis.IsUnit, Eis.Cop, Sol.
 - no_sol changed shape: ∀ n x y z, |xyz| = n → ¬Sol becomes ∀ x y z, ¬Sol. These are equivalent (n was only the descent index).
 - Mathlib names I was unsure of were checked against mathlib master: Int.isCoprime_two_left, Prime.coprime_iff_not_dvd, exists_associated_pow_of_mul_eq_pow', QuadraticAlgebra.norm_star / algebraMap_norm_eq_mul_star / re_* lemmas. All exist with the stated meaning. re_ofNat needs n ≥ 2; 0 and 1 are re_zero / re_one.
 
-## Route changes (the big ones for the user)
+## Route changes (the big ones)
 - flt3, flt3_nat, flt3_multAdd and no_sol are now corollaries of mathlib's fermatLastTheoremThree. Euler's infinite descent is not ported:
   - `step` (190 lines) and its bookkeeping sol_cop, sol_swap, sol_rot, sol_even and measure_lt are gone.
   - The dropped Sol-lemmas are "covered" only ex falso, because Sol is uninhabited.

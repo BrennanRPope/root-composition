@@ -2,7 +2,7 @@
 
 **Tree [2.2.3-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. The question: "I'd like to reach those other useful shapes; that's something I've been trying to do this entire time." Follows on from [one system of knobs](../2_2_1__shape-knobs/README.md), which left Q⁵, K3 and the exotic spheres outside. Checks: `checks.py` → `checks_output.txt` (**10 / 10 pass**, under a second), numbers in `results.json`. Pictures: `figures.py` → `figures/f8`, `f9`.*
+*Nov 29 2026. Not versioned, not proved in Lean. The question: reach those other useful shapes too, a long-standing goal. Follows on from [one system of knobs](../2_2_1__shape-knobs/README.md), which left Q⁵, K3 and the exotic spheres outside. Checks: `checks.py` → `checks_output.txt` (**10 / 10 pass**, under a second), numbers in `results.json`. Pictures: `figures.py` → `figures/f8`, `f9`.*
 
 ## The answer first
 
@@ -21,7 +21,7 @@
 
 **What still stays out:** every closed 4D shape at once. No finite system can do that, since telling 4D shapes apart is undecidable (Markov 1958). And some shapes want several k's at once: K3 can also be cut out by two equations (degrees 2 and 3), which this page doesn't build (L9).
 
-**Does this open a lead? Yes, a real one.** Until now the operation's k was an abstract setting. Here it gets a concrete meaning, the degree of an equation, and that single reading puts the conics Brennan baked in, Q⁵ from the forces work, and K3 on the same knob, with exact checks. It also changes the operation's role from organising the knobs to being three of them. The honest limit: each identity here is a rewriting of known mathematics (Hirzebruch's hypersurface formula, the classification of unimodular grids, orbifold Euler numbers, Brieskorn spheres). So the new part is the fit with the framework, not new theorems. The step most worth taking next is several k's at once, which would cover K3's other equations and the Brieskorn spheres in one move.
+**Does this open a lead? Yes, a real one.** Until now the operation's k was an abstract setting. Here it gets a concrete meaning, the degree of an equation, and that single reading puts the conics built in from the start, Q⁵ from the forces work, and K3 on the same knob, with exact checks. It also changes the operation's role from organising the knobs to being three of them. The honest limit: each identity here is a rewriting of known mathematics (Hirzebruch's hypersurface formula, the classification of unimodular grids, orbifold Euler numbers, Brieskorn spheres). So the new part is the fit with the framework, not new theorems. The step most worth taking next is several k's at once, which would cover K3's other equations and the Brieskorn spheres in one move.
 
 ![f8](figures/f8_degree_knob.png)
 

@@ -2,7 +2,7 @@
 
 **Tree [5.1.2.1-S](../../../../docs/TREE.md)** · solid · 5 Fields, matter, heat, flow › 5.1 Forces and their reach
 
-*Nov 26, 2026. Follow-up to the force-reach page. Brennan: "let's try to find a new dial that would create a flux tube".*
+*Nov 26, 2026. Follow-up to the force-reach page. The goal: find a new dial that would create a flux tube.*
 
 Checks: `checks.py` → `checks_output.txt`, **25 / 25 pass** (numpy, scipy, sympy; about 19 s), with a polishing step (part P). Heavy runs: `make_data.py` (about 4 min) writes `data/`. Pictures: `figures.py` → `figures/g1` to `g6`. Lean: `lean/FluxTubeDial.lean`, 9 pure-algebra statements, uncompiled here (no Lean toolchain in this container), every one checked true by `lean/check_statements.py`.
 
@@ -85,7 +85,7 @@ The dial is real but known: it is the power δ in the Pagels–Tomboulis effecti
 | D_eff = 1 + (D − 1)(s − 1): the exponent as the first page's dimension dial applied to the flux | a one-line rewrite of the scaling; I did not find it written this way | Placement only |
 | Tube tensions as an ℓp sum, p = 1/s, border at p = 1; ∘k fails | the fit is ours; the type I/II split itself is known | Modest, and only near the border |
 
-The honest summary: the dial exists in the literature and does what Brennan wanted. Our contribution is to place it on two of our existing dials (dimension, the ℓp exponent p) and to show it is not our ∘k dial.
+The honest summary: the dial exists in the literature and does what was asked of it. Our contribution is to place it on two of our existing dials (dimension, the ℓp exponent p) and to show it is not our ∘k dial.
 
 ## What this does not do
 

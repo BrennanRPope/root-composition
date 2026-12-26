@@ -2,8 +2,7 @@
 
 **Tree [4.4.29.11.4-O](../../../../../../docs/TREE.md)** · open · **forced fit** · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.11 quark colour](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 2, 2026, 10:41 (his time), "Try three coils", tapped on the question whether to try a crowd of three tied
-> coils to see if three quarks can cancel; and at 10:42, "Yes".
+> **Question (Dec 2, 2026).** In a crowd of three tied coils, can three quarks cancel?
 
 **Result.** Yes, with a choice made by hand. Give the crowd three equal coils sharing one link turn, and let a quark of
 colour red, green or blue wind one of them. Then a quark alone costs more the bigger the space, so it can't stand alone;

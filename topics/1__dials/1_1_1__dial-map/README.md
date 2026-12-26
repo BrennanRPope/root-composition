@@ -5,9 +5,9 @@
 > **Names:** some words or symbols on this page (fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra.
-The question: one map of the dials and the results each one drives, to answer two questions from the night
-before: is the fused algebra really used, and how did Rulecraft turn into a math lead. He then added: "I want the map to
-sell the theory to me in terms of how set and category theory order the mathematical landscape", and "please sell it in real benefits, not overpromises".
+The question: one map of the dials and the results each one drives, to answer two questions:
+is the fused algebra really used, and how did Rulecraft turn into a math lead? The map should also show how set and
+category theory order the mathematical landscape, and state real benefits without overpromising.
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **16 of 16 pass** (sympy, with a 30-digit
 polish). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). The list of results is one file,
 [`results.py`](results.py), read off each folder's README on Nov 26. Nothing new is proved here: this page is a map.
@@ -62,7 +62,10 @@ known results.*
 neighbouring work, and other fields usually speak in derived terms: physicists say curvature, not k and d. So both are
 shown, the primaries as the axes and the derived dials lighter. The derived list is read from the one catalogue,
 [`../1_1_3__dial-audit/derived_dials.py`](../1_1_3__dial-audit/derived_dials.py) (table in
-[DERIVED-DIALS.md](../1_1_3__dial-audit/DERIVED-DIALS.md)), so the two stay in step. Since Nov 29 it also shows torsion and the Rényi index (both from k) and the twin bases α, β (from k and d), so work on spacetime torsion, Rényi entropy or (p,q)-numbers lands on the right hubs. Height s had no headline result on the map until Nov 29, when Brennan noticed it was linked to nothing. It now drives
+[DERIVED-DIALS.md](../1_1_3__dial-audit/DERIVED-DIALS.md)), so the two stay in step. Since Nov 29 it also shows torsion
+and the Rényi index (both from k) and the twin bases α, β (from k and d), so work on spacetime torsion, Rényi entropy or
+(p,q)-numbers lands on the right hubs. Height s had no headline result on the map until Nov 29, when a check showed it
+was linked to nothing. It now drives
 seven: the fused rungs, the height flow's two-loop number, whole rung steps only, e at every height, the rung sheet,
 solitons on the rungs, and the ℓp sum as a rung of Pythagoras (with p).
 
@@ -162,7 +165,7 @@ numbers.
 
 ## 8. Neighbours: finding associated work on the map (DRAFT, Nov 26)
 
-Brennan: "I feel the map will be most useful for finding associated work". Every problem placed on the map gets a short **Neighbours** table: the other problems on the same layer with the same shape of statement. Proved neighbours come first, because those are the ones we can learn a method from; then false ones, because they rule methods out; then open ones.
+The map's main use is finding associated work. Every problem placed on the map gets a short **Neighbours** table: the other problems on the same layer with the same shape of statement. Proved neighbours come first, because those are the ones we can learn a method from; then false ones, because they rule methods out; then open ones.
 
 | Column | What goes in it |
 |---|---|

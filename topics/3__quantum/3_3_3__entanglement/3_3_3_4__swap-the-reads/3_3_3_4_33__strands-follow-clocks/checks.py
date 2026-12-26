@@ -13,7 +13,7 @@ def check(name, ok, words):
 def weights(strength, rate):
     """What comes over and what stays, so that twice their product, times the turn that all the strands in one cell would give (2 * rate), is the strength."""
     over = np.sin(.5 * np.arcsin(strength / (2 * rate))); return np.sqrt(1 - over ** 2), over
-def growth(strength): return (strength + np.sqrt(strength ** 2 + 4 * strength)) / 2     # the least one whose square is the strength times one and itself
+def growth(strength): return (strength + np.sqrt(strength ** 2 + 4 * strength)) / 2     # the least one whose square is the strength times one plus itself
 def limit(strands, strength, rate, ticks, share=1.):
     """limitOnMiss of the Lean file for an even start, slip nought, divided by the growth and by the strands: the miss for a hand of length one. `share` spoils the growth, for F2."""
     stay, over = weights(strength, rate); each, spread, g = 2 * rate / strands, np.sqrt(strands), share * growth(strength); most = spread + ticks * 2 * stay * over * strands
@@ -57,8 +57,14 @@ held = all((runs[g][1] <= runs[g][0] + 1e-9).all() and (runs[g][0] <= steps[g[:3
 check("F2 no run gets past the limit", held and tight > .5 and spoilt > 50, f"{len(grid)} runs of 40 ticks, 20 to 400 strands, four strengths, a cell with half of them turning 0.1 to 10 radians a tick, starts from no gap to upright: the average hand is never further off than the pages, those never further than the limit tick by tick, and that never past the line. Closest, after five ticks or more: {tight:.2f} of the limit tick by tick. With half the growth the line would be broken in {spoilt} of them")
 
 # F3: the three things that were asked for
+def written_out(strands, strength, rate, ticks):
+    """The ring's radius as the page writes it."""
+    g, s, over = growth(strength), strength / (2 * rate), weights(strength, rate)[1]; u = 1 / np.sqrt(strands) + s * ticks
+    c = 2 * over ** 2 + s * u + 2 * rate / strands + 4 * rate * over ** 2 * u * (1 + g) / g
+    return (1 + 2 * rate / g) / np.sqrt(strands) * (1 + g) ** ticks + c * ((1 + g) ** ticks - 1) / g
+same = all(np.isclose(written_out(n, s, r, t), limit(n, s, r, t)) for n in (1, 50, 1e6) for s in (.01, .3, 1.) for r in (.5, 3, 40) for t in (0, 1, 25))
 floor = [limit(1e21, .04, r, 10) for r in (1, 3, 10, 30)]; crowd_fixed = [limit(1e8, .04, r, 10) for r in (3, 10, 30, 100)]; together = [limit(100 * r ** 3, .04, r, 60) for r in (1e3, 1e6, 1e9, 1e12, 1e15)]
-check("F3 floor, worse, nought", all(a > 8 * b for a, b in zip(floor, floor[1:])) and abs(limit(1e25, .04, 30, 10) / floor[-1] - 1) < .01 and all(np.diff(crowd_fixed) > 0) and all(a > 25 * b for a, b in zip(together, together[1:])) and together[-1] < .01, "after 10 ticks at strength 0.04, more strands than anyone could count and a cell with half of them that turns its hand 1, 3, 10, 30 radians a tick: the limit stops at " + ", ".join(f"{v:.2g}" for v in floor) + "; with a hundred million strands and 3, 10, 30, 100 radians it is " + ", ".join(f"{v:.2g}" for v in crowd_fixed) + "; after 60 ticks, with the strands going up as the cube of the rate, it goes down to " + f"{together[-1]:.2g}")
+check("F3 floor, worse, nought", same and all(a > 8 * b for a, b in zip(floor, floor[1:])) and abs(limit(1e25, .04, 30, 10) / floor[-1] - 1) < .01 and all(np.diff(crowd_fixed) > 0) and all(a > 25 * b for a, b in zip(together, together[1:])) and together[-1] < .01, "after 10 ticks at strength 0.04, more strands than anyone could count and a cell with half of them that turns its hand 1, 3, 10, 30 radians a tick: the limit stops at " + ", ".join(f"{v:.2g}" for v in floor) + "; with a hundred million strands and 3, 10, 30, 100 radians it is " + ", ".join(f"{v:.2g}" for v in crowd_fixed) + "; after 60 ticks, with the strands going up as the cube of the rate, it goes down to " + f"{together[-1]:.2g}. The page's formula is the limit")
 
 # F4: how loose is it for a clock that swings?
 close = np.sin(.25); rates = 10 ** np.arange(-1.5, 6, .05)
@@ -72,7 +78,7 @@ def two_clocks(strength, ticks, near):
     gap, pace = near, 0.
     for _ in range(ticks): pace += strength * gap; gap += pace; yield gap
 apart = np.array(list(two_clocks(.04, 60, 1e-9))); by = apart[-1] / apart[-2] - 1; upright, swinging = (crowd_run(2000, .04, 1., 12, a)[0] for a in (np.pi, 1.)); one_line = limit(2000, .04, 1., 12); stepwise = tick_by_tick(2000, .04, 1., 12)[-1]
-check("F5 no limit for every start can grow slower", abs(by - growth(.04)) < 1e-9 and upright[-1] > .6 * stepwise and swinging[-1] < .25 * upright[-1], f"two clocks that stand nearly upright get {1 + by:.4f} times as far apart at each tick, and one and the growth is {1 + growth(.04):.4f}. 2000 strands for 12 ticks from an upright start: the pages are off by {upright[-1]:.2f}, the limit tick by tick is {stepwise:.2f}, the line {one_line:.2f}. From one radian they are off by {swinging[-1]:.2f}")
+check("F5 no limit for every start can grow slower", abs(by - growth(.04)) < 1e-9 and upright[-1] > .6 * stepwise and swinging[-1] < .25 * upright[-1], f"two clocks that stand nearly upright get {1 + by:.4f} times as far apart at each tick, and 1 + g is {1 + growth(.04):.4f}. 2000 strands for 12 ticks from an upright start: the pages are off by {upright[-1]:.2f}, the limit tick by tick is {stepwise:.2f}, the line {one_line:.2f}. From one radian they are off by {swinging[-1]:.2f}")
 
 data = {"passes": sum(results.values()), "checks": results, "asked": {t: float(f"{v:.3g}") for t, v in asked.items()}, "enough": enough}
 if __name__ == "__main__":

@@ -59,7 +59,7 @@ lake env lean Check.lean
 
 The lakefile pins Mathlib to tag `v4.37.0-rc1`, the same as `../../../lean-library-mathlib`, and points
 `FusedAlgebra` at `../../../lean-library`. `lake-manifest.json` pins the same Mathlib commit as
-`../../../lean-library-mathlib`. In the session that wrote it, the Mathlib cache server was out
+`../../../lean-library-mathlib`. When it was written, the Mathlib cache server was out
 of reach, so the needed Mathlib modules (interval integrals included) were built from source at Mathlib master commit `348837d`
 (Nov 25, 2026, toolchain `v4.37.0-rc1`). The folder is now built on the pinned tag by the repo's Mathlib CI
 (`.github/workflows/mathlib-build.yml`, steps "Mathlib map"), which also fails on any `sorry`.

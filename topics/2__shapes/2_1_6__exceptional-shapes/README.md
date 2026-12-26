@@ -5,8 +5,9 @@
 > **Names:** some words or symbols on this page (fused) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-. He also asked, mid-pass, for a light **polishing step** on every
-method; section 9 says what that was and what it cost.
+The goal: test the regular shapes the catalog was missing: the 24-cell, the 600-cell and its
+dual the 120-cell in 4D, and the E8 lattice in 8D. A light **polishing step** on every
+method was added mid-pass; section 9 says what that was and what it cost.
 
 Builds on `hypersphere/` (our operation splits as radius × sphere point only in dimensions 1, 2, 4, 8), `qsharp-functors/`
 (Paulis on the cross-polytope, the axis-cycling Cliffords on the tesseract, T on no corner), `polar-coordinates/`
@@ -46,7 +47,7 @@ theory. The 24-cell and E8 are bridges to known math (four squares, the D4 and E
 - **E8.** E8's 240 corners are a 600-cell plus a 600-cell shrunk by the golden ratio, with the golden ratio's "twin"
   (√5 → −√5) supplying the other four coordinates. As octonion units they are closed under our operation, but grouping
   matters: (ab)c = a(bc) for only 9.7% of triples.
-- **Only three families above 4D:** confirmed. The coordinator's guess that the gaps sit "in dimensions 4 and 8"
+- **Only three families above 4D:** confirmed. The first guess that the gaps sit "in dimensions 4 and 8"
   needs one correction: extra regular shapes exist in 2D, 3D and 4D, and none in 8D. 8D's exceptional object, E8, is
   a lattice, not a regular polytope.
 

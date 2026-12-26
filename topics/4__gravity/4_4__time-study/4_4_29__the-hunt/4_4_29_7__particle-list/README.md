@@ -2,9 +2,9 @@
 
 **Tree [4.4.29.7-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 17:55: "wow. I would actually want to try all three." This is the third: do tangles of the
-> law's coils give the ribbon model's particles ([4.4.29.3](../4_4_29_3__braided-ribbons/README.md))? It uses the flat
-> crowd ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)) and the 3D result
+> **Question (Dec 1, 2026).** This is the third of three tests: do tangles of the operation's coils give the ribbon
+> model's particles ([4.4.29.3](../4_4_29_3__braided-ribbons/README.md))? It uses the flat crowd
+> ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)) and the 3D result
 > ([4.4.29.6](../4_4_29_6__tangles-in-3d/README.md)). No new claims; one candidate is noted below.
 
 ## The result first

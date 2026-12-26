@@ -100,10 +100,10 @@ every dial.*
 
 | Move | What it is, in pictures | Lean |
 |---|---|---|
-| **view as affine map** (was lift, renamed Dec 13, 2026: "Use view as affine map") | the element a becomes the line y = (1 + k·a)·x + a | `view_as_affine_map` |
+| **view as affine map** (was lift, renamed Dec 13, 2026) | the element a becomes the line y = (1 + k·a)·x + a | `view_as_affine_map` |
 | **compose** | composing elements is composing their lines | `view_as_affine_map_compose` |
-| **by lift** | equal lines mean equal elements; the line's intercept gives the element back (the move read was dropped Dec 13, 2026: "Drop read"; proofs read `.b`, the line at 0) | `yield_equal_numbers_by_equal_affine_maps`, `view_as_affine_map_intercept` |
-| **stretch** (a field, not a move, since Dec 14, 2026: "Make it a field") | a line's slope, read as `f.slope`; composing lines multiplies slopes | field `Aff.slope`; lemmas `yield_slope_of_composition_equal_product_of_slopes`, `slope_view_as_affine_map`, `yield_slope_of_composition_equal_product_of_slopes_of_numbers` |
+| **by lift** | equal lines mean equal elements; the line's intercept gives the element back (the move read was dropped Dec 13, 2026; proofs read `.b`, the line at 0) | `yield_equal_numbers_by_equal_affine_maps`, `view_as_affine_map_intercept` |
+| **stretch** (a field, not a move, since Dec 14, 2026) | a line's slope, read as `f.slope`; composing lines multiplies slopes | field `Aff.slope`; lemmas `yield_slope_of_composition_equal_product_of_slopes`, `slope_view_as_affine_map`, `yield_slope_of_composition_equal_product_of_slopes_of_numbers` |
 | **regroup** | brackets don't matter: lines compose as maps | `regroup` |
 | **swap** | order doesn't matter, on one dial | `swap`, `swap_middle` |
 | **collapse** | 0 is the line y = x, which does nothing | `view_as_affine_map_zero`, `Aff.id_comp`, `Aff.comp_id` |

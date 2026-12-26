@@ -23,9 +23,28 @@ That is all the dynamics there is. The rest is adding up. Two amounts that feed 
 > **Any number of ticks.** So the miss is what a small amount adds up to when it is put together with itself, once for each tick, on the dial of the growth.
 > (`misses_stay_within_limit_for_any_number_of_ticks`)
 
-It is the operation of this repo at work on an error: a + b + k·ab, with the growth as k. On dial 0 the misses would only add up. The pull is what moves the dial off nought. How far? The growth's square is the pull's strength times one and the growth. For a strength of 0.04 that is about a fifth a tick.
+It is the operation of this repo at work on an error: a + b + k·ab, with the growth as k. On dial 0 the misses would only add up. The pull is what moves the dial off nought. How far? The growth's square is the pull's strength times one plus the growth, the slope. For a strength of 0.04 the growth is about a fifth.
 
-*How to read the sizes.* Say a cell with half the strands turns its hand by R in a tick, N is the number of strands, and the strength is held. Then the limit is made of two parts, and each grows by the same factor at each tick. The **start** is R over the root of N, since a crowd's hand is only so sharp. The **floor** is what the ticks add even if there is no end of strands, and it goes down as one over the square of R. So it takes both: a fast cell for the floor, and more than R squared strands for the start.
+**The size of the ring.** Let N strands start evenly, let a cell with half of them turn its hand by R in a tick, and let λ be the size of the pull's strength. Take the growth g with g² = λ(1 + g), and write s for λ/2R, b for the weight of what comes over (so b is about s/2). A clock's hand has length one. After T ticks the ring's radius is
+
+> (1 + 2R/g)/√N · (1 + g)ᵀ + c · ((1 + g)ᵀ − 1)/g,
+> where c = 2b² + s·u + 2R/N + 4Rb²·u·(1 + g)/g and u = 1/√N + s·T.
+
+This is the line that Lean proves, written out for an even start and a clock with no rounding (F3 holds the two against each other). It has two parts:
+
+- **The start:** about R over the root of N. A crowd's hand is only so sharp, and so is its pace.
+- **The floor:** what the ticks add. With no end of strands it still stands, and it goes down as one over the square of R.
+
+**Both grow by the factor 1 + g at each tick.** So it takes a fast cell for the floor and more than R² strands for the start. At strength 0.04 after ten ticks:
+
+| Strands | R = 0.5 | R = 2 | R = 10 |
+|---|---|---|---|
+| ten thousand | 0.96 | 1.5 | 6.8 |
+| a million | 0.58 | 0.17 | 0.68 |
+| a hundred million | 0.54 | 0.048 | 0.069 |
+| ten thousand million | 0.54 | 0.035 | 0.0081 |
+
+Down a column the ring stops at its floor. Along a row it gets smaller and then larger again. Anything over one says nothing at all.
 
 ## 2. The average hand follows the clock
 
@@ -47,7 +66,7 @@ No run got past the limit: 204 of them, with 20 to 400 strands, four strengths, 
 
 ![Two charts with the same limit: from an upright start 2000 strands stay just under it, from one radian over they soon fall far below it](figures/sf2_two_starts.png)
 
-*Picture, left:* a clock that starts upright, like a pencil on its tip. Two such clocks that differ by a hair get further apart by one and the growth at each tick. That is a clock against a clock, with no strands in it. So **a limit that is to hold for every start can't grow slower than this one** (by hand, and F5). The crowd stays close under it: after 12 ticks its pages are off by 0.98, the limit taken tick by tick is 1.44, and in one line it is 2.78.
+*Picture, left:* a clock that starts upright, like a pencil on its tip. Two such clocks that differ by a hair get further apart by the factor 1 + g at each tick. That is a clock against a clock, with no strands in it. So **a limit that is to hold for every start can't grow slower than this one** (by hand, and F5). The crowd stays close under it: after 12 ticks its pages are off by 0.98, the limit taken tick by tick is 1.44, and in one line it is 2.78.
 
 *Right:* a clock that swings. There the pull hands back most of what a miss gains, and the argument doesn't use that. It takes every push as a push outward.
 
@@ -58,7 +77,7 @@ No run got past the limit: 204 of them, with 20 to 400 strands, four strengths, 
 ## 4. What it does for each side
 
 - **For quantum theory:** how long many strands keep a direction. It is a floor under the length of their average hand, for any number of ticks, with the fading counted as a miss.
-- **For relativity:** the clock net's rule for one gap is no longer only given. It is what the average hand of many strands does, within a limit, with its pull worked out from the strands. Before this page that was a trial.
+- **For relativity:** the clock net's rule for one gap is no longer only given. It is what the average hand of many strands does, within a limit, with its pull worked out from the strands. Before this page that was a trial. Here the turn for each two strands is put in, and the pull comes out. [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md) goes the other way: it takes that there is a pull, and a turn for each two comes out. So one of the two has to be given. The two pages together don't get both from nothing.
 
 It is still listed as a link and not offered as a shared piece ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)). The two are one limit read twice, the relativity half speaks of a single gap and not yet of a net of clocks, and that a clock is made of strands is assumed.
 
@@ -131,7 +150,7 @@ The setting is that of 3.3.3.4.30: N strands in two cells. At each tick every st
 - Two cells, so one gap. The exchange has a right angle in it and its two weights' squares add up to one. The turn has length one and is a whole number of marks. It may go either way round.
 - The average hand is proved for a crowd that starts evenly, all strands with one hand, beside a clock at rest. For another start the general line needs its two misses and its unevenness given.
 - The clock may be off by the slip at each tick. The runs and the numbers on this page have slip nought.
-- The growth can be any number that isn't negative and whose square is at least the strength times one and itself. The numbers here use the least one.
+- The growth can be any number that isn't negative and whose square is at least the strength times one plus itself. The numbers here use the least one.
 - By hand and not in Lean: that no limit for every start can grow slower, and how the sizes go with R and N. F5 and F3 check them.
 - Checked and not proved: how loose it is (F4), and that the runs by the count are the crowd of the Lean file (F1, for 7 strands).
 

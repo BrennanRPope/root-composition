@@ -8,7 +8,7 @@
 
 **open (Dec 1, 2026).** Written as the journey, misses included.
 
-The question: "Let's chase that lead." The lead was the last finding of 6.2.9:
+The lead was the last finding of 6.2.9:
 with no viscosity anywhere, the exact equations run out and back come home, and every coarser setting of the dial
 fails to come home by about what it throws away. The question here: is that a rule, or one lucky flow?
 

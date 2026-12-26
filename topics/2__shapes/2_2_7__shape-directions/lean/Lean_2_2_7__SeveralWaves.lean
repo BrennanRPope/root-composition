@@ -4,7 +4,7 @@
   Companion checks: ../waves/ (rank.py, kp.py, mirror_check.py, relation4c.py).
   Core Lean 4 only (no mathlib), no `sorry`. Imports only FusedAlgebra.Lean_0_1__Base.
   Intended path: FusedAlgebra/Topics/Lean_2_2_7__SeveralWaves.lean.
-  Not compiled in the session that wrote it (no Lean there); written in the library's
+  Not compiled when it was written (no Lean toolchain at hand); written in the library's
   `unfold …; grind` style for its first compile. Every identity was checked with sympy.
 
   Picture. One wave is the circle operation: its tau function is 1 + x, and (1 + a)(1 + b) = 1 + a ◯ b

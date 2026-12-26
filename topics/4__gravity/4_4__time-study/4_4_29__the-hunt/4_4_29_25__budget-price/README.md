@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.25-S](../../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity)
 
-> Brennan, Dec 1, 2026: use game theory and economics on particle interactions, "the game being the field, and the particles being the players," with "economics tools like supply and demand... to see if there's some things where we can find a price." 22:43, on what the price is of: "Yes, and then are you talking about the s the overall supply?" 22:44: "prices can be different between players, and not be the o universal price because people don't know the universal price yet until it reaches them." 22:45: "it's only checking its neighbor's prices, not all of the prices in the whole universe."
+> **Question (Dec 1, 2026).** Can game theory and economics describe particle interactions, with the field as the game and the particles as the players, and can supply and demand find a price? The idea to test: prices can differ between players, because each checks only its neighbours' prices, not every price in the universe, and no one knows the universal price until it reaches them.
 
 **Result. The cell budget has a price, and it is the clock rate: one more unit of energy at a place is worth exactly that place's clock rate.** That is gravitational redshift, already measured (Pound and Rebka's tower, GPS, Gravity Probe A). The frame budget of 4.4.29.21 (rate × length = 1) is free in empty space and costs exactly the push on the rulers inside matter, which in a real star is ρ + p = Ts + μn: temperature for heat, chemical potential for particles. With the local prices, each cell checking only its neighbours, prices differ from place to place and agree only once each is read on the far clock (temperature × clock rate is the one price, Tolman 1930); news of a price moves one cell per tick; and what local trading can never settle is a turn held around a loop, the kept turn counts of the hunt. As a game, mutual sync is a potential game whose Nash equilibrium is the frame-sync state: game theory gives a route with no planner and no global price, not a new state. Nearly all of this is known physics read as economics; nothing is tuned and nothing is added to the axioms.
 
@@ -10,10 +10,10 @@
 
 ## Bondi's photon cycle (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
-> then "Keep pushing on all open threads". The physics ledger ([PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md))
-> listed this page's link of energy to clocks as unproven: the assumption below that energy couples to clocks the same
-> way for every mass.
+> **Goal (Dec 17, 2026):** the physics models should not use axioms chosen so that known physics comes out. The
+> physics ledger ([PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed this page's
+> link of energy to clocks as unproven: the assumption below that energy couples to clocks the same way for every
+> mass.
 
 **Result. A loop fixes the redshift. Send energy up as light, turn it into mass at the top, drop it, and turn it back.
 If the loop gained or lost anything it would do so on every lap, forever. It returns every energy unchanged exactly
@@ -79,7 +79,7 @@ Full printout: [checks_output.txt](checks_output.txt).
 
 - **Core result:** the price of energy at a place is its clock rate (claim C70, docs/AXIOMS.md). Its exact pieces are in Lean; the full statement is checked numerically and uses the unproven coupling of energy to clocks.
 - "Price" gives one name to three things the hunt already had: the clock offset (price of supply), the redshift (price of energy), and the push inside matter (price of the frame budget). the economics view is a faithful reading of the field, not an extra piece.
-- Local prices answer his "they don't know the universal price yet": nobody ever knows it. Neighbour-only updates are enough, the news moves at one cell per tick, and the only settled agreement is on the far clock.
+- Local prices answer the point that no one knows the universal price yet: nobody ever knows it. Neighbour-only updates are enough, the news moves at one cell per tick, and the only settled agreement is on the far clock.
 - What never settles is exactly what the hunt calls matter-like: held turns. A particle, read this way, is an arbitrage the net can't trade away.
 - Game theory adds a decentralized route to the same field and a reminder that a link's energy is shared, not owned. It adds no new state. If a future step ever needs one-sided sync, this is where it would show.
 

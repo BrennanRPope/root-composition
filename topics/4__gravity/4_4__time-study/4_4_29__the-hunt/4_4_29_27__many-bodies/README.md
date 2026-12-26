@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.27-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> Brennan, Dec 1, 2026, on testing the exponential clock with more than one body: "Well, let's just start. I think starting with two makes sense and then just kind of working our way up." Then, on Charles Misner's critique of Yilmaz's theory, which uses the same metric: "you can read his critique ... and see if he's got any recommended setups." Background: the exponential clock and rulers had just gone in as a flagged patch (C74), and the throat page (4.4.29.26) tested a single body. The metric is Yilmaz's, and the famous objection to Yilmaz's theory is Misner's: in it, he argued, nothing can move.
+> **Question (Dec 1, 2026).** What does the exponential clock do with more than one body? The plan was to start with two and work up, using the setups in Charles Misner's critique of Yilmaz's theory, which uses the same metric. Background: the exponential clock and rulers had just gone in as a flagged patch (C74), and the throat page (4.4.29.26) tested a single body. The metric is Yilmaz's, and the famous objection to Yilmaz's theory is Misner's: in it, he argued, nothing can move.
 
 **Result. Misner's objection misses us, but two and three bodies move correctly only if each body's pull is weighted by the clock rate where it sits.**
 
@@ -47,7 +47,7 @@ The check integrates the EIH equations with the switch s, after confirming the c
 ## What it means
 
 - Misner's critique was aimed at Yilmaz's field equations, not his metric. Our model has the metric without the field equations, and bodies at rest do fall. That leaves one real many-body question: what sets a body's pull?
-- The answer the data force is the clock-weighted pull: a body's pull is worth its mass times its clock rate. That reads as C70's price of energy (the price of energy at a place is its clock rate) applied to the source. If Brennan agrees, it closes the gap 4.4.29.18 left open, where "every mass slows its clock the same way" was assumed. It would be a source rule with an observational reason, matching general relativity at this order. **Not added to the axioms or core results; that is the maintainer's call.**
+- The answer the data force is the clock-weighted pull: a body's pull is worth its mass times its clock rate. That reads as C70's price of energy (the price of energy at a place is its clock rate) applied to the source. If it is adopted, it closes the gap 4.4.29.18 left open, where "every mass slows its clock the same way" was assumed. It would be a source rule with an observational reason, matching general relativity at this order. **Not added to the axioms or core results; that is the maintainer's call.**
 - Whether clock weighting keeps working at the next order (second post-Newtonian, where the double pulsar's timing is beginning to reach) is open. So is whether the ringing sync really gives linearized general relativity's moving-source terms. The second is the same question the pulsars raised in 4.4.29.23.
 
 ## Assumptions
