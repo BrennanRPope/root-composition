@@ -10,11 +10,15 @@ open Moves Moves.Layers SmallCurves
 -- At stride 2 the differences of 3x + 1 are 6 everywhere, and then 0.
 example : FadesAfter (2 : Fraction) 2 fun x => 3 * x + 1 := fun x => by dsimp only; constructive_ring
 example : ¬ FadesAfter (2 : Fraction) 1 fun x => 3 * x + 1 := fun h => absurd (h 0) (by decide)
+-- The second differences of x² are 8, and x(x − 1)(x − 2) is 0 at 0, 1 and 2 but not at 3.
+example : ¬ FadesAfter (2 : Fraction) 2 fun x => x * x := fun h => absurd (h 0) (by decide)
+example : ¬ FadesAfter (2 : Fraction) 0 fun x => x * (x - 1) * (x - 2) := fun h => absurd (h 3) (by decide)
 
 -- x³ at 3, strides of 2: 2·27 − 1 − 125.
 #guard bend 2 (fun x : Fraction => x * x * x) 3 = -72
 -- 1; 2, 1; 6, 4, 1; 20, 15, 6, 1: the right halves of 1, 2, 1 and 1, 4, 6, 4, 1 and the row after those.
-#guard [0, 1, 2, 3].map (fun n => [0, 1, 2, 3, 4].map (bendWeight n)) = [[1, 0, 0, 0, 0], [2, 1, 0, 0, 0], [6, 4, 1, 0, 0], [20, 15, 6, 1, 0]]
+#guard [0, 1, 2, 3].map (fun n => [0, 1, 2, 3, 4].map (bendWeight n)) =
+  [[1, 0, 0, 0, 0], [2, 1, 0, 0, 0], [6, 4, 1, 0, 0], [20, 15, 6, 1, 0]]
 -- Two bends of x⁵ at 1, strides of 1: 6·1 − 4·(32 + 0) + (243 − 1).
 #guard [0, 1, 2].map (fun n => bends 1 n (fun x : Fraction => x ^ 5) 1) = [1, 2 - 0 - 32, 120]
 -- x³ + x² three strides of 2 out: 216 + 36 on one side and −216 + 36 on the other.
@@ -36,7 +40,8 @@ def walkStep : Nat → Nat → Fraction := stepOf fun t direction => walkCorner 
 #guard pairing [0, 1] 2 (3, fun i => if i = 0 then 1 else 4) (5, fun i => if i = 0 then 2 else -1) = (19 : Fraction)
 
 -- Two steps, 1 and 2, and then three steps, 10, 20 and 30, undone from the last.
-#guard [0, 1, 2, 3, 4].map (fun r => thereAndBack (fun t (_ : Nat) => (t : Fraction) + 1) (fun t _ => 10 * ((t : Fraction) + 1)) 2 3 r 0) = [1, 2, -30, -20, -10]
+#guard [0, 1, 2, 3, 4].map (fun r => thereAndBack (fun t (_ : Nat) => (t : Fraction) + 1) (fun t _ => 10 * ((t : Fraction) + 1)) 2 3 r 0) =
+  [1, 2, -30, -20, -10]
 -- 1, 1 + 1, times 1 + 2, times 1 + 3.
 #guard [0, 1, 2, 3].map (growth fun r => (r : Fraction) + 1) = [1, 2, 6, 24]
 

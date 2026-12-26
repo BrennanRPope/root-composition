@@ -16,9 +16,11 @@ example : ¬ Parallel (stepBy (2 : Int) 1) (stepBy 2 (-1)) := by unfold Parallel
 example : Parallel (stepBy (2 : Int) 1) (stepBy 0 0) := by unfold Parallel; decide
 
 -- Two steps along one line may change places, also after a first step.
-example : ReorderedAlongLines [stepBy (1 : Int) 3, stepBy 2 1, stepBy 4 2] [stepBy 1 3, stepBy 4 2, stepBy 2 1] := .cons _ (.swap _ _ _ (by decide))
+example : ReorderedAlongLines [stepBy (1 : Int) 3, stepBy 2 1, stepBy 4 2] [stepBy 1 3, stepBy 4 2, stepBy 2 1] :=
+  .cons _ (.swap _ _ _ (by decide))
 -- Round a corner they may not: right 1 then up 1 has the face 1, and up 1 then right 1 has none.
-example : ¬ ReorderedAlongLines [stepBy (1 : Int) 0, stepBy 0 1] [stepBy 0 1, stepBy 1 0] := fun h => absurd (h.iteratedSum_eq [0, 1]) (by decide)
+example : ¬ ReorderedAlongLines [stepBy (1 : Int) 0, stepBy 0 1] [stepBy 0 1, stepBy 1 0] :=
+  fun h => absurd (h.iteratedSum_eq [0, 1]) (by decide)
 
 -- Steps right 2 and up 1, then left 1 and up 3, read along the right with slope c = 3. The sums at up, right·up and right·right·up are 4, 6
 -- and 0, so 4 − 3·6 = −14.
@@ -27,9 +29,11 @@ example : ¬ ReorderedAlongLines [stepBy (1 : Int) 0, stepBy 0 1] [stepBy 0 1, s
 #guard [1, 2, 3, 4].map (readAgainst 1 3 [stepBy (2 : Int) 1, stepBy (-1) 3] []) = [1, -11, 16, 16]
 
 -- A turn at every corner, a corner that runs on along its line, and one that runs on only later.
-example : TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 0 1, stepBy 2 0] := by simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
+example : TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 0 1, stepBy 2 0] := by
+  simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
 example : ¬ TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 2 0] := by simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
-example : ¬ TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 0 1, stepBy 0 (-3)] := by simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
+example : ¬ TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 0 1, stepBy 0 (-3)] := by
+  simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
 example : TurnsAtEveryCorner [stepBy (1 : Fraction) 0] := by simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
 
 -- A step of nothing goes nowhere, and only the directions on the list are looked at.

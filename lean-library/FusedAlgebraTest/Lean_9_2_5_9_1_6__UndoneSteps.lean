@@ -37,15 +37,19 @@ example : Collinear (stepBy (4 : Int) 1) (stepBy 4 1) (stepBy 3 5) := by unfold 
 #guard [[], [0], [1], [0, 1], [1, 0]].map (reading [signed true (-1) 3, signed false 2 1]) = [1, 3, -2, 0 + 1 * -2, 0 - 3 * 3]
 
 -- An edge takes the first step and undoes the second.
-example : Edge (stepBy 2 1) (stepBy (-1) 3) numberOfWord (undoInFront (stepBy (-1) 3) (takeInFront (stepBy 2 1) numberOfWord)) := take_undo _ _
+example : Edge (stepBy 2 1) (stepBy (-1) 3) numberOfWord (undoInFront (stepBy (-1) 3) (takeInFront (stepBy 2 1) numberOfWord)) :=
+  take_undo _ _
 example : ¬ Edge (stepBy 2 1) (stepBy (-1) 3) numberOfWord (undoInFront (stepBy 2 1) (takeInFront (stepBy (-1) 3) numberOfWord)) :=
   fun h => absurd (congrFun h [0]) (by decide)
-#guard shown (chainOfEdges [(stepBy 2 1, stepBy (-1) 3), (stepBy 4 0, stepBy 0 5)]) = [(true, -1, 3), (false, 2, 1), (true, 0, 5), (false, 4, 0)]
-#guard (edgesOfChain [signed false 2 1, signed true (-1) 3]).map (fun e => ((e.1 0, e.1 1), (e.2 0, e.2 1))) = [((2, 1), (0, 0)), ((0, 0), (-1, 3))]
+#guard shown (chainOfEdges [(stepBy 2 1, stepBy (-1) 3), (stepBy 4 0, stepBy 0 5)]) =
+  [(true, -1, 3), (false, 2, 1), (true, 0, 5), (false, 4, 0)]
+#guard (edgesOfChain [signed false 2 1, signed true (-1) 3]).map (fun e => ((e.1 0, e.1 1), (e.2 0, e.2 1))) =
+  [((2, 1), (0, 0)), ((0, 0), (-1, 3))]
 
 -- The rules of unwinding: a step against its own undo, a step of nothing, and the outer two of three on one line.
 example : UnwindsTo [signed true 2 1, signed false 2 1, signed false 4 0] [signed false 4 0] := .cancel true _ _
-example : UnwindsTo [signed false 4 0, signed false 1 2, signed true 3 6, signed false 0 0] [signed false 4 0, signed false 0 0, signed true 3 6, signed false 1 2] :=
+example : UnwindsTo [signed false 4 0, signed false 1 2, signed true 3 6, signed false 0 0]
+    [signed false 4 0, signed false 0 0, signed true 3 6, signed false 1 2] :=
   .cons _ (.trade false _ _ _ _ (by unfold Collinear; decide))
 -- Two different steps can't be left out: right 2 and up 1, then the undo of left 1 and up 3, reads 3 to the right.
 example : ¬ UnwindsTo [signed false 2 1, signed true (-1) 3] [] := fun h => absurd (congrFun h.reading_eq [0]) (by decide)
@@ -67,9 +71,11 @@ def twoNumbers (lowest topmost : Int) : Coords Int 1 := (lowest, topmost)
 
 /-- Two heights over the floor. A first letter, right or up, takes the first new point to 5 or 7 at the floor less 2 or 3 of itself, and the
     second to 1, 4 or 6, −1 below less 10 or 11 of itself. -/
-def twoHeights : Heights Int (Fin 2) 2 := (Heights.floor.up (stepBy (R := Int) 5 7) (stepBy 2 3)).up (stepBy (twoNumbers 1 4) (twoNumbers 6 (-1))) (stepBy 10 11)
+def twoHeights : Heights Int (Fin 2) 2 := (Heights.floor.up (stepBy (R := Int) 5 7) (stepBy 2 3)).up
+  (stepBy (twoNumbers 1 4) (twoNumbers 6 (-1))) (stepBy 10 11)
 
--- One hundred at the floor, 2 of the first new point and 3 of the second. Right off: 3·1 + 2·5, 3·4 − 2·2, −10·3. Up off: 3·6 + 2·7, 3·(−1) − 2·3, −11·3.
+-- One hundred at the floor, 2 of the first new point and 3 of the second.
+-- Right off: 3·1 + 2·5, 3·4 − 2·2, −10·3. Up off: 3·6 + 2·7, 3·(−1) − 2·3, −11·3.
 #guard [0, 1].map (fun i => numbersOf (offFirst twoHeights i (threeNumbers 100 2 3))) = [[13, 8, -30], [32, -9, -33]]
 -- 100 + 2 + 3, 13 + 8 − 30, 32 − 9 − 33. Then up off the first of them: −30·6 + 8·7, −30·(−1) − 8·3, 30·11.
 #guard [[], [0], [1], [0, 1]].map (valueAt twoHeights (threeNumbers 100 2 3)) = [105, -9, -10, -124 + 6 + 330]
@@ -77,7 +83,8 @@ def twoHeights : Heights Int (Fin 2) 2 := (Heights.floor.up (stepBy (R := Int) 5
 example : (Heights.floor (R := Int) (ι := Fin 2)).Faithful := faithful_floor
 -- A new point that goes to nothing at every letter reads like the floor: it is there for nothing.
 example : ¬ ((Heights.floor (R := Int) (ι := Fin 2)).up (fun _ => (0 : Int)) (fun _ => 0)).Faithful := fun h =>
-  absurd (h ((1 : Int), (0 : Int)) ((0 : Int), (1 : Int)) (funext fun | [] => rfl | _ :: _ => rfl)) fun e => absurd (congrArg Prod.fst e) (show ¬ (1 : Int) = 0 by decide)
+  absurd (h ((1 : Int), (0 : Int)) ((0 : Int), (1 : Int)) (funext fun | [] => rfl | _ :: _ => rfl))
+    fun e => absurd (congrArg Prod.fst e) (show ¬ (1 : Int) = 0 by decide)
 
 -- From 1 on the floor, taking and undoing the same step stays there. From 2 no chain starts.
 example : Passes (Heights.floor (R := Int) (ι := Fin 2)) [(stepBy 2 1, stepBy 2 1)] (1 : Int) :=
@@ -100,4 +107,5 @@ example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) := by
 -- On dial 1 the entries are the reading's own, 3, −2, −9, −2. On dial 2 the faces double.
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesOfSignedSteps 1 [signed false 2 1, signed true (-1) 3]).entry = [3, -2, -9, -2]
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesOfSignedSteps 2 [signed false 2 1, signed true (-1) 3]).entry = [3, -2, -18, -4]
-#guard [[], [0], [1], [0, 1], [1, 0]].map (withLeadingOne 2 (layerAggregatesOfSignedSteps 2 [signed false 2 1, signed true (-1) 3])) = [1, 6, -4, -36, -8]
+#guard [[], [0], [1], [0, 1], [1, 0]].map (withLeadingOne 2 (layerAggregatesOfSignedSteps 2 [signed false 2 1, signed true (-1) 3])) =
+  [1, 6, -4, -36, -8]
