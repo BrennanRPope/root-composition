@@ -370,3 +370,5 @@ physics	LeaningHelix.Walker.G.mul	CircleOp.ComplexNumber.mul	Dec 26, 2026	the pr
 physics	LeaningHelix.Walker.G.add	CircleOp.ComplexNumber.add	Dec 26, 2026	the sum of two complex numbers
 physics	LeaningHelix.Zigzag.M2.ext	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same four entries are equal
 math	FlipsOnPairs.GQ.ext	CircleOp.ComplexNumber.ext	Dec 26, 2026	two complex numbers with the same two parts are equal
+math	FlipsOnPairs.GQ.ext_iff	CircleOp.ComplexNumber.ext_iff	Dec 26, 2026	two complex numbers are equal exactly when both parts are
+physics	LeaningHelix.Zigzag.M2.ext_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are

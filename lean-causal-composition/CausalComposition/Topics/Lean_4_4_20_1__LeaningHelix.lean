@@ -137,7 +137,6 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 namespace LeaningHelix
 open CircleOp (ComplexNumber TwoByTwoMatrix)
 open CircleOp.ComplexNumber (conjugate ofReal)
-open CircleOp.TwoByTwoMatrix (one zero smul)
 
 /-! ## A. A circular lean: no speed limit, and moving clocks run fast -/
 
@@ -919,6 +918,9 @@ theorem same_tick_ratio (H x y : Moves.Fraction) (hH : H ≠ 0) (hy : y ≠ 0) :
 
 /-! ### L. No grid: open space, any direction -/
 
+section OpenSpace
+open CircleOp.TwoByTwoMatrix (one zero smul)
+
 -- The matrices are the shared 2 × 2 matrix with two-part fractions as entries, `TwoByTwoMatrix (ComplexNumber
 -- Moves.Fraction)` (`Foundations/Lean_7_1_2__TwoByTwoMatrix`), with its identity `one` and its `zero`.
 
@@ -1020,6 +1022,8 @@ theorem plane_is_full (B : TwoByTwoMatrix (ComplexNumber Moves.Fraction)) (hx : 
   have hzdim := congrArg (fun x => x.bottomRight.im) hz
   simp [sx, sy, sz, zero] at hxare hxaim hxbre hxbim hxcre hxcim hxdre hxdim hyare hyaim hybre hybim hycre hycim hydre hydim hzare hzaim hzbre hzbim hzcre hzcim hzdre hzdim
   ext <;> simp [zero] <;> constructive_arith
+
+end OpenSpace
 
 /-! ### M. The turning arrays built from turns and their undo -/
 
