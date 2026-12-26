@@ -36,7 +36,7 @@ save_small(fig, os.path.join(here, "figures", "fr1_one_result_two_halves.png"), 
 
 # fr2: the pier and its two banks, now and as proposed
 fig, axes = plt.subplots(2, 1, figsize=(8.4, 9.2)); fig.subplots_adjust(left=.02, right=.98, top=.93, bottom=.02, hspace=.2)
-for ax, title, left, right in ((axes[0], "2.11 as it stands", ("Relativity", "how the clocks' gap moves"), None), (axes[1], "2.11 as proposed", ("Relativity", "how the clocks' gap moves"), ("Quantum", "squares kept: a turn"))):
+for ax, title, left, right in ((axes[0], "2.11 as it stands", ("Relativity", "how the clocks' gap moves"), None), (axes[1], "2.11 as proposed", ("Relativity", "how the clocks' gap moves"), ("Quantum", "steps keep right angles"))):
     ax.set_xlim(0, 10); ax.set_ylim(0, 4.6); ax.axis("off"); ax.set_title(title, loc="left", fontsize=20)
     ax.add_patch(FancyBboxPatch((3.9, .5), 2.2, 1.9, boxstyle="round,pad=.05,rounding_size=.15", fc=SOFT, ec=INK, lw=2)); words(ax, 5, 1.45, "2.11", fontsize=22)
     ax.plot([.2, 5], [2.75, 2.75], color=BLUE, lw=8, solid_capstyle="butt"); words(ax, .2, 3.85, left[0], ha="left", fontweight="bold", color=BLUE); words(ax, .2, 3.25, left[1], ha="left")

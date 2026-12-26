@@ -720,7 +720,7 @@ what core result 2.11 says and rests on. 2.11's adopted text is in section 2 and
   *Readings half:* a step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two far ends of one
   shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), today's form of
   the pull, on every dial. *Arrows half:* a step that hides its order from two far pages added and subtracted is a table of
-  fixed shares with no rest, and a turn if it also keeps the total of the squares.
+  fixed shares with no rest; if it also keeps the total of the squares, its columns stand at right angles and are equally long.
 - *What it would give:* one proof under the pull between clocks and under steps that add arrows, with a proved result on
   the relativity side and one on the quantum side ([BOTH-SIDES.md](BOTH-SIDES.md)); today 2.11 has the first only.
 - *What it would trade:* the named reading *ensemble additivity* for another, *a hidden order*: the same step at two far
