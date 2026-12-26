@@ -133,8 +133,7 @@ Not tested yet, most fundamental first:
 - **The rest of the math library,** a file at a time, starting with the files most others build on.
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
-  `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`;
-  on page 9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
+  `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (areas, angles, Γ): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
