@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 /-!
 # Γ's t-form on [α, β] by power substitution (page 9.2.5.4.28)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). Γ's usual form
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. Γ's usual form
 is ∫ t^(s−1) e^(−t) dt. At a fraction s = (n + 1)/q its height t^(n/q)·t^(−Q/q)·e^(−t) is a number at each t
 (fraction powers, pages 9.2.5.4.24 and 9.2.5.4.25), rising times falling, so it has a box area (page 9.2.5.4.26).
 Substituting t = u^q turns it into q times the area of u^n·e^(−u^q), the height page 9.2.5.4.21 built Γ at

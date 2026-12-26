@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces: proof golf, Fermat by necklaces (tree 9.2.5.3.6)
 
-  Brennan, Dec 11, 2026: "Do the necklaces".
+  Added Dec 11, 2026.
 
   Fermat's little theorem again, by the loops move. Lay out every string of p beads in a colours: a^p strings.
   Spin a string one bead (the first bead goes to the back). A one-colour string doesn't move; there are a of them.

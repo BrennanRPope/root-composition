@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
 /-!
 # Γ(kp/kq) = Γ(p/q): Gamma depends only on the fraction (page 9.2.5.4.23)
 
-Brennan, Dec 13, 2026 ("Prove it next", "Start it"): the same fraction written two ways, such as 2/4 and 1/2, gives
+Added Dec 13, 2026: the same fraction written two ways, such as 2/4 and 1/2, gives
 the same Γ. Picture: put u = v^k. The curve v^(kp−1) e^(−v^(kq)) out to Y has 1/k of the area of u^(p−1) e^(−u^q)
 out to Y^k, so (kq) · ∫₀^∞ v^(kp−1) e^(−v^(kq)) dv = q · ∫₀^∞ u^(p−1) e^(−u^q) du. Here it is checked term by term on
 the e^(−t) series: each term's antiderivative v^(kN)/(kN) is (1/k) · u^N/N at u = v^k. One argument for every

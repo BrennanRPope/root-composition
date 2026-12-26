@@ -9,9 +9,9 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
   Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md and checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Over any commutative ring R (so over fractions).
 
-  Brennan, Dec 8, 2026 (math channel): "Could triple numbers model a magnetic monopole?", "A 3-part number which
-  has been proven not to fully work, but do we need it to fully work? We can also use octonions", "Test both",
-  "I was thinking of the hairy ball theorem", "Test 5, 6 and 7".
+  The questions (Dec 8, 2026): could triple numbers model a magnetic monopole? A 3-part number is proved not to work fully,
+  but does it need to, and do octonions do better? Both are tested here, with the hairy ball theorem as a guide, and with
+  5, 6 and 7 parts.
 
   Near a magnetic charge, translations fail to group by a phase set by the charge enclosed (Jackiw 1985); for
   a uniform charge density the failure is (charge density) × (volume of the tetrahedron the three steps span).

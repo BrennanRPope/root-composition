@@ -291,13 +291,13 @@ theorem roundtrip_wall (R : Type) [CircRing R] :
     F4  every a is on the wall or off it, and we can tell which
                                        (a test: `is_wall a` decides a = w)
 
-  F2 carries the way back as data, a map, rather than only saying one exists (Dec 18, 2026, Brennan's yes:
-  "Yes to both"). Saying it exists and then picking one needed the axiom of choice (`Classical.choose`); carrying
+  F2 carries the way back as data, a map, rather than only saying one exists (since Dec 18, 2026). Saying it exists and then
+  picking one needed the axiom of choice (`Classical.choose`); carrying
   the map is how constructive algebra states a field (a "discrete field" with its inverse given), and it is what
   makes the reciprocal below choice-free. F3 is the convention that makes 1/0 = 0, the one core Lean's
   `Lean.Grind.Field` asks for (`inv_zero`); the existence form of F2 is kept as the theorem `way_back`.
-  F4 is the test that says which side of the wall an element is on (Dec 18, 2026, Brennan's pick: "Switch to zero
-  test"). Constructive logic doesn't give "on the wall or off it" for free, so a field states it, carried as data
+  F4 is the test that says which side of the wall an element is on (since Dec 18, 2026). Constructive logic doesn't give "on
+  the wall or off it" for free, so a field states it, carried as data
   like F2's map; with it the field is a discrete field in the sense of Mines, Richman and Ruitenburg. It replaced
   an earlier F4, back (back a) = a, the involution law of Bergstra and Tucker's meadows, which is now the theorem
   `back_back`, proved one side of the wall at a time (on it by F3, off it because way backs are unique). The test

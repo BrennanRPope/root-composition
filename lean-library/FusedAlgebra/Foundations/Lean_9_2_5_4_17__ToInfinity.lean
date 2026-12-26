@@ -3,7 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_17__to-infinity/
 
-  Brennan (Dec 13, 2026): "Yes build those 5 steps". This is step 4 of 5 toward Gamma. Step 3 (9.2.5.4.16) took the
+  Part of the five steps toward Gamma set on Dec 13, 2026. This is step 4 of 5 toward Gamma. Step 3 (9.2.5.4.16) took the
   area under a curve whose heights are numbers, out to a fraction X. Here the area goes out to infinity.
 
   The picture: take the areas out to the ends 0, 1, 2, …. Past the j-th end, every later area stays within a tail of

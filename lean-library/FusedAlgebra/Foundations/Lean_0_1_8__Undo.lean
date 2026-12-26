@@ -4,10 +4,8 @@
 
   Core Lean 4 only (no mathlib, no `sorry`, no real numbers, no choice). Page: topics/0__trunk/0_1_8__undo/README.md.
 
-  Brennan, Dec 18, 2026 (call): "let's do the undo first. I had the undo in my theory originally when I was first
-  looking at this a couple decades ago. And I had trouble figuring out the best way to do it." And: "I was able to
-  compose things ... deterministically, but whenever I went to go decompose them, then I had to choose different ways
-  to do it."
+  Why undo comes first (Dec 18, 2026): composing is deterministic, but taking a composed value apart seemed to need a
+  choice among several ways to do it. Undo answers that before anything is built on it.
 
   Picture: the element a on dial k is the line y = (1 + k·a)·x + a (page 0.7). Its undo is the same line mirrored
   across the diagonal y = x, the inverse function, and composing the two gives y = x, the element 0. A flat line

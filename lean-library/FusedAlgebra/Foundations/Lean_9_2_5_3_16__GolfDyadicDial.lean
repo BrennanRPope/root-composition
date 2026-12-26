@@ -3,17 +3,17 @@
   well-ordered scale of sizes (tree 9.2.5.3.16)
   ==========================================================================================================
 
-  Dec 14, 2026: written in the cloud, built on Brennan's Mac Studio and merged (f169ed0); in the library and CI.
+  Dec 14, 2026: written in the cloud, built locally and merged (f169ed0); in the library and CI.
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_16__dyadic-dial/.
 
-  Brennan, Dec 14, 2026 (call), on looking at each open lead now that the language exists: "Start both."
+  Started Dec 14, 2026, when each open lead was looked at again now that the language exists.
   Lead 1.4.5, the fractional power set. With choice, sizes are well-ordered, and a dial of power sets
   P^(1/2), P^(1/4), ... is impossible: the values P^(1/2^k)(x) would fall forever. Page 1.4.5 proves this with ℕ
   standing in for the sizes (`no_dyadic_dial`). Here the same argument runs once for every well-ordered scale of
   sizes, with no case split: one move, descent, does the work.
 
   **The move.** `yield_property_holds_nowhere_by_descent_along_well_founded_order` (page 9.2.5.2, Missing): descent with the order as a parameter, first built here as
-  descent along well-founded order and merged with descent on Brennan's review (Dec 14, 2026: "Merge all three").
+  descent along well-founded order and merged with descent in the move review of Dec 14, 2026.
 
   Known math: the ZFC obstruction is the standard well-ordering argument (page 1.4.5, finding 3). What is new here
   is only that it is written once, in moves, for every well-ordered scale.

@@ -4,7 +4,7 @@ import FusedAlgebra.Lean_0_1__Base
 /-!
 # The Lee–Yang climb as one more composition (page 9.1.4)
 
-Brennan asked whether the climb `a → a + 1` in the Lee–Yang ℓp rule is the operation at work.
+The question is whether the climb `a → a + 1` in the Lee–Yang ℓp rule is the operation at work.
 This file proves the naming part exactly:
 
 * `wt_succ_eq_circK`: the weight one step up is one more composition at dial `k = 1` with the

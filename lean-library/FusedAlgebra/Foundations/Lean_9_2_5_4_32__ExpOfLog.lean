@@ -3,8 +3,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 /-!
 # e^(log t) = t (page 9.2.5.4.32)
 
-Brennan, Dec 14, 2026: "build t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes any
-s"; "Build area log"; and on the route, "The more geometric proofs, the better." Step 3 of that ask: e undoes log, so
+The goal (Dec 14, 2026): t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes any s, with
+geometric proofs where there is a choice. Step 3 of it: e undoes log, so
 t^1 = t and the power of a number (page 9.2.5.4.30) agrees with t itself.
 
 The proof is two pictures and a telescope, with no estimate constants:

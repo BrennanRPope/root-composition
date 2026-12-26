@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 /-!
 # The chain rule, and e^(−u^q) as a curve (page 9.2.5.4.20)
 
-Step 2 of the road to Γ at fractions (Brennan, Dec 13, 2026: "Yes let's go!"). The chain rule on curves with
+Step 2 of the road to Γ at fractions (begun Dec 13, 2026). The chain rule on curves with
 second-order antiderivatives (candidate move **yield close antiderivative along rising curve**), a number curve read
 along a rising fraction curve (`NumberCurve.along`), e^(−u^q) for q = Q + 1 on [0, X] as a number curve, and the
 first check ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q). Core Lean only, no `sorry`.

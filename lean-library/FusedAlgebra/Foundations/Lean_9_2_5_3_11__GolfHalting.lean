@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting: proof golf, the halting problem in moves (tree 9.2.5.3.11)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Halting problem".
+  Picked as the next hole on Dec 11, 2026.
 
   The halting problem: no program can tell, for every program p and input q, whether p halts on q. The proof in
   moves is the diagonal again, now on programs. Lay out a table: row p, column q, entry "does p halt on q". Suppose a

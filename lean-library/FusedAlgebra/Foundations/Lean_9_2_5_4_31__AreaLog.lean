@@ -5,7 +5,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
 /-!
 # log as the area under 1/x (page 9.2.5.4.31)
 
-Brennan, Dec 14, 2026: "Build area log". The second step toward t^s for every number s (page 9.2.5.4.30): log t
+The second step (Dec 14, 2026) toward t^s for every number s (page 9.2.5.4.30): log t
 read as the area under 1/x from 1 to t, shown equal to the series log of page 9.2.5.4.6, so there is still one log.
 
 * **Area log equals series log.** For fractions 0 < a ≤ b, the area under 1/x from a to b (left sums, page
@@ -17,12 +17,13 @@ read as the area under 1/x from 1 to t, shown equal to the series log of page 9.
 * **log(x·y) = log x + log y** for fractions x, y > 0 (`yield_log_of_product_equal_sum_of_logs`), from scaling
   and log 1 = 0.
 
-Brennan, Dec 14, 2026, on this route: "The more geometric proofs, the better." The next steps take the geometric
+The project prefers geometric proofs, so the next steps take the geometric
 route wherever there is a choice.
 
 Open, the next step: e^(log t) = t, so t^1 = t. Then Γ's integral for any s.
 
-Fields rule (Brennan, Dec 13, 2026): none of these fits as a field. Each is a fact about two numbers or two areas, not
+Fields rule (Dec 13, 2026; first ask whether a new move could be a field): none of these fits as a field. Each is a fact
+about two numbers or two areas, not
 a fact one object carries.
 
 Known math: ln t = ∫₁ᵗ dx/x is the textbook definition, with ln(xy) = ln x + ln y from the substitution x ↦ cx.

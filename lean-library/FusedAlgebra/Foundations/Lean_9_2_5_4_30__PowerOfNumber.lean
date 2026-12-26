@@ -4,8 +4,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
 /-!
 # e and t to the power of a number (page 9.2.5.4.30)
 
-Brennan, Dec 14, 2026: "build t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes any
-s". Step 1 of that ask: e to any number, then t^s for any number s and any fraction t > 0.
+The goal (Dec 14, 2026): t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes any s. Step 1
+of it: e to any number, then t^s for any number s and any fraction t > 0.
 
 * **e to a number.** exp's series has every coefficient 1, so cos's build for a number (page 9.2.5.4.10) takes it as
   it is: `expOfNumber X` is that build with all coefficients 1. A fraction as a number gets the old exp

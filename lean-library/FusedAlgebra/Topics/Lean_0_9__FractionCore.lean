@@ -5,9 +5,8 @@
   Companion: topics/0__trunk/0_9__fractions-underneath/README.md and checks.py. Core Lean 4.37.0-rc1 only
   (no mathlib), no `sorry`. Every number is a whole number or a fraction (`Rat`); no real number is used.
 
-  Brennan, Dec 8, 2026, 00:57 CT (main chat): "Let's correct the smoothness assumption next". His plan
-  (Dec 7 call): a finite or rational core, with real-number (smooth) models proved as its limit; "I think
-  space is grainy underneath, so we definitely don't wanna assume that it's smooth" (Dec 4).
+  The goal (Dec 8, 2026): correct the smoothness assumption. The plan is a finite or rational core, with real-number (smooth)
+  models proved as its limit; the working conjecture is that space is grainy underneath, so smoothness is not assumed.
 
   What this file shows, on fractions alone:
     A. Turns. Turns of a cell (value pairs c² + s² = 1) with fraction parts close under multiplication

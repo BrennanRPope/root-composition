@@ -36,9 +36,9 @@
   the union's count is the total of the slices' counts (partition into level sets, then the total over its slices, page
   9.2.5.1); for measured sets, which can't be listed point by point, the one rule does the same job.
   The dial is then plain algebra on the pieces (`pieces_on_dial_iff`): the operation adds a and b, in which the shared
-  piece sits twice, and the dial is where the cross term k·a·b takes the second one away. (Brennan, Dec 22, 2026, on
-  the earlier move that started from the doubled count and corrected it: "I'd rather it be more of a more fundamental
-  kind of set operation there".)
+  piece sits twice, and the dial is where the cross term k·a·b takes the second one away. (An earlier
+  move started from the doubled count and corrected it; since Dec 22, 2026 the split, a more fundamental set operation,
+  takes its place.)
 
   Moves used: partition into level sets and yield aggregate equal by levelwise composition (candidates, page 9.2.5.1),
   yield composition with absorbing element equal absorbing element. New fields: `AdditiveContent.size`,

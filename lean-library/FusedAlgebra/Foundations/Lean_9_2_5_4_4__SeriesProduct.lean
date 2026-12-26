@@ -1,7 +1,7 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct: the series product, exp (a + b) = exp a · exp b (tree 9.2.5.4.4)
 
-  Brennan, Dec 12, 2026: "Yes, after caching" (to exp (a + b) = exp a · exp b and exp x · exp (−x) = 1).
+  Added Dec 12, 2026: exp (a + b) = exp a · exp b and exp x · exp (−x) = 1.
 
   Multiply the first M terms of exp a by the first M terms of exp b: that fills an M × M square of products
   aⁱ/i! · bʲ/j!. The diagonal i + j = s adds up to (a + b)ˢ/s! (the binomial theorem over s!), so the triangle

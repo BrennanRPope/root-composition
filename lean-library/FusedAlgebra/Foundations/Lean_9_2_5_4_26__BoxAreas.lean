@@ -5,7 +5,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 /-!
 # Box areas: the area under number heights (page 9.2.5.4.26)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). The t-form of Γ
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. The t-form of Γ
 has heights that are numbers (brackets), not fractions, so the left sums of page 9.2.5.4.14 can't see them. Here the
 area is set by honest boxes: a **floor** on a piece [x, y] is a fraction at or below every height there, a
 **ceiling** one at or above. The merge (`yield_lower_box_sum_at_most_upper_box_sum`) says any floor sum is at most

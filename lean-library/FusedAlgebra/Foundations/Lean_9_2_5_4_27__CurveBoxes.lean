@@ -3,7 +3,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 /-!
 # Number curves and box areas agree (page 9.2.5.4.27)
 
-Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). Page 9.2.5.4.16
+Part of the run begun Dec 14, 2026: negative powers, then Γ written as an integral over t. Page 9.2.5.4.16
 gives an area to a number curve (curves of fractions closing in) through left sums; page 9.2.5.4.26 gives an area to
 number heights through floor and ceiling boxes. Here the two meet: a number curve's area sits over every honest floor
 sum and under every honest ceiling sum of its values, for any cutting of [a, b]

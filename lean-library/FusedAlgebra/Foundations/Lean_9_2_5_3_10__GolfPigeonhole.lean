@@ -2,7 +2,7 @@
   FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole: proof golf, the pigeonhole principle in moves
   (tree 9.2.5.3.10)
 
-  Brennan, Dec 11, 2026, picking the next hole: "Pigeonhole".
+  Picked as the next hole on Dec 11, 2026.
 
   The pigeonhole principle: put more pigeons than holes, and two pigeons share a hole. The proof in moves: if no two
   shared, the pigeons' holes would be a list with no repeats sitting inside the list of holes, and such a list is no

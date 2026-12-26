@@ -5,9 +5,8 @@
   Companion: topics/9__reviews/9_2_5__proof-moves/9_2_5_6__motion/README.md. Core Lean 4 only (no mathlib, no
   `sorry`), and no real numbers: every value is an element of a commutative semiring (or ring) on a dial k.
 
-  Brennan, Dec 14, 2026 (call): "I'm curious if we can start working our way up to maybe Newton's laws";
-  "If there are already proofs in our repo, then I think we should redo them as RCL"; "I don't want to have two
-  different ways to prove the same thing." So the dial-0 forms on page 6.2.9.3.1.1 (`verlet_free_steady`,
+  The goal (Dec 14, 2026): work up to Newton's laws of motion. Proofs already in the repo are redone in Root Composition
+  Language, one proof per fact. So the dial-0 forms on page 6.2.9.3.1.1 (`verlet_free_steady`,
   `second_difference_is_pull`, `verlet_undoes`) are now read off the theorems here, and keep their names there.
 
   The picture. A body's readings at ticks 0, 1, 2, … are a run. A steady run is a climb up the helix: a start and a

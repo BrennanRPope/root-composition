@@ -3,8 +3,7 @@
 
   Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/
 
-  Brennan (Dec 12, 2026, call): "after we get pi, I'm looking to uh, go for i next. Even though you just said we
-  didn't need complex numbers, I'm kind of curious if we could derive i as well."
+  The question after π (Dec 12, 2026): the work so far needs no complex numbers, but can i be derived as well?
 
   The story in four steps:
   1. On the line the operation has no half of the half turn: no fraction q has q ∘ q = −2 (dial 1), because

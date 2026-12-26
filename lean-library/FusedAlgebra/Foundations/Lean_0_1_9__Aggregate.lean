@@ -3,11 +3,10 @@
   ==================================================================================================================
 
   Core Lean 4 only (no mathlib, no `sorry`, no real numbers, no choice). Page: topics/0__trunk/0_1_9__aggregate/README.md.
-  DRAFT on a branch: a proposal, not on main until Brennan says yes.
+  Status: working, as its page says.
 
-  Brennan, Dec 18, 2026: "There may be an aggregate operation that relies on the weighted circle operation", then
-  "Explore the aggregate", "We do need to understand the grain of each dial", and "It's still technically built on
-  one operation".
+  The question (Dec 18, 2026): is there an aggregate that rests on the weighted circle operation, what is the grain of each
+  dial, and does all of it still rest on one operation?
 
   Picture: the operation combines two things. The aggregate combines a whole list (a column, a group) by running the
   operation along it, the way SQL's SUM runs + down a column. Because the operation groups any way and ignores order,
@@ -301,8 +300,8 @@ end BagTwoDials
 
 /-! ## 5. One compose and one decompose, defined on the most general record; the simpler levels fall out
 
-Brennan, Dec 18, 2026: "I think we could have a version of the operations at each level, for both composition and
-decomposition", then "the grid would fall out of it, simplified for the level you are working at". So compose and
+The aim (Dec 18, 2026): one version of the operation at each level, for both composition and decomposition, with the grid
+falling out of it, simplified for the level in use. So compose and
 decompose are defined once, on the tree of how a value was built (the record that keeps everything), and the list and
 bag levels are theorems: what the same definitions become once the operation groups, and once it also ignores order. -/
 

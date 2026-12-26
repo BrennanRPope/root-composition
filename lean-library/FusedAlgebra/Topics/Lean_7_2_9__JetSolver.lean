@@ -5,7 +5,7 @@
   Companion: topics/7__pure-math/7_2_9__jet-solver/README.md, jets.py and checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `constructive_arith` does the ring arithmetic.
 
-  Brennan (Dec 1, 2026): a usable algebra, with a geometric view, for solving differential
+  The goal (Dec 1, 2026): a usable algebra, with a geometric view, for solving differential
   equations, with the tools as simple as they can be.
 
   A jet of order 1 with step k is a value and a rate, a + b·ε with ε² = k·ε; it is the same thing

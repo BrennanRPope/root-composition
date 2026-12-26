@@ -4,13 +4,13 @@
 
   Companion: topics/9__reviews/9_2_5__proof-moves/README.md, section "Moves as programs". Core Lean 4 only.
 
-  Brennan, Dec 9, 2026 (call): a proof move "I really think it's a function"; "closer to a programmatic function
-  than ... a mathematical function". This file takes him at his word. A chain of compositions on one dial is
+  A proof move can be read as a function, closer to one in a program than to one in mathematics (Dec 9, 2026). This file takes
+  that literally. A chain of compositions on one dial is
   written as a tree (`OpTerm`), the moves become functions on trees, and each function comes with a proof that it
   never changes what the tree means (`denote`). Running regroup, swap and collapse together is a normaliser: read
   the tree's leaves into a list, drop the zeros and compare what is left as a bag. That is checked by running the
   program, not by searching for a proof. Until Dec 18, 2026 this file had its own normaliser and tactic for one dial
-  (`circ_ac`, leaves sorted); on Brennan's yes it merged into `constructive_ac` (page 9.2.5,
+  (`circ_ac`, leaves sorted); it then merged into `constructive_ac` (page 9.2.5,
   Lean_9_2_5__ConstructiveRing.lean, section 5), which does the same for any operation with
   `Std.Associative`/`Std.Commutative` instances, drops the unit when there is a `Std.LawfulIdentity` instance
   (0 on every dial, ProofMoves), and needs no choice.

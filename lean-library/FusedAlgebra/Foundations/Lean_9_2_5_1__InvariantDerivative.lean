@@ -18,10 +18,10 @@
   used: the Tate curve's invariant differential pulls back to du/u = da/(1 + a)
   (`TateDifferential.scaling_derivative_on_period_curve_coefficient`, page 7.4.2.1).
 
-  Candidate field (Brennan, Dec 14, 2026: "first check to see whether it could be done as a field"). It is not a new
+  Candidate field (the fields rule of Dec 14, 2026: check first whether a new move could be a field). It is not a new
   stored part: it is read off the existing field `Aff.slope` and the dual number's `tangent` field, and is written so
-  a proof reads it like a field. Added as a candidate on the coordinator's word (Dec 15, 2026), with 0 uses outside
-  page 7.4.2.1, for Brennan's review; nothing here is promoted.
+  a proof reads it like a field. Added as a candidate on Dec 15, 2026, with 0 uses outside
+  page 7.4.2.1, for the maintainer's review; nothing here is promoted.
 
   Standard terms: left-invariant vector field, the invariant derivation of a one-dimensional Lie group (Lie theory);
   the Euler or theta operator u·d/du (number theory, q-series); the homogeneity operator (algebra); forward-mode
