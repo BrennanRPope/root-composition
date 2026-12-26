@@ -47,8 +47,8 @@ private def bothParts {R : Type} (x : QuadraticPair R) : R × R := (x.re, x.im)
 -- The edges: nothing, and one value.
 #guard bothParts (aggregateState (1 : Int) 2 []) = (1, 0)
 #guard bothParts (aggregateState (1 : Int) 2 [7]) = (1, 7)
--- On k = 0, d = 1 slopes of 1/2 and 1/3 turn to a slope of (5/6)/(5/6) = 1.
-#guard finalize (aggregateState (0 : Fraction) 1 [1 / 2, 1 / 3]) = 1
+-- On k = 0, d = 1 slopes of 1/2 and 1/5 turn to a slope of (7/10)/(9/10) = 7/9.
+#guard finalize (aggregateState (0 : Fraction) 1 [1 / 2, 1 / 5]) = 7 / 9
 
 /-! ## Trees, and a tree with a branch cut out -/
 
@@ -132,6 +132,8 @@ private def undone (step : String) : Fraction := if step = "a" then -1 / 2 else 
 #guard wordValue (circK 1) 0 value undone [] = 0
 -- Folded from the right, starting from the last value given: 1 − (2 − 10) = 9.
 #guard wordValue (· - ·) 10 value undone [first, second] = 9
+-- With a step undone in it: 1 − (−1/2 − 10) = 23/2.
+#guard wordValue (· - ·) 10 value undone [first, firstBack] = 23 / 2
 
 /-! ## Loops -/
 
@@ -180,5 +182,7 @@ private def setting {R : Type} [Lean.Grind.CommRing R] : Nat → R
 #guard (List.range 3).map (palindromePoly (2 : Int) setting 2) = [20, 40, 108]
 -- With the centre at t³ and one side: 5·8 + 2·(16 + 4) = 80.
 #guard palindromePoly (2 : Int) setting 3 1 = 80
+-- The edge: with more sides than the centre is high, the lower power stops at t⁰. 5·2 + 2·(4 + 1) + 4·(8 + 1) = 56.
+#guard palindromePoly (2 : Int) setting 1 2 = 56
 -- The two agree: t = 2 has s = 2 + 1/2, and 108 = 2²·27.
 #guard traceForm (5 / 2 : Fraction) setting 2 = 27
