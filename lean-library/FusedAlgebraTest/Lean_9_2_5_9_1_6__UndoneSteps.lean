@@ -95,14 +95,14 @@ example : ¬ Passes (Heights.floor (R := Int) (ι := Fin 2)) [] (2 : Int) := fun
 def oneStepHeight : Heights Int (Fin 2) 1 := Heights.floor.up (stepBy (R := Int) 2 1) (stepBy 0 0)
 
 -- From 1 on the floor, taking the step and undoing nothing leads to that new point.
-example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) := by
-  have none (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word = 0 := valueAt_zeros oneStepHeight word
-  have none' (undone taken : Int) (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word + 0 * undone =
-      valueAt oneStepHeight (zeros 1) word + taken * valueAt oneStepHeight (zeros 1) word := by rw [none]; constructive_ring
-  exact ⟨twoNumbers 1 0, funext fun | [] => rfl | 0 :: word => none word | 1 :: word => none word, funext fun
+example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) :=
+  have none (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word = 0 := valueAt_zeros oneStepHeight word;
+  have equal (undone taken : Int) (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word + 0 * undone =
+      valueAt oneStepHeight (zeros 1) word + taken * valueAt oneStepHeight (zeros 1) word := (by rw [none]; constructive_ring);
+  ⟨twoNumbers 1 0, funext fun | [] => rfl | 0 :: word => none word | 1 :: word => none word, funext fun
     | [] | [0] | [1] => rfl
-    | 0 :: 0 :: word | 0 :: 1 :: word => none' _ 2 word
-    | 1 :: 0 :: word | 1 :: 1 :: word => none' _ 1 word⟩
+    | 0 :: 0 :: word | 0 :: 1 :: word => equal _ 2 word
+    | 1 :: 0 :: word | 1 :: 1 :: word => equal _ 1 word⟩
 
 -- On dial 1 the entries are the reading's own, 3, −2, −9, −2. On dial 2 the faces double.
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesOfSignedSteps 1 [signed false 2 1, signed true (-1) 3]).entry = [3, -2, -9, -2]
