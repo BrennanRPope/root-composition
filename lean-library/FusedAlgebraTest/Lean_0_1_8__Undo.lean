@@ -36,3 +36,22 @@ open CircleOp Moves
 #guard (InvertibleOnDial.ofSlopeInverse (2 : Int) (-1) (-1) (by decide)).inverse = -1
 -- On dial 1 the slope of 1 is 2, with reciprocal 1/2: the undo is −1/2.
 #guard (InvertibleOnDial.ofSlopeInverse (1 : Fraction) 1 (1 / 2) (by decide)).inverse = -1 / 2
+
+/-! ## An undo on every dial
+
+On a clock every dial and every undo can be tried. -/
+
+private instance (n : Nat) [NeZero n] (a : Fin n) : Decidable (UndoableOnEveryDial a) := by
+  unfold UndoableOnEveryDial; infer_instance
+
+-- On a clock of 4 hours, 0 and 2 have one: the slopes 1 + 2k are odd, so they are 1 or 3, and neither shares a factor with 4.
+-- 1 has none on dial 3 and 3 has none on dial 1, where the slope is 4, which is 0.
+#guard UndoableOnEveryDial (0 : Fin 4)
+#guard UndoableOnEveryDial (2 : Fin 4)
+#guard ¬ UndoableOnEveryDial (1 : Fin 4)
+#guard ¬ UndoableOnEveryDial (3 : Fin 4)
+-- One dial isn't enough to look at: on a clock of 7 hours, 1 has an undo on every dial but 6, where the slope is 7, which is 0.
+-- On dial 1 it is 3, since 1 + 3 + 3 = 7, and on dial 2 it is 2 itself, since 1 + 2 + 4 = 7.
+#guard ¬ UndoableOnEveryDial (1 : Fin 7)
+-- The undo may change with the dial: on a clock of 8 hours, 6 undoes 2 on the even dials, and 2 does on the odd ones.
+#guard UndoableOnEveryDial (2 : Fin 8)

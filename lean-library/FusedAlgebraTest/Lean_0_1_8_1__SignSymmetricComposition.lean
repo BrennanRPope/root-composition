@@ -10,9 +10,26 @@ open SignSymmetric Moves
 #guard negPart (-3 : Fraction) = 3
 #guard negPart (3 : Fraction) = 0
 #guard negPart (0 : Fraction) = 0
+#guard negPart (1 / 2 : Fraction) = 0
 #guard posPart (3 : Fraction) = 3
 #guard posPart (-3 : Fraction) = 0
 #guard posPart (0 : Fraction) = 0
+
+/-! ## Inside the walls -/
+
+private instance (k x : Fraction) : Decidable (InsideWalls k x) := by unfold InsideWalls; infer_instance
+
+-- On dial −1 the walls are at 1 and −1, and a number on a wall isn't inside. On dial −2 they are at 1/2 and −1/2.
+#guard InsideWalls (-1 : Fraction) (1 / 2)
+#guard InsideWalls (-1 : Fraction) (-1 / 2)
+#guard ¬ InsideWalls (-1 : Fraction) 1
+#guard ¬ InsideWalls (-1 : Fraction) (-1)
+#guard InsideWalls (-2 : Fraction) (1 / 3)
+#guard ¬ InsideWalls (-2 : Fraction) (3 / 4)
+#guard ¬ InsideWalls (-2 : Fraction) (-3 / 4)
+-- On a dial above 0 there are none.
+#guard InsideWalls (1 : Fraction) (-5)
+#guard InsideWalls (1 : Fraction) 5
 
 /-! ## To the dial and back -/
 
