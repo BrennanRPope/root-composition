@@ -55,6 +55,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 
 namespace CircleOp
 
@@ -878,8 +879,8 @@ example : IsEdgePath (V := Fin 3) (fun i => i) (fun i => i + 1) 0 0 hollowLoop :
 With two holes (one point, two edge loops a and b, nothing filled: the figure eight) the loop a·b·a⁻·b⁻ is a reduced
 word, so it can't be shrunk; but any aggregate that ignores order gives it the value zero. Over commuting numbers the
 operation ignores order on every dial, so it can tell loops round one hole apart and can't see a commutator. The same
-operation on 2 × 2 whole-number matrices (still one dial, k = 1, but numbers that don't commute) keeps order, and the
-same loop gets a nonzero value there. -/
+operation on 2 × 2 whole-number matrices (`TwoByTwoMatrix.circ`; still one dial, k = 1, but numbers that don't commute)
+keeps order, and the same loop gets a nonzero value there. -/
 
 /-- The commutator loop on the figure eight: a, then b, then a backwards, then b backwards. -/
 def commutatorLoop : List (Fin 2 × Bool) := [(0, true), (1, true), (0, false), (1, false)]
@@ -901,38 +902,19 @@ theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo :
 theorem commutatorLoop_reduced : ReducedWord commutatorLoop := by
   simp only [commutatorLoop, ReducedWord, flipLetter]; decide
 
-/-- A 2 × 2 whole-number matrix, read row by row. -/
-abbrev IntMatrix2 := Int × Int × Int × Int
-
-/-- **The operation on 2 × 2 whole-number matrices** at k = 1: X ∘ Y = X + Y + X·Y. -/
-def matrixCirc (x y : IntMatrix2) : IntMatrix2 :=
-  let (a, b, c, d) := x
-  let (p, q, r, s) := y
-  (a + p + (a * p + b * r), b + q + (a * q + b * s), c + r + (c * p + d * r), d + s + (c * q + d * s))
-
-theorem matrixCirc_assoc (x y z : IntMatrix2) : matrixCirc (matrixCirc x y) z = matrixCirc x (matrixCirc y z) := by
-  obtain ⟨a, b, c, d⟩ := x; obtain ⟨p, q, r, s⟩ := y; obtain ⟨t, u, v, w⟩ := z
-  simp only [matrixCirc, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
-
-theorem zero_matrixCirc (x : IntMatrix2) : matrixCirc (0, 0, 0, 0) x = x := by
-  obtain ⟨p, q, r, s⟩ := x
-  simp only [matrixCirc, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
-
 /-- The two steps: lifts [[1, 2], [0, 1]] and [[1, 0], [2, 1]] (each step is its lift minus the identity). -/
-def pingStep : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, 2, 0, 0) else (0, 0, 2, 0)
+def pingStep : Fin 2 → TwoByTwoMatrix Int := fun g => if g = 0 then ⟨0, 2, 0, 0⟩ else ⟨0, 0, 2, 0⟩
 
 /-- Their undos: lifts [[1, −2], [0, 1]] and [[1, 0], [−2, 1]]. -/
-def pingUndo : Fin 2 → IntMatrix2 := fun g => if g = 0 then (0, -2, 0, 0) else (0, 0, -2, 0)
+def pingUndo : Fin 2 → TwoByTwoMatrix Int := fun g => if g = 0 then ⟨0, -2, 0, 0⟩ else ⟨0, 0, -2, 0⟩
 
 /-- **Matrices keep order**: with these two steps the commutator loop aggregates to a nonzero matrix (lift
     [[21, −8], [8, −3]]), so the loop round two holes can't be shrunk, which commuting numbers could not show. -/
 theorem commutatorLoop_not_shrinkable :
     ¬ EdgeHomotopic (fun t : Empty => nomatch t) commutatorLoop [] := by
   intro h
-  have := wordValue_eq_of_edgeHomotopic matrixCirc (0, 0, 0, 0) pingStep pingUndo matrixCirc_assoc zero_matrixCirc
-    (by decide) (by decide) (fun t => nomatch t) h
+  have := wordValue_eq_of_edgeHomotopic TwoByTwoMatrix.circ TwoByTwoMatrix.zero pingStep pingUndo
+    TwoByTwoMatrix.circ_assoc TwoByTwoMatrix.zero_circ (by decide) (by decide) (fun t => nomatch t) h
   revert this
   decide
 

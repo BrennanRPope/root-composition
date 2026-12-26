@@ -4,7 +4,8 @@ One pull request at a time, the lowest number first, and only while main's own c
 pass apart and clash together are found before a third goes in. A pull request goes in when
   - it is open, not a draft, from a branch of this repo, and asks to go into main;
   - its latest commit has the mark `Fable review` and every required check passed;
-  - tools/maintainer_call.py finds nothing in it for the maintainer, and its review names nothing;
+  - tools/maintainer_call.py finds nothing in it for the maintainer, beyond repeats that its latest review confirms, and no
+    review of it names anything;
   - GitHub allows it. The rule on main holds for this script as for everyone, with no way round it.
 It reads pull requests as data and runs nothing from them. A merge made by a workflow starts no other workflow, so it starts
 main's checks itself.
@@ -28,6 +29,7 @@ ON_MAIN = ("ci.yml", "reality-check.yml")       # what a push to main starts, ap
 # let the change in and words seen by mistake only leave it to the maintainer.
 WORDS = r"maintainer\W{0,3}s\W{1,5}call"
 CALL = re.compile(rf"(?:^[\W\d_]*{WORDS}\b|{WORDS}\W{{0,3}}?:)[^\w\n]*(.*?)[ \t\r]*$", re.M | re.I)
+APPROVAL = re.compile(r"Fable review: approve\r?\nRead by claude-fable-[0-9a-z.-]+\r?(?:\n|\Z)")      # the first two lines, as fable-review.yml wants them
 
 
 class GitHub:
@@ -79,10 +81,24 @@ def not_passed(checks):
             if checks.get(name) != "success"]
 
 
+def fable_reviews(reviews, commit):
+    """Every Fable review of this commit from the maintainer's account, the oldest first."""
+    return [r for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
+            and (r["body"] or "").startswith("Fable review:")]
+
+
 def named_by_review(reviews, commit):
-    """What any Fable review of this commit from the maintainer's account leaves to the maintainer."""
-    return [why or "no reason given" for r in reviews if r["commit_id"] == commit and r["author_association"] == "OWNER"
-            and (r["body"] or "").startswith("Fable review:") for why in CALL.findall(r["body"])]
+    """What any Fable review of this commit leaves to the maintainer."""
+    return [why or "no reason given" for r in fable_reviews(reviews, commit) for why in CALL.findall(r["body"])]
+
+
+def confirmed_by_review(reviews, commit):
+    """The repeats that the latest Fable review of this commit confirms. It counts only if it is what set the mark: an approval
+    by a Fable model, as fable-review.yml reads it, that wasn't dismissed since."""
+    latest = (fable_reviews(reviews, commit) or [None])[-1]
+    if not latest or latest["state"] == "DISMISSED" or not APPROVAL.match(latest["body"]):
+        return set()
+    return maintainer_call.confirmed(latest["body"])
 
 
 def why_not(github, pr, main):
@@ -100,7 +116,7 @@ def why_not(github, pr, main):
     if len(reviews) >= 100:
         return ["it has more reviews than one page holds, so the maintainer decides"]
     bring(pr["number"], main)
-    return (["the maintainer decides: " + why for why in maintainer_call.reasons(main, commit)]
+    return (["the maintainer decides: " + why for why in maintainer_call.reasons(main, commit, confirmed_by_review(reviews, commit))]
             + ["the review leaves this to the maintainer: " + why for why in named_by_review(reviews, commit)])
 
 

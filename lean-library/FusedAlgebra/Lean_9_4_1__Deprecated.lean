@@ -292,6 +292,51 @@ deprecated_alias OrderDial.M2.neg := CircleOp.TwoByTwoMatrix.neg on Int since "2
 -- The dial sweep page's fact that names the determinant
 deprecated_alias DialSweep.det_charpoly2 := DialSweep.determinant_one_add_smul_eq_mul_charpoly2 since "2026-12-26"
 
+-- FusedAlgebra.Foundations.Lean_0_1_1__Independence
+deprecated_alias CircFound.Independence.Mat := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.neg := CircleOp.TwoByTwoMatrix.neg on Int since "2026-12-26"
+deprecated_alias CircFound.Independence.Mat.ext' := CircleOp.TwoByTwoMatrix.ext on Int since "2026-12-26"
+
+-- FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
+deprecated_alias CircleOp.IntMatrix2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias CircleOp.matrixCirc := CircleOp.TwoByTwoMatrix.circ on Int since "2026-12-26"
+deprecated_alias CircleOp.matrixCirc_assoc := CircleOp.TwoByTwoMatrix.circ_assoc on Int since "2026-12-26"
+deprecated_alias CircleOp.zero_matrixCirc := CircleOp.TwoByTwoMatrix.zero_circ on Int since "2026-12-26"
+
+-- FusedAlgebra.Topics.Lean_5_2_3__LeeYang
+deprecated_alias LeeYang.Mat2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias LeeYang.Mat2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias LeeYang.Mat2.a := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias LeeYang.Mat2.b := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias LeeYang.Mat2.c := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias LeeYang.Mat2.d := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias LeeYang.Mat2.ext' := CircleOp.TwoByTwoMatrix.ext since "2026-12-26"
+deprecated_alias LeeYang.Mat2.one := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
+deprecated_alias LeeYang.Mat2.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias LeeYang.Mat2.smul := CircleOp.TwoByTwoMatrix.smul since "2026-12-26"
+deprecated_alias LeeYang.Mat2.tr := CircleOp.TwoByTwoMatrix.trace since "2026-12-26"
+deprecated_alias LeeYang.Mat2.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+deprecated_alias LeeYang.Mat2.pow := CircleOp.TwoByTwoMatrix.pow since "2026-12-26"
+deprecated_alias LeeYang.ringT_tr := LeeYang.trace_ringT since "2026-12-26"
+deprecated_alias LeeYang.ringT_det := LeeYang.determinant_ringT since "2026-12-26"
+
+-- FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+deprecated_alias ComplexAnalysis.Mob := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.α := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.β := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.γ := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.δ := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.ext' := CircleOp.TwoByTwoMatrix.ext since "2026-12-26"
+deprecated_alias ComplexAnalysis.Mob.comp := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+
 /-! ## The 1.0 rename -/
 
 -- FusedAlgebra.Lean_0_1__Base
@@ -470,21 +515,21 @@ deprecated_alias MAFound.Independence.M1 := CircFound.Independence.M1
 deprecated_alias MAFound.Independence.M2 := CircFound.Independence.M2
 deprecated_alias MAFound.Independence.M3 := CircFound.Independence.M3
 deprecated_alias MAFound.Independence.M4 := CircFound.Independence.M4
-deprecated_alias MAFound.Independence.Mat := CircFound.Independence.Mat
-deprecated_alias MAFound.Independence.Mat.a := CircFound.Independence.Mat.a
-deprecated_alias MAFound.Independence.Mat.add := CircFound.Independence.Mat.add
-deprecated_alias MAFound.Independence.Mat.b := CircFound.Independence.Mat.b
-deprecated_alias MAFound.Independence.Mat.c := CircFound.Independence.Mat.c
-deprecated_alias MAFound.Independence.Mat.casesOn := CircFound.Independence.Mat.casesOn
-deprecated_alias MAFound.Independence.Mat.d := CircFound.Independence.Mat.d
-deprecated_alias MAFound.Independence.Mat.ext' := CircFound.Independence.Mat.ext'
-deprecated_alias MAFound.Independence.Mat.mk := CircFound.Independence.Mat.mk
-deprecated_alias MAFound.Independence.Mat.mk.noConfusion := CircFound.Independence.Mat.mk.noConfusion
-deprecated_alias MAFound.Independence.Mat.mul := CircFound.Independence.Mat.mul
-deprecated_alias MAFound.Independence.Mat.neg := CircFound.Independence.Mat.neg
-deprecated_alias MAFound.Independence.Mat.noConfusion := CircFound.Independence.Mat.noConfusion
-deprecated_alias MAFound.Independence.Mat.rec := CircFound.Independence.Mat.rec
-deprecated_alias MAFound.Independence.Mat.recOn := CircFound.Independence.Mat.recOn
+deprecated_alias MAFound.Independence.Mat := CircleOp.TwoByTwoMatrix on Int
+deprecated_alias MAFound.Independence.Mat.a := CircleOp.TwoByTwoMatrix.topLeft on Int
+deprecated_alias MAFound.Independence.Mat.add := CircleOp.TwoByTwoMatrix.add on Int
+deprecated_alias MAFound.Independence.Mat.b := CircleOp.TwoByTwoMatrix.topRight on Int
+deprecated_alias MAFound.Independence.Mat.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int
+deprecated_alias MAFound.Independence.Mat.casesOn := CircleOp.TwoByTwoMatrix.casesOn on Int
+deprecated_alias MAFound.Independence.Mat.d := CircleOp.TwoByTwoMatrix.bottomRight on Int
+deprecated_alias MAFound.Independence.Mat.ext' := CircleOp.TwoByTwoMatrix.ext on Int
+deprecated_alias MAFound.Independence.Mat.mk := CircleOp.TwoByTwoMatrix.mk on Int
+deprecated_alias MAFound.Independence.Mat.mk.noConfusion := CircleOp.TwoByTwoMatrix.mk.noConfusion
+deprecated_alias MAFound.Independence.Mat.mul := CircleOp.TwoByTwoMatrix.mul on Int
+deprecated_alias MAFound.Independence.Mat.neg := CircleOp.TwoByTwoMatrix.neg on Int
+deprecated_alias MAFound.Independence.Mat.noConfusion := CircleOp.TwoByTwoMatrix.noConfusion
+deprecated_alias MAFound.Independence.Mat.rec := CircleOp.TwoByTwoMatrix.rec on Int
+deprecated_alias MAFound.Independence.Mat.recOn := CircleOp.TwoByTwoMatrix.recOn on Int
 deprecated_alias MAFound.Independence.Ops := CircFound.Independence.Ops
 deprecated_alias MAFound.Independence.Ops.add := CircFound.Independence.Ops.add
 deprecated_alias MAFound.Independence.Ops.casesOn := CircFound.Independence.Ops.casesOn
@@ -511,8 +556,8 @@ deprecated_alias MAFound.Independence.Tri.q := CircFound.Independence.Tri.q
 deprecated_alias MAFound.Independence.Tri.r := CircFound.Independence.Tri.r
 deprecated_alias MAFound.Independence.Tri.rec := CircFound.Independence.Tri.rec
 deprecated_alias MAFound.Independence.Tri.recOn := CircFound.Independence.Tri.recOn
-deprecated_alias MAFound.Independence.instDecidableEqMat := CircFound.Independence.instDecidableEqMat
-deprecated_alias MAFound.Independence.instDecidableEqMat.decEq := CircFound.Independence.instDecidableEqMat.decEq
+deprecated_alias MAFound.Independence.instDecidableEqMat := CircleOp.instDecidableEqTwoByTwoMatrix
+deprecated_alias MAFound.Independence.instDecidableEqMat.decEq := CircleOp.instDecidableEqTwoByTwoMatrix.decEq
 deprecated_alias MAFound.Independence.instDecidableEqTri := CircFound.Independence.instDecidableEqTri
 deprecated_alias MAFound.Independence.instDecidableEqTri.decEq := CircFound.Independence.instDecidableEqTri.decEq
 deprecated_alias MAFound.Independence.intOps := CircFound.Independence.intOps

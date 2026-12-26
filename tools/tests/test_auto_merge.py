@@ -21,8 +21,8 @@ def pull(number, draft=False, repo="o/r"):
                 head=dict(sha=f"commit{number}", repo=repo and dict(full_name=repo)))
 
 
-def review(number, body=APPROVE, who="OWNER", commit=None):
-    return dict(commit_id=commit or f"commit{number}", author_association=who, body=body)
+def review(number, body=APPROVE, who="OWNER", commit=None, state="COMMENTED"):
+    return dict(state=state, commit_id=commit or f"commit{number}", author_association=who, body=body)
 
 
 class MadeUpGitHub:
@@ -51,7 +51,8 @@ class AutoMerge(unittest.TestCase):
     def go(self, github, reasons=None, dry_run=False):
         """Run it once. reasons: {commit: what the maintainer's list says}. Returns everything it said."""
         said = []
-        def listed(base, head):
+        def listed(main, head, said):
+            self.confirmed = said
             found = (reasons or {}).get(head, [])
             if isinstance(found, Exception):
                 raise found
@@ -136,6 +137,20 @@ class AutoMerge(unittest.TestCase):
                                                      review(1, "Maintainer's call: a comment")]})
         self.go(github)
         self.assertEqual(github.merged, [(1, "commit1")])
+
+    def test_the_latest_fable_review_of_this_commit_confirms_repeats(self):
+        def line(name):
+            return f"Repeat: `{name}` in `a.lean` is covered by `y` in `b.lean`, assumptions included.\n"
+        reviews = [review(1, APPROVE + line("before")), review(1, APPROVE + line("x")), review(1, APPROVE + line("older"), commit="older"),
+                   review(1, APPROVE + line("anyone"), who="NONE"), review(1, line("a comment"))]
+        self.go(MadeUpGitHub(pull(1), reviews={1: reviews}))
+        self.assertEqual(self.confirmed, {("x", "a.lean", "y", "b.lean")})
+        for later in (review(1), review(1, "Fable review: changes asked\nRead by claude-fable-0\n" + line("x")),
+                      review(1, "Fable review: approve\nRead by another-model\n" + line("x")), review(1, "Fable review: approve\n" + line("x")),
+                      review(1, "Fable review: approved\nRead by claude-fable-0\n" + line("x")), review(1, APPROVE + line("x"), state="DISMISSED")):
+            with self.subTest(later):
+                self.go(MadeUpGitHub(pull(1), reviews={1: reviews + [later]}))
+                self.assertEqual(self.confirmed, set())
 
     def test_one_that_cannot_be_read_waits_and_the_next_goes(self):
         github = MadeUpGitHub(pull(1), pull(2))
