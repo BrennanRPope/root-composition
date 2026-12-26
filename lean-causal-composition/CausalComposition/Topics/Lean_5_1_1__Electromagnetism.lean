@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 import CausalComposition.Topics.Lean_4_1_1__Relativity
 import CausalComposition.Topics.Lean_4_1_2__TwistedBoosts
@@ -227,38 +228,31 @@ theorem wave_energy (D a : Moves.Fraction) (hD : D ≠ 0) :
 theorem purcell (D e : Moves.Fraction) : (boost D ⟨0, e, 0, 0, 0, 0⟩).bz = -(gv D * e) := by
   unfold boost; simp only; constructive_ring
 
-/-! ## 3. The gauge phase as a dial -/
+/-! ## 3. The gauge phase as a dial
 
-open TwistedBoosts in
-/-- The circle operation on complex numbers (pairs of rationals). -/
-def maC (a b : C) : C := C.add (C.add a b) (C.mul a b)
+The circle operation on complex numbers with fraction parts is the library's own `◯` on `ComplexNumber Moves.Fraction`
+(`Foundations/Lean_7_2_2__ComplexNumber`): the lift of a ◯ b is the product of lifts,
+`CircleOp.slope_of_circ_equal_product_of_slopes`, and |xy|² = |x|²|y|², `ComplexNumber.squaredNorm_mul`. -/
 
-open TwistedBoosts in
+section Phase
+open CircleOp CircleOp.ComplexNumber
+
 /-- **a ◯ ā = |1 + a|² − 1** (real): so a is a unit phase exactly when a ◯ ā = 0. -/
-theorem maC_conj (a : C) : maC a (C.conj a) = ⟨C.nsq (C.add C.one a) - 1, 0⟩ := by
-  unfold maC C.add C.mul C.conj C.nsq C.one; simp only; congr 1 <;> constructive_ring
+theorem circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one (a : ComplexNumber Moves.Fraction) :
+    a ◯ conjugate a = ofReal (squaredNorm (1 + a) - 1) := by
+  ext <;> simp [circ, conjugate, squaredNorm, ofReal] <;> constructive_ring
 
-open TwistedBoosts in
-/-- The lift of a ◯ b is the product of lifts (complex multiplication). -/
-theorem maC_lift (a b : C) : C.add C.one (maC a b) = C.mul (C.add C.one a) (C.add C.one b) := by
-  unfold maC C.add C.mul C.one; simp only; congr 1 <;> constructive_ring
-
-open TwistedBoosts in
-/-- |xy|² = |x|²|y|² for complex pairs. -/
-theorem nsq_mul (u w : C) : C.nsq (C.mul u w) = C.nsq u * C.nsq w := by
-  unfold C.nsq C.mul; simp only; constructive_ring
-
-open TwistedBoosts in
 /-- **Unit phases are closed under the circle operation**: if a ◯ ā = 0 and b ◯ b̄ = 0, the same holds for a ◯ b. -/
-theorem phase_closed (a b : C)
-    (ha : C.nsq (C.add C.one a) = 1) (hb : C.nsq (C.add C.one b) = 1) :
-    C.nsq (C.add C.one (maC a b)) = 1 := by
-  rw [maC_lift, nsq_mul, ha, hb]; constructive_ring
+theorem phase_closed (a b : ComplexNumber Moves.Fraction)
+    (ha : squaredNorm (1 + a) = 1) (hb : squaredNorm (1 + b) = 1) :
+    squaredNorm (1 + (a ◯ b)) = 1 := by
+  rw [slope_of_circ_equal_product_of_slopes]; exact (squaredNorm_mul _ _).trans (by rw [ha, hb]; constructive_ring)
 
-open TwistedBoosts in
 /-- The wall a = −1 is never a phase: |1 + (−1)|² = 0. -/
-theorem wall_not_phase : C.nsq (C.add C.one ⟨-1, 0⟩) = 0 := by
-  unfold C.nsq C.add C.one; simp only; constructive_ring
+theorem wall_not_phase : squaredNorm (1 + (⟨-1, 0⟩ : ComplexNumber Moves.Fraction)) = 0 := by
+  simp only [squaredNorm, re_add, im_add, re_one, im_one]; constructive_ring
+
+end Phase
 
 /-- Split-complex numbers x + jy with j² = +1 (the boost plane). -/
 structure S where
@@ -292,9 +286,11 @@ theorem boost_closed (a b : S)
 /-- Half-angle charts: (1 + i t₁)(1 + i t₂) = (1 − t₁t₂) + i(t₁ + t₂) and
     (1 + j s₁)(1 + j s₂) = (1 + s₁s₂) + j(s₁ + s₂): the landscape law at q = +1 and q = −1. -/
 theorem half_charts (t1 t2 : Moves.Fraction) :
-    TwistedBoosts.C.mul ⟨1, t1⟩ ⟨1, t2⟩ = ⟨1 - t1 * t2, t1 + t2⟩ ∧
+    (⟨1, t1⟩ : CircleOp.ComplexNumber Moves.Fraction) * ⟨1, t2⟩ = ⟨1 - t1 * t2, t1 + t2⟩ ∧
     S.mul ⟨1, t1⟩ ⟨1, t2⟩ = ⟨1 + t1 * t2, t1 + t2⟩ := by
-  unfold TwistedBoosts.C.mul S.mul; constructor <;> (simp only; congr 1 <;> constructive_ring)
+  constructor
+  · ext <;> simp <;> constructive_ring
+  · unfold S.mul; simp only; congr 1 <;> constructive_ring
 
 /-! ## 4. Lattice gauge: plaquettes compose by the circle operation -/
 

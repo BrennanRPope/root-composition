@@ -677,8 +677,6 @@ Electromagnetism.lc_minus name+variables
 Electromagnetism.lc_pair2 name+variables
 Electromagnetism.lc_plus name+variables
 Electromagnetism.lc_ratio name+variables
-Electromagnetism.maC name
-Electromagnetism.maC_lift name
 Electromagnetism.maS name
 Electromagnetism.maS_lift name
 Electromagnetism.null_stays_null name+variables
@@ -2287,15 +2285,6 @@ TurnsBuilt.place_by_place name
 TurnsBuilt.sCirc name
 TurnsBuilt.slope_circ name
 TurnsBuilt.swap_not_built name+variables
-TwistedBoosts.C name
-TwistedBoosts.C.conj name
-TwistedBoosts.C.ext' name+variables
-TwistedBoosts.C.nsq name
-TwistedBoosts.M name
-TwistedBoosts.M.b name
-TwistedBoosts.M.c name
-TwistedBoosts.M.d name
-TwistedBoosts.M.ext' name+variables
 TwistedBoosts.area2 name
 TwistedBoosts.boost_det name
 TwistedBoosts.boost_mul_real name
