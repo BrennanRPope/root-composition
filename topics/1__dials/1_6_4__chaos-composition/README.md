@@ -146,7 +146,7 @@ A ∘ B and B ∘ A have the same slope. Each has its own centre (its fixed poin
 For any maps f and g, g ∘ (f ∘ g)ⁿ = (g ∘ f)ⁿ ∘ g (`order_invisible`). So **the two orders are the same system, seen
 through g**:
 
-- the same periods, in both directions (`order_periodic`, `order_periodic_back`);
+- the same periods, in both directions (`order_periodic`, `order_periodic_back`; in the library `order_periodic` covers both, with f and g exchanged);
 - the same multipliers;
 - the same Lyapunov exponent (check E3).
 

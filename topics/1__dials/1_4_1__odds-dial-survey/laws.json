@@ -255,7 +255,7 @@
    "modules": "GameTheory, Biology.Evolution",
    "verdict": "slides",
    "candidate": "C2",
-   "reason": "selection multiplies an allele's odds by (1+s) each generation; Elo odds multiply (Biology.Evolution.generations_add, GameTheory.odds_circ)"
+   "reason": "selection multiplies an allele's odds by (1+s) each generation; Elo odds multiply (CircleOp.mpow_add, GameTheory.odds_circ)"
   },
   {
    "id": 32,

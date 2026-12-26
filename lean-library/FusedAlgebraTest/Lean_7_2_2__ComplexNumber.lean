@@ -45,6 +45,10 @@ private def secondNumber : ComplexNumber Int := ⟨5, -7⟩
 #guard -firstNumber = ⟨-2, -3⟩
 #guard firstNumber ^ 3 = ⟨-46, 9⟩
 #guard (4 : ComplexNumber Int) = ⟨4, 0⟩
+#guard ((3 : Nat) : ComplexNumber Int) = ⟨3, 0⟩
+#guard ((-3 : Int) : ComplexNumber Int) = ⟨-3, 0⟩
+#guard (3 : Nat) • firstNumber = ⟨6, 9⟩
+#guard (-3 : Int) • firstNumber = ⟨-6, -9⟩
 
 -- On fractions: 3/5 + 4/5·i is on the unit circle.
 #guard (⟨3 / 5, 4 / 5⟩ : ComplexNumber Fraction).squaredNorm = 1

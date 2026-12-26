@@ -76,6 +76,7 @@ private def topAndBottom (p : FractionPair) : Int × Int := (p.num, p.den)
 #guard ¬ (1 : Fraction) / 3 < -1 / 2
 #guard ¬ (1 : Fraction) / 2 < 2 / 4
 #guard (1 : Fraction) / 3 ≤ 1 / 2
+#guard (2 : Fraction) / 3 ≤ 3 / 4
 #guard (-1 : Fraction) / 2 ≤ -1 / 3
 #guard (1 : Fraction) / 2 ≤ 2 / 4
 #guard ¬ (1 : Fraction) / 2 ≤ 1 / 3

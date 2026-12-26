@@ -222,7 +222,7 @@ def turnStretch (z : ComplexNumber R) : TwoByTwoMatrix R := ⟨z.re, -z.im, z.im
 def quarterTurn : TwoByTwoMatrix R := ⟨0, -1, 1, 0⟩
 
 /-- i is the quarter turn. -/
-theorem turnStretch_I : turnStretch (ComplexNumber.imaginaryUnit : ComplexNumber R) = quarterTurn := rfl
+theorem turnStretch_imaginaryUnit : turnStretch (ComplexNumber.imaginaryUnit : ComplexNumber R) = quarterTurn := rfl
 
 /-- The quarter turn done twice is −1: J·J = −1. -/
 theorem quarterTurn_mul_self : TwoByTwoMatrix.mul (quarterTurn : TwoByTwoMatrix R) quarterTurn = TwoByTwoMatrix.smul (-1) TwoByTwoMatrix.one := by
@@ -361,7 +361,7 @@ abbrev ConstructiveComplex : Type := BracketConstructiveComplex Moves.Fraction
 namespace ConstructiveComplex
 
 /-- i·i = −1 for complex numbers built from the constructive reals. -/
-theorem I_mul_I : (ComplexNumber.imaginaryUnit : ConstructiveComplex) * ComplexNumber.imaginaryUnit = -1 := ComplexNumber.imaginaryUnit_mul_self_eq_neg_one
+theorem imaginaryUnit_mul_self_eq_neg_one : (ComplexNumber.imaginaryUnit : ConstructiveComplex) * ComplexNumber.imaginaryUnit = -1 := ComplexNumber.imaginaryUnit_mul_self_eq_neg_one
 
 /-- **Every complex number whose squared size is apart from zero has an inverse.** -/
 theorem exists_mul_eq_one {z : ConstructiveComplex} (h : Apart (ComplexNumber.squaredNorm z)) : ∃ w, z * w = 1 := by

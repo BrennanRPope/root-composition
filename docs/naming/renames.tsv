@@ -311,3 +311,5 @@ math	ComplexAnalysis.normSq_mul	CircleOp.ComplexNumber.squaredNorm_mul	Dec 26, 2
 math	Moves.Limits.BracketConstructiveReals.ComplexNumber	Moves.Limits.BracketConstructiveReals.BracketConstructiveComplex	Dec 26, 2026	complex numbers whose parts are constructive reals
 math	ChebyshevCircle.normSq_nonneg	ChebyshevCircle.squaredNorm_nonneg	Dec 26, 2026	|z|² is not negative
 math	Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one	Moves.Limits.ComplexFromConstructiveReals.mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one	Dec 26, 2026	z times (s·z̄) is 1 when |z|²·s is 1
+math	Moves.Limits.ComplexFromConstructiveReals.turnStretch_I	Moves.Limits.ComplexFromConstructiveReals.turnStretch_imaginaryUnit	Dec 26, 2026	i as a turn and stretch is the quarter turn
+math	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.I_mul_I	Moves.Limits.ComplexFromConstructiveReals.ConstructiveComplex.imaginaryUnit_mul_self_eq_neg_one	Dec 26, 2026	i·i = −1 for constructive complex numbers

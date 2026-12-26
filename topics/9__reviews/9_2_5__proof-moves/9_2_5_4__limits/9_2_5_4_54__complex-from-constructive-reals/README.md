@@ -75,13 +75,13 @@ All of these reach only `propext` and, where the quotient is used, `Quot.sound`.
 | `ConstructiveReal`, `ConstructiveComplex` | constructive reals on page 9.2.5.7's fractions, and complex numbers whose parts are them |
 | `ComplexNumber.instCommutativeRing` (page 7.2.2) | complex numbers over any commutative ring are a commutative ring |
 | `ComplexNumber.conjugate`, `ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm`, `ComplexNumber.conjugate_mul`, `ComplexNumber.conjugate_add`, `ComplexNumber.conjugate_conjugate` (page 7.2.2) | the mirror across the real line; z·z̄ = |z|² |
-| `ComplexNumber.imaginaryUnit_mul_self_eq_neg_one`, `ConstructiveComplex.I_mul_I` | i·i = −1 |
+| `ComplexNumber.imaginaryUnit_mul_self_eq_neg_one`, `ConstructiveComplex.imaginaryUnit_mul_self_eq_neg_one` | i·i = −1 |
 | `mul_self_ne_neg_one` | no constructive real squares to −1 (brackets over any ordered field) |
 | `two_mul_half`, `eq_zero_of_sub_eq_two_mul`, `eq_zero_of_four_mul_eq_zero` | halves and quarters |
 | `recipOfPos`, `mul_recipOfPos` | a positive bracket's reciprocal, and their product is 1 |
 | `Apart`, `exists_mul_eq_one_of_apart` | every constructive real apart from 0 has an inverse |
 | `ConstructiveComplex.exists_mul_eq_one` | every complex number whose squared size is apart from 0 has an inverse |
-| `turnStretch`, `turnStretch_add`, `turnStretch_mul`, `turnStretch_one`, `turnStretch_I`, `turnStretch_injective` | a + bi as the map [[a, −b], [b, a]], a one-to-one ring map |
+| `turnStretch`, `turnStretch_add`, `turnStretch_mul`, `turnStretch_one`, `turnStretch_imaginaryUnit`, `turnStretch_injective` | a + bi as the map [[a, −b], [b, a]], a one-to-one ring map |
 | `quarterTurn_mul_self` | the quarter turn done twice is −1 |
 | `turnStretch_commutes`, `eq_turnStretch_of_commutes`, `commutes_with_quarter_turn_iff_turn_stretch` | the maps that keep the quarter turn are exactly the complex numbers |
 

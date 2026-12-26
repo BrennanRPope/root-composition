@@ -106,8 +106,8 @@ theorem affine_fixing_wall (α β z : R) (h : α * (-1) + β = -1) : α * z + β
   calc 1 + (α * z + β) = 1 + α * z + (α * (-1) + β) + α := by constructive_ring
     _ = (1 + z) * (1 + (α - 1)) := by rw [h]; constructive_ring
 
-/-- Composing two of them combines their parameters by the circle operation. -/
-theorem affine_compose (z c d : R) : (z ◯ c) ◯ d = z ◯ (c ◯ d) := circ_assoc z c d
+-- `affine_compose` (composing two of them combines their parameters by the circle operation): same statement as
+-- `CircleOp.circ_assoc`, kept there (one proof per fact, Dec 26, 2026).
 
 /-! ## 3. Circle roots of zero -/
 

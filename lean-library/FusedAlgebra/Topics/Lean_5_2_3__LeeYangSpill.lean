@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: fill, linger, spill at the landscape's border.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base.
   LIBRARY NOTE: merged unchanged at FusedAlgebra/Topics/Lean_5_2_3__LeeYangSpill.lean after LeeYangCluster.
-  No exact twins. Its Int helper sq_nonneg' stays local, like Rulecraft's and Fermat3's.
+  No exact twins. Its Int helper sq_nonneg' is now CircleOp.JetFields.sq_nonneg_int.
   Intended library path: FusedAlgebra/Topics/Lean_5_2_3__LeeYangSpill.lean (after LeeYangCluster).
 
   Repeat one landscape law with a fixed step x:  a ↦ a ⊕ x = (a + x + k·a·x)/(1 − q·a·x).

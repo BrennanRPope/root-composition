@@ -29,7 +29,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 -- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
-theorem circK_comm' (k a b : R) : circK k a b = circK k b a := CircleOp.circK_comm k a b
+-- `circK_comm'` (the two substrates can be swapped): same statement as `CircleOp.circK_comm`, kept there (one proof per fact, Dec 26, 2026).
 
 /-! ## 1. Two-substrate rate laws, written in reduced concentrations u = K/S -/
 
@@ -101,7 +101,7 @@ theorem ordered_is_dial (Ka Kia Kb A B : K) (hKa : Ka ≠ 0) (hA : A ≠ 0) (hB 
     every double-reciprocal line passes through the point (−1/k, 1 − 1/k). -/
 theorem lines_meet_at_wall (k uB : K) (hk : k ≠ 0) :
     bisub k (-1 / k) uB = 1 - 1 / k := by
-  rw [bisub_is_circK, circK_comm', circK_wall k uB hk]; constructive_arith
+  rw [bisub_is_circK, circK_comm, circK_wall k uB hk]; constructive_arith
 
 /-- Only the wall does this: if two different B give the same rate at u_A, then
     1 + k·u_A = 0. -/

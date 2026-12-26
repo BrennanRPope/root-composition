@@ -2,5 +2,4 @@
 # docs/shared-pieces.tsv says what each would take. The build reports them as a MISS. This list only shrinks: a piece whose two
 # sides are filled comes off, and a new piece never goes on.
 OwnZeroTick.mirror_equal_strength
-HiddenOrderForcesAdding.hidden_order_forces_adding
 HiddenOrderGivesThePull.tick_hides_order_if_and_only_if_pull_has_no_signal

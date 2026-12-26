@@ -123,7 +123,7 @@ of everything, and of exactly half, as the uniform odds turn.*
 - **Ends and carrier.** Posterior odds = prior odds × likelihood ratio (`Statistics.bayes_odds`, `evidence_circ`,
   `repeated_evidence`; check C2a). Log odds add over looks (C2b). Multiplying odds is Einstein's velocity addition for
   v = (O − 1)/(O + 1) (`GameTheory.odds_is_lift`, `InformationTheory.odds_to_velocity`; C2c). One generation of haploid
-  selection multiplies an allele's odds by 1 + s (`Biology.Evolution.generations_add`; C2d), and belief propagation's
+  selection multiplies an allele's odds by 1 + s (`CircleOp.mpow_add`; C2d), and belief propagation's
   variable node multiplies odds (`InformationTheory.variable_node`).
 - **Already known (orange):** Bayes in odds form (Turing's weight of evidence, written up by Good 1950); the logit (Berkson
   1944); rapidity and the Doppler factor; selection as Bayesian updating (Harper 2009, arXiv:0911.1763).

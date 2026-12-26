@@ -114,10 +114,8 @@ theorem xor_complement (x y : Moves.Fraction) : circK (-2) (1 - x) (1 - y) = cir
 
 /-! The union of a list, x₁ ◯[−1] x₂ ◯[−1] …, is the aggregate of the chain on dial −1. -/
 
-/-- Nothing happens: 1 − union = product of the misses. -/
-theorem union_misses (l : List Moves.Fraction) : 1 - (chain (-1) l).aggregate = prodL (l.map (fun x => 1 - x)) := by
-  rw [← aggregate_mul_eq_prodL]
-  exact Moves.map_aggregate (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
+-- `union_misses` (nothing happens: 1 − union = product of the misses): same statement as `CubeSimplex.fold_either`,
+-- kept there (one proof per fact, Dec 26, 2026).
 
 /-- The k = −1 aggregate is the circle operation read on the negatives. -/
 theorem union_neg_foldCirc (l : List Moves.Fraction) : (chain (-1) l).aggregate = -(foldCirc (l.map (fun x => -x))) := by

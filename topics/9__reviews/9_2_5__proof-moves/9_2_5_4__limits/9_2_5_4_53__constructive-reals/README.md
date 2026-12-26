@@ -61,7 +61,8 @@ Project rule (Dec 17, 2026): refactor as soon as a chance is noticed, and take e
 - **One complex record.** Page [9.2.5.4.8](../9_2_5_4_8__i/README.md) had its own pair of fractions `Pt` with its
   own sum and product, the same as page 7.2.2's `Cx` at fractions. `Pt` is now `Cx Rat`; its sums and products are
   `Cx.add` and `Cx.mul`, its i is `Cx.I`, and i · i = −1 is page 7.2.2's new `I_mul_I` (any commutative ring), set
-  at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning.
+  at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning. Since Dec 26, 2026 the record is
+  `CircleOp.ComplexNumber`, its i is `imaginaryUnit`, and the last fact is `mul_imaginaryUnit_imaginaryUnit_eq_wall`.
 - **One way to state equality (moving under way, Dec 17, 2026).** Older number pages state their identities with
   ≈; they are moving to plain `=` between constructive reals one page at a time, keeping theorem names, with the proofs
   still showing the brackets equal and `BracketConstructiveReal.sound` gluing them. Pages

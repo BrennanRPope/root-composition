@@ -11,7 +11,8 @@
   from 0.
 
   **Why it is here.** Pages that need a complex number use this one, so what is proved about it on one page can be used on
-  every other. The operation on the complex plane, seen from the wall, is on the page `Topics/Lean_7_2_2__ComplexAnalysis`.
+  every other. Some older pages still write out their own; moving them here is future work. It is one case of the pair on two
+  dials, `QuadraticPair` (page 0.1.9), whose product is this one at k = 0, d = 1. The operation on the complex plane, seen from the wall, is on the page `Topics/Lean_7_2_2__ComplexAnalysis`.
 
   Known math throughout. Core Lean has no complex numbers. Mathlib's `Complex` is the case of real parts; the names `re` and
   `im` are Mathlib's. Core Lean only: no `sorry`, no real numbers, no choice.
