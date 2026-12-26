@@ -14,7 +14,7 @@ Something happens here, and something happens far away. Nobody can tell which ca
 
 That is why a clock can carry a rest and an arrow can't.
 
-**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. What isn't proved is that a clock and an arrow are one thing seen two ways. The only link so far makes an arrow from a clock's value now and before. It covers ticks. It doesn't cover a look, which leaves one answer and drops the rest.
+**Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. What isn't proved is that a clock and an arrow are one thing seen two ways. An arrow made from a clock's *values*, now and before, keeps up through ticks but not through a look, which leaves one answer and drops the rest. On a line, how a clock moves and its gap to the next can carry the arrow through looks too. That takes two assumptions: a gap is a reading of its own, and each strand has clocks of its own. That work is a draft and will have its own page; nothing here rests on it.
 
 ## 2.11 now, and as proposed
 
@@ -42,7 +42,8 @@ That is why a clock can carry a rest and an arrow can't.
 **What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. A bridge between the two is needed wherever 2.11 is used for averages.
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
-- *The far step that adds* is nearly there. It is enough that the far strand ticks: if it takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, the shares are fixed and no rest is left (`shares_without_rest_when_order_hidden_from_far_mirror`). That mirror is half of the clock's own tick, and the tick's form is what the readings half gives. So the two halves would form a chain: clocks first, then arrows. The missing link is that a strand's arrows tick the way clocks do. On [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) an arrow made from a clock's two values does, from tick to tick, but not yet through a look.
+- *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far strand takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, the shares are fixed and no rest is left (`shares_without_rest_when_order_hidden_from_far_mirror`).
+  **A whole tick isn't.** It is two mirrors, and with the growth divided out its parts make one whole again, so a rest could stay. A far look closes that. *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. So the arrows half could stand on a far strand that ticks and may be looked at, with no adding put in. What it would take is that a strand ticks the way clocks do. The tick's form is what the readings half gives.
 - *The hidden order* is proved for the births of the growing log (4.4.38), and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). To take it off the list, the shared table of values would have to be shown to come from such a log. Then axiom 3a, that a step touches only its own place, would give it. **That is the most useful next piece: it would leave the readings half resting on axioms alone.**
 
 ## Does it serve both sides?
@@ -71,7 +72,7 @@ What is proved is how clocks that pull on each other keep step, and how hard the
 
 The rest is where gravity would come in. On [4.4.36](../../../../4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md), if the size of a place ticks by 2.11's form, content has one slot to enter by: the rest. And this page says where a rest can live: in readings, where the parts make one whole, never in arrows. So to reach gravity it would take
 1. a proof that the size of a place ticks this way, which 4.4.36 assumes, and
-2. a link from arrows to that rest: how much content a strand carries, counted from its squares, entering the tick of the place's size.
+2. a link from arrows to that rest: how much content a strand carries, counted from its squares, entering the tick of the place's size. For that, the clocks of the world have to be tied to the clocks that make up a strand's arrow, for instance as their average.
 
 Both are open. The second is where quantum theory and gravity would really meet.
 
@@ -90,7 +91,7 @@ The first three never needed 2.11, so the proposal doesn't touch them. Everythin
 
 **1. The first idea was to cut 2.11 in two,** because it does one job for clocks and another for arrows. Every result that names it went cleanly with one half or with neither. But each half turned out to serve one theory only.
 
-**2. Laid side by side, the two proofs were the same proof.** A far clock takes 2 parts of now and takes away 1 part of before. A far sum takes 1 part of each page. Only the total differs.
+**2. Laid side by side, the two proofs were the same proof.** A far clock takes 2 parts of now and takes away 1 part of before. A far sum takes 1 part of each page. A far gap that ticks takes the old gap and one clock's motion and takes away the other's: 1, 1 and −1, one whole again. Only the total matters.
 
 **3. So the proof was done once, for any far step.** Put one arrow on one page, another on a second page, and nothing on the rest. Stretch the picture by both weights, and a single far step reaches the stretched sum:
 
@@ -106,7 +107,7 @@ f(a·u + b·v) − f(0) = a·(f(u) − f(0)) + b·(f(v) − f(0)).
 |---|---|
 | Any number of far pages, not only two, with one argument | pass |
 | The clock half from own zero, own motion and the hidden order, with no fourth condition, on every dial | pass |
-| The arrow half without a far step that adds: a far strand's mirror is enough, and no circle through 2.11 | pass, along one direction. The mirror's Lean uses nothing of 2.11 |
+| The arrow half without a far step that adds: a far strand's mirror is enough, and no circle through 2.11 | pass, along one direction. A mirror is half a tick; the whole tick needs a look besides, as said above. The mirror's Lean uses nothing of 2.11 |
 | The build's check finds a quantum and a relativity result on it | pass |
 | *Hoped for as well:* the same work fills 3.3.3.4.21's missing relativity side | miss, as said above |
 
@@ -127,7 +128,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean
 | `pull_is_rest_and_gaps_when_order_hidden` | 2.11's conclusion, on every dial, from the one result |
 | `step_hides_order_if_and_only_if_tick_of_rest_and_gaps` | own zero, own motion and a hidden order are all it takes |
 | `order_hidden_if_and_only_if_shares` | the arrows half, weights 1 and 1 |
-| `shares_without_rest_when_order_hidden_from_far_mirror` | a far strand that ticks is enough |
+| `shares_without_rest_when_order_hidden_from_far_mirror` | half a tick on the far strand, its inner mirror, is enough |
 | `keeps_own_zero_if_and_only_if_shares_total_zero` | own zero is a separate matter: the shares total nought, so only gaps are read |
 | `mirrors_hide_order` | the step of 3.3.3.4.20 is one of the steps this is about |
 

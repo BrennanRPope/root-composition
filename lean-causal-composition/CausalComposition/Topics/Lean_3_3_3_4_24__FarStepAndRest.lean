@@ -9,7 +9,7 @@
   1. The one result. `trades_with_far_row_if_and_only_if_rest_and_shares`: far away, a step adds up some pages of a shared table, each with its weight, at least two of the weights not nought. A rule here trades places with it exactly when the rule is a rest plus fixed shares of what it reads, and (total weight − 1) · rest = 0. So the shares never depend on the far step, and the rest stays only where the weights total one.
   2. The readings half. A clock that coasts takes twice now and leaves off before: weights 2 and −1, total one (`tick_hides_order_if_and_only_if_pull_trades_with_coasting`). So its pull is a rest plus shares of the gaps (`pull_is_rest_and_gaps_when_order_hidden`, on every dial), and `checker_gap_when_order_hidden` is the line axiom 3c's floor reads. `step_hides_order_if_and_only_if_tick_of_rest_and_gaps`: on every dial, own zero, own motion and a hidden order are all it takes.
   3. The arrows half. Two far pages added have weights 1 and 1, total two, so nothing is left at rest (`order_hidden_if_and_only_if_shares`). `step_is_table_of_even_columns_when_order_hidden_and_squares_kept`: with squares kept as well, the step is a turn. `mirrors_hide_order`: the step of 3.3.3.4.20 is one of them.
-  4. The far adding needn't be put in. `shares_without_rest_when_order_hidden_from_far_mirror`: it is enough that the far strand takes the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20).
+  4. The far adding needn't be put in. `shares_without_rest_when_order_hidden_from_far_mirror`: it is enough that the far strand takes the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20). The whole tick, with its growth divided out, has weights that total one, so by itself it would let a rest stay.
   5. The two zeros. `keeps_own_zero_if_and_only_if_shares_total_zero`: moving every entry alike changes nothing exactly when the shares total nought, so only gaps are read.
 
   Known: weighted sums that a rule keeps force a straight line (Aczél 1966). See the page's Known vs new.
@@ -226,7 +226,7 @@ theorem mirrors_hide_order {ρ : Type} (before : Step → Step → Prop) (r : In
     rw [show (mirror c s (stay C) n fun p j => u (p, j) + v (p, j)) = _ from funext fun p => funext fun j => inner p j]; exact outer
   exact fun T l l' p p' legal legal' => congrArg (seen r) (trading_places_hides (adding_trades_places adds) before _ _ T legal legal' (p.trans p'.symm))
 
-/-! ## 4. A far strand that ticks is enough -/
+/-! ## 4. Half a tick on the far strand is enough -/
 
 /-- **The far adding needn't be put in.** Plain words: let the far strand take the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20), where some of each part stays and some is passed on. A rule here that trades places with it is a sum of fixed shares, with nothing left at rest. Shape: the mirror writes c·u + s·v and s·u − c·v. For a rest to stay, both rows would have to make one whole, and then nothing would stay in place. Formally: for c, s ≠ 0, if f trades places with `mirror c s` along one direction, then f w = Σᵢ (f eᵢ)·wᵢ. -/
 theorem shares_without_rest_when_order_hidden_from_far_mirror [Entries ι] [DecidableEq ι] {c : Int} {s : Nat → Int} (stays : c ≠ 0) (passes : s 0 ≠ 0) {f : (ι → Int) → Int}
