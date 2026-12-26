@@ -458,8 +458,8 @@ A check that fails on your machine but passes in CI is usually a setup problem: 
 
 ## Commits and pull requests
 
-Every change reaches main through a pull request that passes CI and a review, and the maintainer merges it.
-[docs/REVIEW.md](docs/REVIEW.md) has the path and what the reviewer checks.
+Every change reaches main through a pull request that passes CI and a review. It then goes in by itself, unless it holds
+something the maintainer decides. [docs/REVIEW.md](docs/REVIEW.md) has the path, what waits and what the reviewer checks.
 
 - **Branch from main** and open the pull request against main. The [pull request template](.github/pull_request_template.md)
   asks for the items in [What every change needs](#what-every-change-needs) as a checklist.

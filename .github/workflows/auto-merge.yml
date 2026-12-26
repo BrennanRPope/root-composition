@@ -1,0 +1,47 @@
+# Moves an approved pull request into main (docs/REVIEW.md). It looks each time CI or a review ends, and once an hour in case
+# one of those went unnoticed. tools/auto_merge.py decides; what is the maintainer's to decide stays open for the maintainer.
+# It always runs main's own copy of this file and of the script, and runs no code from a pull request.
+# To stop it: Actions, "Merge what is approved", the "..." menu, "Disable workflow".
+name: Merge what is approved
+
+on:
+  workflow_run:
+    workflows: [CI, Fable review]
+    types: [completed]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write        # merge
+  pull-requests: read
+  checks: read
+  statuses: read
+  actions: write         # start main's checks after a merge
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    name: Merge the next approved pull request
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Every commit, the tools, and any other file's text only when it is asked for: pictures and data aren't needed here.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: tools
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Merge the first one that may go in
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash          # so that a failure of the script isn't hidden by tee
+        run: python3 tools/auto_merge.py | tee -a "$GITHUB_STEP_SUMMARY"
