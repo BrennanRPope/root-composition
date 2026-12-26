@@ -41,6 +41,9 @@ def secondMatrix : TwoByTwoMatrix Int := ⟨0, 1, 5, -2⟩
 #guard (⟨1, 2, 3, 4⟩ - ⟨2, 0, 1, 3⟩ : TwoByTwoMatrix Int) = ⟨-1, 2, 2, 1⟩
 #guard (⟨1, 2, 3, 4⟩ * ⟨2, 0, 1, 3⟩ : TwoByTwoMatrix Int) = ⟨4, 6, 10, 12⟩
 #guard (⟨2, 0, 1, 3⟩ * ⟨1, 2, 3, 4⟩ : TwoByTwoMatrix Int) = ⟨2, 4, 10, 14⟩
+#guard firstMatrix + secondMatrix = firstMatrix.add secondMatrix
+#guard firstMatrix - secondMatrix = firstMatrix.sub secondMatrix
+#guard firstMatrix * secondMatrix = firstMatrix.mul secondMatrix
 
 -- Powers: the identity, the matrix, its square [[7, 10], [15, 22]]; a shear done three times shears three times as far.
 #guard [0, 1, 2].map firstMatrix.pow = [.one, firstMatrix, ⟨7, 10, 15, 22⟩]
