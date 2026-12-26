@@ -116,7 +116,7 @@ def rename(package, old, new, what):
         with open(os.path.join(ROOT, rel), "w", encoding="utf-8", newline="") as f:
             f.write(after)
     with open(TABLE, "a", encoding="utf-8") as f:
-        f.write(f"{package}\t{old}\t{new}\t{time.strftime('%b %-d, %Y')}\t{what}\n")
+        f.write(f"{package}\t{old}\t{new}\t{time.strftime('%b %-d, %Y', time.gmtime())}\t{what}\n")
     print(f"{old} -> {new}: {len(changed)} Lean files, {len(pages)} pages and tables")
     for rel, _ in pages:
         print(f"  page: {rel}")

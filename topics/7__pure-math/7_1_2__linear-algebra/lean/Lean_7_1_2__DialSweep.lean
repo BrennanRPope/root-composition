@@ -30,6 +30,7 @@ import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 
 namespace DialSweep
 open CircleOp LinearAlgebraCirc
+open TwoByTwoMatrix (one add sub mul smul trace determinant)
 
 set_option linter.unusedSectionVars false
 
@@ -38,9 +39,9 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! ## 1. One law in other units -/
 
-theorem scale2 (k : R) (x y : M2 R) :
-    M2.smul k (M2.circK k x y) = M2.circ (M2.smul k x) (M2.smul k y) := by
-  apply M2.ext' <;> simp only [M2.smul, M2.circK, M2.circ, M2.add, M2.mul] <;> grind
+theorem scale2 (k : R) (x y : TwoByTwoMatrix R) :
+    smul k (TwoByTwoMatrix.circK k x y) = TwoByTwoMatrix.circ (smul k x) (smul k y) := by
+  apply TwoByTwoMatrix.ext <;> simp only [smul, TwoByTwoMatrix.circK, TwoByTwoMatrix.circ, add, mul] <;> grind
 
 theorem scale3 (k : R) (x y : M3 R) :
     M3.smul k (M3.circK k x y) = M3.circ (M3.smul k x) (M3.smul k y) := by
@@ -49,15 +50,15 @@ theorem scale3 (k : R) (x y : M3 R) :
 /-! ## 2. The dial is the characteristic polynomial -/
 
 /-- p_A(t) = t² − tr A·t + det A. -/
-def charpoly2 (x : M2 R) (t : R) : R := t * t - M2.tr x * t + M2.det x
+def charpoly2 (x : TwoByTwoMatrix R) (t : R) : R := t * t - trace x * t + determinant x
 /-- p_A(t) = t³ − e₁t² + e₂t − e₃. -/
 def charpoly3 (x : M3 R) (t : R) : R :=
   t * t * t - M3.tr x * t * t + M3.e2 x * t - M3.det x
 
 /-- k = −1 is the characteristic polynomial at 1 (Fredholm's λ is −k). -/
-theorem det_one_sub_2 (x : M2 R) :
-    M2.det (M2.add M2.one (M2.smul (-1) x)) = charpoly2 x 1 := by
-  rw [M2.det_one_add_smul]; unfold charpoly2; grind
+theorem det_one_sub_2 (x : TwoByTwoMatrix R) :
+    determinant (add one (smul (-1) x)) = charpoly2 x 1 := by
+  rw [TwoByTwoMatrix.determinant_one_add_smul]; unfold charpoly2; grind
 
 theorem det_one_sub_3 (x : M3 R) :
     M3.det (M3.add M3.one (M3.smul (-1) x)) = charpoly3 x 1 := by
@@ -80,26 +81,26 @@ theorem orth_neg_one (x : M3 R) :
 /-! ## 4. A matrix on the dial -/
 
 /-- The dial matrix U = [[0, −q], [1, k]]. -/
-def dialU (k q : R) : M2 R := ⟨0, -q, 1, k⟩
+def dialU (k q : R) : TwoByTwoMatrix R := ⟨0, -q, 1, k⟩
 
 theorem dialU_sq (k q : R) :
-    M2.mul (dialU k q) (dialU k q) = M2.sub (M2.smul k (dialU k q)) (M2.smul q M2.one) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.sub, M2.smul, M2.one, dialU] <;> grind
+    mul (dialU k q) (dialU k q) = sub (smul k (dialU k q)) (smul q one) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, sub, smul, one, dialU] <;> grind
 
 /-- (I + aU)(I + bU) = (1 − q·ab)·I + (a + b + k·ab)·U: the landscape law, lifted. -/
 theorem dial_product (k q a b : R) :
-    M2.mul (M2.add M2.one (M2.smul a (dialU k q))) (M2.add M2.one (M2.smul b (dialU k q)))
-      = M2.add (M2.smul (1 - q * a * b) M2.one) (M2.smul (a + b + k * a * b) (dialU k q)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> grind
+    mul (add one (smul a (dialU k q))) (add one (smul b (dialU k q)))
+      = add (smul (1 - q * a * b) one) (smul (a + b + k * a * b) (dialU k q)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, one, dialU] <;> grind
 
 /-- det(I + aU) = 1 + k·a + q·a², the landscape's wall polynomial. -/
 theorem dial_det (k q a : R) :
-    M2.det (M2.add M2.one (M2.smul a (dialU k q))) = 1 + k * a + q * a * a := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, dialU]; grind
+    determinant (add one (smul a (dialU k q))) = 1 + k * a + q * a * a := by
+  simp only [determinant, add, smul, one, dialU]; grind
 
 /-- With eigenvalues λ₁, λ₂ (k = λ₁ + λ₂, q = λ₁λ₂) the walls are a = −1/λᵢ. -/
 theorem dial_det_eigen (l1 l2 a : R) :
-    M2.det (M2.add M2.one (M2.smul a (dialU (l1 + l2) (l1 * l2)))) = (1 + a * l1) * (1 + a * l2) := by
+    determinant (add one (smul a (dialU (l1 + l2) (l1 * l2)))) = (1 + a * l1) * (1 + a * l2) := by
   rw [dial_det]; grind
 
 /-- The three countries are the sign of the discriminant, the squared eigenvalue gap. -/
@@ -108,50 +109,50 @@ theorem dial_discriminant (l1 l2 : R) :
   grind
 
 /-- The "or" line: a wall at certainty a = 1 exactly when 1 + k + q = 0. -/
-theorem or_line (k q : R) : M2.det (M2.add M2.one (M2.smul 1 (dialU k q))) = 1 + k + q := by
+theorem or_line (k q : R) : determinant (add one (smul 1 (dialU k q))) = 1 + k + q := by
   rw [dial_det]; grind
 
 /-- The pure unit U = [[0, κ], [1, 0]], U² = κ·I. -/
-def unitU (κ : R) : M2 R := ⟨0, κ, 1, 0⟩
+def unitU (κ : R) : TwoByTwoMatrix R := ⟨0, κ, 1, 0⟩
 
-theorem unitU_sq (κ : R) : M2.mul (unitU κ) (unitU κ) = M2.smul κ M2.one := by
-  apply M2.ext' <;> simp only [M2.mul, M2.smul, M2.one, unitU] <;> grind
+theorem unitU_sq (κ : R) : mul (unitU κ) (unitU κ) = smul κ one := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, smul, one, unitU] <;> grind
 
 /-- (I + aU)(I + bU) = (1 + κ·ab)·I + (a + b)·U: projected, (a + b)/(1 + κ·ab). -/
 theorem unit_product (κ a b : R) :
-    M2.mul (M2.add M2.one (M2.smul a (unitU κ))) (M2.add M2.one (M2.smul b (unitU κ)))
-      = M2.add (M2.smul (1 + κ * a * b) M2.one) (M2.smul (a + b) (unitU κ)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> grind
+    mul (add one (smul a (unitU κ))) (add one (smul b (unitU κ)))
+      = add (smul (1 + κ * a * b) one) (smul (a + b) (unitU κ)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, one, unitU] <;> grind
 
 /-- κ = 1 (boosts): det(I + aU) = (1 − a)(1 + a), walls at the speed of light ±1. -/
 theorem boost_walls (a : R) :
-    M2.det (M2.add M2.one (M2.smul a (unitU 1))) = (1 - a) * (1 + a) := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; grind
+    determinant (add one (smul a (unitU 1))) = (1 - a) * (1 + a) := by
+  simp only [determinant, add, smul, one, unitU]; grind
 
 /-- κ = −1 (rotations): det(I + aU) = 1 + a², no real wall. -/
 theorem rotation_no_wall (a : R) :
-    M2.det (M2.add M2.one (M2.smul a (unitU (-1)))) = 1 + a * a := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; grind
+    determinant (add one (smul a (unitU (-1)))) = 1 + a * a := by
+  simp only [determinant, add, smul, one, unitU]; grind
 
 /-- κ = 0 (shears): det(I + aU) = 1, and the operation is plain addition. -/
 theorem shear_is_add (a b : R) :
-    M2.mul (M2.add M2.one (M2.smul a (unitU 0))) (M2.add M2.one (M2.smul b (unitU 0)))
-      = M2.add M2.one (M2.smul (a + b) (unitU 0)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> grind
+    mul (add one (smul a (unitU 0))) (add one (smul b (unitU 0)))
+      = add one (smul (a + b) (unitU 0)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, one, unitU] <;> grind
 
 /-! ## 5. A matrix weight inside the axioms -/
 
 /-- A ◯[K] B = A + B + A·K·B. -/
-def kcirc (kk x y : M2 R) : M2 R := M2.add (M2.add x y) (M2.mul (M2.mul x kk) y)
+def kcirc (kk x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (mul (mul x kk) y)
 
-theorem kcirc_lift (kk x y : M2 R) :
-    M2.add M2.one (M2.mul (kcirc kk x y) kk)
-      = M2.mul (M2.add M2.one (M2.mul x kk)) (M2.add M2.one (M2.mul y kk)) := by
-  apply M2.ext' <;> simp only [kcirc, M2.add, M2.mul, M2.one] <;> grind
+theorem kcirc_lift (kk x y : TwoByTwoMatrix R) :
+    add one (mul (kcirc kk x y) kk)
+      = mul (add one (mul x kk)) (add one (mul y kk)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [kcirc, add, mul, one] <;> grind
 
-theorem sylvester2 (x kk : M2 R) :
-    M2.det (M2.add M2.one (M2.mul x kk)) = M2.det (M2.add M2.one (M2.mul kk x)) := by
-  simp only [M2.det, M2.add, M2.mul, M2.one]; grind
+theorem sylvester2 (x kk : TwoByTwoMatrix R) :
+    determinant (add one (mul x kk)) = determinant (add one (mul kk x)) := by
+  simp only [determinant, add, mul, one]; grind
 
 set_option maxHeartbeats 2000000 in
 theorem sylvester3 (x kk : M3 R) :
@@ -183,9 +184,9 @@ section Field
 variable {K : Type} [Lean.Grind.Field K]
 
 /-- det(I + kA) = k²·p_A(−1/k) (2×2), for k ≠ 0. -/
-theorem det_charpoly2 (k : K) (hk : k ≠ 0) (x : M2 K) :
-    M2.det (M2.add M2.one (M2.smul k x)) = k * k * charpoly2 x (-1 / k) := by
-  rw [M2.det_one_add_smul]; unfold charpoly2; grind
+theorem determinant_one_add_smul_eq_mul_charpoly2 (k : K) (dial_nonzero : k ≠ 0) (x : TwoByTwoMatrix K) :
+    determinant (add one (smul k x)) = k * k * charpoly2 x (-1 / k) := by
+  rw [TwoByTwoMatrix.determinant_one_add_smul]; unfold charpoly2; grind
 
 /-- det(I + kA) = (−k)³·p_A(−1/k) (3×3), for k ≠ 0. -/
 theorem det_charpoly3 (k : K) (hk : k ≠ 0) (x : M3 K) :
@@ -193,9 +194,9 @@ theorem det_charpoly3 (k : K) (hk : k ≠ 0) (x : M3 K) :
   rw [M3.det_one_add_smul]; unfold charpoly3; grind
 
 /-- The matrix sits on the wall of weight k exactly when −1/k is an eigenvalue. -/
-theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : M2 K) :
-    M2.det (M2.add M2.one (M2.smul k x)) = 0 ↔ charpoly2 x (-1 / k) = 0 := by
-  rw [det_charpoly2 k hk x]
+theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :
+    determinant (add one (smul k x)) = 0 ↔ charpoly2 x (-1 / k) = 0 := by
+  rw [determinant_one_add_smul_eq_mul_charpoly2 k hk x]
   constructor
   · intro h; grind
   · intro h; rw [h]; grind
@@ -203,18 +204,18 @@ theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : M2 K) :
 /-- The landscape lens law comes out of the dial matrix: off the wall 1 − q·ab ≠ 0,
     (I + aU)(I + bU) = (1 − q·ab)·(I + cU) with c = (a + b + k·ab)/(1 − q·ab). -/
 theorem dial_lens (k q a b : K) (h : 1 - q * a * b ≠ 0) :
-    M2.mul (M2.add M2.one (M2.smul a (dialU k q))) (M2.add M2.one (M2.smul b (dialU k q)))
-      = M2.smul (1 - q * a * b)
-          (M2.add M2.one (M2.smul ((a + b + k * a * b) / (1 - q * a * b)) (dialU k q))) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> grind
+    mul (add one (smul a (dialU k q))) (add one (smul b (dialU k q)))
+      = smul (1 - q * a * b)
+          (add one (smul ((a + b + k * a * b) / (1 - q * a * b)) (dialU k q))) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, one, dialU] <;> grind
 
 /-- The weighted Cayley transform (I + kS)⁻¹(I − kS) is the Cayley transform of k·s. -/
 theorem cayley_weighted (k s : K) :
-    M2.mul (M2.inv (M2.add M2.one (M2.smul k (M2.skew s)))) (M2.sub M2.one (M2.smul k (M2.skew s)))
-      = M2.cayley (k * s) := by
-  have e : M2.smul k (M2.skew s) = M2.skew (k * s) := by
-    apply M2.ext' <;> simp only [M2.smul, M2.skew] <;> grind
-  rw [e, M2.cayley]
+    mul (TwoByTwoMatrix.inv (add one (smul k (TwoByTwoMatrix.skew s)))) (sub one (smul k (TwoByTwoMatrix.skew s)))
+      = TwoByTwoMatrix.rationalRotation (k * s) := by
+  have e : smul k (TwoByTwoMatrix.skew s) = TwoByTwoMatrix.skew (k * s) := by
+    apply TwoByTwoMatrix.ext <;> simp only [smul, TwoByTwoMatrix.skew] <;> grind
+  rw [e, TwoByTwoMatrix.rationalRotation]
 
 /-- The weighted inverse: off the weighted wall, a ◯[k] (−a/(1 + k·a)) = 0. -/
 theorem winv (k a : K) (h : 1 + k * a ≠ 0) : circK k a (-a / (1 + k * a)) = 0 := by

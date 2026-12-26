@@ -4,10 +4,10 @@
 whatever wrote it. [CONTRIBUTING.md](../CONTRIBUTING.md) says what a change needs; this page says how it is read.
 
 ```
-branch ──▶ pull request ──┬─▶ CI (proofs, lists, checks) ──┬─▶ maintainer merges ──▶ main
-                          └─▶ Fable review ────────────────┘
-              ▲                      │
-              └──── changes asked ◀──┘
+branch ──▶ pull request ──┬─▶ CI (proofs, lists, checks) ──┬──────────────────────────▶ main
+                          └─▶ Fable review ────────────────┤                            ▲
+              ▲                      │                     └─▶ the maintainer decides ──┘
+              └──── changes asked ◀──┘                         (axioms, version, lost results, this path)
 ```
 
 ## The path
@@ -18,7 +18,28 @@ branch ──▶ pull request ──┬─▶ CI (proofs, lists, checks) ──�
    the change says what it proves.
 3. **Changes asked?** Fix them on the same branch, or answer in the pull request why not. A new commit clears the review
    mark, so the new version is read again before it can merge.
-4. **The maintainer merges** once CI and the review both pass. Nothing merges without the maintainer's word.
+4. **It goes into main by itself** once CI and the review both pass, unless something in it
+   [waits for the maintainer](#what-waits-for-the-maintainer). One goes in at a time, and the next waits until main's own
+   checks have passed with it in. To hold one back, turn it into a draft.
+
+## What waits for the maintainer
+
+A pull request stays open for the maintainer to merge, however good its review, when it
+
+- **changes what [AXIOMS.md](AXIOMS.md) says:** an axiom or a core result added, retired or reworded, or what one rests on;
+- **changes `VERSION`;**
+- **takes a result away:** a Lean fact, a claim, a proof-index row or a page. A fact renamed with a row in
+  [renames.tsv](naming/renames.tsv), one new fact for one old, isn't lost. A repeat that is taken out is, since which proof to
+  keep is a choice;
+- **touches this path:** anything under `.github/`, this page, [GOVERNANCE.md](GOVERNANCE.md), or the two scripts below with
+  what they import and their tests, or a new file in `tools/` that Python would load in place of one of its own modules;
+- **has a decision in it that the review leaves to the maintainer,** in its own text: `Maintainer's call:` and what it is.
+
+`python3 tools/maintainer_call.py` says which of the first four hold for a branch. [`auto_merge.py`](../tools/auto_merge.py)
+asks the same script, and [`auto-merge.yml`](../.github/workflows/auto-merge.yml) runs it each time CI or a review ends, and
+once an hour. Each run, under Actions, says what went in and what the ones before it wait for. It always runs main's own copy,
+never one from a pull request, and the rule on main holds for it as for everyone. The maintainer can switch it off there. While
+one of main's own checks is failing, nothing goes in: rerun it, or fix it in a pull request that the maintainer merges.
 
 ## The reviewer
 
@@ -45,7 +66,8 @@ Any Claude Code session with access to the repository can run one:
    finding, each with `path`, `line`, `side` set to `RIGHT`, and `body`. The first line of `body` is exactly
    `Fable review: approve` or `Fable review: changes asked`. The second is exactly `Read by` and the model identifier
    the reviewer's own session states, in lower case with nothing after it, such as `Read by claude-fable-5-2`. The mark
-   is refused unless it names a Fable model. GitHub refuses a comment on a line outside the diff, so a finding there
+   is refused unless it names a Fable model. The words `Maintainer's call:` in `body`, with a reason after them, keep this
+   commit open for the maintainer, whatever a later review of it says, so write them only for that. GitHub refuses a comment on a line outside the diff, so a finding there
    goes in `body` with its `path:line`.
 3. Post it as it came: `gh api -X POST repos/OWNER/REPO/pulls/N/reviews --input review.json`.
 
@@ -56,8 +78,10 @@ branch that conflicts with main gets no mark until the conflict is resolved.
 
 **What the mark does and doesn't show.** It shows that a review was posted for exactly this commit. It rests on the
 session that ran the review being honest about who read it, because the same account opens and reviews. A pull request
-that edits a workflow could also set the mark itself, which is why the checklist has an item for that. A reviewer that
-runs on its own, outside the author's session, would close that gap and could set the same mark.
+that edits a workflow could also set the mark itself, as could a workflow on any other branch here, which is why the checklist
+has an item for that and why only people trusted with the repository can push to it. A reviewer that runs on its own, outside
+the author's session, would close that gap and could set the same mark. Until then, an approving review posted from the
+maintainer's account is enough to move an ordinary change into main.
 
 ## What the reviewer checks
 
@@ -94,6 +118,9 @@ work. Read for what CI can't see.
 12. **`VERSION` is unchanged,** unless the maintainer is making a release.
 13. **The rules guard themselves.** A change to `.github/workflows/`, to a check or its list of exceptions, or to this page
     says so in the pull request, and doesn't loosen a check or touch the `Fable review` mark unannounced.
+14. **What the script can't see goes to the maintainer.** Write `Maintainer's call:` and what it is for a kept name whose
+    statement got weaker, a fact made private, a claim that now says less, a warning turned into a build failure, a check
+    loosened outside `.github/`, a rule or a standing decision changed, or a lead or a page closed.
 
 ## How a finding is written
 

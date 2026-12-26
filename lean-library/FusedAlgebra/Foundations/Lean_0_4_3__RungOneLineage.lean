@@ -107,7 +107,7 @@ theorem linearAlgebra_sadd_eq {R : Type} [CommRing R] (a b : R) :
 /-- `LinearAlgebraCirc.fl_sadd` says fused-linear maps respect the unified shifted add:
     they are the linear maps of the rung-1 ring (semimodule maps over it). Restated with
     the unified name. -/
-theorem fl_sadd_unified {R : Type} [CommRing R] (m : LinearAlgebraCirc.M2 R) (u1 u2 v1 v2 : R) :
+theorem fl_sadd_unified {R : Type} [CommRing R] (m : CircleOp.TwoByTwoMatrix R) (u1 u2 v1 v2 : R) :
     LinearAlgebraCirc.fl1 m (RungOne.sadd u1 v1) (RungOne.sadd u2 v2)
       = RungOne.sadd (LinearAlgebraCirc.fl1 m u1 u2) (LinearAlgebraCirc.fl1 m v1 v2) ∧
     LinearAlgebraCirc.fl2 m (RungOne.sadd u1 v1) (RungOne.sadd u2 v2)

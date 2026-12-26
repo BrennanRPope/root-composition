@@ -176,9 +176,13 @@ within each group last. Changes to the axioms and core results have their own lo
   matter, the check is listed in [tools/checks_known_misses.txt](../tools/checks_known_misses.txt) and the script keeps running;
   a script goes on the retired list only when it is a closed result as a whole. Reason: no run should show red on purpose, and
   one known miss shouldn't cost the checks around it.
-- **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before
-  the maintainer merges ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who
-  hasn't seen the author's reasoning catches sentences that say more than their proof.
+- **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before a
+  merge ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who hasn't seen the
+  author's reasoning catches sentences that say more than their proof.
+- **An approved change goes into main by itself** (Dec 26, 2026), one at a time, each once main's own checks are green. Changes
+  to the axioms or core results, to the version or to the path to main, and changes that take a result away, still wait for the
+  maintainer ([what waits](REVIEW.md#what-waits-for-the-maintainer)). Reason: the review and the checks settle whether an
+  ordinary change is right, and waiting for a second yes only held it up; the changes that wait are choices, not checks.
 - **Releases** (Dec 15, 2026). Axiom changes go to main when ready, with no version change. A new version is released
   only for a result worth announcing, and only by the maintainer; each version should stand on its own as finished
   work, with open leads marked as future work.

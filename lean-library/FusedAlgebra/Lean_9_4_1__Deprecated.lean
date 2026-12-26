@@ -113,30 +113,51 @@ import Lean
 open Lean Elab Command Meta
 
 /-- The day an old name was given up, at the end of a `deprecated_alias` line. -/
-syntax sinceDay := " since " str
+syntax sinceDay := &" since " str
+
+/-- The number system an old name was for, when the new name works on any. -/
+syntax onNumbers := &" on " ident
+
+/-- A constant that works on any number system R, on this one: R filled in, and what R has to be (a ring, a field) found. -/
+def onOneNumberSystem (constant numbers : Expr) : MetaM Expr := do
+  let mut value := mkApp constant numbers
+  let mut rest ← whnf (← inferType value)
+  while rest.isForall && rest.bindingInfo!.isInstImplicit do
+    value := mkApp value (← synthInstance rest.bindingDomain!)
+    rest ← whnf (← inferType value)
+  return value
 
 /-- `deprecated_alias Old.name := New.name` adds `Old.name` with the type and universe
     parameters of `New.name`, whose value is `New.name` itself (a theorem for a theorem,
     a reducible definition otherwise), and marks it deprecated in favour of `New.name`.
-    A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`. -/
-elab "deprecated_alias " old:ident " := " new:ident day:(sinceDay)? : command => liftTermElabM do
+    A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`.
+    A name for one number system, given up for a name that works on any, says which it was:
+    `deprecated_alias Old.name := New.name on Int since "2026-12-26"`. -/
+elab "deprecated_alias " old:ident " := " new:ident numbers:(onNumbers)? day:(sinceDay)? : command => liftTermElabM do
   let since ← match day with
     | none => pure "2026-11-25"
     | some written => match written with
       | `(sinceDay| since $text:str) => pure text.getString
-      | _ => throwError "deprecated_alias: no day after since"
+      | _ => throwError "deprecated_alias: no day after since"      -- a guard only: a line with no day doesn't parse
   let oldN := old.getId
   let newN := new.getId
   let some ci := (← getEnv).find? newN | throwError "deprecated_alias: unknown constant {newN}"
   if (← getEnv).contains oldN then throwError "deprecated_alias: {oldN} already exists"
-  let val := mkConst newN (ci.levelParams.map mkLevelParam)
+  let whole := mkConst newN (ci.levelParams.map mkLevelParam)
+  let (val, type) ← match numbers with
+    | none => pure (whole, ci.type)
+    | some written => match written with
+      | `(onNumbers| on $name:ident) => do
+        let val ← onOneNumberSystem whole (mkConst (← realizeGlobalConstNoOverload name))
+        pure (val, ← instantiateForall ci.type (val.getAppArgs))
+      | _ => throwError "deprecated_alias: no number system after on"      -- a guard only, the same way
   match ci with
   | .thmInfo _ =>
-    addDecl <| .thmDecl { name := oldN, levelParams := ci.levelParams, type := ci.type, value := val }
+    addDecl <| .thmDecl { name := oldN, levelParams := ci.levelParams, type := type, value := val }
   | _ =>
     let safety := if ci.isUnsafe then DefinitionSafety.unsafe else DefinitionSafety.safe
     let decl := Declaration.defnDecl
-      { name := oldN, levelParams := ci.levelParams, type := ci.type, value := val,
+      { name := oldN, levelParams := ci.levelParams, type := type, value := val,
         hints := .abbrev, safety := safety }
     addDecl decl
     setReducibilityStatus oldN .reducible
@@ -157,6 +178,119 @@ deprecated_alias CircleOp.mpow_lift := CircleOp.slope_of_circ_power_equal_power_
 deprecated_alias CircleOp.aggregate_lift := CircleOp.slope_of_circK_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircleOp.foldCirc_lift := CircleOp.slope_of_circ_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircFound.FusedPeano.circ_eq' := CircFound.FusedPeano.circ_eq_add_add_mul since "2026-12-25"
+
+-- The shared 2×2 matrix in place of each page's own (Dec 26, 2026). The linear algebra page's
+deprecated_alias LinearAlgebraCirc.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.tr := CircleOp.TwoByTwoMatrix.trace since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.ext' := CircleOp.TwoByTwoMatrix.ext since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.lift := CircleOp.TwoByTwoMatrix.one_add_circ since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.wlift := CircleOp.TwoByTwoMatrix.one_add_smul_circK since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circK_zero_weight := CircleOp.TwoByTwoMatrix.circK_zero_eq_add since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.det_one_add_smul := CircleOp.TwoByTwoMatrix.determinant_one_add_smul since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.tr_add := CircleOp.TwoByTwoMatrix.trace_add since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.Dk := CircleOp.TwoByTwoMatrix.dialInvariant since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.Dk_hom := CircleOp.TwoByTwoMatrix.dialInvariant_circK since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.shifted_det_hom := CircleOp.TwoByTwoMatrix.determinant_one_add_circ_sub_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.coupling_sets_weight := CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_circK_of_coupling since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.diagonal_is_circ := CircleOp.TwoByTwoMatrix.determinant_one_add_diagonal_sub_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.rank_one_is_add := CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_add_of_singular since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.orth_lift := CircleOp.TwoByTwoMatrix.transpose_one_add_smul_mul_self since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.rotation_condition := CircleOp.TwoByTwoMatrix.circK_transpose_smul_one_add_skew_self since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.rotation_condition_flat := CircleOp.TwoByTwoMatrix.circK_zero_transpose_self since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.add_one_eq_one := CircleOp.TwoByTwoMatrix.eq_zero_of_one_add_eq_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circ_inverse := CircleOp.TwoByTwoMatrix.circ_inv_one_add_sub_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.msubM := CircleOp.TwoByTwoMatrix.circDifference since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.msub_undo_W := CircleOp.TwoByTwoMatrix.circ_mul_inv_sub_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.msub_undo := CircleOp.TwoByTwoMatrix.circDifference_circ_cancel since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.cayley := CircleOp.TwoByTwoMatrix.rationalRotation since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.det_one_add_skew := CircleOp.TwoByTwoMatrix.determinant_one_add_skew since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.cayley_eq := CircleOp.TwoByTwoMatrix.rationalRotation_eq since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.cayley_is_msub := CircleOp.TwoByTwoMatrix.rationalRotation_eq_one_add_circDifference since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.cayley_on_circle := CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.cayley_on_wall_circle := CircleOp.TwoByTwoMatrix.rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.a := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.b := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.d := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.one := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.zero := CircleOp.TwoByTwoMatrix.zero since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.add := CircleOp.TwoByTwoMatrix.add since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.sub := CircleOp.TwoByTwoMatrix.sub since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.smul := CircleOp.TwoByTwoMatrix.smul since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.transpose := CircleOp.TwoByTwoMatrix.transpose since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circ := CircleOp.TwoByTwoMatrix.circ since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circK := CircleOp.TwoByTwoMatrix.circK since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circ_assoc := CircleOp.TwoByTwoMatrix.circ_assoc since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circ_zero := CircleOp.TwoByTwoMatrix.circ_zero since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.zero_circ := CircleOp.TwoByTwoMatrix.zero_circ since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.circ_not_comm := CircleOp.TwoByTwoMatrix.circ_not_comm since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.mul_inv := CircleOp.TwoByTwoMatrix.mul_inv since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.skew := CircleOp.TwoByTwoMatrix.skew since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.inv := CircleOp.TwoByTwoMatrix.inv since "2026-12-26"
+deprecated_alias LinearAlgebraCirc.M2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+
+-- The jet page's
+deprecated_alias CircleOp.JetFields.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.m11 := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.m12 := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.m21 := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.m22 := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.tr := CircleOp.TwoByTwoMatrix.trace since "2026-12-26"
+deprecated_alias CircleOp.JetFields.M2.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+
+-- The functional analysis page's
+deprecated_alias FunctionalAnalysis.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.mk := CircleOp.TwoByTwoMatrix.mk since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.a := CircleOp.TwoByTwoMatrix.topLeft since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.b := CircleOp.TwoByTwoMatrix.topRight since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.d := CircleOp.TwoByTwoMatrix.bottomRight since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.ext' := CircleOp.TwoByTwoMatrix.ext since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.one := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.add := CircleOp.TwoByTwoMatrix.add since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.mul := CircleOp.TwoByTwoMatrix.mul since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.circ := CircleOp.TwoByTwoMatrix.circ since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.det := CircleOp.TwoByTwoMatrix.determinant since "2026-12-26"
+deprecated_alias FunctionalAnalysis.M2.tr := CircleOp.TwoByTwoMatrix.trace since "2026-12-26"
+
+-- The Lie groups page's, on whole numbers
+deprecated_alias GroupsLie.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.ext' := CircleOp.TwoByTwoMatrix.ext on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.sub := CircleOp.TwoByTwoMatrix.sub on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.smul := CircleOp.TwoByTwoMatrix.smul on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.one := CircleOp.TwoByTwoMatrix.one on Int since "2026-12-26"
+deprecated_alias GroupsLie.M2.tr := CircleOp.TwoByTwoMatrix.trace on Int since "2026-12-26"
+deprecated_alias GroupsLie.maM := CircleOp.TwoByTwoMatrix.circ on Int since "2026-12-26"
+deprecated_alias GroupsLie.maM_bracket := GroupsLie.circ_sub_circ_eq_mul_sub_mul since "2026-12-26"
+
+-- The order dial page's, on whole numbers
+deprecated_alias OrderDial.M2 := CircleOp.TwoByTwoMatrix on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.mk := CircleOp.TwoByTwoMatrix.mk on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.a := CircleOp.TwoByTwoMatrix.topLeft on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.b := CircleOp.TwoByTwoMatrix.topRight on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.d := CircleOp.TwoByTwoMatrix.bottomRight on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.ext' := CircleOp.TwoByTwoMatrix.ext on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.add := CircleOp.TwoByTwoMatrix.add on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.sub := CircleOp.TwoByTwoMatrix.sub on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.mul := CircleOp.TwoByTwoMatrix.mul on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.smul := CircleOp.TwoByTwoMatrix.smul on Int since "2026-12-26"
+deprecated_alias OrderDial.M2.neg := CircleOp.TwoByTwoMatrix.neg on Int since "2026-12-26"
+
+-- The dial sweep page's fact that names the determinant
+deprecated_alias DialSweep.det_charpoly2 := DialSweep.determinant_one_add_smul_eq_mul_charpoly2 since "2026-12-26"
 
 /-! ## The 1.0 rename -/
 
@@ -734,7 +868,7 @@ deprecated_alias FinanceMultAdd.sq_nonneg' := Moves.Missing.sq_nonneg
 deprecated_alias FractionalPowerset.flat_madd_iff_flat_mul := FractionalPowerset.flat_circ_iff_flat_mul
 
 -- FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis
-deprecated_alias FunctionalAnalysis.M2.madd := FunctionalAnalysis.M2.circ
+deprecated_alias FunctionalAnalysis.M2.madd := CircleOp.TwoByTwoMatrix.circ
 deprecated_alias FunctionalAnalysis.det_madd_swap := FunctionalAnalysis.det_circ_swap
 deprecated_alias FunctionalAnalysis.opMA := FunctionalAnalysis.opCirc
 deprecated_alias FunctionalAnalysis.opMA_comm_eq := FunctionalAnalysis.opCirc_comm_eq
@@ -769,20 +903,20 @@ deprecated_alias MultAdd.JetFields.Jet2.mk.noConfusion := CircleOp.JetFields.Jet
 deprecated_alias MultAdd.JetFields.Jet2.noConfusion := CircleOp.JetFields.Jet2.noConfusion
 deprecated_alias MultAdd.JetFields.Jet2.rec := CircleOp.JetFields.Jet2.rec
 deprecated_alias MultAdd.JetFields.Jet2.recOn := CircleOp.JetFields.Jet2.recOn
-deprecated_alias MultAdd.JetFields.M2 := CircleOp.JetFields.M2
-deprecated_alias MultAdd.JetFields.M2.casesOn := CircleOp.JetFields.M2.casesOn
-deprecated_alias MultAdd.JetFields.M2.det := CircleOp.JetFields.M2.det
-deprecated_alias MultAdd.JetFields.M2.m11 := CircleOp.JetFields.M2.m11
-deprecated_alias MultAdd.JetFields.M2.m12 := CircleOp.JetFields.M2.m12
-deprecated_alias MultAdd.JetFields.M2.m21 := CircleOp.JetFields.M2.m21
-deprecated_alias MultAdd.JetFields.M2.m22 := CircleOp.JetFields.M2.m22
-deprecated_alias MultAdd.JetFields.M2.mk := CircleOp.JetFields.M2.mk
-deprecated_alias MultAdd.JetFields.M2.mk.noConfusion := CircleOp.JetFields.M2.mk.noConfusion
-deprecated_alias MultAdd.JetFields.M2.mul := CircleOp.JetFields.M2.mul
-deprecated_alias MultAdd.JetFields.M2.noConfusion := CircleOp.JetFields.M2.noConfusion
-deprecated_alias MultAdd.JetFields.M2.rec := CircleOp.JetFields.M2.rec
-deprecated_alias MultAdd.JetFields.M2.recOn := CircleOp.JetFields.M2.recOn
-deprecated_alias MultAdd.JetFields.M2.tr := CircleOp.JetFields.M2.tr
+deprecated_alias MultAdd.JetFields.M2 := CircleOp.TwoByTwoMatrix
+deprecated_alias MultAdd.JetFields.M2.casesOn := CircleOp.TwoByTwoMatrix.casesOn
+deprecated_alias MultAdd.JetFields.M2.det := CircleOp.TwoByTwoMatrix.determinant
+deprecated_alias MultAdd.JetFields.M2.m11 := CircleOp.TwoByTwoMatrix.topLeft
+deprecated_alias MultAdd.JetFields.M2.m12 := CircleOp.TwoByTwoMatrix.topRight
+deprecated_alias MultAdd.JetFields.M2.m21 := CircleOp.TwoByTwoMatrix.bottomLeft
+deprecated_alias MultAdd.JetFields.M2.m22 := CircleOp.TwoByTwoMatrix.bottomRight
+deprecated_alias MultAdd.JetFields.M2.mk := CircleOp.TwoByTwoMatrix.mk
+deprecated_alias MultAdd.JetFields.M2.mk.noConfusion := CircleOp.TwoByTwoMatrix.mk.noConfusion
+deprecated_alias MultAdd.JetFields.M2.mul := CircleOp.TwoByTwoMatrix.mul
+deprecated_alias MultAdd.JetFields.M2.noConfusion := CircleOp.TwoByTwoMatrix.noConfusion
+deprecated_alias MultAdd.JetFields.M2.rec := CircleOp.TwoByTwoMatrix.rec
+deprecated_alias MultAdd.JetFields.M2.recOn := CircleOp.TwoByTwoMatrix.recOn
+deprecated_alias MultAdd.JetFields.M2.tr := CircleOp.TwoByTwoMatrix.trace
 deprecated_alias MultAdd.JetFields.M3 := CircleOp.JetFields.M3
 deprecated_alias MultAdd.JetFields.M3.addS := CircleOp.JetFields.M3.addS
 deprecated_alias MultAdd.JetFields.M3.casesOn := CircleOp.JetFields.M3.casesOn
@@ -888,62 +1022,62 @@ deprecated_alias KnotTheory.poly_multAdd := KnotTheory.poly_circ
 deprecated_alias LeeYangCluster.wAdd_units := LeeYangCluster.circK_units
 
 -- FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
-deprecated_alias LinearAlgebraMA.M2 := LinearAlgebraCirc.M2
-deprecated_alias LinearAlgebraMA.M2.Dk := LinearAlgebraCirc.M2.Dk
-deprecated_alias LinearAlgebraMA.M2.Dk_hom := LinearAlgebraCirc.M2.Dk_hom
-deprecated_alias LinearAlgebraMA.M2.a := LinearAlgebraCirc.M2.a
-deprecated_alias LinearAlgebraMA.M2.add := LinearAlgebraCirc.M2.add
-deprecated_alias LinearAlgebraMA.M2.add_one_eq_one := LinearAlgebraCirc.M2.add_one_eq_one
-deprecated_alias LinearAlgebraMA.M2.b := LinearAlgebraCirc.M2.b
-deprecated_alias LinearAlgebraMA.M2.c := LinearAlgebraCirc.M2.c
-deprecated_alias LinearAlgebraMA.M2.casesOn := LinearAlgebraCirc.M2.casesOn
-deprecated_alias LinearAlgebraMA.M2.cayley := LinearAlgebraCirc.M2.cayley
-deprecated_alias LinearAlgebraMA.M2.cayley_eq := LinearAlgebraCirc.M2.cayley_eq
-deprecated_alias LinearAlgebraMA.M2.cayley_is_msub := LinearAlgebraCirc.M2.cayley_is_msub
-deprecated_alias LinearAlgebraMA.M2.cayley_on_circle := LinearAlgebraCirc.M2.cayley_on_circle
-deprecated_alias LinearAlgebraMA.M2.cayley_on_wall_circle := LinearAlgebraCirc.M2.cayley_on_wall_circle
-deprecated_alias LinearAlgebraMA.M2.coupling_sets_weight := LinearAlgebraCirc.M2.coupling_sets_weight
-deprecated_alias LinearAlgebraMA.M2.d := LinearAlgebraCirc.M2.d
-deprecated_alias LinearAlgebraMA.M2.det := LinearAlgebraCirc.M2.det
-deprecated_alias LinearAlgebraMA.M2.det_mul := LinearAlgebraCirc.M2.det_mul
-deprecated_alias LinearAlgebraMA.M2.det_one_add_skew := LinearAlgebraCirc.M2.det_one_add_skew
-deprecated_alias LinearAlgebraMA.M2.det_one_add_smul := LinearAlgebraCirc.M2.det_one_add_smul
-deprecated_alias LinearAlgebraMA.M2.diagonal_is_multAdd := LinearAlgebraCirc.M2.diagonal_is_circ
-deprecated_alias LinearAlgebraMA.M2.ext' := LinearAlgebraCirc.M2.ext'
-deprecated_alias LinearAlgebraMA.M2.inv := LinearAlgebraCirc.M2.inv
-deprecated_alias LinearAlgebraMA.M2.lift := LinearAlgebraCirc.M2.lift
-deprecated_alias LinearAlgebraMA.M2.madd := LinearAlgebraCirc.M2.circ
-deprecated_alias LinearAlgebraMA.M2.madd_assoc := LinearAlgebraCirc.M2.circ_assoc
-deprecated_alias LinearAlgebraMA.M2.madd_inverse := LinearAlgebraCirc.M2.circ_inverse
-deprecated_alias LinearAlgebraMA.M2.madd_not_comm := LinearAlgebraCirc.M2.circ_not_comm
-deprecated_alias LinearAlgebraMA.M2.madd_zero := LinearAlgebraCirc.M2.circ_zero
-deprecated_alias LinearAlgebraMA.M2.mk := LinearAlgebraCirc.M2.mk
-deprecated_alias LinearAlgebraMA.M2.mk.noConfusion := LinearAlgebraCirc.M2.mk.noConfusion
-deprecated_alias LinearAlgebraMA.M2.msubM := LinearAlgebraCirc.M2.msubM
-deprecated_alias LinearAlgebraMA.M2.msub_undo := LinearAlgebraCirc.M2.msub_undo
-deprecated_alias LinearAlgebraMA.M2.msub_undo_W := LinearAlgebraCirc.M2.msub_undo_W
-deprecated_alias LinearAlgebraMA.M2.mul := LinearAlgebraCirc.M2.mul
-deprecated_alias LinearAlgebraMA.M2.mul_inv := LinearAlgebraCirc.M2.mul_inv
-deprecated_alias LinearAlgebraMA.M2.noConfusion := LinearAlgebraCirc.M2.noConfusion
-deprecated_alias LinearAlgebraMA.M2.one := LinearAlgebraCirc.M2.one
-deprecated_alias LinearAlgebraMA.M2.orth_lift := LinearAlgebraCirc.M2.orth_lift
-deprecated_alias LinearAlgebraMA.M2.rank_one_is_add := LinearAlgebraCirc.M2.rank_one_is_add
-deprecated_alias LinearAlgebraMA.M2.rec := LinearAlgebraCirc.M2.rec
-deprecated_alias LinearAlgebraMA.M2.recOn := LinearAlgebraCirc.M2.recOn
-deprecated_alias LinearAlgebraMA.M2.rotation_condition := LinearAlgebraCirc.M2.rotation_condition
-deprecated_alias LinearAlgebraMA.M2.rotation_condition_flat := LinearAlgebraCirc.M2.rotation_condition_flat
-deprecated_alias LinearAlgebraMA.M2.shifted_det_hom := LinearAlgebraCirc.M2.shifted_det_hom
-deprecated_alias LinearAlgebraMA.M2.skew := LinearAlgebraCirc.M2.skew
-deprecated_alias LinearAlgebraMA.M2.smul := LinearAlgebraCirc.M2.smul
-deprecated_alias LinearAlgebraMA.M2.sub := LinearAlgebraCirc.M2.sub
-deprecated_alias LinearAlgebraMA.M2.tr := LinearAlgebraCirc.M2.tr
-deprecated_alias LinearAlgebraMA.M2.tr_add := LinearAlgebraCirc.M2.tr_add
-deprecated_alias LinearAlgebraMA.M2.transpose := LinearAlgebraCirc.M2.transpose
-deprecated_alias LinearAlgebraMA.M2.wlift := LinearAlgebraCirc.M2.wlift
-deprecated_alias LinearAlgebraMA.M2.wmadd := LinearAlgebraCirc.M2.circK
-deprecated_alias LinearAlgebraMA.M2.wmadd_zero_weight := LinearAlgebraCirc.M2.circK_zero_weight
-deprecated_alias LinearAlgebraMA.M2.zero := LinearAlgebraCirc.M2.zero
-deprecated_alias LinearAlgebraMA.M2.zero_madd := LinearAlgebraCirc.M2.zero_circ
+deprecated_alias LinearAlgebraMA.M2 := CircleOp.TwoByTwoMatrix
+deprecated_alias LinearAlgebraMA.M2.Dk := CircleOp.TwoByTwoMatrix.dialInvariant
+deprecated_alias LinearAlgebraMA.M2.Dk_hom := CircleOp.TwoByTwoMatrix.dialInvariant_circK
+deprecated_alias LinearAlgebraMA.M2.a := CircleOp.TwoByTwoMatrix.topLeft
+deprecated_alias LinearAlgebraMA.M2.add := CircleOp.TwoByTwoMatrix.add
+deprecated_alias LinearAlgebraMA.M2.add_one_eq_one := CircleOp.TwoByTwoMatrix.eq_zero_of_one_add_eq_one
+deprecated_alias LinearAlgebraMA.M2.b := CircleOp.TwoByTwoMatrix.topRight
+deprecated_alias LinearAlgebraMA.M2.c := CircleOp.TwoByTwoMatrix.bottomLeft
+deprecated_alias LinearAlgebraMA.M2.casesOn := CircleOp.TwoByTwoMatrix.casesOn
+deprecated_alias LinearAlgebraMA.M2.cayley := CircleOp.TwoByTwoMatrix.rationalRotation
+deprecated_alias LinearAlgebraMA.M2.cayley_eq := CircleOp.TwoByTwoMatrix.rationalRotation_eq
+deprecated_alias LinearAlgebraMA.M2.cayley_is_msub := CircleOp.TwoByTwoMatrix.rationalRotation_eq_one_add_circDifference
+deprecated_alias LinearAlgebraMA.M2.cayley_on_circle := CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one
+deprecated_alias LinearAlgebraMA.M2.cayley_on_wall_circle := CircleOp.TwoByTwoMatrix.rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero
+deprecated_alias LinearAlgebraMA.M2.coupling_sets_weight := CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_circK_of_coupling
+deprecated_alias LinearAlgebraMA.M2.d := CircleOp.TwoByTwoMatrix.bottomRight
+deprecated_alias LinearAlgebraMA.M2.det := CircleOp.TwoByTwoMatrix.determinant
+deprecated_alias LinearAlgebraMA.M2.det_mul := CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants
+deprecated_alias LinearAlgebraMA.M2.det_one_add_skew := CircleOp.TwoByTwoMatrix.determinant_one_add_skew
+deprecated_alias LinearAlgebraMA.M2.det_one_add_smul := CircleOp.TwoByTwoMatrix.determinant_one_add_smul
+deprecated_alias LinearAlgebraMA.M2.diagonal_is_multAdd := CircleOp.TwoByTwoMatrix.determinant_one_add_diagonal_sub_one
+deprecated_alias LinearAlgebraMA.M2.ext' := CircleOp.TwoByTwoMatrix.ext
+deprecated_alias LinearAlgebraMA.M2.inv := CircleOp.TwoByTwoMatrix.inv
+deprecated_alias LinearAlgebraMA.M2.lift := CircleOp.TwoByTwoMatrix.one_add_circ
+deprecated_alias LinearAlgebraMA.M2.madd := CircleOp.TwoByTwoMatrix.circ
+deprecated_alias LinearAlgebraMA.M2.madd_assoc := CircleOp.TwoByTwoMatrix.circ_assoc
+deprecated_alias LinearAlgebraMA.M2.madd_inverse := CircleOp.TwoByTwoMatrix.circ_inv_one_add_sub_one
+deprecated_alias LinearAlgebraMA.M2.madd_not_comm := CircleOp.TwoByTwoMatrix.circ_not_comm
+deprecated_alias LinearAlgebraMA.M2.madd_zero := CircleOp.TwoByTwoMatrix.circ_zero
+deprecated_alias LinearAlgebraMA.M2.mk := CircleOp.TwoByTwoMatrix.mk
+deprecated_alias LinearAlgebraMA.M2.mk.noConfusion := CircleOp.TwoByTwoMatrix.mk.noConfusion
+deprecated_alias LinearAlgebraMA.M2.msubM := CircleOp.TwoByTwoMatrix.circDifference
+deprecated_alias LinearAlgebraMA.M2.msub_undo := CircleOp.TwoByTwoMatrix.circDifference_circ_cancel
+deprecated_alias LinearAlgebraMA.M2.msub_undo_W := CircleOp.TwoByTwoMatrix.circ_mul_inv_sub_one
+deprecated_alias LinearAlgebraMA.M2.mul := CircleOp.TwoByTwoMatrix.mul
+deprecated_alias LinearAlgebraMA.M2.mul_inv := CircleOp.TwoByTwoMatrix.mul_inv
+deprecated_alias LinearAlgebraMA.M2.noConfusion := CircleOp.TwoByTwoMatrix.noConfusion
+deprecated_alias LinearAlgebraMA.M2.one := CircleOp.TwoByTwoMatrix.one
+deprecated_alias LinearAlgebraMA.M2.orth_lift := CircleOp.TwoByTwoMatrix.transpose_one_add_smul_mul_self
+deprecated_alias LinearAlgebraMA.M2.rank_one_is_add := CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_add_of_singular
+deprecated_alias LinearAlgebraMA.M2.rec := CircleOp.TwoByTwoMatrix.rec
+deprecated_alias LinearAlgebraMA.M2.recOn := CircleOp.TwoByTwoMatrix.recOn
+deprecated_alias LinearAlgebraMA.M2.rotation_condition := CircleOp.TwoByTwoMatrix.circK_transpose_smul_one_add_skew_self
+deprecated_alias LinearAlgebraMA.M2.rotation_condition_flat := CircleOp.TwoByTwoMatrix.circK_zero_transpose_self
+deprecated_alias LinearAlgebraMA.M2.shifted_det_hom := CircleOp.TwoByTwoMatrix.determinant_one_add_circ_sub_one
+deprecated_alias LinearAlgebraMA.M2.skew := CircleOp.TwoByTwoMatrix.skew
+deprecated_alias LinearAlgebraMA.M2.smul := CircleOp.TwoByTwoMatrix.smul
+deprecated_alias LinearAlgebraMA.M2.sub := CircleOp.TwoByTwoMatrix.sub
+deprecated_alias LinearAlgebraMA.M2.tr := CircleOp.TwoByTwoMatrix.trace
+deprecated_alias LinearAlgebraMA.M2.tr_add := CircleOp.TwoByTwoMatrix.trace_add
+deprecated_alias LinearAlgebraMA.M2.transpose := CircleOp.TwoByTwoMatrix.transpose
+deprecated_alias LinearAlgebraMA.M2.wlift := CircleOp.TwoByTwoMatrix.one_add_smul_circK
+deprecated_alias LinearAlgebraMA.M2.wmadd := CircleOp.TwoByTwoMatrix.circK
+deprecated_alias LinearAlgebraMA.M2.wmadd_zero_weight := CircleOp.TwoByTwoMatrix.circK_zero_eq_add
+deprecated_alias LinearAlgebraMA.M2.zero := CircleOp.TwoByTwoMatrix.zero
+deprecated_alias LinearAlgebraMA.M2.zero_madd := CircleOp.TwoByTwoMatrix.zero_circ
 deprecated_alias LinearAlgebraMA.M3 := LinearAlgebraCirc.M3
 deprecated_alias LinearAlgebraMA.M3.Dk := LinearAlgebraCirc.M3.Dk
 deprecated_alias LinearAlgebraMA.M3.Dk_hom := LinearAlgebraCirc.M3.Dk_hom

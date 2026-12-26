@@ -12,3 +12,104 @@ math	CircleOp.foldCirc_lift	CircleOp.slope_of_circ_aggregate_equal_product_of_sl
 mathlib	CircleOp.one_add_foldCirc	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	Dec 25, 2026	1 + the aggregate of a list on dial 1 = the product of the slopes
 math	CircFound.FusedPeano.circ_eq'	CircFound.FusedPeano.circ_eq_add_add_mul	Dec 25, 2026	a ∘ b = a + b + a·b, in the foundations built on counting
 math	CircleOp.aggregate_lift	CircleOp.slope_of_circK_aggregate_equal_product_of_slopes	Dec 25, 2026	1 + k·(the aggregate of a chain on dial k) = the product of the slopes
+math	LinearAlgebraCirc.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	LinearAlgebraCirc.M2.tr	CircleOp.TwoByTwoMatrix.trace	Dec 26, 2026	the sum of the diagonal
+math	LinearAlgebraCirc.M2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+math	LinearAlgebraCirc.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	LinearAlgebraCirc.M2.lift	CircleOp.TwoByTwoMatrix.one_add_circ	Dec 26, 2026	1 + A ∘ B = (1 + A)(1 + B), for matrices
+math	LinearAlgebraCirc.M2.wlift	CircleOp.TwoByTwoMatrix.one_add_smul_circK	Dec 26, 2026	1 + k·(A ∘ₖ B) = (1 + k·A)(1 + k·B), for matrices
+math	LinearAlgebraCirc.M2.circK_zero_weight	CircleOp.TwoByTwoMatrix.circK_zero_eq_add	Dec 26, 2026	on dial 0, A ∘ₖ B = A + B
+math	LinearAlgebraCirc.M2.det_one_add_smul	CircleOp.TwoByTwoMatrix.determinant_one_add_smul	Dec 26, 2026	det(1 + k·A) = 1 + k·tr A + k²·det A
+math	LinearAlgebraCirc.M2.det_mul	CircleOp.TwoByTwoMatrix.determinant_of_product_equal_product_of_determinants	Dec 26, 2026	det(A·B) = det A · det B
+math	LinearAlgebraCirc.M2.tr_add	CircleOp.TwoByTwoMatrix.trace_add	Dec 26, 2026	tr(A + B) = tr A + tr B
+math	LinearAlgebraCirc.M2.Dk	CircleOp.TwoByTwoMatrix.dialInvariant	Dec 26, 2026	D_k(A) = tr A + k·det A, so det(1 + k·A) = 1 + k·D_k(A)
+math	LinearAlgebraCirc.M2.Dk_hom	CircleOp.TwoByTwoMatrix.dialInvariant_circK	Dec 26, 2026	D_k(A ∘ₖ B) = D_k(A) ∘ₖ D_k(B)
+math	LinearAlgebraCirc.M2.shifted_det_hom	CircleOp.TwoByTwoMatrix.determinant_one_add_circ_sub_one	Dec 26, 2026	det(1 + A ∘ B) − 1 = (det(1 + A) − 1) ∘ (det(1 + B) − 1)
+math	LinearAlgebraCirc.M2.coupling_sets_weight	CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_circK_of_coupling	Dec 26, 2026	det(1 + M) − 1 = m₁₁ ∘ₖ m₂₂ when m₁₂m₂₁ = (1 − k)·m₁₁m₂₂
+math	LinearAlgebraCirc.M2.diagonal_is_circ	CircleOp.TwoByTwoMatrix.determinant_one_add_diagonal_sub_one	Dec 26, 2026	det(1 + M) − 1 = p ∘ q for the diagonal matrix of p and q
+math	LinearAlgebraCirc.M2.rank_one_is_add	CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_add_of_singular	Dec 26, 2026	det(1 + M) − 1 = m₁₁ + m₂₂ when det M = 0
+math	LinearAlgebraCirc.M2.orth_lift	CircleOp.TwoByTwoMatrix.transpose_one_add_smul_mul_self	Dec 26, 2026	(1 + k·X)ᵀ(1 + k·X) = 1 + k·(Xᵀ ∘ₖ X)
+math	LinearAlgebraCirc.M2.rotation_condition	CircleOp.TwoByTwoMatrix.circK_transpose_smul_one_add_skew_self	Dec 26, 2026	Xᵀ ∘ₖ X = (2x + k(x² + y²))·1 for X = x·1 + S = [[x, −y], [y, x]], S the skew matrix of y
+math	LinearAlgebraCirc.M2.rotation_condition_flat	CircleOp.TwoByTwoMatrix.circK_zero_transpose_self	Dec 26, 2026	on dial 0, Xᵀ ∘ₖ X = Xᵀ + X
+math	LinearAlgebraCirc.M2.add_one_eq_one	CircleOp.TwoByTwoMatrix.eq_zero_of_one_add_eq_one	Dec 26, 2026	1 + W = 1 only for W = 0
+math	LinearAlgebraCirc.M2.circ_inverse	CircleOp.TwoByTwoMatrix.circ_inv_one_add_sub_one	Dec 26, 2026	A ∘ ((1 + A)⁻¹ − 1) = 0
+math	LinearAlgebraCirc.M2.msubM	CircleOp.TwoByTwoMatrix.circDifference	Dec 26, 2026	(X − A)(1 + A)⁻¹, the difference that undoes ∘, for matrices
+math	LinearAlgebraCirc.M2.msub_undo_W	CircleOp.TwoByTwoMatrix.circ_mul_inv_sub_one	Dec 26, 2026	((X − (W − 1))·W⁻¹) ∘ (W − 1) = X
+math	LinearAlgebraCirc.M2.msub_undo	CircleOp.TwoByTwoMatrix.circDifference_circ_cancel	Dec 26, 2026	the difference of X and A, composed with A, is X
+math	LinearAlgebraCirc.M2.cayley	CircleOp.TwoByTwoMatrix.rationalRotation	Dec 26, 2026	(1 + S)⁻¹(1 − S) for S = [[0, −s], [s, 0]]
+math	LinearAlgebraCirc.M2.det_one_add_skew	CircleOp.TwoByTwoMatrix.determinant_one_add_skew	Dec 26, 2026	det(1 + S) = 1 + s²
+math	LinearAlgebraCirc.M2.cayley_eq	CircleOp.TwoByTwoMatrix.rationalRotation_eq	Dec 26, 2026	the entries (1 − s²)/(1 + s²) and ±2s/(1 + s²)
+math	LinearAlgebraCirc.M2.cayley_is_msub	CircleOp.TwoByTwoMatrix.rationalRotation_eq_one_add_circDifference	Dec 26, 2026	the rational rotation is 1 + the difference of Sᵀ and S
+math	LinearAlgebraCirc.M2.cayley_on_circle	CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one	Dec 26, 2026	the squares of the rotation's cosine and sine add to 1
+math	LinearAlgebraCirc.M2.cayley_on_wall_circle	CircleOp.TwoByTwoMatrix.rationalRotation.two_mul_add_mul_self_add_mul_self_eq_zero	Dec 26, 2026	the same point, moved by −1, lies on the circle around the wall
+math	LinearAlgebraCirc.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	LinearAlgebraCirc.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	LinearAlgebraCirc.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	LinearAlgebraCirc.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	LinearAlgebraCirc.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+math	LinearAlgebraCirc.M2.zero	CircleOp.TwoByTwoMatrix.zero	Dec 26, 2026	the matrix of 0s
+math	LinearAlgebraCirc.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+math	LinearAlgebraCirc.M2.sub	CircleOp.TwoByTwoMatrix.sub	Dec 26, 2026	the difference, entry by entry
+math	LinearAlgebraCirc.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	LinearAlgebraCirc.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+math	LinearAlgebraCirc.M2.transpose	CircleOp.TwoByTwoMatrix.transpose	Dec 26, 2026	rows become columns
+math	LinearAlgebraCirc.M2.circ	CircleOp.TwoByTwoMatrix.circ	Dec 26, 2026	A ∘ B = A + B + A·B, for matrices
+math	LinearAlgebraCirc.M2.circK	CircleOp.TwoByTwoMatrix.circK	Dec 26, 2026	A ∘ₖ B = A + B + k·(A·B), for matrices
+math	LinearAlgebraCirc.M2.circ_assoc	CircleOp.TwoByTwoMatrix.circ_assoc	Dec 26, 2026	(A ∘ B) ∘ C = A ∘ (B ∘ C), for matrices
+math	LinearAlgebraCirc.M2.circ_zero	CircleOp.TwoByTwoMatrix.circ_zero	Dec 26, 2026	A ∘ 0 = A, for matrices
+math	LinearAlgebraCirc.M2.zero_circ	CircleOp.TwoByTwoMatrix.zero_circ	Dec 26, 2026	0 ∘ A = A, for matrices
+math	LinearAlgebraCirc.M2.circ_not_comm	CircleOp.TwoByTwoMatrix.circ_not_comm	Dec 26, 2026	a pair of matrices where order matters
+math	LinearAlgebraCirc.M2.mul_inv	CircleOp.TwoByTwoMatrix.mul_inv	Dec 26, 2026	W·W⁻¹ = 1
+math	LinearAlgebraCirc.M2.skew	CircleOp.TwoByTwoMatrix.skew	Dec 26, 2026	[[0, −s], [s, 0]]
+math	LinearAlgebraCirc.M2.inv	CircleOp.TwoByTwoMatrix.inv	Dec 26, 2026	the inverse
+math	LinearAlgebraCirc.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	CircleOp.JetFields.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	CircleOp.JetFields.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	CircleOp.JetFields.M2.m11	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircleOp.JetFields.M2.m12	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircleOp.JetFields.M2.m21	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircleOp.JetFields.M2.m22	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircleOp.JetFields.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	CircleOp.JetFields.M2.tr	CircleOp.TwoByTwoMatrix.trace	Dec 26, 2026	the sum of the diagonal
+math	CircleOp.JetFields.M2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+math	FunctionalAnalysis.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	FunctionalAnalysis.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	FunctionalAnalysis.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	FunctionalAnalysis.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	FunctionalAnalysis.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	FunctionalAnalysis.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	FunctionalAnalysis.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	FunctionalAnalysis.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+math	FunctionalAnalysis.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+math	FunctionalAnalysis.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	FunctionalAnalysis.M2.circ	CircleOp.TwoByTwoMatrix.circ	Dec 26, 2026	A ∘ B = A + B + A·B, for matrices
+math	FunctionalAnalysis.M2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+math	FunctionalAnalysis.M2.tr	CircleOp.TwoByTwoMatrix.trace	Dec 26, 2026	the sum of the diagonal
+math	GroupsLie.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	GroupsLie.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	GroupsLie.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	GroupsLie.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	GroupsLie.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	GroupsLie.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	GroupsLie.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	GroupsLie.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	GroupsLie.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+math	GroupsLie.M2.sub	CircleOp.TwoByTwoMatrix.sub	Dec 26, 2026	the difference, entry by entry
+math	GroupsLie.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+math	GroupsLie.M2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+math	GroupsLie.M2.tr	CircleOp.TwoByTwoMatrix.trace	Dec 26, 2026	the sum of the diagonal
+math	GroupsLie.maM	CircleOp.TwoByTwoMatrix.circ	Dec 26, 2026	A ∘ B = A + B + A·B, for matrices
+math	GroupsLie.maM_bracket	GroupsLie.circ_sub_circ_eq_mul_sub_mul	Dec 26, 2026	A ∘ B − B ∘ A = A·B − B·A
+math	OrderDial.M2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	OrderDial.M2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	OrderDial.M2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	OrderDial.M2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	OrderDial.M2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	OrderDial.M2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	OrderDial.M2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	OrderDial.M2.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+math	OrderDial.M2.sub	CircleOp.TwoByTwoMatrix.sub	Dec 26, 2026	the difference, entry by entry
+math	OrderDial.M2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	OrderDial.M2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+math	OrderDial.M2.neg	CircleOp.TwoByTwoMatrix.neg	Dec 26, 2026	the negative, entry by entry
+math	DialSweep.det_charpoly2	DialSweep.determinant_one_add_smul_eq_mul_charpoly2	Dec 26, 2026	det(1 + k·A) = k²·p_A(−1/k)
