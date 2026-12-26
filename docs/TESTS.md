@@ -68,8 +68,8 @@ so don't write a second one here.
   1 + k·a is 0.
 - If order matters, test both orders.
 - Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
-- For a number given by shrinking brackets, `SmallBrackets.lean` has a few that close in three steps, with the ends above 0,
-  below 0 and on both sides of it.
+- For a number given by shrinking brackets, `SmallBrackets.lean` has a few that are exact by the third step, with the ends above 0,
+  below 0, on both sides of it, and starting at 0.
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
 
 **For a tool,** use Python's own `unittest`. Build a small repo in a temporary folder, break one thing, run the real tool
@@ -133,8 +133,7 @@ Not tested yet, most fundamental first:
 - **The rest of the math library,** a file at a time, starting with the files most others build on.
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
-  `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`;
-  on page 9.2.5.4.53 `BracketConstructiveReals` and `NotNegative`.
+  `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (areas, angles, Γ): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
