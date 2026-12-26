@@ -372,3 +372,23 @@ physics	LeaningHelix.Zigzag.M2.ext	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two 
 math	FlipsOnPairs.GQ.ext	CircleOp.ComplexNumber.ext	Dec 26, 2026	two complex numbers with the same two parts are equal
 math	FlipsOnPairs.GQ.ext_iff	CircleOp.ComplexNumber.ext_iff	Dec 26, 2026	two complex numbers are equal exactly when both parts are
 physics	LeaningHelix.Zigzag.M2.ext_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are
+physics	TwistedBoosts.C	CircleOp.ComplexNumber	Dec 26, 2026	the complex number re + im·i
+physics	TwistedBoosts.C.mk	CircleOp.ComplexNumber.mk	Dec 26, 2026	a complex number from its two parts
+physics	TwistedBoosts.C.re	CircleOp.ComplexNumber.re	Dec 26, 2026	the real part
+physics	TwistedBoosts.C.im	CircleOp.ComplexNumber.im	Dec 26, 2026	the imaginary part
+physics	TwistedBoosts.C.one	CircleOp.ComplexNumber.one	Dec 26, 2026	the complex number 1
+physics	TwistedBoosts.C.add	CircleOp.ComplexNumber.add	Dec 26, 2026	the sum of two complex numbers
+physics	TwistedBoosts.C.mul	CircleOp.ComplexNumber.mul	Dec 26, 2026	the product of two complex numbers
+physics	TwistedBoosts.C.conj	CircleOp.ComplexNumber.conjugate	Dec 26, 2026	the complex conjugate
+physics	TwistedBoosts.C.nsq	CircleOp.ComplexNumber.squaredNorm	Dec 26, 2026	|z|² = re² + im²
+physics	TwistedBoosts.C.ext'_iff	CircleOp.ComplexNumber.ext_iff	Dec 26, 2026	two complex numbers are equal exactly when both parts are
+physics	TwistedBoosts.M	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	TwistedBoosts.M.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	TwistedBoosts.M.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	TwistedBoosts.M.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	TwistedBoosts.M.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	TwistedBoosts.M.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	TwistedBoosts.M.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	TwistedBoosts.M.ext'_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are
+physics	Electromagnetism.maC	CircleOp.circ	Dec 26, 2026	the circle operation a ◯ b = a + b + a·b
+physics	Electromagnetism.maC_conj	Electromagnetism.circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one	Dec 26, 2026	a ◯ ā = |1 + a|² − 1
