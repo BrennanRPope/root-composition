@@ -190,6 +190,7 @@ namespace UnitCircle
 
 variable {R : Type} [Lean.Grind.CommRing R]
 
+/-- Two points of the unit circle with the same complex number are equal. -/
 theorem ext {a b : UnitCircle R} (same : a.1 = b.1) : a = b := Subtype.ext same
 
 /-- One turn after another. -/
@@ -217,7 +218,7 @@ theorem mul_inv_cancel_right (a b : UnitCircle R) : a * b * b⁻¹ = a := by rw 
 theorem mul_right_cancel {a b : UnitCircle R} (c : UnitCircle R) (same : a * c = b * c) : a = b := by rw [← mul_inv_cancel_right a c, same, mul_inv_cancel_right]
 
 /-- The quarter turn, i. -/
-def quarterTurn : UnitCircle R := ⟨⟨0, 1⟩, by show (0 : R) * 0 + 1 * 1 = 1; constructive_ring⟩
+def quarterTurn : UnitCircle R := ⟨ComplexNumber.imaginaryUnit, by show (0 : R) * 0 + 1 * 1 = 1; constructive_ring⟩
 
 end UnitCircle
 

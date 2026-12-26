@@ -9,6 +9,30 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 26, 2026
+
+### A clock's value now and before is the arrow
+
+- *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. A strand's arrow is what neighbouring clocks show now
+  and before, so the clocks of core result 2.11 and quantum theory's arrows need no separate rules.
+- *Context:* the tick that syncs clocks turns a strand's arrows ([3.3.3.4.17](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md)),
+  and one result has clocks and arrows as two cases ([3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md)).
+- *Tried:* [3.3.3.4.25](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_25__gaps-carry-arrows/README.md). On a line it holds tick after tick. *Miss:* the first look breaks
+  it, and no recipe from the values that adds and keeps step mends it, where two steps don't lead back.
+- *How it came out:* partly. How each clock moves, and its gap to the next taken as a reading of its own, do carry the arrow through every look. That
+  puts in two readings, neither adopted: gaps needn't come from values, and a strand's clocks are its own and not the world's.
+- *Known:* a wave on a net as a quantum state needs parts for the links, not only for the points (Costa, Jordan and Ostrander 2017).
+
+### A clock of the world is the average of the strands' clocks
+
+- *The conjecture (not a result):* what a clock of the world shows is the average of the strands' own clocks, and later: their total.
+- *Context:* the entry above leaves a strand with clocks of its own, so something has to join them to the world's.
+- *Tried:* [3.3.3.4.26](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_26__total-of-clocks/README.md). *Miss:* the odds of a strand can't be such a clock from three clocks up, since odds go by
+  squares. *Miss:* the gaps between strands can't be the arrows, since the total never feels them.
+- *How it came out:* open. The total of strands that the cells pull alike does tick as a clock, whatever they do to each other (Lean). That a world clock
+  *is* such a total is a possible reading, not adopted, with nothing resting on it.
+- *Known:* equal and opposite pulls leave the total motion alone (since Newton).
+
 ## Dec 24, 2026
 
 ### An entangled pair as one strand seen in two places

@@ -1,0 +1,6 @@
+PASS  W1 only a rest moves the total: 100 nets of two to eight clocks, any strengths equal on both sides, ten ticks each: the total goes on as it went and bends by the rests alone
+PASS  W2 a pull that isn't returned: clock 0 is pulled by clock 1 and doesn't pull back: the pulls total 3, not nought
+PASS  W3 one shared value for each cluster: 200 random nets whose links pull together: the settings that no pull touches number exactly the clusters
+PASS  W4 a total of strands is a clock: 200 crowds that the cells pull alike: the totals tick as one clock every time, whatever the strands do to each other; with strengths drawn for each strand by itself, 195 of 200 don't tick by the first one's
+PASS  W5 how often it is found isn't a clock: strength one half, two ticks from one cell: on a ring of 3 the strand is found at its first cell in 1/8 of the runs, and the pull asks for -1/4; the same on a ring of 6; on a ring of 2 the two agree
+5/5 pass

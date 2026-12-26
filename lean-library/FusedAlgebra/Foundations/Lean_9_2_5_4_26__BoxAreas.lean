@@ -497,7 +497,7 @@ structure RisingFalling (a b : α) where
   falling_nonneg : ∀ t ht, ofRat (0 : α) ≤ falling t ht
   rises : ∀ x y hx hy, x ≤ y → rising x hx ≤ rising y hy
   falls : ∀ x y hx hy, x ≤ y → falling y hy ≤ falling x hx
-  /-- **The corner height** (a field; Brennan's move review, Dec 14, 2026: "Make it a field"; it replaces the move
+  /-- **The corner height** (a field since Dec 14, 2026, in place of the move
       yield rising falling area at most corner box). Every height is at most the rising part at the right end times
       the falling part at the left end: the corner of the box the hill fits under. Filled in from the fields above,
       so a new rising-times-falling height carries it for free. -/
