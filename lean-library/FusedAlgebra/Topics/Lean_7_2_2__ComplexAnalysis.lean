@@ -2,9 +2,9 @@
   Fused Hyperoperation Algebra: complex analysis through the circle operation (called mult-add before 1.0).
   Core Lean 4 only (no mathlib), no `sorry`. Imports the shared library's Base.
 
-  Core Lean has no complex numbers, so a complex number is written out as a record
-  ⟨re, im⟩ over any commutative ring (Int gives the Gaussian integers), and the cube
-  roots of unity as Eisenstein numbers a + bω with ω² = −1 − ω.
+  A complex number is the library's own, `CircleOp.ComplexNumber` (page 7.2.2, in Foundations):
+  its two parts over any commutative ring (Int gives the Gaussian integers). The cube
+  roots of unity are Eisenstein numbers a + bω with ω² = −1 − ω.
 
     1. The circle operation on the complex plane is a spin and a stretch about the wall −1:
        1 + (z ◯ w) = (1 + w)(1 + z), the step z ↦ z ◯ w is the vector w turned by 1 + z,
