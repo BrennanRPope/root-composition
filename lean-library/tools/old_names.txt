@@ -1579,7 +1579,6 @@ EIPi.local_reading_lacks_room_iff name+variables
 EIPi.local_reading_with_triples_iff name
 EIPi.plane_mirror_fixed_iff name
 EIPi.positive_times_sign variables
-EIPi.q name
 EIPi.q_lifts_to_i name
 EIPi.quaternion_lacks_room variables
 EIPi.quaternion_mirror_fixed_iff name
@@ -5445,7 +5444,6 @@ Patterns.wall_absorbs name+variables
 PiCircle.Slope.den name
 PiCircle.Slope.num name
 PiCircle.cast_gt variables
-PiCircle.circle_closed name+variables
 PiCircle.circle_real_points name
 PiCircle.cross_10 name
 PiCircle.cross_100 name
@@ -5476,10 +5474,7 @@ PiCircle.machin_slopes name
 PiCircle.mul_assoc' name
 PiCircle.odd_pos name+variables
 PiCircle.one_div_succ_bounds name+variables
-PiCircle.q4 name
-PiCircle.quarter_four name
 PiCircle.quarter_on_circle name
-PiCircle.quarter_twice name
 PiCircle.slope_one_four name
 PiCircle.slope_one_twice name
 PiCircle.term_shrink name+variables

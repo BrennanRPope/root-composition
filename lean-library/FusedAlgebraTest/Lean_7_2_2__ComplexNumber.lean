@@ -29,6 +29,10 @@ private def secondNumber : ComplexNumber Int := ⟨5, -7⟩
 #guard imaginaryUnit.mul firstNumber = ⟨-3, 2⟩
 #guard (imaginaryUnit : ComplexNumber Int).mul imaginaryUnit = .wall
 
+-- The quarter step is one short of i. Taken twice by the operation it makes (−2 + 2i) + (−2i) = −2, half way round.
+#guard (quarterStep : ComplexNumber Int) = imaginaryUnit - 1
+#guard circ (quarterStep : ComplexNumber Int) quarterStep = ⟨-2, 0⟩
+
 -- (2 + 3i)² = 4 − 9 + 12i, and times 2 + 3i once more: −10 − 36 + (−15 + 24)i.
 #guard [0, 1, 2, 3].map firstNumber.pow = [.one, firstNumber, ⟨-5, 12⟩, ⟨-46, 9⟩]
 
