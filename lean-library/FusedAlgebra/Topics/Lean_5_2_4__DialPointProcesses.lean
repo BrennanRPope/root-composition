@@ -26,7 +26,7 @@
      s = 0 is the circle operation (called mult-add before 1.0), s = −1 the union of failures, s = −1/2 velocity
      addition with speed limit 2.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_5_2_4__DialPointProcesses.lean; merged unchanged; no exact twins. Its Moves.Fraction helper sq_nonneg'
-  stays local like the other topics' Moves.Fraction helpers.
+  is now Moves.Missing.sq_nonneg.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base

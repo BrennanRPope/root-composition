@@ -68,16 +68,16 @@ A history, not a list of every module. Notes on how each one was first compiled 
 | `Topics/Chemistry/Lean_8_1_12__ChemOrganic` | chemistry/12-organic/lean/ChemOrganic.lean | 2 twins removed |
 | `Topics/Chemistry/Lean_8_1_13__ChemBiochem` | chemistry/13-biochemistry/lean/ChemBiochem.lean | 3 twins removed |
 | `Topics/Biology/Lean_8_2_1__MolecularBiology` | biology/01-molecular/lean/MolecularBiology.lean | no twins |
-| `Topics/Biology/Lean_8_2_2__Metabolism` | biology/02-metabolism/lean/Metabolism.lean | 2 twins removed |
+| `Topics/Biology/Lean_8_2_2__Metabolism` | biology/02-metabolism/lean/Metabolism.lean | 3 twins removed |
 | `Topics/Biology/Lean_8_2_3__CellBiology` | biology/03-cell/lean/CellBiology.lean | 2 twins removed |
 | `Topics/Biology/Lean_8_2_4__Genetics` | biology/04-genetics/lean/Genetics.lean | 3 twins removed |
 | `Topics/Biology/Lean_8_2_5__Development` | biology/05-development/lean/Development.lean | 3 twins removed, 1 kept |
 | `Topics/Biology/Lean_8_2_6__Physiology` | biology/06-physiology/lean/Physiology.lean | 5 twins removed |
 | `Topics/Biology/Lean_8_2_7__NeuroScience` | biology/07-neuroscience/lean/NeuroScience.lean | 3 twins removed |
-| `Topics/Biology/Lean_8_2_8__Evolution` | biology/08-evolution/lean/Evolution.lean | 4 twins removed |
+| `Topics/Biology/Lean_8_2_8__Evolution` | biology/08-evolution/lean/Evolution.lean | 8 twins removed |
 | `Topics/Biology/Lean_8_2_9__Population` | biology/09-population/lean/Population.lean | 7 twins removed |
 | `Topics/Biology/Lean_8_2_10__Ecology` | biology/10-ecology/lean/Ecology.lean | 3 twins removed |
-| `Topics/Biology/Lean_8_2_11__Behaviour` | biology/11-behaviour/lean/Behaviour.lean | 4 twins removed |
+| `Topics/Biology/Lean_8_2_11__Behaviour` | biology/11-behaviour/lean/Behaviour.lean | 6 twins removed |
 | `Topics/Lean_5_5_2__DialPotential` | dial-potential/lean/DialPotential.lean | 24 theorems, first compile Nov 25: dial flip and rescaling, even and power-law potentials, the mirror well, exponential fixed point, Coleman-Weinberg and Veltman checks, conformal γ = 5/7 |
 | `Topics/Lean_3_1__WhyI` | why-i/lean/WhyI.lean | 21 theorems, first compile Nov 25: the twist (order gap) is antisymmetric and equals (k − k₂)·a·b between two dials, dial-k elements on the line λ = 1 + k·s, the quarter turn J squares to −1 and turns the dot product into the area form, a mirror flips J to −J, symmetric matrices have antisymmetric commutators, weighted-circle chains multiply as ∏(1 + k·aⱼ), a path's accumulated twist is its shoelace area |
 | `Topics/Lean_3_1_2__Checkerboard` | why-i/checkerboard/lean/Checkerboard.lean | 4 theorems, first compile Nov 25 (one type annotation fixed): on non-commuting 2×2 integer matrices 1 + k(x ∘ₖ y) = (1 + kx)(1 + ky), three steps expand into the 7 ordered sub-chains, the swap and a diagonal move do not commute, checkerboard path counts match the Feynman–Hibbs formula at N = 5 |

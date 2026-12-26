@@ -512,7 +512,7 @@ number on this page.
 - **Dec 20, 2026: complex numbers from the constructive reals, and why complex, free of choice.** Page 9.2.5.4.54
   names the constructive reals on our own fractions (`ConstructiveReal = BracketConstructiveReal Fraction`) and the
   complex numbers on them (`ConstructiveComplex`); page 9.2.5.4.53's worked example moved off core `Rat`. Complex
-  numbers over any commutative ring are now a commutative ring (page 7.2.2, `Cx.commRing`, with the conjugate), and
+  numbers over any commutative ring are now a commutative ring (page 7.2.2, `ComplexNumber.instCommutativeRing`, with the conjugate), and
   page 9.2.5.4.54 adds inverses for numbers and complex numbers apart from zero and the complex numbers as the maps
   that keep a quarter turn, all using `propext` and `Quot.sound` only. Page 4.4.29.32's why-complex proofs were stated
   on core `Rat` and are now proved for any commutative ring with a half and set at the constructive reals; their own

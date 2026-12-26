@@ -11,8 +11,8 @@
   whose coefficients are formal power series in q with whole-number coefficients:
       a₄ = −5·s₃,   a₆ = −(5·s₃ + 7·s₅)/12,   s_k = Σ_{n ≥ 1} σ_k(n)·qⁿ,
   with σ_k(n) the sum of the k-th powers of the divisors of n. Setting q = 0 leaves y² + xy = x³, the nodal cubic,
-  whose chord-and-tangent rule is the circle operation itself (page 2.2.8, `nodal_collinear` to `nodal_negation`).
-  So the curve is a q-deformation of the operation's own curve.
+  whose chord-and-tangent rule is the circle operation itself (page 2.2.8, `nodal_collinear` to `nodal_negation`,
+  with the core's `CircleOp.slope_of_circ_equal_product_of_slopes`). So the curve is a q-deformation of the operation's own curve.
 
   What is here, all over any commutative ring R, with the library's one series object (`FormalPowerSeries`, page
   9.2.5.8):

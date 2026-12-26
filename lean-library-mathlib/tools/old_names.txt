@@ -263,7 +263,6 @@ CircleOp.JetFields.WDual.mk_one_mul_mk_one name
 CircleOp.JetFields.WDual.ofTwoPt name
 CircleOp.JetFields.WDual.ofTwoPt_twoPt variables
 CircleOp.JetFields.WDual.off_wall_inverse name+variables
-CircleOp.JetFields.WDual.re name
 CircleOp.JetFields.WDual.twoPt name
 CircleOp.JetFields.WDual.twoPtEquiv name+variables
 CircleOp.JetFields.WDual.twoPt_ofTwoPt variables
@@ -286,11 +285,9 @@ CircleOp.JetFields.e2_vorticity_strain_add name
 CircleOp.JetFields.fsq name
 CircleOp.JetFields.minor_is_divergence name
 CircleOp.JetFields.re2_frozen name
-CircleOp.JetFields.reStep name
-CircleOp.JetFields.re_conserved name+variables
+CircleOp.JetFields.re_conserved variables
 CircleOp.JetFields.re_dQ name+variables
 CircleOp.JetFields.re_dR name+variables
-CircleOp.JetFields.re_traceless name
 CircleOp.JetFields.shift_is_corner name
 CircleOp.JetFields.sym_e2_nonpos name
 CircleOp.JetFields.sym_e2_sumsq name

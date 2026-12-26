@@ -35,16 +35,16 @@ the series, and ties it to e^(iπ).
 
 ## What is proved
 
-A point of the plane `Pt` is the library's one complex record `Cx` of page [7.2.2](../../../../7__pure-math/7_2_2__complex-analysis/README.md)
+A point of the plane `Pt` is the library's one complex record `ComplexNumber` of page [7.2.2](../../../../7__pure-math/7_2_2__complex-analysis/README.md)
 with fraction parts (since Dec 17, 2026; before that the page had its own pair type), so its sums and products are
-`Cx.add` and `Cx.mul`. Complex numbers whose parts are numbers are page [9.2.5.4.53](../9_2_5_4_53__constructive-reals/README.md).
+`ComplexNumber.add` and `ComplexNumber.mul`. Complex numbers whose parts are numbers are page [9.2.5.4.53](../9_2_5_4_53__constructive-reals/README.md).
 
 | Piece | Lean | What it is |
 |---|---|---|
 | the gap | `no_fraction_halves_the_half_turn` | no fraction q has q + q + q·q = −2 |
 | the quarter turn | `Pt.turn`, `Pt.quarter_turn_twice`, `Pt.quarter_turn_four`, `Pt.quarter_turn_keeps_length` | (x, y) ↦ (−y, x); twice is −1, four times is back, length kept |
 | one pattern | `Pt.quarter_turn_steps_the_patterns` | the turn takes (cw n, sw n) to (cw (n + 1), sw (n + 1)) |
-| i | `Cx.I`, `Pt.mul_i_equal_quarter_turn`, `Pt.i_squared_equal_neg_one`, `Pt.i_pow_equal_signs` | i = (0, 1); i · u is the turn of u; i · i = −1 (page 7.2.2's `I_mul_I` at fractions); iⁿ = (cw n, sw n) |
+| i | `ComplexNumber.imaginaryUnit`, `Pt.mul_i_equal_quarter_turn`, `Pt.i_squared_equal_neg_one`, `Pt.i_pow_equal_signs` | i = (0, 1); i · u is the turn of u; i · i = −1 (page 7.2.2's `ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall` at fractions); iⁿ = (cw n, sw n) |
 | e^(it) | `expITerm_parts`, `expISum_parts`, `exp_i_t_lands_in_cos_sin` | each term and each sum splits into cos t's and sin t's; the sums land in their brackets |
 | e^(iπ) | `exp_i_pi_four_places` | at 3.1415 and 3.1416 (π lies between), cos is within 0.0001 of −1 and sin crosses 0 |
 

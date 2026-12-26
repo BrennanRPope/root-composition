@@ -14,11 +14,11 @@
   Known: Josephson 1962 and Kuramoto 1975 for the sine; the classical XY model for the cost. See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_22__HiddenOrderAndAverages
-import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace SinePullOnArrows
 
-open CircleOp Moves HiddenOrderGivesThePull HiddenOrderAndAverages ComplexAnalysis
+open CircleOp Moves HiddenOrderGivesThePull HiddenOrderAndAverages
 
 variable {R : Type} [Lean.Grind.CommRing R] {Neighbor : Type}
 
@@ -29,32 +29,32 @@ inductive Reading (Neighbor : Type)
   | beside (neighbor : Neighbor)
 
 /-- **The gap from one arrow to another**, as an arrow. For arrows of length one it is the turn that carries the first to the second: its first part is the cosine of the gap and its second part the sine. -/
-def gap (first second : Cx R) : Cx R := Cx.conj first * second
+def gap (first second : ComplexNumber R) : ComplexNumber R := ComplexNumber.conjugate first * second
 
 /-- **The tick of a straight pull on arrows.** Plain words: go on as before, and add so much of the arrow itself and so much of each neighbour. Formally: own · now − before + Σ weight i · neighbour i. A pull of strength n toward each of N neighbours has weight n and own = 2 − N·n. -/
-def arrowTick (own : Cx R) (weight : Neighbor → Cx R) (places : List Neighbor) (w : Reading Neighbor → Cx R) : Cx R :=
+def arrowTick (own : ComplexNumber R) (weight : Neighbor → ComplexNumber R) (places : List Neighbor) (w : Reading Neighbor → ComplexNumber R) : ComplexNumber R :=
   own * w .now - w .before + sumL (places.map fun i => weight i * w (.beside i))
 
 /-! ## A. The sine is the sideways part of a straight pull -/
 
 /-- **A straight pull turns an arrow by the sines.** Plain words: how fast an arrow turns, counted as the sideways part of its next value, is what it was before plus so much of the sideways part of each neighbour. Whatever pushes along the arrow drops out. So a push along the arrow that holds the length keeps this account; dividing by the length or mirroring does not. Formally: Im(gap now next) = Im(gap before now) + Σ nᵢ · Im(gap now neighbourᵢ), for any real own weight. For arrows of length one, Im(gap) is the sine of the angle between them. -/
-theorem turning_of_arrow_tick_changes_by_sines (own : R) (strength : Neighbor → R) (places : List Neighbor) (w : Reading Neighbor → Cx R) :
-    (gap (w .now) (arrowTick (Cx.ofReal own) (fun i => Cx.ofReal (strength i)) places w)).im = (gap (w .before) (w .now)).im + sumL (places.map fun i => strength i * (gap (w .now) (w (.beside i))).im) := by
-  have sideways := map_sumL (fun arrow : Cx R => (gap (w .now) arrow).im) (show (w .now).re * 0 + -(w .now).im * 0 = 0 by constructive_ring)
-    (fun a b => show (w .now).re * (a.im + b.im) + -(w .now).im * (a.re + b.re) = ((w .now).re * a.im + -(w .now).im * a.re) + ((w .now).re * b.im + -(w .now).im * b.re) by constructive_ring) (places.map fun i => Cx.ofReal (strength i) * w (.beside i))
+theorem turning_of_arrow_tick_changes_by_sines (own : R) (strength : Neighbor → R) (places : List Neighbor) (w : Reading Neighbor → ComplexNumber R) :
+    (gap (w .now) (arrowTick (ComplexNumber.ofReal own) (fun i => ComplexNumber.ofReal (strength i)) places w)).im = (gap (w .before) (w .now)).im + sumL (places.map fun i => strength i * (gap (w .now) (w (.beside i))).im) := by
+  have sideways := map_sumL (fun arrow : ComplexNumber R => (gap (w .now) arrow).im) (show (w .now).re * 0 + -(w .now).im * 0 = 0 by constructive_ring)
+    (fun a b => show (w .now).re * (a.im + b.im) + -(w .now).im * (a.re + b.re) = ((w .now).re * a.im + -(w .now).im * a.re) + ((w .now).re * b.im + -(w .now).im * b.re) by constructive_ring) (places.map fun i => ComplexNumber.ofReal (strength i) * w (.beside i))
   rw [List.map_map] at sideways
-  have each : ((fun arrow : Cx R => (gap (w .now) arrow).im) ∘ fun i => Cx.ofReal (strength i) * w (.beside i)) = fun i => strength i * (gap (w .now) (w (.beside i))).im := funext fun i => by
+  have each : ((fun arrow : ComplexNumber R => (gap (w .now) arrow).im) ∘ fun i => ComplexNumber.ofReal (strength i) * w (.beside i)) = fun i => strength i * (gap (w .now) (w (.beside i))).im := funext fun i => by
     show (w .now).re * (strength i * (w (.beside i)).im + 0 * (w (.beside i)).re) + -(w .now).im * (strength i * (w (.beside i)).re - 0 * (w (.beside i)).im) = strength i * ((w .now).re * (w (.beside i)).im + -(w .now).im * (w (.beside i)).re)
     constructive_ring
   rw [each] at sideways
   rw [← sideways, arrowTick]
-  generalize sumL (places.map fun i => Cx.ofReal (strength i) * w (.beside i)) = pulled
+  generalize sumL (places.map fun i => ComplexNumber.ofReal (strength i) * w (.beside i)) = pulled
   show (w .now).re * ((own * (w .now).im + 0 * (w .now).re) - (w .before).im + pulled.im) + -(w .now).im * ((own * (w .now).re - 0 * (w .now).im) - (w .before).re + pulled.re) =
     ((w .before).re * (w .now).im + -(w .before).im * (w .now).re) + ((w .now).re * pulled.im + -(w .now).im * pulled.re)
   constructive_ring
 
 /-- **The clock net's cost is the straight one.** For arrows of length one, the squared distance between them is twice 1 − cos of the gap. -/
-theorem squared_distance_of_clocks_equal_twice_one_minus_cosine (first second : Cx R) (first_length : Cx.normSq first = 1) (second_length : Cx.normSq second = 1) : Cx.normSq (first - second) = 2 * (1 - (gap first second).re) := by
+theorem squared_distance_of_clocks_equal_twice_one_minus_cosine (first second : ComplexNumber R) (first_length : ComplexNumber.squaredNorm first = 1) (second_length : ComplexNumber.squaredNorm second = 1) : ComplexNumber.squaredNorm (first - second) = 2 * (1 - (gap first second).re) := by
   have a : first.re * first.re + first.im * first.im = 1 := first_length
   have b : second.re * second.re + second.im * second.im = 1 := second_length
   show (first.re - second.re) * (first.re - second.re) + (first.im - second.im) * (first.im - second.im) = 2 * (1 - (first.re * second.re - -first.im * second.im))
@@ -64,11 +64,11 @@ theorem squared_distance_of_clocks_equal_twice_one_minus_cosine (first second : 
 /-! ## B. Straight ticks on arrows hide their order, and don't hold the length -/
 
 /-- **Every straight tick on arrows hides its order,** for any weights and any number of neighbours, whatever the lengths. -/
-theorem arrow_tick_hides_order (own : Cx R) (weight : Neighbor → Cx R) (places : List Neighbor) : HidesItsOrder (arrowTick own weight places) := fun T => by
-  have split (u v x : Neighbor → Cx R) : sumL (places.map fun i => weight i * (own * u i - v i + x i)) = own * sumL (places.map fun i => weight i * u i) - sumL (places.map fun i => weight i * v i) + sumL (places.map fun i => weight i * x i) := by
+theorem arrow_tick_hides_order (own : ComplexNumber R) (weight : Neighbor → ComplexNumber R) (places : List Neighbor) : HidesItsOrder (arrowTick own weight places) := fun T => by
+  have split (u v x : Neighbor → ComplexNumber R) : sumL (places.map fun i => weight i * (own * u i - v i + x i)) = own * sumL (places.map fun i => weight i * u i) - sumL (places.map fun i => weight i * v i) + sumL (places.map fun i => weight i * x i) := by
     rw [show (fun i => weight i * (own * u i - v i + x i)) = fun i => (own * (weight i * u i) + -1 * (weight i * v i)) + weight i * x i from funext fun i => by constructive_ring, sumL_map_add, sumL_map_add, sumL_map_mul, sumL_map_mul]
     constructive_ring
-  have inside (T : Neighbor → Neighbor → Cx R) : sumL (places.map fun i => weight i * sumL (places.map fun j => weight j * T i j)) = sumL (places.map fun j => weight j * sumL (places.map fun i => weight i * T i j)) := by
+  have inside (T : Neighbor → Neighbor → ComplexNumber R) : sumL (places.map fun i => weight i * sumL (places.map fun j => weight j * T i j)) = sumL (places.map fun j => weight j * sumL (places.map fun i => weight i * T i j)) := by
     simp only [← sumL_map_mul]
     rw [sumL_swap]
     exact congrArg sumL (congrArg (places.map ·) (funext fun j => congrArg sumL (congrArg (places.map ·) (funext fun i => by constructive_ring))))
@@ -77,19 +77,19 @@ theorem arrow_tick_hides_order (own : Cx R) (weight : Neighbor → Cx R) (places
   constructive_ring
 
 /-- **The same rule undoes a straight tick,** so nothing is lost: put the next value where the value before stood. -/
-theorem arrow_tick_undone_by_itself (own : Cx R) (weight : Neighbor → Cx R) (places : List Neighbor) (w : Reading Neighbor → Cx R) :
+theorem arrow_tick_undone_by_itself (own : ComplexNumber R) (weight : Neighbor → ComplexNumber R) (places : List Neighbor) (w : Reading Neighbor → ComplexNumber R) :
     arrowTick own weight places (fun i => match i with | .before => arrowTick own weight places w | .now => w .now | .beside i => w (.beside i)) = w .before := by
   simp only [arrowTick]; constructive_ring
 
 /-- **A straight tick has its own zero of turn and size** (axiom 2b): turn and stretch everything alike, and the next value is turned and stretched alike. -/
-theorem arrow_tick_keeps_turn_zero (own : Cx R) (weight : Neighbor → Cx R) (places : List Neighbor) (shared : Cx R) (w : Reading Neighbor → Cx R) :
+theorem arrow_tick_keeps_turn_zero (own : ComplexNumber R) (weight : Neighbor → ComplexNumber R) (places : List Neighbor) (shared : ComplexNumber R) (w : Reading Neighbor → ComplexNumber R) :
     arrowTick own weight places (fun i => shared * w i) = shared * arrowTick own weight places w := by
   simp only [arrowTick]
   rw [show (fun i => weight i * (shared * w (.beside i))) = fun i => shared * (weight i * w (.beside i)) from funext fun i => by constructive_ring, sumL_map_mul]
   constructive_ring
 
 /-- **And it lets the length change.** An arrow at rest, with both neighbours a quarter turn ahead, at strength one: all of length one, and the next value is −1 + 2i, of squared length five. -/
-theorem arrow_tick_changes_length_of_one_example : let next := arrowTick (0 : Cx Int) (fun _ : Bool => 1) [false, true] (fun i => match i with | .before => 1 | .now => 1 | .beside _ => Cx.I); next = ⟨-1, 2⟩ ∧ Cx.normSq next = 5 := by decide
+theorem arrow_tick_changes_length_of_one_example : let next := arrowTick (0 : ComplexNumber Int) (fun _ : Bool => 1) [false, true] (fun i => match i with | .before => 1 | .now => 1 | .beside _ => ComplexNumber.imaginaryUnit); next = ⟨-1, 2⟩ ∧ ComplexNumber.squaredNorm next = 5 := by decide
 
 /-! ## C. Holding the length -/
 
@@ -204,11 +204,11 @@ theorem composition_of_turns_hides_order : HidesItsOrder fun w : Reading Bool �
   constructive_ring
 
 /-- **Strength one, with the length put back, is that pull.** At strength one with two neighbours the straight tick is left + right − before. Put the length back by mirroring "before" through the direction of left + right. For arrows of length one this is left times right with before undone: no sine is left in it. Formally: (l + r)² = |l + r|² · l·r. -/
-theorem square_of_sum_equal_squared_length_times_product (left right : Clock R) : (left.1 + right.1) * (left.1 + right.1) = Cx.ofReal (Cx.normSq (left.1 + right.1)) * (left.1 * right.1) := by
-  have a : left.1 * Cx.conj left.1 = 1 := by rw [Cx.mul_conj, left.2]; rfl
-  have b : right.1 * Cx.conj right.1 = 1 := by rw [Cx.mul_conj, right.2]; rfl
-  rw [← Cx.mul_conj, Cx.conj_add]
-  rw [show (left.1 + right.1) * (Cx.conj left.1 + Cx.conj right.1) * (left.1 * right.1) = (left.1 + right.1) * ((left.1 * Cx.conj left.1) * right.1 + (right.1 * Cx.conj right.1) * left.1) by constructive_ring, a, b]
+theorem square_of_sum_equal_squared_length_times_product (left right : Clock R) : (left.1 + right.1) * (left.1 + right.1) = ComplexNumber.ofReal (ComplexNumber.squaredNorm (left.1 + right.1)) * (left.1 * right.1) := by
+  have a : left.1 * ComplexNumber.conjugate left.1 = 1 := by rw [ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm, left.2]; rfl
+  have b : right.1 * ComplexNumber.conjugate right.1 = 1 := by rw [ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm, right.2]; rfl
+  rw [← ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm, ComplexNumber.conjugate_add]
+  rw [show (left.1 + right.1) * (ComplexNumber.conjugate left.1 + ComplexNumber.conjugate right.1) * (left.1 * right.1) = (left.1 + right.1) * ((left.1 * ComplexNumber.conjugate left.1) * right.1 + (right.1 * ComplexNumber.conjugate right.1) * left.1) by constructive_ring, a, b]
   constructive_ring
 
 end SinePullOnArrows

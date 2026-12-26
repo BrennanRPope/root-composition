@@ -12,7 +12,7 @@ V = {  # group index (0-based) -> (verdict, candidate, reason)
  0: ("disguise", "C3", "k dial in disguise: a weight w = r^s on each element gives w(t o_w u) = (wt) o_1 (wu) (Base circK_scale = ZoomDial.zoom_is_twist); at the Moran dimension the uniform weight r^D = 1/N does not move at all"),
  1: ("disguise", "C3", "k dial in disguise: scaling every element by w turns k^(|S|-1) x^S into w (wk)^(|S|-1) x^S, a change of k (circK_scale)"),
  2: ("slides", "C2", "(1+a)^n slides to the fractional circle power (1+a)^D as r moves D = n log2/log(1/r); ends proved (Base powers, FractalBoxes.cube_layers, half_layers); Newton's binomial carries it exactly"),
- 3: ("self", "C6", "ZoomDial is the r dial itself (Moran's wall, words_weigh, zoom_compose); the rung and height-flow laws in this group meet r only as the clock of the flow, which is the d dial in disguise for rho (newton-g P8, Q1)"),
+ 3: ("self", "C6", "ZoomDial is the r dial itself (Moran's wall, words_weigh) with OrderedFieldFacts.mul_pow; the rung and height-flow laws in this group meet r only as the clock of the flow, which is the d dial in disguise for rho (newton-g P8, Q1)"),
  4: ("no", "", NO_FREE),
  5: ("no", "", NO_PLANE),
  6: ("no", "", NO_PLANE),

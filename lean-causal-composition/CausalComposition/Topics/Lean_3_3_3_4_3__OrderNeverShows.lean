@@ -22,6 +22,7 @@
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces
 
 namespace OrderNeverShows
 
@@ -76,11 +77,8 @@ theorem same_factor_each_pair (m : Nat) : ∀ ps : List P, (ps.map fun _ => m).p
   | [] => rfl
   | _ :: ps => by rw [List.map_cons, List.prod_cons, same_factor_each_pair m ps, List.length_cons, Nat.pow_succ, Nat.mul_comm]
 
-/-- A question that nobody answers yes to counts nobody. -/
-theorem none_counted {α : Type} {f : α → Bool} : ∀ l : List α, (∀ x ∈ l, f x = false) → l.countP f = 0
-  | [], _ => rfl
-  | x :: t, h => by
-    rw [List.countP_cons, none_counted t fun y hy => h y (List.mem_cons_of_mem _ hy), h x (List.mem_cons_self ..)]; rfl
+-- `none_counted` (a question that nobody answers yes to counts nobody): same statement as
+-- `Moves.ProofGolf.Necklaces.countP_eq_zero_of_forall_false`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- One side of the box: the first pair's choices, times everything else. -/
 theorem count_one_side (Q A : Start P → Bool) (C : Bool × Nat → Bool) (p : P) (all : List (Start P))
@@ -92,7 +90,7 @@ theorem count_one_side (Q A : Start P → Bool) (C : Bool × Nat → Bool) (p : 
       rw [h c]
       cases C c with
       | true => show all.countP (fun s => true && A s) = 1 * _; simp only [Bool.true_and, Nat.one_mul]
-      | false => show all.countP (fun s => false && A s) = 0 * _; simp only [Bool.false_and, Nat.zero_mul]; exact none_counted all fun _ _ => rfl
+      | false => show all.countP (fun s => false && A s) = 0 * _; simp only [Bool.false_and, Nat.zero_mul]; exact Moves.ProofGolf.Necklaces.countP_eq_zero_of_forall_false fun _ _ => rfl
     rw [List.flatMap_cons, List.countP_append, List.countP_map, one, count_one_side Q A C p all h cs, List.countP_cons, Nat.add_mul, Nat.add_comm]
 
 /-- **Pairs are counted one at a time.** If a question asks each pair about its own coin and number only, the number of starts that
@@ -221,7 +219,7 @@ theorem one_pair_count {K n : Nat} (h : K ≤ n) (w same : Bool) :
       show (decide (b = w) && _) = _
       rw [decide_eq_true e, Bool.true_and]
     · rw [ite_eq_right e]
-      refine none_counted _ fun u _ => ?_
+      refine Moves.ProofGolf.Necklaces.countP_eq_zero_of_forall_false fun u _ => ?_
       show (decide (b = w) && _) = false
       rw [decide_eq_false e, Bool.false_and]
   rw [side, side]

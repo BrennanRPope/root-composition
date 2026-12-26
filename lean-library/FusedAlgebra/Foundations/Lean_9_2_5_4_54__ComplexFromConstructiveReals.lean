@@ -12,8 +12,8 @@
 
   What is here, all free of `Classical.choice`:
   - `ConstructiveReal`: brackets of our own fractions, glued (page 9.2.5.4.53 at `Fraction`); `ConstructiveComplex`:
-    pairs of them (page 9.2.5.4.53's `ComplexNumber` at `Fraction`), a commutative ring (page 7.2.2's
-    `Cx.commRing`) with i·i = −1.
+    pairs of them (page 9.2.5.4.53's `BracketConstructiveComplex` at `Fraction`), a commutative ring (page 7.2.2's
+    `ComplexNumber.instCommutativeRing`) with i·i = −1.
   - No constructive real squares to −1 (`mul_self_ne_neg_one`), for brackets over any ordered field: a square's
     bracket always reaches 0 or above, −1's never does, and the bracket narrows.
   - Halves: 2·½ = 1 among constructive reals (`two_mul_half`), so an equation whose sides differ by twice a number
@@ -39,7 +39,8 @@ import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 
 namespace Moves.Limits.ComplexFromConstructiveReals
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals ComplexAnalysis
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals
+open CircleOp (ComplexNumber)
 
 section Generic
 open Lean.Grind
@@ -215,36 +216,36 @@ variable {R : Type} [CommRing R]
     Plain words: multiplying by a + bi turns the plane and stretches it; this is that map, written as a 2×2 table.
     Formal: turnStretch ⟨a, b⟩ = [[a, −b], [b, a]]. Standard terms: the matrix representation of ℂ in M₂(ℝ);
     a rotation-scaling (similarity) matrix in graphics. -/
-def turnStretch (z : Cx R) : TwoByTwoMatrix R := ⟨z.re, -z.im, z.im, z.re⟩
+def turnStretch (z : ComplexNumber R) : TwoByTwoMatrix R := ⟨z.re, -z.im, z.im, z.re⟩
 
 /-- **The quarter turn** of the plane, (x, y) ↦ (−y, x): the table [[0, −1], [1, 0]]. -/
 def quarterTurn : TwoByTwoMatrix R := ⟨0, -1, 1, 0⟩
 
 /-- i is the quarter turn. -/
-theorem turnStretch_I : turnStretch (Cx.I : Cx R) = quarterTurn := rfl
+theorem turnStretch_imaginaryUnit : turnStretch (ComplexNumber.imaginaryUnit : ComplexNumber R) = quarterTurn := rfl
 
 /-- The quarter turn done twice is −1: J·J = −1. -/
 theorem quarterTurn_mul_self : TwoByTwoMatrix.mul (quarterTurn : TwoByTwoMatrix R) quarterTurn = TwoByTwoMatrix.smul (-1) TwoByTwoMatrix.one := by
   apply TwoByTwoMatrix.ext <;> show (_ : R) = _ <;> simp only [quarterTurn, TwoByTwoMatrix.mul, TwoByTwoMatrix.smul, TwoByTwoMatrix.one] <;> constructive_ring
 
 /-- Products of complex numbers are products of their maps. -/
-theorem turnStretch_mul (z w : Cx R) : turnStretch (z * w) = TwoByTwoMatrix.mul (turnStretch z) (turnStretch w) := by
-  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.mul, Cx.mul_re', Cx.mul_im'] <;> constructive_ring
+theorem turnStretch_mul (z w : ComplexNumber R) : turnStretch (z * w) = TwoByTwoMatrix.mul (turnStretch z) (turnStretch w) := by
+  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.mul, ComplexNumber.re_mul, ComplexNumber.im_mul] <;> constructive_ring
 
 /-- Sums of complex numbers are sums of their maps. -/
-theorem turnStretch_add (z w : Cx R) : turnStretch (z + w) = TwoByTwoMatrix.add (turnStretch z) (turnStretch w) := by
-  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.add, Cx.add_re', Cx.add_im'] <;> constructive_ring
+theorem turnStretch_add (z w : ComplexNumber R) : turnStretch (z + w) = TwoByTwoMatrix.add (turnStretch z) (turnStretch w) := by
+  apply TwoByTwoMatrix.ext <;> simp only [turnStretch, TwoByTwoMatrix.add, ComplexNumber.re_add, ComplexNumber.im_add] <;> constructive_ring
 
 /-- 1 is the map that does nothing. -/
-theorem turnStretch_one : turnStretch (1 : Cx R) = TwoByTwoMatrix.one :=
+theorem turnStretch_one : turnStretch (1 : ComplexNumber R) = TwoByTwoMatrix.one :=
   TwoByTwoMatrix.ext rfl (show -(0 : R) = 0 by constructive_ring) rfl rfl
 
 /-- Different complex numbers give different maps: the map's first column is the number. -/
-theorem turnStretch_injective {z w : Cx R} (h : turnStretch z = turnStretch w) : z = w :=
-  Cx.ext' (congrArg TwoByTwoMatrix.topLeft h) (congrArg TwoByTwoMatrix.bottomLeft h)
+theorem turnStretch_injective {z w : ComplexNumber R} (h : turnStretch z = turnStretch w) : z = w :=
+  ComplexNumber.ext (congrArg TwoByTwoMatrix.topLeft h) (congrArg TwoByTwoMatrix.bottomLeft h)
 
 /-- **Every turn-and-stretch map commutes with the quarter turn.** -/
-theorem turnStretch_commutes (z : Cx R) :
+theorem turnStretch_commutes (z : ComplexNumber R) :
     TwoByTwoMatrix.mul (turnStretch z) quarterTurn = TwoByTwoMatrix.mul quarterTurn (turnStretch z) := by
   apply TwoByTwoMatrix.ext <;> simp only [turnStretch, quarterTurn, TwoByTwoMatrix.mul] <;> constructive_ring
 
@@ -278,17 +279,17 @@ theorem eq_turnStretch_of_commutes (A : TwoByTwoMatrix R) (h : TwoByTwoMatrix.mu
     `turnStretch_injective`, ℂ ≅ the commutant of J in M₂(R). Standard terms: the centralizer of a complex
     structure J; ℂ as the algebra of similarity matrices. -/
 theorem commutes_with_quarter_turn_iff_turn_stretch (A : TwoByTwoMatrix R) :
-    TwoByTwoMatrix.mul A quarterTurn = TwoByTwoMatrix.mul quarterTurn A ↔ ∃ z : Cx R, A = turnStretch z :=
+    TwoByTwoMatrix.mul A quarterTurn = TwoByTwoMatrix.mul quarterTurn A ↔ ∃ z : ComplexNumber R, A = turnStretch z :=
   ⟨fun h => ⟨_, eq_turnStretch_of_commutes A h⟩, fun ⟨z, hz⟩ => hz ▸ turnStretch_commutes z⟩
 
 /-- **A complex number with an inverse size has an inverse**: if |z|²·s = 1 then z·(s·z̄) = 1. -/
-theorem mul_inv_of_normSq_mul_eq_one {z : Cx R} {s : R} (h : Cx.normSq z * s = 1) :
-    z * (Cx.ofReal s * Cx.conj z) = 1 := by
-  have e : z * (Cx.ofReal s * Cx.conj z) = Cx.ofReal s * (z * Cx.conj z) := by constructive_ring
-  rw [e, Cx.mul_conj]
-  apply Cx.ext'
-  · show s * Cx.normSq z - 0 * 0 = 1; rw [← h]; constructive_ring
-  · show s * 0 + 0 * Cx.normSq z = 0; constructive_ring
+theorem mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one {z : ComplexNumber R} {s : R} (inverse_size : ComplexNumber.squaredNorm z * s = 1) :
+    z * (ComplexNumber.ofReal s * ComplexNumber.conjugate z) = 1 := by
+  have e : z * (ComplexNumber.ofReal s * ComplexNumber.conjugate z) = ComplexNumber.ofReal s * (z * ComplexNumber.conjugate z) := by constructive_ring
+  rw [e, ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm]
+  apply ComplexNumber.ext
+  · show s * ComplexNumber.squaredNorm z - 0 * 0 = 1; rw [← inverse_size]; constructive_ring
+  · show s * 0 + 0 * ComplexNumber.squaredNorm z = 0; constructive_ring
 
 end Plane
 
@@ -300,7 +301,7 @@ variable {R A : Type} [CommRing R] [Ring A]
 
 /-- **The action of complex numbers through a quarter turn**: a + bi acts on the values A as f a + f b · J, where f
     puts plain numbers among the values and J is a quarter turn. -/
-def quarterTurnAction (f : R → A) (J : A) (z : Cx R) : A := f z.re + f z.im * J
+def quarterTurnAction (f : R → A) (J : A) (z : ComplexNumber R) : A := f z.re + f z.im * J
 
 /-- **A shared quarter turn makes every value complex.**
     Plain words: take any system of values that multiply in order (they need not commute), with the plain numbers
@@ -315,10 +316,10 @@ def quarterTurnAction (f : R → A) (J : A) (z : Cx R) : A := f z.re + f z.im * 
 theorem complex_scalars_of_central_quarter_turn (f : R → A) (hadd : ∀ a b, f (a + b) = f a + f b)
     (hsub : ∀ a b, f (a - b) = f a - f b) (hmul : ∀ a b, f (a * b) = f a * f b) (hzero : f 0 = 0) (hone : f 1 = 1)
     (hcen : ∀ r x, f r * x = x * f r) (J : A) (hJ : ∀ x, J * x = x * J) (hJJ : J * J = -1) :
-    (∀ z w : Cx R, quarterTurnAction f J (z * w) = quarterTurnAction f J z * quarterTurnAction f J w) ∧
-    (∀ z w : Cx R, quarterTurnAction f J (z + w) = quarterTurnAction f J z + quarterTurnAction f J w) ∧
-    quarterTurnAction f J Cx.I = J ∧
-    (∀ (z : Cx R) (x : A), quarterTurnAction f J z * x = x * quarterTurnAction f J z) := by
+    (∀ z w : ComplexNumber R, quarterTurnAction f J (z * w) = quarterTurnAction f J z * quarterTurnAction f J w) ∧
+    (∀ z w : ComplexNumber R, quarterTurnAction f J (z + w) = quarterTurnAction f J z + quarterTurnAction f J w) ∧
+    quarterTurnAction f J ComplexNumber.imaginaryUnit = J ∧
+    (∀ (z : ComplexNumber R) (x : A), quarterTurnAction f J z * x = x * quarterTurnAction f J z) := by
   refine ⟨fun z w => ?_, fun z w => ?_, ?_, fun z x => ?_⟩
   · show f (z.re * w.re - z.im * w.im) + f (z.re * w.im + z.im * w.re) * J = _
     rw [hsub, hadd, hmul, hmul, hmul, hmul]
@@ -355,17 +356,17 @@ abbrev ConstructiveReal : Type := BracketConstructiveReal Moves.Fraction
 
 /-- **The complex numbers from the constructive reals**: pairs of constructive reals, a commutative ring with
     i·i = −1. -/
-abbrev ConstructiveComplex : Type := ComplexNumber Moves.Fraction
+abbrev ConstructiveComplex : Type := BracketConstructiveComplex Moves.Fraction
 
 namespace ConstructiveComplex
 
 /-- i·i = −1 for complex numbers built from the constructive reals. -/
-theorem I_mul_I : (Cx.I : ConstructiveComplex) * Cx.I = -1 := Cx.I_mul_I_eq_neg_one
+theorem imaginaryUnit_mul_self_eq_neg_one : (ComplexNumber.imaginaryUnit : ConstructiveComplex) * ComplexNumber.imaginaryUnit = -1 := ComplexNumber.imaginaryUnit_mul_self_eq_neg_one
 
 /-- **Every complex number whose squared size is apart from zero has an inverse.** -/
-theorem exists_mul_eq_one {z : ConstructiveComplex} (h : Apart (Cx.normSq z)) : ∃ w, z * w = 1 := by
+theorem exists_mul_eq_one {z : ConstructiveComplex} (h : Apart (ComplexNumber.squaredNorm z)) : ∃ w, z * w = 1 := by
   obtain ⟨s, hs⟩ := exists_mul_eq_one_of_apart h
-  exact ⟨_, mul_inv_of_normSq_mul_eq_one hs⟩
+  exact ⟨_, mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one hs⟩
 
 end ConstructiveComplex
 

@@ -45,9 +45,9 @@ among them, works over numbers without carrying equality proofs by hand.
 | `+`, `-`, `*` on constructive reals | sums, negatives and products of classes | the congruences `add_congr`, `neg_congr`, `mul_congr` of page 9.2.5.4.3 |
 | `add_comm`, `add_assoc`, `add_zero`, `mul_comm`, `mul_assoc`, `mul_one`, `left_distrib`, `zero_mul`, `neg_add_cancel` | the ring laws with `=` | each is the bracket law of page 9.2.5.4.3 glued, or `bracket_ring` |
 | `instance : Lean.Grind.CommRing (BracketConstructiveReal α)` | constructive reals are a commutative ring in core Lean's sense | — |
-| `ComplexNumber α` | `Cx (BracketConstructiveReal α)`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
+| `BracketConstructiveComplex α` | `ComplexNumber (BracketConstructiveReal α)`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
 | `Coe Bracket BracketConstructiveReal` | a bracket read as its constructive real, `(x : BracketConstructiveReal Rat)` | — |
-| usage example | i · i = −1 for them, as a setting of page 7.2.2's `I_mul_I` | — |
+| usage example | i · i = −1 for them, as a setting of page 7.2.2's `ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall` | — |
 
 ## Cleanups made on the way
 
@@ -61,7 +61,8 @@ Project rule (Dec 17, 2026): refactor as soon as a chance is noticed, and take e
 - **One complex record.** Page [9.2.5.4.8](../9_2_5_4_8__i/README.md) had its own pair of fractions `Pt` with its
   own sum and product, the same as page 7.2.2's `Cx` at fractions. `Pt` is now `Cx Rat`; its sums and products are
   `Cx.add` and `Cx.mul`, its i is `Cx.I`, and i · i = −1 is page 7.2.2's new `I_mul_I` (any commutative ring), set
-  at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning.
+  at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning. Since Dec 26, 2026 the record is
+  `CircleOp.ComplexNumber`, its i is `imaginaryUnit`, and the last fact is `mul_imaginaryUnit_imaginaryUnit_eq_wall`.
 - **One way to state equality (moving under way, Dec 17, 2026).** Older number pages state their identities with
   ≈; they are moving to plain `=` between constructive reals one page at a time, keeping theorem names, with the proofs
   still showing the brackets equal and `BracketConstructiveReal.sound` gluing them. Pages
