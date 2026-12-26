@@ -1,8 +1,9 @@
 /-
   Lists the library's definitions that hand back a value, one line each: module, name, line. Run by
   tools/untested_definitions.py, which works out which of them no unit test uses. Left out, since there is no value to
-  compare: theorems, conditions (a Prop), types, instances, tactic code, and what Lean writes by itself. Left out too, since a
-  test can't use or work them out: private definitions, and those marked `partial` or `opaque`.
+  compare: theorems, conditions (a Prop), types, instances, tactic code, and what Lean writes by itself. Left out too: private
+  definitions, which a test in another file can't use, and those marked `partial` or `opaque`, which Lean stores without a
+  body.
 -/
 import FusedAlgebra
 
