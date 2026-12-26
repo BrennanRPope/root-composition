@@ -50,3 +50,8 @@ private instance (n : Nat) [NeZero n] (a : Fin n) : Decidable (UndoableOnEveryDi
 #guard UndoableOnEveryDial (2 : Fin 4)
 #guard ¬ UndoableOnEveryDial (1 : Fin 4)
 #guard ¬ UndoableOnEveryDial (3 : Fin 4)
+-- One dial isn't enough to look at: on a clock of 7 hours, 1 has an undo on every dial but 6, where the slope is 7, which is 0.
+-- On dial 1 it is 3, since 1 + 3 + 3 = 7, and on dial 2 it is 2 itself, since 1 + 2 + 4 = 7.
+#guard ¬ UndoableOnEveryDial (1 : Fin 7)
+-- The undo may change with the dial: on a clock of 8 hours, 6 undoes 2 on the even dials, and 2 does on the odd ones.
+#guard UndoableOnEveryDial (2 : Fin 8)

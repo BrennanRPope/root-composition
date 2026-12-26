@@ -7,9 +7,9 @@ import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 open CircFound.Independence
 open CircleOp (TwoByTwoMatrix)
 
-/-! ## The axioms, one at a time, on a clock of 5 hours
+/-! ## The conditions A1 to A4 and M1 to M4, one at a time, on a clock of 5 hours
 
-There every number can be tried, so whether an axiom holds is found by looking. -/
+There every number can be tried, so whether a condition holds for an operation is found by looking. -/
 
 private instance (o : Ops (Fin 5)) : Decidable (A1 o) := by unfold A1; infer_instance
 private instance (o : Ops (Fin 5)) : Decidable (A2 o) := by unfold A2; infer_instance
@@ -25,9 +25,10 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 
 #guard A1 clock ∧ A2 clock ∧ A3 clock ∧ A4 clock ∧ M1 clock ∧ M2 clock ∧ M3 clock ∧ M4 clock
 
--- Adding: how it is grouped (A1), and in which order (A2). "The first of the two" can be grouped either way but sees the order,
--- and −(a + b) is the other way round.
+-- Adding: how it is grouped (A1), and in which order (A2). "The first of the two" and "the second" can be grouped either way
+-- but see the order, and −(a + b) is the other way round.
 #guard A1 { clock with add := fun a _ => a } ∧ ¬ A2 { clock with add := fun a _ => a }
+#guard A1 { clock with add := fun _ b => b } ∧ ¬ A2 { clock with add := fun _ b => b }
 #guard ¬ A1 { clock with add := fun a b => -(a + b) } ∧ A2 { clock with add := fun a b => -(a + b) }
 -- Adding 0 on the right changes nothing (A3). Taking away has that too, though not on the left.
 #guard A3 { clock with add := fun a b => a - b }
@@ -39,8 +40,9 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 #guard ¬ A4 { clock with add := fun a b => 2 * a + b, neg := fun a => 3 * a }
 #guard ¬ A4 { clock with zero := 1 }
 
--- The operation: its order (M1) and its grouping (M2), with the same two examples.
+-- The operation: its order (M1) and its grouping (M2), with the same examples.
 #guard ¬ M1 { clock with circ := fun a _ => a } ∧ M2 { clock with circ := fun a _ => a }
+#guard ¬ M1 { clock with circ := fun _ b => b } ∧ M2 { clock with circ := fun _ b => b }
 #guard M1 { clock with circ := fun a b => -(a + b) } ∧ ¬ M2 { clock with circ := fun a b => -(a + b) }
 -- Whatever meets the wall on the right becomes the wall (M3). "The second of the two" does that, and "the first" doesn't.
 #guard M3 { clock with circ := fun _ b => b }
@@ -48,6 +50,8 @@ private def clock : Ops (Fin 5) := ⟨0, (· + ·), (- ·), fun a b => a + b + a
 #guard ¬ M3 { clock with wall := 3 }
 -- a ∘ (b + c) = a ∘ b + a ∘ c − a (M4). "The first of the two" gives a = a + a − a. Multiplying has no a to take off.
 #guard M4 { clock with circ := fun a _ => a }
+-- With "the first of the two" for adding, both sides are a ∘ b.
+#guard M4 { clock with add := fun a _ => a }
 #guard ¬ M4 { clock with circ := fun _ b => b + 1 }
 #guard ¬ M4 { clock with circ := (· * ·) }
 
