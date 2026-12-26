@@ -18,5 +18,21 @@ open CircleOp Moves
 #guard differenceOnDial (2 : Fraction) 31 (InvertibleOnDial.ofSlopeNeZero 2 4 (by decide)) = 3
 #guard differenceOnDial (2 : Fraction) 4 (InvertibleOnDial.ofSlopeNeZero 2 31 (by decide)) = -3 / 7
 
+-- On dial 0 the difference is subtraction. On dial −1, taking a chance of 1/2 out of 3/4 leaves 1/2.
+#guard differenceOnDial (0 : Fraction) 31 (InvertibleOnDial.ofSlopeNeZero 0 4 (by decide)) = 27
+#guard differenceOnDial (-1 : Fraction) (3 / 4) (InvertibleOnDial.ofSlopeNeZero (-1) (1 / 2) (by decide)) = 1 / 2
+
 -- The wall on dial 1 is −1. Compose it with any whole number from −10 to 10 and it is still −1, so none of them undoes it.
 #guard (List.range 21).all fun n => circK 1 (-1) ((n : Int) - 10) = -1
+
+-- Undoing the undo of 3 gives 3 back.
+#guard (InvertibleOnDial.ofSlopeNeZero (2 : Fraction) 3 (by decide)).symm.inverse = 3
+
+-- The undos of 3 and 4 on dial 2, composed, undo 3 ∘ 4 = 31: −31/63.
+#guard ((InvertibleOnDial.ofSlopeNeZero (2 : Fraction) 3 (by decide)).comp
+  (InvertibleOnDial.ofSlopeNeZero 2 4 (by decide))).inverse = -31 / 63
+
+-- From a reciprocal slope. On dial 2 the slope of −1 is −1, its own reciprocal, so whole numbers are enough: −1 undoes −1.
+#guard (InvertibleOnDial.ofSlopeInverse (2 : Int) (-1) (-1) (by decide)).inverse = -1
+-- On dial 1 the slope of 1 is 2, with reciprocal 1/2: the undo is −1/2.
+#guard (InvertibleOnDial.ofSlopeInverse (1 : Fraction) 1 (1 / 2) (by decide)).inverse = -1 / 2

@@ -1,21 +1,13 @@
 # Theorems that say what an earlier one already says, kept from before the check for them (Dec 25, 2026; docs/LINTERS.md).
 # One name a line. This list only shrinks: drop the theorem, cite the earlier fact in its place, and take its line out here.
 # What each one repeats is in build/repeated-facts.tsv after a build.
-CircleOp.ChaosComposition.order_periodic_back
 CircleOp.Cube.exists_prime_factor
-CircleOp.NegativeOdds.two_hundred_twice
-CircleOp.NegativeOdds.wall_absorbs
 CircleOp.Toric.P2.inv_inv'
 CircleOp.Toric.P2.inv_ne
 ComplexAnalysis.affine_compose
-GameTheory.kelly_stake
 MeasureProbability.lam_neg_one
 MeasureProbability.lam_scale
 Moves.Animate.view_as_scaled_one_number
-MultiplicativePeriodCurve.coeff_numeral_mul
-ShapeDependencies.addition_is_dial_zero
-ShapeDependencies.nodal_law_is_circ
 StatFused.union_misses
-ZoomDial.zoom_compose
 _private.FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs.0.NumberJobs.sq_nonneg'
 _private.FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition.0.CircleOp.ChaosComposition.odd_ne_even

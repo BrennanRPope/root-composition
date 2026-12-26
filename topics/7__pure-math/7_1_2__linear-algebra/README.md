@@ -7,6 +7,12 @@ commutative ring, and with it det(1 + (A ∘ B)) = det(1 + A)·det(1 + B) for th
 empty corner of the n-cube and walk one step for each row, a mix of the axes. A walk that uses an axis twice covers no volume,
 and swapping two steps flips the sign, so the walk ends at the far corner with weight det A. No permutations are listed.
 
+**The library's one 2×2 matrix.** [Lean_7_1_2__TwoByTwoMatrix.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_7_1_2__TwoByTwoMatrix.lean)
+is one two-by-two matrix for every page that needs one: its four entries, the usual operations, the determinant, and the operation on
+matrices, A ∘ₖ B = A + B + k·(A·B). What is proved about it is in
+[Lean_7_1_2__LinearAlgebra.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean). A page that needs a 2×2 matrix uses this one instead of
+writing its own.
+
 Page: [index.html](index.html), a copy you can open in a browser.
 
 Start with [index.html](index.html), [NOTES.md](NOTES.md) in this folder.

@@ -27,7 +27,7 @@ from the axioms as they stand, and where exactly does it stop?
    append-only log keeps: **append-only is not an extra assumption.** The wall is μ = 0 (plain sync, x = 1), where two
    pasts write the same next (`AppendOnly.wall_forgets`).
 2. **"Reading back gets harder": follows when μ < 1, and grows with time.** Each step squeezes the record by μ per
-   clock: one cell's step has determinant μ whatever the pull (`AppendOnly.det_steps`, n steps give μⁿ), and on 32
+   clock: one cell's step has determinant μ whatever the pull (`AppendOnly.determinant_steps`, n steps give μⁿ), and on 32
    clocks with the sine sync pull the whole step has ln|det| = 32·ln μ (checked). So reading back n steps must undo a
    squeeze of μ^(32n): 195 bits after 40 steps at μ = 0.9, 0 bits at μ = 1. That a squeeze of phase space is the
    entropy made is known physics (see Known vs new), so here the two halves of C25's last sentence, entropy and
@@ -68,7 +68,7 @@ one more way the x = 2 axiom earns its keep, beside the three results it was add
 ### Step 3: the squeeze, and what it costs to read back (A5, A6, A7, Lean 5)
 
 A step maps (prev, cur) to (cur, next). For one cell with a straight-line pull s·cur its matrix is [[0, 1], [−μ, 1 + μ
-+ s]], determinant μ for every s (`det_stepMat`); n steps with any slopes have μⁿ (`det_steps`). For many cells the
++ s]], determinant μ for every s (`determinant_stepMat`); n steps with any slopes have μⁿ (`determinant_steps`). For many cells the
 block matrix [[0, I], [−μI, X]] has determinant μ^N for any X, so the sine pull changes nothing: ln|det| = 32·ln μ for
 μ = 1, 0.9 and 0.5 (A5, worst miss 1.4×10⁻¹⁴). Summed over steps, the bits needed to undo the squeeze are steps ×
 clocks × log₂(1/μ): 95 bits after 40 steps at μ = 0.95, 195 at μ = 0.9, none at μ = 1 (A6).

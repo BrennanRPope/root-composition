@@ -111,7 +111,7 @@ Quantum mechanics has no hidden writer. Its readings at two sites act on differe
 commute: the joint odds are the same whichever is read first (difference 0). Readings at one site don't commute:
 P(a0 = +1) is 1.00 when a0 is read first and 0.50 when it is read after a1. The singlet reaches 2√2 exactly. This is
 the answer to 4.4.26's lead in its own terms: the order that has to show is the order within a site, inside the cone,
-and the order across the cone stays gauge. The operation's matrix form already does the first (4.4.26 `matrix_order_shows`);
+and the order across the cone stays gauge. The operation's matrix form already does the first (4.4.26, Lean `TwoByTwoMatrix.circ_not_comm`);
 whether it can be built to do both is the open item.
 
 ## Step 5: the edges of no-signalling

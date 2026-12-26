@@ -28,6 +28,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_3__GroupsLie.lean; two exact twins of ShapeDirections removed (see the LIBRARY comments).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
@@ -38,6 +39,7 @@ open CircleOp
 set_option linter.unusedSectionVars false
 
 open scoped CircleOp
+open TwoByTwoMatrix (one add sub mul smul trace)
 
 /-! ## 1. The landscape law as a Möbius product -/
 
@@ -47,70 +49,51 @@ def Dn (q a b : Int) : Int := 1 - q * a * b
 /-- The rate (Riccati field) V(x) = 1 + px + qx². -/
 def V (p q x : Int) : Int := 1 + p * x + q * x * x
 
-/-- 2×2 integer matrices written out, so `grind` does the algebra. -/
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-deriving DecidableEq
-
-theorem M2.ext' {x y : M2} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c) (h4 : x.d = y.d) :
-    x = y := by
-  cases x; cases y; simp_all
-
-def M2.mul (x y : M2) : M2 :=
-  ⟨x.a * y.a + x.b * y.c, x.a * y.b + x.b * y.d, x.c * y.a + x.d * y.c, x.c * y.b + x.d * y.d⟩
-def M2.add (x y : M2) : M2 := ⟨x.a + y.a, x.b + y.b, x.c + y.c, x.d + y.d⟩
-def M2.sub (x y : M2) : M2 := ⟨x.a - y.a, x.b - y.b, x.c - y.c, x.d - y.d⟩
-def M2.smul (k : Int) (x : M2) : M2 := ⟨k * x.a, k * x.b, k * x.c, k * x.d⟩
-def M2.one : M2 := ⟨1, 0, 0, 1⟩
-def M2.tr (x : M2) : Int := x.a + x.d
-
 /-- The landscape generator X = [[p, 1], [−q, 0]]. -/
-def gen (p q : Int) : M2 := ⟨p, 1, -q, 0⟩
+def gen (p q : Int) : TwoByTwoMatrix Int := ⟨p, 1, -q, 0⟩
 /-- The Möbius matrix of the translation by a: [[1 + pa, a], [−qa, 1]]. -/
-def mob (p q a : Int) : M2 := ⟨1 + p * a, a, -(q * a), 1⟩
+def mob (p q a : Int) : TwoByTwoMatrix Int := ⟨1 + p * a, a, -(q * a), 1⟩
 
 /-- mob a = I + a·X: each translation is one step along the generator. -/
-theorem mob_linear (p q a : Int) : mob p q a = M2.add M2.one (M2.smul a (gen p q)) := by
-  apply M2.ext' <;> simp only [mob, M2.add, M2.one, M2.smul, gen] <;> constructive_ring
+theorem mob_linear (p q a : Int) : mob p q a = add one (smul a (gen p q)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mob, add, one, smul, gen] <;> constructive_ring
 
-theorem mob_zero (p q : Int) : mob p q 0 = M2.one := by
-  apply M2.ext' <;> simp only [mob, M2.one] <;> constructive_ring
+theorem mob_zero (p q : Int) : mob p q 0 = one := by
+  apply TwoByTwoMatrix.ext <;> simp only [mob, one] <;> constructive_ring
 
 /-- Cayley–Hamilton for the generator: X² = pX − qI. -/
 theorem gen_sq (p q : Int) :
-    M2.mul (gen p q) (gen p q) = M2.sub (M2.smul p (gen p q)) (M2.smul q M2.one) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.sub, M2.smul, gen, M2.one] <;> constructive_ring
+    mul (gen p q) (gen p q) = sub (smul p (gen p q)) (smul q one) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, sub, smul, gen, one] <;> constructive_ring
 
 /-- The operation is matrix multiplication up to the scale 1 − qab:
     mob a · mob b = (1 − qab)·I + (a + b + pab)·X. -/
 theorem mob_mul (p q a b : Int) :
-    M2.mul (mob p q a) (mob p q b) =
-      M2.add (M2.smul (Dn q a b) M2.one) (M2.smul (N p a b) (gen p q)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, mob, M2.one, gen, Dn, N] <;> constructive_ring
+    mul (mob p q a) (mob p q b) =
+      add (smul (Dn q a b) one) (smul (N p a b) (gen p q)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, mob, one, gen, Dn, N] <;> constructive_ring
 
 /-- Same statement entry by entry: the product is (1 − qab)·mob(F(a,b)) with F = N/Dn. -/
 theorem mob_mul_entries (p q a b : Int) :
-    M2.mul (mob p q a) (mob p q b) = ⟨Dn q a b + p * N p a b, N p a b, -(q * N p a b), Dn q a b⟩ := by
-  apply M2.ext' <;> simp only [M2.mul, mob, Dn, N] <;> constructive_ring
+    mul (mob p q a) (mob p q b) = ⟨Dn q a b + p * N p a b, N p a b, -(q * N p a b), Dn q a b⟩ := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, mob, Dn, N] <;> constructive_ring
 
 /-- On the dial line (q = 0) there is no scale at all: matrices multiply exactly as ◯ₖ. -/
-theorem mob_dial (k a b : Int) : M2.mul (mob k 0 a) (mob k 0 b) = mob k 0 (circK k a b) := by
-  apply M2.ext' <;> simp only [M2.mul, mob, circK] <;> constructive_ring
+theorem mob_dial (k a b : Int) : mul (mob k 0 a) (mob k 0 b) = mob k 0 (circK k a b) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, mob, circK] <;> constructive_ring
 
 /-- The circle operation itself as 2×2 matrices [[1 + a, a], [0, 1]]. -/
-theorem mob_circ (a b : Int) : M2.mul (mob 1 0 a) (mob 1 0 b) = mob 1 0 (a ◯ b) := by
-  apply M2.ext' <;> simp only [M2.mul, mob, circ] <;> constructive_ring
+theorem mob_circ (a b : Int) : mul (mob 1 0 a) (mob 1 0 b) = mob 1 0 (a ◯ b) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, mob, circ] <;> constructive_ring
 
 /-- Landscape matrices commute: the corner cannot twist inside one landscape law. -/
-theorem mob_comm (p q a b : Int) : M2.mul (mob p q a) (mob p q b) = M2.mul (mob p q b) (mob p q a) := by
-  apply M2.ext' <;> simp only [M2.mul, mob] <;> constructive_ring
+theorem mob_comm (p q a b : Int) : mul (mob p q a) (mob p q b) = mul (mob p q b) (mob p q a) := by
+  apply TwoByTwoMatrix.ext <;> simp only [mul, mob] <;> constructive_ring
 
 /-- Acting on a point: the Möbius map of mob a sends b to F(a,b) (cross-multiplied). -/
 theorem mob_acts (p q a b : Int) :
-    (mob p q a).a * b + (mob p q a).b = N p a b ∧ (mob p q a).c * b + (mob p q a).d = Dn q a b := by
+    (mob p q a).topLeft * b + (mob p q a).topRight = N p a b ∧
+      (mob p q a).bottomLeft * b + (mob p q a).bottomRight = Dn q a b := by
   simp only [mob, N, Dn]; constructor <;> constructive_ring
 
 /-! ## 2. The lift for every point: 1 + xθ with θ² = pθ − q -/
@@ -268,25 +251,25 @@ theorem T_zero_no_fixed (a x : Int) (ha : a ≠ 0) : T 0 a x ≠ x := by
 
 /-! ## 6. The twisting corner on matrices -/
 
-/-- The matrix circle operation A ◯ B = A + B + AB. -/
-def maM (x y : M2) : M2 := M2.add (M2.add x y) (M2.mul x y)
-
 /-- The failure of the matrix circle operation to commute is exactly the commutator AB − BA. -/
-theorem maM_bracket (x y : M2) : M2.sub (maM x y) (maM y x) = M2.sub (M2.mul x y) (M2.mul y x) := by
-  apply M2.ext' <;> simp only [maM, M2.sub, M2.add, M2.mul] <;> constructive_ring
+theorem circ_sub_circ_eq_mul_sub_mul (x y : TwoByTwoMatrix Int) :
+    sub (TwoByTwoMatrix.circ x y) (TwoByTwoMatrix.circ y x) = sub (mul x y) (mul y x) := by
+  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ, sub, add, mul] <;> constructive_ring
 
 /-- Brackets are trace-free: they land in sl₂. -/
-theorem bracket_trace (x y : M2) : (M2.sub (M2.mul x y) (M2.mul y x)).tr = 0 := by
-  simp only [M2.tr, M2.sub, M2.mul]; constructive_ring
+theorem bracket_trace (x y : TwoByTwoMatrix Int) : (sub (mul x y) (mul y x)).trace = 0 := by
+  simp only [trace, sub, mul]; constructive_ring
 
 /-- On the landscape, a·X and b·X combine by the circle operation the same way in either order. -/
 theorem landscape_no_twist (p q a b : Int) :
-    maM (M2.smul a (gen p q)) (M2.smul b (gen p q)) = maM (M2.smul b (gen p q)) (M2.smul a (gen p q)) := by
-  apply M2.ext' <;> simp only [maM, M2.add, M2.mul, M2.smul, gen] <;> constructive_ring
+    TwoByTwoMatrix.circ (smul a (gen p q)) (smul b (gen p q))
+      = TwoByTwoMatrix.circ (smul b (gen p q)) (smul a (gen p q)) := by
+  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ, add, mul, smul, gen] <;> constructive_ring
 
 /-- A 2×2 pair where the twist is visible: [[0,1],[0,0]] and [[0,0],[1,0]]. -/
 theorem twist_example :
-    M2.sub (maM ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩) (maM ⟨0, 0, 1, 0⟩ ⟨0, 1, 0, 0⟩) = ⟨1, 0, 0, -1⟩ := by
+    sub (TwoByTwoMatrix.circ (⟨0, 1, 0, 0⟩ : TwoByTwoMatrix Int) ⟨0, 0, 1, 0⟩)
+      (TwoByTwoMatrix.circ ⟨0, 0, 1, 0⟩ ⟨0, 1, 0, 0⟩) = ⟨1, 0, 0, -1⟩ := by
   decide
 
 /-! ## 7. Finite clocks -/

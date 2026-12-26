@@ -16,7 +16,7 @@ Started Dec 15, 2026, on the pick: "Let's start with the Tate curve."
 2. The helix lift (log u) turns multiplying into adding. Fix a slope q smaller than 1. Then u and qu sit one fixed step apart, so the plane of slopes, read modulo q, is one shaded cell of a lattice.
 3. The same thing drawn on the slopes: keep the ring between the circles of size |q| and 1, and glue the outer edge to the inner one by u → qu. The result is a torus.
 
-Tate's theorem says that torus is an elliptic curve, the Tate curve E_q, and that the curve's chord-and-tangent addition is exactly the operation's multiplying of slopes, read modulo q. At q = 0 the ring becomes the punctured disc, the curve becomes the node, and the addition becomes the circle operation itself; the repo already proves that end ([shape dependencies](../../../2__shapes/2_2_8__shape-dependencies/README.md), `nodal_collinear`, `nodal_law_is_circ`; [EllipticLead](../lean/Lean_7_4_2__EllipticLead.lean), `tate_q0_is_circ`).
+Tate's theorem says that torus is an elliptic curve, the Tate curve E_q, and that the curve's chord-and-tangent addition is exactly the operation's multiplying of slopes, read modulo q. At q = 0 the ring becomes the punctured disc, the curve becomes the node, and the addition becomes the circle operation itself; the repo already proves that end ([shape dependencies](../../../2__shapes/2_2_8__shape-dependencies/README.md), `nodal_collinear` to `nodal_negation`, with the core's `CircleOp.slope_of_circ_equal_product_of_slopes`; [EllipticLead](../lean/Lean_7_4_2__EllipticLead.lean), `tate_q0_is_circ`).
 
 ## What exists
 

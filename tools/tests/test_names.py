@@ -331,6 +331,24 @@ class WholeScript(unittest.TestCase):
         self.fails("gone is not in the math package")
         self.fails("rsum is still in the math package")
 
+    def test_a_physics_name_may_give_way_to_one_in_the_mathematics(self):
+        row = "{}\tPair.sum\tsumOverRange\tDec 26, 2026\tx\n"
+        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + row.format("physics"))
+        self.assertNotIn("renames.tsv", self.run_tool("--check")[1])
+        self.write("docs/naming/renames.tsv", REPO["docs/naming/renames.tsv"] + row.format("mathlib"))      # the edition stands alone
+        self.fails("sumOverRange is not in the mathlib package")
+
+    def test_a_new_name_may_be_one_lean_makes_for_a_structure(self):
+        self.write(BASE, REPO[BASE] + "structure Range where\n  sum : Nat\n")
+        self.rename("Pair.mk", "Range.mk")
+        self.assertNotIn("Range.mk", self.run_tool("--check")[1])
+        self.rename("pair_eq", "Range.ext")             # Lean makes this one only where the structure has @[ext]
+        self.fails("Range.ext is not in the math package")
+        self.write(BASE, REPO[BASE] + "@[ext] structure Range where\n  sum : Nat\n")
+        self.assertNotIn("Range.ext", self.run_tool("--check")[1])
+        self.rename("Pair.mk", "sumOverRange.mk")       # not a structure, so Lean makes no constructor for it
+        self.fails("sumOverRange.mk is not in the math package")
+
 
 if __name__ == "__main__":
     unittest.main()
