@@ -17,8 +17,9 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* a hand whose length is held can't feel a sine and hide its order ([3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md)), so the sine has to
   be a summary of something finer, if it stays.
 - *Tried:* [3.3.3.4.28](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_28__sine-from-whole-steps/README.md). *Miss:* many dials that all pull by one whole number give whole marks again. *Miss:* averaged marks give a straight line.
-- *How it came out:* partly. From histories that agree before and now, pull in a share of them, and the average hand moves sideways by that share of the sine, for one tick. It loses length by the
-  link's cost, and fades. A strand's tick makes the same mix and keeps the loss in its across part (Lean).
+- *How it came out:* partly. From histories that agree on a clock before and now and let it go on by turning, let one neighbour pull it by the whole gap in a share of them and not at
+  all in the rest. The sum of the hands stands sideways by that share of the sine, for one tick, as a height and not as a turn. Its square falls short by twice both shares times the link's
+  cost, and in a trial it fades. A strand's tick with nothing across at first makes the same mix and keeps the loss in its across part (Lean).
 - *Known:* averages of random turns fade (dephasing).
 
 ### A clock's value now and before is the arrow
