@@ -147,3 +147,4 @@ import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks
 import CausalComposition.Topics.Lean_3_3_3_4_27__HeldLength
 import CausalComposition.Topics.Lean_3_3_3_4_28__SineFromWholeSteps
 import CausalComposition.Topics.Lean_3_3_3_4_29__ClocksWithAnAcrossPart
+import CausalComposition.Topics.Lean_3_3_3_4_30__WhatSetsAClocksRate

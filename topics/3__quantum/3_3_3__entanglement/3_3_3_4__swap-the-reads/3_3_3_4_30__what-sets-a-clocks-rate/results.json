@@ -1,0 +1,82 @@
+{
+ "passes": 8,
+ "checks": {
+  "S1 nothing moves without a gap only at a right angle": true,
+  "S2 what moves is the sine and a spread": true,
+  "S3 the hand's own square shows the order, a count doesn't": true,
+  "S4 the clock net's rule comes out": true,
+  "S5 turned the other way the clocks push each other off": true,
+  "S6 the average count moves by the sine too": true,
+  "S7 with more strands the average hand follows longer": true,
+  "S8 a sharp count has no direction": true
+ },
+ "S4 misses": {
+  "1": [
+   0.8372,
+   1.6941,
+   1.6401,
+   1.1253,
+   1.3076,
+   1.0629,
+   1.3631
+  ],
+  "3": [
+   0.2179,
+   0.3792,
+   0.3882,
+   0.3158,
+   0.2719,
+   0.3541,
+   0.285
+  ],
+  "10": [
+   0.0496,
+   0.0786,
+   0.0467,
+   0.0435,
+   0.0332,
+   0.0431,
+   0.057
+  ],
+  "30": [
+   0.0147,
+   0.026,
+   0.0092,
+   0.0106,
+   0.0086,
+   0.0084,
+   0.0165
+  ],
+  "100": [
+   0.0042,
+   0.0081,
+   0.0025,
+   0.0028,
+   0.0025,
+   0.0021,
+   0.005
+  ]
+ },
+ "S7 many strands": {
+  "20": [
+   0.6,
+   1.737,
+   0.118
+  ],
+  "80": [
+   0.116,
+   0.501,
+   0.546
+  ],
+  "320": [
+   0.056,
+   0.2,
+   0.829
+  ],
+  "800": [
+   0.017,
+   0.063,
+   0.929
+  ]
+ }
+}
