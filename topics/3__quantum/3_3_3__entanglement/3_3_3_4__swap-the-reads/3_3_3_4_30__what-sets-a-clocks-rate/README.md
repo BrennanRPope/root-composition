@@ -20,7 +20,7 @@ Ask for one thing only: **no gap, nothing moves.**
 > **Then the sine does the moving.** What a cell gains is a strength times how far the neighbour's hand stands to the side of its own. For hands of one length that is the sine of the gap. To this comes a share of the difference in what stands in the two cells, which evens them out.
 > (`amount_moved_equal_sine_and_spread_when_weights_at_right_angles`)
 
-Both hold for every gap, not for small ones only. If the step holds the total, what one cell gains the other loses. So nobody wrote a sine into the step. It is what a quarter turn does to the length of a sum.
+Both hold for every gap, not for small ones only. When both cells use the same weights, the right angle is also what the step needs to hold the total, a common size aside: what one cell gains, the other loses. So nobody wrote a sine into the step. It is what a quarter turn does to the length of a sum.
 
 The strand's tick of the last page goes by way of its across parts, so it isn't a step of this kind.
 
@@ -31,7 +31,7 @@ Now let what stands in the cell turn the hand. There are two ways to read *what 
 | What sets the turn | The sine moves it | It sets the rate | Read from one page now | The order stays hidden |
 |---|---|---|---|---|
 | The hand's own square | yes | yes | yes | **no** |
-| A count written on the page: how many strands stand here | yes, on average | yes | yes | **yes** |
+| A count written on the page, put in by hand: how many strands stand here | yes, on average | yes | yes | **yes** |
 
 > **A hand can't set its own rate.** Take a step on one cell that turns the hand by an amount worked out from the hand's own square. If its order is hidden from a far step that adds and subtracts pages, it turns every hand by one and the same turn. The square then sets nothing.
 > (`turn_by_own_square_is_one_turn_for_all_when_order_hidden`)
@@ -45,7 +45,7 @@ The difference is where the number stands. A square is worked out from the hand,
 
 ![A newcomer meets nobody, one, two and three strands, and the hand goes on by none, one, two and three small turns](figures/wr2_who_is_there.png)
 
-*Picture:* what makes the rate go by the count? One small turn for each two strands that stand together. A newcomer meets each one who is there. So the hand, which is the step from one page to the page with one more, goes on by as many turns as there are strands.
+*Picture:* what makes the rate go by the count? One small turn for each two strands that stand together, put in by hand. A newcomer meets each one who is there. So the hand, which is the step from one page to the page with one more, goes on by as many turns as there are strands.
 
 > **The clock counts who is there.** If each two strands in a cell add one fixed turn at each tick and nothing moves, the gap from a page with n strands to a page with n + 1 goes on by n turns a tick, for as long as you like.
 > (`clock_goes_on_by_one_turn_for_each_strand_in_cell`)
@@ -54,35 +54,35 @@ This is what no adding step could do for a clock on the last page: go on at a ra
 
 ## 3. The clock net comes out
 
-Put the halves together. The gap moves what stands there, by the sine. What stands there sets the turn. So the *turn* changes by the sine at every tick, and that is the clock net's rule. Its strength follows from the two halves: twice what stays, times what comes over, times the turn that a full cell gives.
+Put the halves together. The gap moves what stands there, by the sine. What stands there sets the turn. So the *turn* changes nearly by the sine at every tick, as in the clock net's rule. Its strength would then be twice what stays, times what comes over, times the turn that a full cell gives. This is by hand, and only nearly so: the hands don't stay equally long, there is the share that evens the cells out, and on a ring the pairs take the step one after another. The trials say how nearly.
 
 ![One clock of twelve against a hand whose own amount sets its rate, at three rates](figures/wr3_the_clock_net_comes_out.png)
 
-*Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
+*Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, all within 0.7 of a radian, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
 
 *Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be.
 
 ![The average hand of 20, 80 and 800 strands against the clock net](figures/wr4_many_strands.png)
 
-*Picture:* now with a count on the page, so that the order is hidden. The average count moves by the sine exactly, however wide the counts are spread (S6). But the average *hand* follows the clock net only for a while, and longer with more strands (S7). With one sharp count it has no direction at all (S8): a hand is what many counts side by side look like.
+*Picture:* now with a count on the page, so that the order is hidden. The average count moves by the sine exactly, however wide the counts are spread (S6). But the average *hand* follows the clock net only for a while, and longer with more strands (S7). There the turn for each two strands is made smaller as strands are added, so that a full cell always turns by one radian a tick. With a fixed number of strands, a faster full cell doesn't help as it did above: 800 strands are off by 0.06 of a radian at one radian a tick, and by 0.91 at ten (S9). With one sharp count it has no direction at all (S8): a hand is what many counts side by side look like.
 
 So this is how the clash of [3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md) could end. The clock net's own rule can't hide its order. A step on many strands can, and the clock net is how a crowd of strands looks from far off.
 
 ## 4. What it does for each side
 
 - **For quantum theory:** a condition and an answer. A step between two cells that moves nothing without a gap has its quarter turn forced, and what it moves is then the sine and a spread, for a strand alone and for one among many. And a hand can't set its own rate, while a count can.
-- **For relativity:** a source for the clock net's rule, which the gravity pages take as given. Here it comes out in trials, with its strength worked out, in the limit of many strands and of full cells that turn fast. That isn't a proof.
+- **For relativity:** a source for the clock net's rule, which the gravity pages take as given. Here it comes out in trials, with its strength worked out, for a hand's own square as full cells turn faster, and for a count as strands are added at one fixed rate of a full cell. The two were not taken together, and that isn't a proof.
 
 So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)): the relativity half would need the clock net's rule, with a bound on the miss, as a theorem.
 
 ## 5. Against what was set down
 
-**Partly, and closer than any page before.** The hand's own square passes three of the four and shows the order. The count passes all four, but the clock net comes out of it only on average and only near a limit. The miss shrinks about ten times when a full cell turns ten times faster, and it shrinks with more strands. No strength was fitted. The three ways to miss that were named: the count is put in, the turn for each two strands is put in, and the agreement was looked at for 300 ticks and for 60, not for ever.
+**Partly, and closer than any page before.** The hand's own square passes three of the four and shows the order. The count passes all four, but the clock net comes out of it only on average and only near a limit. For the hand's own square the miss shrinks about ten times when a full cell turns ten times faster (S4). For the count it shrinks with more strands while the turn for each two is made smaller in step, so that a full cell goes on turning by one radian a tick (S7). With a fixed number of strands a faster full cell makes the average hand fade sooner (S9), so the two limits have not been taken together. No strength was fitted. The three ways to miss that were named: the count is put in, the turn for each two strands is put in, and the agreement was looked at for 300 ticks and for 60, not for ever.
 
 **What it could become**
 
 - **The turn for each two strands, out of the axioms.** It is the main thing put in here. On the axioms' side a *meeting* of two values is the operation itself (core result 2.13 in [AXIOMS](../../../../../docs/AXIOMS.md)). If two strands in one cell meet by it, does that give one fixed turn for each pair, at each tick? If so, a clock's rate would be a count of meetings and nothing would be put in but the strands. Not tried.
-- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers.
+- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers. For a count it has to say how many strands a faster full cell needs.
 - **Where more stands, ripples go faster.** The clock net's strength goes by how much stands in the cells, and the strength sets how fast a small ripple crosses it. A crowd that is thicker in one place would then bend ripples, as a curved space does. That much is known for fluids (Unruh 1981) and [5.3.1](../../../../5__fields/5_3_1__fluid-substrate/README.md) has it for a flow. It says how things move in a curved space and not what curves it.
 
 ## How it was found
@@ -123,10 +123,10 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 |---|---|
 | Two linked cells: the flow goes by the sine of the gap, and the amount sets the rate | known: Josephson 1962 |
 | What moves is the sideways part of the two hands | known: the flow of a wave |
-| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many strands with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963) |
-| Many strands' average hand follows the clocks' rule and then fades | known: collapse of the phase, and rotors as the limit |
+| A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many strands with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963); in two cells, Milburn, Corney, Wright and Walls 1997 and Smerzi, Fantoni, Giovanazzi and Shenoy 1997 |
+| Many strands' average hand follows the clocks' rule and then fades | known: collapse of the phase, seen by Greiner, Mandel, Hänsch and Bloch 2002, and rotors as the limit |
 | A turn by the hand's own square can't be hidden from a far step | known in substance: nonlinear quantum theories send signals (Gisin 1990). Ours: from a hidden order alone, over whole numbers, in a few lines |
-| "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | ours as a statement, a short piece of algebra |
+| "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | known: with the same weights both ways it is the condition for holding the total, the quarter turn of a lossless mirror or beam splitter (Degiorgio 1980; Zeilinger 1981). Ours: said from equal hands alone, over whole numbers, in Lean |
 | The clock net of this repo as the average of strands that count each other | ours as a reading |
 | All the Lean, for finite numbers and without choice | ours |
 
@@ -138,7 +138,7 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 - "A hand can't set its own rate" is about a step on one cell that only turns the hand. The far step adds and subtracts two pages, neither step comes before the other, and the reading shows sizes.
 - For the rate: the fixed turn has length one, nothing moves, and the turn is seen in the gap between two pages whose counts are one apart.
 - That the total of the squares is held isn't said again in Lean: a turn holds each page's square, and the exchange holds the total when its weights' table does (3.3.3.4.24).
-- Checked and not proved: S4 to S8. S4 and S5 run a hand whose own square sets the rate, so they show the order. S6 to S8 run a count, in two cells.
+- Checked and not proved: S4 to S9. S4 and S5 run a hand whose own square sets the rate, so they show the order. S6 to S9 run a count, in two cells. In S7 and S9 the turn for each two strands is chosen so that a full cell turns by the rate named. S8 shows a piece of arithmetic and could not have come out otherwise.
 - In Lean the sine is a sideways part, and no angle is used.
 
 ## Files

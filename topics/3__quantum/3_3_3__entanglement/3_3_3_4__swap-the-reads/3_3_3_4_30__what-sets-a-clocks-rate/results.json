@@ -1,5 +1,5 @@
 {
- "passes": 8,
+ "passes": 9,
  "checks": {
   "S1 nothing moves without a gap only at a right angle": true,
   "S2 what moves is the sine and a spread": true,
@@ -8,7 +8,8 @@
   "S5 turned the other way the clocks push each other off": true,
   "S6 the average count moves by the sine too": true,
   "S7 with more strands the average hand follows longer": true,
-  "S8 a sharp count has no direction": true
+  "S8 a sharp count has no direction": true,
+  "S9 a faster full cell needs more strands": true
  },
  "S4 misses": {
   "1": [
