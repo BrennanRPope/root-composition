@@ -19,7 +19,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a strand
   with no mass stands still (Lean). *Left to try:* an amount in the cell that the sine moves
   between neighbours and that sets how fast the clock turns. In this tick what the sine moves is the swept area, the turn itself.
-- *Known:* the pair of superconductors with a thin gap has just those two halves (Josephson 1962); a wave's rate at rest is its mass.
+- *Known:* the pair of superconductors with a thin gap has a count that moves by the sine and a voltage that sets the rate (Josephson 1962); a wave's rate at rest is its mass.
 
 ### The clock net's sine is what many whole steps look like together
 

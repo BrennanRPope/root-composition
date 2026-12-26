@@ -20,7 +20,7 @@ def loopOfThree : Row (Fin 3) := ⟨fun j => j + 1, fun j => j - 1, by decide, b
 
 -- All cells alike, 5 along and 7 across, weights 3 and 1: a tick grows both by 3 · 3 + 1 · 1 = 10 and changes nothing else.
 #guard [false, true].map (fun b => tick (3 : Int) (fun _ => 1) (fun _ => loopOfThree) 1 (fun p _ => if p.1 then 7 else 5) (b, ()) 0) = [50, 70]
--- With a gap it does: 5 in the first cell and nothing else. 5 · 3 · 3 stays along; of the across part 5 · 3, taken inside the cell, 1 comes back along.
+-- With a gap it does: 5 in the first cell and nothing else. Inside the cell that is 15 along and 5 across. 3 · 15 = 45 stays along, and nothing comes in from the cell before; across it is −3 · 5 = −15, and nothing comes in from the next.
 #guard [false, true].map (fun b => tick (3 : Int) (fun _ => 1) (fun _ => loopOfThree) 1 (fun p j => if p.1 then 0 else if j = 0 then 5 else 0) (b, ()) 0) = [45, -15]
 
 -- A page with no gap: one hand before, another now, and the neighbour shows what the clock shows now.

@@ -2,7 +2,7 @@
 
 # Can a clock keep its hand if it is given an across part?
 
-**What this is.** The clock net pulls by the sine of the gap. A hand that goes on straight and is pulled like that can't keep its length, if its tick hides its order from a far step that adds weighted pages ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)). A strand of quantum theory keeps what it loses in an across part. So this page gives each clock's hand an across part and ticks it as a strand. **No, it doesn't keep its hand.** The sine is felt at every tick, over long runs and with any number of directions, though in the area a hand sweeps and not in the angle it turns. The total is held and doesn't fade. But no clock keeps its own length, and with no gap and no mass a hand stands still where a clock goes on turning. The reason is short: *a clock adds turns, a strand adds arrows.* All three answers are proved in Lean. Parent: [3.3.3.4](../README.md).
+**What this is.** The clock net pulls by the sine of the gap. A hand that goes on straight and is pulled like that can't keep its length, if its tick hides its order from a far step that adds weighted pages ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)). A strand of quantum theory keeps what it loses in an across part. So this page gives each clock's hand an across part and ticks it as a strand. **No, it doesn't keep its hand.** The sine is felt at every tick, over long runs and with any number of directions, though in the area a hand sweeps and not in the angle it turns. The total is held and doesn't fade. But no clock keeps its own length, and with no gap and no mass a hand stands still where a clock goes on turning. The reason is short: *a clock adds turns, a strand adds arrows.* The sine and the standing still are proved in Lean, and so is the result behind the length. That it applies to this tick, because a cell reads the next one too, is one plain step by hand. Parent: [3.3.3.4](../README.md).
 
 ![Three rows. A clock's hand goes on round the circle. An arrow that adds, from the same two hands, goes off along a straight line and gets longer. The hand of a strand with no mass stands still](figures/ax1_who_goes_on_turning.png)
 
@@ -17,28 +17,28 @@
 | With no gap | What happens at the next tick | Its rate |
 |---|---|---|
 | A clock, a mark on a dial | it goes on by its last turn, with its hand whole: that is what going on means for a mark | any rate, its own |
-| A strand's hand with no mass, whatever stands across | it stands still (`tick_of_cells_alike_stands_still`) | none |
+| A strand's hand with no mass, whatever stands across | it stands still, but for the growth common to all (`tick_of_cells_alike_stands_still`) | none |
 | A strand's hand with a mass, read as a turn inside the cell | it turns (X5) | one rate either way, the same for all |
-| An arrow that goes on straight from its last two places | it runs off along a line, and never gets past half a turn (X4) | it slows down |
+| An arrow that goes on straight from its last two places | it runs off along a line, and never gets a quarter turn past where it is now (X4) | it slows down |
 
 With no gap the sine is nought. So the sine can't be what keeps a clock going. In quantum theory that job belongs to the mass, and it gives every hand one and the same rate.
 
-> **Arrows that add don't go on turning.** Take a step that reads a hand before and now, and its neighbours, and hides its order from a far step that adds weighted pages. It can't take a hand on at every steady rate, not even at these four: at rest, a quarter turn to either side, and a half turn.
+> **Arrows that add don't go on turning.** Take a step that reads a hand before and now, and its neighbours, and hides its order from a far step that adds weighted pages. It can't take a hand with no gap to its neighbours on at every steady rate, not even at these four: at rest, a quarter turn to either side, and a half turn.
 > (`no_step_goes_on_turning_when_order_hidden_from_adding`)
 
 *Why.* Start all four from one hand, pointing right. *At rest* and *half turn* added up say: twice right before, nothing now. The two *quarter turns* added up say the same. It is one page, so a step that adds has one answer. But the first two go on to point right, and the last two to point left.
 
-**A bigger across part doesn't rescue it.** Give a cell any finite number of numbers to hold, and start it at many evenly spaced rates, more rates than numbers. Add all those starts up. The hands add up to one pulse, then nought for as many ticks as there are other rates, then a pulse again. An adding step without a rest writes a fixed mix of as many ticks back as the cell has numbers. By then all of those are nought, so the second pulse can't come. (By hand, with X6 as a check. It isn't in Lean. A rest counts as one more number.)
+**A bigger across part doesn't rescue it.** Give a cell any finite number of numbers to hold, and start it at many evenly spaced rates, more rates than numbers, all from one hand. Add all those starts up. The hands add up to one pulse, then nought for as many ticks as there are other rates, then a pulse again. An adding step without a rest writes a fixed mix of as many ticks back as the cell has numbers. By then all of those are nought, so the second pulse can't come. (By hand, with X6 as a check. It isn't in Lean. A rest counts as one more number.)
 
 *So each rate costs an adding cell a number of its own. A clock has them all for one mark more.*
 
 ## 2. The length
 
-![One hand's length swings between about 0.8 and 1.2 over 300 ticks, and so do the others. The line for all twelve together is flat at 1](figures/ax2_the_total_is_held.png)
+![One hand's length swings between about 0.8 and 1.2 over 300 ticks, and the others swing too, a little less. The line for all twelve together is flat at 1](figures/ax2_the_total_is_held.png)
 
 *All twelve together:* the root of the mean square.
 
-Twelve hands in a ring, nothing across at first, 2000 ticks. Nothing fades, unlike the crowd of [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md). The squares total the same at every tick, and each hand's length swings, by about a fifth either way. Counting its across part in doesn't steady it (X1).
+Twelve hands in a ring, nothing across at first, 2000 ticks. Nothing fades, unlike the crowd of [3.3.3.4.28](../3_3_3_4_28__sine-from-whole-steps/README.md). The squares total the same at every tick, and each hand's length swings, the widest between about 0.76 and 1.2 and the quietest between about 0.8 and 1. Counting its across part in doesn't steady it (X1).
 
 > **More parts make no more room.** Let every cell hold an arrow with any finite number of parts, two or more. Take a step that writes one cell's arrow and hides its order from a far step that adds weighted pages. If the new arrow has one length whatever the cells show, then for each cell the step either takes no notice of it, or takes notice of nothing else.
 > (`one_cell_at_most_is_read_when_order_hidden_and_length_held`)
@@ -49,7 +49,7 @@ Twelve hands in a ring, nothing across at first, 2000 ticks. Nothing fades, unli
 
 ![Orange dots, all on one straight rising line through the middle](figures/ax3_the_sine_is_felt.png)
 
-> **The sine is felt, tick after tick.** Count a hand's turn by the area it sweeps from now to next. For a strand's tick in any number of directions, that area is what it was a tick before, plus the strengths times how far each neighbour's hand stands to the side.
+> **The sine is felt, tick after tick.** Count a hand's turn by the area it sweeps from now to next. For a strand's tick in any number of directions, that area is what it was a tick before, plus the strengths times how far each neighbour's hand stands to the side. (All of it is grown by the tick's common growth, which is one when the squares of the tick's weights add up to one.)
 > (`turning_changes_by_sines_tick_after_tick`)
 
 For hands of one length "how far to the side" is the sine of the gap. Since the lengths wander, the sine comes multiplied by both lengths.
@@ -75,7 +75,7 @@ Both come from one thing: a clock's turn is a number that adds up round a dial. 
 
 *What does the sine move?* In this tick it moves the swept area. What one hand gains, its neighbours lose, and the total is held (X9). It doesn't move the square of the hand, or all that stands in a cell: that changes even where no sine is felt. For a hand of length one and a small turn the swept area *is* the turn. So here the amount that the sine moves and the rate it would have to set are one thing, and to say that one sets the other says nothing yet.
 
-*What it would take:* an amount that isn't the turn itself, that the sine moves between neighbours, and that sets the rate. A cell's own square is the natural thing to try, in a strand where the sine does move it. A turn by such an amount doesn't add, so it gives up the order hidden from an *adding* far step, and it has to be asked which hidden order it keeps. The known neighbour is a pair of superconductors with a thin gap, where a count moves by the sine, and the difference in count sets how fast the angle turns (Josephson 1962). This is a guess, and nothing here tests it.
+*What it would take:* an amount that isn't the turn itself, that the sine moves between neighbours, and that sets the rate. A cell's own square is the natural thing to try, in a strand, if one can be found, where the sine does move it. None is at hand: in this tick it doesn't (X9). A turn by such an amount doesn't add, so it gives up the order hidden from an *adding* far step, and it has to be asked which hidden order it keeps. The known neighbour is a pair of superconductors with a thin gap, where a count moves by the sine, and the voltage across, which goes with the difference in count, sets how fast the angle turns (Josephson 1962). This is a guess, and nothing here tests it.
 
 ## How it was found
 
@@ -110,7 +110,7 @@ The third question was asked last and turned out to be the one that matters. A s
 ## How the bars came out
 
 - **No.** Of the three things asked, one holds, and that one for the area and not for the angle.
-- *The length:* no, by an argument for any finite number of parts. Held in its place: the total over all cells.
+- *The length:* no, by an argument for any finite number of parts, in Lean but for the plain step that this tick reads the next cell. Held in its place: the total over all cells.
 - *The sine:* yes, at every tick, for any number of directions, in the area a hand sweeps and so multiplied by the two hands' lengths. As the angle that the clock net turns, only for small pulls and turns.
 - *Turning:* no, by an argument. A strand's hand stands still, and remembering the hand before doesn't help.
 - *The first way to miss happened:* it is a quantum tick under another name.
@@ -142,9 +142,9 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_29__ClocksWithAnAcrossP
 | Piece | Status |
 |---|---|
 | A square table with columns at right angles and equally long has such rows | known, textbook |
-| A straight tick keeps the swept area but for the sideways pulls | known: the flow of a wave's own count, area swept as in Kepler |
+| A straight tick keeps the swept area but for the sideways pulls | known: the balance of what a wave with two ticks back keeps, its value now against its value next, and not its square; area swept as in Kepler |
 | A strand with no mass and no gaps stands still; a mass gives one rate | known: a wave's rest rate is its mass |
-| An adding cell can go on at no more rates than it has numbers | known in substance: the order of a linear recurrence |
+| An adding cell can go on at no more rates than it has numbers | known in substance: the order of a linear recurrence (by hand here, with X6; not in Lean) |
 | No room for a second cell with any number of parts, from a hidden order and a held length, over whole-number arrows | ours as a statement; a short step from 3.3.3.4.27 |
 | No adding step that hides its order goes on turning, from four rates | ours as a statement; a few lines, and not expected to be deep |
 | "A clock adds turns, a strand adds arrows" as what still sets the two apart here | ours as a reading |
