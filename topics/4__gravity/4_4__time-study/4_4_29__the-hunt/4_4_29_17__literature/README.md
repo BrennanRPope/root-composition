@@ -300,7 +300,7 @@ questions, not results.
 | Source | What it shows | How close |
 |---|---|---|
 | Misner, *Yilmaz Cancels Newton* [arXiv](https://arxiv.org/abs/gr-qc/9504050) | g00 = −e^(2Φ), g_ij = e^(−2Φ)δ. The theory's stress term "remove[s] all gravitational forces" from the fluid equations. | The one-body metric is fine at 1PN; the field equations fail. Rebuttal: [arXiv](https://arxiv.org/abs/gr-qc/9506082). |
-| **Our exact series** | −g00: GR (isotropic) 1−2U+2U²−**3/2**U³; exponential −**4/3**U³; GR (harmonic) −2U³. g_ij: GR 1+2U+**3/2**U²; exponential **2**U². | So your −4/3 vs −3/2 is right. The comparison depends on gauge, and g_ij differs at U² too. |
+| **Our exact series** | −g00: GR (isotropic) 1−2U+2U²−**3/2**U³; exponential −**4/3**U³; GR (harmonic) −2U³. g_ij: GR 1+2U+**3/2**U²; exponential **2**U². | So the −4/3 vs −3/2 is right. The comparison depends on gauge, and g_ij differs at U² too. |
 | Damour & Esposito-Farèse [arXiv](https://ar5iv.labs.arxiv.org/html/gr-qc/9506063) | The 2PN deviation in g00 is ε/3·U³. Pulsars gave \|ε\|<7×10⁻² (1995). | Unverified: if the exponential metric fits their class, ε ≈ ½ and pulsars exclude it. |
 | Iorio [arXiv](https://arxiv.org/pdf/2212.07323) | Mercury's 2PN precession is −18 to −4 µas/century, below realistic errors. | **2PN g00 is not measured directly.** Nor is the 2PN light deflection (~11 µas, from memory). |
 

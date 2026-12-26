@@ -8,7 +8,7 @@ Review of Nov 25, 2026. Every result in the repo README's catalog and the page i
 
 ## Short answer
 
-Submit first an **expository paper**, "One box, many laws", to *Mathematics Magazine* (or the *American Mathematical Monthly*). It tells the story you already believe in: one shape, a + b + k·ab, seen across counting, probability, relativity, topology and physics. Expository journals publish known mathematics when the presentation is new and clear, so the honesty rule costs nothing: every row says where it was known.
+Submit first an **expository paper**, "One box, many laws", to *Mathematics Magazine* (or the *American Mathematical Monthly*). It tells the project's main story: one shape, a + b + k·ab, seen across counting, probability, relativity, topology and physics. Expository journals publish known mathematics when the presentation is new and clear, so the honesty rule costs nothing: every row says where it was known.
 
 The one result that **appears new** is the fractional power set. With choice it is a short, elementary argument; without choice it is open. That is the best lead for a research paper, but it needs a set theorist's eye first.
 
@@ -37,7 +37,7 @@ Nothing is at risk of being lost: the Zenodo DOI (10.5281/zenodo.24539305) alrea
 
 ## Each candidate in a sentence or two
 
-1. **One box, many laws.** The strongest fit for your goal, a shared lens over known math. Caution found today: the (k, d) map is *exactly* the Coleman–McGuinness classification of rational formal group laws, so the paper must cite it up front and present the map as a picture of that theorem, not a new one. A tight story of 6 to 8 rows reads better than all 12.
+1. **One box, many laws.** The strongest fit for the project's goal, a shared lens over known math. Caution found today: the (k, d) map is *exactly* the Coleman–McGuinness classification of rational formal group laws, so the paper must cite it up front and present the map as a picture of that theorem, not a new one. A tight story of 6 to 8 rows reads better than all 12.
 2. **Fractional power set.** With choice, a monotone half power set must land strictly between κ and 2^κ, and no full dial exists because the halvings would shrink forever. Short and elementary, so a set theorist may call it folklore; that is why asking publicly first makes sense. The choice-free question is genuinely open as far as we could find.
 3. **Lean library.** Formal checks are new; the statements are mostly known. Formalization venues want a technique or a hard theorem, so mathlib contributions (for example Sugeno measures) are the likelier route than a standalone paper.
 4. **Diamond lattice.** The closed slope formula wasn't found written, but it is elementary and the special cases are known. Too slight alone; good as a section.
@@ -51,9 +51,9 @@ Nothing is at risk of being lost: the Zenodo DOI (10.5281/zenodo.24539305) alrea
 - **The manuscript**, in LaTeX on the *Mathematics Magazine* template: lively, picture-led, active voice, author name left out of the file for review.
 - **Citations for every row**, especially Coleman & McGuinness 1991, and a plain statement that no new theorem is claimed.
 - **An outside reader**, ideally a mathematician, to check the claims before submission.
-- **AI disclosure.** Taylor & Francis (publisher of the MAA journals) bars AI as an author and asks for a statement of the tool, version, use and reason in the acknowledgments. You are the sole author and answer for every line.
+- **AI disclosure.** Taylor & Francis (publisher of the MAA journals) bars AI as an author and asks for a statement of the tool, version, use and reason in the acknowledgments. The maintainer is the sole author and answers for every line.
 - **arXiv is optional.** Since Jan 21, 2026 every first-time arXiv submitter needs a personal endorsement from an established author in the category. arXiv also bans authors for a year for unchecked AI content (fake references, leftover chatbot text), so every reference must be checked by hand. The MAA pages don't say whether an arXiv preprint counts as prior publication; check before posting.
-- **Your accounts and submissions** (Editorial Manager, arXiv) are yours to make; nothing was created or sent.
+- **Accounts and submissions** (Editorial Manager, arXiv) are the maintainer's to make; nothing was created or sent.
 
 ## Sources checked
 

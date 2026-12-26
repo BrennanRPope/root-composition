@@ -5,7 +5,7 @@
 Page: [page/index.html](page/index.html)
 
 - lean/Lean_7_4_4__QDial.lean (16 theorems), lean/Lean_7_4_4__Knots.lean (19), lean/Lean_7_4_4__Partitions.lean (13), lean/Lean_7_4_4__QCounting.lean (13).
-  NOT YET COMPILED. Module path intended: FusedAlgebra.Topics.QAcross.{QDial,Knots,Partitions,QCounting}
-  (Knots imports QDial; Partitions and QCounting import Knots). Add in that order to build.sh.
+  The library has compiled copies: the files of the same names in FusedAlgebra/Topics/QAcross
+  (Knots imports QDial; Partitions and QCounting import Knots).
 - Python checks (all pass): series_check.py, knots_mirror.py, partitions_mirror.py, qcounting_mirror.py, flow_check.py.
 - page/figures.py -> page/figures.json -> page/template.html -> page/index.html.

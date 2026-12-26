@@ -17,7 +17,7 @@
 3. **Light and flux tubes.** These are physical readings of the heat flow on the zeros, which rests on the two pairs above.
 4. **Height s with roundness p.** Roundness is the shape of a kernel, the outermost layer.
 
-**C is not a dial.** As you said, the cubic form C is derived from k and d, and it is zero on our quadric family. So the pair "C with d" is dropped.
+**C is not a dial.** The cubic form C is derived from k and d, and it is zero on our quadric family. So the pair "C with d" is dropped.
 
 **What each pair gave.**
 

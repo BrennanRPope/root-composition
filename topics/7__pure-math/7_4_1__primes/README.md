@@ -6,9 +6,9 @@ Nov 25, 2026 · Brennan Pope
 
 > Copied into the repo on Nov 29, 2026 from the page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its pictures are the files in figures/.
 
-**A prime is born at the first spot that every earlier prime's wave misses.** Each prime sends out a wave with its own stride that knocks out its multiples. The composites are where waves land; the primes are the vacuum between them, exactly as you felt.
+**A prime is born at the first spot that every earlier prime's wave misses.** Each prime sends out a wave with its own stride that knocks out its multiples. The composites are where waves land; the primes are the vacuum between them, as the starting intuition had it.
 
-The shape has two faces that mirror each other. Seen from below, each prime is a coil of period p along the number line, and primes appear where no coil touches down. Seen from above, each zero of Riemann's zeta function is a cone-shaped coil along log x, and adding 1,000 of those coils bends a straight line into the prime staircase, step for step (Section 5). Euler's product is literally a mult-add of one number per prime, so the cube you have been building is the exact bookkeeping of the sieve.
+The shape has two faces that mirror each other. Seen from below, each prime is a coil of period p along the number line, and primes appear where no coil touches down. Seen from above, each zero of Riemann's zeta function is a cone-shaped coil along log x, and adding 1,000 of those coils bends a straight line into the prime staircase, step for step (Section 5). Euler's product is literally a mult-add of one number per prime, so the operation's cube is the exact bookkeeping of the sieve.
 
 What this does not give is a shortcut to the next prime. The best local guess ("the next open spot on the wheel") is right about a third of the time at 50 million, and certainty needs the whole sieve. Everything below is checked numerically; every geometric fact here is known, and the honest ratings are in Section 8.
 
@@ -18,7 +18,7 @@ Picture each prime as a frog that hops along the number line with stride p, star
 
 One more detail is geometric and exact: a new prime p first matters at p × p. Every smaller multiple of p already has a smaller factor, so some earlier frog got there first. That is why checking primes up to √x is enough.
 
-The same picture as waves: give each prime the wave |sin(πx/p)|, which is zero exactly on its multiples. Multiply the waves together. The product is zero on every composite, and the whole numbers where it stays above zero are the primes. This product of sines is an exact prime detector (for numbers below the square of the next prime). It is your "vacuum" idea made literal: the primes are where the product of waves has not been pulled to zero.
+The same picture as waves: give each prime the wave |sin(πx/p)|, which is zero exactly on its multiples. Multiply the waves together. The product is zero on every composite, and the whole numbers where it stays above zero are the primes. This product of sines is an exact prime detector (for numbers below the square of the next prime). It is the "vacuum" idea made literal: the primes are where the product of waves has not been pulled to zero.
 
 The third face is a helix. Wrap each prime's wave into a coil around the number line, one full turn every p steps, touching bottom on its multiples. The primes are the whole numbers where no coil is at the bottom. That is the geometric version of "x is prime when x is not 0 on any prime's clock".
 
@@ -51,7 +51,7 @@ This exact bookkeeping is known: Fred Holt and Helgi Rudd model the gap populati
 
 ## 3. Euler's product is a mult-add
 
-Euler's product over primes is your operation, word for word. Recall a ⊕ b = a + b + ab = (1 + a)(1 + b) − 1. Any product of (1 + something) terms, minus 1, is a mult-add of the somethings. So:
+Euler's product over primes is the operation, word for word. Recall a ⊕ b = a + b + ab = (1 + a)(1 + b) − 1. Any product of (1 + something) terms, minus 1, is a mult-add of the somethings. So:
 
 ```latex
 \zeta(s) - 1 \;=\; \bigoplus_{p} \frac{1}{p^{s}-1}
@@ -61,14 +61,14 @@ Euler's product over primes is your operation, word for word. Recall a ⊕ b = a
 
 I checked both numerically by mult-adding prime by prime up to 200,000: at s = 2 the left one gives 0.644933 against ζ(2) − 1 = 0.644934, and the right one gives −0.392073 against 1/ζ(2) − 1 = −0.392073.
 
-Now expand the mult-add of three numbers the way you did for the cube: a ⊕ b ⊕ c = (a + b + c) + (ab + ac + bc) + abc. With one number per prime, each corner of the cube is a combination of primes, which is a squarefree number:
+Now expand the mult-add of three numbers the way it was done for the cube: a ⊕ b ⊕ c = (a + b + c) + (ab + ac + bc) + abc. With one number per prime, each corner of the cube is a combination of primes, which is a squarefree number:
 
 - Layer 0: 1
 - Layer 1: 2, 3, 5
 - Layer 2: 6, 10, 15
 - Layer 3: 30
 
-That is the Pascal layering 1, 3, 3, 1 you found, now with every corner a whole number. Four primes give the 4-cube with layers 1, 4, 6, 4, 1 and corners 1 up to 210. The full ζ(s) is bigger than the cube: each prime can appear to any power, so its corners spread out to a whole grid of prime powers (2ᵃ × 3ᵇ × …). The reciprocal 1/ζ(s) is the surprise: it lives only on the unit cube, because each factor (1 − p⁻ˢ) has just two terms.
+That is the Pascal layering 1, 3, 3, 1 again, now with every corner a whole number. Four primes give the 4-cube with layers 1, 4, 6, 4, 1 and corners 1 up to 210. The full ζ(s) is bigger than the cube: each prime can appear to any power, so its corners spread out to a whole grid of prime powers (2ᵃ × 3ᵇ × …). The reciprocal 1/ζ(s) is the surprise: it lives only on the unit cube, because each factor (1 − p⁻ˢ) has just two terms.
 
 *Figure 5 below: the cube, the 4-cube in layers, and the grid with the unit cube boxed.*
 
@@ -89,7 +89,7 @@ For x = 1000 the cube has 11 dimensions (primes 2 to 31) and 2,048 corners. Summ
 Two honest lessons come out of the cube:
 
 - **The rounding matters.** Replace each ⌊x/d⌋ with the smooth x/d and the cube collapses to x × ∏(1 − 1/p). That estimate drifts above the truth: +5.7% at 100 million, creeping toward a permanent 12% overcount (Mertens' factor 2e^−γ ≈ 1.1229). The small leftovers at each corner add up to real information that no smooth corner weight can hold.
-- **The parity wall.** Sieve methods only ever see the corners through their signs, which is to say through the parity of the layer. Selberg (1949) showed this is a real limit: a sieve alone cannot tell numbers with an odd count of prime factors from those with an even count. In your picture, the sieve sees which half of the cube a number sits in, never which corner. This is the main reason the twin prime conjecture is still open.
+- **The parity wall.** Sieve methods only ever see the corners through their signs, which is to say through the parity of the layer. Selberg (1949) showed this is a real limit: a sieve alone cannot tell numbers with an odd count of prime factors from those with an even count. In the cube picture, the sieve sees which half of the cube a number sits in, never which corner. This is the main reason the twin prime conjecture is still open.
 
 *Figure 6 below: the layer-by-layer count, and the smooth cube drifting off.*
 
@@ -97,7 +97,7 @@ Two honest lessons come out of the cube:
 
 ## 5. The music: the primes built from spirals
 
-This is the clearest picture of the shape you were after. Take the zeros of the zeta function, ρ = ½ + iγ, with γ = 14.13, 21.02, 25.01, … (I computed the first 1,000). Each zero gives one pure wave, cos(γ · log x). Add 1,000 of them. Nothing about primes goes in, yet the sum spikes at every prime and every prime power, and nowhere else (Figure 7, top).
+This is the clearest picture of the shape this page looks for. Take the zeros of the zeta function, ρ = ½ + iγ, with γ = 14.13, 21.02, 25.01, … (I computed the first 1,000). Each zero gives one pure wave, cos(γ · log x). Add 1,000 of them. Nothing about primes goes in, yet the sum spikes at every prime and every prime power, and nowhere else (Figure 7, top).
 
 Riemann's explicit formula makes it exact. Start with the straight line x and subtract one term per zero:
 
@@ -107,7 +107,7 @@ Riemann's explicit formula makes it exact. Start with the straight line x and su
 
 Here ψ(x) is the prime staircase: it climbs by log p at each prime power p, p², p³, …. With 10 zeros the line only wobbles. With 100 it has kinks where the primes are. With 1,000 it lies on the staircase step for step up to 60 (Figure 7, bottom). At x = 31.5 the 1,000-zero formula gives 31.93 against the true 31.91.
 
-Each zero's term is a helix, the same object you reached through i. In the coordinate t = log x, the term x^ρ/ρ = e^(t/2) · e^(iγt)/ρ is a coil that turns at rate γ and widens like √x: a conical helix. So the picture has two families of helices that mirror each other:
+Each zero's term is a helix, the same object reached through i. In the coordinate t = log x, the term x^ρ/ρ = e^(t/2) · e^(iγt)/ρ is a coil that turns at rate γ and widens like √x: a conical helix. So the picture has two families of helices that mirror each other:
 
 |  | Sieve side | Zero side |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ This duality is the deepest known shape behind the primes. It is a Fourier trans
 
 The crudest model of the primes is a coin flip: call each number near x prime with probability 1/log x (Cramér 1936). It gets the overall count right and predicts the average gap of about log x. It also predicts record gaps of about (log p)², and the real record gaps hug that line: the biggest gap below 100 million is 220, after 47,326,693, against (log p)² ≈ 312.
 
-The coin flip is blind to the wheel, and that is where it fails. It says twin primes (n, n + 2) should be about as rare as two independent flips. The wheel disagrees prime by prime: mod 2, two odd numbers are always both odd, which doubles the chance; mod 3, only 1 of 3 slots lets both survive instead of the naive 4 of 9, and so on. Multiply each prime's vote and you get Hardy and Littlewood's correction (1923), a product over primes, which in your notation is a mult-add of one local correction per prime:
+The coin flip is blind to the wheel, and that is where it fails. It says twin primes (n, n + 2) should be about as rare as two independent flips. The wheel disagrees prime by prime: mod 2, two odd numbers are always both odd, which doubles the chance; mod 3, only 1 of 3 slots lets both survive instead of the naive 4 of 9, and so on. Multiply each prime's vote and you get Hardy and Littlewood's correction (1923), a product over primes, which in this project's notation is a mult-add of one local correction per prime:
 
 ```latex
 C_2 \;=\; \prod_{p \ge 3} \frac{p(p-2)}{(p-1)^2} \;=\; 1 + \bigoplus_{p\ge 3}\left(\frac{p(p-2)}{(p-1)^2} - 1\right) \;\approx\; 0.66016
@@ -153,7 +153,7 @@ The wheel's product lands within 0.7% on every row; the coin flip misses by 30% 
 
 ## 7. Testing the gut feeling
 
-Your feeling had two parts: that there is an underlying shape to how primes are born, and that this approach might predict them. The first part holds up. The second does not, as far as anyone knows, and the tests show why.
+The starting intuition had two parts: that there is an underlying shape to how primes are born, and that this approach might predict them. The first part holds up. The second does not, as far as anyone knows, and the tests show why.
 
 **Exact formulas exist, and none is a shortcut.** The product of sines in Section 1 is an exact test, but computing it is the sieve. Willans (1964) wrote a closed formula for the n-th prime using Wilson's theorem; it sums about 2ⁿ terms. Mills (1947) proved a constant A ≈ 1.3064 exists so that ⌊A^(3ⁿ)⌋ is always prime, but finding A's digits needs the primes first.
 
@@ -188,15 +188,15 @@ Every piece of mathematics here is known. What is new here is the single lens th
 | Primes as the gaps where products never land | Known: Sieve of Eratosthenes | Solid, and the right intuition |
 | Product of sine waves as a prime detector | Known (a standard exercise; equivalent to the sieve) | Pretty, no new power |
 | Wheel spiral and how one prime reshapes the gap pattern | Known: Holt and Rudd's sieve dynamics; jumping champions (Odlyzko, Rubinstein, Wolf 1999; Goldston and Ledoan 2011) | Best "birth" picture; strong for the doc's visuals |
-| ζ(s) − 1 and 1/ζ(s) − 1 as mult-adds over primes | Known: Euler's product, rewritten in your notation | Exact; a good bridge into your algebra |
+| ζ(s) − 1 and 1/ζ(s) − 1 as mult-adds over primes | Known: Euler's product, rewritten in this project's notation | Exact; a good bridge into the operation's algebra |
 | Cube corners = squarefree numbers, sign = Möbius, sum = Legendre's count | Known: inclusion–exclusion, Legendre 1808 | Exact, and the cleanest mult-add fit |
 | Smooth cube overcounts by Mertens' 2e^−γ | Known: Mertens 1874; Granville 1995 on Cramér's model | Important lesson: corners alone don't hold the information |
 | Parity problem as "which half of the cube" | Known: Selberg 1949; my phrasing | Useful picture, not new math |
-| Zeros as conical helices; primes rebuilt from 1,000 waves | Known: Riemann 1859, von Mangoldt 1895 | The deepest shape on offer; ties to your helix idea |
+| Zeros as conical helices; primes rebuilt from 1,000 waves | Known: Riemann 1859, von Mangoldt 1895 | The deepest shape on offer; ties to the helix idea |
 | Twin and k-tuple densities as products over primes | Known: Hardy and Littlewood 1923 (conjectured, matches data to 0.7%) | Exact local shape, still unproved |
 | A predictive formula from mult-add | Not found; best guess right 33% of the time | Honest no |
 
-If you want a next step, the two most promising for your framework are drawing the zero-helices as one family of coils on a single cone (the Riemann Hypothesis as a geometric statement), and writing the cube with weighted corners (μ(d)/dˢ) alongside the soliton cube, so the two weighted cubes sit side by side in your notes. Neither is new mathematics; both are good pictures for the common framework you are after.
+The two most promising next steps for the framework are drawing the zero-helices as one family of coils on a single cone (the Riemann Hypothesis as a geometric statement), and writing the cube with weighted corners (μ(d)/dˢ) alongside the soliton cube, so the two weighted cubes sit side by side in the notes. Neither is new mathematics; both are good pictures for a common framework.
 
 ## Sources
 
