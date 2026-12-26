@@ -141,13 +141,85 @@ class ManyScripts(RunChecks):
         self.assertEqual(code, 0, said)
         self.assertIn("SKIP", said)
 
+    def quick_with_a_known_miss(self, *lines, then=""):
+        """Run the quick script, whose check K1a is on the list of known misses, printing these lines."""
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        self.write("topics/1__counting/checks_quick.py", printing(*lines, then=then))
+        return self.run_tool("run_checks.py", "--research")
+
+    def test_a_recorded_miss_is_not_a_failure_while_it_still_misses(self):
+        for miss in ("K1a: FAIL", "[FAIL] K1a", "FAIL K1a the fit is off"):
+            with self.subTest(miss):
+                code, said = self.quick_with_a_known_miss(miss, "K1b: PASS")
+                self.assertEqual(code, 0, said)
+                self.assertIn("MISS (recorded", said)
+
+    def test_a_recorded_miss_that_no_longer_misses_fails(self):
+        code, said = self.quick_with_a_known_miss("K1a: PASS", "K1b: PASS")
+        self.assertEqual(code, 1, said)
+        self.assertIn("K1a no longer misses", said)
+
+    def test_a_recorded_miss_has_one_verdict_and_it_is_its_own(self):
+        for lines in (("done",), ("K1ab: FAIL",), ("FAIL K1ab",), ("FAIL K1a.2",), ("K1a: FAIL", "K1a: FAIL"), ("K1a: FAIL", "K1a: PASS")):
+            with self.subTest(lines):
+                code, said = self.quick_with_a_known_miss(*lines)
+                self.assertEqual(code, 1, said)
+                self.assertIn("which expects one FAIL line", said)
+
+    def test_a_script_that_dies_is_reported_as_that_and_not_as_a_miss_that_is_gone(self):
+        code, said = self.quick_with_a_known_miss(then="raise SystemExit(2)\n")
+        self.assertEqual(code, 1, said)
+        self.assertIn("exit code 2", said)
+        self.assertNotIn("K1a", said)
+
+    def test_a_miss_recorded_for_one_script_is_not_forgiven_in_another(self):
+        self.write("topics/1__counting/checks_twin.py", printing("K1a: FAIL"))
+        code, said = self.quick_with_a_known_miss("K1a: FAIL")
+        self.assertEqual(code, 1, said)
+        self.assertIn("1 of 2 check scripts pass", said)
+
+    def test_a_recorded_miss_is_known_in_a_script_that_runs_alone_too(self):
+        self.write("tools/checks_run_alone.txt", "topics/1__counting/checks_quick.py\n")
+        code, said = self.quick_with_a_known_miss("K1a: FAIL")
+        self.assertEqual(code, 0, said)
+
+    def test_a_line_of_the_list_that_can_not_be_read_stops_the_run(self):
+        for line, why in (("topics/1__counting/checks_gone.py K1a", "does not exist"),
+                          ("topics/1__counting/checks_quick.py", "without saying which check"),
+                          ("topics/1__counting/checks_old.py K1a", "which no run includes"),
+                          ("tools/run_checks.py K1a", "which no run includes")):
+            with self.subTest(line):
+                self.write("tools/checks_known_misses.txt", line + "\n")
+                code, said = self.run_tool("run_checks.py", "--research")
+                self.assertEqual(code, 1, said)
+                self.assertIn(why, said)
+
+    def test_a_recorded_miss_forgives_no_other_check(self):
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        self.write("topics/1__counting/checks_quick_output.txt", "K1a: FAIL\nK1b: PASS\n1/2 passed\n")
+        for second in ("K1b: FAIL", "done"):
+            with self.subTest(second):
+                self.write("topics/1__counting/checks_quick.py", printing("K1a: FAIL", second, "0/2 passed"))
+                self.assertEqual(self.run_tool("run_checks.py", "--research")[0], 1)
+
+    def test_a_recorded_miss_forgives_no_other_check_when_nothing_is_saved(self):
+        self.write("tools/checks_known_misses.txt", "topics/1__counting/checks_quick.py K1a  the fit is off\n")
+        self.write("topics/1__counting/checks_quick.py", printing("K1a: FAIL", "K1b: FAIL"))
+        code, said = self.run_tool("run_checks.py", "--research")
+        self.assertEqual(code, 1, said)
+        self.assertIn("1 failing line(s), first: K1b", said)
+
     def test_a_check_line_known_to_be_stale_is_the_only_one_forgiven(self):
         self.write("tools/checks_known_stale.txt", "topics/1__counting/checks_quick.py V7\n")
         self.write("topics/1__counting/checks_quick_output.txt", "PASS V6\nPASS V7\n")
-        self.write("topics/1__counting/checks_quick.py", printing("PASS V6", "FAIL V7"))
-        code, said = self.run_tool("run_checks.py", "--research")
-        self.assertEqual(code, 0, said)
-        self.assertIn("STALE", said)
+        for stale in ("FAIL V7", "V7: FAIL", "[FAIL] V7"):
+            with self.subTest(stale):
+                self.write("topics/1__counting/checks_quick.py", printing("PASS V6", stale))
+                code, said = self.run_tool("run_checks.py", "--research")
+                self.assertEqual(code, 0, said)
+                self.assertIn("STALE", said)
+        self.write("topics/1__counting/checks_quick.py", printing("PASS V6", "FAIL V7.1"))
+        self.assertEqual(self.run_tool("run_checks.py", "--research")[0], 1)
         self.write("topics/1__counting/checks_quick.py", printing("PASS V6", "FAIL V7", "FAIL V8"))
         self.assertEqual(self.run_tool("run_checks.py", "--research")[0], 1)
 

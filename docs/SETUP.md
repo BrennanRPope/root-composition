@@ -90,7 +90,8 @@ Before the research run, build the one data file that is too large to commit, `d
 
 `--list` prints which scripts a run would check without running them, and `--jobs N` sets how many run at once.
 [CI-COVERAGE.md](CI-COVERAGE.md) has the details, including the one-time runs that record a miss
-(`tools/checks_retired.txt`), which run only when named by path.
+(`tools/checks_retired.txt`), which run only when named by path, and the
+single checks that record one (`tools/checks_known_misses.txt`), whose scripts keep running.
 
 ## 3. The Lean library
 

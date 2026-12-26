@@ -15,7 +15,7 @@ PASS C14 topological word: first inner merger is Lehmer's pair (fused at gap 0.0
 PASS C15 Lehmer window ODE: D from the window's zeros within 0.5% of D from Xi; its zero time equals round 3's merger to 1e-6   [0.0014177 vs 0.0014206]
 PASS C16 hypernatural log: height-s Laguerre is s f'^2 - f f'', the height drops out at an extremum, and degree-n Laguerre holds on random real-rooted polynomials (n = 3, 5, 8)
 PASS C17 critical height h* = Xi Xi''/Xi'^2 stays below 3/4 on 0 < gamma < 5355 (max 0.705, below the first zero); zeros-based h* matches Xi itself to 2%   [max 0.7048, N_eff 3.39]
-PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra) and follows the label rule (DRAFT, or listed as a finished exploration)
+PASS P1 README names the theory (Root Composition Theory, built on Fused Hyperoperation Algebra)
 PASS P2 every picture the README shows exists, and every picture made is shown   [9 pictures]
 PASS P3 no overclaim phrases in the README
 PASS P4 wording rule: "backward heat flow" and "rewind" used; no "downward"/"going down" for the flow
