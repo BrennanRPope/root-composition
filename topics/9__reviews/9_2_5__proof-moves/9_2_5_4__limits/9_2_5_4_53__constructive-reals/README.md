@@ -45,9 +45,9 @@ among them, works over numbers without carrying equality proofs by hand.
 | `+`, `-`, `*` on constructive reals | sums, negatives and products of classes | the congruences `add_congr`, `neg_congr`, `mul_congr` of page 9.2.5.4.3 |
 | `add_comm`, `add_assoc`, `add_zero`, `mul_comm`, `mul_assoc`, `mul_one`, `left_distrib`, `zero_mul`, `neg_add_cancel` | the ring laws with `=` | each is the bracket law of page 9.2.5.4.3 glued, or `bracket_ring` |
 | `instance : Lean.Grind.CommRing (BracketConstructiveReal α)` | constructive reals are a commutative ring in core Lean's sense | — |
-| `ComplexNumber α` | `Cx (BracketConstructiveReal α)`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
+| `BracketConstructiveComplex α` | `ComplexNumber (BracketConstructiveReal α)`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
 | `Coe Bracket BracketConstructiveReal` | a bracket read as its constructive real, `(x : BracketConstructiveReal Rat)` | — |
-| usage example | i · i = −1 for them, as a setting of page 7.2.2's `I_mul_I` | — |
+| usage example | i · i = −1 for them, as a setting of page 7.2.2's `ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall` | — |
 
 ## Cleanups made on the way
 

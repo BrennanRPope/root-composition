@@ -7,6 +7,12 @@
 Finding: in the complex plane z ∘₁ w is a turn and stretch about the wall −1 by 1 + w; the wall is the branch point of
 log(1 + z), the fixed point of every landscape Möbius flow, and the place a product's pieces land at its zeros.
 
+**The library's one complex number.** [Lean_7_2_2__ComplexNumber.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_7_2_2__ComplexNumber.lean)
+is one complex number for every page that needs one: its two parts over any commutative ring, the usual operations, the
+conjugate, the squared norm, and the proof that complex numbers form a commutative ring. The operation on the complex plane is in
+[Lean_7_2_2__ComplexAnalysis.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean). A page that needs a complex number uses this one
+instead of writing its own.
+
 ## Files
 - index.html: the page (self-contained; phase picture embedded as a data: JPEG; all other figures drawn as SVG by script).
 - checks.py -> checks_output.txt: 50 of 50 checks pass (numpy, sympy, mpmath). results.json: the ripple coefficient a1,

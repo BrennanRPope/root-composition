@@ -279,3 +279,35 @@ math	LeeYang.ringT_det	LeeYang.determinant_ringT	Dec 26, 2026	and determinant z�
 physics	MolecularBiology.tr_swap	MolecularBiology.trace_swap	Dec 26, 2026	swapping the two states keeps the trace
 physics	MolecularBiology.zb_tr	MolecularBiology.trace_zb	Dec 26, 2026	the helix–coil matrix has trace s + 1
 physics	MolecularBiology.zb_det	MolecularBiology.determinant_zb	Dec 26, 2026	and determinant s·(1 − σ)
+math	ComplexAnalysis.Cx	CircleOp.ComplexNumber	Dec 26, 2026	a complex number, by its two parts
+math	ComplexAnalysis.Cx.mk	CircleOp.ComplexNumber.mk	Dec 26, 2026	built from the two parts
+math	ComplexAnalysis.Cx.re	CircleOp.ComplexNumber.re	Dec 26, 2026	the real part
+math	ComplexAnalysis.Cx.im	CircleOp.ComplexNumber.im	Dec 26, 2026	the imaginary part
+math	ComplexAnalysis.Cx.ext'	CircleOp.ComplexNumber.ext	Dec 26, 2026	equal parts make equal numbers
+math	ComplexAnalysis.Cx.one	CircleOp.ComplexNumber.one	Dec 26, 2026	the number 1
+math	ComplexAnalysis.Cx.zero	CircleOp.ComplexNumber.zero	Dec 26, 2026	the number 0
+math	ComplexAnalysis.Cx.wall	CircleOp.ComplexNumber.wall	Dec 26, 2026	the number −1, the wall of dial 1
+math	ComplexAnalysis.Cx.I	CircleOp.ComplexNumber.imaginaryUnit	Dec 26, 2026	i, the quarter turn
+math	ComplexAnalysis.Cx.add	CircleOp.ComplexNumber.add	Dec 26, 2026	the sum
+math	ComplexAnalysis.Cx.sub	CircleOp.ComplexNumber.sub	Dec 26, 2026	the difference
+math	ComplexAnalysis.Cx.mul	CircleOp.ComplexNumber.mul	Dec 26, 2026	the product
+math	ComplexAnalysis.Cx.normSq	CircleOp.ComplexNumber.squaredNorm	Dec 26, 2026	|z|² = re² + im²
+math	ComplexAnalysis.Cx.npow	CircleOp.ComplexNumber.pow	Dec 26, 2026	whole powers
+math	ComplexAnalysis.Cx.conj	CircleOp.ComplexNumber.conjugate	Dec 26, 2026	the mirror across the real line
+math	ComplexAnalysis.Cx.ofReal	CircleOp.ComplexNumber.ofReal	Dec 26, 2026	a real number as a complex one
+math	ComplexAnalysis.Cx.commRing	CircleOp.ComplexNumber.instCommutativeRing	Dec 26, 2026	complex numbers form a commutative ring
+math	ComplexAnalysis.Cx.add_re'	CircleOp.ComplexNumber.re_add	Dec 26, 2026	the real part of a sum
+math	ComplexAnalysis.Cx.add_im'	CircleOp.ComplexNumber.im_add	Dec 26, 2026	the imaginary part of a sum
+math	ComplexAnalysis.Cx.mul_re'	CircleOp.ComplexNumber.re_mul	Dec 26, 2026	the real part of a product
+math	ComplexAnalysis.Cx.mul_im'	CircleOp.ComplexNumber.im_mul	Dec 26, 2026	the imaginary part of a product
+math	ComplexAnalysis.Cx.mul_conj	CircleOp.ComplexNumber.mul_conjugate_eq_ofReal_squaredNorm	Dec 26, 2026	z·z̄ = |z|²
+math	ComplexAnalysis.Cx.conj_conj	CircleOp.ComplexNumber.conjugate_conjugate	Dec 26, 2026	mirroring twice gives the number back
+math	ComplexAnalysis.Cx.conj_mul	CircleOp.ComplexNumber.conjugate_mul	Dec 26, 2026	the mirror of a product
+math	ComplexAnalysis.Cx.conj_add	CircleOp.ComplexNumber.conjugate_add	Dec 26, 2026	the mirror of a sum
+math	ComplexAnalysis.Cx.I_mul_I_eq_neg_one	CircleOp.ComplexNumber.imaginaryUnit_mul_self_eq_neg_one	Dec 26, 2026	i·i = −1
+math	ComplexAnalysis.Cx.eq_ofReal_add_I_mul	CircleOp.ComplexNumber.eq_ofReal_add_imaginaryUnit_mul	Dec 26, 2026	z = re + i·im
+math	ComplexAnalysis.I_mul_I	CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall	Dec 26, 2026	i·i = −1, with the wall written out
+math	ComplexAnalysis.normSq_mul	CircleOp.ComplexNumber.squaredNorm_mul	Dec 26, 2026	|z·w|² = |z|²·|w|²
+math	Moves.Limits.BracketConstructiveReals.ComplexNumber	Moves.Limits.BracketConstructiveReals.BracketConstructiveComplex	Dec 26, 2026	complex numbers whose parts are constructive reals
+math	ChebyshevCircle.normSq_nonneg	ChebyshevCircle.squaredNorm_nonneg	Dec 26, 2026	|z|² is not negative
+math	Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one	Moves.Limits.ComplexFromConstructiveReals.mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one	Dec 26, 2026	z times (s·z̄) is 1 when |z|²·s is 1

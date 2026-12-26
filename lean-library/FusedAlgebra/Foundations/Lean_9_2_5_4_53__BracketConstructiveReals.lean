@@ -9,7 +9,7 @@
   bracket. Sums, negatives and products of brackets respect equality, so they pass to the classes,
   and every identity of fractions that holds bracket by bracket becomes a plain equation `=` between
   constructive reals. With the ring laws in hand, constructive reals are a commutative ring in core Lean's own
-  sense (`Lean.Grind.CommRing`), so the shared complex record `ComplexAnalysis.Cx` (page 7.2.2) works
+  sense (`Lean.Grind.CommRing`), so the shared complex record `ComplexNumber` (page 7.2.2) works
   over them unchanged and `grind` reasons about them like any ring: complex numbers whose parts are
   numbers, with i² = −1.
 
@@ -23,7 +23,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
-import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace Moves.Limits.BracketConstructiveReals
 
@@ -211,17 +211,17 @@ end BracketConstructiveReal
 
 /-! ## Complex numbers whose parts are numbers -/
 
-open ComplexAnalysis
+open CircleOp (ComplexNumber)
 
 variable (α) in
 /-- **Complex numbers over constructive reals**: the shared complex record, parts constructive reals. -/
-abbrev ComplexNumber : Type := Cx (BracketConstructiveReal α)
+abbrev BracketConstructiveComplex : Type := ComplexNumber (BracketConstructiveReal α)
 
 end Generic
 
-open ComplexAnalysis in
+open CircleOp (ComplexNumber) in
 /-- Usage: i² = −1 for complex numbers whose parts are numbers on our own fractions (page 9.2.5.7), as a setting of
-    page 7.2.2's `I_mul_I`; page 9.2.5.4.54 builds on this. -/
-example : Cx.mul (Cx.I : ComplexNumber Fraction) Cx.I = Cx.wall := I_mul_I
+    page 7.2.2's `ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall`; page 9.2.5.4.54 builds on this. -/
+example : ComplexNumber.mul (ComplexNumber.imaginaryUnit : BracketConstructiveComplex Fraction) ComplexNumber.imaginaryUnit = ComplexNumber.wall := ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall
 
 end Moves.Limits.BracketConstructiveReals

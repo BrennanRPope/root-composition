@@ -23,12 +23,13 @@
   The integer version (q = −1 + i lifts to i) is `q_lifts_to_i` on page 3.1.5 (EIPi). Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi
-import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace Moves.Limits.QuarterTurn
 
 open Moves.Limits Moves.Limits.Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
-open Moves.Limits.Trig ComplexAnalysis
+open Moves.Limits.Trig
+open CircleOp (ComplexNumber)
 
 section Generic
 open Lean.Grind
@@ -50,9 +51,9 @@ theorem no_fraction_halves_the_half_turn (q : α) : q + q + q * q ≠ -2 := by
 /-! ## 2. Points of the plane and the quarter turn -/
 
 /-- A pair of fractions (x, y): a point of the plane, read x + y·i once i is found. It is the shared
-    complex record of page 7.2.2 with fraction parts (in any ordered field), so sums and products are `Cx.add` and
-    `Cx.mul`. -/
-abbrev Pt (α : Type) : Type := Cx α
+    complex record of page 7.2.2 with fraction parts (in any ordered field), so sums and products are `ComplexNumber.add` and
+    `ComplexNumber.mul`. -/
+abbrev Pt (α : Type) : Type := ComplexNumber α
 
 namespace Pt
 
@@ -70,7 +71,7 @@ theorem quarter_turn_twice (u : Pt α) : turn (turn u) = neg u := rfl
 
 /-- Four quarter turns come back. -/
 theorem quarter_turn_four (u : Pt α) : turn (turn (turn (turn u))) = u :=
-  Cx.ext' (OrderedFieldFacts.neg_neg u.re) (OrderedFieldFacts.neg_neg u.im)
+  ComplexNumber.ext (OrderedFieldFacts.neg_neg u.re) (OrderedFieldFacts.neg_neg u.im)
 
 /-- The quarter turn keeps length: (−y)² + x² = x² + y². -/
 theorem quarter_turn_keeps_length (u : Pt α) :
@@ -86,26 +87,26 @@ theorem quarter_turn_steps_the_patterns (n : Nat) :
 
 /-! ## 3. i, and multiplying pairs -/
 
-/-! **i** = (0, 1) is `Cx.I` of page 7.2.2, the quarter turn's image of 1. Multiplying pairs is `Cx.mul`:
+/-! **i** = (0, 1) is `ComplexNumber.imaginaryUnit` of page 7.2.2, the quarter turn's image of 1. Multiplying pairs is `ComplexNumber.mul`:
     (a, b)(c, d) = (ac − bd, ad + bc), the one rule that is the fraction product on the line and makes
     multiplying by i the quarter turn. -/
 
-theorem i_equal_turn_of_one : (Cx.I : Pt α) = turn (ofRat (1 : α)) :=
-  Cx.ext' (show (0 : α) = -0 by constructive_ring) rfl
+theorem i_equal_turn_of_one : (ComplexNumber.imaginaryUnit : Pt α) = turn (ofRat (1 : α)) :=
+  ComplexNumber.ext (show (0 : α) = -0 by constructive_ring) rfl
 
-theorem mul_i_equal_quarter_turn (u : Pt α) : Cx.mul Cx.I u = turn u := by
-  apply Cx.ext' <;> simp only [Cx.mul, Cx.I, turn] <;> constructive_ring
+theorem mul_i_equal_quarter_turn (u : Pt α) : ComplexNumber.mul ComplexNumber.imaginaryUnit u = turn u := by
+  apply ComplexNumber.ext <;> simp only [ComplexNumber.mul, ComplexNumber.imaginaryUnit, turn] <;> constructive_ring
 
-theorem mul_on_the_line (a c : α) : Cx.mul (ofRat a) (ofRat c) = ofRat (a * c) := by
-  apply Cx.ext' <;> simp only [Cx.mul, ofRat] <;> constructive_ring
+theorem mul_on_the_line (a c : α) : ComplexNumber.mul (ofRat a) (ofRat c) = ofRat (a * c) := by
+  apply ComplexNumber.ext <;> simp only [ComplexNumber.mul, ofRat] <;> constructive_ring
 
 /-- **i · i = −1.** -/
-theorem i_squared_equal_neg_one : Cx.mul Cx.I Cx.I = ofRat (-1 : α) := I_mul_I
+theorem i_squared_equal_neg_one : ComplexNumber.mul ComplexNumber.imaginaryUnit ComplexNumber.imaginaryUnit = ofRat (-1 : α) := ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall
 
 /-- iⁿ. -/
 def ipow : Nat → Pt α
   | 0 => ofRat (1 : α)
-  | n + 1 => Cx.mul Cx.I (ipow n)
+  | n + 1 => ComplexNumber.mul ComplexNumber.imaginaryUnit (ipow n)
 
 /-- **iⁿ = (cos's n-th sign, sin's n-th sign)**: the patterns 1, 0, −1, 0 and 0, 1, 0, −1 are the two parts of
     the powers of i. -/
@@ -124,12 +125,12 @@ def expITerm (t : α) (n : Nat) : Pt α := Pt.scale (expTerm t n) (Pt.ipow n)
 /-- The sum of the first N terms of exp's series at i·t. -/
 def expISum (t : α) : Nat → Pt α
   | 0 => Pt.ofRat (0 : α)
-  | N + 1 => Cx.add (expISum t N) (expITerm t N)
+  | N + 1 => ComplexNumber.add (expISum t N) (expITerm t N)
 
 /-- Term by term, exp at i·t is cos t's term plus i times sin t's term. -/
 theorem expITerm_parts (t : α) (n : Nat) : expITerm t n = ⟨cp t n, sp t n⟩ := by
   simp only [expITerm, cp, sp]; rw [Pt.i_pow_equal_signs]
-  apply Cx.ext' <;> simp only [Pt.scale] <;> constructive_ring
+  apply ComplexNumber.ext <;> simp only [Pt.scale] <;> constructive_ring
 
 /-- The sums split the same way. -/
 theorem expISum_parts (t : α) : ∀ N, expISum t N = ⟨rsum (cp t) N, rsum (sp t) N⟩

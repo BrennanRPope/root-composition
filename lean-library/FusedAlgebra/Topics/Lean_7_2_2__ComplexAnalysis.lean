@@ -24,103 +24,79 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace ComplexAnalysis
 open CircleOp
+open ComplexNumber
 
 open scoped CircleOp
 
 set_option linter.unusedSectionVars false
 
-/-! ## 0. Complex numbers as records -/
-
-structure Cx (R : Type) where
-  re : R
-  im : R
-deriving DecidableEq
-
-theorem Cx.ext' {R : Type} {x y : Cx R} (h1 : x.re = y.re) (h2 : x.im = y.im) : x = y := by
-  cases x; cases y; dsimp only at h1 h2; subst h1; subst h2; rfl
+/-! ## 0. The operation on complex numbers -/
 
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
 namespace Cx
-def one : Cx R := ⟨1, 0⟩
-def zero : Cx R := ⟨0, 0⟩
-def wall : Cx R := ⟨-1, 0⟩
-def I : Cx R := ⟨0, 1⟩
-def add (z w : Cx R) : Cx R := ⟨z.re + w.re, z.im + w.im⟩
-def sub (z w : Cx R) : Cx R := ⟨z.re - w.re, z.im - w.im⟩
-def mul (z w : Cx R) : Cx R := ⟨z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re⟩
-/-- Squared length |z|². -/
-def normSq (z : Cx R) : R := z.re * z.re + z.im * z.im
 /-- The complex circle operation z ◯ w = z + w + zw. -/
-def ma (z w : Cx R) : Cx R := add (add z w) (mul z w)
+def ma (z w : ComplexNumber R) : ComplexNumber R := add (add z w) (mul z w)
 /-- n copies of z under the complex circle operation. -/
-def mpowC (z : Cx R) : Nat → Cx R
+def mpowC (z : ComplexNumber R) : Nat → ComplexNumber R
   | 0 => zero
   | n + 1 => ma (mpowC z n) z
 end Cx
 
 open Cx
 
-/-- i · i = −1: the shared complex record over any commutative ring (the quarter turn twice is the
-    half turn, the wall). -/
-theorem I_mul_I : mul (I : Cx R) I = wall := by
-  apply Cx.ext' <;> simp only [mul, I, wall] <;> constructive_ring
-
 /-! ## 1. A spin and a stretch about the wall -/
 
 /-- The lift on the complex plane. -/
-theorem ma_lift (z w : Cx R) : add one (ma z w) = mul (add one z) (add one w) := by
-  apply Cx.ext' <;> simp only [ma, add, mul, one] <;> constructive_ring
+theorem ma_lift (z w : ComplexNumber R) : add one (ma z w) = mul (add one z) (add one w) := by
+  apply ComplexNumber.ext <;> simp only [ma, add, mul, one] <;> constructive_ring
 
-theorem ma_comm (z w : Cx R) : ma z w = ma w z := by
-  apply Cx.ext' <;> simp only [ma, add, mul] <;> constructive_ring
+theorem ma_comm (z w : ComplexNumber R) : ma z w = ma w z := by
+  apply ComplexNumber.ext <;> simp only [ma, add, mul] <;> constructive_ring
 
-theorem ma_assoc (z w u : Cx R) : ma (ma z w) u = ma z (ma w u) := by
-  apply Cx.ext' <;> simp only [ma, add, mul] <;> constructive_ring
+theorem ma_assoc (z w u : ComplexNumber R) : ma (ma z w) u = ma z (ma w u) := by
+  apply ComplexNumber.ext <;> simp only [ma, add, mul] <;> constructive_ring
 
-theorem ma_zero (z : Cx R) : ma z zero = z := by
-  apply Cx.ext' <;> simp only [ma, add, mul, zero] <;> constructive_ring
+theorem ma_zero (z : ComplexNumber R) : ma z zero = z := by
+  apply ComplexNumber.ext <;> simp only [ma, add, mul, zero] <;> constructive_ring
 
 /-- The wall −1 absorbs: it is the fixed point of every map z ↦ z ◯ w. -/
-theorem wall_fixed (w : Cx R) : ma wall w = wall := by
-  apply Cx.ext' <;> simp only [ma, add, mul, wall] <;> constructive_ring
+theorem wall_fixed (w : ComplexNumber R) : ma wall w = wall := by
+  apply ComplexNumber.ext <;> simp only [ma, add, mul, wall] <;> constructive_ring
 
 /-- Seen from the wall, z ↦ z ◯ w is multiplication by 1 + w: a spin and a stretch. -/
-theorem spin_about_wall (z w : Cx R) :
+theorem spin_about_wall (z w : ComplexNumber R) :
     sub (ma z w) wall = mul (add one w) (sub z wall) := by
-  apply Cx.ext' <;> simp only [ma, add, sub, mul, one, wall] <;> constructive_ring
+  apply ComplexNumber.ext <;> simp only [ma, add, sub, mul, one, wall] <;> constructive_ring
 
 /-- The step from z to z ◯ w is the vector w turned and stretched by 1 + z
     (so triangle (−1, 0, w) and triangle (−1, z, z ◯ w) are similar). -/
-theorem step_is_turned_w (z w : Cx R) : sub (ma z w) z = mul (add one z) w := by
-  apply Cx.ext' <;> simp only [ma, add, sub, mul, one] <;> constructive_ring
-
-/-- Lengths multiply (Brahmagupta–Fibonacci two-square identity). -/
-theorem normSq_mul (z w : Cx R) : normSq (mul z w) = normSq z * normSq w := by
-  simp only [normSq, mul]; constructive_ring
+theorem step_is_turned_w (z w : ComplexNumber R) : sub (ma z w) z = mul (add one z) w := by
+  apply ComplexNumber.ext <;> simp only [ma, add, sub, mul, one] <;> constructive_ring
 
 /-- Squared distances from the wall multiply under the circle operation. -/
-theorem wall_distance_mul (z w : Cx R) :
-    normSq (add one (ma z w)) = normSq (add one z) * normSq (add one w) := by
-  rw [ma_lift, normSq_mul]
+theorem wall_distance_mul (z w : ComplexNumber R) :
+    squaredNorm (add one (ma z w)) = squaredNorm (add one z) * squaredNorm (add one w) := by
+  rw [ma_lift, squaredNorm_mul]
 
 /-- The circle |1 + z| = 1 (centre the wall, through 0) is closed under the circle operation. -/
-theorem circle_closed (z w : Cx R) (hz : normSq (add one z) = 1) (hw : normSq (add one w) = 1) :
-    normSq (add one (ma z w)) = 1 := by
+theorem circle_closed (z w : ComplexNumber R) (hz : squaredNorm (add one z) = 1) (hw : squaredNorm (add one w) = 1) :
+    squaredNorm (add one (ma z w)) = 1 := by
   rw [wall_distance_mul, hz, hw]; constructive_ring
 
 /-- The same circle as an equation: 2x + x² + y² = 0, the k = 1 rotation condition of
     the linear-algebra page. -/
-theorem circle_equation (z : Cx R) :
-    normSq (add one z) - 1 = 2 * z.re + (z.re * z.re + z.im * z.im) := by
-  simp only [normSq, add, one]; constructive_ring
+theorem circle_equation (z : ComplexNumber R) :
+    squaredNorm (add one z) - 1 = 2 * z.re + (z.re * z.re + z.im * z.im) := by
+  simp only [squaredNorm, add, one]; constructive_ring
 
 /-! ## 2. Affine maps that fix the wall -/
 
@@ -142,22 +118,22 @@ theorem mroot_of_unity (ζ : R) (n : Nat) (h : ζ ^ n = 1) : mpow (ζ - 1) n = 0
   rw [e, h]; constructive_ring
 
 /-- n = 4: i − 1 combined by the circle operation four times is 0 (any commutative ring). -/
-theorem gauss_root_four : mpowC (⟨-1, 1⟩ : Cx R) 4 = zero := by
-  apply Cx.ext' <;> simp only [mpowC, ma, add, mul, zero] <;> constructive_ring
+theorem gauss_root_four : mpowC (⟨-1, 1⟩ : ComplexNumber R) 4 = zero := by
+  apply ComplexNumber.ext <;> simp only [mpowC, ma, add, mul, zero] <;> constructive_ring
 
 /-- …but not before: twice gives −2, three times gives −1 − i (on the integers). -/
 theorem gauss_root_steps :
-    mpowC (⟨-1, 1⟩ : Cx Int) 2 = ⟨-2, 0⟩ ∧ mpowC (⟨-1, 1⟩ : Cx Int) 3 = ⟨-1, -1⟩ := by
+    mpowC (⟨-1, 1⟩ : ComplexNumber Int) 2 = ⟨-2, 0⟩ ∧ mpowC (⟨-1, 1⟩ : ComplexNumber Int) 3 = ⟨-1, -1⟩ := by
   decide
 
 /-- The four roots of the square combine by the circle operation to −2 (even n). -/
 theorem gauss_roots_total :
-    ma (ma (ma (zero : Cx Int) ⟨-1, 1⟩) ⟨-2, 0⟩) ⟨-1, -1⟩ = ⟨-2, 0⟩ := by decide
+    ma (ma (ma (zero : ComplexNumber Int) ⟨-1, 1⟩) ⟨-2, 0⟩) ⟨-1, -1⟩ = ⟨-2, 0⟩ := by decide
 
 /-- All four lie on the circle |1 + z| = 1. -/
 theorem gauss_roots_on_circle :
-    normSq (add one (⟨-1, 1⟩ : Cx Int)) = 1 ∧ normSq (add one (⟨-2, 0⟩ : Cx Int)) = 1 ∧
-    normSq (add one (⟨-1, -1⟩ : Cx Int)) = 1 ∧ normSq (add one (zero : Cx Int)) = 1 := by
+    squaredNorm (add one (⟨-1, 1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (add one (⟨-2, 0⟩ : ComplexNumber Int)) = 1 ∧
+    squaredNorm (add one (⟨-1, -1⟩ : ComplexNumber Int)) = 1 ∧ squaredNorm (add one (zero : ComplexNumber Int)) = 1 := by
   decide
 
 /-- Eisenstein numbers a + bω with ω² = −1 − ω. -/
@@ -251,117 +227,6 @@ theorem double_wall_adds (c a b : R) :
   intro N D; simp only [N, D]; constructive_ring
 
 end Ring
-/-! ## 4b. Complex numbers form a commutative ring
-
-The record's sums and products, with negation, numerals and powers, satisfy every ring law, so `Cx R` is a
-`Lean.Grind.CommRing` whenever `R` is: `z + w`, `z * w` and `constructive_ring` work on complex numbers as on any
-ring. Each law is the matching law of the parts, checked by `constructive_ring`; nothing reaches `Classical.choice`.
-Conjugation flips the imaginary part; a number times its conjugate is its squared size. -/
-
-section CxRing
-variable {R : Type} [Lean.Grind.CommRing R]
-open Lean.Grind
-attribute [local instance] Semiring.natCast Ring.intCast
-
-namespace Cx
-instance : Add (Cx R) := ⟨add⟩
-instance : Mul (Cx R) := ⟨mul⟩
-instance : Neg (Cx R) := ⟨fun z => ⟨-z.re, -z.im⟩⟩
-instance : Sub (Cx R) := ⟨sub⟩
-instance : NatCast (Cx R) := ⟨fun n => ⟨n, 0⟩⟩
-instance : IntCast (Cx R) := ⟨fun i => ⟨i, 0⟩⟩
-instance (n : Nat) : OfNat (Cx R) n := ⟨⟨OfNat.ofNat n, 0⟩⟩
-/-- Whole powers by repeated products. -/
-def npow (z : Cx R) : Nat → Cx R
-  | 0 => one
-  | n + 1 => mul (npow z n) z
-instance : HPow (Cx R) Nat (Cx R) := ⟨npow⟩
-instance : SMul Nat (Cx R) := ⟨fun n z => mul (n : Cx R) z⟩
-instance : SMul Int (Cx R) := ⟨fun i z => mul (i : Cx R) z⟩
-
-/-- The real part of a sum. -/
-theorem add_re' (z w : Cx R) : (z + w).re = z.re + w.re := rfl
-/-- The imaginary part of a sum. -/
-theorem add_im' (z w : Cx R) : (z + w).im = z.im + w.im := rfl
-/-- The real part of a product. -/
-theorem mul_re' (z w : Cx R) : (z * w).re = z.re * w.re - z.im * w.im := rfl
-/-- The imaginary part of a product. -/
-theorem mul_im' (z w : Cx R) : (z * w).im = z.re * w.im + z.im * w.re := rfl
-
-/-- **Complex numbers are a commutative ring** whenever their parts are: every law is the parts' law. -/
-instance commRing : CommRing (Cx R) where
-  add_zero z := Cx.ext' (by show z.re + 0 = z.re; constructive_ring) (by show z.im + 0 = z.im; constructive_ring)
-  add_comm z w := Cx.ext' (by show z.re + w.re = w.re + z.re; constructive_ring) (by show z.im + w.im = w.im + z.im; constructive_ring)
-  add_assoc z w u := Cx.ext' (by show z.re + w.re + u.re = z.re + (w.re + u.re); constructive_ring)
-    (by show z.im + w.im + u.im = z.im + (w.im + u.im); constructive_ring)
-  mul_assoc z w u := Cx.ext'
-    (by show (z.re * w.re - z.im * w.im) * u.re - (z.re * w.im + z.im * w.re) * u.im =
-          z.re * (w.re * u.re - w.im * u.im) - z.im * (w.re * u.im + w.im * u.re); constructive_ring)
-    (by show (z.re * w.re - z.im * w.im) * u.im + (z.re * w.im + z.im * w.re) * u.re =
-          z.re * (w.re * u.im + w.im * u.re) + z.im * (w.re * u.re - w.im * u.im); constructive_ring)
-  mul_one z := Cx.ext' (by show z.re * 1 - z.im * 0 = z.re; constructive_ring) (by show z.re * 0 + z.im * 1 = z.im; constructive_ring)
-  one_mul z := Cx.ext' (by show 1 * z.re - 0 * z.im = z.re; constructive_ring) (by show 1 * z.im + 0 * z.re = z.im; constructive_ring)
-  left_distrib z w u := Cx.ext'
-    (by show z.re * (w.re + u.re) - z.im * (w.im + u.im) = (z.re * w.re - z.im * w.im) + (z.re * u.re - z.im * u.im); constructive_ring)
-    (by show z.re * (w.im + u.im) + z.im * (w.re + u.re) = (z.re * w.im + z.im * w.re) + (z.re * u.im + z.im * u.re); constructive_ring)
-  right_distrib z w u := Cx.ext'
-    (by show (z.re + w.re) * u.re - (z.im + w.im) * u.im = (z.re * u.re - z.im * u.im) + (w.re * u.re - w.im * u.im); constructive_ring)
-    (by show (z.re + w.re) * u.im + (z.im + w.im) * u.re = (z.re * u.im + z.im * u.re) + (w.re * u.im + w.im * u.re); constructive_ring)
-  zero_mul z := Cx.ext' (by show 0 * z.re - 0 * z.im = 0; constructive_ring) (by show 0 * z.im + 0 * z.re = 0; constructive_ring)
-  mul_zero z := Cx.ext' (by show z.re * 0 - z.im * 0 = 0; constructive_ring) (by show z.re * 0 + z.im * 0 = 0; constructive_ring)
-  pow_zero _ := rfl
-  pow_succ _ _ := rfl
-  ofNat_succ n := Cx.ext' (Semiring.ofNat_succ n) (by show (0 : R) = 0 + 0; constructive_ring)
-  neg_add_cancel z := Cx.ext' (by show -z.re + z.re = 0; constructive_ring) (by show -z.im + z.im = 0; constructive_ring)
-  sub_eq_add_neg z w := Cx.ext' (by show z.re - w.re = z.re + -w.re; constructive_ring) (by show z.im - w.im = z.im + -w.im; constructive_ring)
-  neg_zsmul i z := Cx.ext'
-    (by show ((-i : Int) : R) * z.re - 0 * z.im = -((i : R) * z.re - 0 * z.im); rw [Ring.intCast_neg]; constructive_ring)
-    (by show ((-i : Int) : R) * z.im + 0 * z.re = -((i : R) * z.im + 0 * z.re); rw [Ring.intCast_neg]; constructive_ring)
-  zsmul_natCast_eq_nsmul n z := Cx.ext'
-    (by show ((n : Int) : R) * z.re - 0 * z.im = (n : R) * z.re - 0 * z.im; rw [Ring.intCast_natCast])
-    (by show ((n : Int) : R) * z.im + 0 * z.re = (n : R) * z.im + 0 * z.re; rw [Ring.intCast_natCast])
-  intCast_ofNat n := Cx.ext' (Ring.intCast_ofNat n) rfl
-  intCast_neg i := Cx.ext' (Ring.intCast_neg i) (by show (0 : R) = -0; constructive_ring)
-  mul_comm z w := Cx.ext' (by show z.re * w.re - z.im * w.im = w.re * z.re - w.im * z.im; constructive_ring)
-    (by show z.re * w.im + z.im * w.re = w.re * z.im + w.im * z.re; constructive_ring)
-  ofNat_eq_natCast n := Cx.ext' (Semiring.ofNat_eq_natCast n) rfl
-
-/-- **Complex conjugate**: the mirror across the real line, ⟨re, −im⟩.
-    Plain words: flip the picture top to bottom; the real line stays put.
-    Formal: conj ⟨a, b⟩ = ⟨a, −b⟩. Standard terms: complex conjugation (z̄, z*). -/
-def conj (z : Cx R) : Cx R := ⟨z.re, -z.im⟩
-
-/-- A real number as a complex number, ⟨r, 0⟩. -/
-def ofReal (r : R) : Cx R := ⟨r, 0⟩
-
-/-- A number times its mirror is its squared size, a real number: z·z̄ = |z|². -/
-theorem mul_conj (z : Cx R) : z * conj z = ofReal (normSq z) := Cx.ext'
-  (by show z.re * z.re - z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring)
-  (by show z.re * -z.im + z.im * z.re = 0; constructive_ring)
-
-/-- Mirroring twice gives the number back. -/
-theorem conj_conj (z : Cx R) : conj (conj z) = z := Cx.ext' rfl (by show -(-z.im) = z.im; constructive_ring)
-
-/-- The mirror of a product is the product of the mirrors. -/
-theorem conj_mul (z w : Cx R) : conj (z * w) = conj z * conj w := Cx.ext'
-  (by show z.re * w.re - z.im * w.im = z.re * w.re - -z.im * -w.im; constructive_ring)
-  (by show -(z.re * w.im + z.im * w.re) = z.re * -w.im + -z.im * w.re; constructive_ring)
-
-/-- The mirror of a sum is the sum of the mirrors. -/
-theorem conj_add (z w : Cx R) : conj (z + w) = conj z + conj w := Cx.ext' rfl
-  (by show -(z.im + w.im) = -z.im + -w.im; constructive_ring)
-
-/-- The quarter turn squares to −1 in the ring's own notation: i·i = −1. -/
-theorem I_mul_I_eq_neg_one : (I : Cx R) * I = -1 := Cx.ext'
-  (by show (0 : R) * 0 - 1 * 1 = -1; constructive_ring) (by show (0 : R) * 1 + 1 * 0 = -0; constructive_ring)
-
-/-- Every complex number is its real part plus i times its imaginary part: z = re + i·im. -/
-theorem eq_ofReal_add_I_mul (z : Cx R) : z = ofReal z.re + I * ofReal z.im := Cx.ext'
-  (by show z.re = z.re + (0 * z.im - 1 * 0); constructive_ring)
-  (by show z.im = 0 + (0 * 0 + 1 * z.im); constructive_ring)
-end Cx
-end CxRing
-
 /-! ## 5. Products: wall hits and the size bound -/
 
 section Products
