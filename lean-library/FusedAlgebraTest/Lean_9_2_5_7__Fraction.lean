@@ -24,6 +24,8 @@ private def topAndBottom (p : FractionPair) : Int × Int := (p.num, p.den)
 -- Upside down, with the sign kept on top. The edge: 0/5 goes to 0/1.
 #guard topAndBottom (pair 2 3).inv = (3, 2)
 #guard topAndBottom (pair (-2) 3).inv = (-3, 2)
+#guard topAndBottom (pair 1 3).inv = (3, 1)
+#guard topAndBottom (pair (-1) 3).inv = (-3, 1)
 #guard topAndBottom (pair 0 5).inv = (0, 1)
 #guard topAndBottom (FractionPair.ofInt (-7)) = (-7, 1)
 
@@ -67,11 +69,18 @@ private def topAndBottom (p : FractionPair) : Int × Int := (p.num, p.den)
 
 -- Order, across the signs too. A fraction is at or below itself, and not below itself, however it is written.
 #guard (1 : Fraction) / 3 < 1 / 2
+#guard (2 : Fraction) / 3 < 3 / 4
 #guard (-1 : Fraction) / 2 < -1 / 3
 #guard (-1 : Fraction) / 2 < 1 / 3
+#guard ¬ (3 : Fraction) / 4 < 2 / 3
+#guard ¬ (1 : Fraction) / 3 < -1 / 2
 #guard ¬ (1 : Fraction) / 2 < 2 / 4
+#guard (1 : Fraction) / 3 ≤ 1 / 2
+#guard (-1 : Fraction) / 2 ≤ -1 / 3
 #guard (1 : Fraction) / 2 ≤ 2 / 4
 #guard ¬ (1 : Fraction) / 2 ≤ 1 / 3
+#guard ¬ (3 : Fraction) / 4 ≤ 2 / 3
+#guard ¬ (1 : Fraction) / 3 ≤ -1 / 2
 
 /-! ## Powers and multiples -/
 
