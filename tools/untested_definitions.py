@@ -7,8 +7,8 @@
 
 It reads what Lean itself recorded when it compiled the library and the tests, so nothing here names a definition and a
 rename costs nothing. The foundation pages are the ones on the tree's trunk (codes that start with 0) that other files build
-on, so not those under Topics/. A definition counts as tested when a file in lean-library/FusedAlgebraTest/ uses it; whether the values are good ones is for the review. It is
-a report, not a gate: a gap doesn't fail.
+on, so not those under Topics/. A definition counts as tested when a file in lean-library/FusedAlgebraTest/ uses it; whether
+the values are good ones is for the review. It is a report, not a gate: a gap doesn't fail.
 """
 import collections
 import glob
@@ -21,7 +21,18 @@ import lean_packages
 
 LIBRARY = lean_packages.folder("math")
 LISTER = os.path.join(LIBRARY, "tools", "list_definitions.lean")
-COMPILED_TESTS = os.path.join(LIBRARY, "build", "FusedAlgebraTest", "*.ilean")
+INDEX_VERSION = 6  # the layout of Lean's index files that used_by_tests reads
+
+
+def compiled_tests(library):
+    """The index file of each test file. Goes by the test files, since the build folder keeps the index of a deleted one."""
+    sources = glob.glob(os.path.join(library, "FusedAlgebraTest", "*.lean"))
+    names = sorted(os.path.splitext(os.path.basename(path))[0] for path in sources)
+    files = [os.path.join(library, "build", "FusedAlgebraTest", name + ".ilean") for name in names]
+    missing = [name for name, path in zip(names, files) if not os.path.exists(path)]
+    if missing or not files:
+        sys.exit(f"Not compiled yet: {', '.join(missing) or 'any test'}. Run `lake test` in lean-library first.")
+    return files
 
 
 def used_by_tests(ilean_files):
@@ -29,7 +40,11 @@ def used_by_tests(ilean_files):
     used = set()
     for path in ilean_files:
         with open(path, encoding="utf-8") as h:
-            entries = json.load(h)["references"]  # a name, then the places it stands, over and over
+            index = json.load(h)
+            if index.get("version") != INDEX_VERSION:
+                sys.exit(f"{path} has layout {index.get('version')} and this tool reads layout {INDEX_VERSION}. Lean has"
+                         " changed its index files: bring used_by_tests and its test up to date.")
+            entries = index["references"]  # a name, then the places it stands, over and over
             for reference, places in zip(entries[::2], entries[1::2]):
                 if reference[0] == 0 and places["usages"]:  # 0: a named declaration, 1: a local variable
                     used.add(reference[-1])
@@ -58,10 +73,7 @@ def definitions():
 
 
 def main():
-    tests = glob.glob(COMPILED_TESTS)
-    used = used_by_tests(tests)
-    if not used:
-        sys.exit("No compiled tests found. Run `lake test` in lean-library first.")
+    used = used_by_tests(compiled_tests(LIBRARY))
     files = split_by_file(definitions(), used)
     foundation = {m: f for m, f in files.items() if is_foundation(m)}
     print("Definitions on the foundation pages with no unit test:")

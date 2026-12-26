@@ -11,9 +11,11 @@ private def parts (f : Aff Int) : Int × Int := (f.slope, f.b)
 -- The line y = 2x + 3 at 5 is 13.
 #guard Aff.apply (⟨2, 3⟩ : Aff Int) 5 = 13
 
--- 3 on dial 2 is the line with slope 1 + 2·3 = 7 and intercept 3. On dial 0 the slope is 1. At the wall it is 0: a flat line.
+-- 3 on dial 2 is the line with slope 1 + 2·3 = 7 and intercept 3. On dial 0 the slope is 1. On dial −1 it is
+-- 1 − 3 = −2, so the line falls. At the wall it is 0: a flat line.
 #guard parts (lawMap 2 3) = (7, 3)
 #guard parts (lawMap 0 3) = (1, 3)
+#guard parts (lawMap (-1) 3) = (-2, 3)
 #guard parts (lawMap 1 (-1)) = (0, -1)
 
 -- `comp f g` does g first. Take f: y = 2x + 3 and g: y = 5x + 7. Doing g first gives 10x + 17, doing f first gives 10x + 22.

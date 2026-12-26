@@ -115,3 +115,6 @@ example : (3 : Int) * circK 6 1 2 = circK 2 (3 * 1) (3 * 2) := circK_rescale 6 2
 #guard circInv (0 : Fraction) = 0
 #guard msub (19 : Fraction) 0 = 19
 #guard msub (0 : Fraction) 4 = -4 / 5
+-- At the wall, −1, there is no way back. Both divide by 1 + (−1) = 0 there, and a fraction divided by 0 is 0 by convention.
+#guard circInv (-1 : Fraction) = 0
+#guard msub (19 : Fraction) (-1) = 0
