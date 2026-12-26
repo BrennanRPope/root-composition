@@ -1187,7 +1187,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 **Complex numbers don't read like an axiom (05:48): "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place of that axiom the 2 things we found that would make it fall right out."**
 - *Context:* the derivation (4.4.29.32) had just shown that axioms 1 to 3 pick complex values once two readings are granted. *(guess)* A statement about which numbers to use felt like a conclusion, while the two readings say how cells turn and combine, which is the kind of thing an axiom says.
-- *Tried:* "values are complex" left the axioms; the two readings went in as axioms 6 and 7, now core results 2.11 and 2.13 to 2.15; complex values became a core result checked numerically (C82).
+- *Tried:* "values are complex" left the axioms; the two readings went in as axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15; complex values became a core result checked numerically (C82).
 - *Came out:* **adopted, both flagged.** The axioms now say how cells act, and the number system follows.
 - *Known:* the readings are standard in reconstructions of quantum theory (composition by tensor product; Hardy 2001; Masanes and Müller 2011); putting them in place of a number-system axiom here is ours.
 
@@ -1196,7 +1196,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   dimensions as a bare count written into axiom 2. *(guess)* He saw that the complex numbers already sat under two
   results (the 1 + 3 of one complex dial, C47, and quantum's k = i), so one assumption could stand in for both.
 - *Tried:* swapped in for the bare count, on his "Make the swap" (05:24): axiom 2 now says "a clock and rulers", and
-  axiom 6, now core result 2.11, says values are complex. From it, 2×2 Hermitian values give spacetime's (1, 3) form with the
+  axiom 6 said at the time that values are complex (since derived, C82). From it, 2×2 Hermitian values give spacetime's (1, 3) form with the
   operation's wall as the light cone (0.4.4), and quantum's amplitudes come along.
 - *Came out:* **adopted, flagged.** One patch now pays for two results, which is his test for a patch worth keeping.
   At 05:25 he asked to derive it; that work is next.
