@@ -218,3 +218,64 @@ physics	Checkerboard.circ_three	Checkerboard.circK_circK_eq_add	Dec 26, 2026	a c
 physics	AppendOnly.det_stepMat	AppendOnly.determinant_stepMat	Dec 26, 2026	one step has determinant μ
 physics	AppendOnly.det_steps	AppendOnly.determinant_steps	Dec 26, 2026	n steps have determinant μ^n
 physics	QuantumAction.M2.ext'_iff	CircleOp.TwoByTwoMatrix.ext_iff	Dec 26, 2026	two matrices are equal exactly when their entries are
+physics	Relativity.B2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	Relativity.B2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	Relativity.B2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	Relativity.B2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	SimpleLaws.Ray	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+physics	SimpleLaws.Ray.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+physics	SimpleLaws.Ray.A	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.B	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.C	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.D	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+physics	SimpleLaws.Ray.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+physics	CircleOp.ReflectionPositivity.add4	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry (it took its matrices as four numbers in brackets)
+physics	CircleOp.ReflectionPositivity.smul4	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number (it took its matrices as four numbers in brackets)
+physics	CircleOp.ReflectionPositivity.mul4	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product (it took its matrices as four numbers in brackets)
+physics	OwnZeroTick.turnMul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product (it took its matrices as four numbers in brackets)
+physics	Checkerboard.circK_circK_eq_add	Checkerboard.circK_circK_eq_add_add_smul_add_smul	Dec 26, 2026	the same chain of three, its right side spelled further
+math	CircFound.Independence.Mat	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	CircFound.Independence.Mat.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	CircFound.Independence.Mat.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircFound.Independence.Mat.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircFound.Independence.Mat.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircFound.Independence.Mat.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	CircFound.Independence.Mat.add	CircleOp.TwoByTwoMatrix.add	Dec 26, 2026	the sum, entry by entry
+math	CircFound.Independence.Mat.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	CircFound.Independence.Mat.neg	CircleOp.TwoByTwoMatrix.neg	Dec 26, 2026	the negative, entry by entry
+math	CircFound.Independence.Mat.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	CircleOp.IntMatrix2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix (it was four numbers in brackets)
+math	CircleOp.matrixCirc	CircleOp.TwoByTwoMatrix.circ	Dec 26, 2026	A ∘ B = A + B + A·B, for matrices
+math	CircleOp.matrixCirc_assoc	CircleOp.TwoByTwoMatrix.circ_assoc	Dec 26, 2026	the operation on matrices can be grouped either way
+math	CircleOp.zero_matrixCirc	CircleOp.TwoByTwoMatrix.zero_circ	Dec 26, 2026	the matrix of 0s changes nothing
+math	LeeYang.Mat2	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	LeeYang.Mat2.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	LeeYang.Mat2.a	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	LeeYang.Mat2.b	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	LeeYang.Mat2.c	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	LeeYang.Mat2.d	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	LeeYang.Mat2.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	LeeYang.Mat2.one	CircleOp.TwoByTwoMatrix.one	Dec 26, 2026	the identity matrix
+math	LeeYang.Mat2.mul	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product
+math	LeeYang.Mat2.smul	CircleOp.TwoByTwoMatrix.smul	Dec 26, 2026	every entry times a number
+math	LeeYang.Mat2.tr	CircleOp.TwoByTwoMatrix.trace	Dec 26, 2026	the sum of the diagonal
+math	LeeYang.Mat2.det	CircleOp.TwoByTwoMatrix.determinant	Dec 26, 2026	ad − bc
+math	LeeYang.Mat2.pow	CircleOp.TwoByTwoMatrix.pow	Dec 26, 2026	the n-th power
+math	ComplexAnalysis.Mob	CircleOp.TwoByTwoMatrix	Dec 26, 2026	the 2×2 matrix
+math	ComplexAnalysis.Mob.mk	CircleOp.TwoByTwoMatrix.mk	Dec 26, 2026	the matrix from its four entries
+math	ComplexAnalysis.Mob.α	CircleOp.TwoByTwoMatrix.topLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	ComplexAnalysis.Mob.β	CircleOp.TwoByTwoMatrix.topRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	ComplexAnalysis.Mob.γ	CircleOp.TwoByTwoMatrix.bottomLeft	Dec 26, 2026	an entry of the 2×2 matrix
+math	ComplexAnalysis.Mob.δ	CircleOp.TwoByTwoMatrix.bottomRight	Dec 26, 2026	an entry of the 2×2 matrix
+math	ComplexAnalysis.Mob.ext'	CircleOp.TwoByTwoMatrix.ext	Dec 26, 2026	two matrices with the same entries are equal
+math	ComplexAnalysis.Mob.comp	CircleOp.TwoByTwoMatrix.mul	Dec 26, 2026	the matrix product: one Möbius map after another
+physics	AlgebraicJoint.smul_mul_smul	CircleOp.TwoByTwoMatrix.smul_mul_smul	Dec 26, 2026	(s·X)(t·Y) = (s·t)·(X·Y)
+physics	ReadingsFromCore.commutator_trace_zero	CircleOp.TwoByTwoMatrix.trace_mul_sub_mul_eq_zero	Dec 26, 2026	a commutator has trace 0
+math	LeeYang.ringT_tr	LeeYang.trace_ringT	Dec 26, 2026	the ring transfer matrix has trace 1 + k·z
+math	LeeYang.ringT_det	LeeYang.determinant_ringT	Dec 26, 2026	and determinant z·(k − 1)
+physics	MolecularBiology.tr_swap	MolecularBiology.trace_swap	Dec 26, 2026	swapping the two states keeps the trace
+physics	MolecularBiology.zb_tr	MolecularBiology.trace_zb	Dec 26, 2026	the helix–coil matrix has trace s + 1
+physics	MolecularBiology.zb_det	MolecularBiology.determinant_zb	Dec 26, 2026	and determinant s·(1 − σ)

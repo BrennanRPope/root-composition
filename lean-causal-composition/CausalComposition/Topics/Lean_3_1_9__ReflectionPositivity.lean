@@ -23,6 +23,7 @@
   wAdd and wAdd_lift renamed to the library's CircleOp, circK and slope_of_circK_equal_product_of_slopes; no proof changed).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
@@ -210,43 +211,33 @@ theorem feynman_pairing_negative (ki c : Moves.Fraction) (hi : ki ≠ 0) (hc : c
 
 /-! ## 7. The Wick turn: one rotation for every energy -/
 
-/-- Real 2×2 form of the complex number z·h, entries (m11, m12, m21, m22). -/
-def realForm (z : Moves.Fraction × Moves.Fraction) (h : Moves.Fraction) : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction :=
-  (z.1 * h, -(z.2 * h), z.2 * h, z.1 * h)
-
-def add4 (a b : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction :=
-  (a.1 + b.1, a.2.1 + b.2.1, a.2.2.1 + b.2.2.1, a.2.2.2 + b.2.2.2)
-
-def smul4 (c : Moves.Fraction) (a : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction :=
-  (c * a.1, c * a.2.1, c * a.2.2.1, c * a.2.2.2)
-
-def mul4 (a b : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction × Moves.Fraction × Moves.Fraction :=
-  (a.1 * b.1 + a.2.1 * b.2.2.1, a.1 * b.2.1 + a.2.1 * b.2.2.2,
-   a.2.2.1 * b.1 + a.2.2.2 * b.2.2.1, a.2.2.1 * b.2.1 + a.2.2.2 * b.2.2.2)
+/-- The real 2×2 matrix of the complex number z·h, for z = z.1 + i·z.2. -/
+def realForm (z : Moves.Fraction × Moves.Fraction) (h : Moves.Fraction) : TwoByTwoMatrix Moves.Fraction :=
+  ⟨z.1 * h, -(z.2 * h), z.2 * h, z.1 * h⟩
 
 /-- (A4) after the turn: shifting the energy by c adds c times the same rotation, whatever h is. -/
 theorem wick_shift (z : Moves.Fraction × Moves.Fraction) (h c : Moves.Fraction) :
-    realForm z (h + c) = add4 (realForm z h) (smul4 c (realForm z 1)) := by
-  simp only [realForm, add4, smul4, Prod.mk.injEq]
+    realForm z (h + c) = TwoByTwoMatrix.add (realForm z h) (TwoByTwoMatrix.smul c (realForm z 1)) := by
+  simp only [realForm, TwoByTwoMatrix.add, TwoByTwoMatrix.smul, TwoByTwoMatrix.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- (A1) at z = −i: the generator is antisymmetric. -/
 theorem wick_antisymm (h : Moves.Fraction) :
-    (realForm (0, -1) h).1 = 0 ∧ (realForm (0, -1) h).2.2.2 = 0 ∧
-    (realForm (0, -1) h).2.1 = -(realForm (0, -1) h).2.2.1 := by
+    (realForm (0, -1) h).topLeft = 0 ∧ (realForm (0, -1) h).bottomRight = 0 ∧
+    (realForm (0, -1) h).topRight = -(realForm (0, -1) h).bottomLeft := by
   unfold realForm; constructive_arith
 
 /-- (A3) at z = −i: the generator squares to −h². -/
 theorem wick_square (h : Moves.Fraction) :
-    mul4 (realForm (0, -1) h) (realForm (0, -1) h) = (-(h * h), 0, 0, -(h * h)) := by
-  simp only [mul4, realForm, Prod.mk.injEq]
+    TwoByTwoMatrix.mul (realForm (0, -1) h) (realForm (0, -1) h) = ⟨-(h * h), 0, 0, -(h * h)⟩ := by
+  simp only [TwoByTwoMatrix.mul, realForm, TwoByTwoMatrix.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- The rotation an energy shift adds is the same J = realForm (0, −1) 1 for every h. -/
 theorem shift_rotation_shared (h₁ h₂ c : Moves.Fraction) :
-    add4 (realForm (0, -1) (h₁ + c)) (smul4 (-1) (realForm (0, -1) h₁)) =
-    add4 (realForm (0, -1) (h₂ + c)) (smul4 (-1) (realForm (0, -1) h₂)) := by
-  simp only [add4, smul4, realForm, Prod.mk.injEq]
+    TwoByTwoMatrix.add (realForm (0, -1) (h₁ + c)) (TwoByTwoMatrix.smul (-1) (realForm (0, -1) h₁)) =
+    TwoByTwoMatrix.add (realForm (0, -1) (h₂ + c)) (TwoByTwoMatrix.smul (-1) (realForm (0, -1) h₂)) := by
+  simp only [TwoByTwoMatrix.add, TwoByTwoMatrix.smul, realForm, TwoByTwoMatrix.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-! ## 8. The identity's side of the wall -/

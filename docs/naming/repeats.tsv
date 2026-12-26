@@ -1,1 +1,6 @@
 dropped	from	stays	in	date	what it says
+CircFound.Independence.Mat.ext'	lean-library/FusedAlgebra/Foundations/Lean_0_1_1__Independence.lean	CircleOp.TwoByTwoMatrix.ext	lean-library/FusedAlgebra/Foundations/Lean_7_1_2__TwoByTwoMatrix.lean	Dec 26, 2026	two matrices with the same four entries are equal
+LeeYang.Mat2.ext'	lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean	CircleOp.TwoByTwoMatrix.ext	lean-library/FusedAlgebra/Foundations/Lean_7_1_2__TwoByTwoMatrix.lean	Dec 26, 2026	two matrices with the same four entries are equal
+ComplexAnalysis.Mob.ext'	lean-library/FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean	CircleOp.TwoByTwoMatrix.ext	lean-library/FusedAlgebra/Foundations/Lean_7_1_2__TwoByTwoMatrix.lean	Dec 26, 2026	two matrices with the same four entries are equal
+CircleOp.matrixCirc_assoc	lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean	CircleOp.TwoByTwoMatrix.circ_assoc	lean-library/FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean	Dec 26, 2026	the operation on two-by-two matrices is associative
+CircleOp.zero_matrixCirc	lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean	CircleOp.TwoByTwoMatrix.zero_circ	lean-library/FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean	Dec 26, 2026	the zero matrix changes nothing: 0 ∘ x = x

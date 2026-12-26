@@ -3,7 +3,7 @@
   ================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/
-  README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
   Brennan, Dec 3, 2026: "Let's work on deriving 7 and 7", then "Yes, 6 and 7". Flagged axiom 6 says the turns at a
   cell are multiplications by its values; flagged axiom 7 says two cells combine as a product (the real tensor
@@ -48,7 +48,7 @@
        a shift never turns. `stretch_commutator_is_turn`: in the plane, two stretches (symmetric maps, along any axes)
        done in opposite orders differ by c·J, a multiple of the quarter turn J, and `J_sq`: J·J = −1.
        `circ_stretch_gap`: so the operation's order gap between two stretch-valued cells is k·c·J.
-       `commutator_trace_zero`, `no_scalar_commutator`: a commutator has trace 0, so it is never a nonzero multiple of
+       `TwoByTwoMatrix.trace_mul_sub_mul_eq_zero`, `no_scalar_commutator`: a commutator has trace 0, so it is never a nonzero multiple of
        1 (2 can be divided by): the textbook [x, p] = iħ·1 needs infinitely many dimensions. `commutes_with_J`: the
        maps that commute with J are exactly a + b·J, the complex numbers. `mirror_flips_turn`: a mirror (one frame
        flipped, axiom 2) turns J into −J, so the order gap's turning direction belongs to a frame, not to everyone.
@@ -57,7 +57,7 @@
   that records are linear in slopes (the reading axiom 7 leans on), and the general universal property of the tensor
   product beyond one complex value per cell (known algebra).
 -/
-import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
+import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ReadingsFromCore
@@ -308,17 +308,14 @@ theorem circ_stretch_gap (k a b d e f g : R) :
   simp only [sub, TwoByTwoMatrix.circK, add, mul, stretch, smul, mJ, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
-/-- 5h. Every commutator has trace 0. -/
-theorem commutator_trace_zero (A B : TwoByTwoMatrix R) :
-    (sub (mul A B) (mul B A)).topLeft + (sub (mul A B) (mul B A)).bottomRight = 0 := by
-  simp only [sub, mul]; constructive_arith
+-- 5h, every commutator has trace 0, is the shared matrix's `CircleOp.TwoByTwoMatrix.trace_mul_sub_mul_eq_zero`.
 
 /-- 5i. So a commutator is never a nonzero multiple of 1 when 2 can be divided by. -/
 theorem no_scalar_commutator (A B : TwoByTwoMatrix R) (c h : R) (h2 : 2 * h = 1)
     (hc : sub (mul A B) (mul B A) = smul c one) : c = 0 := by
-  have t := commutator_trace_zero A B
+  have t := TwoByTwoMatrix.trace_mul_sub_mul_eq_zero A B
   rw [hc] at t
-  simp only [smul, one] at t
+  simp only [TwoByTwoMatrix.trace, smul, one] at t
   have : c * 2 = 0 := by constructive_arith
   calc c = c * (2 * h) := by rw [h2]; constructive_arith
     _ = (c * 2) * h := by constructive_arith

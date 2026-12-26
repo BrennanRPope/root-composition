@@ -3,7 +3,7 @@
   ===================================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_26__writer-signatures/README.md and its
-  checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base only.
+  checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
 
   What is proved here (the page's S labels in brackets):
 
@@ -13,7 +13,8 @@
        the same. So on a causal set every birth order writes the same field for the scalar law:
        the order is gauge (Rideout and Sorkin's discrete general covariance, in the operation's terms).
     2. Where the writes don't commute, the order shows [S5]: for the matrix law
-       A ∘ B = A + B + A·B on 2×2 integer matrices, there are A and B with A ∘ B ≠ B ∘ A.
+       A ∘ B = A + B + A·B on 2×2 integer matrices, there are A and B with A ∘ B ≠ B ∘ A. Proved on page 7.1.2
+       (`CircleOp.TwoByTwoMatrix.circ_not_comm`, in Lean_7_1_2__LinearAlgebra) and cited here.
     3. The operation's only eraser is the wall [S4, S6]. If 1 + k·w = 0, composing with w sends every
        input to w (all records merge). If 1 + k·w has an inverse, composing with w is one-to-one
        (every record reads back). In a field these are the only two cases, so Landauer heat
@@ -29,7 +30,6 @@
       checks in checks.py and stay checked results.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves

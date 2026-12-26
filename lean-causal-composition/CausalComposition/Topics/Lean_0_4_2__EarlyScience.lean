@@ -11,6 +11,7 @@
   LIBRARY NOTE: copied from simple-laws/lean/EarlyScience.lean (Nov 25) as Topics/Lean_0_4_2__EarlyScience.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -87,28 +88,19 @@ theorem cooling (a : Int) (n : Nat) : wpow (-1) a n = 1 - (1 - a) ^ n := wpow_ne
 
 /-! ## Optics: lenses in contact add; lenses apart are the circle operation with k = −d -/
 
-/-- a 2×2 ray matrix [[A, B], [C, D]] -/
-structure Ray where
-  A : Int
-  B : Int
-  C : Int
-  D : Int
-
-def Ray.mul (M N : Ray) : Ray :=
-  ⟨M.A * N.A + M.B * N.C, M.A * N.B + M.B * N.D, M.C * N.A + M.D * N.C, M.C * N.B + M.D * N.D⟩
-
-/-- a thin lens of power P, and a gap of length d -/
-def lens (P : Int) : Ray := ⟨1, 0, -P, 1⟩
-def gap (d : Int) : Ray := ⟨1, d, 0, 1⟩
+/-- a thin lens of power P, and a gap of length d, as ray matrices: a ray's height and angle go in and come out, and
+the bottom left entry is minus the power -/
+def lens (P : Int) : TwoByTwoMatrix Int := ⟨1, 0, -P, 1⟩
+def gap (d : Int) : TwoByTwoMatrix Int := ⟨1, d, 0, 1⟩
 
 /-- two lenses in contact: powers add (the point (0, 0)) -/
-theorem lenses_in_contact (P1 P2 : Int) : ((lens P2).mul (lens P1)).C = -(P1 + P2) := by
-  simp only [Ray.mul, lens]; constructive_ring
+theorem lenses_in_contact (P1 P2 : Int) : ((lens P2).mul (lens P1)).bottomLeft = -(P1 + P2) := by
+  simp only [TwoByTwoMatrix.mul, lens]; constructive_ring
 
 /-- two lenses a distance d apart: total power P₁ + P₂ − d·P₁P₂, the circle operation at k = −d -/
 theorem lenses_apart (P1 d P2 : Int) :
-    ((lens P2).mul ((gap d).mul (lens P1))).C = -(circK (-d) P1 P2) := by
-  simp only [Ray.mul, lens, gap, circK]; constructive_ring
+    ((lens P2).mul ((gap d).mul (lens P1))).bottomLeft = -(circK (-d) P1 P2) := by
+  simp only [TwoByTwoMatrix.mul, lens, gap, circK]; constructive_ring
 
 /-- each lens's squeeze factor 1 − d·P (how much a parallel beam narrows over the gap) multiplies -/
 theorem squeeze_multiplies (P1 d P2 : Int) :
