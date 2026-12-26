@@ -12,7 +12,7 @@ mint_multAdd	ported	CircleOp.Calculus.mint_circ
 mpow_mul	dropped	CircleOp.mpow_mul	already in FusedAlgebra.Basic with the same statement
 rate_product	ported	CircleOp.Calculus.rate_product	the hypotheses F' = F * (1 + h * p), G' = G * (1 + h * q) are substituted into the statement
 rate_product_limit	dropped	CircleOp.circK_weight_zero	was a restatement of the Basic lemma
-ts_exp	dropped	CircleOp.one_add_mul_wpow	was a restatement of the Basic lemma
+ts_exp	dropped	CircleOp.slope_of_circK_power_equal_power_of_slope	was a restatement of the Basic lemma
 ts_exp_mul	ported	CircleOp.Calculus.ts_exp_mul	
 diff	mathlib	fwdDiff	diff f k is Δ_[1] f k
 step_iff	ported	CircleOp.Calculus.step_iff	

@@ -24,7 +24,7 @@ variable {R : Type} [CommRing R]
 theorem wayBack_iff_isUnit (k a : R) : (∃ b, CircleOp.circK k a b = 0) ↔ IsUnit (1 + k * a) := by
   constructor
   · rintro ⟨b, hb⟩
-    have h := CircleOp.circK_lift k a b
+    have h := CircleOp.slope_of_circK_equal_product_of_slopes k a b
     rw [hb, mul_zero, add_zero] at h
     exact IsUnit.of_mul_eq_one _ h.symm
   · intro hu

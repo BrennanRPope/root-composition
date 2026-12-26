@@ -39,7 +39,7 @@ fadd_lift	ported	AbstractAlgebra.one_add_fadd	renamed after its statement
 fadd_group	ported	AbstractAlgebra.Fused.instCommRing	the group laws of fadd are the additive group of the new commutative ring Fused R; Fused.val_add, Fused.val_zero, Fused.val_neg identify its addition, zero and negative with fadd, -1 and -a - 2
 multAdd_fadd_distrib	ported	AbstractAlgebra.circ_fadd	renamed; it is also left_distrib in the ring Fused R
 fused_zero_absorbs	dropped	CircleOp.circ_neg_one	already in FusedAlgebra.Basic; also mul_zero in the ring Fused R
-shift_ring_hom	ported	AbstractAlgebra.Fused.shiftRingEquiv	the four-part conjunction is now a RingEquiv Fused R ≃+* R; the parts are one_add_fadd, CircleOp.one_add_circ, Fused.val_zero, Fused.val_one
+shift_ring_hom	ported	AbstractAlgebra.Fused.shiftRingEquiv	the four-part conjunction is now a RingEquiv Fused R ≃+* R; the parts are one_add_fadd, CircleOp.slope_of_circ_equal_product_of_slopes, Fused.val_zero, Fused.val_one
 multAdd_not_distrib_add	ported	AbstractAlgebra.circ_not_distrib_add	
 mpow_multAdd	ported	AbstractAlgebra.mpow_circ	any non-unital commutative semiring; now mul_pow in PreQuasiregular R
 mpow_mul	dropped	CircleOp.mpow_mul	already in FusedAlgebra.Basic, with the two sides swapped

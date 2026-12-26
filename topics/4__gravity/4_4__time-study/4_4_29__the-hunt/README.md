@@ -562,7 +562,7 @@ The hunt, step by step, with each result and each miss as it came.
     gives 1 + 3. Kept gaps: two readings (turns are multiplications by values; cells combine as a product) and sync read
     as exact agreement (C82). The flag on axiom 6 was left for review.
 51. **Two axioms in place of one.** "Values are complex" does not read like an axiom, so it was replaced by the two
-    things that make it fall out. "Values are complex" leaves the axioms; axiom 6, now core result 2.11, is now "turns at a cell are
+    things that make it fall out. "Values are complex" leaves the axioms; axiom 6 became "turns at a cell are
     multiplications by its values" and axiom 7, now core results 2.13 to 2.15, "two cells combine as a product". Complex values (and the 1 + 3)
     are a core result checked numerically (C82). Next release minor, not cut.
 52. **A fresh start** ([4.4.29.33](4_4_29_33__critical-point/README.md)). The clock net built only from the current

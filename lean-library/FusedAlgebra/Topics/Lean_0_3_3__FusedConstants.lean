@@ -58,7 +58,7 @@ theorem H_pow (a b : Nat) : H 2 a b = a ^ b := rfl
 
 /-- The circle operation is the product of the two slopes, less one. Was: `mult_add`. -/
 theorem circ_eq_product_of_slopes_sub_one (a b : Int) : (1 + a) * (1 + b) - 1 = a + b + a * b := by
-  rw [← CircleOp.circ_lift, CircleOp.circ_def]; constructive_ring
+  rw [← CircleOp.slope_of_circ_equal_product_of_slopes, CircleOp.circ_def]; constructive_ring
 
 /-! ### Sliding by one keeps every kiss
 

@@ -49,30 +49,30 @@ theorem fexp_zero_left (b : Nat) : fexp 0 b = 0 := by unfold fexp; simp
 /-- The fused exponent carries the circle operation inside it. -/
 theorem fexp_carries_circ (a b : Nat) : fexp a b = circ a ((a + 1) ^ b - 1) := by
   apply lift_inj
-  rw [fexp_lift, circ_lift']
+  rw [fexp_lift, circ_add_one]
   have := pow_pos' a b
   rw [Nat.sub_add_cancel this, Nat.pow_succ, Nat.mul_comm]
 /-- Right distributivity over the circle operation:  fexp (a ◯ b) c = fexp a c ◯ fexp b c. -/
 theorem fexp_circ_right (a b c : Nat) : fexp (circ a b) c = circ (fexp a c) (fexp b c) := by
   apply lift_inj
-  rw [fexp_lift, circ_lift', circ_lift', fexp_lift, fexp_lift, Nat.mul_pow]
+  rw [fexp_lift, circ_add_one, circ_add_one, fexp_lift, fexp_lift, Nat.mul_pow]
 /-- Tower law:  fexp (fexp a b) c = fexp a (b ◯ c). -/
 theorem fexp_tower (a b c : Nat) : fexp (fexp a b) c = fexp a (circ b c) := by
   apply lift_inj
-  rw [fexp_lift, fexp_lift, fexp_lift, circ_lift', Nat.pow_mul]
+  rw [fexp_lift, fexp_lift, fexp_lift, circ_add_one, Nat.pow_mul]
 /-- Sum law:  fexp a (sadd b c) = fexp a b ◯ fexp a c, with sadd the rung-1 shifted add. -/
 theorem fexp_sadd (a b c : Nat) : fexp a (sadd b c) = circ (fexp a b) (fexp a c) := by
   apply lift_inj
-  rw [fexp_lift, circ_lift', fexp_lift, fexp_lift, sadd_lift, ← Nat.pow_add]
+  rw [fexp_lift, circ_add_one, fexp_lift, fexp_lift, sadd_lift, ← Nat.pow_add]
 theorem fexp_not_assoc : fexp (fexp 1 2) 1 ≠ fexp 1 (fexp 2 1) := by decide
 theorem fexp_not_comm : fexp 1 2 ≠ fexp 2 1 := by decide
 theorem fexp_example : fexp (fexp 1 2) 1 = 63 ∧ fexp 1 (fexp 2 1) = 511 := by decide
 
 /-! ### Each rung is the rung below, iterated -/
 theorem circ_iter (a b : Nat) : circ a (b + 1) = sadd a (circ a b) := by
-  apply lift_inj; rw [circ_lift', sadd_lift, circ_lift']; constructive_ring
+  apply lift_inj; rw [circ_add_one, sadd_lift, circ_add_one]; constructive_ring
 theorem fexp_iter (a b : Nat) : fexp a (b + 1) = circ a (fexp a b) := by
-  apply lift_inj; rw [fexp_lift, circ_lift', fexp_lift, Nat.pow_succ, Nat.mul_comm]
+  apply lift_inj; rw [fexp_lift, circ_add_one, fexp_lift, Nat.pow_succ, Nat.mul_comm]
 /-- Rung 4 is rung 3 iterated on the exponent side. -/
 theorem ftet_iter (a b : Nat) : ftet a (b + 1) = fexp a (ftet a b) := by
   apply lift_inj; rw [ftet_lift, fexp_lift, ftet_lift]; rfl

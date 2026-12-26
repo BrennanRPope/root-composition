@@ -98,7 +98,9 @@ within each group last. Changes to the axioms and core results have their own lo
   index gets a sentence of whole words; every other fact spells its statement; hypotheses get words, values keep letters
   with fixed roles; `circ` and `circK` are the only short names. It holds in all three packages, and old names are changed
   in small batches. Reason: consistency first, then code that can be maintained because its names explain themselves. The
-  rule and its check are on [NAMING-RULE.md](NAMING-RULE.md).
+  rule and its check are on [NAMING-RULE.md](NAMING-RULE.md). When the check gets stricter, a name main already has, and
+  that already breaks the stricter rule there, may go on a list of old names; a name the change brings in may not (also
+  Dec 25, 2026). Reason: the check has to be able to improve without every older name being changed the same day.
 - **Expression language and proof language** (Dec 21, 2026). Root Composition Language is the name of the whole. What
   hands back an object is its expression language, what hands back a proved fact is its proof language, and Lean is the
   host language. Defined once, on [page 9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md#the-three-names); other
@@ -170,6 +172,10 @@ within each group last. Changes to the axioms and core results have their own lo
 - **Checks: only framework checks run on every push** (Nov 29, 2026); research and slow checks run by hand
   ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before opening or updating a pull request (Dec 16, 2026;
   reworded Dec 25). Reason: it finds a forgotten generated file in seconds, and CI takes much longer to say the same.
+- **A recorded miss doesn't stop the checks beside it** (Dec 25, 2026). When one check records a miss and the others still
+  matter, the check is listed in [tools/checks_known_misses.txt](../tools/checks_known_misses.txt) and the script keeps running;
+  a script goes on the retired list only when it is a closed result as a whole. Reason: no run should show red on purpose, and
+  one known miss shouldn't cost the checks around it.
 - **Every change goes through a reviewed pull request** (Dec 25, 2026). CI and a review by Claude Fable both pass before
   the maintainer merges ([REVIEW.md](REVIEW.md)). Reason: work arrives from many places at once, and a second reader who
   hasn't seen the author's reasoning catches sentences that say more than their proof.

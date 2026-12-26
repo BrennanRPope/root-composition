@@ -14,7 +14,7 @@ am_hm	ported	FinanceCircle.inv_arith_mean_le_arith_mean_inv	restated with ⁻¹ 
 average_factors	ported	FinanceCircle.average_factors	restated with ⁻¹ in place of the reciprocal hypotheses
 mall	mathlib	CircleOp.foldCirc	was a copy of the library's list fold
 growth	mathlib	List.prod	(rs.map (1 + ·)).prod
-mall_growth	ported	FinanceCircle.foldCirc_eq_growth	renamed; one line from one_add_foldCirc
+mall_growth	ported	FinanceCircle.foldCirc_eq_growth	renamed; one line from slope_of_circ_aggregate_equal_product_of_slopes
 gsum_le	ported	FinanceCircle.gsum_le	any linearly ordered field
 gsum_pole	ported	FinanceCircle.gsum_pole	any linearly ordered field
 lowest_rate_wins	ported	FinanceCircle.lowest_rate_wins	any linearly ordered field

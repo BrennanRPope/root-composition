@@ -31,6 +31,7 @@ No name ends in a prime mark. If two facts would get the same name, say what set
 ## One name for one thing
 
 - **One word per meaning.** [retired.tsv](naming/retired.tsv) has the words that lost, and the word to use: 1 + k·a is the *slope*, not the lift or the stretch.
+- **Naming the operation.** In a listed move, `composition` is the operation on any dial. In a fact about one of its two functions, `circ` or `circK` says which. So the *composition power* of a move is the `circK_power` of a fact, and the two aggregates are `circ_aggregate` on dial 1 and `circK_aggregate` on any dial.
 - **One definition per thing.** Before adding a function or structure, look for it. Two types may each have a `size`; one matrix type should not be defined twice.
 - **One fact, one name, in every package.** The Mathlib edition uses the core library's name for the same fact, and Mathlib's own name for anything Mathlib already has.
 - **The words** are standard in mathematics, physics, computer science or engineering, in American spelling, and never a person's name.
@@ -42,11 +43,12 @@ No name ends in a prime mark. If two facts would get the same name, say what set
 - a word missing from [words.txt](naming/words.txt). Add it in the same pull request if it is a good one;
 - a part of a small fact that is neither a piece nor something its statement names. A piece may be added to [pieces.tsv](naming/pieces.tsv) only if Mathlib or core Lean already spells names with it;
 - `yield_`, `view_as_` or `is_` on something that is not a listed move;
-- a retired word, a prime mark, the wrong case, a hypothesis not named in words, or `k` used as a count.
+- a retired word, a prime mark, the wrong case, a hypothesis not named in words, or `k` used as a count;
+- one full name declared in two files of the same package.
 
-`python3 tools/names.py --why NAME` explains one name. Tests: [tools/tests/test_names.py](../tools/tests/test_names.py).
+`python3 tools/names.py --why NAME` explains one name. Tests: [test_names.py](../tools/tests/test_names.py), and [test_rename.py](../tools/tests/test_rename.py) for the renaming script.
 
-Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink: a finished name comes off with `python3 tools/names.py`, and on a pull request CI fails if a list has a line that main doesn't. A renamed name may keep a line for its `variables`, never for the name itself, so an old name can't be swapped for a new one that also breaks the rule.
+Names from before the rule are let through by a list in each package: [math](../lean-library/tools/old_names.txt), [physics](../lean-causal-composition/tools/old_names.txt), [Mathlib edition](../lean-library-mathlib/tools/old_names.txt). The lists only shrink: a finished name comes off with `python3 tools/names.py`, and on a pull request CI fails if a list has a line that main doesn't. A renamed name may keep a line for its `variables`, never for the name itself, so an old name can't be swapped for a new one that also breaks the rule. When a change makes the check itself stricter, a name that main already has, and that already breaks the stricter rule there, may go on a list; a name the change brings in may not.
 
 **Left to the reviewer:** whether the words are the best ones, whether a sentence says what the statement says, whether a name matches its neighbours, whether two names sit too close, whether a thing is defined twice, and whether it does one job.
 
@@ -55,6 +57,7 @@ Names from before the rule are let through by a list in each package: [math](../
 - the letters of values: `(val : Nat)` passes, so the roles under Variables are the reviewer's to check;
 - hypotheses declared by `variable`, after the colon (`: ∀ positive : 0 < x, …`) or in square brackets (`[h : Fact (0 < x)]`);
 - functions defined inside another one, by `where` or `let rec`;
+- a field whose type starts on the next line, and a declaration after an attribute with brackets two deep;
 - a hypothesis whose type has no relation sign and isn't a test defined in this repo or one of Lean's usual ones (`IsUnit x`, `Even n` are seen);
 - the case of a definition or a field that doesn't say what it hands back;
 - `k` used as a count when its type isn't `Nat` or `Fin`, or beside `circK k`;
@@ -63,12 +66,14 @@ Names from before the rule are let through by a list in each package: [math](../
 
 ## Renaming an old name
 
-1. Change the name everywhere it is used: the three packages, `topics/`, `tools/` and the pages. Change nothing else.
-2. Add a line to [renames.tsv](naming/renames.tsv), the one list of old and new names.
+1. **One job?** Say in one sentence what the function or structure does. If its honest name needs "and", or two verbs, it does two jobs. Don't hide that behind a vaguer name: leave the old name and raise how it could be split.
+2. `python3 tools/rename.py PACKAGE OLD NEW "what it is"` changes the name everywhere it is used, in the Lean files and the live pages, and adds a dated line to [renames.tsv](naming/renames.tsv), the one list of old and new names. It prints every file that still holds the old name and why, such as a file with its own fact of that name.
 3. In the two core packages, keep the old name working for now with a `deprecated_alias` line ([math](../lean-library/FusedAlgebra/Lean_9_4_1__Deprecated.lean); the physics package has its own). The Mathlib edition keeps no aliases.
-4. Run `python3 tools/names.py` to take the finished names off the lists, then `python3 tools/precheck.py`.
+4. `python3 tools/rename.py --verify origin/main` shows that no statement or proof changed: every Lean file has the same number of words and symbols as before, and each one that differs is on the list. In the files of `deprecated_alias` lines it checks that every old name is still there and stands for the same fact.
+5. Build both core packages, run `python3 tools/theorem_lists.py` and `python3 tools/assumptions.py`, take the finished names off the lists with `python3 tools/names.py`, then run `python3 tools/precheck.py`.
+6. The pull request lists the old and new names, with the ones you weren't sure of marked, so the reviewer judges those first.
 
-Dated history, such as changelogs and old reviews, keeps the old names.
+Dated history, such as changelogs and old reviews, keeps the old names. So do pages and data drawn from the library as it stood on an earlier day: the landscape page (0.4.1), the shape dependencies (2.2.8), the proof engine (9.2.1) and the proof gallery (9.2.2).
 
 ## Where it comes from
 

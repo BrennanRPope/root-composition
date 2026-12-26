@@ -1,5 +1,5 @@
 /-
-  FusedAlgebra.Lean_9_4_1__Deprecated: the pre-1.0 names, kept for one minor release
+  FusedAlgebra.Lean_9_4_1__Deprecated: old names, kept for one minor release
   =====================================================================
 
   The 1.0 rename (names-review/RENAME-PLAN.md) changed mult-add's Lean names to the
@@ -14,6 +14,8 @@
   constant: a theorem for a theorem, a reducible definition otherwise. The aliases
   are added with `addDecl`, so they have no source range and Check.lean does not
   count them as theorems.
+
+  Names changed since then under the naming rule (docs/NAMING-RULE.md) have their aliases first, each with its day.
 
   The physics pages' old names are in `Lean_9_4_1__PhysicsDeprecated`, in the physics library (Dec 25, 2026).
 
@@ -112,8 +114,12 @@ open Lean Elab Command Meta
 
 /-- `deprecated_alias Old.name := New.name` adds `Old.name` with the type and universe
     parameters of `New.name`, whose value is `New.name` itself (a theorem for a theorem,
-    a reducible definition otherwise), and marks it deprecated in favour of `New.name`. -/
-elab "deprecated_alias " old:ident " := " new:ident : command => liftTermElabM do
+    a reducible definition otherwise), and marks it deprecated in favour of `New.name`.
+    A rename after the 1.0 one gives its day: `deprecated_alias Old.name := New.name since "2026-12-25"`. -/
+elab "deprecated_alias " old:ident " := " new:ident day:(" since " str)? : command => liftTermElabM do
+  let since := match day with
+    | some d => (d.raw[1].isStrLit?).getD "2026-11-25"
+    | none => "2026-11-25"
   let oldN := old.getId
   let newN := new.getId
   let some ci := (← getEnv).find? newN | throwError "deprecated_alias: unknown constant {newN}"
@@ -131,22 +137,35 @@ elab "deprecated_alias " old:ident " := " new:ident : command => liftTermElabM d
     setReducibilityStatus oldN .reducible
     compileDecl decl (logErrors := false)
   match Linter.deprecatedAttr.setParam (← getEnv) oldN
-      { newName? := some newN, since? := some "2026-11-25" } with
+      { newName? := some newN, since? := some since } with
   | .ok env => setEnv env
   | .error e => throwError e
 
 
+/-! ## The naming rule's renames (docs/NAMING-RULE.md; every old and new name is in docs/naming/renames.tsv) -/
+
+deprecated_alias CircleOp.circK_lift := CircleOp.slope_of_circK_equal_product_of_slopes since "2026-12-25"
+deprecated_alias CircleOp.circ_lift := CircleOp.slope_of_circ_equal_product_of_slopes since "2026-12-25"
+deprecated_alias CircleOp.circ_lift' := CircleOp.circ_add_one since "2026-12-25"
+deprecated_alias CircleOp.wpow_lift := CircleOp.slope_of_circK_power_equal_power_of_slope since "2026-12-25"
+deprecated_alias CircleOp.mpow_lift := CircleOp.slope_of_circ_power_equal_power_of_slope since "2026-12-25"
+deprecated_alias CircleOp.aggregate_lift := CircleOp.slope_of_circK_aggregate_equal_product_of_slopes since "2026-12-25"
+deprecated_alias CircleOp.foldCirc_lift := CircleOp.slope_of_circ_aggregate_equal_product_of_slopes since "2026-12-25"
+deprecated_alias CircFound.FusedPeano.circ_eq' := CircFound.FusedPeano.circ_eq_add_add_mul since "2026-12-25"
+
+/-! ## The 1.0 rename -/
+
 -- FusedAlgebra.Lean_0_1__Base
 deprecated_alias MultAdd.foldMA := CircleOp.foldCirc
 deprecated_alias MultAdd.foldMA_append := CircleOp.foldCirc_append
-deprecated_alias MultAdd.foldMA_lift := CircleOp.foldCirc_lift
+deprecated_alias MultAdd.foldMA_lift := CircleOp.slope_of_circ_aggregate_equal_product_of_slopes
 deprecated_alias MultAdd.foldMA_perm := CircleOp.foldCirc_perm
 deprecated_alias MultAdd.groups := CircleOp.groups
 deprecated_alias MultAdd.inv_one_add := CircleOp.inv_one_add
 deprecated_alias MultAdd.mpow := CircleOp.mpow
 deprecated_alias MultAdd.mpow_add := CircleOp.mpow_add
 deprecated_alias MultAdd.mpow_eq := CircleOp.mpow_eq
-deprecated_alias MultAdd.mpow_lift := CircleOp.mpow_lift
+deprecated_alias MultAdd.mpow_lift := CircleOp.slope_of_circ_power_equal_power_of_slope
 deprecated_alias MultAdd.msub := CircleOp.msub
 deprecated_alias MultAdd.msub_multAdd := CircleOp.msub_circ
 deprecated_alias MultAdd.mul_pow' := OrderedFieldFacts.mul_pow
@@ -157,8 +176,8 @@ deprecated_alias MultAdd.multAdd_assoc := CircleOp.circ_assoc
 deprecated_alias MultAdd.multAdd_comm := CircleOp.circ_comm
 deprecated_alias MultAdd.multAdd_def := CircleOp.circ_def
 deprecated_alias MultAdd.multAdd_excess := CircleOp.circ_def
-deprecated_alias MultAdd.multAdd_lift := CircleOp.circ_lift
-deprecated_alias MultAdd.multAdd_lift' := CircleOp.circ_lift'
+deprecated_alias MultAdd.multAdd_lift := CircleOp.slope_of_circ_equal_product_of_slopes
+deprecated_alias MultAdd.multAdd_lift' := CircleOp.circ_add_one
 deprecated_alias MultAdd.multAdd_multAddInv := CircleOp.circ_circInv
 deprecated_alias MultAdd.multAdd_zero := CircleOp.circ_zero
 deprecated_alias MultAdd.neg_one_absorbs := CircleOp.neg_one_absorbs
@@ -182,7 +201,7 @@ deprecated_alias MultAdd.wAdd_comm := CircleOp.circK_comm
 deprecated_alias MultAdd.wAdd_def := CircleOp.circK_def
 deprecated_alias MultAdd.wAdd_either := CircleOp.circK_either
 deprecated_alias MultAdd.wAdd_flip := CircleOp.circK_flip
-deprecated_alias MultAdd.wAdd_lift := CircleOp.circK_lift
+deprecated_alias MultAdd.wAdd_lift := CircleOp.slope_of_circK_equal_product_of_slopes
 deprecated_alias MultAdd.wAdd_neg_one_mirror := CircleOp.circK_neg_one_mirror
 deprecated_alias MultAdd.wAdd_one := CircleOp.circK_one
 deprecated_alias MultAdd.wAdd_scale := CircleOp.circK_scale
@@ -190,7 +209,7 @@ deprecated_alias MultAdd.wAdd_wall := CircleOp.circK_wall
 deprecated_alias MultAdd.wAdd_weight_zero := CircleOp.circK_weight_zero
 deprecated_alias MultAdd.wAdd_zero := CircleOp.circK_zero
 deprecated_alias MultAdd.wpow := CircleOp.wpow
-deprecated_alias MultAdd.wpow_lift := CircleOp.wpow_lift
+deprecated_alias MultAdd.wpow_lift := CircleOp.slope_of_circK_power_equal_power_of_slope
 deprecated_alias MultAdd.wpow_neg_one := CircleOp.wpow_neg_one
 deprecated_alias MultAdd.wpow_one := CircleOp.wpow_one
 deprecated_alias MultAdd.zero_multAdd := CircleOp.zero_circ
@@ -248,7 +267,7 @@ deprecated_alias MAFound.FusedPeano.ma := CircFound.FusedPeano.ma
 deprecated_alias MAFound.FusedPeano.madd := CircFound.FusedPeano.circ
 deprecated_alias MAFound.FusedPeano.madd_assoc := CircFound.FusedPeano.circ_assoc
 deprecated_alias MAFound.FusedPeano.madd_comm := CircFound.FusedPeano.circ_comm
-deprecated_alias MAFound.FusedPeano.madd_eq' := CircFound.FusedPeano.circ_eq'
+deprecated_alias MAFound.FusedPeano.madd_eq' := CircFound.FusedPeano.circ_eq_add_add_mul
 deprecated_alias MAFound.FusedPeano.madd_is := CircFound.FusedPeano.circ_is
 deprecated_alias MAFound.FusedPeano.madd_sadd := CircFound.FusedPeano.circ_sadd
 deprecated_alias MAFound.FusedPeano.madd_succ := CircFound.FusedPeano.circ_succ
@@ -549,7 +568,7 @@ deprecated_alias MultAdd.Calculus.rate_product := CircleOp.Calculus.rate_product
 deprecated_alias MultAdd.Calculus.rate_product_limit := CircleOp.circK_weight_zero
 deprecated_alias MultAdd.Calculus.step_iff := CircleOp.Calculus.step_iff
 deprecated_alias MultAdd.Calculus.sumTo := CircleOp.E.rsum
-deprecated_alias MultAdd.Calculus.ts_exp := CircleOp.wpow_lift
+deprecated_alias MultAdd.Calculus.ts_exp := CircleOp.slope_of_circK_power_equal_power_of_slope
 deprecated_alias MultAdd.Calculus.ts_exp_mul := CircleOp.Calculus.ts_exp_mul
 deprecated_alias MultAdd.Calculus.ts_inverse := CircleOp.Calculus.ts_inverse
 

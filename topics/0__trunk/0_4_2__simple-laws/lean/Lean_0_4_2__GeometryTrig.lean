@@ -43,7 +43,7 @@ theorem box_corners (a b c : Int) :
 /-- Galileo's square-cube law (1638): grow every length by a; area grows by A = a ◯ a and
     volume by A ◯ a, so weight per unit of strength grows by the factor 1 + a -/
 theorem square_cube (a : Int) : 1 + circ (circ a a) a = (1 + circ a a) * (1 + a) :=
-  circ_lift _ _
+  slope_of_circ_equal_product_of_slopes _ _
 
 /-- Galileo's odd-number rule: the distances fallen in successive equal times -/
 def fall : Nat → Nat
@@ -66,7 +66,7 @@ theorem fallen_square (n : Nat) : fallen n = n * n := by
   | succ n ih => simp only [fallen, fall]; rw [ih]; grind
 
 /-- the gnomon step is the circle operation's lift on Nat: (n ◯ n) + 1 = (n + 1)² -/
-theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_lift' n n
+theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_add_one n n
 
 /-- Pythagoras by the "bride's chair": the square on a + b holds the tilted square on c and
     four right triangles of area ab/2. Given that area count, c² = a² + b². -/

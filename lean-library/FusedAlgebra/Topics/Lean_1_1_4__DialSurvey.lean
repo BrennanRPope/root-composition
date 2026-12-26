@@ -57,7 +57,7 @@ theorem weight_to_one (k a b : Moves.Fraction) (hk : k ≠ 0) :
 /-- Odds t ↦ probability t/(1+t); "in A or in B" (independent) has odds t ◯ s. -/
 theorem odds_union (t s : Moves.Fraction) (ht : 1 + t ≠ 0) (hs : 1 + s ≠ 0) :
     1 - circ t s / (1 + circ t s) = (1 - t / (1 + t)) * (1 - s / (1 + s)) := by
-  have hl : 1 + circ t s = (1 + t) * (1 + s) := circ_lift t s
+  have hl : 1 + circ t s = (1 + t) * (1 + s) := slope_of_circ_equal_product_of_slopes t s
   have hm : circ t s = (1 + t) * (1 + s) - 1 := by rw [← hl]; constructive_ring
   rw [hl, hm]; constructive_arith
 

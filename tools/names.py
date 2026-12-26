@@ -11,7 +11,7 @@ still old keeps its line for the variables. The new name itself has to follow th
 
     python3 tools/names.py                 # take finished names off the lists, then report
     python3 tools/names.py --check         # change nothing; fail on a new name that breaks the rule or a stale list (CI)
-    python3 tools/names.py --check --base REF   # and fail if a list has a line that the git commit REF doesn't have
+    python3 tools/names.py --check --base REF   # and fail if a list has a line that the git commit REF doesn't account for
     python3 tools/names.py --why NAME ...  # what the rule says about these names
     python3 tools/names.py --count         # how many old names are left, by package and kind
 
@@ -19,10 +19,12 @@ It reads the text of the Lean files, not Lean's own parse, so it needs no build.
 words are the best ones or a spelling matches its statement, stays with the reviewer.
 """
 import csv
+import io
 import os
 import re
 import subprocess
 import sys
+import tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -39,17 +41,18 @@ SYMBOLS = {r"◯\[": "circK", "◯(?!\\[)|✳": "circ", r"1 \+ k \* ": "slope", 
 
 IDENT = r"[^\W\d][\w'!?₀-₉]*"
 NAME = rf"(?:«[^»]+»|{IDENT})(?:\.(?:«[^»]+»|{IDENT}))*"
-BEFORE = (r"^[ \t]*(?:(?:open|set_option)\b[^\n]*?\bin\s+)*(?:@\[[^\]]*\]\s*)*"
-          r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local|nonrec)\s+)*")
+ATTRIBUTES = r"(?:@\[(?:[^\[\]]|\[[^\[\]]*\])*\]\s*)*"      # one pair of brackets inside another is seen
+BEFORE = (r"^[ \t]*(?:(?:open|set_option)\b[^\n]*?\bin\s+)*" + ATTRIBUTES +
+          r"(?:(?:public|meta|private|protected|noncomputable|partial|unsafe|scoped|local|nonrec)\s+)*")
 HEAD = re.compile(BEFORE + rf"(theorem|lemma|def|abbrev|instance|structure|class inductive|class abbrev|class|inductive)"
-                  rf"[ \t]+(?:\(priority[^)]*\)[ \t]*)?({NAME})", re.M)
+                  rf"\s+(?:\(priority(?:[^()]|\([^()]*\))*\)\s*)?({NAME})", re.M)
 STOP = re.compile(BEFORE +
                   r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|example|namespace|section|end|variable|open|"
                   r"macro|macro_rules|syntax|elab|notation|infix|infixl|infixr|set_option|deriving|#\w+)\b", re.M)
 
 
-def plain(text):
-    """The text without comments and strings, line breaks kept."""
+def plain(text, strings=False):
+    """The text without comments, and without what is inside strings unless they are asked for, line breaks kept."""
     out, i, depth, n = [], 0, 0, len(text)
     for m in re.finditer(r'/-|-/|--[^\n]*|"(?:[^"\\]|\\.)*"|\n', text):
         if m.start() < i:
@@ -67,7 +70,7 @@ def plain(text):
             if depth and t.startswith("--") and "-/" in t:      # a comment that closes on a line with --
                 depth -= 1
         elif t.startswith('"'):
-            out.append('""' + "\n" * t.count("\n"))
+            out.append(t if strings else '""' + "\n" * t.count("\n"))
     return "".join(out + ([] if depth else [text[i:n]]))
 
 
@@ -109,13 +112,28 @@ def declarations():
     """Every function, structure, field and fact of the three packages: dicts with side, file, line, kind, name, full, sig."""
     rows = []
     for side, (folder, _) in LISTS.items():
-        for dirpath, dirs, files in os.walk(os.path.join(ROOT, folder)):
-            dirs[:] = [d for d in dirs if d not in (".lake", "build")]
+        top = os.path.join(ROOT, folder)
+        for dirpath, dirs, files in os.walk(top):
+            if dirpath == top:
+                dirs[:] = [d for d in dirs if d not in (".lake", "build")]       # what a build writes
             for f in sorted(files):
                 if f.endswith(".lean"):
                     path = os.path.join(dirpath, f)
                     with open(path, encoding="utf-8") as h:
                         rows += read(plain(h.read()), side, os.path.relpath(path, ROOT))
+    return rows
+
+
+def declarations_at(ref):
+    """The same, as the git commit ref has them."""
+    folders = [folder for folder, _ in LISTS.values()]
+    there = subprocess.run(["git", "ls-tree", "--name-only", ref, *folders], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    packed = subprocess.run(["git", "archive", "--format=tar", ref, *there], cwd=ROOT, capture_output=True, check=True).stdout
+    rows, side = [], {folder: s for s, (folder, _) in LISTS.items()}
+    with tarfile.open(fileobj=io.BytesIO(packed)) as tar:
+        for m in tar:
+            if m.isfile() and m.name.endswith(".lean"):
+                rows += read(plain(tar.extractfile(m).read().decode("utf-8")), side[m.name.split("/")[0]], m.name)
     return rows
 
 
@@ -144,7 +162,7 @@ def read(text, side, rel):
                        "instance" if kind == "instance" else "structure")
         rows.append(row)
         if kind in ("structure", "class") and "where" in body:
-            for f in re.finditer(rf"^[ \t]+\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*((?:[({{\[][^\n]*?)?:(?![=:])[^\n]*)", body.split("where", 1)[1], re.M):
+            for f in re.finditer(rf"^[ \t]+{ATTRIBUTES}\(?((?:{IDENT})(?:[ \t]+{IDENT})*)[ \t]*((?:[({{\[][^\n]*?)?:(?![=:])[^\n]*)", body.split("where", 1)[1], re.M):
                 for v in f.group(1).split():
                     rows.append(dict(row, kind="field", name=v, full=full + "." + v, sig=f.group(2)))
     return rows
@@ -243,8 +261,6 @@ class Rule:
 
     def variables(self, d):
         """What is wrong with the names of its arguments, or None."""
-        if d["kind"] == "field":
-            return None
         for v, t in binders(d["sig"]):
             if v == "_":
                 continue
@@ -300,7 +316,8 @@ def tests(rows):
 
 
 HEADER = """# Names from before the naming rule (docs/NAMING-RULE.md), and what in them is still old: the name, the variables or both.
-# This list only shrinks. tools/names.py takes a line out once its name follows the rule; nothing adds one.
+# This list only shrinks. tools/names.py takes a line out once its name follows the rule. A line is added only for
+# a name main already had, when the check itself gets stricter, or for the old variables of a renamed name.
 """
 
 
@@ -344,8 +361,18 @@ def carry(old, side):
     return out
 
 
-def grown(ref):
-    """Lines of the old-name lists that the git commit ref doesn't have: names put on a list by hand."""
+def twice(rows):
+    """Full names that one package declares in two files. A line on a list would let both through."""
+    first, bad = {}, []
+    for d in rows:
+        if d["kind"] != "field" and first.setdefault((d["side"], d["full"]), d["file"]) != d["file"]:
+            bad.append(f"{d['file']}:{d['line']} {d['full']}: {first[d['side'], d['full']]} already declares this name")
+    return bad
+
+
+def grown(rule, ref):
+    """Lines of the old-name lists that neither the git commit ref's lists nor its Lean files account for. A line is accounted
+    for by the Lean files if the name was there already and breaks today's rule in the same way: the check got stricter."""
     known = subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref + "^{commit}"], cwd=ROOT, capture_output=True)
     if known.returncode:
         return [f"--base {ref}: git knows no such commit, so the lists can't be compared"]
@@ -355,8 +382,14 @@ def grown(ref):
         if shown.returncode:        # ref is from before the lists
             continue
         base = carry(parse(shown.stdout), side)
-        bad += [f"{rel}: {full} was not on this list before" for full, parts in load(side).items() if parts - base.get(full, set())]
-    return bad
+        bad += [(side, rel, full, parts - base.get(full, set())) for full, parts in load(side).items() if parts - base.get(full, set())]
+    if bad:
+        rows, now = declarations_at(ref), rule.tests
+        rule.tests = tests(rows)
+        there = findings(rule, rows)
+        rule.tests = now
+        bad = [b for b in bad if b[3] - set(there.get((b[0], b[2]), ()))]
+    return [f"{rel}: {full} was not on this list before" for _, rel, full, _ in bad]
 
 
 def main():
@@ -368,10 +401,10 @@ def main():
                 why = [f"{p}: {w}" for p in ("name", "variables") if (w := getattr(rule, p)(d))]
                 print(f"{d['file']}:{d['line']} {d['full']} ({d['kind']}): " + ("; ".join(why) or "follows the rule"))
         return 0
-    found, bad, stale = findings(rule, rows), renames(rows), 0
+    found, bad, stale = findings(rule, rows), renames(rows) + twice(rows), 0
     if "--base" in sys.argv:
         ref = sys.argv[sys.argv.index("--base") + 1:][:1]
-        bad += grown(ref[0]) if ref else ["--base needs a git commit to compare the lists with"]
+        bad += grown(rule, ref[0]) if ref else ["--base needs a git commit to compare the lists with"]
     left = {}
     for side, (_, rel) in LISTS.items():
         old = load(side)

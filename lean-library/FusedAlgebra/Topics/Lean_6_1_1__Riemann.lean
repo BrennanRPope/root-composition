@@ -33,7 +33,7 @@ section Semiring
 variable {R : Type} [Lean.Grind.CommSemiring R]
 
 /-! The corner weights composed on dial k are the aggregate of a chain (`CircleOp.Chain.aggregate`, the base file).
-It lifts to the Euler product, 1 + k·aggregate = ∏ (1 + k·x) (`CircleOp.aggregate_lift`), and at k = 1 it is the plain
+It lifts to the Euler product, 1 + k·aggregate = ∏ (1 + k·x) (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`), and at k = 1 it is the plain
 circle operation (`CircleOp.aggregate_one_eq_foldCirc`). -/
 
 /-- Products of lists multiply pointwise. -/
@@ -53,7 +53,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem boson_times_fermion (l : List R) :
     (1 + 1 * (chain 1 l).aggregate) * (1 + (-1) * (chain (-1) l).aggregate)
       = 1 + (-1) * (chain (-1) (l.map (fun x => x * x))).aggregate := by
-  rw [aggregate_lift, aggregate_lift, aggregate_lift, prodL_map_mul, List.map_map]
+  rw [slope_of_circK_aggregate_equal_product_of_slopes, slope_of_circK_aggregate_equal_product_of_slopes, slope_of_circK_aggregate_equal_product_of_slopes, prodL_map_mul, List.map_map]
   congr 1
   congr 1
   funext x

@@ -37,7 +37,7 @@ variable {R : Type} [CommRing R]
 def msq (x : R) : R := x ◯ x
 
 /-- The lift conjugates circle-operation squaring to z ↦ z². -/
-theorem msq_lift (x : R) : 1 + msq x = (1 + x) * (1 + x) := circ_lift x x
+theorem msq_lift (x : R) : 1 + msq x = (1 + x) * (1 + x) := slope_of_circ_equal_product_of_slopes x x
 
 /-- (a^m)^n = a^(mn) for any commutative ring. -/
 theorem pow_mul_R (a : R) (m n : Nat) : a ^ (m * n) = (a ^ m) ^ n := by
@@ -54,9 +54,9 @@ theorem iter_msq_lift (x : R) (n : Nat) : 1 + iter msq n x = (1 + x) ^ (2 ^ n) :
 
 /-- Circle powers compose like ordinary powers: (x^(◯m))^(◯n) = x^(◯mn). -/
 theorem mpow_mpow (x : R) (m n : Nat) : mpow (mpow x m) n = mpow x (m * n) := by
-  have h1 := mpow_lift (mpow x m) n
-  have h2 := mpow_lift x m
-  have h3 := mpow_lift x (m * n)
+  have h1 := slope_of_circ_power_equal_power_of_slope (mpow x m) n
+  have h2 := slope_of_circ_power_equal_power_of_slope x m
+  have h3 := slope_of_circ_power_equal_power_of_slope x (m * n)
   rw [h2, ← pw_eq_pow, ← pw_eq_pow, ← pw_mul, pw_eq_pow, ← h3] at h1
   constructive_arith
 
@@ -65,8 +65,8 @@ theorem dial_square_units (k x : R) : k * circK k x x = msq (k * x) := circK_sca
 
 /-- Dial powers too: k·x^(◯ₖn) = (kx)^(◯n). -/
 theorem dial_power_units (k x : R) (n : Nat) : k * wpow k x n = mpow (k * x) n := by
-  have h1 := wpow_lift k x n
-  have h2 := mpow_lift (k * x) n
+  have h1 := slope_of_circK_power_equal_power_of_slope k x n
+  have h2 := slope_of_circ_power_equal_power_of_slope (k * x) n
   constructive_arith
 
 /-- k = −2 (parity): the dial square is the logistic map at r = 2. -/

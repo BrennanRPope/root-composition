@@ -91,12 +91,12 @@ theorem partition_multiplies (wA wB : List R) : (outer wA wB).sum = wA.sum * wB.
 excited". -/
 theorem partition_excess (xs ys : List R) :
     (outer (1 :: xs) (1 :: ys)).sum = 1 + (xs.sum ✳ ys.sum) := by
-  rw [sum_outer, List.sum_cons, List.sum_cons, one_add_circ]
+  rw [sum_outer, List.sum_cons, List.sum_cons, slope_of_circ_equal_product_of_slopes]
 
 /-- Free energy (and any logarithm) is the linear coordinate: it adds. -/
 theorem free_energy_adds {G : Type*} [Add G] (L : R → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (zA zB : R) : L (1 + (zA ✳ zB)) = L (1 + zA) + L (1 + zB) := by
-  rw [one_add_circ, hL]
+  rw [slope_of_circ_equal_product_of_slopes, hL]
 
 /-! ### The third law: the identity, and the wall you cannot reach -/
 
@@ -110,23 +110,23 @@ theorem residual_degeneracy (g1 g2 : R) : g1 * g2 - 1 = (g1 - 1) ✳ (g2 - 1) :=
 
 /-- Pauling's ice: `W = (3 / 2) ^ N`, so `W - 1` is the circle power of `1 / 2`. -/
 theorem pauling_ice [CharZero K] (n : ℕ) : 1 + mpow (1 / 2 : K) n = (3 / 2) ^ n := by
-  rw [one_add_mpow]; norm_num
+  rw [slope_of_circ_power_equal_power_of_slope]; norm_num
 
 /-- Landauer: `n` bits have `2 ^ n` states, and `2 ^ n - 1` is the circle power of `1`. -/
 theorem landauer_states (n : ℕ) : 1 + mpow (1 : R) n = 2 ^ n := by
-  rw [one_add_mpow, one_add_one_eq_two]
+  rw [slope_of_circ_power_equal_power_of_slope, one_add_one_eq_two]
 
 /-- One cooling step that keeps `T` above `0` (ratio `1 + a > 0`), followed by another, still
 keeps `T` above `0`. -/
 theorem cooling_step_pos [LinearOrder R] [IsStrictOrderedRing R] (a b : R) (ha : 0 < 1 + a)
     (hb : 0 < 1 + b) : 0 < 1 + (a ✳ b) := by
-  rw [one_add_circ]; exact mul_pos ha hb
+  rw [slope_of_circ_equal_product_of_slopes]; exact mul_pos ha hb
 
 /-- Unattainability: any finite list of cooling steps, each short of the wall, stays short of
 it. -/
 theorem unattainable [LinearOrder R] [IsStrictOrderedRing R] (l : List R)
     (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
-  rw [one_add_foldCirc]
+  rw [slope_of_circ_aggregate_equal_product_of_slopes]
   exact List.prod_pos (by simpa using h)
 
 /-- `T = 0` is the wall `-1`, and the circle operation only reaches the wall if some step is already
@@ -142,14 +142,14 @@ theorem never_the_wall [LinearOrder R] [IsStrictOrderedRing R] (l : List R)
 `s * s = T / T₀` then `1 + mpow (s - 1) (2 * m) = (T / T₀) ^ m`. -/
 theorem equipartition (s r : R) (hs : s * s = r) (m : ℕ) :
     1 + mpow (s - 1) (2 * m) = r ^ m := by
-  rw [one_add_mpow, add_sub_cancel, pow_mul, sq, hs]
+  rw [slope_of_circ_power_equal_power_of_slope, add_sub_cancel, pow_mul, sq, hs]
 
 /-! ### Fermions are the cube; bosons are the way back -/
 
 /-- Fermion grand partition function: each mode is empty or full (Pauli), so
-`Ξ = ∏ (1 + zᵢ) = 1 + (z₁ ✳ ⋯ ✳ zₙ)`. This is `CircleOp.one_add_foldCirc`. -/
+`Ξ = ∏ (1 + zᵢ) = 1 + (z₁ ✳ ⋯ ✳ zₙ)`. This is `CircleOp.slope_of_circ_aggregate_equal_product_of_slopes`. -/
 theorem fermion_lift (l : List R) : 1 + foldCirc l = (l.map (1 + ·)).prod :=
-  one_add_foldCirc l
+  slope_of_circ_aggregate_equal_product_of_slopes l
 
 /-- Every many-fermion state is one corner of the cube (one subset of occupied modes). This is
 `CircleOp.one_add_foldCirc_eq_sum_sublists`. -/
@@ -258,7 +258,7 @@ theorem tsallis_composes [IsDomain R] (k SA SB SAB PA PB : R) (hk : k ≠ 0)
     SAB = circK k SA SB := by
   apply mul_left_cancel₀ hk
   apply add_left_cancel (a := 1)
-  rw [hAB, one_add_mul_circK, hA, hB]
+  rw [hAB, slope_of_circK_equal_product_of_slopes, hA, hB]
 
 /-- The `q`-logarithm `ln_q u = (u ^ k - 1) / k` obeys `ln_q (u * v) = circK k (ln_q u) (ln_q v)`.
 Here `f` stands for `u ↦ u ^ k`. -/
@@ -270,7 +270,7 @@ theorem qlog_circK {M F : Type*} [Mul M] [FunLike F M K] [MulHomClass F M K] (f 
 /-- Rényi entropy `log (1 + k * S) / k` adds: the logarithm of the lift. -/
 theorem renyi_adds {G : Type*} [Add G] (L : R → G) (hL : ∀ x y, L (x * y) = L x + L y)
     (k SA SB : R) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) := by
-  rw [one_add_mul_circK, hL]
+  rw [slope_of_circK_equal_product_of_slopes, hL]
 
 /-! ### The Ising chain: series is parity, parallel is velocity, duality is the lens -/
 

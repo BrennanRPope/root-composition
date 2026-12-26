@@ -1,7 +1,7 @@
 # FusedAlgebra.Topics.Consensus: port remarks
 
-- `mpow_lift` (which shadowed the `Base` name) is exactly `CircleOp.one_add_mul_wpow` and
-  `mpow_lift1` is `CircleOp.wpow_one` with `CircleOp.one_add_mpow`; both dropped.
+- `mpow_lift` (which shadowed the `Base` name) is exactly `CircleOp.slope_of_circK_power_equal_power_of_slope` and
+  `mpow_lift1` is `CircleOp.wpow_one` with `CircleOp.slope_of_circ_power_equal_power_of_slope`; both dropped.
 - `dbl` is now `(fun x ↦ x ✳ x)^[n] a` (`Function.iterate`); `dbl_lift` → `one_add_dbl`, and
   `dbl_eq_mpow : dbl n a = mpow a (2 ^ n)` is new.
 - `depth_useless` is stated for every weight `k` (`wpow k 0 n = 0`), not just `k = 1`. It is a

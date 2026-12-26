@@ -223,7 +223,7 @@ The first three chemistry subjects go under Topics/Chemistry. All compiled as
 sent. ChemPeriodic (12) is unchanged. Five theorems were exact twins of Base
 and were removed with a comment naming the Base theorem: in ChemQuantum,
 cisd_is_weight_zero (circK_weight_zero), exact_is_weight_one (circK_one),
-n_fragments (mpow_lift) and fragments_assoc (mpow_add); in ChemConservation,
+n_fragments (slope_of_circ_power_equal_power_of_slope) and fragments_assoc (mpow_add); in ChemConservation,
 fugacity_mul (pw_add). That leaves ChemQuantum 8 and ChemConservation 10.
 Patterns (32) had never been compiled and builds right after EarlyScience. Three
 proof steps changed, no statement: step_is_law splits the pair before `grind`, and

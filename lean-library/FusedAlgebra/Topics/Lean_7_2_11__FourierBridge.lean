@@ -11,7 +11,7 @@
   it." Then, on adding it: "Yes a derived page makes sense", and on the quantum version: "Add the section".
 
   The idea (known math: the Mellin transform, and Fourier analysis on a group). The lift 1 + k·(a ∘ₖ b) =
-  (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`) turns the operation into multiplication, so any map that turns
+  (1 + k·a)(1 + k·b) (`CircleOp.slope_of_circK_equal_product_of_slopes`) turns the operation into multiplication, so any map that turns
   multiplication into multiplication gives a wave of the operation, and waves turn the operation's convolution
   into a plain product. What is proved here, over any commutative ring:
 
@@ -58,7 +58,7 @@ def wave (φ : R → S) (k a : R) : S := φ (1 + k * a)
 theorem wave_op (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k a b : R) :
     wave φ k (circK k a b) = wave φ k a * wave φ k b := by
   unfold wave
-  rw [circK_lift, hφ]
+  rw [slope_of_circK_equal_product_of_slopes, hφ]
 
 /-- A wave is 1 at the element that does nothing. -/
 theorem wave_zero (φ : R → S) (h1 : φ 1 = 1) (k : R) : wave φ k 0 = 1 := by
@@ -74,7 +74,7 @@ theorem wave_inverse (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (h
 /-- n steps of a give the n-th power of the wave. -/
 theorem wave_pow (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (h1 : φ 1 = 1)
     (k a : R) (n : Nat) : wave φ k (wpow k a n) = (wave φ k a) ^ n := by
-  unfold wave; rw [wpow_lift]; exact Moves.map_pow φ h1 hφ _ n
+  unfold wave; rw [slope_of_circK_power_equal_power_of_slope]; exact Moves.map_pow φ h1 hφ _ n
 
 /-! ## 2. The even weighting -/
 
@@ -86,7 +86,7 @@ theorem step_stretches (k a x h : R) : circK k a (x + h) - circK k a x = (1 + k 
     (new length)·(1 + k·x) = h·(1 + k·(a ∘ₖ x)). -/
 theorem weight_kept (k a x h : R) :
     (circK k a (x + h) - circK k a x) * (1 + k * x) = h * (1 + k * circK k a x) := by
-  rw [step_stretches, circK_lift]; constructive_ring
+  rw [step_stretches, slope_of_circK_equal_product_of_slopes]; constructive_ring
 
 end Ring
 

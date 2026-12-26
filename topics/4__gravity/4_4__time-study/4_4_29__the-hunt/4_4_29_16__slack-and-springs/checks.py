@@ -1,4 +1,5 @@
-"""4.4.29.16 The slack test, with the net as springs. One-time run (not CI); output saved in checks_output.txt.
+"""4.4.29.16 The slack test, with the net as springs. A research check, started by hand; output saved in checks_output.txt.
+K1a records a miss (tools/checks_known_misses.txt).
 
 K1 rule-it-out: a plain Hooke spring net (2D triangular, edge held) with a knot that draws in slack.
 K2 the loose coil as a spring mattress (3D): the width at each point is a spring, tied to its neighbours

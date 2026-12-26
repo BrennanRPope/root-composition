@@ -1,4 +1,4 @@
-# Slow numeric runs, kept out of per-push CI (Brennan, Nov 27: keep the CI build to unit-test-style
+# Slow numeric runs, kept out of per-push CI (it holds only unit-test-style
 # scripts; the Lean proofs are the core). They run in .github/workflows/slow-checks.yml, started by hand.
 # Each line: a path, then its time (CI run 131 on Nov 27, or a local run where CI had no time yet).
 # A script goes here when it takes more than about a minute; every other check runs on every push.

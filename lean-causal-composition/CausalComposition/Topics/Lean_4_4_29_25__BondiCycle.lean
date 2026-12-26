@@ -76,8 +76,8 @@ an upper drop g₂ with factor r₂, then light sent straight up through both, w
 the whole drop g₁ ∘₁ g₂ = g₁ + g₂ + g₁g₂. -/
 theorem stacked_cycle_closes (r₁ r₂ g₁ g₂ : R) (h₁ : r₁ * (1 + g₁) = 1) (h₂ : r₂ * (1 + g₂) = 1) :
     r₁ * r₂ * (1 + (g₁ + g₂ + g₁ * g₂)) = 1 := by
-  -- the operation's lift (core result 2.1, `CircleOp.circ_lift`): 1 + (g₁ ∘ g₂) = (1 + g₁)(1 + g₂)
-  have hl : 1 + (g₁ + g₂ + g₁ * g₂) = (1 + g₁) * (1 + g₂) := CircleOp.circ_lift g₁ g₂
+  -- the operation's lift (core result 2.1, `CircleOp.slope_of_circ_equal_product_of_slopes`): 1 + (g₁ ∘ g₂) = (1 + g₁)(1 + g₂)
+  have hl : 1 + (g₁ + g₂ + g₁ * g₂) = (1 + g₁) * (1 + g₂) := CircleOp.slope_of_circ_equal_product_of_slopes g₁ g₂
   rw [hl]
   have e : r₁ * r₂ * ((1 + g₁) * (1 + g₂)) = (r₁ * (1 + g₁)) * (r₂ * (1 + g₂)) := by constructive_ring
   rw [e, h₁, h₂]; constructive_ring

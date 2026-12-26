@@ -424,7 +424,7 @@ theorem aggregate_eq_iff_product_of_slopes_eq {k u : R} (hu : u * k = 1) (l l' :
     (chain k l).aggregate = (chain k l').aggregate ↔
       (l.map fun a => 1 + k * a).foldr (· * ·) 1 = (l'.map fun a => 1 + k * a).foldr (· * ·) 1 := by
   show _ ↔ (Chain.mk (· * ·) 1 _).aggregate = (Chain.mk (· * ·) 1 _).aggregate
-  rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL, ← aggregate_lift, ← aggregate_lift]
+  rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL, ← slope_of_circK_aggregate_equal_product_of_slopes, ← slope_of_circK_aggregate_equal_product_of_slopes]
   constructor
   · intro h; rw [h]
   · intro h

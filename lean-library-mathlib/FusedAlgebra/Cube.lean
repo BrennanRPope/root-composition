@@ -27,7 +27,7 @@ variable {R : Type*}
 measure `a ^ k`. -/
 theorem one_add_mpow_eq_sum_choose [CommSemiring R] (a : R) (n : ℕ) :
     1 + mpow a n = ∑ k ∈ range (n + 1), (n.choose k : R) * a ^ k := by
-  rw [one_add_mpow, add_comm, add_pow]
+  rw [slope_of_circ_power_equal_power_of_slope, add_comm, add_pow]
   exact sum_congr rfl fun k _ ↦ by rw [one_pow, mul_one, mul_comm]
 
 /-- The cube by layers, solved for the circle power: the grade-`0` corner is the unit that the
@@ -46,6 +46,6 @@ theorem card_corners (n k : ℕ) : #{s : Finset (Fin n) | #s = k} = n.choose k :
 
 /-- The `n`-cube has `2 ^ n` corners: `mpow 1 n + 1 = 2 ^ n`. -/
 theorem mpow_one_add_one (n : ℕ) : mpow 1 n + 1 = 2 ^ n := by
-  rw [add_comm, one_add_mpow]
+  rw [add_comm, slope_of_circ_power_equal_power_of_slope]
 
 end CircleOp.Cube

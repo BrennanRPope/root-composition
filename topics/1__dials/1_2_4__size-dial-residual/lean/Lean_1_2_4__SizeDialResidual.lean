@@ -75,7 +75,7 @@ theorem weight_one (t s : R) : circ (t * 1) (s * 1) = circ t s * 1 :=
 /-- **The half under a twist.** If (1 + k·h)² = 1 + k then k·(h ◯ₖ h) = k. -/
 theorem twisted_half (k h : R) (hh : (1 + k * h) * (1 + k * h) = 1 + k) :
     k * circK k h h = k := by
-  have l := circK_lift k h h
+  have l := slope_of_circK_equal_product_of_slopes k h h
   grind
 
 /-- Dial 1/2 under weight w is the dial w/2: the uniform dial and the weight multiply. -/

@@ -162,7 +162,7 @@ theorem theta2_face (A w1 w2 : Int) : theta2 0 0 A w1 w2 = 1 + circK A w1 w2 := 
 
 /-- with A = 1 the two-wave theta splits into two one-wave pieces (no interaction) -/
 theorem theta2_free_face (w1 w2 : Int) : theta2 0 0 1 w1 w2 = (1 + w1) * (1 + w2) := by
-  rw [theta2_face, circK_one, circ_lift]
+  rw [theta2_face, circK_one, slope_of_circ_equal_product_of_slopes]
 
 /-! ### 5. Gluing is a rung-1 move -/
 
@@ -173,7 +173,7 @@ theorem glue_is_circ (w q : Int) : w * q - 1 = circ (w - 1) (q - 1) := (circ_sub
     three points of w's q-orbit -/
 theorem orbit_product (w v q : Int) :
     (1 + w) * (1 + w * q) * (1 + v * q) = 1 + circ w (circ (w * q) (v * q)) := by
-  rw [circ_lift, circ_lift]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- and at q = 0 only the soliton factor 1 + w is left -/
 theorem orbit_product_q0 (w v : Int) : (1 + w) * (1 + w * 0) * (1 + v * 0) = 1 + w := by

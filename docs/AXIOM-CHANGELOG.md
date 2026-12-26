@@ -17,15 +17,19 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ## Dec 25, 2026: complex values and threads rest on turns as multiplications, not on core result 2.11
 
-- **What changed:** AXIOMS.md (2.9, the entanglement corollary under 2.10, the corollaries of 2.11, and sections 4 and 5) now says
+- **What changed:** AXIOMS.md (2.9, the entanglement corollary under 2.10, the corollaries of 2.11, core result 2.5's note in Part I,
+  the retired axiom 4 entry in Part II section 1, and sections 4 and 5) now says
   that complex values (C82) and entanglement's threads (C98) rest on turns as multiplications (C119, from axiom 2b) and core
-  results 2.13 to 2.15. Before, it said core results 2.11 and 2.13 to 2.15. No axiom or core result is added, retired or reworded.
+  results 2.13 to 2.15. Before, it said core results 2.11 and 2.13 to 2.15. No axiom or core result is added or retired, and no statement changes; 2.9's heading and first
+  sentence do change in what they say it rests on.
 - **Why:** until Dec 15 axiom 6 held two statements, that turns are multiplications and that a pull is a meeting. The first
   became C119 and the second became 2.11. Both results use the first, and their "axiom 6" was carried over to the second.
-- **What it fixed:** a circle on paper. 2.11 (C121) uses C120, which uses C105, which uses C82. No Lean proof was ever in a circle.
+- **What it fixed:** a circle on paper. 2.11 (C121) uses C120, which uses C105, which uses C82. C82's sentence also named C120; it now
+  names core results 2.13 to 2.15 (C146 to C148), which are what it uses. No Lean proof was ever in a circle.
 - **What it broke or put at risk:** none known yet.
 - **Pages and claims affected:** C82 now also uses C119 and C146 to C148; C98 also C119 and C120; C119 no longer lists C112, an
-  earlier route that its proof doesn't need. The same words on the pages that quote them.
+  earlier route that its proof doesn't need. A claim's row may use only rows above it, so in docs/claims.csv C119 and
+  C146 to C148 moved above C82, and C98 below C120. The same words on the pages that quote them.
 - **Commit:** this push.
 
 ## Dec 25, 2026: AXIOMS.md in two parts, the mathematics and the physics

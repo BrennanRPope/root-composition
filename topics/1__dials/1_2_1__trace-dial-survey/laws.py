@@ -15,8 +15,8 @@ V = {"slides": "carries a proved law into another proved law; the link is checke
 # (verdict, candidate, one-line reason), in catalog order
 J = [
  ("self", "", "circK_assoc, circK_comm, circK_zero hold at every k; circK_scale makes k a unit choice; the wall -1/k moves (A1-A4)"),
- ("slides", "C1", "1 + k(x1 o ... o xn) = prod(1 + k xi): inclusion-exclusion (-1), sums (0), products (1); circK_lift, kfold_lift, incl_excl3 (B1-B3)"),
- ("slides", "C1", "wpow_lift at every k; k = -1 is 1 - (1 - a)^n (wpow_neg_one), k = 0 is n a, k = 1 is (1 + a)^n - 1 (B4)"),
+ ("slides", "C1", "1 + k(x1 o ... o xn) = prod(1 + k xi): inclusion-exclusion (-1), sums (0), products (1); slope_of_circK_equal_product_of_slopes, kfold_lift, incl_excl3 (B1-B3)"),
+ ("slides", "C1", "slope_of_circK_power_equal_power_of_slope at every k; k = -1 is 1 - (1 - a)^n (wpow_neg_one), k = 0 is n a, k = 1 is (1 + a)^n - 1 (B4)"),
  ("no", "", "every k != 0 is the k = 1 ladder rescaled (fexpK_scale); k = 0 cannot be reached (lift_zero_not_injective)"),
  ("slides", "C5", "D_k F = F'/(1 + kF) obeys the product rule and the fundamental theorem at every k: ordinary (0), geometric/product (1), hazard (-1) (F1-F4)"),
  ("no", "", "lives on the determinant dial d; at d = 0 it is group 1 (turning k at fixed d != 0 crosses the parabola: the d survey's business)"),

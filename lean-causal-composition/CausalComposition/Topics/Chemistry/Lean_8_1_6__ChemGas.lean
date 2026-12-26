@@ -31,7 +31,7 @@ open scoped CircleOp
 
 /-- The two corrections multiply: (1 + α)(1 − β) = 1 + α ◯ (−β). -/
 theorem two_corrections (α β : Moves.Fraction) : (1 + α) * (1 - β) = 1 + (α ◯ (-β)) := by
-  rw [circ_lift]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- The corner of the two corrections is −αβ. -/
 theorem corner (α β : Moves.Fraction) : α ◯ (-β) = α - β - α * β := by
@@ -50,7 +50,7 @@ theorem critical_Z (a b : Moves.Fraction) (hb : b ≠ 0) :
 
 /-- Mayer for three pairs: (1 + f₁)(1 + f₂)(1 + f₃) = 1 + f₁ ◯ f₂ ◯ f₃. -/
 theorem mayer_three (f1 f2 f3 : Moves.Fraction) : (1 + f1) * (1 + f2) * (1 + f3) = 1 + (f1 ◯ f2 ◯ f3) := by
-  rw [circ_lift, circ_lift]
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes]
 
 /-- Expanded, the three-pair fold is the seven nonempty products: singles, pairs and the triangle. -/
 theorem mayer_clusters (f1 f2 f3 : Moves.Fraction) :

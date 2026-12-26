@@ -39,7 +39,7 @@ theorem cubeFold_lift (k : R) (l : List R) :
     1 + k * cubeFold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
   | nil => simp only [cubeFold, List.map, prodL]; grind
-  | cons a l ih => simp only [cubeFold, List.map, prodL]; rw [← ih, circK_lift]
+  | cons a l ih => simp only [cubeFold, List.map, prodL]; rw [← ih, slope_of_circK_equal_product_of_slopes]
 
 /-- At k = 1 the fold is the plain circle operation. -/
 theorem cubeFold_one (l : List R) : cubeFold 1 l = foldCirc l := by

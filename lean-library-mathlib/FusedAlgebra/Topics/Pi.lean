@@ -52,7 +52,7 @@ open CircleOp Finset
 operation, because norms multiply (`Zsqrtd.norm_mul`, the Brahmagupta–Fibonacci identity). -/
 theorem circle_closed (a b : GaussianInt) (ha : (1 + a).norm = 1) (hb : (1 + b).norm = 1) :
     (1 + (a ✳ b)).norm = 1 := by
-  rw [one_add_circ, Zsqrtd.norm_mul, ha, hb, one_mul]
+  rw [slope_of_circ_equal_product_of_slopes, Zsqrtd.norm_mul, ha, hb, one_mul]
 
 section Line
 
@@ -67,7 +67,7 @@ theorem one_add_mul_self_eq_one_iff (x : R) : (1 + x) * (1 + x) = 1 ↔ x = 0 �
 /-- In the circle operation units: `x ✳ x = 0` (a half turn twice is a full turn) exactly at `0` and
 `-2`. -/
 theorem circ_self_eq_zero_iff (x : R) : x ✳ x = 0 ↔ x = 0 ∨ x = -2 := by
-  rw [← one_add_mul_self_eq_one_iff, ← one_add_circ, add_eq_left]
+  rw [← one_add_mul_self_eq_one_iff, ← slope_of_circ_equal_product_of_slopes, add_eq_left]
 
 end Line
 

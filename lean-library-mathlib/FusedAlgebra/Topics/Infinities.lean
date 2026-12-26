@@ -37,7 +37,7 @@ theorem sumOnes_eq (n : ℕ) : ∑ _i ∈ range n, 1 = n := by simp
 
 /-- `n` ones composed make `2 ^ n - 1`. -/
 theorem circOnes_succ (n : ℕ) : mpow 1 n + 1 = 2 ^ n := by
-  rw [add_comm, one_add_mpow]
+  rw [add_comm, slope_of_circ_power_equal_power_of_slope]
 
 /-! ### The circle operation cube's layers (Pascal), weighted by `t` -/
 
@@ -56,7 +56,7 @@ operation) -/
 /-- The zoomed circle operation folded `n` times on `1` lifts to `(1 + t) ^ n`. -/
 theorem wOnes_spec {R : Type*} [CommSemiring R] (t : R) (n : ℕ) :
     t * wpow t 1 n + 1 = (1 + t) ^ n := by
-  simpa [add_comm] using one_add_mul_wpow t 1 n
+  simpa [add_comm] using slope_of_circK_power_equal_power_of_slope t 1 n
 
 /-- At `t = 0` the fold is plain counting. -/
 theorem wOnes_zero {R : Type*} [CommSemiring R] (n : ℕ) : wpow (0 : R) 1 n = n := by

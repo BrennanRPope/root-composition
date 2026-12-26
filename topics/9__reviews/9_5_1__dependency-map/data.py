@@ -179,7 +179,7 @@ INPUTS = {
 EDGES = [
  ("MA","AFF","L","k_slice, app_comp (OrderDial); T_comp (GroupsLie)"),
  ("AFF","TW","L","order_gap (OrderDial); wedge_antisymm, dial_twist (WhyI)"),
- ("MA","CH","L","chain_two, chain_three (WhyI); foldCirc_lift (Base)"),
+ ("MA","CH","L","chain_two, chain_three (WhyI); slope_of_circ_aggregate_equal_product_of_slopes (Base)"),
  ("AFF","HP","N","why-i C1-C9; Milnor 1976 cited"),
  ("TW","I","C","six published roads; why-i B1-B8, D1-D4, H1-H2"),
  ("HP","I","N","why-i C5"),

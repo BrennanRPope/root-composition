@@ -12,7 +12,7 @@ fundamentally the same thing?
 Checks: `checks.py` → `checks_output.txt`, **37 of 37 pass** (exact fractions, numpy, a Poisson simulation).
 Lean: `lean/Lean_1_4_2__NegativeOdds.lean`, **22 theorems**, core Lean 4.37.0-rc1 against `FusedAlgebra.Lean_0_1__Base`, compiles clean, no
 `sorry`. In the shared library as `FusedAlgebra.Topics.Lean_1_4_2__NegativeOdds` (namespace `CircleOp.NegativeOdds`). On adding it, the
-old names `MultAdd`, `multAdd` and `multAdd_lift` became the library's current `CircleOp`, `circ` and `circ_lift`; no
+old names `MultAdd`, `multAdd` and `multAdd_lift` became the library's current `CircleOp`, `circ` and `slope_of_circ_equal_product_of_slopes`; no
 statement or proof step changed otherwise. Pictures: `figures.py` → `figures/`.
 
 ## The result in two sentences

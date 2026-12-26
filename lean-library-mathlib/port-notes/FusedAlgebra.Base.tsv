@@ -1,7 +1,7 @@
 original	status	new_name	note
 multAdd	ported	CircleOp.circ	notation ✳ (was ⊞), scoped in CircleOp; defined for any [Add R] [Mul R]
 multAdd_def	ported	CircleOp.circ_def	
-multAdd_lift	ported	CircleOp.one_add_circ	renamed to mathlib style
+multAdd_lift	ported	CircleOp.slope_of_circ_equal_product_of_slopes	renamed to mathlib style
 multAdd_lift'	ported	CircleOp.circ_add_one	renamed
 multAdd_comm	ported	CircleOp.circ_comm	also PreQuasiregular.instCommMonoid and Std.Commutative instance
 multAdd_assoc	ported	CircleOp.circ_assoc	proved from mul_assoc in PreQuasiregular; Std.Associative instance
@@ -10,7 +10,7 @@ zero_multAdd	ported	CircleOp.zero_circ	simp
 multAdd_excess	dropped	CircleOp.circ_def	was rfl, same statement as circ_def
 wAdd	ported	CircleOp.circK	
 wAdd_def	ported	CircleOp.circK_def	
-wAdd_lift	ported	CircleOp.one_add_mul_circK	renamed
+wAdd_lift	ported	CircleOp.slope_of_circK_equal_product_of_slopes	renamed
 wAdd_scale	ported	CircleOp.mul_circK	renamed
 wAdd_comm	ported	CircleOp.circK_comm	
 wAdd_assoc	ported	CircleOp.circK_assoc	
@@ -27,16 +27,16 @@ pow_add'	mathlib	pow_add
 mul_pow'	mathlib	mul_pow	
 one_pow'	mathlib	one_pow	
 mpow	ported	CircleOp.mpow	now defined as the power in PreQuasiregular R; mpow_zero, mpow_succ, mpow_one, mpow_mul added
-mpow_lift	ported	CircleOp.one_add_mpow	renamed; proved by map_pow oneAddHom
+mpow_lift	ported	CircleOp.slope_of_circ_power_equal_power_of_slope	renamed; proved by map_pow oneAddHom
 mpow_add	ported	CircleOp.mpow_add	proved by pow_add
 wpow	ported	CircleOp.wpow	
-wpow_lift	ported	CircleOp.one_add_mul_wpow	renamed
+wpow_lift	ported	CircleOp.slope_of_circK_power_equal_power_of_slope	renamed
 wpow_one	ported	CircleOp.wpow_one	
 foldMA	ported	CircleOp.foldCirc	renamed; defined as List.prod in PreQuasiregular R
 prodL	mathlib	List.prod	
 sumL	mathlib	List.sum	
 foldMA_append	ported	CircleOp.foldCirc_append	proved by List.prod_append
-foldMA_lift	ported	CircleOp.one_add_foldCirc	proved by map_list_prod oneAddHom
+foldMA_lift	ported	CircleOp.slope_of_circ_aggregate_equal_product_of_slopes	proved by map_list_prod oneAddHom
 foldMA_perm	ported	CircleOp.foldCirc_perm	proved by List.Perm.prod_eq
 groups	mathlib	List.sublists'	same recursion (List.sublists'_cons)
 sumL_append	mathlib	List.sum_append	

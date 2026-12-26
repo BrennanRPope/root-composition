@@ -106,9 +106,9 @@ is <strong>no</strong>, with the reason.</p>
 addition at 0, compounding at 1.</em></p>
 <ul>
 <li><strong>The formula.</strong> 1 + k(x₁ ∘ₖ … ∘ₖ xₙ) = ∏(1 + k·xᵢ), and the fold is the sum over the cube's corners with weight
-  k^(|S|−1) (checks B1, B2; Lean <code>circK_lift</code>, <code>Combinatorics.kfold_lift</code>, <code>one_add_foldCirc_eq_corners</code> at k = 1).</li>
+  k^(|S|−1) (checks B1, B2; Lean <code>slope_of_circK_equal_product_of_slopes</code>, <code>Combinatorics.kfold_lift</code>, <code>one_add_foldCirc_eq_corners</code> at k = 1).</li>
 <li><strong>Stops.</strong> k = −1: P(at least one) of independent events, the union rule (B3, <code>circK_either</code>). k = 0: the sum. k = 1:
-  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, <code>wpow_lift</code>, <code>wpow_neg_one</code>).</li>
+  the product minus one. Powers: 1 − (1 − a)ⁿ, n·a, (1 + a)ⁿ − 1 (B4, <code>slope_of_circK_power_equal_power_of_slope</code>, <code>wpow_neg_one</code>).</li>
 <li><strong>Matrices.</strong> With a matrix in place of a number the fold is det(I + kA), and the walls sit at k = −1/λ for each
   eigenvalue λ (B5; <code>mathlib-map/</code> proves this is the quasispectrum). Here k is not a unit, because A is fixed.</li>
 <li><strong>Logistic and softmax.</strong> The normaliser 1 + (∏(1 + kxᵢ) − 1)/k runs from softmax with a "none" option (k → 0) to
@@ -160,7 +160,7 @@ splits at k = −1.</em></p>
 <li>Sugeno's λ-measure, μ(A ∪ B) = μA ∘λ μB for disjoint sets, is the dial with k = λ. <strong>Normalisation pins k</strong> (E1): Σg &lt; 1
   gives λ &gt; 0, where the Möbius masses λ^(|S|−1)∏g are all ≥ 0 (a belief function, E2); Σg &gt; 1 gives −1 &lt; λ &lt; 0, where
   the masses change sign (the plausibility side, whose dual measure has weight −λ/(1 + λ) &gt; 0, E3); Σg = 1 gives a
-  probability (E4). Lean: <code>aggregate_lift</code>, <code>lam_corners</code>, <code>lam_neg_one</code>, <code>no_norm_past_wall</code>, <code>dual_weight</code>.</li>
+  probability (E4). Lean: <code>slope_of_circK_aggregate_equal_product_of_slopes</code>, <code>lam_corners</code>, <code>lam_neg_one</code>, <code>no_norm_past_wall</code>, <code>dual_weight</code>.</li>
 <li><strong>The split at −1.</strong> λ never reaches −1: the wall −1/λ must stay outside [0, 1]. The "or" laws of chances do the
   opposite: they need the wall inside [0, 1], at the cure share π = −1/k (<code>where-k-moves/</code>), so k ≤ −1. k = −1, the union
   rule, is the one value that is both.</li>

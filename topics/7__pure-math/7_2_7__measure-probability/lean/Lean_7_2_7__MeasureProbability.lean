@@ -49,7 +49,7 @@ theorem lam_append (k : Rat) (A B : List Rat) : lam k (A ++ B) = circK k (lam k 
 theorem lam_lift (k : Rat) (l : List Rat) : 1 + k * lam k l = prodL (l.map (fun g => 1 + k * g)) := by
   induction l with
   | nil => simp only [lam, List.map, prodL]; grind
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [circK_lift, ih]
+  | cons g l ih => simp only [lam, List.map, prodL]; rw [slope_of_circK_equal_product_of_slopes, ih]
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
 theorem lam_scale (k : Rat) (l : List Rat) : k * lam k l = foldCirc (l.map (fun g => k * g)) := by
@@ -119,7 +119,7 @@ theorem norm_two_sign (k g1 g2 : Rat) (hk : k ≠ 0) (h1 : 0 < g1) (h2 : 0 < g2)
 theorem lam_incl_excl (k : Rat) (X Y Z : List Rat) :
     (1 + k * lam k (X ++ Y ++ Z)) * (1 + k * lam k Z)
       = (1 + k * lam k (X ++ Z)) * (1 + k * lam k (Y ++ Z)) := by
-  simp only [lam_append, circK_lift]; grind
+  simp only [lam_append, slope_of_circK_equal_product_of_slopes]; grind
 
 /-- Duality: if the whole space a, b, c is normalized, the dual measure
     μ*(S) = 1 − μ(complement) obeys the dial with weight circInv λ. -/
@@ -188,7 +188,7 @@ theorem lam_equal_atoms (k g : Rat) (m : Nat) :
 /-- Below the wall stays below the wall: positive lifts multiply to a positive lift. -/
 theorem wall_blocks (k a b : Rat) (ha : 0 < 1 + k * a) (hb : 0 < 1 + k * b) :
     0 < 1 + k * circK k a b := by
-  rw [circK_lift]; exact Rat.mul_pos ha hb
+  rw [slope_of_circK_equal_product_of_slopes]; exact Rat.mul_pos ha hb
 
 /-- For any list of atoms below the wall, the measure stays below the wall. -/
 theorem wall_list (k : Rat) (l : List Rat) (h : ∀ g ∈ l, 0 < 1 + k * g) :

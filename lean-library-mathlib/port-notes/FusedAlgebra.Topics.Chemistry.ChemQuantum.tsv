@@ -1,5 +1,5 @@
 original	status	new_name	note
-fragments_multAdd	ported	ChemQuantum.fragments_circ	one line from CircleOp.one_add_circ
+fragments_multAdd	ported	ChemQuantum.fragments_circ	one line from CircleOp.slope_of_circ_equal_product_of_slopes
 cisd_drops_corner	ported	ChemQuantum.cisd_drops_corner	
 three_fragments	ported	ChemQuantum.three_fragments	
 cisd_drops_three	ported	ChemQuantum.cisd_drops_three	

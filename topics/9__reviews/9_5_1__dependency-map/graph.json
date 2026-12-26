@@ -212,7 +212,7 @@
    "source": "MA",
    "target": "CH",
    "kind": "proved in Lean",
-   "note": "chain_two, chain_three (WhyI); foldCirc_lift (Base)"
+   "note": "chain_two, chain_three (WhyI); slope_of_circ_aggregate_equal_product_of_slopes (Base)"
   },
   {
    "source": "MA",

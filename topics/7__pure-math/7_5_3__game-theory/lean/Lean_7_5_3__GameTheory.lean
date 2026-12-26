@@ -41,7 +41,7 @@ theorem dfold_lift (k : R) (l : List R) :
     1 + k * dfold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
   | nil => simp only [dfold, List.map, prodL]; grind
-  | cons a l ih => simp only [dfold, List.map, prodL]; rw [circK_lift, ih]
+  | cons a l ih => simp only [dfold, List.map, prodL]; rw [slope_of_circK_equal_product_of_slopes, ih]
 
 theorem dfold_append (k : R) (S T : List R) :
     dfold k (S ++ T) = circK k (dfold k S) (dfold k T) := by
@@ -58,7 +58,7 @@ theorem dfold_one (l : List R) : dfold 1 l = foldCirc l := by
 
 /-- Two bets at fraction f: the returns combine by the dial with k = f. -/
 theorem kelly_compose (f r₁ r₂ : R) :
-    (1 + f * r₁) * (1 + f * r₂) = 1 + f * circK f r₁ r₂ := (circK_lift f r₁ r₂).symm
+    (1 + f * r₁) * (1 + f * r₂) = 1 + f * circK f r₁ r₂ := (slope_of_circK_equal_product_of_slopes f r₁ r₂).symm
 
 /-- Many bets: wealth is 1 + f·(r₁ ◯_f r₂ ◯_f … ◯_f rₙ). -/
 theorem kelly_many (f : R) (rs : List R) :

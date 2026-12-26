@@ -140,7 +140,7 @@ variable {R : Type} [CommSemiring R]
     Settings of the relation:
     - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
       (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
-      (`CircleOp.aggregate_lift`);
+      (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
     - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
     - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
       of aggregate);
@@ -477,7 +477,7 @@ theorem slope_after_repeated_step {k h : R} (f : Nat → R) (link : ∀ n, f (n 
     fun i _ => (circK_comm k _ _).trans (link i).symm
   rw [show (List.range n).map (fun _ => h) = List.replicate n h by rw [List.map_const', List.length_range],
     aggregate_replicate_eq_wpow] at c
-  rw [← c, circK_lift, wpow_lift, CommSemiring.mul_comm]
+  rw [← c, slope_of_circK_equal_product_of_slopes, slope_of_circK_power_equal_power_of_slope, CommSemiring.mul_comm]
 
 /-- **A running sum telescopes** when its steps, scaled by c, are the rises of g: c·f n + g 0 = g n. Plain words: add up the
     rises and only the two ends are left. Collapse on dial 0, with the factor c taken through the chain.

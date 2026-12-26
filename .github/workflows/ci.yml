@@ -1,8 +1,8 @@
 # The framework, checked on every push and pull request to main.
 # Fails loudly if any Lean proof breaks (core library or the Mathlib version), if any theorem uses `sorry` or an axiom beyond
 # Lean's standard three, if the assumptions ledger is out of date, or if any of the framework checks in
-# tools/checks_framework.txt fail. Brennan, Nov 29: "I only want the tests that behave as unit tests for the
-# framework we rely on to run on each CI build". The research checks run in research-checks.yml and the
+# tools/checks_framework.txt fail. Only checks that work as unit tests of the
+# framework run here. The research checks run in research-checks.yml and the
 # slow numeric runs in slow-checks.yml, both started by hand. It never tags, releases or touches VERSION.
 name: CI
 
@@ -124,7 +124,7 @@ jobs:
 
       - name: Run the framework checks and compare with the saved output
         # Only the checks that test the framework itself (the cube, the rungs, the dials, the circle
-        # operation) run on every push (Brennan, Nov 29), plus a few light unit tests from research pages,
+        # operation) run on every push, plus a few light unit tests from research pages,
         # listed at the end of tools/checks_framework.txt. The Lean builds above are the core of CI.
         # Every other quick check runs in research-checks.yml and the slow ones in slow-checks.yml, both
         # started by hand from the Actions tab. One-time runs that record a miss

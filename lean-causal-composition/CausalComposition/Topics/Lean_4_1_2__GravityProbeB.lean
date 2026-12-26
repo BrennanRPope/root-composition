@@ -56,7 +56,7 @@ theorem fractions_fuse (p a b : Moves.Fraction) (h : 1 - p = (1 - a) * (1 - b)) 
 
 /-- And back: the circle-operation form gives the product of factors. -/
 theorem fuse_factors (a b : Moves.Fraction) : 1 + ((-a) ◯ (-b)) = (1 - a) * (1 - b) := by
-  rw [circ_lift]; constructive_ring
+  rw [slope_of_circ_equal_product_of_slopes]; constructive_ring
 
 /-- The same law is the dial's weight −1: p = a + b − ab ("either twist"). -/
 theorem fuse_weight_minus_one (a b : Moves.Fraction) : -((-a) ◯ (-b)) = a + b + (-1) * a * b := by

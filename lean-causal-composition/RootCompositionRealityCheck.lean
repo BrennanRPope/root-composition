@@ -161,7 +161,7 @@ theorem undoK_off (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : 1 + k * undoK k
   intro z; rw [z, OrderedFieldFacts.zero_mul] at this; exact Moves.Fraction.zero_ne_one this
 
 theorem circK_off (k a b : Moves.Fraction) (ha : 1 + k * a ≠ 0) (hb : 1 + k * b ≠ 0) : 1 + k * CircleOp.circK k a b ≠ 0 := by
-  rw [CircleOp.circK_lift]
+  rw [CircleOp.slope_of_circK_equal_product_of_slopes]
   intro z; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero z with z | z
   · exact ha z
   · exact hb z

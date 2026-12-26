@@ -99,7 +99,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- n copies of 1 under ◯[k] lift to (1 + k)ⁿ: with q = k + 1, that is qⁿ,
     so the weighted power is the q-integer (qⁿ − 1)/(q − 1). -/
 theorem q_integer (k : R) (n : Nat) : 1 + k * wpow k 1 n = (1 + k) ^ n := by
-  have := wpow_lift k 1 n
+  have := slope_of_circK_power_equal_power_of_slope k 1 n
   rw [show k * (1 : R) = k by grind] at this
   exact this
 

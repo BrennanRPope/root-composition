@@ -46,7 +46,7 @@ theorem nonempty_subsets (m n : ℕ) : ((2 : R) ^ m - 1) ✳ (2 ^ n - 1) = 2 ^ (
 add" is the `k = 0` shadow that drops the corner `e₁ * e₂`. -/
 theorem product_error (x y e₁ e₂ : R) :
     x * (1 + e₁) * (y * (1 + e₂)) = x * y * (1 + (e₁ ✳ e₂)) := by
-  rw [one_add_circ]; ring
+  rw [slope_of_circ_equal_product_of_slopes]; ring
 
 /-- The corner that the first-order rule drops. -/
 theorem product_error_corner (e₁ e₂ : R) : e₁ ✳ e₂ - (e₁ + e₂) = e₁ * e₂ := by
@@ -70,7 +70,7 @@ theorem boyle_partner (a b : K) (ha : 1 + a ≠ 0) (h : a ✳ b = 0) : b = circI
 `(1 + a) * (1 - d₁) = 1` and `(1 + b) * (1 - d₂) = 1` then the totals match the same way. -/
 theorem boyle_gain_loss (a b d₁ d₂ : R) (h₁ : (1 + a) * (1 - d₁) = 1)
     (h₂ : (1 + b) * (1 - d₂) = 1) : (1 + (a ✳ b)) * (1 - circK (-1) d₁ d₂) = 1 := by
-  rw [one_add_circ, circK_neg_one]
+  rw [slope_of_circ_equal_product_of_slopes, circK_neg_one]
   linear_combination (1 + b) * (1 - d₂) * h₁ + h₂
 
 /-! ### Kepler's third law and Newton's inverse square: circle powers -/
@@ -89,7 +89,7 @@ example : (1 + 7) ^ 2 = (1 + 3) ^ 3 := by decide
 `ρ ✳ ρ`. -/
 theorem inverse_square (ρ : K) (h : 1 + (ρ ✳ ρ) ≠ 0) :
     ((1 + ρ) ^ 2)⁻¹ = 1 + circInv (ρ ✳ ρ) := by
-  rw [sq, ← one_add_circ]; exact inv_one_add _ h
+  rw [sq, ← slope_of_circ_equal_product_of_slopes]; exact inv_one_add _ h
 
 /-! ### Newton's law of cooling: the gap left behind compounds at `k = -1` -/
 
@@ -119,7 +119,7 @@ theorem lenses_apart (P₁ d P₂ : R) :
   simp [lens, gap, circK_def]; ring
 
 /-- Each lens's squeeze factor `1 - d * P` (how much a parallel beam narrows over the gap)
-multiplies. This is `CircleOp.one_add_mul_circK` at `k = -d`. -/
+multiplies. This is `CircleOp.slope_of_circK_equal_product_of_slopes` at `k = -d`. -/
 theorem squeeze_multiplies (P₁ d P₂ : R) :
     1 - d * circK (-d) P₁ P₂ = (1 - d * P₁) * (1 - d * P₂) := by
   simp only [circK_def]; ring

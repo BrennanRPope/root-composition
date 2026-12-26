@@ -54,7 +54,7 @@ theorem fold_lift (k : Rat) (l : List Rat) :
     1 + k * fold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
   | nil => simp only [fold, List.map, prodL]; grind
-  | cons x l ih => simp only [fold, List.map, prodL]; rw [circK_lift, ih]
+  | cons x l ih => simp only [fold, List.map, prodL]; rw [slope_of_circK_equal_product_of_slopes, ih]
 
 /-- k·fold is the plain circle operation of the scaled eigenvalues k·μᵢ. -/
 theorem fold_scale (k : Rat) (l : List Rat) : k * fold k l = foldCirc (l.map (fun x => k * x)) := by

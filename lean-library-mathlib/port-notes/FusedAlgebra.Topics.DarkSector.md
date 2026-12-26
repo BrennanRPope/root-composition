@@ -1,7 +1,7 @@
 # FusedAlgebra.Topics.DarkSector
 
 - `redshift_compose`, `redshift_compose_int`, `redshift_power` are exactly
-  `CircleOp.one_add_circ` and `CircleOp.one_add_mpow` (with the sides swapped), so they are
+  `CircleOp.slope_of_circ_equal_product_of_slopes` and `CircleOp.slope_of_circ_power_equal_power_of_slope` (with the sides swapped), so they are
   dropped rather than restated.
 - `add_le_circ` and `sum_le_foldCirc` (were `multAdd_ge_add`, `foldMA_ge_sum` on `ℕ`) are
   stated in an ordered semiring and so carry nonnegativity hypotheses; on `ℕ` these are

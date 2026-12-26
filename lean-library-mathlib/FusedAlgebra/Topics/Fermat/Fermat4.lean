@@ -78,7 +78,7 @@ open CircleOp in
 mathlib's `fermatLastTheoremFour`, through `fermatLastTheoremFor_iff_rat`. -/
 theorem fourth_power_ne_mpow_four (q s : ℚ) (hq : q ≠ 0) : q ^ 4 ≠ mpow s 4 := by
   intro h
-  have hlift : 1 ^ 4 + q ^ 4 = (1 + s) ^ 4 := by rw [h, one_pow, one_add_mpow]
+  have hlift : 1 ^ 4 + q ^ 4 = (1 + s) ^ 4 := by rw [h, one_pow, slope_of_circ_power_equal_power_of_slope]
   have hs : 1 + s ≠ 0 := by
     intro h0
     rw [h0] at hlift

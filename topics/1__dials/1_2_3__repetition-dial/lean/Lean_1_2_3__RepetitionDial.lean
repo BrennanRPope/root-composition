@@ -51,12 +51,12 @@ variable {R : Type} [Lean.Grind.CommRing R]
     1 + kb, their product is 1 + k(a ◯[k] b). -/
 theorem atoms_compose (k a b A B : R) (hA : 1 + k * a = A) (hB : 1 + k * b = B) :
     1 + k * circK k a b = A * B := by
-  rw [← hA, ← hB]; exact circK_lift k a b
+  rw [← hA, ← hB]; exact slope_of_circK_equal_product_of_slopes k a b
 
 /-- Three atoms: the order of composing does not matter. -/
 theorem atoms_compose3 (k a b c : R) :
     1 + k * circK k (circK k a b) c = (1 + k * a) * (1 + k * b) * (1 + k * c) := by
-  rw [circK_lift, circK_lift]
+  rw [slope_of_circK_equal_product_of_slopes, slope_of_circK_equal_product_of_slopes]
 
 end Compose
 

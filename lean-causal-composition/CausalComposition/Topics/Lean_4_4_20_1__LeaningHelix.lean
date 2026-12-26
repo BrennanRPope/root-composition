@@ -865,7 +865,7 @@ theorem selfPow_hom (k a b : Moves.Fraction) : ∀ n : Nat,
 
 theorem selfPow_lift (k a : Moves.Fraction) : ∀ n : Nat,
     1 + k * selfPow k (n + 1) a = (1 + k * selfPow k n a) * (1 + k * a) :=
-  fun n => CircleOp.circK_lift k (selfPow k n a) a
+  fun n => CircleOp.slope_of_circK_equal_product_of_slopes k (selfPow k n a) a
 
 /-- The only units change of adding (in whole numbers) is scaling: an adding-respecting map is f n = n · f 1. -/
 theorem additive_is_scaling (f : Int → Int) (hf : ∀ a b, f (a + b) = f a + f b) :
@@ -1435,7 +1435,7 @@ theorem rate_sq (D : Moves.Fraction) : rate D * rate D = 1 - speed D * speed D :
   constructive_arith
 
 /-- Composing two velocities multiplies their Doppler factors, which is the operation on dial k: the elements
-(D² − 1)/k and (E² − 1)/k compose by a + b + k·ab to ((DE)² − 1)/k (the lift, `CircleOp.circK_lift`; written out here, `a + b + k·ab` is `CircleOp.circK k a b`). -/
+(D² − 1)/k and (E² − 1)/k compose by a + b + k·ab to ((DE)² − 1)/k (the lift, `CircleOp.slope_of_circK_equal_product_of_slopes`; written out here, `a + b + k·ab` is `CircleOp.circK k a b`). -/
 theorem compose_is_operation (k D E : Moves.Fraction) (hk : k ≠ 0) :
     let a := (D * D - 1) / k
     let b := (E * E - 1) / k

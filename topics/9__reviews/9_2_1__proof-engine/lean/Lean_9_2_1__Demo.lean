@@ -60,9 +60,9 @@ theorem inv_by_moves {K : Type} [Field K] (u : K) (h : 1 + u ≠ 0) :
 end FusedPictures.Demo
 
 #shape CircleOp.circ_assoc
-#shape CircleOp.circK_lift
+#shape CircleOp.slope_of_circK_equal_product_of_slopes
 #shape CircleOp.circ_circInv
-#shape CircleOp.mpow_lift
+#shape CircleOp.slope_of_circ_power_equal_power_of_slope
 #print axioms FusedPictures.Demo.inv_by_moves
 #print axioms FusedPictures.Demo.mpow_add_by_moves
 #print axioms FusedPictures.Demo.assoc_by_moves

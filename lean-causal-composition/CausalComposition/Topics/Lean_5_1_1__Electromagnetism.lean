@@ -302,7 +302,7 @@ theorem half_charts (t1 t2 : Moves.Fraction) :
     circle inverses: 1 + (a₁ ◯ a₂ ◯ a₃⁻ ◯ a₄⁻) = (1 + a₁)(1 + a₂)/((1 + a₃)(1 + a₄)). -/
 theorem plaquette (a1 a2 a3 a4 : Moves.Fraction) (h3 : 1 + a3 ≠ 0) (h4 : 1 + a4 ≠ 0) :
     1 + (a1 ◯ a2 ◯ circInv a3 ◯ circInv a4) = (1 + a1) * (1 + a2) / ((1 + a3) * (1 + a4)) := by
-  rw [circ_lift, circ_lift, circ_lift, ← inv_one_add a3 h3, ← inv_one_add a4 h4]
+  rw [slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, slope_of_circ_equal_product_of_slopes, ← inv_one_add a3 h3, ← inv_one_add a4 h4]
   constructive_arith
 
 /-- **Discrete Stokes**: with link lifts b₁, s, t₁, l (left square) and b₂, r, t₂, s (right square,

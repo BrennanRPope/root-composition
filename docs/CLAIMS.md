@@ -159,7 +159,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C146 | theorem | 1 | ready | reframing | Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two … | C01 |
 | C147 | theorem | 1 | ready | reframing | Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, a named … | C146 |
 | C148 | theorem | 1 | ready | reframing | Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's meeting, a named reading, two … | C146 |
-| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values … | C01, C47, C70, C119, C146, C147, C148 |
+| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells meeting as a product (core results 2.13 to 2.15), a quarter turn … | C01, C47, C70, C119, C146, C147, C148 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
 | C104 | theorem | 2 | ready | reframing, bound | Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Axiom 7, now core results 2.13 to 2.15, narrows to one unproven piece: side by side two cells meet only by a plain … | C02, C82 |
@@ -449,7 +449,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C146 [theorem, reframing] Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting …
         C147 [theorem, reframing] Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, …
         C148 [theorem, reframing] Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13's …
-    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), a quarter turn …   (also uses C47, C70, C119, C146, C147, C148)
+    C82 [theorem, reframing] With turns as multiplications (C119) and two cells meeting as a product (core results …   (also uses C47, C70, C119, C146, C147, C148)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -509,7 +509,7 @@ The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 
 The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
 
 - **Page:** [0.1.1-S](../topics/0__trunk/0_1_1__axioms/README.md) Mult-add as an axiom: what follows (write-up ready)
-- **Lean:** `CircleOp.circK_lift`
+- **Lean:** `CircleOp.slope_of_circK_equal_product_of_slopes`
 - **Importance 0 (foundation):** Foundation: the lift that turns the operation into multiplication; most other rows are one use of it.
 - **Uses:** C01
 - **Sources and notes:** Same sources as C01
@@ -841,7 +841,7 @@ Meetings lose nothing (core result 2.15; axiom 7c until Dec 18, 2026): with 2.13
 
 ### C82 · theorem · reframing
 
-With turns as multiplications (C119) and two cells as a product (C120), a quarter turn the cells share makes values complex; Lean proves this over the constructive reals, free of choice, with the rival rungs ruled out and local tomography (16 of 16), while each cell's quarter turn and its being shared exactly are still argued on the page.
+With turns as multiplications (C119) and two cells meeting as a product (core results 2.13 to 2.15), a quarter turn the cells share makes values complex; Lean proves this over the constructive reals, free of choice, with the rival rungs ruled out and local tomography (16 of 16), while each cell's quarter turn and its being shared exactly are still argued on the page.
 
 - **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
 - **Lean:** `Moves.Limits.ComplexFromConstructiveReals.complex_scalars_of_central_quarter_turn`, `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `WhyComplex.local_reads_see_every_joint_value`, `NumberJobs.oct_not_grouped`

@@ -41,7 +41,7 @@ variable {R : Type*}
 /-- The list lift with the `1` on the right: `(x₁ ✳ ⋯ ✳ xₙ) + 1 = (x₁ + 1) * ⋯ * (xₙ + 1)`. -/
 theorem foldCirc_add_one [Semiring R] (rs : List R) :
     foldCirc rs + 1 = (rs.map (· + 1)).prod := by
-  rw [add_comm, one_add_foldCirc]
+  rw [add_comm, slope_of_circ_aggregate_equal_product_of_slopes]
   exact congrArg List.prod (List.map_congr_left fun x _ ↦ add_comm 1 x)
 
 variable [CommSemiring R]

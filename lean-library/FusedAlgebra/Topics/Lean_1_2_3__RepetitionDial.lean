@@ -54,7 +54,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
     1 + kb, their product is 1 + k(a ◯[k] b). -/
 theorem atoms_compose (k a b A B : R) (hA : 1 + k * a = A) (hB : 1 + k * b = B) :
     1 + k * circK k a b = A * B := by
-  rw [← hA, ← hB]; exact circK_lift k a b
+  rw [← hA, ← hB]; exact slope_of_circK_equal_product_of_slopes k a b
 
 -- `atoms_compose3` (Three atoms): same statement as `CircleOp.DialAudit.odds_absorb_k_lift`, kept there (one proof per fact, Dec 17, 2026).
 

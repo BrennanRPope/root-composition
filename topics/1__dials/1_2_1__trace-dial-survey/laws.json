@@ -21,14 +21,14 @@
    "modules": "Base, Cube",
    "verdict": "slides",
    "candidate": "C1",
-   "reason": "1 + k(x1 o ... o xn) = prod(1 + k xi): inclusion-exclusion (-1), sums (0), products (1); circK_lift, kfold_lift, incl_excl3 (B1-B3)"
+   "reason": "1 + k(x1 o ... o xn) = prod(1 + k xi): inclusion-exclusion (-1), sums (0), products (1); slope_of_circK_equal_product_of_slopes, kfold_lift, incl_excl3 (B1-B3)"
   },
   {
    "law": "Powers: 1 + a^(n) = (1 + a)^n",
    "modules": "Base",
    "verdict": "slides",
    "candidate": "C1",
-   "reason": "wpow_lift at every k; k = -1 is 1 - (1 - a)^n (wpow_neg_one), k = 0 is n a, k = 1 is (1 + a)^n - 1 (B4)"
+   "reason": "slope_of_circK_power_equal_power_of_slope at every k; k = -1 is 1 - (1 - a)^n (wpow_neg_one), k = 0 is n a, k = 1 is (1 + a)^n - 1 (B4)"
   },
   {
    "law": "Rungs, height flow, Abel ruler",

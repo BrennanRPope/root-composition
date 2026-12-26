@@ -151,7 +151,7 @@ def growth : List Moves.Fraction → Moves.Fraction
 
 /-- Returns compounded over a list of periods are the aggregate of their chain on dial 1, and that is the growth minus 1. -/
 theorem mall_growth (rs : List Moves.Fraction) : (chain 1 rs).aggregate = growth rs - 1 := by
-  rw [aggregate_one_eq_foldCirc, Moves.list_product_eq_prodL growth (fun r => 1 + r) rfl (fun _ _ => rfl) rs, ← foldCirc_lift]
+  rw [aggregate_one_eq_foldCirc, Moves.list_product_eq_prodL growth (fun r => 1 + r) rfl (fun _ _ => rfl) rs, ← slope_of_circ_aggregate_equal_product_of_slopes]
   constructive_ring
 
 theorem gsum_le (q j : Moves.Fraction) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N : Nat) : j * gsum q N ≤ 1 := by

@@ -20,7 +20,7 @@
 
   LIBRARY NOTE: the local infix for circ was replaced by Base's scoped ◯ (`open scoped CircleOp`) in the 1.0 rename.
   Merged unchanged at Topics/Chemistry/Lean_8_1_3__ChemPeriodic; it now uses Base's ◯. No exact twins:
-  q_integer is wpow_lift at a = 1, and the Nat corner laws are Nat-only.
+  q_integer is slope_of_circK_power_equal_power_of_slope at a = 1, and the Nat corner laws are Nat-only.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
@@ -34,7 +34,7 @@ open scoped CircleOp
 
 /-- The shell square: (m + 1)² = 1 + m ◯ m, with m = n − 1. -/
 theorem shell_square (m : Nat) : (m + 1) * (m + 1) = 1 + (m ◯ m) := by
-  rw [← circ_lift', Nat.add_comm]
+  rw [← circ_add_one, Nat.add_comm]
 
 /-- Orbitals in subshells l = 0 … m. -/
 def shellOrbitals : Nat → Nat
@@ -63,7 +63,7 @@ theorem shell_capacity (m : Nat) : 2 * shellOrbitals m = 2 * ((m + 1) * (m + 1))
 /-- SO(4): two independent spins with multiplicity n each give n · n states,
     and (n − 1) combines by the circle operation with itself. -/
 theorem two_spins (a b : Nat) : (a + 1) * (b + 1) = 1 + (a ◯ b) := by
-  rw [← circ_lift', Nat.add_comm]
+  rw [← circ_add_one, Nat.add_comm]
 
 /-! ## Madelung diagonals and the periods -/
 
@@ -112,7 +112,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- n copies of 1 under ◯[k] lift to (1 + k)ⁿ: with q = k + 1, that is qⁿ,
     so the weighted power is the q-integer (qⁿ − 1)/(q − 1). -/
 theorem q_integer (k : R) (n : Nat) : 1 + k * wpow k 1 n = (1 + k) ^ n := by
-  have := wpow_lift k 1 n
+  have := slope_of_circK_power_equal_power_of_slope k 1 n
   rw [show k * (1 : R) = k by constructive_ring] at this
   exact this
 

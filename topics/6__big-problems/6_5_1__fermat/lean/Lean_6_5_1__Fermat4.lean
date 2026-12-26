@@ -219,7 +219,7 @@ theorem fermat4 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ z^4 
     s^(◯4) = (1 + s)⁴ − 1. -/
 theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 := by
   intro h
-  have hlift : 1 + q^4 = (1 + s)^4 := by rw [h]; exact mpow_lift s 4
+  have hlift : 1 + q^4 = (1 + s)^4 := by rw [h]; exact slope_of_circ_power_equal_power_of_slope s 4
   generalize 1 + s = r at hlift
   have den_ne (t : Rat) : (t.den : Rat) ≠ 0 := by
     intro h0

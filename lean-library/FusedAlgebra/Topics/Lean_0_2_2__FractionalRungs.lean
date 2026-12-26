@@ -24,7 +24,7 @@ open CircleOp
 
 /-! The corner dial a + b + k·a·b is the circle operation (called weighted mult-add before 1.0) `circK` of FusedAlgebra.Lean_0_1__Base;
   its commutative, associative, identity, lift, rescale and mirror laws are
-  circK_comm, circK_assoc, circK_zero, circK_lift, circK_scale and circK_flip there. -/
+  circK_comm, circK_assoc, circK_zero, slope_of_circK_equal_product_of_slopes, circK_scale and circK_flip there. -/
 
 /-- k = -1 is inclusion–exclusion: 1 - (1-a)(1-b) -/
 theorem dial_or (a b : Int) : circK (-1) a b = 1 - (1 - a) * (1 - b) := circK_either a b

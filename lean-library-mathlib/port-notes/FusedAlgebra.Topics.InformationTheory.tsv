@@ -1,5 +1,5 @@
 original	status	new_name	note
-climb	dropped	CircleOp.one_add_mul_wpow	identical to the Basic lemma once pw is ^
+climb	dropped	CircleOp.slope_of_circK_power_equal_power_of_slope	identical to the Basic lemma once pw is ^
 linearize	ported	InfoFused.linearize	any commutative semiring, any additive target
 lsum	mathlib	List.sum	
 outer	ported	InfoFused.outer	now (xs ×ˢ ys).map of the product; outer_nil and outer_cons give the old recursion

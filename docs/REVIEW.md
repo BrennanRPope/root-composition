@@ -81,8 +81,8 @@ work. Read for what CI can't see.
    taken ([NAMING-COLLISIONS.md](NAMING-COLLISIONS.md)), a sentence says what the statement says, a hypothesis says what to
    supply, and nothing is defined twice. A new name matches its neighbours: the same word for the same thing as the names
    beside it in its file and namespace, in the same order and form. No name is a person's where a descriptive one exists. A
-   line added to an `old_names.txt`, other than a renamed name's line that keeps only `variables`, or a poor word added to
-   `words.txt` is a must-fix.
+   line added to an `old_names.txt` is a must-fix, other than a renamed name's line that keeps only `variables` or, when the
+   check itself gets stricter, a name main already has. So is a poor word added to `words.txt`.
 8. **One job each.** A definition, function, field or move does one thing. Call out one that does two, such as a move that
    both does work and assembles other moves' work, or a name that needs "and" to be honest, and say how it would split.
    Different parameters for the same action are one job.

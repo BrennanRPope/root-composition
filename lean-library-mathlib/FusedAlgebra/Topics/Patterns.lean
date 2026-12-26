@@ -288,10 +288,10 @@ theorem one_add_mfib (x₀ x₁ : R) (n : ℕ) :
     1 + mfib x₀ x₁ (n + 1) = (1 + x₀) ^ Nat.fib n * (1 + x₁) ^ Nat.fib (n + 1) := by
   induction n using Nat.twoStepInduction with
   | zero => simp
-  | one => rw [mfib_succ_succ, one_add_circ]; simp [mul_comm]
+  | one => rw [mfib_succ_succ, slope_of_circ_equal_product_of_slopes]; simp [mul_comm]
   | more n ih₁ ih₂ =>
     have e : Nat.fib (n + 2 + 1) = Nat.fib (n + 1) + Nat.fib (n + 2) := Nat.fib_add_two
-    rw [mfib_succ_succ, one_add_circ, ih₂, ih₁, e, Nat.fib_add_two (n := n)]
+    rw [mfib_succ_succ, slope_of_circ_equal_product_of_slopes, ih₂, ih₁, e, Nat.fib_add_two (n := n)]
     ring
 
 /-- From `1, 1`: the circle Fibonacci numbers are `2 ^ F n - 1`

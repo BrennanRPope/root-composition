@@ -54,7 +54,7 @@ theorem dial_split (κ u₁ u₂ : R) : 1 + κ * circK κ u₁ u₂ = (1 + κ * 
   unfold circK; grind
 
 /-- An integer-step version: n equal pieces of interest u compose to wpow(κ, u, n). -/
-theorem dial_steps (κ u : R) (n : Nat) : 1 + κ * wpow κ u n = (1 + κ * u) ^ n := wpow_lift κ u n
+theorem dial_steps (κ u : R) (n : Nat) : 1 + κ * wpow κ u n = (1 + κ * u) ^ n := slope_of_circK_power_equal_power_of_slope κ u n
 
 -- LIBRARY: many_eyes (Many eyes: a group of n vigilant animals) was an exact twin of Metabolism.limitation_pow and is removed.
 

@@ -88,7 +88,7 @@ theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
 
 /-- Two items past the wall give a positive lift (the sign bit cancels in pairs). -/
 theorem past_wall_pair (a b : Moves.Fraction) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a b := by
-  rw [circ_lift]
+  rw [slope_of_circ_equal_product_of_slopes]
   have h : 0 < (-(1 + a)) * (-(1 + b)) := OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)
   constructive_linarith
 

@@ -51,7 +51,7 @@ theorem qnum_eq_wpow (q : R) (n : Nat) : qnum q n = wpow (q - 1) 1 n := by
 
 /-- The lift: 1 + (q − 1)·[n]_q = qⁿ. (So q-counting is circle-operation counting through x ↦ 1 + x.) -/
 theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
-  rw [qnum_eq_wpow, wpow_lift]
+  rw [qnum_eq_wpow, slope_of_circK_power_equal_power_of_slope]
   congr 1; grind
 
 /-- q-integers add by the circle operation, weight q − 1: [m+n] = [m] ◯[k] [n]. -/
@@ -74,7 +74,7 @@ theorem qnum_add_std (q : R) (m n : Nat) :
 /-- (q − 1)·[n]_q is the circle power (q − 1)^(◯n). -/
 theorem qnum_mpow (q : R) (n : Nat) : (q - 1) * qnum q n = mpow (q - 1) n := by
   have h1 := qnum_lift q n
-  have h2 := mpow_lift (q - 1) n
+  have h2 := slope_of_circ_power_equal_power_of_slope (q - 1) n
   have h3 : (1 : R) + (q - 1) = q := by grind
   rw [h3] at h2
   grind

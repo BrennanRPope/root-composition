@@ -1196,7 +1196,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   dimensions as a bare count written into axiom 2. *(guess)* He saw that the complex numbers already sat under two
   results (the 1 + 3 of one complex dial, C47, and quantum's k = i), so one assumption could stand in for both.
 - *Tried:* swapped in for the bare count, on his "Make the swap" (05:24): axiom 2 now says "a clock and rulers", and
-  axiom 6, now core result 2.11, says values are complex. From it, 2×2 Hermitian values give spacetime's (1, 3) form with the
+  axiom 6 said at the time that values are complex (since derived, C82). From it, 2×2 Hermitian values give spacetime's (1, 3) form with the
   operation's wall as the light cone (0.4.4), and quantum's amplitudes come along.
 - *Came out:* **adopted, flagged.** One patch now pays for two results, which is his test for a patch worth keeping.
   At 05:25 he asked to derive it; that work is next.

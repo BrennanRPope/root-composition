@@ -156,8 +156,9 @@ size 0) is a point, a line and a light cone.*
 | The polar view | fits with limits | needs m ≠ 0; the wall is the origin; on the real line the angle is only 0 or π |
 | Higher rungs (rung 3 and up), fractional rungs, the ℓp shape dials, the q-deformation | does not apply | these are not affine maps of the line; their pages keep their own letters |
 
-The Lean library keeps its names (`circ`, `circK`, `circK_lift`, `circInv`, …). Renaming them would break every topic file,
-the Mathlib port and the citation trail, and the new letters are about maps, not about the operation. The new module adds the
+The Lean library keeps its names for the operation (`circ`, `circK`), because the new letters are about maps, not about
+the operation. Its facts use the map's word, slope (`slope_of_circK_equal_product_of_slopes`; [the naming
+rule](../../../docs/NAMING-RULE.md)). The new module adds the
 map view beside them and Base's header points to it.
 
 ## What's open

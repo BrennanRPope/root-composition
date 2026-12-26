@@ -41,6 +41,6 @@ elab "#check_axioms_modules" : command => do
 
 #check_axioms_modules
 
-#check @CircFound.Rederived.CircleOp.mpow_lift
+#check @CircFound.Rederived.CircleOp.slope_of_circ_power_equal_power_of_slope
 #check @CircFound.Rederived.CircleOp.circ_circInv
-#check @CircFound.RederivedPeano.CircleOp.foldCirc_lift
+#check @CircFound.RederivedPeano.CircleOp.slope_of_circ_aggregate_equal_product_of_slopes

@@ -60,7 +60,7 @@ def liftProd (d : Nat → R) : Nat → R
 theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
   induction n with
   | zero => simp only [mint, liftProd]; grind
-  | succ n ih => rw [mint, liftProd, circ_lift, ih]
+  | succ n ih => rw [mint, liftProd, slope_of_circ_equal_product_of_slopes, ih]
 
 /-- Fundamental theorem, part 1: the last step of the integral is the integrand. -/
 theorem ftc_step (d : Nat → R) (n : Nat) : mint d (n + 1) = circ (mint d n) (d n) := rfl
@@ -76,7 +76,7 @@ theorem ftc (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat
 /-- The same in box form: the end box is the start box times every step. -/
 theorem ftc_box (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :
     1 + f n = (1 + f 0) * liftProd d n := by
-  rw [ftc f d h n, circ_lift, mint_lift]
+  rw [ftc f d h n, slope_of_circ_equal_product_of_slopes, mint_lift]
 
 /-- Straight lines are exponentials: constant circle-operation slope a gives a^(◯n). -/
 theorem mint_const (a : R) (n : Nat) : mint (fun _ => a) n = mpow a n := by
@@ -120,18 +120,18 @@ theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by
 theorem rate_product (h p q F G F' G' : R)
     (hF : F' = F * (1 + h * p)) (hG : G' = G * (1 + h * q)) :
     F' * G' = (F * G) * (1 + h * circK h p q) := by
-  rw [hF, hG, circK_lift]; grind
+  rw [hF, hG, slope_of_circK_equal_product_of_slopes]; grind
 
 /-- Weight 0 (step size 0) is ordinary calculus: rates just add. -/
 theorem rate_product_limit (p q : R) : circK 0 p q = p + q := circK_weight_zero p q
 
 /-- The time-scale exponential after n steps: 1 + h·p^(◯[h]n) = (1 + h·p)ⁿ. -/
-theorem ts_exp (h p : R) (n : Nat) : 1 + h * wpow h p n = (1 + h * p) ^ n := wpow_lift h p n
+theorem ts_exp (h p : R) (n : Nat) : 1 + h * wpow h p n = (1 + h * p) ^ n := slope_of_circK_power_equal_power_of_slope h p n
 
 /-- e_p · e_q = e_(p ◯[h] q): the exponential turns the circle operation with dial k into ×. -/
 theorem ts_exp_mul (h p q : R) (n : Nat) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  rw [ts_exp, ts_exp, ts_exp, ← OrderedFieldFacts.mul_pow, circK_lift]
+  rw [ts_exp, ts_exp, ts_exp, ← OrderedFieldFacts.mul_pow, slope_of_circK_equal_product_of_slopes]
 
 end Semiring
 

@@ -9,7 +9,7 @@
   glued), and every algebraic fact is proved once for any commutative ring in which 2 has a half, so it holds for
   them, for the fractions and for every rung's parts alike. No real-number type is used.
 
-  The claim (C82, core result 2.9): with turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (axioms 6 and 7 until Dec 18, 2026),
+  The claim (C82, core result 2.9): with turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026),
   axioms 1 to 3 pick complex values. The rungs to beat are real, quaternion and octonion. This file proves:
 
     W1 octonions break the operation's grouping (axiom 1): `NumberJobs.oct_not_grouped` (0.4.4.1).

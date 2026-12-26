@@ -31,7 +31,7 @@ def circ (k a b : Int) : Int := a + b + k * a * b
 
 theorem mean_law_curvature (K t₁ t₂ : Int) :
     1 + (-2 * K) * circ (-2 * K) t₁ t₂ = (1 + (-2 * K) * t₁) * (1 + (-2 * K) * t₂) :=
-  CircleOp.circK_lift (-2 * K) t₁ t₂
+  CircleOp.slope_of_circK_equal_product_of_slopes (-2 * K) t₁ t₂
 
 theorem piling_up (p₁ p₂ : Int) :
     p₁ * (1 - p₂) + p₂ * (1 - p₁) = circ (-2) p₁ p₂ := by
