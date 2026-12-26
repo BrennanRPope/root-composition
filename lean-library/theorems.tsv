@@ -440,7 +440,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.rim_inward	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_size	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_stretch_dies	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turn	propext
-FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turns_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_walk	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen	propext
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_plain	propext
@@ -737,7 +736,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.errBar_
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_holds	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ_close	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_const	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_pairs	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_sq_zero_one	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_x_zero_one	propext
@@ -762,7 +760,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRul
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_near_boxSum	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_scale	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.natCast_mul_inv_self	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.rsum_append	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.rsum_blocks	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.slopeBound_left	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.slopeBound_right	propext
@@ -1102,7 +1099,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.cei
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.floor_piece	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.grid_sums_around_area	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.le_of_close_fraction_bounds	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.lt_le_trans	
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.mapPieces_end	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.mapPieces_ok	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.mapPieces_sum	propext, Quot.sound
@@ -3673,7 +3669,6 @@ FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_mono	pro
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_nonneg	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pos	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pow2	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_div_pos	
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_le_pow2	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_pos	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_succ	propext
@@ -4482,8 +4477,6 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_keeps_interval	pro
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_param	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_speed	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boosts_dense	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.cancel_pos	
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.div_le_of	
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.dvd2_of_sq	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.dvd3_of_sq	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.e_gap	propext
@@ -4492,7 +4485,6 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.eighth_turn_not_exact	pr
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.fourier_exact	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.half_speed_not_exact	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.ivt	propext
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.le_div_of	
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_is_steps	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_le_up	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_mono	propext

@@ -1,4 +1,4 @@
-"""3.3.3.4.21 figure: a far cell coasts from u through z to 2z - u; a straight pull keeps its three readings in line, a bent one lets the middle fall off by the gap that shows the order."""
+"""3.3.3.4.21 figures. hm1: a far cell coasts from u through z to 2z - u; a straight pull keeps its three readings in line, a bent one lets the middle fall off by the gap that shows the order. hm2: the values along one step on dials 0 and 1, joined by their count."""
 import os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -35,3 +35,17 @@ panel(1, "A straight pull: the three stay in line", lambda x: .4 + .6 * x, BLUE,
 panel(2, "A bent pull: the middle falls off", lambda x: .12 + .148 * x ** 2, ORANGE, "The gap\ntells which\nend went\nfirst.")
 assert not (bad := overlapping_words(fig)), bad
 save_small(fig, os.path.join(here, "figures/hm1_coasting_clock.png"), dpi=105)
+
+fig = plt.figure(figsize=(8.6, 6.6)); a = fig.add_axes([.03, .02, .94, .9]); a.set_title("The same steps on two dials", loc="left", fontsize=19)
+def ruler(y, at, words, color, name, above):
+    a.plot([at(-.35), at(3.25)], [y, y], color=SOFT, lw=5, zorder=0, solid_capstyle="round"); a.text(-.55, y + (.72 if above else -1.05), name, color=color)
+    for n in range(4):
+        a.plot(at(n), y, "o", ms=20, color="white" if n == 3 else color, mec=color, mew=2.5, zorder=3); a.text(at(n), y - .42, words[n], ha="center", va="center")
+flat, stretched = lambda n: 2.0 * n, lambda n: 6.0 * (2 ** n - 1) / 7
+ruler(3, flat, ["0", "1", "2", "3"], BLUE, "Dial zero: each step adds one", True)
+ruler(0, stretched, ["0", "1", "3", "7"], ORANGE, "Dial one: each step is twice as long as the last", False)
+for n in range(4): a.plot([flat(n), stretched(n)], [2.3, .3], color=GREY, lw=1.6, ls=":", zorder=0)
+a.text(-.55, -1.6, "Counted in steps, both clocks coast the same way:\ntwo steps, then three. One proof does for every dial.", va="top", linespacing=1.4)
+a.set_xlim(-.6, 7.3); a.set_ylim(-2.75, 4.2); a.axis("off")
+assert not (bad := overlapping_words(fig)), bad
+save_small(fig, os.path.join(here, "figures/hm2_same_steps_two_dials.png"), dpi=105)

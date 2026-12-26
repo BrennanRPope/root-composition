@@ -723,7 +723,6 @@ CircleOp.OsgoodInverse.nr name
 CircleOp.OsgoodInverse.nr_mono variables
 CircleOp.OsgoodInverse.nr_pos variables
 CircleOp.OsgoodInverse.nr_pow2 name
-CircleOp.OsgoodInverse.one_div_pos variables
 CircleOp.OsgoodInverse.one_le_pow2 name
 CircleOp.OsgoodInverse.pow2_pos name
 CircleOp.OsgoodInverse.pow2_succ name
@@ -1977,8 +1976,6 @@ FractionCore.boost_keeps_interval variables
 FractionCore.boost_param name+variables
 FractionCore.boost_speed name+variables
 FractionCore.boosts_dense variables
-FractionCore.cancel_pos variables
-FractionCore.div_le_of variables
 FractionCore.dvd2_of_sq name+variables
 FractionCore.dvd3_of_sq name+variables
 FractionCore.e_gap name+variables
@@ -1986,7 +1983,6 @@ FractionCore.e_trapped name+variables
 FractionCore.fourier_exact name+variables
 FractionCore.half_speed_not_exact name
 FractionCore.ivt name
-FractionCore.le_div_of variables
 FractionCore.low_is_steps name
 FractionCore.low_le_up variables
 FractionCore.low_mono name+variables
@@ -3177,7 +3173,6 @@ Moves.Euler.climbC name
 Moves.Euler.euler_size name
 Moves.Euler.euler_stretch_dies name+variables
 Moves.Euler.euler_turn name+variables
-Moves.Euler.euler_turns_add name
 Moves.Euler.euler_walk name+variables
 Moves.Examples.slope_one_zero_two name
 Moves.Examples.slope_three_x_zero_one name
@@ -4330,7 +4325,6 @@ Moves.Limits.GammaTForm.ceiling_piece name+variables
 Moves.Limits.GammaTForm.floor_piece name+variables
 Moves.Limits.GammaTForm.grid_sums_around_area name
 Moves.Limits.GammaTForm.le_of_close_fraction_bounds name+variables
-Moves.Limits.GammaTForm.lt_le_trans variables
 Moves.Limits.GammaTForm.mapPieces_end name
 Moves.Limits.GammaTForm.mapPieces_ok name+variables
 Moves.Limits.GammaTForm.mul_ofRat_equal_scale name
@@ -4430,7 +4424,6 @@ Moves.Limits.Integral.errBar name
 Moves.Limits.Integral.errBar_nonneg variables
 Moves.Limits.Integral.leftSum_holds variables
 Moves.Limits.Integral.leftSum_succ_close name+variables
-Moves.Limits.Integral.rsum_const name
 Moves.Limits.Integral.rsum_pairs name
 Moves.Limits.Integral.slope_sq_zero_one name
 Moves.Limits.Integral.slope_x_zero_one name

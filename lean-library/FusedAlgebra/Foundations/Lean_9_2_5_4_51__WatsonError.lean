@@ -47,7 +47,7 @@ set_option linter.unusedSectionVars false
 structure DominatedPieces (D : ShellBounds 𝔽) where
   piece : (x y : 𝔽) → 0 < x → x ≤ y → Bracket 𝔽
   piece_join : ∀ {x y z : 𝔽} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
-    piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
+    piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (OrderedFieldFacts.lt_of_lt_of_le hx hxy) hyz)
   above_neg : ∀ x y hx hxy, neg (D.piece x y hx hxy) ≤ piece x y hx hxy
   below : ∀ x y hx hxy, piece x y hx hxy ≤ D.piece x y hx hxy
 
@@ -438,7 +438,7 @@ variable (S : Bracket 𝔽) (hS : ofRat (0 : 𝔽) ≤ S) {σ : 𝔽} (hσ0 : 0 
 /-- Pieces of t^(s−1)·e^(−xt) over touching intervals add up. -/
 theorem gammaRatePiece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     gammaRatePiece S hS hx hp (OrderedFieldFacts.le_trans hpq hqr) ≈
-      add (gammaRatePiece S hS hx hp hpq) (gammaRatePiece S hS hx (lt_le_trans hp hpq) hqr) :=
+      add (gammaRatePiece S hS hx hp hpq) (gammaRatePiece S hS hx (OrderedFieldFacts.lt_of_lt_of_le hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _)
     (fun _ _ _ => equal_refl _)
 
@@ -493,12 +493,12 @@ def piece (p q : 𝔽) (hp : 0 < p) (hpq : p ≤ q) : Bracket 𝔽 := (F.box hp 
 
 /-- Pieces over touching intervals add up. -/
 theorem piece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
-    F.piece p r hp (OrderedFieldFacts.le_trans hpq hqr) ≈ add (F.piece p q hp hpq) (F.piece q r (lt_le_trans hp hpq) hqr) :=
+    F.piece p r hp (OrderedFieldFacts.le_trans hpq hqr) ≈ add (F.piece p q hp hpq) (F.piece q r (OrderedFieldFacts.lt_of_lt_of_le hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _
-    (fun t ht ht1 => equal_trans (F.box_height _ _ t ht1 (lt_le_trans hp ht1.1))
-      (equal_symm (F.box_height _ _ t ht (lt_le_trans hp ht.1))))
-    (fun t ht ht2 => equal_trans (F.box_height _ _ t ht2 (lt_le_trans (lt_le_trans hp hpq) ht2.1))
-      (equal_symm (F.box_height _ _ t ht (lt_le_trans hp ht.1))))
+    (fun t ht ht1 => equal_trans (F.box_height _ _ t ht1 (OrderedFieldFacts.lt_of_lt_of_le hp ht1.1))
+      (equal_symm (F.box_height _ _ t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1))))
+    (fun t ht ht2 => equal_trans (F.box_height _ _ t ht2 (OrderedFieldFacts.lt_of_lt_of_le (OrderedFieldFacts.lt_of_lt_of_le hp hpq) ht2.1))
+      (equal_symm (F.box_height _ _ t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1))))
 
 end HalfLineCurve
 
@@ -623,12 +623,12 @@ theorem mainHeights_area {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
 
 theorem mainPiece_join {p q r : 𝔽} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     ∀ k, W.mainPiece hp (OrderedFieldFacts.le_trans hpq hqr) k ≈
-      add (W.mainPiece hp hpq k) (W.mainPiece (lt_le_trans hp hpq) hqr k)
+      add (W.mainPiece hp hpq k) (W.mainPiece (OrderedFieldFacts.lt_of_lt_of_le hp hpq) hqr k)
   | 0 => by show ofRat (0 : 𝔽) ≈ add (ofRat (0 : 𝔽)) (ofRat (0 : 𝔽)); bracket_ring
   | k + 1 => by
     have I := mainPiece_join hp hpq hqr k
     have J := mul_congr (equal_refl (ofRat (W.a k))) (gammaRatePiece_join (W.expo k) (W.expo_nonneg k) W.x_pos hp hpq hqr)
-    have D := mul_add (ofRat (W.a k)) (W.ratePiece k hp hpq) (W.ratePiece k (lt_le_trans hp hpq) hqr)
+    have D := mul_add (ofRat (W.a k)) (W.ratePiece k hp hpq) (W.ratePiece k (OrderedFieldFacts.lt_of_lt_of_le hp hpq) hqr)
     refine equal_trans (add_congr I (equal_trans J D)) ?_
     exact add_add_swap_middle _ _ _ _
 
@@ -680,9 +680,9 @@ theorem piece_le_main_add_error {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
     (equal_trans (area_addHeights _ _) (add_congr (W.mainHeights_area hp hpq W.N) (area_scaleHeights _ _ _)))
     (yield_area_monotone_in_curve_of_box_heights (F.box hp hpq)
       (addHeights (W.mainHeights hp hpq W.N) (scaleHeights W.K W.K_nonneg (W.rateBox W.N hp hpq)))
-      (fun t ht => le_of_equal_le (equal_symm (F.box_height hp hpq t ht (lt_le_trans hp ht.1)))
-        (equal_symm (add_congr (W.mainHeights_height hp hpq t ht (lt_le_trans hp ht.1) W.N) (equal_refl _)))
-        (hF t (lt_le_trans hp ht.1)).1))
+      (fun t ht => le_of_equal_le (equal_symm (F.box_height hp hpq t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1)))
+        (equal_symm (add_congr (W.mainHeights_height hp hpq t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1) W.N) (equal_refl _)))
+        (hF t (OrderedFieldFacts.lt_of_lt_of_le hp ht.1)).1))
 
 include hF in
 /-- The main area is at most the area under the curve plus the error area. -/
@@ -692,9 +692,9 @@ theorem main_le_piece_add_error {p q : 𝔽} (hp : 0 < p) (hpq : p ≤ q) :
       equal_trans (area_addHeights _ _) (add_congr (equal_refl _) e))
     (yield_area_monotone_in_curve_of_box_heights (W.mainHeights hp hpq W.N)
       (addHeights (F.box hp hpq) (scaleHeights W.K W.K_nonneg (W.rateBox W.N hp hpq)))
-      (fun t ht => le_of_equal_le (equal_symm (W.mainHeights_height hp hpq t ht (lt_le_trans hp ht.1) W.N))
-        (equal_symm (add_congr (F.box_height hp hpq t ht (lt_le_trans hp ht.1)) (equal_refl _)))
-        (hF t (lt_le_trans hp ht.1)).2))
+      (fun t ht => le_of_equal_le (equal_symm (W.mainHeights_height hp hpq t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1) W.N))
+        (equal_symm (add_congr (F.box_height hp hpq t ht (OrderedFieldFacts.lt_of_lt_of_le hp ht.1)) (equal_refl _)))
+        (hF t (OrderedFieldFacts.lt_of_lt_of_le hp ht.1)).2))
 
 /-- **The remainder**: the area under the curve less the main area, on every piece, held by the error shells. -/
 def remainder : DominatedPieces W.errorShells where

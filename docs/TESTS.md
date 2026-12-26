@@ -24,7 +24,7 @@ theorem lists.
 | What you are testing | Where the test goes |
 |---|---|
 | a definition in the math library, `lean-library/FusedAlgebra/…/Lean_<code>__<Name>.lean` | `lean-library/FusedAlgebraTest/Lean_<code>__<Name>.lean`, the same file name |
-| a definition in the physics library | the same, in `lean-causal-composition/CausalCompositionTest/`. The first such test adds the folder, with the two settings that `lean-library/lakefile.toml` has for tests, and a step in `ci.yml` |
+| a definition in the physics library, `lean-causal-composition/CausalComposition/…/Lean_<code>__<Name>.lean` | `lean-causal-composition/CausalCompositionTest/Lean_<code>__<Name>.lean`, the same file name |
 | a build check in `lean-library/LibraryChecks.lean` | `lean-library/FusedAlgebraTest/LibraryChecks.lean`, on small theorems made up for the test |
 | a whole check command, with the list of known cases it reads | the same folder, on a small library written to a temporary folder: `LibraryChecksRepeatedFacts.lean` is the pattern |
 | a tool, `tools/<name>.py` | `tools/tests/test_<name>.py` |
@@ -66,11 +66,12 @@ there, and check that it fails and says why. Test one repo that is in order too,
 ## Running them
 
 ```
-(cd lean-library && lake test)               # the definitions; needs Lean (SETUP.md)
+(cd lean-library && lake test)               # the math definitions; needs Lean (SETUP.md)
+(cd lean-causal-composition && lake test)    # the physics definitions, the same way
 python3 -m unittest discover -s tools/tests  # the tools; needs nothing but Python
 ```
 
-CI runs both on every push and pull request. `python3 tools/precheck.py` runs the second, and the first with `--lean`.
+CI runs all three on every push and pull request. `python3 tools/precheck.py` runs the last, and the first two with `--lean`.
 
 If a test shows that a definition or an axiom is wrong, don't change either to make it pass. Open an issue with the value you
 expected and the value you got.
@@ -81,5 +82,6 @@ Not tested yet, most fundamental first:
 
 - **Layer aggregates and curves:** lengths, faces and boxes have a few examples inside the library files, and none at the edges.
 - **Numbers as shrinking brackets** (e, π, logs, areas): that a bracket holds the number its name says.
-- **The physics definitions:** no test yet, and it is where a definition is furthest from the plain words it stands for.
+- **The physics definitions:** only a few have tests so far, and it is where a
+  definition is furthest from the plain words it stands for.
 - **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).

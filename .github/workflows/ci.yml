@@ -39,8 +39,12 @@ jobs:
       - name: Build the physics library on top of it; check axioms and no choice (Check.lean)
         run: bash lean-causal-composition/build.sh
 
-      - name: Unit tests of the library's definitions (lean-library/FusedAlgebraTest; docs/TESTS.md)
+      - name: Unit tests of the math library's definitions (lean-library/FusedAlgebraTest; docs/TESTS.md)
         working-directory: lean-library
+        run: lake test
+
+      - name: Unit tests of the physics library's definitions (lean-causal-composition/CausalCompositionTest; docs/TESTS.md)
+        working-directory: lean-causal-composition
         run: lake test
 
       - name: Unused-argument check from Batteries (warnings only, never fails; docs/LINTERS.md)

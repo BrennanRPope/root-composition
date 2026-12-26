@@ -479,7 +479,7 @@ at distance about 1, turned by about θ, and at θ = π that is the far side of 
 1. **Lift** (`climbC`): one step is the point 1 + it, with t = θ/n. **Climb**: n steps, each a product.
 2. **The stretches multiply** (`euler_size`, 4 lines): split's stretch part (`size2_cmul`) at each step, carried
    up the climb, and read as the climb of t² on dial 1 (`slope_of_iterated_affine_map`): the squared size is (1 + t²)ⁿ.
-3. **The turns add** (`euler_turns_add`, 2 lines): on the helix the height is the climb of the one-step turn a on
+3. **The turns add** (the core's `wpow_on_dial_zero`): on the helix the height is the climb of the one-step turn a on
    dial 0, which is n·a.
 4. **Read the stretch: it dies away** (`euler_stretch_dies`, 10 lines and a 7-line helper): Bernoulli both ways.
    (1 + y)ⁿ ≥ 1, and (1 + y)ⁿ(1 − ny) ≤ 1, because (1 + y)ⁿ(1 − y)ⁿ = (1 − y²)ⁿ ≤ 1 and (1 − y)ⁿ ≥ 1 − ny. With

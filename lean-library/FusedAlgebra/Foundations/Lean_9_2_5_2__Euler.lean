@@ -50,10 +50,8 @@ theorem euler_size (t : α) (n : Nat) : size2 (climbC t n) = (Aff.iter (view_as_
   | zero => simp only [climbC, size2, Semiring.pow_zero]; constructive_ring
   | succ n ih => rw [climbC, size2_cmul, ih, view_as_power_with_one_factor_split_off]; simp only [size2]; constructive_ring
 
-/-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on
-dial 0, which is n·a. -/
-theorem euler_turns_add (a : α) : ∀ n : Nat, wpow 0 a n = (n : α) * a :=
-  wpow_on_dial_zero a
+-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on dial 0, which is n·a.
+-- `euler_turns_add`: same statement as `Moves.wpow_on_dial_zero`, kept there (one proof per fact, Dec 25, 2026).
 
 -- `pow_le_one_of` (A fraction in [0, 1] stays at most 1 when raised to a power): same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -87,7 +85,7 @@ theorem euler_turn (θ t a : α) (n : Nat) (ht : (n : α) * t = θ)
     (ha : t - t * t * t / 3 ≤ a ∧ a ≤ t) :
     θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ := by
   have hn : (0 : α) ≤ n := OrderedFieldFacts.natCast_nonneg
-  rw [euler_turns_add]
+  rw [wpow_on_dial_zero]
   have h1 := yield_product_monotone_in_one_input .weak .second ha.1 hn
   have h2 := yield_product_monotone_in_one_input .weak .second ha.2 hn
   dsimp only [Moves.Strictness.bound, Moves.ProductInput.withFactor] at h1 h2

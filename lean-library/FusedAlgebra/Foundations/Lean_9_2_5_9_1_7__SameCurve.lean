@@ -1986,7 +1986,7 @@ theorem rsum_backwards (f : Nat → α) : ∀ n, rsum (fun j => f (n - 1 - j)) n
 /-- There and back again gets as far as the two walks differ. -/
 theorem rsum_thereAndBack (u v : Nat → ι → α) (m n : Nat) (i : ι) :
     rsum (fun r => thereAndBack u v m n r i) (m + n) = rsum (fun r => u r i) m - rsum (fun r => v r i) n := by
-  rw [IntegralRules.rsum_append, rsum_congr m fun r hr => show thereAndBack u v m n r i = u r i by unfold thereAndBack; rw [ite_eq_left hr],
+  rw [rsum_cut, rsum_congr m fun r hr => show thereAndBack u v m n r i = u r i by unfold thereAndBack; rw [ite_eq_left hr],
     rsum_congr n fun r hr => show thereAndBack u v m n (m + r) i = -1 * v (n - 1 - r) i by
       unfold thereAndBack; rw [ite_eq_right (by constructive_linarith), show m + n - 1 - (m + r) = n - 1 - r by constructive_linarith]; constructive_ring,
     rsum_mul, rsum_backwards fun r => v r i]
@@ -2006,7 +2006,7 @@ theorem harmonic_le {j : Nat} (hj : 0 < j) : rsum (fun k => ((k + 1 : Nat) : α)
     obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hj); exact pos i
   have inv := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt j0)
   have ip := OrderedFieldFacts.inv_pos_of_pos j0
-  rw [ht, IntegralRules.rsum_append]
+  rw [ht, rsum_cut]
   have a := rsum_le (fun k => ((k + 1 : Nat) : α)⁻¹) (fun _ => 1) j fun k _ => by
     have := small (k := k) one0 (by rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith)
     constructive_linarith
@@ -2015,7 +2015,7 @@ theorem harmonic_le {j : Nat} (hj : 0 < j) : rsum (fun k => ((k + 1 : Nat) : α)
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_left this (OrderedFieldFacts.le_of_lt ip)
     calc ((j + k + 1 : Nat) : α)⁻¹ = ((j : α)⁻¹ * (j : α)) * ((j + k + 1 : Nat) : α)⁻¹ := by rw [inv]; constructive_ring
       _ ≤ _ := by constructive_linarith
-  rw [rsum_const] at a b
+  rw [rsum_of_constant] at a b
   have tj : (t : α) ≤ (j : α) * (j : α) := by
     rw [← OrderedFieldFacts.natCast_mul]; exact OrderedFieldFacts.natCast_le_natCast_of_le (by rw [ht]; exact Nat.le_add_left t j)
   have c := OrderedFieldFacts.mul_le_mul_of_nonneg_right tj (OrderedFieldFacts.le_of_lt ip)
@@ -2027,7 +2027,7 @@ theorem harmonic_le {j : Nat} (hj : 0 < j) : rsum (fun k => ((k + 1 : Nat) : α)
 /-- One more step's length, added over at most M steps, is at most the longest step times M. -/
 theorem rsum_le_const {f : Nat → α} {c : α} (hc : 0 ≤ c) {m M : Nat} (hm : m ≤ M) (h : ∀ r, r < m → f r ≤ c) : rsum f m ≤ (M : α) * c := by
   have a := rsum_le f (fun _ => c) m h
-  rw [rsum_const] at a
+  rw [rsum_of_constant] at a
   exact OrderedFieldFacts.le_trans a (OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le hm) hc)
 
 theorem boxWidth_scale (T : α) : ∀ n, boxWidth 0 T n = T * boxWidth 0 1 n
@@ -2183,7 +2183,7 @@ theorem matched_sums {lam mu lam' : Nat → α} {M : Nat} {q0 ρ ρ' R Λ c D g0
     have tΛ : rsum (fun r => lam (s + r)) t ≤ Λ := by
       refine OrderedFieldFacts.le_trans ?_ hΛ
       obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le ht
-      rw [IntegralRules.rsum_append, IntegralRules.rsum_append]
+      rw [rsum_cut, rsum_cut]
       have := rsum_nonneg (fun r => lam r) s fun r hr => l0 r (by constructive_linarith)
       have := rsum_nonneg (fun r => lam (s + t + r)) k fun r hr => l0 _ (by constructive_linarith)
       constructive_linarith
@@ -2400,7 +2400,7 @@ theorem match_by_length (ℓ0 : 0 ≤ ℓ) (g00 : 0 ≤ g0) (l0 : ∀ r, r < M �
       rsum lam s ≤ rsum lam' (τ s) + (ℓ + g0) ∧ rsum lam' (τ s) ≤ rsum lam s + (ℓ + g0) := by
   have mono : ∀ s t, s ≤ t → t ≤ M → rsum lam s ≤ rsum lam t := fun s t hst ht => by
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hst
-    rw [IntegralRules.rsum_append]
+    rw [rsum_cut]
     have := rsum_nonneg (fun r => lam (s + r)) k fun r hr => l0 _ (by constructive_linarith)
     constructive_linarith
   refine ⟨fun s => firstPast (rsum lam') (rsum lam (min s M)) M, ?_, fun s t hst => firstPast_mono _ (mono _ _ (by

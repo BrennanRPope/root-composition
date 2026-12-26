@@ -294,7 +294,7 @@ theorem gridSum_nonneg_of {a b : α} (hab : a ≤ b) (h : α → α → α) (n :
     0 ≤ gridSum a b h n := by
   have := gridSum_le_of hab (fun _ _ => 0) h n (fun k _ => hh _ _)
   have z : gridSum a b (fun _ _ => 0) n = 0 := by
-    unfold gridSum; rw [show (fun k => (0 : α) * boxWidth a b n) = fun _ => (0 : α) by funext k; constructive_linarith, rsum_const]
+    unfold gridSum; rw [show (fun k => (0 : α) * boxWidth a b n) = fun _ => (0 : α) by funext k; constructive_linarith, rsum_of_constant]
     constructive_linarith
   constructive_linarith
 
@@ -481,7 +481,7 @@ theorem wedge_gap (ε : α) (hε : 0 < ε) : ∃ nx ns m,
   have tel := rsum_telescope (fun k => Cm (sj k)) K
   have bound : rsum (fun k => Cp (sj k) - Cm (sj k)) K ≤ rsum (fun _ => ε / 2) K :=
     CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by constructive_linarith) (by constructive_linarith)
-  rw [rsum_const] at bound
+  rw [rsum_of_constant] at bound
   have hw0 : 0 ≤ w := boxWidth_nonneg (a := (0 : α)) (b := 1) (by (first | decide | constructive_ring | constructive_linarith)) ns
   have hwK : w * (K : α) = 1 - 0 := boxWidth_mul_count (0 : α) 1 ns
   have top : 0 ≤ Cm (sj K) := gridSum_nonneg_of hR _ N (RisingFallingPrecision.floor_nonneg _ M)

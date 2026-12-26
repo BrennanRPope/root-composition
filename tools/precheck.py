@@ -50,7 +50,8 @@ def main():
     if lean:
         ok &= run("Math library build (axioms checked)", ["bash", "lean-library/build.sh"])
         ok &= run("Physics library build, on top of it (axioms checked)", ["bash", "lean-causal-composition/build.sh"])
-        ok &= run("Unit tests of the library's definitions (docs/TESTS.md)", ["lake", "test"], cwd=os.path.join(ROOT, "lean-library"))
+        ok &= run("Unit tests of the math library's definitions (docs/TESTS.md)", ["lake", "test"], cwd=os.path.join(ROOT, "lean-library"))
+        ok &= run("Unit tests of the physics library's definitions (docs/TESTS.md)", ["lake", "test"], cwd=os.path.join(ROOT, "lean-causal-composition"))
         if ok:
             ok &= run("Theorem lists (both packages)", [PY, "tools/theorem_lists.py"] + (["--check", "--built"] if check else []))
             ok &= run("Assumptions ledger", [PY, "tools/assumptions.py"] + flag)

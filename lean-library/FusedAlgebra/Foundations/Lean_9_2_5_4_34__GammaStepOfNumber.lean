@@ -830,7 +830,7 @@ under t^(s−1)·e^(−t), plus a^s·e^(−a), minus b^s·e^(−b) (Γ(s + 1) = 
     Dec 14, 2026: "Generalize it"). -/
 theorem yield_area_by_parts_of_power_times_exp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
     stepPiece S hS ha hab ≈
-      add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) := by
+      add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le ha hab))) := by
   have M := (powerTimesExp S hS ha hab).yield_area_by_parts
   refine equal_trans (BoxHeights.area_equal_of_same_heights _ _ fun t ht => ?_) M
   show mul (powOfNumber t _ S) (exp (-t)) ≈ mul (mul (powOfNumber t _ S) (ofRat (1 : 𝕜))) (exp (-t))
@@ -864,7 +864,7 @@ theorem stepPiece_equal_gammaPiece_succ (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜
 /-- **Γ(s + 1) = s·Γ(s) on [a, b]**, with the two corner terms. -/
 theorem gammaPiece_succ_equal (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
     gammaPiece (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) ha hab ≈
-      add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) :=
+      add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le ha hab))) :=
   equal_trans (equal_symm (stepPiece_equal_gammaPiece_succ S hS ha hab)) (yield_area_by_parts_of_power_times_exp S hS ha hab)
 
 /-! ## Out to both ends: the corners vanish -/
@@ -932,7 +932,7 @@ theorem inner_corner_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {σ : �
 
 /-- The corner at the outer end j + 1 is at most (K+1)!/(j+1) when s ≤ K. -/
 theorem outer_corner_le (S : Bracket 𝕜) {K : Nat} (hK : S ≤ ofRat (K : 𝕜)) (j : Nat) :
-    cornerTerm S (lt_le_trans (by constructive_linarith) (one_le_outerEnd j)) ≤ ofRat ((fact (K + 1) : 𝕜) * overNext j) := by
+    cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le (by constructive_linarith) (one_le_outerEnd j)) ≤ ofRat ((fact (K + 1) : 𝕜) * overNext j) := by
   have hb : (0:𝕜) < outerEnd j := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (one_le_outerEnd j)
   have hU := pow_le_whole_of_one_le S hK hb (one_le_outerEnd j)
   have hV : exp (-outerEnd j) ≤ ofRat ((expTerm (outerEnd (𝕜 := 𝕜) j) (K + 1))⁻¹) :=
@@ -1014,20 +1014,20 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket 𝕜) {σ : 𝕜} (hσ0 :
   have hEa := inner_corner_le S hS hσ0 hσ j
   have hEb := outer_corner_le S (le_wholeAbove S) j
   have hEa0 := cornerTerm_nonneg S (innerEnd_pos j)
-  have hEb0 := cornerTerm_nonneg S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))
+  have hEb0 := cornerTerm_nonneg S (OrderedFieldFacts.lt_of_lt_of_le (innerEnd_pos j) (innerEnd_le_outerEnd j))
   have W1 : gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j) ≤
       add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.1
   have W2 : gammaOfNumber S hσ0 hσ ≤
       add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.2
-  have BP' : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
+  have BP' : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
   have s2 : mul S (add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have up : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
+  have up : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
     le_of_equal_le (equal_symm BP') (equal_refl _)
       (add_le_add (le_trans (mul_le_mul_left_of_nonneg hS W1) s2) (le_refl _))
   have s4 : mul S (add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
+  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) (sub (cornerTerm S (OrderedFieldFacts.lt_of_lt_of_le (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_trans (le_trans (mul_le_mul_left_of_nonneg hS W2) s4)
       (add_le_add (le_of_equal_le (equal_refl _) (id_solve BP') (le_refl _)) (le_refl _))
   have hF0 := OrderedFieldFacts.mul_nonneg hF (OrderedFieldFacts.le_of_lt hj)

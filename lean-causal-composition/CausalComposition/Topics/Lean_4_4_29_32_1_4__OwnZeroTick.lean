@@ -71,7 +71,7 @@
      `reading_is_quadratic` now take the parallelogram rule (`ParallelogramReading`) instead of rule 2 (refactor).
   O. Round 12. Axiom 6 on every dial: the multiples of a step g under a + b + k·a·b add their counts for every k
      (`dialMultiple_meet`; dial 0 is n·g, `dialMultiple_zero`), so the derivation moves over unchanged to any values
-     counted in steps (`StepCoords`, `pull_is_meeting_on`; from locality itself, `pull_is_meeting_local_on`). Values along a step are evenly spaced only when k·g² = 0
+     counted in steps (`StepCoords`, `pull_is_meeting_on`; from locality itself, `pull_is_meeting_local_on`); `valuesWithCountsOnDial` builds such values on any dial from one step with an undo, each value kept with its count. Values along a step are evenly spaced only when k·g² = 0
      (`dialMultiple_evenly_spaced_iff`), so round 6's reading counts steps. Miss kept: with totals in values the dial-k
      meeting signals exactly when k ≠ 0 (`dialMeet_noSignal_iff`); its pair-pick term is the cross term.
   P. Round 16. Which way a pull points (axiom 3b): on the checkerboard pattern the tick with round 8's pull moves the
@@ -251,6 +251,7 @@
 import CausalComposition.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
@@ -1523,6 +1524,12 @@ theorem StepCoords.ofSteps_add {X : Type} (D : StepCoords X) (m n : Int) :
   apply D.ext
   rw [D.to_op, D.to_of, D.to_of, D.to_of]
 
+/-- **Own zero, on values counted in steps** (axiom 2b): moving the frame's zero by c moves the cell and both neighbours alike, and the pull doesn't change. On plain whole numbers (`intSteps`) this is `KeepsOwnZero`. -/
+def KeepsZero {X : Type} (D : StepCoords X) (P : X → X → X → X) : Prop := ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r
+
+/-- A pull's own numbers: the steps it pulls by, for each pair of gaps counted in steps. -/
+def pullInSteps {X : Type} (D : StepCoords X) (P : X → X → X → X) (gaps : Int × Int) : Int := D.toSteps (P D.zero (D.ofSteps gaps.1) (D.ofSteps gaps.2))
+
 /-- A built value evaluated with the values' own operation, undo and zero. -/
 def Built.evalOn {X : Type} (D : StepCoords X) (d1 d2 : X) : Built → X
   | .left => d1
@@ -1544,8 +1551,7 @@ theorem Built.evalOn_steps {X : Type} (D : StepCoords X) (d1 d2 : X) (t : Built)
 and sends no signal, with totals counted in steps, is the rest met with a value built by meetings from the two
 differences (each the undo of the cell met with a neighbour). One argument for every dial. -/
 theorem pull_is_meeting_on {X : Type} (D : StepCoords X) (P : X → X → X → X)
-    (hz : ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r)
-    (hn : PairNoSignal (fun v => D.toSteps (P D.zero (D.ofSteps v.1) (D.ofSteps v.2)))) :
+    (hz : KeepsZero D P) (hn : PairNoSignal (pullInSteps D P)) :
     ∃ t : Built, ∀ x l r, P x l r =
       D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) := by
   let P' : Int → Int → Int → Int := fun x l r => D.toSteps (P (D.ofSteps x) (D.ofSteps l) (D.ofSteps r))
@@ -1570,8 +1576,7 @@ the two differences. Formally: for D : StepCoords X and P : X → X → X → X 
 P (c ∘ x) (c ∘ l) (c ∘ r) = P x l r and LocalPairTick (s ∘ P e ∘ s⁻¹), there is t : Built with
 P x l r = P e e e ∘ t(⊖x ∘ l, ⊖x ∘ r) for all x, l, r. -/
 theorem pull_is_meeting_local_on {X : Type} (D : StepCoords X) (P : X → X → X → X)
-    (hz : ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r)
-    (hl : LocalPairTick (fun v => D.toSteps (P D.zero (D.ofSteps v.1) (D.ofSteps v.2)))) :
+    (hz : KeepsZero D P) (hl : LocalPairTick (pullInSteps D P)) :
     ∃ t : Built, ∀ x l r, P x l r =
       D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) :=
   pull_is_meeting_on D P hz
@@ -1597,6 +1602,74 @@ def intSteps : StepCoords Int where
   to_of := fun _ => rfl
   of_to := fun _ => rfl
   to_op := fun _ _ => rfl
+
+/-! ### Every dial has values counted in steps
+
+`StepCoords` asks for a count that runs both ways, so the step must have an undo. On any dial and over any commutative
+numbers, the values one such step leads to, each kept with its count of steps, are counted in steps
+(`valuesWithCountsOnDial`): the setting of core result 2.11 is there on every dial, not on dial 0 alone. Where the values
+never repeat, these are the values themselves. -/
+
+section OnADial
+
+open CircleOp
+
+variable {K : Type} [Lean.Grind.CommRing K] {k step : K}
+
+/-- **The value after n steps on dial k,** forward or back: the step composed with itself n times (`wpow`), or its undo. -/
+def valueAfterSteps (back : InvertibleOnDial k step) : Int → K
+  | .ofNat n => wpow k step n
+  | .negSucc n => wpow k back.inverse (n + 1)
+
+/-- One more step forward is one more composition with the step, also on the way back to 0. -/
+theorem value_after_one_more_step (back : InvertibleOnDial k step) (n : Int) : valueAfterSteps back (n + 1) = circK k (valueAfterSteps back n) step := by
+  match n with
+  | .ofNat n => rfl
+  | .negSucc 0 =>
+    show (0 : K) = circK k (circK k 0 back.inverse) step
+    rw [circK_comm k 0, circK_zero, back.inverse_comp]
+  | .negSucc (n + 1) =>
+    show wpow k back.inverse (n + 1) = circK k (circK k (wpow k back.inverse (n + 1)) back.inverse) step
+    rw [circK_assoc, back.inverse_comp, circK_zero]
+
+/-- **Composing on the dial adds the counts,** forward and back, on every dial. -/
+theorem value_after_sum_of_steps_equal_composition_of_values (back : InvertibleOnDial k step) (m n : Int) : valueAfterSteps back (m + n) = circK k (valueAfterSteps back m) (valueAfterSteps back n) := by
+  have undone (n : Int) : valueAfterSteps back (n - 1) = circK k (valueAfterSteps back n) back.inverse := by
+    have h := value_after_one_more_step back (n - 1)
+    rw [Int.sub_add_cancel] at h
+    rw [h, circK_assoc, back.comp_inverse, circK_zero]
+  match n with
+  | .ofNat n =>
+    induction n with
+    | zero => show valueAfterSteps back (m + 0) = circK k _ 0; rw [Int.add_zero, circK_zero]
+    | succ n ih =>
+      show valueAfterSteps back (m + (Int.ofNat n + 1)) = circK k _ (valueAfterSteps back (Int.ofNat n + 1))
+      rw [← Int.add_assoc, value_after_one_more_step, ih, value_after_one_more_step, circK_assoc]
+  | .negSucc n =>
+    induction n with
+    | zero =>
+      show valueAfterSteps back (m - 1) = circK k _ (circK k 0 back.inverse)
+      rw [undone, circK_comm k 0, circK_zero]
+    | succ n ih =>
+      show valueAfterSteps back (m + (Int.negSucc n - 1)) = circK k _ (valueAfterSteps back (Int.negSucc n - 1))
+      rw [← Int.add_sub_assoc, undone, ih, undone, circK_assoc]
+
+/-- A value on dial k, kept with the count of steps that leads to it. -/
+structure ValueWithCount (back : InvertibleOnDial k step) where
+  value : K
+  count : Int
+  valueAfterCount : value = valueAfterSteps back count
+
+/-- **Every dial has values counted in steps.** On any dial k, over any commutative numbers, take a step that can be undone. The values it leads to, forward and back, each kept with its count of steps and composed on that dial, are counted in steps. Where the values never repeat, these are the values themselves. Where they do, as for the step 0, or the step 1 on dial −2, only the count tells them apart. -/
+def valuesWithCountsOnDial (back : InvertibleOnDial k step) : StepCoords (ValueWithCount back) where
+  op a b := ⟨circK k a.value b.value, a.count + b.count, by rw [a.valueAfterCount, b.valueAfterCount, value_after_sum_of_steps_equal_composition_of_values]⟩
+  toSteps a := a.count
+  ofSteps n := ⟨valueAfterSteps back n, n, rfl⟩
+  to_of _ := rfl
+  of_to a := by obtain ⟨value, count, same⟩ := a; subst same; rfl
+  to_op _ _ := rfl
+
+end OnADial
 
 theorem sumOver_pair_parts (k : Int) (l : List (Int × Int)) :
     sumOver (fun v => v.1 + v.2 + k * v.1 * v.2) l =
