@@ -8,9 +8,9 @@
 
 **open (Dec 1, 2026).** Written as the journey.
 
-The question: "is there a smooth difference at the end? Like where you're
-throwing no information away and it becomes an Navier Stokes", and "I'd like to explore at that finer grain to see if
-we can figure out whether the graphics engine would be able to go smoothly, how far it can go down smoothly."
+The question: is there a smooth difference at the end, where no information is thrown away and
+the run becomes Navier–Stokes? The page explores the finer grain to see how far down the graphics-style engine can go
+smoothly.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** in a hundredth of a second
 (they read the saved runs). Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), about 10 minutes on

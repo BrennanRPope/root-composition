@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.19-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3 (quantum)
 
-> Brennan, Dec 1, 2026, 20:15–20:17, on how a particle can carry spin when nothing spins: "pull on the center of a spring... Where nothing actually rotates, it's just moving in a rotated way"; a telephone cord; "Yes, like a skipping rope." Then: "Okay, so let's try to incorporate that into our model then," and "I mean, only if it checks out, you know."
+> **Question (Dec 1, 2026).** How can a particle carry spin when nothing spins? The picture is the centre of a spring being pulled, where nothing rotates and it only moves in a rotated way: a telephone cord, or a skipping rope. If it checks out, it goes into the model.
 
 **Result.** It checks out, with one honest split. A whirl, the rope circling its own centre line the way a skipping rope does, carries real turning while no bit of rope spins, and it changes the rope's spin without touching its charge: the whirl moves turns from twist into writhe, and the linking count, their sum, stays put. That settles a question the hunt had left loose. The charge has to be the linking count, not the twist, because a whirl changes the twist freely. But the whirl can't give the electron its half spin. One quantum of whirl always carries a whole spin, in either hand, exactly (ω·L = E, proved in Lean), so whirls are the force carriers' kind of spin: the photon's and the gluons'. The half comes from somewhere else, from the knot being tied into the net. Turn a knot once and the strings tying it in tangle in a way no wiggling undoes; turn it twice and they come free. That is Dirac's belt trick, and its arithmetic is already in the axioms: on the operation's quaternion level a full turn lands on −1 and two full turns come home (0.4.4, Lean). So the net sorts particles the way nature does: knots may be spin ½, waves on the rope are whole spins.
 
@@ -46,7 +46,7 @@ strings are quaternion-valued in nature: the axioms allow it (the operation runs
 
 ## What it means for the hunt
 
-- **Charge is the linking count.** 4.4.29.14 and .15 used a kept turn count; this test says which count it must be. A count that only twist carries would be wiped by any whirl, so the yarn test (next) should track Lk, with Tw and Wr free to trade. a follow-up question of whether a quark's 2/3 is a third of a turn per strand becomes a question about Lk.
+- **Charge is the linking count.** 4.4.29.14 and .15 used a kept turn count; this test says which count it must be. A count that only twist carries would be wiped by any whirl, so the yarn test (next) should track Lk, with Tw and Wr free to trade. The question of whether a quark's 2/3 is a third of a turn per strand becomes a question about Lk.
 - **Spin has two sources, and they sort matter from force.** A whirl gives whole spins; tying a knot into the net gives the half. Nothing here forces a given knot to take the half: Finkelstein and Rubinstein (1968) showed the topology allows it, and which knots take it is a separate choice. The electron of 4.4.29.14 hasn't been checked for it.
 - **The skipping rope fits the picture exactly:** spin without spinning. The whirl's turning sits in the rope's motion, not in any bit of it.
 - **Nothing in the axioms changed.** The half turn was already there (0.4.4). The whirl is a piece of the rope model.

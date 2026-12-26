@@ -8,14 +8,12 @@
 **open (Dec 1, 2026).** Written as the journey, in the order the work happened, misses and a change of direction
 included.
 
-The question: "build a bridge between the actual Navier Stokes equations and this
-graphics program abstraction over it and see if there's a way to have a granularity dial over the whole system." A
-minute later he tied it to the vortex charts of [6.2.8](../6_2_8__viscous-pins/README.md): "the law has to identify the
-larger systems ... there's an event that will be tracked that then tells the system to see that there's a new
-coordinate system in play." Later on the same call he changed direction: "I really hate the Switch idea", he liked a
-renormalization-style flow better, wanted it to be "math, a rule, not a computer program", and agreed to build the
-dial on Marie Farge and Kai Schneider's wavelet split, crediting them, while still reworking the problem in the operation's
-own terms to look for "other little neat finds".
+The question: build a bridge between the actual Navier–Stokes equations and a
+graphics-program abstraction over them, and see whether the whole system can have a granularity dial. It ties to the
+vortex charts of [6.2.8](../6_2_8__viscous-pins/README.md): the operation has to identify the larger systems, and an event
+tells it that a new coordinate system is in play. A renormalization-style flow fits better than a switch: it is a rule of
+mathematics, not a computer program. The dial is built on Marie Farge and Kai Schneider's wavelet split, with credit to
+them, while the problem is also reworked in the operation's own terms to look for other small finds.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **30 of 30 pass** in about half a second
 (numpy; every check under a second). Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json) and
@@ -117,8 +115,8 @@ nudged, that roll up into vortices by t ≈ 7 and wind up by t = 12. The referen
   one, at every grain.
 - **But not at the same ν.** The energy budget asks for 1.7 to 2.4 times the viscosity the shapes pick. The grain
   damps the finest scales harder than a plain viscosity would, so a coarse run is Navier–Stokes with a viscosity and
-  higher-order terms (hyperviscosity) whose sizes all drift with the grain. That is the renormalization picture Brennan
-  asked for: as the dial turns, the coefficients flow.
+  higher-order terms (hyperviscosity) whose sizes all drift with the grain. That is the renormalization picture: as the
+  dial turns, the coefficients flow.
 
 **A second miss: the true flow of the viscosity.** Navier–Stokes itself says how much extra viscosity a coarse view
 needs: the energy that crosses each scale (the flux) divided by the coarse enstrophy. Measured on the reference, it is
@@ -140,7 +138,7 @@ complex, a turn about a pin of its own (a chart, as on 6.2.8); when det ∇u < 0
 sign of det ∇u is the Okubo–Weiss criterion (Okubo 1970, Weiss 1991), so "a chart is born" would be "a patch where the
 slope turns complex gains circulation". The code for it is in `grain.py` (`turn_share`, `charts`).
 
-the maintainer set it aside on the call: it doesn't feel universal, and a dial should flow, not switch. The confinement result
+it was set aside: it doesn't feel universal, and a dial should flow, not switch. The confinement result
 above is the measured version of his worry. The idea stays here as a note; nothing below uses it.
 
 ## 5. The dial as wavelet scale (Farge and Schneider, credited)

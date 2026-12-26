@@ -4,11 +4,10 @@
 
 **Not versioned, not submitted, not pushed to the repo. Only Part 1 has steps proved in Lean.**
 
-The question: "I want to expand the scope of that paper to this whole discussion we've had", "I feel like
-the discussion is about quantum gravity at its heart", "definitely don't think it's been reached", and "I feel like there's a
-little bridge here". Then, in the thread: "Is there a concept of action at work here? Whenever we're saying that gravity weighs
-it, is that action, or is that just because it's an aggregate?" and "Please be sure to explore those ideas in the paper". Then (Nov 29) "Yes" to writing the data tests of the unimodular lead into Part 5. Then (Nov 29, voice call) "I think the real
-question is does quantum require rotation?" and "Add it" to putting the rotation test in this paper (Part 1.1).
+The question: widen the paper's scope to the whole discussion. At its heart the discussion is about quantum
+gravity, which has not been reached, but there is a small bridge here. Is there a concept of action at work when gravity
+weighs something, or is that just because it is an aggregate? Part 5 holds the data tests of the unimodular lead (Nov 29),
+and Part 1.1 the rotation test (Nov 29), since the real question may be whether quantum theory requires rotation.
 
 This paper widens the short why-i paper ([`../3_1_8__rotations-force-i/arxiv/main.tex`](../3_1_8__rotations-force-i/arxiv/main.tex)), which
 stays as it is for arXiv. Part 1 is that paper, summarized. Parts 2 to 5 are new to this write-up.

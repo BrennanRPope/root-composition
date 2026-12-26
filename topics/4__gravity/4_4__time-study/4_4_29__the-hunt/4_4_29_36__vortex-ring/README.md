@@ -11,11 +11,11 @@
 > fluid net" is the Gross–Pitaevskii equation, put in by hand for contrast. See
 > [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 2, 2026.* Brennan after 4.4.29.35: "I was kind of wondering about the smoke ring maybe being ...
-the most stable sort of soliton that might exist in 3D", then "Okay, well, let's go for that." 4.4.29.35 had ended on
+*Dec 2, 2026.* The conjecture after 4.4.29.35: a smoke ring may be the most stable
+soliton that can exist in 3D. 4.4.29.35 had ended on
 the question this page tests: a wave can only keep a turn by holding it around a loop, so does a loop of turn, from the
 axioms' own motion, hold together, shrink away, spread or travel? And does anything in the axioms resist the shrinking
-that Derrick's theorem predicts? It changes no axiom. His hunch is logged in
+that Derrick's theorem predicts? It changes no axiom. The conjecture is logged in
 [INTUITIONS.md](../../../../../docs/INTUITIONS.md).
 
 Runs: [`runs.py`](runs.py) → [`runs_results.json`](runs_results.json), [`runs_output.txt`](runs_output.txt) (about
@@ -47,8 +47,8 @@ one half of it is close to the theory already: values are complex (axioms 6 and 
 at k = i (C61), which is first-order motion of exactly the fluid kind, if each cell's value is allowed a size. Whether
 that can be argued from the axioms, rather than put in, is a real next question, and it is testable with the tools here.
 
-**Round 2 (Dec 3): with a size in each cell, the ring travels, but the axioms' own size cost still lets it die.** Brennan:
-"Let's check that." I gave each cell a size and moved it with the path weight's motion (C61), the sync pull turned a
+**Round 2 (Dec 3): with a size in each cell, the ring travels, but the axioms' own size cost still lets it die.**
+I gave each cell a size and moved it with the path weight's motion (C61), the sync pull turned a
 quarter turn by i. Now the ring does what a smoke ring does: it moves forward along its axis. But whether it lasts
 depends only on how thick its core can be. The size cost the lift itself gives (C87) makes an empty core infinitely
 costly, so the core stays one cell thin, and the ring shrinks as it travels and dies (by t = 17.5 to 95). The unproven
@@ -165,7 +165,7 @@ from the box's seam, where the starting field isn't quite periodic.*
 
 ## Round 2: give each cell a size that moves (Dec 3)
 
-*Dec 3, 2026, 07:39 UTC.* Brennan, on round 1's lead: "Let's check that." Round 1 ended on what a lasting ring would need:
+*Dec 3, 2026.* This follows round 1's lead. Round 1 ended on what a lasting ring would need:
 first-order motion in which a cell's clock and its size push on each other.
 
 **12. The motion, from the theory.** A cell's value seen through the lift is z = 1 + k·a = r·e^{iθ}; round 1 held every

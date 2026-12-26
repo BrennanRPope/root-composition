@@ -2,8 +2,7 @@
 
 **Tree [4.4.29.11.3-O](../../../../../../docs/TREE.md)** · open · **forced fit** · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.11 quark colour](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 2, 2026, 09:59 (his time), "Yes", to: "Should I test whether anything binds the 15 states in 3D
-> next?"
+> **Question (Dec 2, 2026).** Does anything bind the 15 states in 3D?
 
 **Result.** Something does bind, but it's the wrong kind. The odd strand carries a leftover turn between the two
 coils. Alone, that turn costs more the bigger the space, without limit, so a quark can never stand alone. An

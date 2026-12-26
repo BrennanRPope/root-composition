@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (⊕, fused, rung, α (inverse Ackermann)) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 27 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Follows
-[chaos-composition](../1_6_4__chaos-composition/README.md) and the data-structures question. The question: "Yes" to
-studying the union-find and Ackermann link, then "It could be a tool for the yang lee proof", then "Please work on it".
+[chaos-composition](../1_6_4__chaos-composition/README.md) and the data-structures question. The question: study the link
+between union-find and the Ackermann function, which could also be a tool for the Lee–Yang proof.
 Neighbours: [lee-yang](../../5__fields/5_2_3__lee-yang/README.md) (the dial gas), [hyperoperation-ladder](../../0__trunk/0_2_1__hyperoperation-ladder/README.md)
 (the rungs), [riemann/spin-build](../../6__big-problems/6_1_1__riemann/6_1_1_26__spin-build/README.md) (the Lee–Yang route to RH).
 

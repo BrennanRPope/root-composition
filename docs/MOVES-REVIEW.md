@@ -23,31 +23,31 @@ field"), so it left the move list. Details on [9.2.5](../topics/9__reviews/9_2_5
 |---|---|---|---|---|---|
 | yield period divides size (was yield loops) | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 real proofs, 2 call sites (`euler_by_loops`, `fermat_by_necklaces`) | 1.1 | approved on review, Dec 11, 2026 |
 | yield minimum witness (was yield least) | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 real proofs, 3 call sites (`euler_by_loops`, `yield_prime_factor`, `yield_zero_crossing_witness`) | 1.2 | approved on review, Dec 11, 2026 |
-| yield diagonal missing row witness (was yield diagonal miss) | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 4 real proofs, 7 call sites (`cantor_by_flip`, `halting_by_diagonal`, `russell_bool`, `russell_by_flip`) | 1.3 | approved on review, Dec 12, 2026 (call: "Let's leave it witness") |
+| yield diagonal missing row witness (was yield diagonal miss) | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 4 real proofs, 7 call sites (`cantor_by_flip`, `halting_by_diagonal`, `russell_bool`, `russell_by_flip`) | 1.3 | approved on review, Dec 12, 2026 |
 
 ## Candidates since 1.0
 
 | Candidate | One sentence | Tiny example | Uses (real proofs) | Reviewed |
 |---|---|---|---|---|
 | view as mirrored (merges view as mirror about half, was flip, and swizzle) | Mirror a point with any number of parts across a flat mirror; the mirror is the parameter. Interface: takes the mirror's normal nrm (not zero), its level c and a point p (pairs, triples or more); returns p mirrored across nrm·x = c. Its own undo; keeps the mirror in place. Settings: flip is nrm = (1, 0), c = 1/2 (the line x = 1/2, so a goes to 1 − a, on dial −2 a combined with 1); swizzle is nrm = (1, −1), c = 0 (the line y = x, so (a, b) goes to (b, a)). | Across y = x: (3, 4) goes to (4, 3). Across x = 1/2: 0 goes to 1, 3 goes to −2. In triples, across the plane z = 0: (a, b, d) goes to (a, b, −d). | 4 real proofs, 6 call sites (`cantor_by_flip`, `russell_by_flip`, `view_as_mirror_about_half_moves`, `view_as_mirrored_half_is_flip`) | name approved on review, Dec 12, 2026 |
-| yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 real proof, 1 call site (`two_share_a_column`) | approved on review, Dec 12, 2026 (call: "Let's leave it witness") |
+| yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 real proof, 1 call site (`two_share_a_column`) | approved on review, Dec 12, 2026 |
 | yield prime divides combination count (was yield groups of p) | For p prime and 0 < k < p, p divides the count C(p, k), the number of ways to colour k of p beads (it is the count p divides, not each colouring). Interface: takes p prime, 0 < k < p and the double count k·N = p·M; returns p ∣ N, with N the combination count. Picture: put the p beads in a circle; since p is prime, each colouring has p different turns, so the colourings come in groups of p. | 5 beads, 2 coloured: 10 ways, in 2 groups of 5. Needs p prime: 4 beads, 2 coloured gives 6, and 4 does not divide 6. | 2 real proofs, 2 call sites (`alt_layer_by_turn`, `frobenius_by_turn`) | approved on review, Dec 11, 2026 |
 | yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 0 real proofs, 1 call site | kept on review, Dec 12, 2026 |
 | yield equal composition power and power mod prime (was yield climb as power) | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 0 real proofs, 0 call sites | renamed on review, Dec 12, 2026 |
-| yield power curve above tangent line (was yield above tangent) | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 real proof, 1 call site (`am_gm`) | renamed on review, Dec 12, 2026; kept for powers only, Dec 13 ("Keep it for powers"); goes general once a second curve uses it |
+| yield power curve above tangent line (was yield above tangent) | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 real proof, 1 call site (`am_gm`) | renamed on review, Dec 12, 2026; kept for powers only, Dec 13; goes general once a second curve uses it |
 | yield alternating sum between zero and first term (was yield alternating tail between zero and first) | A sum of shrinking terms with alternating signs, a₀ − a₁ + a₂ − …, stays between 0 and its first term. Interface: takes a sequence a with every aᵢ ≥ 0 and aᵢ₊₁ ≤ aᵢ, and a length n; returns 0 ≤ a₀ − a₁ + … ± aₙ₋₁ ≤ a₀. Familiar name: Leibniz's alternating series estimate. Cut anywhere, the rest of the sum lies between 0 and the first term left out (`altSum_bracket`). | 1 − 1/2 + 1/3 = 5/6, between 0 and 1. | 2 real proofs, 2 call sites (`altSum_bracket`, `log_one_add_le`) | renamed on review, Dec 12, 2026 |
 | yield floor by reverse triangle | Adding a small arrow to a big one shortens it by at most the small one's length. Interface: takes pairs a, b and fractions A, B with 0 < B ≤ A, \|a\|² ≥ A·A and \|b\|² ≤ B·B; returns \|a + b\|² ≥ (A − B)·(A − B). Familiar name: the reverse triangle inequality, ‖a‖ − ‖b‖ ≤ ‖a + b‖ (Mathlib `norm_sub_norm_le`, root form). Floor partner of yield bound by triangle. | (3, 0) + (−1, 0) has squared size 4 = (3 − 1)². | 0 real proofs, 0 call sites | kept on review, Dec 12, 2026 |
-| yield bound of limit by every lower bracket end (was …by every cut) | A number given by brackets is at most q when every lower bracket end is. Interface: takes a number x (brackets of fractions) and a fraction q with x.lo n ≤ q for every n; returns x ≤ q. Familiar name: a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, on reals). | Every partial sum of 1/k! is under 3, so e ≤ 3. | 19 real proofs, 22 call sites | renamed on review, Dec 12, 2026 ("Use bracket end"; "cut" clashes with Dedekind cuts); now the lower-ends side of **yield bound of limit by every bracket end** (merged Dec 14, 2026) |
+| yield bound of limit by every lower bracket end (was …by every cut) | A number given by brackets is at most q when every lower bracket end is. Interface: takes a number x (brackets of fractions) and a fraction q with x.lo n ≤ q for every n; returns x ≤ q. Familiar name: a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, on reals). | Every partial sum of 1/k! is under 3, so e ≤ 3. | 19 real proofs, 22 call sites | renamed on review, Dec 12, 2026 ("bracket end", since "cut" clashes with Dedekind cuts); now the lower-ends side of **yield bound of limit by every bracket end** (merged Dec 14, 2026) |
 | yield floor of limit by every upper bracket end (was …by every cut) | A number given by brackets is at least q when every upper bracket end is. Interface: takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x. Familiar name: a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, on reals). | Every (1 + 1/n)ⁿ is under every upper bracket end of e, so (1 + 1/n)ⁿ ≤ e. | 20 real proofs, 23 call sites | renamed on review, Dec 12, 2026; now the upper-ends side of **yield bound of limit by every bracket end** (merged Dec 14, 2026) |
-| yield equal by shared point at every step (now a setting of close points) | Two numbers given by brackets are equal when, at every step, some fraction sits inside both brackets. Interface: takes numbers x and y and, for each step n, a fraction p inside both brackets at step n; returns x ≈ y. Familiar name: nested intervals that always meet pin down the same number; equal Cauchy sequences (Mathlib builds `Real` as their quotient, so it has no such move). | e built from 1/k! and exp 1 built from its series share a partial sum at every step, so e = exp 1. | 19 real proofs, 19 call sites | name kept on review, Dec 12, 2026; merged Dec 13 into close points as its gap-zero setting ("Merge them") |
-| yield equal by close points at every step | Two numbers given by brackets are equal when, at every step, each has a fraction inside its bracket and the two fractions can be made as close as you like. Interface: takes numbers x and y and, for each step n and each ε > 0, fractions p inside x's bracket and q inside y's with p and q within ε; returns x ≈ y. Familiar name: two limits are equal when they come within every ε (Cauchy's test); yield equal by shared point at every step is its case ε = 0. | The product of the first M terms of e¹ and of e⁻¹ is within 2 · 2ᴹ/M! of 1, so exp 1 · exp (−1) = 1. | 72 real proofs, 75 call sites | kept on review, Dec 12, 2026; shared point merged in Dec 13 ("Merge them") |
-| yield product keeps sign above zero | Two numbers that aren't negative multiply to one that isn't negative, and two positive numbers to a positive one; the same for a power. Interface: takes a strictness s (weak: 0 ≤, strict: 0 <) and a, b above zero in that sense; returns a · b above zero (power form: aⁿ). Familiar names: `mul_nonneg`, `mul_pos`, `pow_nonneg`, `pow_pos` (page 9.2.5.5). | 2 · 3 > 0; 2⁵ ≥ 0. | 141 real proofs, 277 call sites | approved on review, Dec 13, 2026 ("Maybe one function for both?", then "Sounds good") |
+| yield equal by shared point at every step (now a setting of close points) | Two numbers given by brackets are equal when, at every step, some fraction sits inside both brackets. Interface: takes numbers x and y and, for each step n, a fraction p inside both brackets at step n; returns x ≈ y. Familiar name: nested intervals that always meet pin down the same number; equal Cauchy sequences (Mathlib builds `Real` as their quotient, so it has no such move). | e built from 1/k! and exp 1 built from its series share a partial sum at every step, so e = exp 1. | 19 real proofs, 19 call sites | name kept on review, Dec 12, 2026; merged Dec 13 into close points as its gap-zero setting |
+| yield equal by close points at every step | Two numbers given by brackets are equal when, at every step, each has a fraction inside its bracket and the two fractions can be made as close as you like. Interface: takes numbers x and y and, for each step n and each ε > 0, fractions p inside x's bracket and q inside y's with p and q within ε; returns x ≈ y. Familiar name: two limits are equal when they come within every ε (Cauchy's test); yield equal by shared point at every step is its case ε = 0. | The product of the first M terms of e¹ and of e⁻¹ is within 2 · 2ᴹ/M! of 1, so exp 1 · exp (−1) = 1. | 72 real proofs, 75 call sites | kept on review, Dec 12, 2026; shared point merged in Dec 13 |
+| yield product keeps sign above zero | Two numbers that aren't negative multiply to one that isn't negative, and two positive numbers to a positive one; the same for a power. Interface: takes a strictness s (weak: 0 ≤, strict: 0 <) and a, b above zero in that sense; returns a · b above zero (power form: aⁿ). Familiar names: `mul_nonneg`, `mul_pos`, `pow_nonneg`, `pow_pos` (page 9.2.5.5). | 2 · 3 > 0; 2⁵ ≥ 0. | 141 real proofs, 277 call sites | approved on review, Dec 13, 2026, as one function for both |
 | yield product monotone in one input | Multiplying both sides by the same number that isn't negative keeps the order (by a positive one keeps a strict order). Interface: takes a strictness s, which input i the factor sits beside (first: a · c, second: c · a), a bound a ≤ b (or a < b) and c above zero in the same sense; returns the two products in the same order. Familiar names: `mul_le_mul_of_nonneg_left`/`_right`, `mul_lt_mul_of_pos_left`/`_right` (page 9.2.5.5). | 2 ≤ 3, so 2 · 5 ≤ 3 · 5. | 126 real proofs, 293 call sites | approved on review, Dec 13, 2026 |
 | yield weak bound from strict bound | A strict bound gives the weak one. Interface: takes a < b; returns a ≤ b. Familiar name: `le_of_lt` (page 9.2.5.5). | 2 < 3, so 2 ≤ 3. | 43 real proofs, 91 call sites | approved on review, Dec 13, 2026 |
 | view as power with one factor split off | Read aⁿ⁺¹ as aⁿ times one more a. Interface: takes a and n; returns aⁿ⁺¹ = aⁿ · a. Familiar name: `pow_succ` (page 9.2.5.5). | a³ = a² · a. | 36 real proofs, 51 call sites | approved on review, Dec 13, 2026 |
 | yield equal one from product with inverse | A number that isn't zero times its inverse is 1. Interface: takes which input holds the inverse (first: a⁻¹ · a, second: a · a⁻¹) and a ≠ 0; returns that product = 1. Familiar names: `inv_mul_cancel₀`, `mul_inv_cancel₀` (page 9.2.5.5). | 3 · 3⁻¹ = 1. | 33 real proofs, 50 call sites | approved on review, Dec 13, 2026 |
 | yield inverse keeps sign above zero | The inverse of a number that isn't negative isn't negative, and of a positive one is positive. Interface: takes a strictness s and a above zero in that sense; returns a⁻¹ above zero. Familiar names: `inv_nonneg`, `inv_pos` (page 9.2.5.5). | 4 > 0, so 4⁻¹ > 0. | 58 real proofs, 80 call sites | approved on review, Dec 13, 2026 |
-| descent along well-founded order | If every case where something holds gives a smaller case where it holds, and the order has no endless way down, it holds nowhere. Interface: takes a well-founded order lt, a property P and, for each x with P x, a smaller y with P y; returns ¬ P x for every x. Settings: `descent` is lt = (<) on ℕ; "no strictly falling sequence" is P x = "x is a value of the sequence"; irreflexivity is P x = lt x x. Same action as `descent` on a different order, so a merge into one move is proposed, his call. Familiar name: `WellFounded.induction` (core Lean). | Sizes can't halve forever: the values P^(1/2^k)(x) would fall forever (page 9.2.5.3.16). | 2 real proofs, 2 call sites (`irrefl`, `no_dyadic_dial_on_well_ordered_sizes`) | |
+| descent along well-founded order | If every case where something holds gives a smaller case where it holds, and the order has no endless way down, it holds nowhere. Interface: takes a well-founded order lt, a property P and, for each x with P x, a smaller y with P y; returns ¬ P x for every x. Settings: `descent` is lt = (<) on ℕ; "no strictly falling sequence" is P x = "x is a value of the sequence"; irreflexivity is P x = lt x x. Same action as `descent` on a different order, so a merge into one move is proposed, the maintainer's call. Familiar name: `WellFounded.induction` (core Lean). | Sizes can't halve forever: the values P^(1/2^k)(x) would fall forever (page 9.2.5.3.16). | 2 real proofs, 2 call sites (`irrefl`, `no_dyadic_dial_on_well_ordered_sizes`) | |
 | invariant derivative | A candidate field. How fast a polynomial changes when its input is composed with a tiny step (ε with ε·ε = 0): the ordinary derivative times the slope, (1 + k·a)·f'(a), and it commutes with composing by any b. Interface: takes a dial k, a polynomial (coefficients, constant first) and a point a; returns a number. Read off the existing slope field, so it is written as a field, not a move. Standard terms: left-invariant vector field (Lie theory), Euler or theta operator u·d/du (number theory), forward-mode automatic differentiation with dual numbers (computer science). From Tate's uniformisation (7.4.2.1), Dec 15, 2026. | On dial 1, f(a) = a² at a = 2: slope 3 times f'(2) = 4 gives 12. | 1 real proof, 1 call site (`invariant_derivative_commutes_with_composition`) | approved on review, Dec 22, 2026 (round 3): name kept, a field that stays a candidate; its plain words now open with the ordinary derivative scaled by the slope |
 | partition into level sets (was cover by level sets) | The slicing kind of cover: pick a measurement (a key); each value it takes on the points gives a patch, the points that measure exactly that value, so every point is in exactly one patch. Interface: takes a key (any function of the points) and the points; returns one patch (a yes/no test) per distinct value, always a partition of the points (`partition_into_level_sets_holds_every_point_once`). Settings: fixing z gives flat layers, fixing the radius gives circles, fixing the angle gives rays, fixing x mod p gives residue classes; the regions of a Venn diagram. Standard terms: level sets, fibers, equivalence classes (maths); GROUP BY (SQL); small multiples (graphics). Sheaf pattern, the maintainer's call, Dec 16, 2026. | The 5 × 5 grid by x² + y²: six circles, holding 1, 4, 4, 4, 8 and 4 points. | 0 real proofs, 0 call sites | renamed on review, Dec 22, 2026 (round 3), and now takes its values from the points, so it is always a partition; the doc comment names fibers, equivalence classes and residue classes |
 | restrict to cover | Cut the whole along a cover, so each piece knows only its own part. Interface: takes a cover (a list of patches, which may overlap) and the whole's values f; returns one piece per patch, each holding f, read only on its patch. Keeps the values (`restrict_to_cover_keeps_values`). Standard terms: restriction maps of a sheaf (maths); split (split-apply-combine); domain decomposition (computing). | The height x + y, restricted to the circles: six pieces, each the height on one circle. | 0 real proofs, 0 call sites | approved on review, Dec 22, 2026 (round 3): name kept, stays a candidate |
@@ -83,8 +83,7 @@ From here on the dated sections keep the names as they stood that day; later ren
 
 ## Dropped Dec 12, 2026
 
-Brennan, Dec 12, 2026, on the keep-or-drop list ([MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md)): "Drop those that you
-choose", then "You might need to rework the proofs already built in our moves." 39 moves left the register (move set
+After the keep-or-drop list ([MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md)), 39 moves left the register (move set
 2.0), each a copy or thin wrapper of a Lean or Mathlib lemma whose name reads at least as well. Among the candidates
 above, these went: yield fits (core Lean's `List.Nodup.length_le_of_subset`), yield lone step witness (Mathlib's
 `Nat.chineseRemainder`), yield link factor (`List.dvd_prod`), yield off seam (`omega`), yield fills
@@ -93,19 +92,18 @@ as ordinary lemmas with plain names, and the proofs that used them were reworked
 an open merge proposal: yield composition monotone in both inputs, is end peaked, yield bound by end, yield crossing. The full list and the reasons
 are on the comparison page. All four were settled in the review of Dec 13 (below).
 
-## Review of Dec 12 to 13, 2026: every move above has his verdict
+## Review of Dec 12 to 13, 2026: every move above has a verdict
 
-The maintainer went through the list one move at a time, fundamental first (Dec 12, 2026, call and typed, then Dec 13,
-12:13 AM CT), and said "Send them" at 12:14 AM. Besides the verdicts in the tables above:
+The maintainer went through the list one move at a time, fundamental first (Dec 12 to 13, 2026). Besides the verdicts in the tables above:
 
-- **Renamed:** lift → **view as line** ("Use view as line"; Lean `view_as_line`, `view_as_line_compose`; the library's
+- **Renamed:** lift → **view as line** (Lean `view_as_line`, `view_as_line_compose`; the library's
   six other `lift`s are other things and kept their names); yield crossing → **yield zero crossing witness**, rebuilt on
-  yield minimum witness ("Keep it, renamed"; doc comment names the discrete intermediate value theorem); yield range →
-  **yield composition monotone in both inputs** ("Composition monotone"; a veneer over Lean's `gcongr`, kept because
-  "Lean’s name gcongr is tough to understand as doesn’t fit our language").
-- **Dropped:** read ("This one seems the same as a simple evaluate", then "Drop read"). The intercept lemma stays as
+  yield minimum witness (its doc comment names the discrete intermediate value theorem); yield range →
+  **yield composition monotone in both inputs** (a veneer over Lean's `gcongr`, kept because
+  that name is hard to understand and doesn't fit the language).
+- **Dropped:** read, which is the same as a simple evaluation. The intercept lemma stays as
   `view_as_line_intercept`, and proofs read `.b`, the line at 0.
-- **Merged** ("Merge them", four times), each one action with settings:
+- **Merged**, each one action with settings:
   - yield bound by hull + yield bound by line → **yield weighted average on same side of line** (the line's slope and
     intercept and the side are parameters; hull, a flat ceiling, and line, a slanted floor, stay as named settings).
   - is unimodal + is end peaked → **is unimodal** with a peak or valley setting.
@@ -113,9 +111,9 @@ The maintainer went through the list one move at a time, fundamental first (Dec 
     the two ends).
   - yield equal by shared point at every step → a named setting (gap zero) of **yield equal by close points at every
     step**.
-- **Kept apart:** yield composition monotone in both inputs and yield chance range ("Keep both as they are"); yield
-  within 45 and yield near octant ("Keep them apart").
-- **Witness stays in names:** "example is just going to be in the docs, not used in the function name".
+- **Kept apart:** yield composition monotone in both inputs and yield chance range; yield
+  within 45 and yield near octant.
+- **Witness stays in names:** "example" is used only in the docs, not in a move's name.
 - **Two explanations in every move's public doc comment**: each move's Lean doc comment now has a
   *Plain words:* line and a *Formal:* line; its example is in the register and on page 9.2.5.
 
@@ -124,8 +122,8 @@ Moves added after this review start a new list here.
 ## Review round 2, Dec 14, 2026
 
 The maintainer went through the second list (the area rules from the Γ work, the older candidates and the names that came
-before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026). All five landings are on
-main (Dec 14, 2026), so every move in this table has his verdict applied; the **Status** column says which landing
+before the naming rules) and approved the verdicts (Dec 14, 2026). All five landings are on
+main (Dec 14, 2026), so every move in this table has its verdict applied; the **Status** column says which landing
 carried it. A renamed move's Lean doc comment keeps a "Was:" line
 with its old name.
 
@@ -176,12 +174,11 @@ with its old name.
 
 ## Naming pass, Dec 14, 2026: standard terms
 
-The maintainer asked for it after round 2 (Dec 14, 2026): "let's do another pass over the name ... make sure that
-the language is uh, industry standard"; "include the um, graphics um, libraries and other engineering disciplines as
-well, not just fields of math"; "include computer science in ... the list disciplines we would translate to"; "I can
-see physics being a big one. Yes." Every move and field name was checked against the standard term in mathematics
-(and Mathlib), computer science, graphics, physics and engineering, and twelve renames were proposed. He picked
-"All of them" (Dec 14, 2026). Applied on main, with the lemmas that carry each name. Each renamed move's doc comment
+After round 2 (Dec 14, 2026) the names got another pass, to make sure the language is industry standard, and
+not only in fields of mathematics but also in graphics libraries, computer science, physics and other engineering
+disciplines. Every move and field name was checked against the standard term in mathematics
+(and Mathlib), computer science, graphics, physics and engineering, and twelve renames were proposed. All twelve were
+approved (Dec 14, 2026) and applied on main, with the lemmas that carry each name. Each renamed move's doc comment
 now has a "Standard terms" line (the term in each discipline) and a "Was" line with the old name.
 
 | Was | Now |
@@ -217,7 +214,7 @@ now has a "Standard terms" line (the term in each discipline) and a "Was" line w
 - Duplicates of Lean and Mathlib. Rule: a move must use the operation's dial or a picture Mathlib lacks; otherwise cite
   Mathlib's name. A veneer stays only when its name reads better, with the Mathlib lemma in its doc comment. Every move
   has a keep-as-veneer or drop proposal on [MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md) (25 keep, 43 drop, 22 say
-  more), with names checked in Mathlib's source. Nothing is dropped, renamed or merged until he says.
+  more), with names checked in Mathlib's source. Nothing is dropped, renamed or merged without the maintainer's approval.
 - Same action, open parameters: "where the name makes sense, but the
   parameters are a little bit more open"; "if it's the same action just with a different object, that's okay.
   That's actually probably preferred." Seven such groups are proposed on the Mathlib page; two different actions
@@ -227,14 +224,14 @@ now has a "Standard terms" line (the term in each discipline) and a "Was" line w
   precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
   yield that hands back a specific object with its proof (yield minimum witness); a yield that hands back only a
   fact doesn't use it. "View as" (Dec 11) marks a move that changes only how something is looked at.
-- Single responsibility: "I don't want to have these massive functions that are doing too
-  many things." A move that does two jobs is split; a move that repeats another's work calls it (yield fills calls
+- Single responsibility: no large move doing too many things. A move that does two jobs is split; a move that repeats
+  another's work calls it (yield fills calls
   yield fits).
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count. Done (Dec 11): fills is now built on
   fits, and both names stay for now.
-- Renamed on review (Dec 12): zoom → **view as scaled**. Made per direction (Dec 11, call: "putting in different directions of scaling. As parameters, maybe. Not just one value"; "Yeah, that seems right"): `view_as_scaled` takes the dials k and k′ and the scale s, each a vector over any index type ι (any number of directions; a scale of the wrong size doesn't type-check, his 10:12 PM ask) (k′ i · s i = k i), and values a, b; returns each part s i·(a i ◯[k i] b i) = (s i·a i) ◯[k′ i] (s i·b i). Settings in its doc comment: uniform scaling (constant s, `view_as_scaled_uniform`) and zoom (one number, `view_as_scaled_one_number`; example 2·(a ◯[6] b) = (2a) ◯[3] (2b)). Mathlib: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply`.
-- Overlaps: done (Dec 12, his word): the mirror about half and swizzle are one move, view as mirrored, for any number of parts. The mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
+- Renamed on review (Dec 12): zoom → **view as scaled**. Made per direction (Dec 11): `view_as_scaled` takes the dials k and k′ and the scale s, each a vector over any index type ι (any number of directions; a scale of the wrong size doesn't type-check) (k′ i · s i = k i), and values a, b; returns each part s i·(a i ◯[k i] b i) = (s i·a i) ◯[k′ i] (s i·b i). Settings in its doc comment: uniform scaling (constant s, `view_as_scaled_uniform`) and zoom (one number, `view_as_scaled_one_number`; example 2·(a ◯[6] b) = (2a) ◯[3] (2b)). Mathlib: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply`.
+- Overlaps: done (Dec 12): the mirror about half and swizzle are one move, view as mirrored, for any number of parts. The mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield power curve above tangent line proves a curve is above a line; yield bound by line (Jensen) averages points that are
   already above one. Together they are the convexity pair the size bounds will lean on.

@@ -4,20 +4,20 @@
 
 > **Names:** some words or symbols on this page (fused, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition). The question: "Yes I want these shapes as first class citizens in the model and reaching them as simple dials", then "So is this
-the sixth fundamental dial?" and "I'm unclear on how this will yield the higher order shapes as a dial", and then
-(asked whether depth should join the dial list): "make sure it's really a new dial ... in as rigorous a way as you can
-... I also don't want things to be treated as fundamental if they really are derived" (section 6). Builds on
+*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition). The question: can these shapes be
+first-class members of the model, reached as simple dials? Is this the sixth fundamental dial, and how does it give the
+higher-order shapes? And should depth join the dial list? That last one asks for as rigorous a test as possible, since
+nothing derived should be treated as fundamental (section 6). Builds on
 `polar-coordinates/` (the roundness dial p: cross-polytope at 1, ball at 2, cube at ∞), `simplex/` section 7 (the
 round-to-triangle routes), `exceptional-shapes/` (24-cell, 600-cell, 120-cell) and `shape-dial-survey/` (Lee–Yang).
 Checks: `checks.py` → `checks_output.txt`, **29 of 29 pass** (numpy, scipy; 28 s). Pictures: `figures.py` →
 `figures/`. Lean: `lean/FaceDial.lean` (4 theorems, written for the Mathlib project `mathlib-map/`; compiles in the Mathlib CI, imported in 9c08a9d, no sorry).
 Section 6: `depth_checks.py` → `depth_checks_output.txt`, **20 of 20 pass** (7 s); `depth_figures.py` → `figures/fig10`
 … `fig14`; `lean/DepthDerived.lean` (5 theorems; compiles in the Mathlib CI, imported in 1a9260a, no sorry).
-Section 7 (topological shapes, asked for next: "I wonder if we can start adding common topological shapes as well?"):
+Section 7 (topological shapes, the next step: common topological shapes as well):
 `topo_checks.py` → **9 of 9 pass**; `topo_figures.py` → `figures/fig15` … `fig19`; `lean/TopologyShapes.lean` (7 theorems;
 compiles in the Mathlib CI with no proof changed, imported in the Mathlib map, no sorry).
-Section 8 (the 120-cell: "Let's see if we can find anything interesting at 120 cells"): `cell120.py` → **9 of 9 pass**;
+Section 8 (the 120-cell: is there anything interesting there?): `cell120.py` → **9 of 9 pass**;
 `cell120_figures.py` → `figures/fig20` … `fig22`; `lean/Cell120.lean` (6 theorems, compiled in the Mathlib map as `MathlibMap/Cell120.lean`).
 
 **In the core library (Dec 22, 2026).** The Lean for this page now also stands without Mathlib and without real numbers.
@@ -195,7 +195,7 @@ and so matches the p dial on every other shape.
 
 ## 6. Is depth really a new dial? No: it is derived
 
-The maintainer asked for this to be settled as rigorously as possible before anything joins the dial list. Checks:
+This has to be settled as rigorously as possible before anything joins the dial list. Checks:
 `depth_checks.py` → `depth_checks_output.txt`, **20 of 20 pass**. Lean: `lean/DepthDerived.lean`.
 
 **Verdict: derived.** Depth is the weight in a Minkowski sum of a family's corner shapes. The weight is a chance, the

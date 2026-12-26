@@ -4,7 +4,7 @@
 
 > **Retired patch (Dec 2, 2026).** This page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79). Frame sync kept fair at every order gives general relativity's horizon, not a throat ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). Kept as a result about the patch.
 
-> Brennan, Dec 1, 2026, on the throat that the flagged exponential clock puts where a horizon would be: "Mm, let's look at that." Stored earlier on the same call: "I'm hoping that nothing goes to infinity is the answer. But I'd also like to know a little bit more about that." Background: five minutes before, he had the exponential clock and rulers added as a flagged patch ([AXIOMS.md](../../../../../docs/AXIOMS.md), C74). Its known costs were no horizon, a shadow 4.6% wider and neutron stars about 1% redder. This page asks what is there instead, and runs it against the telescopes and the detectors.
+> **Question (Dec 1, 2026).** What sits at the throat that the flagged exponential clock puts where a horizon would be? The hope going in was that nothing goes to infinity. Background: just before this, the exponential clock and rulers were added as a flagged patch ([AXIOMS.md](../../../../../docs/AXIOMS.md), C74). Its known costs were no horizon, a shadow 4.6% wider and neutron stars about 1% redder. This page asks what is there instead, and runs it against the telescopes and the detectors.
 
 **Result. The throat is real, nothing blows up at any place, and the ringdown is the test that hurts.**
 
@@ -22,7 +22,7 @@
 
 ## The journey
 
-The rule for this page: look first for whatever goes to infinity, because that is what Brennan hoped wouldn't, and keep it if it's there.
+The rule for this page: look first for whatever goes to infinity, because the hope was that nothing does, and keep it if it's there.
 
 **1. Curvature (T1).** For the exponential metric ds² = −e^(−2M/r) dt² + e^(2M/r)(dr² + r² dΩ²), sympy gives the Kretschmann scalar 4M²(7M² − 16Mr + 12r²) e^(−4M/r)/r⁸. Its largest value anywhere is 0.733/M⁴, at r = 0.442 M, and it falls to zero both far away and as r → 0. The Ricci scalar is −2M² e^(−2M/r)/r⁴, also finite. The clock e^(−M/r) and the rulers e^(M/r) are finite and nonzero for every r > 0. On this test nothing goes to infinity at any place a body can be. Schwarzschild's Kretschmann, by contrast, is infinite at its centre.
 

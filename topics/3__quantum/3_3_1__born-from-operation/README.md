@@ -2,8 +2,8 @@
 
 **Tree [3.3.1-O](../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability
 
-**Not proved in Lean.** Brennan, Nov 30: "the next thing i want to look at is see if
-we can ... have the born square fall out of the law ... born square in its entirety not just pieces of it."
+**Not proved in Lean.** The goal: have the Born square fall out of the operation
+in its entirety, not just pieces of it.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (seconds; numpy). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).

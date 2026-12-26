@@ -2,9 +2,8 @@
 
 # Two entries from no time direction: does axiom 5 follow?
 
-> Brennan, Dec 3, 2026, 20:38 UTC: "Let's keep hammering away at the law from a purely mathematical approach. No
-> picture". At 20:53: "if we've identified something as central and not proven, I think we can just keep working on it
-> until we run into an answer." At 21:23: "the guideline is both central and low."
+> **Goal (Dec 3, 2026).** Keep working on the operation from a purely mathematical approach. What is central and
+> not proven stays open until there is an answer, and work that is both central and low in the tree comes first.
 
 **Folded (Dec 4): axiom 5 is no longer an axiom of its own. Axiom 6 now counts a
 frame's tick as one of its turns, and the two-entry, no-loss tick follows from it (rounds 4 and 5). Axiom 6's flag
@@ -59,7 +58,7 @@ direction (C35: a dial that pushes back gives time no direction, proved in Lean)
 
 5. **Round 3: a steady clock with no pull** (`one_entry_not_steady`, `steady_two_entry`, `steady_forces_no_loss`,
    `verlet_free_steady`, `second_difference_is_pull`, `three_steady_geometric`, `geometric_steady`,
-   `three_steady_squares`; Dec 4, Brennan: "Yeah, that's what I want"). Ask only this of a frame: with no pull,
+   `three_steady_squares`; Dec 4). Ask only this of a frame: with no pull,
    its clock runs steady, its reading changing by the same amount each tick, and any steady rate is allowed (Newton's
    first law, in ticks). One entry can't do it, since the reading alone doesn't tell the rate. A two-entry linear rule
    that does it must be θ + (θ − θ_prev), the Verlet step, so μ = 1 comes out with no other reading, and no time
@@ -69,8 +68,9 @@ direction (C35: a dial that pushes back gives time no direction, proved in Lean)
    its oldest entry (c = 0, two entries after all). So "every motion is set by the pull" and "a free clock runs steady"
    say the same thing, and the second is about axiom 2's clock alone.
 
-6. **Round 4: from the operation alone** (`TwoEntries.FromOperation`, `TwoEntries.PullSystem`; Dec 4, Brennan
-   picked axiom 5 next). Rounds 1 to 3 worked with linear rules. This round asks the operation itself, for any rule at
+6. **Round 4: from the operation alone** (`TwoEntries.FromOperation`, `TwoEntries.PullSystem`; Dec 4, with
+   axiom 5 as the next one to derive). Rounds 1 to 3 worked with linear rules. This round asks the operation itself, for
+   any rule at
    all, using only that it groups, commutes, has a do-nothing value and an undo (axiom 6).
 
    ![Round 4: with no pull, steady clocks against a frame that speeds up; with a pull, the number system the pull picks](figures/pullsystem.png)
@@ -107,8 +107,8 @@ direction (C35: a dial that pushes back gives time no direction, proved in Lean)
    turns are multiplications by values of the same kind; a value has two parts, so a frame's turn acts on two
    entries) is the next thing to try; it is a lead, not a proof.
 
-7. **Round 5: do two-part values force two entries?** (`TwoEntries.TwoPart`; Dec 4, Brennan: "Yes, test
-   that"). The number-systems rule ([0.4.4.1](../../../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md),
+7. **Round 5: do two-part values force two entries?** (`TwoEntries.TwoPart`; Dec 4). The number-systems rule
+   ([0.4.4.1](../../../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md),
    C115) asks one thing of a move u: doing it twice is p·u + q, a mix of once and not at all. That is what makes u a
    value of one of the operation's two-part planes, and the sign of p² + 4q picks the plane. So test each tick.
 
@@ -132,8 +132,8 @@ direction (C35: a dial that pushes back gives time no direction, proved in Lean)
      the pull picks the plane, as in round 4.
 
    What it leaves: counting a frame's tick as one of axiom 6's turns is a reading, not something axiom 6's words
-   already say. If Brennan takes it, axiom 5 stops being an axiom of its own and becomes axiom 6 applied to the clock;
-   that is an axiom change and his call. He took it (Dec 4, "Fold it in"): axiom 5 is folded into axiom 6.
+   already say. With that reading, axiom 5 stops being an axiom of its own and becomes axiom 6 applied to the clock. The
+   maintainer adopted it on Dec 4: axiom 5 is folded into axiom 6.
 
 So "fewest entries" has a plainer reason behind it: **every motion of a frame is set by the pull.** With no time
 direction, that gives exactly two entries (Lean for three; linear algebra beyond).
@@ -145,8 +145,9 @@ What remains is a reading, not a choice of numbers: **the update reads as few pa
 exactly. Two tensions are now in plain view. Lossy runs (μ < 1), which helped particles move off the grain (6.2.9.3.1)
 and anneal kept turns (C78), carry a time direction, so they are forced fits by this test. And axiom 7's derivation
 reads axiom 3 as settling to exact agreement (AXIOMS.md, axiom 7), which a lossless update never does; with no time
-direction, "tend to agree" has to mean "pulled toward", not "settles at". On the maintainer's approval (Dec 3, "Yes,
-reword them"), axiom 5's note on [AXIOMS.md](../../../../../../docs/AXIOMS.md) now rests on "fewest entries"; its flag stands. On his "Swap it" (23:57) it now rests on round 2's
+direction, "tend to agree" has to mean "pulled toward", not "settles at". With the maintainer's approval (Dec 3), axiom
+5's note on [AXIOMS.md](../../../../../../docs/AXIOMS.md) now rests on "fewest entries"; its flag stands. Later the same
+day it was swapped, and it now rests on round 2's
 reading instead: every motion a frame's update allows is set by the pull. Round 3 shows that reading is the same as
 "with no pull, a frame's clock runs steady", a statement about axiom 2's clock; whether axiom 2 already says it is
 the maintainer's call.

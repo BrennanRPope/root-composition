@@ -6,7 +6,7 @@
 
 *Not versioned, not proved in Lean. Checks: `checks.py` → `checks_output.txt` (**7 / 7 pass**, a few seconds; numpy, scipy, sympy), numbers in `results.json`. Pictures: `figures.py` → `figures/t1`–`t7`. Colour key: **blue = the operation, orange = textbook physics, grey = reference.***
 
-the asks (Nov 27, his words): "Is the spin dispute the same as the i-for-quantum dispute?", then "Let's look for a tie between the two questions", then "Still trying for quantum gravity".
+The questions (Nov 27): is the spin dispute the same as the i-for-quantum dispute? Is there a tie between the two? The wider goal is still quantum gravity.
 
 Method: published work first. Anything not found in the sources is labeled *ours*. Background read: `../3_1__why-i/3_1_8__rotations-force-i/` (question 1) and `../../4__gravity/4_2_5__forces-as-curvature/4_2_5_21__round25/`, `../../4__gravity/4_2_5__forces-as-curvature/4_2_5_22__round26/` (question 2).
 

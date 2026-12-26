@@ -2,9 +2,8 @@
 
 # No shared zero: does axiom 2 give axiom 6?
 
-> Brennan, Dec 4, 2026, picking the next flagged axiom: "Axiom 6". Earlier, on axiom 6 (Dec 3): "we
-> wanna have assumptions that require less"; (Dec 4) "I think space is grainy underneath, so we definitely don't
-> wanna assume that it's smooth".
+> **Goal (Dec 4, 2026).** Axiom 6 is the next flagged axiom. The axioms should assume less, and space is taken to
+> be grainy underneath, so nothing here may assume that it is smooth.
 
 **Adopted (Dec 5): axiom 6 now rests on this.**
 
@@ -27,7 +26,7 @@ size (amber).*
 it rested on two readings ([4.4.29.32.1.1](../4_4_29_32_1_1__turns-built/README.md), C112): a turn is built from the
 value by the operation itself (axiom 7's reading), and a turn can be undone by another built turn. Round 4 there showed
 the undoing can't be drawn from what's proved, and round 5's way round it (smooth both ways at the wall) assumes
-smoothness, which Brennan wants to avoid. Is there a reading that asks less?
+smoothness, which the axioms should avoid. Is there a reading that asks less?
 
 ## The journey
 
@@ -59,7 +58,7 @@ smoothness, which Brennan wants to avoid. Is there a reading that asks less?
      (`normscale_moves_zero`).
 
    So the reading needs the zero to move by **every** value, a size as well as a turn. A clock alone fixes a zero of
-   turn. Axiom 2's frames also carry their own rulers (Dec 1, "Make it a frame"), and a frame's own rulers are a
+   turn. Axiom 2's frames also carry their own rulers (Dec 1), and a frame's own rulers are a
    frame's own unit; C107 already finds that a dial chosen cell by cell is only a change of units. Reading the rulers as
    a cell's own unit of size is what closes the gap.
 

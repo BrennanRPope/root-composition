@@ -163,15 +163,14 @@ def render(rows, versions=()):
                "in Lean or on a page, with where each is proved, whether it is written in moves yet "
                "([proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md), "
                "[showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md)), and which results are "
-               "proved more than once. Started Dec 11, 2026 at Brennan's ask (\"let's create the index\"; "
-               "\"we can find duplicate proofs, 'cause I bet we've duplicated 1 or 2\"). Our own new results are listed "
+               "proved more than once. Started Dec 11, 2026. Our own new results are listed "
                "in [CLAIMS.md](CLAIMS.md), not here. Generated from [proof-index.tsv](proof-index.tsv) by "
                "`python3 tools/proof_index.py`; edit the TSV, never this page.\n")
     out.append("**Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the "
                "same push whenever a proof lands: the next free id, the claim it proves (a K row of "
                "[supporting-claims.tsv](supporting-claims.tsv), new or existing), its route and its scope. When a proof is "
                "rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).\n")
-    out.append("**Labels (Dec 15, 2026, Brennan: \"take that same claim idea and put it on the proofs\").** Each row is a "
+    out.append("**Labels (Dec 15, 2026), the same as the claims have.** Each row is a "
                "proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; "
                "*reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is "
                "written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: "
@@ -186,8 +185,7 @@ def render(rows, versions=()):
                "in its file may still be missing, so add it when you find it.\n")
     out.append("## Rules versions\n")
     out.append("The move set of Root Composition Language (RCL, working name), the rules a proof in moves may use, has its own version, separate from the repo's "
-               "release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 "
-               "at Brennan's ask (\"Do we have a version of our rules?\"; \"what rules version the proof used\"). "
+               "release version, so each proof below can say which rules it was written under. Started Dec 11, 2026. "
                "Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on "
                "purpose; 0.1 and 0.2 are the sets before it. A proof's version is the set in force when it was written "
                "or last rewritten in moves; after a + come the candidate moves it also leans on, which are not yet in "
@@ -208,7 +206,7 @@ def render(rows, versions=()):
     out.append("Each group lists every place. **Keep** marks the copy we suggest keeping and why: the copy written in "
                "moves first, then the most general, then the page where the result is the subject. Mathlib ports of a "
                "core file are not counted as duplicates.\n")
-    out.append("**Review (Dec 11, 2026, on Brennan's yes to remove the extra copies).** Every copy below was checked. "
+    out.append("**Review (Dec 11, 2026, extra copies removed with the maintainer's approval).** Every copy below was checked. "
                "Two were true extra copies and are gone: Pap's distributive rule restated in the hyper-ladder file "
                "(0.2.1) on a local copy of the rung-one sum, and the integer redshift rule on the dark-sector page "
                "(5.5.3), which the general-relativity page's rule over every rational already covers. The copies "

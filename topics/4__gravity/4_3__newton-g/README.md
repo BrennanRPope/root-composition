@@ -38,7 +38,7 @@ The one-loop match is real, it is exact, and it turns out to be **Sakharov's ind
   - **ρ = 1/3: Poisson(1), our E.** This is the same 1/3 the height-running-coupling handoff found (C4).
   - **ρ = 3/5: two-dimensional gravity with no matter**, from Aida–Kitazawa's two-loop β (ρ = 15/(25 − c) for matter central charge c), with t = ln k (C7). They caution that the physical ε² exponent may need more operators, so treat 3/5 as the value of their β.
   - **ρ = 1: binary splitting** (0 or 2 children).
-- **What this says, on its own merits.** Gravity in two dimensions behaves like a near-critical branching process: d − 2 is how supercritical it is, and graviton loops are what move it off the geometric (one-loop, circle-op) rung. That is a correct and fairly clean dictionary. It is a shape match, as Brennan asked for, not a shared mechanism.
+- **What this says, on its own merits.** Gravity in two dimensions behaves like a near-critical branching process: d − 2 is how supercritical it is, and graviton loops are what move it off the geometric (one-loop, circle-op) rung. That is a correct and fairly clean dictionary. It is a shape match, not a shared mechanism.
 
 ## 3. The numerology test
 

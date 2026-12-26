@@ -25,7 +25,7 @@ wall.
 
 ## Result first
 
-**One pin per vortex does what Brennan expected: each vortex becomes a pure turn in its own polar chart, and six pins,
+**One pin per vortex does what was expected: each vortex becomes a pure turn in its own polar chart, and six pins,
 one number each, describe the whole crowd exactly, even between the vortices, where the single origin's view can never
 converge. But two or three pins placed at group centres are worse than one near the crowd, not better: the gain comes
 from putting a pin on every vortex, not from having more charts.** In the operation's letters each vortex is a law element
@@ -74,7 +74,7 @@ sessions. What turned up:
 
 So I took the closest match as the starting point: the single-origin polar view applied to a crowd of 2D vortices (2D
 Navier–Stokes in its point-vortex limit, with viscous Lamb–Oseen blobs where data are needed), and redid it with one
-pin per vortex. If Brennan remembers a different run, this page's tools apply to it directly.
+pin per vortex. If another run was meant, this page's tools apply to it directly.
 
 ## 2. The crowd, three ways
 
