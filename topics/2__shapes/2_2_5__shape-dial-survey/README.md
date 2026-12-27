@@ -1301,7 +1301,9 @@ imports all of Mathlib, so it is checked by the repo's Mathlib build in CI, not 
 
 **Assumptions.** Pólya's 1918 theorem as stated in `PolyaSine` (cited, not proved). Nothing numerical.
 
-**Known vs new.** Pólya's theorem is known (Math. Z. 2, 1918). Applying it to this weight is a routine step and ours.
+**Known vs new.** Pólya's theorem is known (Math. Z. 2, 1918). Applying a form of it to this weight is in
+print too: Proposition 7.1 of Cho and Park ([arXiv 2110.01885](https://arxiv.org/abs/2110.01885)) places its positive zeros for
+0 < a ≤ 1 ≤ p, apart from p = a = 1: one strictly between kπ and (k + 1)π for each k ≥ 1. The Lean step is ours.
 Two pieces of the wider rule turn out to be in print already: **every even p is Pólya's 1927 theorem** (J. reine angew.
 Math. 158, 6–18: ∫₋₁¹ (1 − t^(2q))^(a−1) e^(izt) dt has only real zeros for whole q), so the section "even roundness
 from Pólya's end" above is a re-derivation of a known result; and **p = 1 is very likely known** through the
@@ -2825,9 +2827,9 @@ meets the Kummer leash's range (shaded) with a little overlap.
   over simple size bounds for n and φ. So, for 1 < p ≤ 1.2, F has no zero with Im s ≤ 0, and G has only real zeros:
   the theorem itself at those p, by one argument, with c_k > 0 no longer needed for the logic, only for the
   picture. Status: proved on paper; the derivative constant is now bounded by hand too, 0.478 against 0.900 (CF10).
-  Open: stretching both pointwise facts from 1.2
+  Open then: stretching both pointwise facts from 1.2
   to 1.33, where the hand-located size bound starts, so the circles can drop out (keeping the near end's A term
-  reaches about 1.38 numerically).
+  reaches about 1.38 numerically). Closed on Dec 27 to p = 4/3 at a = p: the next heading.
 
 #### The rule for 1 < p ≤ 4/3, one proof from start to finish (Dec 22, stretched Dec 27)
 
@@ -2881,30 +2883,32 @@ e^x ≥ 1 + x, −ln cos β ≥ β²/2 (tan u ≥ u) and −ln cos y ≤ (2/π)y
 |w_N|^δ ≥ 1 + (δβ²/2)(1 − δ²/π); and cos(δpβ) ≥ 1 − δ²p²β²/2. The product is at least 1 once
 (1 − δ²/π)(1 − δ²p²β²/2) ≥ δp², worst at β = π/2, which holds up to p = 1.3618.
 
-(ii): with κ = p²/2 + δ/(2π), a = (c/δ)(1 − δ/2) and A(t) = arctan(t)/t + ½ln(1 + t²) − 1, three bounds:
+(ii): with κ = p²/2 + δ/(2π), α = (c/δ)(1 − δ/2) and A(t) = arctan(t)/t + ½ln(1 + t²) − 1, and H for the left side of (ii), three bounds:
 - |q| ≥ e^(δA)·cos(δβ/2), because q averages (1 + iut)^δ over u in [0, 1]: its turns lie in a range of width δβ, and
   the average of a size is at least e to the average of its log (Jensen), which is δA. So
   Re w_N^δ ≥ sec^δβ·e^(δ²A)·cos^δ(δβ/2)·cos(δpβ) ≥ sec^δβ·(1 + δ²A)(1 − δ²β²κ);
 - |w_F|² = sec²β·(1 + X) with X = 2c·t^p·cos²β + sin²β·(t^(2δ) − 1) > −1, so Bernoulli gives
   |w_F|^δ ≤ sec^δβ·(1 + δX/2);
 - 1 − cos^(2−δ)β ≥ (1 − δ/2)·sin²β (Bernoulli again).
-Together they give H ≥ δ²K₂ with K₂ = a·t^p·sin²β + sec^δβ·[A(1 − δ²β²κ) − sin²β·(t^(2δ) − 1)/(2δ) − β²κ]. Two more
+Together they give H ≥ δ²K₂ with K₂ = α·t^p·sin²β + sec^δβ·[A(1 − δ²β²κ) − sin²β·(t^(2δ) − 1)/(2δ) − β²κ]. Two more
 one-line facts: A(t) ≥ sin²β/6, since t·A(t) is the area under ½ln(1 + u²) ≥ u²/(2(1 + t²)) from 0 to t; and
-β²/sin²β ≤ (1 + t²)^(1/3), which is (sin β/β)³ ≥ cos β. With β ≤ π/2 in the small δ² term, dividing K₂ by
+β²/sin²β ≤ (1 + t²)^(1/3), which is (sin β/β)³ ≥ cos β (its derivative test is the weighted
+arithmetic–geometric mean inequality ⅔v + ⅓v⁻² ≥ 1). With β ≤ π/2 in the small δ² term, dividing K₂ by
 sin²β·sec^δβ leaves one formula for every t > 0. It is enough that
 
-  Φ(t) = a·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 − δ²κπ²/4)/6 − κ(1 + t²)^(1/3) ≥ 0.
+  Φ(t) = α·t·(t²/(1 + t²))^(δ/2) + (1 − t^(2δ))/(2δ) + (1 − δ²κπ²/4)/6 − κ(1 + t²)^(1/3) ≥ 0.
 
-At each t every piece of Φ falls as δ grows: a falls, κ rises, t²/(1 + t²) < 1, and (e^x − 1)/x rises. So δ = 1/3 decides
+At each t every piece of Φ falls as δ grows: α falls, κ rises, t²/(1 + t²) < 1, and (e^x − 1)/x rises. So δ = 1/3 decides
 for every p ≤ 4/3. There, put A₁ = t^(2/3) and B = (1 + t²)^(1/3), so B³ = 1 + A₁³ and
 
-  Φ = a·A₁²/√B + (3/2)(1 − A₁) + C − κB,  a = 5/4,  κ = 8/9 + 1/(6π),  C = (1 − κπ²/36)/6.
+  Φ = α·A₁²/√B + (3/2)(1 − A₁) + C − κB,  α = 5/4,  κ = 8/9 + 1/(6π),  C = (1 − κπ²/36)/6.
 
 - *It bends one way.* Take slopes in A₁ and write y = t²/(1 + t²), so 1 − y = 1/B³. Then (A₁²/√B)″ = (2 − 3y + 7y²/4)/√B
-  and B″ = 2A₁/B⁵, so √B·Φ″ = a(2 − 3y + 7y²/4) − 2κ·y^(1/3)(1 − y)^(7/6). The first part is at least 5a/7 = 0.8928 (a
+  and B″ = 2A₁/B⁵, so √B·Φ″ = α(2 − 3y + 7y²/4) − 2κ·y^(1/3)(1 − y)^(7/6). The first part is at least 5α/7 = 0.8928 (a
   parabola, lowest at y = 6/7), the second at most 0.8512 (highest at y = 2/9). So Φ″ > 0 for every A₁ > 0.
 - *One touching line settles it.* A curve that bends up lies above every line that touches it. The line at A₁ = 1.34 has
   slope 0.0016 ≥ 0 and height 0.0240 at A₁ = 0, so it is positive for every A₁ ≥ 0, and so is Φ.
+  The point sits just right of Φ's lowest, 1.336; any touching point from there to about 1.379 works.
 
 ![The margin bends one way, so one touching line settles it](figures/fig67-lee-yang-one-bend.png)
 
@@ -2989,9 +2993,9 @@ at sampled points).
    against one hump. So the quantity that bends one way was Φ itself.
 
 Closing Φ was not enough by itself. Step 5's old size bound, |e^z − 1| ≤ |z|·e^|z|, gives |Λ′| ≤ 3.05 at p = 4/3, where 0.900 is
-the most allowed. The size |e^z| is a known power there, and using it gives 0.626. Also tried, and a miss: bounding the two
-end waves the way two misses that feed each other are bounded, by one total that grows by a fixed share. The two ends
-don't feed each other, and growth by a share is what made the old bound loose. The route runs out just past 4/3: Φ first
+the most allowed. The size |e^z| is a known power there, and using it gives 0.626. Also tried, and a miss: one joint bound for
+both end waves that grows by a fixed share at each step, as for two errors that feed each other. The two ends are separate
+averages, so nothing is gained, and growth by a share is what made the old bound loose. The route runs out just past 4/3: Φ first
 dips below 0 near p = 1.339.
 
 *What covers what.* Each part below shows that G_a(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has only real zeros on its
@@ -3009,7 +3013,7 @@ range; together they cover every 0 ≤ a ≤ p for every 1 < p ≤ 50:
 - 8 < p ≤ 50, 0 ≤ a < p − 1: the step down in a (B8, section N3), (a + 1)p·G_a = s·G′_(a+1) + ((a + 1)p + 1)·G_(a+1),
   one integration by parts. If G_(a+1) has only real zeros ±t, then s·G′/G = Σ 2s²/(s² − t²) never equals
   −((a + 1)p + 1) off the real line, so G_a has only real zeros; unit steps from the top strip reach every a ≥ 0.
-The edges p = 1.1, 8, 50 and a = 1, p − 1, p are included, and 1.1 ≤ p ≤ 6/5 is covered twice, by the paper proof
+The edges p = 1.1, 8, 50 and a = 1, p − 1, p are included, and 1.1 ≤ p ≤ 6/5 (to 4/3 at a = p) is covered twice, by the paper proof
 and by the boxes, so the two don't merely touch where the boxes run in floating point. The two circles are not needed.
 
 *The strip 1 ≤ a ≤ p for 1 < p ≤ 6/5: lowering a only helps (Dec 22, stretched from 1.15 on Dec 27;
@@ -3040,7 +3044,7 @@ lowers M's derivative (SM5 checks this sign). A second way needs no sign: |φ_a�
 
 Every piece grows with p and a and falls with r, so p = a, r = π is the worst case. At the near end δ, ε, the
 moments and the constants rise with p and a, and the floor under |n_a| falls. At the far end the moments rise with p
-because 3ψ(3p) − ψ(p) − 2 ln π is 1.056 at p = 1 and rises, and 4ψ(4p) − ψ(p) − 3 ln π starts at 2.167 (SM7). ψ(a)
+by the two floors in Step 5 (0.61 and 1.72 on [1, 4/3]; SM7 prints the values). ψ(a)
 rises with a; ψ′(a) is largest at a = 1, which π²/6 already covers. So dM_a/da ≤ −0.444 for every p ≤ 6/5,
 and M_a ≥ M_p > 0 by the edge proof. The hand total first turns positive at p = 1.2445 (FC4, a kept miss: the strip does not
 reach 4/3 this way; with the first size bound, |z|·e^|z|, it was 1.1923, SM6). The true derivative stays below −1.37 at every point sampled up to p = 1.2 (SM4).
@@ -3049,8 +3053,9 @@ Further below the line, Step 6 goes through unchanged. Its floor on |n_a| holds 
 Gamma(a) instead of Gamma(p) changes nothing, with exponent δ(1 + ε) ≤ 2δ. The three constant terms are not negative:
 ε ln p ≥ 0, Γ(a) ≥ Γ(p) because Γ falls on [1, 1.46], and (p − a) ln r ≥ 0. Step 1 and the reduction hold for any
 weight on (0, 1); the weight still fills (0, 1), so the growth condition holds and the boundary term of the integration
-by parts is 0. So G_a has only real zeros for every 1 ≤ a ≤ p and 1 < p ≤ 6/5, resting on the edge proof and the
-same cited facts. Going past 1.1 gives a real overlap with the near-zone boxes, which start at 1.1 and
+by parts is 0. So G_a has only real zeros for every 1 ≤ a ≤ p and 1 < p ≤ 6/5, resting on the edge proof, the
+same cited facts and three more: the variance ψ′(a) of ln T, with ψ′(a) ≤ π²/6 for a ≥ 1; that Γ falls on [1, 1.46]; and
+the values of Γ and ψ at p = 6/5. Going past 1.1 gives a real overlap with the near-zone boxes, which start at 1.1 and
 run in floating point with rounding bounds.
 
 *Status.* The rule holds for every a ≤ p and 1 < p ≤ 50: on paper up to p = 6/5 (and to 4/3 at a = p), computer-assisted
@@ -3346,7 +3351,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_hand_total.py`, `gamma_hand_total_output.txt`, `gamma_hand_total.json`: the steepest-path skeleton with the proved majorants, old and new switchable (`stretch='line', cut='old', taylor='max'` gives the old one); minutes, run by hand.
 - `gamma_true_distance.py`, `gamma_true_distance_output.txt`, `gamma_true_distance.json`: F/centre by quadrature, the disc and half-plane tests. Its `centre` is shared with `gamma_two_circles.py`.
 - `corner_zeros.py`, `corner_zeros_output.txt`: the zeros of F at the corner p = a = 1: the exact first-order slide (CZ1), the second-order lift c_k (CZ2), the zeros followed out to p = 1.5 (CZ3) and compared with the balance height (p − 1) ln p / p (CZ4); mpmath, about four minutes, run by hand. `figures_corner_zeros.py` → `figures/fig63-lee-yang-corner-zeros.png`.
-- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `corner_stretch.py`, `corner_stretch_output.txt`: (ii) toward p = 4/3, the half t ≤ 1 proved there (ST2), the half t ≥ 1 checked (ST3); `strip_monotone.py`, `strip_monotone_output.txt`: the strip 1 ≤ a ≤ p by monotonicity in a, first closed to p ≤ 1.15 (SM1 to SM7); `corner_four_thirds.py`, `corner_four_thirds_output.txt`: the closing numbers of the edge proof to p = 4/3 and of the strip to 6/5 (FC1 to FC4), with sampled checks (FC5), under a minute, run by hand; `figures_corner_bend.py` → `figures/fig67-lee-yang-one-bend.png`; `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
+- `corner_floor.py`, `corner_floor_output.txt`: the closed-form floor c(k, p) = 1 + Γ(2p) cos(πp/2)/(Γ(p) ln p (π(2k + p − 1))^p) under the zeros' lift, checked against them for k up to 40 and p up to 2.5 (CF1, CF2), the exact identity (CF3), c_k in closed form (CF4), the p = 1 floor's two positive pieces (CF5) and the margin for p > 1 (CF6); mpmath, about a minute, run by hand. `figures_corner_floor.py` → `figures/fig64-lee-yang-corner-floor.png`; `figures_corner_floor_proof.py` → `figures/fig65-lee-yang-floor-proof.png`. CF7 checks the two pointwise facts behind no real zero for 1 < p ≤ 1.618, CF8 and CF9 their hand proofs ((i) for p ≤ 1.3618, (ii) for p ≤ 1.2), and CF10 the lower half-plane; `corner_stretch.py`, `corner_stretch_output.txt`: the first tries at (ii) toward p = 4/3, kept as the record (the half t ≤ 1, ST2; the half t ≥ 1, a miss, ST3; the one formula before it was closed, ST4 and ST5); `strip_monotone.py`, `strip_monotone_output.txt`: the strip 1 ≤ a ≤ p by monotonicity in a (SM1, SM4, SM5 and SM7 are still used; SM2 and SM6 are the first size bound, which closed it to p ≤ 1.15); `corner_four_thirds.py`, `corner_four_thirds_output.txt`: the closing numbers of the edge proof to p = 4/3 and of the strip to 6/5 (FC1 to FC4), with sampled checks (FC5), under a minute, run by hand; `figures_corner_bend.py` → `figures/fig67-lee-yang-one-bend.png`; `figures_corner_line_free.py` → `figures/fig66-lee-yang-line-free.png`.
 - `gamma_two_circles.py`, `gamma_two_circles_output.txt`: the two circles around the Gamma centre (TC1) and the first wave near p = 1 where both lose their margin (TC2); mpmath, about four minutes on four cores, run by hand. `gamma_fine_checks.py`, `gamma_fine_checks_output.txt`: finer scans in s near the crossing and near p = 1.
 - `figures_stretch.py`: draws Figures 58 to 61 from the two JSON files.
 - `gamma_chain_exact.py`, `gamma_chain_exact_output.txt`: certified single-point bounds on the exact-average remainder, ball arithmetic; about two minutes on four cores, run by hand.
