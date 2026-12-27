@@ -22,7 +22,8 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace YangMillsGap
@@ -60,12 +61,12 @@ variable {R : Type} [Lean.Grind.Ring R]
 -- `lift_order_gap` (7): same statement as `CircleOp.TwistCost.lift_order_gap_sq`, kept there (one proof per fact, Dec 17, 2026).
 end NonCommutative
 
--- `rat_sq_nonneg` (Squares are nonnegative over Moves.Fraction (same proof as Moves.Missing.sq_nonneg)): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `rat_sq_nonneg` (Squares are nonnegative over Moves.Fraction): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 1'. Over the rationals: d > 0 and Δ < 0 force v(x) > 0 for every x (no wall, circle class). -/
 theorem circle_class_no_wall (k d x : Moves.Fraction) (hd : 0 < d) (hD : k * k - 4 * d < 0) :
     0 < 1 + k * x + d * x * x := by
-  have sq := Moves.Missing.sq_nonneg (2 * d * x + k)
+  have sq := OrderedFieldFacts.mul_self_nonneg (2 * d * x + k)
   have key : 4 * d * (1 + k * x + d * x * x) = (2 * d * x + k) * (2 * d * x + k) - (k * k - 4 * d) := by
     constructive_ring
   have pos : 0 < 4 * d * (1 + k * x + d * x * x) := by constructive_linarith

@@ -36,18 +36,10 @@ section OrderedField
 variable {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α]
 
-/-- A square is never below zero (in any ordered field). -/
-theorem sq_nonneg (s : α) : 0 ≤ s * s := by
-  rcases (OrderedFieldFacts.le_total : (0 : α) ≤ s ∨ s ≤ 0) with h | h
-  · exact yield_product_keeps_sign_above_zero .weak h h
-  · have hn : (0 : α) ≤ -s := by constructive_linarith
-    have := yield_product_keeps_sign_above_zero .weak hn hn
-    rwa [show (-s) * (-s) = s * s by constructive_ring] at this
-
 /-- **sq_le_of_add_sq_eq** (was drop): if x² + y² = S then x² ≤ S (drop the second part).
     Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy. Mathlib: `le_add_of_nonneg_right`. -/
 theorem sq_le_of_add_sq_eq {x y S : α} (h : x * x + y * y = S) : x * x ≤ S := by
-  have := sq_nonneg y; constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg y; constructive_linarith
 
 /-- **fst_sq_le_size2** (was drop on a size): the first part squared is at most the size². -/
 theorem fst_sq_le_size2 (z : α × α) : z.1 * z.1 ≤ size2 z := sq_le_of_add_sq_eq (y := z.2) rfl
@@ -108,7 +100,7 @@ theorem yield_discriminant_sign_of_quadratic (r : QuadraticReading) {a s p : α}
     show 4 * a * p ≤ s * s
     have e : (2 * a * x + s) * (2 * a * x + s) = 4 * a * (a * x * x + s * x + p) + (s * s - 4 * a * p) := by
       constructive_ring
-    have := sq_nonneg (2 * a * x + s)
+    have := OrderedFieldFacts.mul_self_nonneg (2 * a * x + s)
     rw [e, hx] at this; constructive_linarith
   | neverNegative =>
     obtain ⟨ha, h⟩ := h

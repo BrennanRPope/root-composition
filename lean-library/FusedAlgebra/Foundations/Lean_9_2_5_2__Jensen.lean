@@ -18,7 +18,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace Moves.Jensen
@@ -64,7 +64,7 @@ theorem jensen_plain (φ : K → K) (m s : K) (hs : ∀ x, φ m + s * (x - m) �
 theorem jensen_square (l : List (K × K)) (hw : ∀ q ∈ l, 0 ≤ q.1) (m : K) (hm : wsum l = m * wtot l) :
     m * m * wtot l ≤ wsum (mapv (fun x => x * x) l) :=
   jensen (fun x => x * x) l hw m (2 * m) hm (fun x => by
-    have := Moves.Missing.sq_nonneg (x - m)
+    have := OrderedFieldFacts.mul_self_nonneg (x - m)
     show m * m + 2 * m * (x - m) ≤ x * x
     rw [show x * x = m * m + 2 * m * (x - m) + (x - m) * (x - m) by constructive_ring]
     constructive_linarith)

@@ -28,7 +28,7 @@ import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 import CausalComposition.Topics.Lean_5_2_1__Thermodynamics
 import CausalComposition.Topics.Lean_4_1_1__Relativity
 import CausalComposition.Topics.Lean_4_1_2__TwistedBoosts
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -329,7 +329,7 @@ theorem charge_conserved (k : Fin 4 → Moves.Fraction) (F : Fin 4 → Fin 4 →
 
 /-! ## 6. Born–Infeld's field cap -/
 
--- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `sq_pos'`: same statement as `LeaningHelix.Spin.sq_pos'`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -343,7 +343,7 @@ theorem bi_cap (b D : Moves.Fraction) (hb : b ≠ 0) : b * b * (D * D) < b * b *
 /-- The denominator b² + D² is positive. -/
 theorem bi_den_pos (b D : Moves.Fraction) (hb : b ≠ 0) : 0 < b * b + D * D := by
   have h1 := LeaningHelix.Spin.sq_pos' b hb
-  have h2 := Moves.Missing.sq_nonneg D
+  have h2 := OrderedFieldFacts.mul_self_nonneg D
   constructive_linarith
 
 /-- And the exact inverse: with e = E²/b² = D²/(b² + D²), D²/b² = e/(1 − e). -/
