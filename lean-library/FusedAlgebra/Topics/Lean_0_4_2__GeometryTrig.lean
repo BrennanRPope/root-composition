@@ -92,7 +92,7 @@ theorem triangles_compose (x y : Int) :
     (1 + x * x) * (1 + y * y) = (1 - x * y) * (1 - x * y) + (x + y) * (x + y) := by constructive_ring
 
 theorem triangles_compose_norm (x y : Int) :
-    norm 0 1 (mre 1 1 x 1 y) (mu 0 1 x 1 y) = norm 0 1 1 x * norm 0 1 1 y := norm_mul 0 1 1 x 1 y
+    norm 0 1 (mre 1 1 x 1 y) (mu 0 1 x 1 y) = norm 0 1 1 x * norm 0 1 1 y := norm_of_product_equal_product_of_norms 0 1 1 x 1 y
 
 /-- Euclid's triples: square the triangle q + p·i (circle power 2 in the complex lift) -/
 theorem euclid_triple_parts (p q : Int) : mre 1 q p q p = q * q - p * p ∧ mu 0 q p q p = 2 * p * q := by
@@ -115,10 +115,10 @@ theorem angle_addition (c1 s1 c2 s2 : Int) :
 theorem unit_circle_closed (c1 s1 c2 s2 : Int)
     (h1 : c1 * c1 + s1 * s1 = 1) (h2 : c2 * c2 + s2 * s2 = 1) :
     (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2) = 1 := by
-  -- norms multiply (the number plane's norm_mul at k = 0, q = 1), and both norms are 1
+  -- norms multiply (the number plane's norm_of_product_equal_product_of_norms at k = 0, q = 1), and both norms are 1
   calc (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2)
       = norm 0 1 (mre 1 c1 s1 c2 s2) (mu 0 c1 s1 c2 s2) := by unfold norm mre mu; constructive_ring
-    _ = norm 0 1 c1 s1 * norm 0 1 c2 s2 := norm_mul 0 1 c1 s1 c2 s2
+    _ = norm 0 1 c1 s1 * norm 0 1 c2 s2 := norm_of_product_equal_product_of_norms 0 1 c1 s1 c2 s2
     _ = (c1 * c1 + s1 * s1) * (c2 * c2 + s2 * s2) := by unfold norm; constructive_ring
     _ = 1 := by rw [h1, h2]; constructive_ring
 

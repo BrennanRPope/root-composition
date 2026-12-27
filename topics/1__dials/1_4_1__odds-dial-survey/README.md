@@ -106,7 +106,7 @@ of everything, and of exactly half, as the uniform odds turn.*
 - **Ends.** All t = 0 counts 1 (`PowersetDials.total_empty`); all t = 1 counts 2ⁿ (`total_full`); t → ∞ forces every
   element (check C1d). The complement maps t to 1/t (`cell_compl`, `W_compl`; check C1e).
 - **Along the dial.** Uniform t counts (1 + t)ⁿ (`total_uniform`), and t = 2^a − 1 makes that 2^(an): the dial is the
-  fractional exponent, and exponents add exactly when dials join by ∘₁ (`DialSurvey.exponent_ruler`; checks C1b, C1c).
+  fractional exponent, and exponents add exactly when dials join by ∘₁ (`SimpleLaws.nonempty_subsets`; checks C1b, C1c).
   So the Powers law 1 + t^(n) = (1 + t)ⁿ slides onto the exponent ruler. One element alone: the total is
   (1 + t₁) × (the rest), a straight line (C1f).
 - **Already known:** p-biased product measures, the dyadic exponent (dial-survey finding 3; `fractional-powerset-dials/`).

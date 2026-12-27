@@ -7,7 +7,6 @@ topics/8__applied/8_4_5__consensus/lean/Lean_8_4_5__ConsensusFused.lean	written 
 topics/7__pure-math/7_4_2__elliptic/lean/Lean_7_4_2__EllipticS3.lean	first draft, marked NOT YET COMPILED. Compiled version: lean-library/FusedAlgebra/Topics/Lean_7_4_2__EllipticS3.lean
 topics/3__quantum/3_5_2__entropy-noise/lean/Lean_3_5_2__CheckEntropyNoise.lean	checks theorem names that only the library version has. Compiled version: lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean
 topics/6__big-problems/6_5_3__fermat-counterexample-map/lean/Lean_6_5_3__CounterexampleMap.lean	first draft, written without a compiler. Compiled version: lean-library/FusedAlgebra/Topics/Fermat/Lean_6_5_3__CounterexampleMap.lean
-topics/0__trunk/0_2_2__fractional-rungs/lean/Lean_0_2_2__FractionalRungs.lean	first draft, marked NOT COMPILED. Compiled version: lean-library/FusedAlgebra/Topics/Lean_0_2_2__FractionalRungs.lean
 topics/9__reviews/9_2_4__patterns/lean/Lean_9_2_4__Patterns.lean	first draft; two proofs were repaired when it joined the library. Compiled version: lean-library/FusedAlgebra/Topics/Lean_9_2_4__Patterns.lean
 topics/9__reviews/9_2_1__proof-engine/lean/Lean_9_2_1__FusedPictures.sketch.lean	a sketch, not meant to compile; the compiled file is FusedPictures.lean beside it
 topics/7__pure-math/7_4_4__q-across/lean/Lean_7_4_4__Knots.lean	first draft, marked NOT YET COMPILED. Compiled version: lean-library/FusedAlgebra/Topics/QAcross/Lean_7_4_4__Knots.lean
