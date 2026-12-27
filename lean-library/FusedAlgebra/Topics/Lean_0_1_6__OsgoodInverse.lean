@@ -554,14 +554,14 @@ theorem isq_anti : Antitone1 (isq (α := α)) := by
 
 /-- One rung down, the inverse squares become a geometric series:
     Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ. -/
-theorem condensed_sum_of_inverse_squares_equal_geometric_sum : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
+theorem condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
   | 0 => by
     show (0 : α) = 2 - 2 * (1 / (2 : α) ^ 0)
     rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_one]
     constructive_ring
   | n + 1 => by
     show csum isq n + (2 : α) ^ n * (1 / (nr (2 ^ n) * nr (2 ^ n))) = 2 - 2 * (1 / (2 : α) ^ (n + 1))
-    rw [condensed_sum_of_inverse_squares_equal_geometric_sum n, nr_pow2, OrderedFieldFacts.pow_succ]
+    rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two n, nr_pow2, OrderedFieldFacts.pow_succ]
     have hP : (2 : α) ^ n ≠ 0 := OrderedFieldFacts.ne_of_gt (pow2_pos n)
     have h2 : (2 : α) ≠ 0 := OrderedFieldFacts.ofNat_ne_zero 1
     have hw := OrderedFieldFacts.mul_one_div_cancel hP
@@ -579,7 +579,7 @@ theorem condensed_sum_of_inverse_squares_equal_geometric_sum : ∀ n, csum (isq 
     1 + 1/4 + 1/9 + … + 1/(2ⁿ − 1)² ≤ 2 for every n. -/
 theorem inverse_squares_bounded (n : Nat) : dsum (isq (α := α)) n ≤ 2 := by
   have h := dyadic_sum_at_most_condensed_sum (isq (α := α)) isq_anti n
-  rw [condensed_sum_of_inverse_squares_equal_geometric_sum] at h
+  rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two] at h
   have := OrderedFieldFacts.one_div_pos (pow2_pos (α := α) n)
   constructive_linarith
 

@@ -31,4 +31,4 @@ Closed: the fractal dials table moves "zoom" from missing to has-it (one new inp
 
 ## Files (for the repo push)
 - README.md, checks.py, checks_output.txt (35/35; numpy, mpmath), figures.py, fig1–fig4 PNGs.
-- [Lean_1_5_2__ZoomDial.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_5_2__ZoomDial.lean): core Lean 4.37.0-rc1, no sorry, standard axioms only, imports Base only. In the library. Key theorems: words_weigh, word_series, wall_every_depth, wall_partial, half_box_walls, uneven_depth_three, zoom_is_twist, `OrderedFieldFacts.mul_pow` (zooms compose), halving_weight.
+- [Lean_1_5_2__ZoomDial.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_5_2__ZoomDial.lean): core Lean 4.37.0-rc1, no sorry, standard axioms only. In the library. Key theorems: words_weigh, word_series, wall_every_depth, wall_partial, half_box_walls, uneven_depth_three, zoom_is_twist, `OrderedFieldFacts.mul_pow` (zooms compose), halving_weight.

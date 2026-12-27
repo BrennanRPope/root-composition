@@ -932,6 +932,7 @@ powers
 precise
 prefix
 premise
+previous
 price
 prime
 primes

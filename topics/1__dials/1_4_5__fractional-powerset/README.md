@@ -10,7 +10,7 @@ Page: [index.html](index.html), a copy you can open in a browser.
 
 ## Files
 - checks.py / checks_output.txt: 18 of 18 pass. Pure Python (fractions), no libraries.
-- [Lean_1_4_5__FractionalPowerset.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_5__FractionalPowerset.lean): core Lean 4, no imports, no sorry. In the library. The theorems are about whole-number sizes, with ℕ standing in for the well-ordered infinite sizes; the infinite version is not formalised.
+- [Lean_1_4_5__FractionalPowerset.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_5__FractionalPowerset.lean): core Lean 4, no sorry. In the library. The theorems are about whole-number sizes, with ℕ standing in for the well-ordered infinite sizes; the infinite version is not formalised.
 - index.html: the page (inline SVG plates, same style as infinities/).
 
 ## Findings

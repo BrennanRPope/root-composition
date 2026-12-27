@@ -58,7 +58,7 @@ csum_harm	ported	CircleOp.OsgoodInverse.csum_harm
 harmonic_grows	ported	CircleOp.OsgoodInverse.harmonic_grows	
 isq	ported	CircleOp.OsgoodInverse.isq	
 isq_anti	ported	CircleOp.OsgoodInverse.isq_anti	
-csum_isq	ported	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_geometric_sum	
+csum_isq	ported	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two	
 inverse_squares_bounded	ported	CircleOp.OsgoodInverse.inverse_squares_bounded	
 rot1	ported	CircleOp.OsgoodInverse.rot1	generalised from ℤ to any commutative ring
 rot2	ported	CircleOp.OsgoodInverse.rot2	any commutative ring

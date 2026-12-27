@@ -31,7 +31,7 @@
    "modules": "Base",
    "verdict": "slides",
    "candidate": "C1",
-   "reason": "uniform t = 2^a - 1 carries 1 + t^(n) = (1+t)^n onto the exponent ruler 2^(an) (DialSurvey.exponent_ruler)"
+   "reason": "uniform t = 2^a - 1 carries 1 + t^(n) = (1+t)^n onto the exponent ruler 2^(an) (SimpleLaws.nonempty_subsets)"
   },
   {
    "id": 4,

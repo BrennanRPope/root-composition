@@ -26,5 +26,5 @@ norm_split	ported	SimpleLaws.norm_split	any commutative ring; squares written ^ 
 norm_dual	ported	SimpleLaws.norm_dual	any commutative ring; squares written ^ 2
 norm_multadd	ported	SimpleLaws.norm_circ	renamed (circ spelling); any commutative ring
 norm_multadd_tilted	ported	SimpleLaws.norm_circ_tilted	renamed; any commutative ring
-norm_multadd_lift	ported	SimpleLaws.norm_circ_lift	renamed; any commutative ring; now from norm_mul
+norm_multadd_lift	ported	SimpleLaws.norm_circ_lift	renamed; any commutative ring; now from norm_of_product_equal_product_of_norms
 unit_circle_is_hyperbola	ported	SimpleLaws.unit_circle_is_hyperbola	any commutative ring

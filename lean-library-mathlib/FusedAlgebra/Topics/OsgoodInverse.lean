@@ -339,7 +339,7 @@ theorem isq_anti : AntitoneOn isq (Set.Ici 1) := fun i hi k _ hik ↦ by
 
 /-- One rung down, the inverse squares become a geometric series:
 `∑ j < n, 2 ^ j / 4 ^ j = 2 - 2 / 2 ^ n`. -/
-theorem condensed_sum_of_inverse_squares_equal_geometric_sum (n : ℕ) : csum isq n = 2 - 2 * (1 / 2 ^ n) := by
+theorem condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two (n : ℕ) : csum isq n = 2 - 2 * (1 / 2 ^ n) := by
   induction n with
   | zero => simp [csum]
   | succ n ih =>
@@ -352,7 +352,7 @@ theorem condensed_sum_of_inverse_squares_equal_geometric_sum (n : ℕ) : csum is
 `1 + 1 / 4 + 1 / 9 + ⋯ + 1 / (2 ^ n - 1) ^ 2 ≤ 2` for every `n`. -/
 theorem inverse_squares_bounded (n : ℕ) : dsum isq n ≤ 2 := by
   have h := dyadic_sum_at_most_condensed_sum isq isq_anti n
-  rw [condensed_sum_of_inverse_squares_equal_geometric_sum] at h
+  rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two] at h
   have hp : (0 : ℚ) < 1 / 2 ^ n := by positivity
   linarith
 

@@ -20,6 +20,6 @@ parallel_is_inverted_addition	ported	SimpleLaws.parallel_is_inverted_addition	an
 ladderStep	ported	SimpleLaws.ladderStep	unchanged (ℤ × ℤ)
 ladder	ported	SimpleLaws.ladder	now ladderStep^[n] (0, 1) (Function.iterate); added ladder_zero, ladder_succ
 fib	mathlib	Nat.fib	used through the cast (Nat.fib n : ℤ)
-ladder_fib	ported	SimpleLaws.ladder_values_equal_consecutive_terms_of_additive_sequence	stated with (Nat.fib _ : ℤ)
+ladder_fib	ported	SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two	stated with (Nat.fib _ : ℤ)
 ladder_walls	ported	SimpleLaws.ladder_walls	generalised from ℤ to any commutative ring; squares written ^ 2
 ladder_hyperbola	ported	SimpleLaws.ladder_hyperbola	squares written ^ 2

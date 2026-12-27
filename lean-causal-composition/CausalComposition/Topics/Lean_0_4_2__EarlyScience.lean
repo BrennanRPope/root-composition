@@ -134,7 +134,7 @@ theorem parallel_is_inverted_addition {K : Type} [Lean.Grind.Field K] (R S : K)
     _ = 1 := by rw [e1, e2]; constructive_ring
 
 -- The resistor ladder (1 Ω in series, then 1 Ω across, repeated) is a counting recurrence, so its facts are pure
--- mathematics and are proved in `Lean_9_2_4__Patterns` under the same names (`ladderStep`, `ladder`, `fib`, `ladder_values_equal_consecutive_terms_of_additive_sequence`,
+-- mathematics and are proved in `Lean_9_2_4__Patterns` under the same names (`ladderStep`, `ladder`, `fib`, `ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two`,
 -- `ladder_walls`, `ladder_hyperbola`). So is the count of non-empty choices (`nonempty_subsets`).
 
 end SimpleLaws

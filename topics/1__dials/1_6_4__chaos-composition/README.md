@@ -10,7 +10,7 @@ This page takes chaos in the same frame: category theory, chosen as the frame fo
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **52 of 52 pass** (sympy, numpy, mpmath). Plus [`checks_free_symbols.py`](checks_free_symbols.py) → [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), **7 of 7 pass** (plain Python, integers only).
 Lean: [Lean_1_6_4__ChaosComposition.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean), core Lean 4.37, no `sorry`, standard
-axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition` (namespace `CircleOp.ChaosComposition`; imports `Dynamics` and `OrderDial`), no proof changed.
+axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition` (namespace `CircleOp.ChaosComposition`).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key: **orange = known, blue = known pieces in our
 reading, green = not found in print.** (Dec 15, 2026: the green trace-monoid items of §6 turned out to be in print;
 see *Known vs new*.)

@@ -180,7 +180,7 @@ I have not done a full literature search on the last three rows. They could alre
 
 ## 8. Lean status
 
-[Lean_1_4_3__CornerWeights.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_3__CornerWeights.lean) is in the style of `Lean_0_1_2__BooleanLattice.lean` (core Lean 4.37 + `grind`): the 3×3 corner sum, the cleared Cauchy 2×2 and 3×3 determinants, the KP cross-ratio, the KdV velocity law, the blend's 3-body term, the two Lucas determinant identities, the resolvent map, the companion cube, size × pair not iterated, and hard core = addition.
+[Lean_1_4_3__CornerWeights.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_3__CornerWeights.lean) is in the style of `Lean_0_1_2__BooleanLattice.lean` (core Lean 4.37): the 3×3 corner sum, the cleared Cauchy 2×2 and 3×3 determinants, the KP cross-ratio, the KdV velocity law, the blend's 3-body term, the two Lucas determinant identities, the resolvent map, the companion cube, size × pair not iterated, and hard core = addition.
 
 - **Compiled Nov 25** with core Lean 4.37.0-rc1: every theorem checks, no `sorry`, standard axioms only.
 - Every identity is confirmed by `lean/identities_sympy_check.py` (16 of 16 hold).
