@@ -118,12 +118,17 @@ Contribution culture: upstream accepts AI-assisted code (there is an `FLT/Slop/`
 **Status, Nov 27, 2026:** items 1 to 3 are done and build with mathlib; see [`lean/`](lean/). The
 Frey model is proved minimal with good or multiplicative reduction over every DVR, and mathlib's
 split condition is shown to match the circle-operation node law (away from 2: split exactly when
-B − A is a square mod the prime). Since Dec 27, 2026 the core library has the
-whole-number form of that condition, without Mathlib or choice
-(`node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`, page 6.5.1): for an odd number q dividing a₄, prime
-or not, the curve mod q crosses itself at the origin in two lines with whole-number slopes exactly when B − A is a square mod q. It
-covers residue rings ℤ/q only. That these two lines are mathlib's split multiplicative reduction, over any discrete valuation ring,
-is proved only here, in `frey_hasSplit_iff`. The torsion `group_theory_lemma` and the Galois action laws were
+B − A is a square mod the prime). The core library has the same condition since Dec 27, 2026, without Mathlib or choice, on
+page 6.5.1. Where a₄ is 0 in a commutative ring in which 2 has an inverse, every residue field away from 2 included, the curve crosses
+itself at the origin in two lines Y = mX and Y = nX exactly when B − A is a square there
+(`node_splits_into_two_lines_exactly_when_difference_is_square`). The whole-number form holds mod any odd q dividing a₄, prime or not
+(`node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`). That these two lines are what mathlib calls split
+multiplicative reduction, for the minimal model over a discrete valuation ring, is proved only here, in `frey_hasSplit_iff`: the core
+library has no words for those.
+Also since Dec 27, 2026, the core library proves that the Frey model has the smallest discriminant of all the whole-number equations of
+its curve, at every prime at once (`curve_of_coprime_sum_has_smallest_discriminant`): any other equation, reached by sliding, tilting
+and stretching the plane with fractions, has discriminant k¹²·Δ for a whole number k. The rules for changing coordinates are on page
+[7.4.2](../../7__pure-math/7_4_2__elliptic/). The torsion `group_theory_lemma` and the Galois action laws were
 carried over from the fork. Nothing was sent upstream.
 
 **Update, Nov 27, 2026 (later):** item 4 is started. The Tate curve is written as a Mathlib

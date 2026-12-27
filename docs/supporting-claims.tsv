@@ -757,3 +757,5 @@ K755	When the arrows of two bent paths add, and an arrow goes only by its clock'
 K756	That no turn takes ticks away, that a turn undone on the spot leaves nothing, and that an arrow goes only by the count are each needed, with a tick for each corner, a cost by sharpness, the area at a corner and the area between paths as rivals	1	Base 1 (it bounds what the count along a bent path rests on)	
 K757	Falling, convex weights on a turning arrow give a total of shadows that is never negative	1	Base 1 (known math restated for an arrow in place of an angle); the whole-step form of rung 12 of the bound ladder toward Lee–Yang, which stays open	
 K771	The cosine falls steadily from 0 to π	1		
+K772	A cubic curve's c₄ and discriminant only get stretched when its coordinates change	1		
+K773	An equation whose discriminant and c₄ share no factor has the smallest discriminant for its curve	1		
