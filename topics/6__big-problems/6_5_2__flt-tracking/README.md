@@ -125,9 +125,9 @@ itself at the origin in two lines Y = mX and Y = nX exactly when B − A is a sq
 (`node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`). That these two lines are what mathlib calls split
 multiplicative reduction, for the minimal model over a discrete valuation ring, is proved only here, in `frey_hasSplit_iff`: the core
 library has no words for those.
-Also since Dec 27, 2026, the core library proves that the Frey model has the smallest discriminant of all the whole-number equations of
+Also since Dec 27, 2026, the core library proves that, for coprime A and B, the Frey model has the smallest discriminant of all the whole-number equations of
 its curve, at every prime at once (`curve_of_coprime_sum_has_smallest_discriminant`): any other equation, reached by sliding, tilting
-and stretching the plane with fractions, has discriminant k¹²·Δ for a whole number k. The rules for changing coordinates are on page
+and rescaling the plane with fractions, has discriminant d¹²·Δ for a whole number d. The rules for changing coordinates are on page
 [7.4.2](../../7__pure-math/7_4_2__elliptic/). The torsion `group_theory_lemma` and the Galois action laws were
 carried over from the fork. Nothing was sent upstream.
 

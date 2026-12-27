@@ -437,13 +437,13 @@ theorem frey_coprime {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 
     exact absurd (hg ▸ hd) (none p hp)
 
 /-- 3e. **The Frey model has the smallest discriminant of all the equations of its curve**, at every prime at once: any other
-    whole-number equation of the curve, reached by sliding, tilting and stretching with fractions, has discriminant k¹²·Δ for a whole
+    whole-number equation of the curve, reached by sliding, tilting and rescaling with fractions, has discriminant d¹²·Δ for a whole
     number k. Since Δ and c4 share no factor, there is nothing left to divide out. -/
 theorem curve_of_coprime_sum_has_smallest_discriminant {A B C a2 a4 : Int} (sum : A + B = C) (coprime : Int.gcd A B = 1)
     (second_coefficient : 4 * a2 = B - A - 1) (fourth_coefficient : 16 * a4 = -(A * B)) {W' : LongFormCubicCurve Int}
     {u r s t : Moves.Fraction}
     (same_curve : ((freyModel a2 a4).map Moves.Fraction.ofInt).ChangeOfCoordinates (W'.map Moves.Fraction.ofInt) u r s t) :
-    ∃ k : Int, u * Moves.Fraction.ofInt k = 1 ∧ W'.discriminant = k ^ 12 * (freyModel a2 a4).discriminant :=
+    ∃ d : Int, u * Moves.Fraction.ofInt d = 1 ∧ W'.discriminant = d ^ 12 * (freyModel a2 a4).discriminant :=
   LongFormCubicCurve.discriminant_is_smallest_for_curve_when_invariants_share_no_factor
     (frey_coprime sum coprime second_coefficient fourth_coefficient) same_curve
 
@@ -467,7 +467,9 @@ theorem exists_root_iff_exists_square {R : Type} [Lean.Grind.CommRing R] {half :
     itself at the origin. Leave out X³, which is flat there, and what is left is two lines Y = mX and Y = nX exactly when B − A is a
     square.
     Plain words: the two branches at the crossing point in directions the number system knows exactly when it knows a root of B − A.
-    Where B − A is 0 as well the two lines are one and the point is a cusp: the statement still holds, with m = n.
+    Where B − A is 0 as well the two lines can be one and the point is a cusp: the statement still holds, with m = n. The lines point
+    in truly different directions when B − A has an inverse; over a ring that isn't a field there are cases between, such as
+    B − A = 3 mod 9. Asking a4 = 0 asks that A·B is 0 there, so at a prime dividing A + B alone the crossing is elsewhere.
     Formal: for 4·a2 = B − A − 1 and a4 = 0 in a commutative ring with 2 invertible, there are m, n with
     Y² + XY − (X³ + a2X² + a4X) = (Y − mX)(Y − nX) − X³ for all X, Y exactly when s² = B − A for some s. Standard terms: split
     multiplicative reduction of the Frey curve, read in the residue field, away from 2 (Silverman, The Arithmetic of Elliptic Curves,

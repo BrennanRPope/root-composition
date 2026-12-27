@@ -1,9 +1,9 @@
 /-
   FusedAlgebra.Topics.Lean_7_4_2__ChangeOfCoordinates: one cubic curve, many equations (tree 7.4.2)
 
-  Slide, tilt and stretch the plane, and a long-form cubic (Lean_7_4_2__LongFormCubicCurve) keeps its shape while its five
+  Slide, tilt and rescale the plane, and a long-form cubic (Lean_7_4_2__LongFormCubicCurve) keeps its shape while its five
   coefficients change. This file has the rules for the change, with no division: each rule multiplies the new coefficient by its
-  power of the stretch u. Two combinations only get stretched, u⁴c₄' = c₄ and u¹²Δ' = Δ, and one short argument follows from them:
+  power of the scale u. Two combinations only get rescaled, u⁴c₄' = c₄ and u¹²Δ' = Δ, and one short argument follows from them:
   an equation whose Δ and c₄ share nothing has the smallest discriminant of all the equations of its curve. Page 6.5.2 uses it for
   the Frey curve.
 
@@ -16,7 +16,6 @@
   Core Lean only, no `sorry`, no choice.
 -/
 import FusedAlgebra.Topics.Lean_7_4_2__LongFormCubicCurve
-import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout
 
 namespace LongFormCubicCurve
@@ -25,8 +24,9 @@ open Lean.Grind
 section Coordinates
 variable {R : Type} [CommRing R]
 
-/-- **The same cubic in other coordinates**: W' is W after x = u²x' + r, y = u³y' + s·u²x' + t.
-    Plain words: slide, tilt and stretch the plane, and the curve's equation gets new coefficients; these are the five rules for them.
+/-- **The same cubic in other coordinates**: W' is W after x = u²x' + r, y = u³y' + s·u²x' + t. Where u has no inverse the rules can
+    hold for a curve that isn't the same; the facts below say where that matters.
+    Plain words: slide, tilt and rescale the plane, and the curve's equation gets new coefficients; these are the five rules for them.
     Formal: the coefficient table of an admissible change of variables. No division: each rule multiplies the new coefficient by its
     power of u. Standard terms: Silverman, The Arithmetic of Elliptic Curves, Table III.1.2 (Mathlib `WeierstrassCurve.VariableChange`). -/
 structure ChangeOfCoordinates (W W' : LongFormCubicCurve R) (u r s t : R) : Prop where
@@ -41,7 +41,7 @@ variable {W W' : LongFormCubicCurve R} {u r s t : R} (C : ChangeOfCoordinates W 
 include C
 
 /-- **The rules are the substitution**: put x = u²X + r and y = u³Y + s·u²X + t into the equation of W, and out comes u⁶ times the
-    equation of W' in X and Y. So a point is on one exactly when it is on the other. -/
+    equation of W' in X and Y. So where u has an inverse, a point is on one exactly when it is on the other. -/
 theorem equation_in_new_coordinates_equal_power_times_new_equation (X Y : R) :
     (u ^ 3 * Y + s * (u ^ 2 * X) + t) * (u ^ 3 * Y + s * (u ^ 2 * X) + t) +
         W.a₁ * (u ^ 2 * X + r) * (u ^ 3 * Y + s * (u ^ 2 * X) + t) + W.a₃ * (u ^ 3 * Y + s * (u ^ 2 * X) + t) -
@@ -77,14 +77,14 @@ theorem b₈_eq : u ^ 8 * W'.b₈ = W.b₈ + 3 * r * W.b₆ + 3 * (r * r) * W.b�
           (u ^ 4 * W'.a₄) * (u ^ 4 * W'.a₄) := by constructive_ring
     _ = _ := by rw [C.first, C.second, C.third, C.fourth, C.sixth]; constructive_ring
 
-/-- **c₄ only gets stretched**: u⁴c₄' = c₄. -/
-theorem c₄_eq : u ^ 4 * W'.c₄ = W.c₄ := by
+/-- **The fourth invariant, c₄, only gets rescaled**: u⁴c₄' = c₄. -/
+theorem fourth_power_of_scale_times_fourth_invariant_equal_original_fourth_invariant : u ^ 4 * W'.c₄ = W.c₄ := by
   unfold c₄
   calc u ^ 4 * (W'.b₂ * W'.b₂ - 24 * W'.b₄) = (u ^ 2 * W'.b₂) * (u ^ 2 * W'.b₂) - 24 * (u ^ 4 * W'.b₄) := by constructive_ring
     _ = _ := by rw [C.b₂_eq, C.b₄_eq]; constructive_ring
 
 /-- **So does the discriminant**: u¹²Δ' = Δ. -/
-theorem discriminant_eq : u ^ 12 * W'.discriminant = W.discriminant := by
+theorem twelfth_power_of_scale_times_discriminant_equal_original_discriminant : u ^ 12 * W'.discriminant = W.discriminant := by
   unfold discriminant
   calc u ^ 12 * (-(W'.b₂ * W'.b₂ * W'.b₈) - 8 * (W'.b₄ * W'.b₄ * W'.b₄) - 27 * (W'.b₆ * W'.b₆) + 9 * W'.b₂ * W'.b₄ * W'.b₆)
       = -((u ^ 2 * W'.b₂) * (u ^ 2 * W'.b₂) * (u ^ 8 * W'.b₈)) - 8 * ((u ^ 4 * W'.b₄) * (u ^ 4 * W'.b₄) * (u ^ 4 * W'.b₄)) -
@@ -94,21 +94,21 @@ theorem discriminant_eq : u ^ 12 * W'.discriminant = W.discriminant := by
 
 end ChangeOfCoordinates
 
-/-- **When Δ and c₄ share nothing, Δ is as small as it gets**, over any commutative ring: with the stretch m/n in lowest terms, m has
+/-- **When Δ and c₄ share nothing, Δ is as small as it gets**, over any commutative ring: with the scale m/n in lowest terms, m has
     an undo and the other discriminant is a twelfth power times this one. Over a ring with one prime it says the equation is smallest
     at that prime (Mathlib `WeierstrassCurve.IsMinimal`). -/
-theorem exists_discriminant_eq_pow_mul_discriminant {W W' : LongFormCubicCurve R} {p q m n x y : R} (no_common_factor : p * W.discriminant + q * W.c₄ = 1)
-    (shares_no_factor : x * m + y * n = 1) (fourth_powers : n ^ 4 * W.c₄ = m ^ 4 * W'.c₄)
+theorem exists_discriminant_eq_pow_mul_discriminant {W W' : LongFormCubicCurve R} {p q m n x y : R} (invariants_share_no_factor : p * W.discriminant + q * W.c₄ = 1)
+    (scale_terms_share_no_factor : x * m + y * n = 1) (fourth_powers : n ^ 4 * W.c₄ = m ^ 4 * W'.c₄)
     (twelfth_powers : n ^ 12 * W.discriminant = m ^ 12 * W'.discriminant) :
     ∃ v, m * v = 1 ∧ W'.discriminant = (n * v) ^ 12 * W.discriminant := by
   -- m divides n¹², and shares nothing with n, so m has an undo
   have divides : n ^ 12 = m * (p * m ^ 11 * W'.discriminant + q * n ^ 8 * m ^ 3 * W'.c₄) := by
     calc n ^ 12 = p * (n ^ 12 * W.discriminant) + q * n ^ 8 * (n ^ 4 * W.c₄) := by
-          calc n ^ 12 = n ^ 12 * (p * W.discriminant + q * W.c₄) := by rw [no_common_factor]; constructive_ring
+          calc n ^ 12 = n ^ 12 * (p * W.discriminant + q * W.c₄) := by rw [invariants_share_no_factor]; constructive_ring
             _ = _ := by constructive_ring
       _ = _ := by rw [fourth_powers, twelfth_powers]; constructive_ring
   have unit : ∃ v, m * v = 1 := by
-    have rest : y * n = 1 - x * m := by rw [← shares_no_factor]; constructive_ring
+    have rest : y * n = 1 - x * m := by rw [← scale_terms_share_no_factor]; constructive_ring
     refine ⟨x * ((1 + y * n) * (1 + (y * n) ^ 2) * (1 + (y * n) ^ 4 + (y * n) ^ 8)) +
       y ^ 12 * (p * m ^ 11 * W'.discriminant + q * n ^ 8 * m ^ 3 * W'.c₄), ?_⟩
     calc m * (x * ((1 + y * n) * (1 + (y * n) ^ 2) * (1 + (y * n) ^ 4 + (y * n) ^ 8)) +
@@ -148,49 +148,39 @@ end Coordinates
 
 open Moves
 
-/-- **Lowest terms**: every fraction is m/n for whole numbers with x·m + y·n = 1. -/
-theorem exists_ofInt_mul_eq_ofInt (u : Fraction) : ∃ m n x y : Int, Fraction.ofInt n * u = Fraction.ofInt m ∧ x * m + y * n = 1 := by
-  induction u using Quotient.ind with | _ p =>
-  obtain ⟨a, b, b_pos⟩ := p
-  obtain ⟨x, y, e⟩ := ProofGolf.Bezout.bezout (a := a) (b := b) (.inr (Int.ne_of_gt b_pos))
-  obtain ⟨m, hm⟩ := WholeNumberFacts.Int.gcd_dvd_left a b
-  obtain ⟨n, hn⟩ := WholeNumberFacts.Int.gcd_dvd_right a b
-  generalize ((Int.gcd a b : Nat) : Int) = g at *
-  have g_ne : g ≠ 0 := fun h => Int.ne_of_gt b_pos (by rw [hn, h, Int.zero_mul])
-  refine ⟨m, n, x, y, Quotient.sound ?_, Int.eq_of_mul_eq_mul_left g_ne ?_⟩
-  · show n * a * 1 = m * (1 * b)
-    calc n * a * 1 = n * (g * m) * 1 := by rw [← hm]
-      _ = m * (1 * (g * n)) := by constructive_ring
-      _ = _ := by rw [← hn]
-  · calc g * (x * m + y * n) = (g * m) * x + (g * n) * y := by constructive_ring
-      _ = g * 1 := by rw [← hm, ← hn, e, Int.mul_one]
-
 /-- **An equation whose Δ and c₄ share no factor has the smallest discriminant of all the equations of its curve.** For any other
-    whole-number equation of the same curve, however it is slid, tilted and stretched by fractions, the stretch is one over a whole
-    number k and Δ' = k¹²Δ. All primes at once.
+    whole-number equation of the same curve, however it is slid, tilted and rescaled by fractions, the scale is one over a whole
+    number d and Δ' = d¹²Δ. All primes at once.
     Plain words: no change of coordinates can shrink the number that says where the curve pinches.
-    Formal: gcd(Δ, c₄) = 1 gives k with u·k = 1 and Δ' = k¹²·Δ. Standard terms: a global minimal Weierstrass equation. -/
-theorem discriminant_is_smallest_for_curve_when_invariants_share_no_factor {W W' : LongFormCubicCurve Int} (no_common_factor : Int.gcd W.discriminant W.c₄ = 1) {u r s t : Fraction}
+    Formal: gcd(Δ, c₄) = 1 gives d with u·d = 1 and Δ' = d¹²·Δ. Standard terms: a global minimal Weierstrass equation. -/
+theorem discriminant_is_smallest_for_curve_when_invariants_share_no_factor {W W' : LongFormCubicCurve Int} (invariants_share_no_factor : Int.gcd W.discriminant W.c₄ = 1) {u r s t : Fraction}
     (same_curve : ChangeOfCoordinates (W.map Fraction.ofInt) (W'.map Fraction.ofInt) u r s t) :
-    ∃ k : Int, u * Fraction.ofInt k = 1 ∧ W'.discriminant = k ^ 12 * W.discriminant := by
+    ∃ d : Int, u * Fraction.ofInt d = 1 ∧ W'.discriminant = d ^ 12 * W.discriminant := by
   have fraction_map := fun V : LongFormCubicCurve Int =>
     map_c₄_eq_and_map_discriminant_eq (φ := Fraction.ofInt) OrderedFieldFacts.intCast_add OrderedFieldFacts.intCast_mul rfl V
-  obtain ⟨m, n, x, y, scale, lowest_terms⟩ := exists_ofInt_mul_eq_ofInt u
-  -- u = m/n turns u^k·c' = c into m^k·c' = n^k·c, between whole numbers
-  have clear : ∀ {k : Nat} {c c' : Int}, u ^ k * Fraction.ofInt c' = Fraction.ofInt c → n ^ k * c = m ^ k * c' := by
-    intro k c c' h
+  obtain ⟨m, n, x, y, scale, lowest_terms⟩ := Fraction.exists_ofInt_mul_eq_ofInt_and_mul_add_mul_eq_one u
+  -- u = m/n turns uⁱ·c' = c into mⁱ·c' = nⁱ·c, between whole numbers
+  have clear : ∀ {i : Nat} {c c' : Int}, u ^ i * Fraction.ofInt c' = Fraction.ofInt c → n ^ i * c = m ^ i * c' := by
+    intro i c c' h
     refine Fraction.intCast_inj (?_ : Fraction.ofInt _ = Fraction.ofInt _)
     have mul : ∀ a b, Fraction.ofInt (a * b) = Fraction.ofInt a * Fraction.ofInt b := OrderedFieldFacts.intCast_mul
-    have pow : ∀ a k, Fraction.ofInt (a ^ k) = Fraction.ofInt a ^ k := Fraction.intCast_pow
+    have pow : ∀ a i, Fraction.ofInt (a ^ i) = Fraction.ofInt a ^ i := Fraction.intCast_pow
     rw [mul, mul, pow, pow, ← h, ← scale, CommSemiring.mul_pow]; constructive_ring
   obtain ⟨p, q, e⟩ := ProofGolf.Bezout.bezout (a := W.discriminant) (b := W.c₄) (by
     refine Decidable.or_iff_not_imp_left.2 fun h h' => ?_
-    rw [Decidable.not_not.mp h, h'] at no_common_factor; exact absurd no_common_factor (by decide))
-  obtain ⟨v, mv, final⟩ := exists_discriminant_eq_pow_mul_discriminant (W := W) (W' := W') (p := p) (q := q) (by rw [Int.mul_comm p, Int.mul_comm q, e, no_common_factor]; rfl) lowest_terms
-    (clear (by rw [← (fraction_map W).1, ← (fraction_map W').1]; exact same_curve.c₄_eq))
-    (clear (by rw [← (fraction_map W).2, ← (fraction_map W').2]; exact same_curve.discriminant_eq))
+    rw [Decidable.not_not.mp h, h'] at invariants_share_no_factor; exact absurd invariants_share_no_factor (by decide))
+  obtain ⟨v, mv, final⟩ := exists_discriminant_eq_pow_mul_discriminant (W := W) (W' := W') (p := p) (q := q) (by rw [Int.mul_comm p, Int.mul_comm q, e, invariants_share_no_factor]; rfl) lowest_terms
+    (clear (by rw [← (fraction_map W).1, ← (fraction_map W').1]; exact same_curve.fourth_power_of_scale_times_fourth_invariant_equal_original_fourth_invariant))
+    (clear (by rw [← (fraction_map W).2, ← (fraction_map W').2]; exact same_curve.twelfth_power_of_scale_times_discriminant_equal_original_discriminant))
   refine ⟨n * v, ?_, final⟩
   calc u * Fraction.ofInt (n * v) = Fraction.ofInt n * u * Fraction.ofInt v := by
         rw [show Fraction.ofInt (n * v) = Fraction.ofInt n * Fraction.ofInt v from OrderedFieldFacts.intCast_mul n v]; constructive_ring
     _ = Fraction.ofInt (m * v) := by rw [scale]; exact (OrderedFieldFacts.intCast_mul m v).symm
     _ = 1 := by rw [mv]; rfl
+
+/-- So Δ divides the discriminant of every other whole-number equation of its curve. -/
+theorem discriminant_dvd_discriminant {W W' : LongFormCubicCurve Int} (invariants_share_no_factor : Int.gcd W.discriminant W.c₄ = 1)
+    {u r s t : Fraction} (same_curve : ChangeOfCoordinates (W.map Fraction.ofInt) (W'.map Fraction.ofInt) u r s t) :
+    W.discriminant ∣ W'.discriminant := by
+  obtain ⟨d, _, rescaled⟩ := discriminant_is_smallest_for_curve_when_invariants_share_no_factor invariants_share_no_factor same_curve
+  exact ⟨d ^ 12, rescaled.trans (Int.mul_comm _ _)⟩
