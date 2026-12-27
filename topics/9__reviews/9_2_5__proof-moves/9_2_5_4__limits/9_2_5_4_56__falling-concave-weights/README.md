@@ -99,7 +99,7 @@ for part of that range.
   unit disk is Eneström's (1893) and Kakeya's (1912), and taking a polynomial down one degree at a time against its reverse is Schur's
   and Cohn's.
 - **Reframed:** the same road with each cited theorem replaced by an identity, so nothing is divided and equal falls need no separate case.
-- **Unsure:** the two-box identity in this form and the explicit margin. A short search (three web searches, the paper above and
+- **Unsure:** the two-box identity in this form and the explicit margin. A short search (three web searches, [arXiv 2110.01885](https://arxiv.org/abs/2110.01885) and
   Dimitrov and Rusev's survey of zeros of Fourier transforms) didn't turn them up; Pólya's paper itself was not read.
 
 ## Files

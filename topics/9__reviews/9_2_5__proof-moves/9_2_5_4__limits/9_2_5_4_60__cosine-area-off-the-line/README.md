@@ -36,7 +36,7 @@ area has v = 0. The weight that is 0 everywhere falls to 0 and bends down too, a
 | The margin on one grid | `whole_step_cosine_total_off_the_line_at_least_a_margin` | the third step, for any weights that end at 0 and bend down |
 | The waves' speed | `squaredNorm_twoWaves_sub_le` | the second step |
 | The cosine area | `cosineArea` | 2·∫₀¹ F(x)·cos(zx) dx, as a complex number |
-| A bound survives the limit | `nonneg_sub_of_forall_exists_bounded` | the last step |
+| A bound survives the limit | `nonneg_sub_of_forall_exists_sizeAtMostFraction` | the last step |
 | The floor | `cosine_area_of_falling_concave_weight_off_the_line_at_least_a_margin` | the floor for twice the area, both sides squared |
 | Zeros only on the line | `cosine_area_of_falling_concave_weight_is_zero_only_on_the_line` | with F(0) apart from 0, area = 0 at z = u − iv with v ≥ 0 gives v = 0 |
 
@@ -52,12 +52,15 @@ area has v = 0. The weight that is 0 everywhere falls to 0 and bends down too, a
 
 - **Known:** the theorem is Pólya's (1918, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2), read here in three later
   papers that report it, not in the paper itself. They give it in two forms.
-  - *Where the positive zeros lie.* A positive, falling, concave curve has one simple zero in each stretch from kπ to (k + 1)π,
-    k = 1, 2, …, and no other positive zero (Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)).
+  - *Where the positive zeros lie.* A positive, falling, concave curve has one simple zero strictly between kπ and (k + 1)π,
+    k = 1, 2, …, and no other positive zero (Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)). It leaves out curves
+    whose slope is a step function with finitely many jumps, all at rational points. The straight line 1 − x is one: its transform
+    (1 − cos z)/z² has a double zero at each 2kπ.
   - *All zeros are real.* A positive weight that never falls has a sine transform with only real zeros (Theorem 1.1 in
     [arXiv 2312.00426](https://arxiv.org/abs/2312.00426)). For a weight with a slope and F(1) = 0, one integration by parts,
     z·∫F(x)·cos(zx) dx = ∫(−F′(x))·sin(zx) dx, turns that into the statement for a falling, concave curve. Dimitrov and Rusev's
-    survey (*Zeros of entire Fourier transforms*, East J. Approx. 17, 2011, section 6) lists that statement too.
+    survey (*Zeros of entire Fourier transforms*, East J. Approx. 17, 2011) lists that statement too, in section 3, where it goes
+    through section 6 of the 1918 paper.
 
   This page proves the second form, by another road: no slope and no integration by parts, only 2F(x + d) ≥ F(x) + F(x + 2d). It
   doesn't say where the zeros lie on the line.
