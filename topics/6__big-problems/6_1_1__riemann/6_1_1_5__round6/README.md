@@ -122,4 +122,4 @@ Curvature on the lattice side is the lattice's shape.
 - `lattice_pairs.py` → `lattice_pairs.json`: height on the lattice zeta, and flux.
 - `checks.py` → `checks_output.txt`: 24 of 24 pass.
 - `figures.py` → `figures/`: 8 pictures.
-- `lean/Lean_6_1_1_5__RiemannRound6.lean`: 15 statements (Δ scaling, the height detector, the hexagon's moments at p = 2, 4, 6, Wick rotation, the order dial's leading power, and the a⁴ + b⁴ counterexample). Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_5__RiemannRound6` (namespace `CircleOp.RiemannRound6`; no proof changed, no sorry).
+- [Lean_6_1_1_5__RiemannRound6.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_5__RiemannRound6.lean): exact statements (the height detector, the hexagon's moments at p = 2, 4, 6, Wick rotation, the order dial's leading power, and the a⁴ + b⁴ counterexample; Δ scaling is the library's `CircleOp.DialAudit.discriminant_scales`). Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_5__RiemannRound6` (namespace `CircleOp.RiemannRound6`), no sorry.

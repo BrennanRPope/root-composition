@@ -104,8 +104,9 @@ theorem dial_det_eigen (l1 l2 a : R) :
     determinant (add one (smul a (dialU (l1 + l2) (l1 * l2)))) = (1 + a * l1) * (1 + a * l2) := by
   rw [dial_det]; constructive_ring
 
-/-- The three countries are the sign of the discriminant, the squared eigenvalue gap. -/
-theorem dial_discriminant (l1 l2 : R) :
+/-- The discriminant of two roots is the square of their difference; the roots here are the eigenvalues λ₁ and λ₂, and
+    the three countries are its sign. -/
+theorem discriminant_of_two_roots_equal_square_of_difference (l1 l2 : R) :
     (l1 + l2) * (l1 + l2) - 4 * (l1 * l2) = (l1 - l2) * (l1 - l2) := by
   constructive_ring
 

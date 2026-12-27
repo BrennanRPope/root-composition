@@ -125,8 +125,8 @@ a{color:var(--pr)}
 </div></section>
 
 <section class="band panel"><div class="wrap">
-<h2>Lean status: four files, every theorem on Lean's three standard axioms</h2>
-<p>Core Lean 4.37.0-rc1 with no mathlib, built on the project's circle-operation library. No <code>sorry</code> and no new axioms; <code>#print axioms</code> on every main theorem lists only propext, Classical.choice and Quot.sound.</p>
+<h2>Lean status: in the library, on Lean's standard axioms, without choice</h2>
+<p>Core Lean 4.37.0-rc1 with no mathlib, built on the project's circle-operation library. No <code>sorry</code> and no new axioms; <code>#print axioms</code> on every main theorem lists nothing beyond propext and Quot.sound.</p>
 <div class="scroll"><table>
 <thead><tr><th>File</th><th>What it proves</th></tr></thead>
 <tbody>
@@ -142,7 +142,7 @@ a{color:var(--pr)}
     a ^ p + b ^ p ≠ c ^ p
 
 theorem flt_of_no_frey_curve (H : NoFreyCurve) : ∀ n, 3 ≤ n → FLT n</pre>
-<p class="mute">Files are in the <code>lean/</code> folder of page 6.5.1, with build.sh. Their statements have since joined the shared library, whose build compiles them.</p>
+<p class="mute">The files are in <code>lean-library/FusedAlgebra/Topics/Fermat/</code>, and the library's build compiles them.</p>
 </div></section>
 
 <section class="band"><div class="wrap">

@@ -222,5 +222,5 @@ In JT gravity, putting crosscaps in the sum over surfaces gives GOE statistics, 
 - `predict.py` → `predict.json`: next-zero rules.
 - `drift.py` → `drift.json`; `rwidth.py` → `rwidth.json`.
 - `figures.py` → `figures/`; `checks.py` → `checks_output.txt` (34 of 34 pass).
-- `lean/Lean_6_1_1_8__RiemannRound9.lean`: 12 theorems (Gram counting, Rosser blocks, Turing's squeeze, Fermi factor, curvature roots), core Lean with omega and grind, importing FusedAlgebra.Lean_0_1__Base. It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9` (namespace `CircleOp.RiemannRound9`): all 12 theorems, no proof changed, no sorry.
+- [Lean_6_1_1_8__RiemannRound9.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_8__RiemannRound9.lean): theorems (Gram counting, Rosser blocks, Turing's squeeze, Fermi factor, curvature roots), core Lean. It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9` (namespace `CircleOp.RiemannRound9`): no sorry.
 - `gram-literature.md`: who proved what about Gram's law.
