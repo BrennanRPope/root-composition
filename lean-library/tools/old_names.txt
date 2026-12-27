@@ -915,7 +915,7 @@ CircleOp.circK_div_slope variables
 CircleOp.circK_flip name
 CircleOp.circK_neg_one_div_one_sub variables
 CircleOp.circK_neg_one_mirror name
-CircleOp.circK_rescale name+variables
+CircleOp.circK_rescale variables
 CircleOp.circK_scale name
 CircleOp.circK_wall variables
 CircleOp.circK_weight_zero name
@@ -2773,7 +2773,6 @@ Moves.Animate.unwrap name+variables
 Moves.Animate.unwrap_step name+variables
 Moves.Animate.unwrap_walk name+variables
 Moves.Animate.view_as_scaled variables
-Moves.Animate.view_as_scaled_one_number variables
 Moves.Animate.view_as_scaled_uniform variables
 Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn variables
 Moves.Borrowed.Guarded name+variables

@@ -424,6 +424,21 @@ physics	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_
 physics	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 physics	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
 math	CircleOp.Toric.P2.chart_trans	CircleOp.Toric.P2.transition_keeps_chart_point	Dec 26, 2026	moving from chart c to chart d names the same point
+math	Moves.InvariantDerivative.evaluate_polynomial	Moves.InvariantDerivative.evaluatePolynomial	Dec 27, 2026	a polynomial's value, from its list of coefficients
+math	FreyPieces.Weier	LongFormCubicCurve	Dec 27, 2026	a long-form cubic with whole-number coefficients
+math	FreyPieces.Weier.mk	LongFormCubicCurve.mk	Dec 27, 2026	the curve from its five coefficients
+math	FreyPieces.Weier.a1	LongFormCubicCurve.a₁	Dec 27, 2026	a coefficient of the long-form cubic
+math	FreyPieces.Weier.a2	LongFormCubicCurve.a₂	Dec 27, 2026	a coefficient of the long-form cubic
+math	FreyPieces.Weier.a3	LongFormCubicCurve.a₃	Dec 27, 2026	a coefficient of the long-form cubic
+math	FreyPieces.Weier.a4	LongFormCubicCurve.a₄	Dec 27, 2026	a coefficient of the long-form cubic
+math	FreyPieces.Weier.a6	LongFormCubicCurve.a₆	Dec 27, 2026	a coefficient of the long-form cubic
+math	FreyPieces.Weier.b2	LongFormCubicCurve.b₂	Dec 27, 2026	a combination of the five coefficients
+math	FreyPieces.Weier.b4	LongFormCubicCurve.b₄	Dec 27, 2026	a combination of the five coefficients
+math	FreyPieces.Weier.b6	LongFormCubicCurve.b₆	Dec 27, 2026	a combination of the five coefficients
+math	FreyPieces.Weier.b8	LongFormCubicCurve.b₈	Dec 27, 2026	a combination of the five coefficients
+math	FreyPieces.Weier.c4	LongFormCubicCurve.c₄	Dec 27, 2026	a combination of the five coefficients
+math	FreyPieces.Weier.disc	LongFormCubicCurve.discriminant	Dec 27, 2026	the discriminant
+math	CounterexampleMap.c6	LongFormCubicCurve.c₆	Dec 27, 2026	a combination of the five coefficients
 mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
@@ -520,18 +535,4 @@ physics	StrandsAreMotion.clock_made_of_strands_that_are_not_motion	EachTimePathA
 physics	AnyNumberOfSteps.steps_on_two_strands_swap	AnyNumberOfSteps.steps_on_two_time_paths_swap	Dec 27, 2026	adding steps on two paths trade places
 physics	OneHiddenOrder.strandsMeet	OneHiddenOrder.timePathsMeet	Dec 27, 2026	do these two paths meet
 math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring
-math	Moves.InvariantDerivative.evaluate_polynomial	Moves.InvariantDerivative.evaluatePolynomial	Dec 27, 2026	a polynomial's value, from its list of coefficients
-math	FreyPieces.Weier	LongFormCubicCurve	Dec 27, 2026	a long-form cubic with whole-number coefficients
-math	FreyPieces.Weier.mk	LongFormCubicCurve.mk	Dec 27, 2026	the curve from its five coefficients
-math	FreyPieces.Weier.a1	LongFormCubicCurve.a₁	Dec 27, 2026	a coefficient of the long-form cubic
-math	FreyPieces.Weier.a2	LongFormCubicCurve.a₂	Dec 27, 2026	a coefficient of the long-form cubic
-math	FreyPieces.Weier.a3	LongFormCubicCurve.a₃	Dec 27, 2026	a coefficient of the long-form cubic
-math	FreyPieces.Weier.a4	LongFormCubicCurve.a₄	Dec 27, 2026	a coefficient of the long-form cubic
-math	FreyPieces.Weier.a6	LongFormCubicCurve.a₆	Dec 27, 2026	a coefficient of the long-form cubic
-math	FreyPieces.Weier.b2	LongFormCubicCurve.b₂	Dec 27, 2026	a combination of the five coefficients
-math	FreyPieces.Weier.b4	LongFormCubicCurve.b₄	Dec 27, 2026	a combination of the five coefficients
-math	FreyPieces.Weier.b6	LongFormCubicCurve.b₆	Dec 27, 2026	a combination of the five coefficients
-math	FreyPieces.Weier.b8	LongFormCubicCurve.b₈	Dec 27, 2026	a combination of the five coefficients
-math	FreyPieces.Weier.c4	LongFormCubicCurve.c₄	Dec 27, 2026	a combination of the five coefficients
-math	FreyPieces.Weier.disc	LongFormCubicCurve.discriminant	Dec 27, 2026	the discriminant
-math	CounterexampleMap.c6	LongFormCubicCurve.c₆	Dec 27, 2026	a combination of the five coefficients
+physics	StraightPathHasMostTicks.pos_of_mul_mul_self_eq_one	TicksAlongAPath.pos_of_mul_mul_self_eq_one	Dec 27, 2026	q > 0 when q·c² = 1

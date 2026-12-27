@@ -187,12 +187,16 @@ theorem clock_settles_every_fraction_of_tick {mark : V → Fraction} {q c : Frac
 
 /-! ## One result for each side -/
 
+/-- What the square of the speed of light is multiplied by to give one is more than nought. -/
+theorem pos_of_mul_mul_self_eq_one {q c : Fraction} (light : q * (c * c) = 1) : 0 < q := by
+  have square : 0 < c * c := OrderedFieldFacts.mul_self_pos.mpr fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
+  exact OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff square).2 down))
+
 /-- A run takes at least as much of an observer's time as it has own ticks, and more if it moves. -/
 theorem straight_run_takes_at_least_its_ticks_and_more_if_it_moves {q c : Fraction} (light : q * (c * c) = 1) {step : V} {ticks : Nat} (whole : WholeTicks c step ticks) : (ticks : Fraction) ≤ step.x ∧ (step.y ≠ 0 → (ticks : Fraction) < step.x) := by
-  have positive : (0 : Fraction) < c * c := OrderedFieldFacts.mul_self_pos.mpr fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
   have sizes : (ticks : Fraction) * ticks + q * (step.y * step.y) = step.x * step.x := by
     rw [← whole.2.2, ← size_is_walls q c light]; simp only [psize]; constructive_ring
-  have scale : 0 < q := OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff positive).2 down))
+  have scale := pos_of_mul_mul_self_eq_one light
   have least := OrderedFieldFacts.le_of_lt whole.2.1
   refine ⟨Moves.Roots.le_of_sq_le least ?_, fun moved => OrderedFieldFacts.lt_of_not_le fun above => ?_⟩
   · have across := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (OrderedFieldFacts.mul_self_nonneg step.y)
