@@ -19,8 +19,8 @@
 
   **What replaced what.** The Mathlib file in the page's folder states these for real functions with Mathlib's integral.
   Here a curve is an element of any commutative ring that carries a rate and an area, so real functions, polynomials in
-  t, and sums of exponentials are cases of one statement. The core does not build a ring of curves with an area here, so
-  the theorems are stated for any such ring rather than for one example.
+  t, and sums of exponentials are cases of one statement. The theorems are stated for any such ring; the file
+  beside this one, Lean_0_2_6__ConstantForceCurves, builds one, the sums of c·tᵖ·e^(μt).
 
   Known: the uniform (UDD) and constant-force formulas (Bowers and others 1986); the equal split of corners (Harsanyi 1959);
   the straight-path formula (Owen 1972). Ours: reading a timing assumption as a path through the cube, and the calculus-free

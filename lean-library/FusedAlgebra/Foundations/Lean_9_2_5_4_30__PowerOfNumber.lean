@@ -41,6 +41,8 @@ def ew (_ : Nat) : α := 1
 
 theorem ew_cases (n : Nat) : (ew n : α) = 1 ∨ (ew n : α) = 0 ∨ (ew n : α) = -1 := Or.inl rfl
 
+theorem neg_one_le_ew_and_le_one (n : Nat) : -1 ≤ (ew n : α) ∧ (ew n : α) ≤ 1 := neg_one_le_and_le_one_of_eq (ew_cases n)
+
 /-- exp's series as cos's builder sees it: the plain partial sum. -/
 theorem seriesAt_ew (s : α) (N : Nat) : seriesAt ew s N = expSum s N := by
   rw [expSum_eq_rsum]; unfold seriesAt ew
@@ -50,11 +52,11 @@ theorem seriesAt_ew (s : α) (N : Nat) : seriesAt ew s N = expSum s N := by
     Plain words: e raised to any number, not only a fraction, worked out as tightly as you like.
     Formal: `trigOfNumber` with every coefficient 1; at step n, exp's partial sums at any fraction inside X's step-n
     bracket, taken far enough, sit inside the result's step-n bracket. Mathlib: `Real.exp`. -/
-def expOfNumber (X : Bracket α) : Bracket α := trigOfNumber ew ew_cases X
+def expOfNumber (X : Bracket α) : Bracket α := trigOfNumber ew neg_one_le_ew_and_le_one X
 
 theorem expOfNumber_holds (X : Bracket α) {n : Nat} {s : α} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (expOfNumber X).Holds n (expSum s N) := by
-  rw [← seriesAt_ew]; exact trigOfNumber_holds ew ew_cases X hs hN
+  rw [← seriesAt_ew]; exact trigOfNumber_holds ew neg_one_le_ew_and_le_one X hs hN
 
 /-- A fraction as a number gets the old exp: e^(t as a number) = exp t. -/
 theorem expOfNumber_ofRat_equal (t : α) : expOfNumber (ofRat t) ≈ exp t := by

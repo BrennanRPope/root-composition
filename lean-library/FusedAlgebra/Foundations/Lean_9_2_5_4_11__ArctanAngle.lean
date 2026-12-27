@@ -198,7 +198,7 @@ theorem expSum_one_le_three (j : Nat) : expSum (1 : α) j ≤ 3 := by
   exact OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_of_lt h3)
 
 /-- **The rest past two terms is at most 3w²** for |w| ≤ 1. -/
-theorem series_past_two {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) {w : α}
+theorem series_past_two {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1) {w : α}
     (hw : -1 ≤ w ∧ w ≤ 1) : ∀ j, -(3 * (w * w)) ≤ seriesAt c w (j + 2) - seriesAt c w 2 ∧
       seriesAt c w (j + 2) - seriesAt c w 2 ≤ 3 * (w * w) := by
   have hs0 := size_nonneg w
@@ -350,13 +350,14 @@ theorem turn_close {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
 theorem pow_two_le_one {a : α} (ha : 0 ≤ a) (h1 : a ≤ 1) (n : Nat) : a ^ (2 * n) ≤ 1 := by
   exact Moves.Limits.pow_le_one_of_le_one ha h1 _
 
-theorem series_at_zero {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) :
+theorem series_at_zero {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1) :
     ∀ N, -1 ≤ seriesAt c 0 N ∧ seriesAt c 0 N ≤ 1
   | 0 => by show -1 ≤ (0 : α) ∧ (0 : α) ≤ 1; constructor <;> gregory_arith
   | 1 => by
     rw [show (1 : Nat) = 0 + 1 by rfl, seriesAt_succ]
     show -1 ≤ (0 : α) + c 0 * 1 ∧ (0 : α) + c 0 * 1 ≤ 1
-    rcases hc 0 with h | h | h <;> rw [h] <;> constructor <;> gregory_arith
+    obtain ⟨below, above⟩ := hc 0
+    constructor <;> gregory_arith
   | N + 2 => by
     have ih := series_at_zero hc (N + 1)
     rw [seriesAt_succ, expTerm_zero_succ]; constructor <;> gregory_arith
@@ -395,8 +396,8 @@ theorem telescope {f : Nat → α} {e : α} (L : Nat) (h : ∀ j, j < L → -e �
 /-- At angle 0 the cosine series is 1 and the sine series is 0, from two terms on. -/
 theorem series_at_zero_eq (j : Nat) : seriesAt cw (0 : α) (j + 2) = 1 ∧ seriesAt sw (0 : α) (j + 2) = 0 := by
   have hz : (-1 : α) ≤ 0 ∧ (0 : α) ≤ 1 := by constructor <;> gregory_arith
-  have a := series_past_two cw_cases hz j
-  have b := series_past_two sw_cases hz j
+  have a := series_past_two neg_one_le_cw_and_le_one hz j
+  have b := series_past_two neg_one_le_sw_and_le_one hz j
   rw [cos_two_terms] at a
   rw [sin_two_terms] at b
   constructor <;> gregory_arith
@@ -589,7 +590,7 @@ theorem greg_small {a : α} (ha : 0 ≤ a) (hb : a ≤ 1 / 5) (n : Nat) : -(1 / 
   constructor <;> gregory_arith
 
 /-- Partial sums of cos and sin at |u| ≤ 1 stay within 4 of 0. -/
-theorem series_bounded {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) {u : α}
+theorem series_bounded {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1) {u : α}
     (hu : -1 ≤ u ∧ u ≤ 1) : ∀ N : Nat, -4 ≤ seriesAt c u N ∧ seriesAt c u N ≤ 4
   | 0 => by show -4 ≤ (0 : α) ∧ (0 : α) ≤ 4; constructor <;> gregory_arith
   | N + 1 => by
@@ -668,13 +669,13 @@ theorem trig_step {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (
   simp only [ec, es, es'] at hs
   -- small angle
   have hN2 : N = (N - 2) + 2 := (Nat.sub_add_cancel (Nat.le_trans (by decide) hN)).symm
-  have sc := series_past_two cw_cases hw1 (N - 2)
-  have ss := series_past_two sw_cases hw1 (N - 2)
+  have sc := series_past_two neg_one_le_cw_and_le_one hw1 (N - 2)
+  have ss := series_past_two neg_one_le_sw_and_le_one hw1 (N - 2)
   rw [← hN2, cos_two_terms] at sc
   rw [← hN2, sin_two_terms] at ss
   obtain ⟨htr, hti⟩ := turn_close ha hab hb
-  have hp := series_bounded cw_cases hu1 N
-  have hq := series_bounded sw_cases hu1 N
+  have hp := series_bounded neg_one_le_cw_and_le_one hu1 N
+  have hq := series_bounded neg_one_le_sw_and_le_one hu1 N
   have alg := step_algebra (a := a) (b := b) (cb := seriesAt cw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (sb := seriesAt sw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (cd := seriesAt cw (2 * (greg b n - greg a n)) N) (sd := seriesAt sw (2 * (greg b n - greg a n)) N)

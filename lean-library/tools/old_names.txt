@@ -4130,7 +4130,6 @@ Moves.Limits.GammaTForm.grid_sums_around_area name
 Moves.Limits.GammaTForm.le_of_close_fraction_bounds name+variables
 Moves.Limits.GammaTForm.mapPieces_end name
 Moves.Limits.GammaTForm.mapPieces_ok name+variables
-Moves.Limits.GammaTForm.mul_ofRat_equal_scale name
 Moves.Limits.GammaTForm.ofRat_le_scale variables
 Moves.Limits.GammaTForm.pow_in name+variables
 Moves.Limits.GammaTForm.pow_succ_sub_between name+variables
