@@ -1,0 +1,7 @@
+{
+ "S1 the ticks fix the place of the turn": true,
+ "S2 one way fewer for each tick more that is lost": true,
+ "S3 all but one arrow's length is the straight path's own": true,
+ "S4 the far paths can be faded out": true,
+ "S5 with many turns they don't cancel": true
+}

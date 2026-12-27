@@ -520,3 +520,4 @@ physics	StrandsAreMotion.clock_made_of_strands_that_are_not_motion	EachTimePathA
 physics	AnyNumberOfSteps.steps_on_two_strands_swap	AnyNumberOfSteps.steps_on_two_time_paths_swap	Dec 27, 2026	adding steps on two paths trade places
 physics	OneHiddenOrder.strandsMeet	OneHiddenOrder.timePathsMeet	Dec 27, 2026	do these two paths meet
 math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring
+physics	StraightPathHasMostTicks.pos_of_mul_mul_self_eq_one	TicksAlongAPath.pos_of_mul_mul_self_eq_one	Dec 27, 2026	q > 0 when q·c² = 1
