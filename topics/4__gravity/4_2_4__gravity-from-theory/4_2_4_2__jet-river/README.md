@@ -47,7 +47,7 @@ All numbers are from `checks.py` (**19/19 pass**, about 15 seconds).
 A cell in a flow is carried along by the velocity u, and it is also stretched and turned by the velocity's slope,
 the gradient S = ∇u. The jet-fields page writes one step of length h as the map x ↦ x + h·u(x). Its volume change is
 
-> det(I + hS) = 1 + h·P + h²·Q + h³·R  (Lean: `det_one_add_smul`, already in the library)
+> det(I + hS) = 1 + h·P + h²·Q + h³·R  (Lean: `determinant_of_step_equal_cubic_in_step_size`, already in the library)
 
 with P the trace, Q the sum of the three 2×2 corner minors, and R the determinant. In principal axes these are the
 layers of the circle-operation cube of the three stretch rates. That is the "number represented by multiple dimensions":

@@ -24,7 +24,7 @@ Units: c = ħ = 1. Time and space steps are both ε. A particle moves one site p
 
 **The identity (ours, exact at every ε; check B1).** Let t_j be the turn element seen from tick j, that is, the turn moved back through the free moves. Then N ticks equal the free moves times 1 + k(t_N ∘ₖ ⋯ ∘ₖ t_1).
 
-That is a weighted-circle chain of the turn elements. The chain expands into every ordered sub-chain once (A1, A2, and Lean `circ_three`). An ordered sub-chain is a set of turn times, and a set of turn times is a checkerboard path. So the chain is exactly Feynman's sum over paths: each path with R turns gets the weight (−kεμ)^R (B2, brute force over all 2^12 paths).
+That is a weighted-circle chain of the turn elements. The chain expands into every ordered sub-chain once (A1, A2, and Lean `circK_circK_eq_add_add_smul_add_smul`). An ordered sub-chain is a set of turn times, and a set of turn times is a checkerboard path. So the chain is exactly Feynman's sum over paths: each path with R turns gets the weight (−kεμ)^R (B2, brute force over all 2^12 paths).
 
 ![a path is a sub-chain](figures/c1-a-path-is-a-sub-chain.png)
 
@@ -107,14 +107,14 @@ Ichinose (1982) and Ichinose–Tamura proved that the 1 + 1 Dirac equation has a
 - The chain is checked on a finite ring large enough that the light cone never wraps.
 - C1 tests five interior points at t = 2 with m = a = 1.3 and ε from 0.05 down to 0.00625. D1 and D2 use ε = 0.002 and p ≤ 0.2.
 - Citations: GJKS 1984 (Phys. Rev. Lett. 53, 419) and Ichinose 1982 (Proc. Japan Acad. 58, 290) were confirmed by search when this page was written. Feynman–Hibbs, Jacobson–Schulman 1984, Kac 1974, Nelson 1964, Meyer 1996 and Bialynicki-Birula 1994 are cited as standard, not re-read. The search found GJKS's analytic-continuation claim only in secondary sources. I have not read the PRL text itself.
-- `lean/Lean_3_1_2__Checkerboard.lean` compiles in the shared library as `CausalComposition.Topics.Lean_3_1_2__Checkerboard` (4 theorems, standard axioms only; one type annotation was added to `counts_five` at merge). It holds the integer identities (circle chain on non-commuting 2×2 matrices, the three-step expansion, turn/move order, path counts at N = 5). The Python mirror of `counts_five` passes for every N ≤ 8.
+- [Lean_3_1_2__Checkerboard.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_2__Checkerboard.lean), in the physics library (standard axioms only), holds the integer identities (circle chain on non-commuting 2×2 matrices, the three-step expansion, turn/move order, path counts at N = 5). The Python mirror of `counts_five` passes for every N ≤ 8.
 
 ## 8. Files
 
 - `cb.py`: the chain (shared code).
 - `checks.py`: 24 checks, all pass (output in `checks_output.txt`). A = circle identity, B = chain = paths, C = continuum limit, D = long times, E = measure.
 - `figures.py`: writes the 8 pictures in `figures/`.
-- `lean/Lean_3_1_2__Checkerboard.lean`: integer identities, compiled in the shared library.
+- [Lean_3_1_2__Checkerboard.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_2__Checkerboard.lean): the integer identities, in the physics library.
 
 ## 9. Sources
 

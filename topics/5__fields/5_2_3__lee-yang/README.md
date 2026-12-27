@@ -9,8 +9,7 @@ Page: [page/index.html](page/index.html)
 - dialgas.py: dial gas Z = sum_S z^|S| k^e(S) (one edge = 1 + x (+)_k y); exact counts for rings and tori by transfer matrix.
 - potts_strips.py: chromatic polynomials of cyclic square-lattice strips (dial k = Q - 1).
 - checks.py -> checks_output.txt: 190 checks, all pass. figures.py -> figures/. page/ is the published page.
-- lean/Lean_5_2_3__LeeYang.lean: 39 theorems, core Lean 4.37.0-rc1, no sorry, standard axioms. Intended FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean,
-  sent to the library thread to merge (compiled here against lean-library/build).
+- [Lean_5_2_3__LeeYang.lean](../../../lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean): the theorems, in the library; core Lean only, no sorry, standard axioms.
 - Pickles: torus_counts.pkl, torus_zeros.pkl, fisher_zeros.pkl, potts_zeros.pkl.
 
 Findings: ring zeros fill s = zeta+1/zeta from -2 (wall) to 2-4/k; odd rings vanish on the wall exactly; only k=1 and k=0 change the shape;
