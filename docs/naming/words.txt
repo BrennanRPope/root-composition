@@ -714,6 +714,7 @@ looks
 loop
 loops
 loses
+loss
 lost
 low
 lower
@@ -1127,6 +1128,7 @@ size
 sizes
 skew
 slack
+slant
 slice
 slide
 slides

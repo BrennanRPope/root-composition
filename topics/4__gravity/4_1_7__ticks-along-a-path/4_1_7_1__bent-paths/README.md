@@ -62,7 +62,7 @@ The assumptions of step one stay. These are added, and each is in the statement.
 
 ## 4. Next steps
 
-- **Step three, the straight path has the most ticks.** Here it is shown when the straight path is a clock that stays. Any straight run of whole ticks is a wait, seen by someone else, so the rest should be a short step.
+- **Step three, the straight path has the most ticks,** for any two events: done on [4.1.7.2](../4_1_7_2__straight-path-has-most-ticks/README.md). Here it is shown when the straight path is a clock that stays.
 - **Curves without corners.** A smooth curve is what many short legs come close to. Only paths made of legs are treated here.
 - **Step four, what ticks?** Still open. One candidate to test is in [the intuitions](../../../../docs/INTUITIONS.md#brief-events-that-come-and-go-are-what-a-clock-counts).
 
