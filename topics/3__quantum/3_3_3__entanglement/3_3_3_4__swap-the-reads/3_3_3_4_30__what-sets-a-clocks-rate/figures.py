@@ -1,4 +1,4 @@
-"""3.3.3.4.30 figures. wr1: a hand passed on with a quarter turn makes the other hand longer or shorter by the gap. wr2: one newcomer, one more turn for each one who is there. wr3: the clocks follow the clock net, the closer the faster a full cell turns. wr4: the average hand of many strands."""
+"""3.3.3.4.30 figures. wr1: a hand passed on with a quarter turn makes the other hand longer or shorter by the gap. wr2: one newcomer, one more turn for each one who is there. wr3: the clocks follow the clock net, the closer the faster a full cell turns. wr4: the average hand of many paths."""
 import os, sys, pathlib, runpy
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -42,7 +42,7 @@ for there, (top, low) in enumerate(axes.T):
     arrow(low, 0j, 1j, GREY, 2.5); arrow(low, 0j, 1j * np.exp(-1j * rate * there), BLUE, 4)
     if there: s = np.linspace(0, there * rate, 60); low.plot(.5 * np.sin(s), .5 * np.cos(s), color=ORANGE, lw=2.6)
     low.set_xlim(-1.6, 1.6); low.set_ylim(-1.1, 1.1); low.text(0, -1.45, ("stands still", "1 small turn a tick", "2 a tick", "3 a tick")[there], ha="center", clip_on=False)
-fig.text(.03, .93, "How many stand here is how fast the clock turns", fontsize=20)
+fig.text(.03, .93, "How many paths run through here is how fast the clock turns", fontsize=20)
 fig.text(.03, .845, "One more comes in (blue) and meets each one who is there. Each meeting adds one small fixed turn\n(orange), so the hand goes on by as many turns a tick as there are meetings.", color=GREY, fontsize=14, va="center", linespacing=1.3)
 save(fig, "wr2_who_is_there.png")
 
@@ -57,11 +57,11 @@ axes[-1].set_xlabel("ticks", color=GREY); fig.text(.03, .955, "The clock net com
 fig.text(.03, .9, "One of twelve clocks on a ring, and how it swings. Grey: the clock net.\nBlue: a hand whose own amount sets its rate.", color=GREY, fontsize=14, va="center", linespacing=1.3)
 save(fig, "wr3_the_clock_net_comes_out.png")
 
-# wr4: many strands
+# wr4: many paths
 fig, ax = plt.subplots(figsize=(8, 6.6)); fig.subplots_adjust(left=.05, right=.76, top=.8, bottom=.12); ax.plot(checks["pendulum"](.02, 60, 1.), color=PALE, lw=9, solid_capstyle="round")
-for strands, color, lw in ((20, ORANGE, 2.4), (80, GREY, 2), (800, BLUE, 2.6)):
-    line = np.unwrap(checks["many_run"](strands, .02, 1, 60, 1.)[0][:, 0]); ax.plot(line, color=color, lw=lw); ax.text(61.5, line[-1], f"{strands} strands", color=color, va="center")
+for paths, color, lw in ((20, ORANGE, 2.4), (80, GREY, 2), (800, BLUE, 2.6)):
+    line = np.unwrap(checks["many_run"](paths, .02, 1, 60, 1.)[0][:, 0]); ax.plot(line, color=color, lw=lw); ax.text(61.5, line[-1], f"{paths} paths", color=color, va="center")
 for side in ("top", "right", "left"): ax.spines[side].set_visible(False)
 ax.axhline(0, color=PALE, lw=1); ax.set_yticks([]); ax.tick_params(length=0, labelcolor=GREY); ax.set_xlabel("ticks", color=GREY); ax.set_xlim(0, 60)
-fig.text(.03, .935, "Many strands keep a direction for longer", fontsize=20); fig.text(.03, .865, "The gap between two cells. Grey band: the clock net. Lines: the average hand\nof 20, 80 and 800 strands.", color=GREY, fontsize=14, va="center", linespacing=1.3)
-save(fig, "wr4_many_strands.png")
+fig.text(.03, .935, "Many paths keep a direction for longer", fontsize=20); fig.text(.03, .865, "The gap between two cells. Grey band: the clock net. Lines: the average hand\nof 20, 80 and 800 paths.", color=GREY, fontsize=14, va="center", linespacing=1.3)
+save(fig, "wr4_many_paths.png")

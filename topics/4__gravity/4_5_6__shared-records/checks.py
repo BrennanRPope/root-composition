@@ -27,7 +27,7 @@ ok = all((A ^ C).sum() + 2 * ((A ^ B) & (B ^ C)).sum() == (A ^ B).sum() + (B ^ C
          for logs in E for A, B, C in itertools.permutations(logs, 3))
 check("S1 apart(A,C) + 2 x detour = apart(A,B) + apart(B,C) on 18000 triples of random logs", ok)
 
-# S2. The same formula read on full ties fails: A tied to B by one strand, B tied to C by another.
+# S2. The same formula read on full ties fails: A tied to B by one path, B tied to C by another.
 S = {"A": 1, "B": 2, "C": 1, "AB": 1, "BC": 1, "AC": 2}
 d = lambda x, y: 2 * S["".join(sorted(x + y))] - S[x] - S[y]
 check("S2 'sizes less twice the shared amount' is no distance for ties: d(A,B) + d(B,C) < d(A,C)", d("A", "B") + d("B", "C") < d("A", "C"),
@@ -118,7 +118,7 @@ res["births"] = out
 check("H6 a cut that runs back to the start slips through births: short by about 0.6 x sqrt(growth a layer), fading as births get rare",
       all(.4 < c < .9 for _, _, c in out) and out[0][1] > out[-1][1], "; ".join(f"{g}: {s:.3f} of the age" for g, s, _ in out))
 
-# G1. The fair grid of 4.4.32 with strands along its steps 1 and phi^2, seen from the frame halfway between them.
+# G1. The fair grid of 4.4.32 with paths along its steps 1 and phi^2, seen from the frame halfway between them.
 phi, r5 = (1 + 5 ** .5) / 2, 5 ** .5
 tt = 60.0; k = np.arange(-400, 401); a, b = np.meshgrid(k, k); s = math.sqrt(phi ** 2)      # boost that makes the steps mirror images
 u, v = (a + b * phi) / s, (a + b * (1 - phi)) * s

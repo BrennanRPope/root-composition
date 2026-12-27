@@ -1,0 +1,33 @@
+{
+ "passes": 5,
+ "checks": {
+  "M1 paths that are kept come over whoever stands by": true,
+  "M2 there is a clock that meets it all": true,
+  "M3 if a crowd doubles, motion counts the doublings": true,
+  "M4 the paths of 3.3.3.4.30 meet it only nearly": true,
+  "M5 a floor picks the side, near no gap": true
+ },
+ "M4": {
+  "uneven": [
+   0,
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "drawn": [
+   1.0,
+   0.994987,
+   0.968246,
+   0.866025,
+   0.661438,
+   0.43589
+  ],
+  "one_more": {
+   "10": 0.048809,
+   "40": 0.012423,
+   "160": 0.00312
+  }
+ }
+}

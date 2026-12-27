@@ -1,4 +1,4 @@
-"""3.3.3.4.20 figure: a plane's four parts as the corners of a square with two mirrors passing them on; and where a strand is found in a plane."""
+"""3.3.3.4.20 figure: a plane's four parts as the corners of a square with two mirrors passing them on; and where the thing that follows a path is found in a plane."""
 import json, os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -29,6 +29,6 @@ b = fig.add_subplot(g[1]); H = np.array(res["hump"]); m = H.shape[0] // 2; v = r
 b.imshow(H ** .5, origin="lower", extent=(-m - .5, m + .5, -m - .5, m + .5), cmap=LinearSegmentedColormap.from_list("b", ["#ffffff", "#b9d3ee", BLUE, "#0b2f59"]), interpolation="nearest")
 b.plot(v * np.cos(t), v * np.sin(t), color=ORANGE, lw=2.2); b.set_title(f"In a plane, after {res['ticks']} ticks", loc="left", fontsize=18)
 b.set_xticks([-40, 0, 40]); b.set_yticks([-40, 0, 40]); b.set_xlabel("cells from the start", color=GREY)
-fig.text(.12, .115, "Where a strand that began in a small hump is found,\nif nobody looks before.\nOrange circle: the root of the strength, in cells a tick.\nThe grid is square, and the front is round.", va="top", linespacing=1.4)
+fig.text(.12, .115, "Where a thing that began in a small hump is found,\nif nobody looks before.\nOrange circle: the root of the strength, in cells a tick.\nThe grid is square, and the front is round.", va="top", linespacing=1.4)
 assert not (bad := overlapping_words(fig)), bad
 save_small(fig, os.path.join(here, "figures/hl1_two_mirrors.png"), dpi=105)

@@ -158,7 +158,7 @@ that way.
    extra or missing events to the energy written there. Without that rule this is geometry, not gravity.
 2. **Light.** Three openings: let the light values live on the light rays instead of on the events; let the reach of the rule grow with the
    wave, and count what that costs; or find a rule in which the pick of rest frame can't be seen.
-   [4.4.33](../4_4_33__strands-and-frames/README.md) follows this up: near-light signals can be had, and finitely many strands always bring a rest frame, but it can be a local one.
+   [4.4.33](../4_4_33__paths-and-frames/README.md) follows this up: near-light signals can be had, and finitely many paths (through time) always bring a rest frame, but it can be a local one.
 3. **Patterns that never repeat.** They escape the limit of step 3. Do they carry waves better?
 4. **The size of the miss in 3 + 1.** Averaged over the grid's frames, F5 suggests that the squared miss grows more slowly than the volume. That
    would go against a 2014 conjecture that nothing does better than random events in 3 + 1. It is a number to prove, not a proof.

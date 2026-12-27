@@ -2,12 +2,12 @@
 
 # A clump of extra meetings: do ties and counting still agree, and does the tie answer in proportion?
 
-> **Names:** "tie", "strand" and "shared past" are as on [4.5.6](../README.md). A "clump" is a patch of a history with extra
+> **Names:** "tie", "path" and "shared past" are as on [4.5.6](../README.md); a "light path" is the way light goes, not one of the paths a tie counts. A "clump" is a patch of a history with extra
 > meetings; it stands in for energy only as a first try.
 
 **Dec 25, 2026. No, to both.** Counting sees the clump and ties don't. In flat space no clump of extra meetings changes the tie at all, whatever
 its size, shape or place, and no hole does either, while the shared count moves by up to 276 of 465. In a growing row, where
-the tie has room to rise, it moves by 0 to 5 strands and not in proportion. **What the miss teaches:** when meetings tie as fully as they
+the tie has room to rise, it moves by 0 to 5 paths and not in proportion. **What the miss teaches:** when meetings tie as fully as they
 can, flat space is already tied to the limit, so there is nothing left for energy to change. A link to gravity needs an
 empty state that is tied *below* that limit.
 
@@ -39,7 +39,7 @@ the tie can't follow, because a stretch of 60 cells can't be tied by more than 6
 anywhere in the shared past as more spacetime, while the tie reads the same flat space as before (K1).
 
 **B, proportion: a miss, as expected in flat space.** The change is exactly 0, for 32 clumps and 16 holes (K1, K2). In a growing
-row the tie sits below its cap (60 to 75 strands across 100 cells). A clump inside the stretch still changes nothing (K5), and one
+row the tie sits below its cap (60 to 75 paths across 100 cells). A clump inside the stretch still changes nothing (K5), and one
 on the light path changes the tie by 0 to 1 for 12 to 15 meetings and by 0 to 5 for 60, depending on its shape and
 place (K6).
 

@@ -83,7 +83,7 @@ check("W7 (a miss, kept) if the first accounts are as often nearly full as nearl
       f"average bend {m.mean():+.2f} with nothing there; the count strays {off:.1f} events a place from a straight line")
 run = Accounts(PLACES, PER, [0.1] * PLACES, clump, 7e-5, ROWS, hand="right")
 q = slope(patches(run, ON), 7e-5)
-check("W8 (a miss, kept) if the account always goes along with the right-hand strand, it leaves at light speed and the clump's pull is smeared", q[0] < 0.9, f"measured over expected {q[0]:.2f} ± {q[1]:.2f}")
+check("W8 (a miss, kept) if the account always goes along with the right-hand path, it leaves at light speed and the clump's pull is smeared", q[0] < 0.9, f"measured over expected {q[0]:.2f} ± {q[1]:.2f}")
 json.dump(saved, open("results.json", "w"))
 print(f"{sum(results)} of {len(results)} checks pass")
 raise SystemExit(0 if all(results) else 1)

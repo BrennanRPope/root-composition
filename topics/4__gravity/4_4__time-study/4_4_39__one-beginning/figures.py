@@ -15,7 +15,7 @@ data = json.loads(pathlib.Path(__file__).with_name("results.json").read_text())
 # ---- ob1: a loop grown from one event
 c = Canvas(1060, 640)
 c.text(30, 18, "Space as a loop, grown from one event", 21, bold=True)
-c.text(30, 50, "Each ring is a later moment. Every dot is an event, joined by its two strands to the ring before. Orange: an account had room for two, and split.", 14, GREY)
+c.text(30, 50, "Each ring is a later moment. Every dot is an event, joined by its two paths to the ring before. Orange: an account had room for two, and split.", 14, GREY)
 for share, lab, cx in zip(((1, 2), (2, 3)), ("Everything shared in halves: all split at once", "Room shared two to one: splits spread evenly"), (270, 790)):
     h, step = Loop(24, 0.9, share), 10.4
 

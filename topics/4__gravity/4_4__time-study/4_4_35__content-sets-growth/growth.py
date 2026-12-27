@@ -1,7 +1,7 @@
-"""Helpers for page 4.4.35: a history grown row by row, in which content at a place lowers how many new strands start there.
-Row t+1 has one event between every two neighbours of row t: the right strand of one meets the left strand of the next. Where a
-start is due, that event splits into two neighbours: one takes the right strand and a new left one, the other the left strand and
-a new right one. So every event has two strands in and two out, at most one of them new on each side. Needs only numpy."""
+"""Helpers for page 4.4.35: a history grown row by row, in which content at a place lowers how many new paths start there.
+Row t+1 has one event between every two neighbours of row t: the right path of one meets the left path of the next. Where a
+start is due, that event splits into two neighbours: one takes the right path and a new left one, the other the left path and
+a new right one. So every event has two paths in and two out, at most one of them new on each side. Needs only numpy."""
 import numpy as np
 from math import log
 
@@ -11,7 +11,7 @@ GOLD, SILVER = (5 ** 0.5 - 1) / 2, 2 ** 0.5 - 1            # spread successive s
 class Growth:
     """places: how many; per: events per place in the first row; starts[p]: starts per row at place p; pull: how much one turn of
     content takes off the starts at its place, for good; content[p]: turns per row of what rests at p; movers: (row, place,
-    right run, left run), a mark that follows strands and turns after each run. Each place saves up its starts and makes one when a
+    right run, left run), a mark that follows paths and turns after each run. Each place saves up its starts and makes one when a
     whole one is due. rnd: put it at a random spot of the place, for comparison."""
 
     def __init__(self, places, per, starts, content, pull, rows, movers=(), rnd=None):
@@ -59,8 +59,8 @@ class Growth:
             self.starts.append(st)
 
     def follow(self, t0, i0, side):
-        """The events a strand passes, as one index per row, both ways in time. Before a strand's own start
-        the ray goes on along the matching strand of the event it started from, the edge of what could have reached it."""
+        """The events a path passes, as one index per row, both ways in time. Before a path's own start
+        the ray goes on along the matching path of the event it started from, the edge of what could have reached it."""
         pos = np.full(len(self.size), -10 ** 9)
         pos[t0] = i = i0
         for t in range(t0 + 1, len(self.size)):

@@ -1,4 +1,4 @@
-"""Helpers for page 4.4.34: the golden grid after a beginning, with strands that cross from wedge to wedge.
+"""Helpers for page 4.4.34: the golden grid after a beginning, with paths that cross from wedge to wedge.
 An event a + b*phi is the whole-number pair (a, b); steps and turns are whole-number arithmetic. Plain Python."""
 from bisect import bisect_right
 from collections import defaultdict, deque
@@ -59,7 +59,7 @@ def right_of(p, q):
 
 class Rule:
     """Marks: `base` events and all their golden boosts, sorted by direction. An event between two neighbouring marks sends
-    its right strand along the next mark, boosted k times; its left strand is the mirror image of the same rule. With
+    its right path along the next mark, boosted k times; its left path is the mirror image of the same rule. With
     base (1, 0) the marks are the wedge edges, and k = 0 is the unjoined history of 4.4.33."""
 
     def __init__(self, base, k):
@@ -104,7 +104,7 @@ def events(age0, age1, width):
 
 
 def crossing(p, q, age):
-    """Rapidity at which the straight strand from p to q reaches the given age."""
+    """Rapidity at which the straight path from p to q reaches the given age."""
     (ua, va), (ub, vb) = light(p), light(q)
     A, B, C = (ub - ua) * (vb - va), ua * (vb - va) + va * (ub - ua), ua * va - age * age
     s = (-B + sqrt(B * B - 4 * A * C)) / (2 * A)
@@ -127,8 +127,8 @@ class History:
         self.ends.sort()
 
     def tie(self, lo, hi):
-        """The cheapest cut, in strands, between the strands ending at rapidities lo to hi and all the others (max flow, by
-        blocking flows). A strand that starts inside the history is a free end: nothing ties it to the past."""
+        """The cheapest cut, in paths, between the paths ending at rapidities lo to hi and all the others (max flow, by
+        blocking flows). A path that starts inside the history is a free end: nothing ties it to the past."""
         n = len(self.ev)
         S, T = n, n + 1
         to, cap, adj = [], [], [[] for _ in range(n + 2)]
@@ -179,7 +179,7 @@ class History:
 
 
 def edge_rate(rule, x):
-    """Strands crossed per unit of age by a cut that runs back along a right-moving strand at rapidity x, and how fast it
+    """Paths crossed per unit of age by a cut that runs back along a right-moving path at rapidity x, and how fast it
     moves sideways. Worked out from the rule alone."""
     R = rule.steps[bisect_right(rule.dirs, x)]
     L = mirror(rule.steps[bisect_right(rule.dirs, -x)])
@@ -188,14 +188,14 @@ def edge_rate(rule, x):
 
 
 def ray_rate(rule, x):
-    """Strands crossed per unit of age by a cut that runs straight back to the beginning, just before new ones start."""
+    """Paths crossed per unit of age by a cut that runs straight back to the beginning, just before new ones start."""
     R = rule.steps[bisect_right(rule.dirs, x - 1e-6)]
     L = mirror(rule.steps[bisect_right(rule.dirs, -x - 1e-6)])
     return 2 / S5 * (sqrt(size(R)) * sinh(rapidity(R) - x) + sqrt(size(L)) * sinh(x - rapidity(L)))
 
 
 def expected(rule, lo, hi, age, d=1 / 1500):
-    """Nothing fitted: run both cuts back along the strands until they meet. Gives the tie and the log of how far back."""
+    """Nothing fitted: run both cuts back along the paths until they meet. Gives the tie and the log of how far back."""
     s = cost = 0.0
     while lo < hi:
         t = age * exp(-s)

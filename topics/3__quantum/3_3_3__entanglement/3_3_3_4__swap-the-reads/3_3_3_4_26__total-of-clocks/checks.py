@@ -65,19 +65,19 @@ for _ in range(200):
     ok &= n - rank([pull(w, [int(i == j) for i in range(n)]) for j in range(n)]) == clusters(w)
 check("W3 one shared value for each cluster", ok, "200 random nets whose links pull together: the settings that no pull touches number exactly the clusters")
 
-# W4: strands added up
+# W4: paths added up
 def run(alike):
-    cells, strands = random.randint(2, 5), random.randint(2, 4)
-    w = links(cells, 0, 3); each = [w if alike else links(cells, 0, 3) for _ in range(strands)]; among = [links(strands, -2, 2) for _ in range(cells)]
-    x, y = ([[random.randint(-9, 9) for _ in range(cells)] for _ in range(strands)] for _ in range(2))
-    p = [pull(each[s], y[s]) for s in range(strands)]; q = [pull(among[j], [y[s][j] for s in range(strands)]) for j in range(cells)]
-    z = [[2 * y[s][j] - x[s][j] + p[s][j] + q[j][s] for j in range(cells)] for s in range(strands)]
-    X, Y, Z = ([sum(v[s][j] for s in range(strands)) for j in range(cells)] for v in (x, y, z))
+    cells, paths = random.randint(2, 5), random.randint(2, 4)
+    w = links(cells, 0, 3); each = [w if alike else links(cells, 0, 3) for _ in range(paths)]; among = [links(paths, -2, 2) for _ in range(cells)]
+    x, y = ([[random.randint(-9, 9) for _ in range(cells)] for _ in range(paths)] for _ in range(2))
+    p = [pull(each[s], y[s]) for s in range(paths)]; q = [pull(among[j], [y[s][j] for s in range(paths)]) for j in range(cells)]
+    z = [[2 * y[s][j] - x[s][j] + p[s][j] + q[j][s] for j in range(cells)] for s in range(paths)]
+    X, Y, Z = ([sum(v[s][j] for s in range(paths)) for j in range(cells)] for v in (x, y, z))
     return Z == [2 * b - a + r for a, b, r in zip(X, Y, pull(w, Y))]
 alike, apart = [run(True) for _ in range(200)], [run(False) for _ in range(200)]
-check("W4 a total of strands is a clock", all(alike) and not all(apart), f"200 crowds that the cells pull alike: the totals tick as one clock every time, whatever the strands do to each other; with strengths drawn for each strand by itself, {200 - sum(apart)} of 200 don't tick by the first one's")
+check("W4 a total of paths is a clock", all(alike) and not all(apart), f"200 crowds that the cells pull alike: the totals tick as one clock every time, whatever the paths do to each other; with strengths drawn for each path by itself, {200 - sum(apart)} of 200 don't tick by the first one's")
 
-# W5: how often a strand is found is not a clock
+# W5: how often a thing is found is not a clock
 def turn(A, S):
     n = len(A)
     return ([(A[j] + A[(j + 1) % n] + S[(j + 1) % n] - S[j]) / 2 for j in range(n)], [(S[j] + S[j - 1] + A[j] - A[j - 1]) / 2 for j in range(n)])
@@ -87,7 +87,7 @@ for n in (2, 3, 6):
     for _ in range(3): odds.append([x * x + y * y for x, y in zip(A, S)]); A, S = turn(A, S)
     asked = [2 * odds[1][j] - odds[0][j] + F(1, 2) * (odds[1][j - 1] + odds[1][(j + 1) % n] - 2 * odds[1][j]) for j in range(n)]
     seen[n] = (odds[2] == asked, odds[2][0], asked[0])
-check("W5 how often it is found isn't a clock", seen[2][0] and not seen[3][0] and not seen[6][0], f"strength one half, two ticks from one cell: on a ring of 3 the strand is found at its first cell in {seen[3][1]} of the runs, and the pull asks for {seen[3][2]}; the same on a ring of 6; on a ring of 2 the two agree")
+check("W5 how often it is found isn't a clock", seen[2][0] and not seen[3][0] and not seen[6][0], f"strength one half, two ticks from one cell: on a ring of 3 the thing is found at its first cell in {seen[3][1]} of the runs, and the pull asks for {seen[3][2]}; the same on a ring of 6; on a ring of 2 the two agree")
 
 out.append(f"{sum(results.values())}/{len(results)} pass")
 print("\n".join(out))

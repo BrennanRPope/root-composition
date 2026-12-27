@@ -1,6 +1,6 @@
 PASS  X1 the total is held and no clock's length is: ring of 12, 2000 ticks: the squares total 12 throughout; a hand's length runs from 0.76 to 1.20, and with its across part from 0.76 to 1.20. It doesn't fade: over the last hundred ticks the hands' lengths still average 0.95
 PASS  X2 the sine is felt at every tick: 8 by 8 cells, four neighbours each, 1000 ticks: the largest miss is 8e-16, while the hands' lengths run from 0.18 to 1.88
-PASS  X3 with no gap a strand's hand stands still: all cells alike, anything across, 50 ticks in two directions: every part is where it was
+PASS  X3 with no gap a path's hand stands still: all cells alike, anything across, 50 ticks in two directions: every part is where it was
 PASS  X4 going on straight isn't turning: a hand that moved 0.2 of a radian: after 50 more ticks a clock has turned 10.0 radians, and the arrow that goes on straight 1.37, and is 10.1 times as long
 PASS  X5 a mass gives one rate, the same for all: a ring with no gaps, twenty starts of hand and across part, 60 ticks: every hand is made of turns at 0.3 of a radian a tick, one way and the other, and of no other rate. With gaps it isn't
 PASS  X6 all rates at once make a pulse: hands at 4, 8 or 12 evenly spaced rates add up to a pulse every 4, 8 or 12 ticks, and an adding step needs 4, 8 or 12 numbers in the cell to write it

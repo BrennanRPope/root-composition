@@ -9,7 +9,7 @@
 
   1. `square_lost_by_mix_equal_spread`: what the mix loses of its squares is the spread between the histories' arrows, for any finite number of histories and any shares.
   2. A clock: all histories agree on it before and now, and it goes on by turning as before. In some its neighbour pulls it by the whole gap, in the others not. `mix_of_coasting_and_pulled_hand_stands_sideways_by_share_of_sine`: the mix stands sideways by the share times the sine of the gap, exactly. That is a height, not an angle. `square_lost_by_mix_of_coasting_and_pulled_hand_equal_link_cost`: its square falls short by twice both shares times the link's cost, one minus the cosine.
-  3. A strand, `square_lost_by_mix_of_two_cells_equal_square_across`: a strand's tick, with nothing across at first, makes the same mix of a cell and the next, and the square that the mix loses stands in the strand's across part.
+  3. A path, `square_lost_by_mix_of_two_cells_equal_square_across`: a path's tick, with nothing across at first, makes the same mix of a cell and the next, and the square that the mix loses stands in the path's across part.
   4. `whole_pull_hides_order`: every single history hides which of two such far-apart ticks came first.
   5. `average_hand_does_not_fix_next_average`: the averages before and now needn't settle what the average will be next.
 -/
@@ -139,11 +139,11 @@ theorem gapArrow_turned (z now beside : Bool → Int) : gapArrow (turned now z) 
   · show (now false * z false - now true * z true) * (beside false * z true + beside true * z false) + -(now false * z true + now true * z false) * (beside false * z false - beside true * z true) = _ * (now false * beside true + -now true * beside false)
     constructive_ring
 
-/-! ## 3. A strand keeps what the mix loses -/
+/-! ## 3. A path keeps what the mix loses -/
 
-/-- **What the mix loses, a strand with nothing across at first keeps across.** Plain words: take a strand with nothing in its across parts and let it tick. Along, each cell gets a mix of itself and the next one, in shares k·k and m·m, just as a crowd of clocks would. That mix loses some of the square. In a strand the lost square isn't gone: it is the square of the across part next door, to the last whole number.
+/-- **What the mix loses, a path with nothing across at first keeps across.** Plain words: take a path with nothing in its across parts and let it tick. Along, each cell gets a mix of itself and the next one, in shares k·k and m·m, just as a crowd of clocks would. That mix loses some of the square. In a path the lost square isn't gone: it is the square of the across part next door, to the last whole number.
 
-*Shape:* the crowd only knows the point on the chord. The strand also knows how long the chord is, and writes that down at right angles. -/
+*Shape:* the crowd only knows the point on the chord. The path also knows how long the chord is, and writes that down at right angles. -/
 theorem square_lost_by_mix_of_two_cells_equal_square_across [Entries C] [DecidableEq C] (o : Row C) (k m : Int) {v : C × Bool → Int} (nothing_across : ∀ j, v (j, true) = 0) (j : C) :
     let next := onArrows (lineTable o k m) v
     next (j, false) = (k * k) * v (j, false) + (m * m) * v (o.next j, false) ∧

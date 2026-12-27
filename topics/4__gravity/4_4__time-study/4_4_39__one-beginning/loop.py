@@ -1,4 +1,4 @@
-"""Helpers for page 4.4.39: a log that starts from one event, whose two strands meet each other, so space is a loop that grows.
+"""Helpers for page 4.4.39: a log that starts from one event, whose two paths meet each other, so space is a loop that grows.
 The accounts are those of 4.4.38 (room, gain, toll; by turns; a split at room for two). New: a split may be unequal. Needs only numpy."""
 from math import log
 import numpy as np
