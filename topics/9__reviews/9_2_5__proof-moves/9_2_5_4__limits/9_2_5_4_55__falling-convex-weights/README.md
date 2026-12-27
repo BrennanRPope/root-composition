@@ -20,11 +20,13 @@ Take an arrow z on the unit circle and turn it 0, 1, 2, … times. Its shadow af
 angles. Weigh the shadows by h 0, h 1, h 2, … and add them up: h 0 + 2·Σ h j·Re(zʲ). The shadows go up and down, so nothing
 says at first which sign wins. Added up another way, every piece is plainly not negative:
 
-> the total = Σ (the bend of the weights at j) × (the squared length of the first j + 1 arrows laid end to end)
+> the total = Σ (the bend of the weights at j) × (the squared length of the first j + 1 arrows laid end to end), once the weights
+> have reached 0 and stay there
 
 - **Left.** Lay the arrows end to end. The orange line from the start to each stop has a squared length, never negative.
 - **Right.** The bend at j, h j − 2·h(j + 1) + h(j + 2), is not negative when each weight sits on or below the line joining its
-  neighbors.
+  neighbors. The area pages count the bend the other way (page [9.2.5.9.1.7](../../9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md):
+  twice the middle less the two neighbors).
 
 ## How it is proved
 
@@ -33,7 +35,7 @@ One running account, folded once. Write S n for the first n arrows laid end to e
 | Step | Equation | Shape |
 |---|---|---|
 | add an arrow at the front | S(n + 1) = 1 + z·S n | turn the whole chain, start it with 1 |
-| what it does to the length | \|S(n + 1)\|² = \|S n\|² + 1 + 2·Re(z·S n) | turning keeps lengths, so only the first arrow adds |
+| what it does to the length | \|S(n + 1)\|² = \|S n\|² + 1 + 2·Re(z·S n) | turning keeps lengths; the new first arrow adds 1 and twice its overlap with the turned chain |
 | keep an account | r n = (h n − h(n + 1))·\|S n\|² + h n·(1 + 2·Re(z·S n)) | what is still owed at the end |
 | its change at each step | r(j + 1) − r j = 2·h(j + 1)·Re(zʲ⁺¹) − (bend at j)·\|S(j + 1)\|² | shadows in, bends out |
 | fold (collapse) | the two sums differ by r N − r 0, and r 0 = h 0 | the steps telescope |
@@ -60,7 +62,11 @@ bend down (144 − j²) keep the identity and break the bound, so the bend is ne
   for curves with a top speed.
 - **The arrow for a small angle.** z = cos δ + i·sin δ for each step δ, with cos and sin at numbers (pages 9.2.5.4.1 and
   9.2.5.4.5).
-- **Out to infinity.** Rung 12 is used for a curve that never quite reaches 0, so the tail has to be bounded.
+- **Bends and ends.** A convex curve read at equal steps gives weights with no bend below 0, and the first shadow counts half,
+  which is what makes the sum the area.
+- **Not negative in the limit.** The constructive reals keep it when the steps shrink; a bare notion of not negative doesn't promise it.
+- **Out to infinity.** Rung 12 is used for a curve that never quite reaches 0. The end term then stays, with |S N|² growing as the
+  steps shrink, so the curve's slope has to die out as well as its height.
 
 ## Assumptions
 
@@ -70,7 +76,9 @@ bend down (144 − j²) keep the identity and break the bound, so the bend is ne
 ## Known vs new
 
 - **Known:** all of it. The squared length is the Fejér kernel (Fejér 1900), the sum's sign for convex coefficients is
-  classical, and the bound for curves is Pólya's (1918, 1949). The method is summation by parts twice.
+  classical, and the bound for curves is Pólya's (1918, 1949). The method is summation by parts twice. Sources:
+  Pólya, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2 (1918), and *Remarks on characteristic functions*, Proc.
+  Berkeley Symp. (1949).
 - **Reframed:** the statement with an arrow in place of an angle, and one account in place of two summations, so it holds over
   any commutative ring with a notion of not negative, without choice.
 

@@ -1,4 +1,4 @@
-"""Exact checks (sympy) of every statement in lean/Lean_0_2_3__RungShape.lean."""
+"""Exact checks (sympy) of every statement in lean-library/FusedAlgebra/Topics/Lean_0_2_3__RungShape.lean."""
 import sympy as sp
 a, b, c, h, k, t, s, x, y, z, d = sp.symbols('a b c h k t s x y z d')
 M = lambda p, q: p + q + p*q
