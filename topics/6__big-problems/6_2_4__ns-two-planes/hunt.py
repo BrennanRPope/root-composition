@@ -1,6 +1,6 @@
 """DRAFT. Blow-up hunt: evolve a candidate flow and watch for a blow-up.
 Pseudo-spectral, 2/3 dealiasing, RK4 with an integrating factor for viscosity, 2*pi periodic box.
-The push-back dial theta (Brennan's gravity idea): the pressure removes theta of the squeezing part of advection,
+The push-back dial theta (an idea from gravity): the pressure removes theta of the squeezing part of advection,
   du/dt = -P_theta[(u.grad)u] + nu Lap u,   P_theta = I - theta k k^T/|k|^2
 theta = 1 is Navier-Stokes (Euler at nu = 0); theta = 0 is pressureless dust (Burgers; Zel'dovich's model of
 gravitational collapse in cosmology), which folds in finite time.

@@ -5,8 +5,7 @@
 # Exact arithmetic (fractions) wherever the inputs allow; standard library only.
 #
 # Every entry is an independent function (no shared state, no order) and the entries run in parallel, each in its
-# own process. Time limits (Brennan, Nov 30: "We need a time limit for each to run in"; "they should run in
-# parallel"): an entry that runs past PER_ENTRY_SECONDS, or a suite past SUITE_SECONDS wall clock, fails.
+# own process. Time limits (decided Nov 30, 2026): an entry that runs past PER_ENTRY_SECONDS, or a suite past SUITE_SECONDS wall clock, fails.
 PER_ENTRY_SECONDS = 1.0
 SUITE_SECONDS = 10.0
 

@@ -9,7 +9,7 @@
 # The law: a o_k b = a + b + k*a*b; element a on dial k is y = m x + b with slope m = 1 + k*a. Off the wall the slopes
 # multiply, so the log's write L_i(t+1) = L_{i-1}(t) o undo(L_i(t-1)) o L_{i+1}(t) is, on slopes,
 # m_i(t+1) = m_{i-1}(t) * m_i(t-1)^-1 * m_{i+1}(t).
-#   H5 to H7, the edges of the no-signalling rule (Brennan's ask): can anyone read the probability cloud's shape, or
+#   H5 to H7, the edges of the no-signalling rule: can anyone read the probability cloud's shape, or
 #      the way it leans, before it settles? H5 any local operation, H6 weak values (the future's lean seen in
 #      hindsight), H7 how far ahead a local reader of the law's log can see.
 # H1 and H2 are floating point (Monte Carlo and 4x4 matrices); H3 is a convex optimisation; H4 is exact (ranks over

@@ -178,8 +178,8 @@ for m, n in product(range(1, 5), range(1, 5)):
     ok &= (poly == gauss(m, n))
 check("q per swapped pair: q^inversions summed over arrangements = Gaussian binomial", ok)
 
-# 12. Brennan's picture for s and p (Dec 18, 2026): "Something like a similar condition in a where and a having clause
-#     in sql". One definition, the height-s lift x -> x^(2^s) of +, used at two grains: along one axis it combines a
+# 12. The picture for s and p (Dec 18, 2026): a similar condition in a WHERE and in a HAVING clause of SQL.
+#     One definition, the height-s lift x -> x^(2^s) of +, used at two grains: along one axis it combines a
 #     row's segments (s, like WHERE, before grouping); across the axes it aggregates the coordinates of a group (p = 2^s,
 #     like HAVING, after grouping). Compared through the carried state (sum of p-th powers), so no root is taken.
 def two_grain_state(s_row, s_group, axes):
@@ -210,8 +210,8 @@ check("same height at both grains: the two-level aggregate is one flat aggregate
 check("different heights (s = 0 along, p = 2 across): no single height does it, both numbers needed (rank 2)", ok_diff,
       "e.g. sqrt((1 + 2)^2 + 3^2) != sqrt(1^2 + 2^2 + 3^2)")
 
-# 14-18. Decomposition (Brennan, Dec 18, 2026: "I started down that road but with a structural log, not a perfect log,
-#        where the structure stays with you, but then it's very limited how you can decompose"). Three records of a
+# 14-18. Decomposition (Dec 18, 2026): with a structural log, not a perfect log, the structure stays, but how far a
+#        value can be decomposed is very limited. Three records of a
 #        composed value: the value alone, the tree it was built by, and the bag of its parts.
 def chain(k, xs):
     acc = 0
@@ -261,8 +261,8 @@ sub, rest = [bag[0], bag[2]], [bag[1], bag[3]]
 check("two dials: the state of the bag is the state of the part times the state of the rest",
       state(k, d, bag) == mul(k, d, state(k, d, sub), state(k, d, rest)))
 
-# 19-24. The record's grain follows the dials (Brennan, Dec 18, 2026: "Remember that at certain dial values, order and
-#        grouping are choices"). The operation a o b = a + b + k ab on numbers built by doubling (Cayley-Dickson):
+# 19-24. The record's grain follows the dials (Dec 18, 2026): at certain dial values, order and
+#        grouping are choices. The operation a o b = a + b + k ab on numbers built by doubling (Cayley-Dickson):
 #        fractions and complex pairs commute and group (bag), quaternions group but do not commute (list), octonions
 #        do not group (tree).
 def cd_mul(x, y):

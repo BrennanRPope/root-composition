@@ -1,5 +1,5 @@
 """Lee-Yang, Dec 10: the three regions, set by where the complex corner w = e^{2 pi i/p} sits, and the first step of the
-middle region's proof. Brennan: the regions count "because you were just able to describe them to me."
+middle region's proof. The regions count because each can be named and described.
 
 Regions (past the first half-turn s >= pi, which is proved for every p):
   near the negative real line: the corner leans past 3/8 of a turn (p <= 8/3; for p <= 2 there is no corner above the

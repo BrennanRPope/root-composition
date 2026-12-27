@@ -14,7 +14,7 @@ Checks: `checks.py` → `checks_output.txt`, **29 of 29 pass** (numpy, scipy; 28
 `figures/`. Lean: `lean/FaceDial.lean` (4 theorems, written for the Mathlib project `mathlib-map/`; compiles in the Mathlib CI, imported in 9c08a9d, no sorry).
 Section 6: `depth_checks.py` → `depth_checks_output.txt`, **20 of 20 pass** (7 s); `depth_figures.py` → `figures/fig10`
 … `fig14`; `lean/DepthDerived.lean` (5 theorems; compiles in the Mathlib CI, imported in 1a9260a, no sorry).
-Section 7 (topological shapes, the next step: common topological shapes as well):
+Section 7 (topological shapes, the next step):
 `topo_checks.py` → **9 of 9 pass**; `topo_figures.py` → `figures/fig15` … `fig19`; `lean/TopologyShapes.lean` (7 theorems;
 compiles in the Mathlib CI with no proof changed, imported in the Mathlib map, no sorry).
 Section 8 (the 120-cell: is there anything interesting there?): `cell120.py` → **9 of 9 pass**;

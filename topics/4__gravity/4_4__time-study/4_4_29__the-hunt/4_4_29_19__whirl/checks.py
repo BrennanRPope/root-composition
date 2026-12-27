@@ -1,5 +1,5 @@
 """4.4.29.19 The skipping-rope whirl: can a rope carry spin without anything spinning, keep its charge while the spin
-changes, and give a half spin? One-time run (Brennan, Dec 1, 2026: numerical checks are one-time runs, not CI).
+changes, and give a half spin? One-time run (decided Dec 1, 2026: numerical checks are one-time runs, not CI).
 
 Rule-it-out tests, written before the runs:
   W1  if the charge were the rope's twist, a whirl would change it (twist trades with writhe): charge must be the

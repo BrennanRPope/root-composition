@@ -1,13 +1,12 @@
 # Framework checks: the Python checks that test the framework itself (the cube, the rungs, the dials
 # and the circle operation), not a research result built on it. CI runs only these on every push, with
-# the Lean builds (Brennan, Nov 29: "I only want the tests that behave as unit tests for the
-# framework we rely on to run on each CI build"; the split was drafted for him and he said
-# "Yes"). Every other quick check is a research check: research-checks.yml runs them, started by hand
+# the Lean builds (decided Nov 29, 2026: each push runs only the tests that act as unit tests for the
+# framework the rest relies on). Every other quick check is a research check: research-checks.yml runs them, started by hand
 # from the Actions tab, and slow-checks.yml runs the slow ones (tools/checks_slow.txt).
 # Each line: a path, then what it tests.
 #
 # End-to-end: known math put through the operation (fits at their k, misses recorded with their repairs)
-topics/0__trunk/0_5__known-math-gallery/checks_end_to_end.py        known math through the operation, end to end (Brennan, Nov 30: "the best ideas for integration tests, or end to end tests")
+topics/0__trunk/0_5__known-math-gallery/checks_end_to_end.py        known math through the operation, end to end
 # The operation in the letters of y = m·x + b, and its polar view
 topics/0__trunk/0_7__slope-intercept/checks.py                 the operation as y = mx + b: slope 1 + k·a, intercept a, the dial line, the polar view
 # The cube
@@ -34,8 +33,8 @@ topics/2__shapes/2_2_9__shape-set-operations/checks.py                  set oper
 topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py                 cube to simplex to sphere on the operation's dial (0.5 s)
 topics/2__shapes/2_2_11__shape-space/checks.py                         the shape space (n, k, p) (0.2 s)
 topics/0__trunk/0_4_3__semiring-audit/checks.py                        where the proofs already use semirings
-# Light unit tests from research pages. Brennan, Nov 29, on the fluid page's checks: add them to CI unless
-# they are heavy, light unit tests only. Each runs in a few seconds and fails by assert. Left out: the same
+# Light unit tests from research pages. The rule since Nov 29, 2026: a research page's checks join CI only
+# when they are light unit tests. Each runs in a few seconds and fails by assert. Left out: the same
 # page's check_colehopf_1d.py (23 s, a sweep plus a Monte Carlo ensemble) and check_quantum_turbulence.py
 # (about 4 minutes, a simulation that reports measurements).
 topics/5__fields/5_3_1__fluid-substrate/check_horizon.py                  sonic horizon at -1/k and the Hawking rate

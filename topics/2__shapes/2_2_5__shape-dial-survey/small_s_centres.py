@@ -1,4 +1,4 @@
-"""Lee-Yang, Dec 10: looking for a centre that works at small s (Brennan: "Keep going").
+"""Lee-Yang, Dec 10: looking for a centre that works at small s.
 
 The slope transform F_g(s) = int_0^1 g(x) e^{isx} dx, g = a p x^(p-1) (1 - x^p)^(a-1), has no zeros on or below the
 real line exactly when the Lee-Yang rule holds (the Hermite-Biehler form, section "N3"). A "centre" is a zero-free
@@ -7,7 +7,7 @@ function C with |F/C - 1| < 1 on the real line; Phragmen-Lindelof then keeps F z
 C1  first half-turn, PROVED by hand: for 0 < s <= pi, Im F_g(s) = E[sin(sX)] > 0 with X = U^(1/p) in (0,1), since
     0 < sX < pi. So F_g has no zero before the first half-turn, for every p and a. (Checked numerically here only as a
     sanity check.)
-C2  the two-end centre (Brennan's dot test, D = B0/B1 from ends_split.py), largest |D| for pi <= s <= 12. The split
+C2  the two-end centre (the dot test, D = B0/B1 from ends_split.py), largest |D| for pi <= s <= 12. The split
     is exact only for p < 4; past p = 4 the straight paths cross branch cuts, so the p = 4.5 number is not a real test.
 C3  the Gamma centre m(s) = Gamma(a)Gamma(1+is)/Gamma(1+a+is) (the p = infinity shape), in the rescaled form
     Phi(s) = (1/a) e^{-isp} F_g(sp); largest |Phi/m - 1| for 0 < s <= 12.

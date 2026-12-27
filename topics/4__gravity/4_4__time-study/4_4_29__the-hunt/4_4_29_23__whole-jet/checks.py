@@ -1,8 +1,7 @@
 """4.4.29.23 The whole jet on the gravity clock. One-time run (not CI).
-Brennan, Dec 1, 2026, 22:35: "not just titration, but again, like the whole jet. I wanna look at the whole enchilada."
-22:38: "how would ... the idea of strings map onto this concept we've already found? ... if you look at the vector space of a
-string being plucked how does that map onto the phenomenon? Does it fit? Well, already at the lower levels?"
-22:40: chain it: if a correction survives, compare it with strong-field data (binary pulsars, then gravitational waves).
+Goal (Dec 1, 2026): look at the whole jet, not titration alone. A second question: how does the idea of strings, the vector
+space of a plucked string, map onto what was already found, and does it fit already at the lower levels?
+Then chain it: if a correction survives, compare it with strong-field data (binary pulsars, then gravitational waves).
 
 Rule-it-out tests, written before the runs:
   J1  (a) a rung above multiplication (power, tetration) as the rule that composes two clock slowdowns: fails if the result

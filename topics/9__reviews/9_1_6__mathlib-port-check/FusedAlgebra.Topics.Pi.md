@@ -28,6 +28,6 @@ Generalisations:
 - The Gregory lemmas: ℚ → any (linearly ordered) field.
 - None of these adds a hypothesis that ℚ fails.
 
-Proof-route changes: the `G` ring-law lemmas (`gma_*`, `gpow_lift`, `norm_mul`, `norm_conj`, `mul_assoc'`, `div_le_div_of`, `neg_one_pow_*`) are replaced by library or mathlib lemmas. These were bookkeeping. Your Gregory nesting proofs are kept, in a shorter form.
+Proof-route changes: the `G` ring-law lemmas (`gma_*`, `gpow_lift`, `norm_mul`, `norm_conj`, `mul_assoc'`, `div_le_div_of`, `neg_one_pow_*`) are replaced by library or mathlib lemmas. These were bookkeeping. The library's Gregory nesting proofs are kept, in a shorter form.
 
 New port theorems with no original: 2 (`greg_succ`, `hasSum_gregTerm`).

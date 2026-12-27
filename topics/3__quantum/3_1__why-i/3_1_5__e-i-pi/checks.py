@@ -1,7 +1,7 @@
 """e, i and pi from the dial, and i across physics.  Checks for topics/3__quantum/3_1__why-i/3_1_5__e-i-pi (Nov 25, 2026).
 
 Dial-k weighted circle operation: a o_k b = a + b + k*a*b, lift 1 + k*x, flat coordinate log(1 + k*x)/k.
-Run: python3 checks.py   (numpy only; no scipy/sympy in this session)
+Run: python3 checks.py   (numpy only; no scipy/sympy when it was written)
 """
 import numpy as np
 rng = np.random.default_rng(20261125)

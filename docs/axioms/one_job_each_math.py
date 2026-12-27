@@ -1,7 +1,7 @@
 """Math axioms and named pieces, one job each: what holds up each math core result.
 Left: the pieces (axioms in blue, witnesses and theorem inputs in green, cited facts and libraries in orange,
 physics pieces in grey). Right: the math core results (headings 2.1 to 2.5 of AXIOMS.md).
-Lines: the proof or reading uses the piece. Since Dec 17, 2026 (Brennan: "Split it") the physics pieces hold up the
+Lines: the proof or reading uses the piece. Since the split of Dec 17, 2026, the physics pieces hold up the
 separate reading "Number systems in physics" (C144), which leans on 2.3, not 2.3 itself."""
 import matplotlib
 matplotlib.use("Agg")

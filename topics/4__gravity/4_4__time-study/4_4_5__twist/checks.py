@@ -1,4 +1,4 @@
-"""DRAFT twist checks. Units c = 1, linear order. Question (Brennan: "Test it"): given only the winding-rate pattern
+"""DRAFT twist checks. Units c = 1, linear order. Question: given only the winding-rate pattern
 (the four-leaf, E) and the wave's direction, does the chain itself force the tilt's twist B = i*E, without Einstein's
 field equations?  Inputs allowed: E, the direction n = z, the chain's speed limit (c, from ../4_4_4__tilt S1-S3), and that
 curvature comes from composing steps along paths (associative chain -> Bianchi identity)."""

@@ -1,4 +1,4 @@
-"""Carnot cascade seen as a jet (Brennan, Nov 27: wherever velocity addition appears, consider the jet).
+"""Carnot cascade seen as a jet (the jet rule, Nov 27: wherever velocity addition appears, consider the jet).
 Run: python3 jet_checks.py   (exact fractions where possible, mpmath for tanh)"""
 import json, random
 from fractions import Fraction as Fr

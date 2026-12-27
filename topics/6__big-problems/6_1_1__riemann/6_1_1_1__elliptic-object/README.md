@@ -274,7 +274,7 @@ library on Nov 26 as
 | `probe.py` → `probe.json` | probe-spin coherence |
 | `figures.py` → `figures/` | 9 pictures |
 | `checks.py` → `checks_output.txt` | 31 checks |
-| `lean/Lean_6_1_1_1__EllipticObject.lean` | 11 statements, uncompiled |
+| `lean/Lean_6_1_1_1__EllipticObject.lean` | 11 statements; the library's RiemannElliptic.lean is the compiled version |
 
 Run order: zeros, li, li_split, dial, toy_dense, probe, figures, checks.
 

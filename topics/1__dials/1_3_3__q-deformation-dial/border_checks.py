@@ -1,8 +1,7 @@
 """The border of the two-base product: the jet q-MZV as value plus q-derivative.  (DRAFT checks)
 Run: python3 border_checks.py   (sympy exact where possible, numpy/mpmath for limits q -> 1)
 
-Asked by Brennan, Nov 27 05:31Z: "Yes" to "Should I test the border case next, where the jet holds a q-MZV and its
-q-derivative?"
+Question (Nov 27, 2026): what happens in the border case, where the jet holds a q-MZV and its q-derivative?
 """
 import json, itertools, numpy as np, mpmath as mp, sympy as sp
 from fractions import Fraction as Fr

@@ -1,5 +1,5 @@
 """Part R of the new-force DRAFT (Nov 29 2026): the hidden sphere again, with the new pieces.
-Brennan: "Try again with the new pieces." The new pieces are the one equation 1 + kA = exp(-kEt/hbar) with its -1/k centre
+The new pieces are the one equation 1 + kA = exp(-kEt/hbar) with its -1/k centre
 (time-study/one-equation), the plug-ins page, gravity's weakness from the strong coupling's chain (time-study/g-weakness),
 and the forces-as-curvature rounds 17-40 (the law grows round spheres; S^3 with one unit of Hopf flux; SO(10) on the 10-sphere;
 the strength rule alpha = 2(m+1) G / R^2; a middle stage).

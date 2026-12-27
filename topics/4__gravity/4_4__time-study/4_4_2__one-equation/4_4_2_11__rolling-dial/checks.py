@@ -60,7 +60,7 @@ check("R6 rolling does NOT untie curvature: the dial's energy fell only 11 to 26
       "energy now / at z=10: " + ", ".join(f"{p['Vratio']:.2f}" for p in (lo, b, hi)) +
       "; tie today gives Omega_k = " + ", ".join(f"{-p['OmV']:.2f}" for p in (lo, b, hi)))
 
-# ---------- Part 2: the dial set by the size of the universe (Brennan) ----------
+# ---------- Part 2: the dial set by the size of the universe ----------
 import sympy as sp
 G, L = sp.symbols("G L", positive=True)
 rho_tie = (3 / L**2) / (8 * sp.pi * G)               # the law's tie Lambda = 3q with q = 1/L^2, as an energy density

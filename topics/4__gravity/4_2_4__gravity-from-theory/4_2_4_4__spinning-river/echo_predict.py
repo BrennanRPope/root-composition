@@ -1,8 +1,8 @@
 """DRAFT, round 29 (Nov 27, 2026): the radar echo delay past the Sun, PREDICTED piece by piece before comparing.
 
-Brennan asked for the Shapiro delay (the extra time a radar echo takes when its path grazes the Sun) split into the
-river's time part, push and twist, and, before looking at Cassini's measurement, for the dial settings to be fixed from
-earlier results and the prediction written down with a timestamp. This script makes the prediction and writes
+The task: split the Shapiro delay (the extra time a radar echo takes when its path grazes the Sun) into the river's
+time part, push and twist, and, before looking at Cassini's measurement, fix the dial settings from earlier results
+and write the prediction down with a timestamp. This script makes the prediction and writes
 echo_prediction.json. It contains no measured delay, no measured gamma and no Cassini number; echo_compare.py does the
 comparison afterwards.
 

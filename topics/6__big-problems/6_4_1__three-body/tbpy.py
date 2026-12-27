@@ -136,7 +136,7 @@ def canon(w):
 
 def load_landscape():
     """Open landscape.npz, remaking it first if it is missing. The file (about 17 MB) isn't kept in the repo
-    (Brennan, Dec 15, 2026: "let's just store the way to regenerate the 3 body data"); run_landscape.py
+    (decided Dec 15, 2026: the repo stores the way to regenerate it); run_landscape.py
     rebuilds it from tb.c in about 6½ minutes on 8 cores, longer on fewer."""
     path = os.path.join(HERE, "landscape.npz")
     if not os.path.exists(path):

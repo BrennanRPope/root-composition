@@ -1,5 +1,5 @@
-"""4.4.29.20 Does space curve from the axioms alone? One-time run (Brennan, Dec 1, 2026: numerical checks are one-time
-runs, not CI). Brennan, 21:05: "I really need to know if the curvature falls out of the law or not."
+"""4.4.29.20 Does space curve from the axioms alone? One-time run (decided Dec 1, 2026: numerical checks are one-time
+runs, not CI). The question matters: does the curvature follow from the operation or not?
 
 Rule-it-out tests, written before the runs:
   S1  anything the net does by moving its points (slack drawn in, springs, twists) is a displacement u, and the

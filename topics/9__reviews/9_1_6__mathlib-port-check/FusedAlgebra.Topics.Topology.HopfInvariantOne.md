@@ -15,8 +15,8 @@ Medium-confidence items (no finding; content checked, only the lemma mapping is 
 - `two_adic_split` (`Nat.exists_eq_two_pow_mul_odd`) and `two_pow_dvd_of_mul_odd` (`Int.isCoprime_two_left` + `IsCoprime.dvd_of_dvd_mul_right`): mathlib names believed correct.
 
 Proof-route changes:
-- Part 1 no longer uses your `OneMod` lemmas (`oneMod_oddPow`, `oneMod_sq`, `three_pow_two_pow`). Neither general lemma is restated, even for base 3 only. `level_three_pow` and `only_one_two_four` now come from mathlib's lifting-the-exponent lemma `Nat.two_pow_sub_pow` plus `multiplicity`.
+- Part 1 no longer uses the library's `OneMod` lemmas (`oneMod_oddPow`, `oneMod_sq`, `three_pow_two_pow`). Neither general lemma is restated, even for base 3 only. `level_three_pow` and `only_one_two_four` now come from mathlib's lifting-the-exponent lemma `Nat.two_pow_sub_pow` plus `multiplicity`.
 - `two_pow_dvd_of_mul_odd`: the hand induction is replaced by mathlib coprimality.
-- Parts 2 and 3 (`commute_equation`, `hopf_invariant_one`, `mpow_formula`, `psi_compose`, `cp2_case`) keep your proofs (`linear_combination` in place of `grind`).
+- Parts 2 and 3 (`commute_equation`, `hopf_invariant_one`, `mpow_formula`, `psi_compose`, `cp2_case`) keep the library's proofs (`linear_combination` in place of `grind`).
 
 New port theorems with no original: 13 (`multiplicity_two_three_pow_sub_one_of_odd`/`_of_even`, ten `Trunc` simp lemmas, `Trunc.multAdd_eq`).
