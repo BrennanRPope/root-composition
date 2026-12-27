@@ -119,15 +119,15 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C151 | theorem | 2 | ready | reframing | Past a score of 2, the value at an entangled pair's far end changes with the setting chosen at the near end in an … | C150 |
 | C152 | theorem | 2 | ready | reframing | If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint … | – |
 | C153 | theorem | 2 | ready | reframing | If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a … | – |
-| C154 | theorem | 2 | ready | reframing | Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends … | – |
+| C154 | theorem | 2 | ready | reframing | Relativity's past and quantum theory's tie can be read off one list, of which paths met: if the pasts of two ends lie … | – |
 | C155 | theorem | 2 | ready | reframing, bound | If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end … | – |
 | C156 | theorem | 2 | ready | unsure | A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still … | – |
-| C157 | theorem | 2 | ready | unsure | A log grown birth by birth on strands, with one record for all strands together and every birth acting on its own … | C120 |
+| C157 | theorem | 2 | ready | unsure | A log grown birth by birth on paths, with one record for all paths together and every birth acting on its own paths … | C120 |
 | C158 | theorem | 2 | ready | unsure | If only the record counts, the odds are the squares: when each run writes one answer at each reading and logs that … | C120 |
 | C159 | theorem | 2 | ready | unsure | In a log grown birth by birth on one record, with no tie, odds or coin put in, if only the record counts then every … | C157, C158 |
-| C160 | theorem | 2 | ready | unsure | Why only the record counts: if runs are counted, idle strands change no share, the next step's odds read only the … | C158 |
+| C160 | theorem | 2 | ready | unsure | Why only the record counts: if runs are counted, idle paths change no share, the next step's odds read only the … | C158 |
 | C161 | theorem | 2 | ready | unsure | The tick already mixes arrows: read a cell's value now and before as one arrow, and each tick of two neighbouring … | C121, C160 |
-| C162 | theorem | 2 | ready | unsure | One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the … | C161, C120 |
+| C162 | theorem | 2 | ready | unsure | One tick for two paths: if a birth that two paths share is one tick of their record by both pulls at once, the pair … | C161, C120 |
 | C163 | theorem | 2 | ready | unsure | Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the … | C161 |
 | C164 | theorem | 2 | ready | unsure | Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed … | C163 |
 | C165 | theorem | 2 | ready | unsure | A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a … | C152 |
@@ -364,10 +364,10 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C120 [theorem, reframing, bound] Two cells combine as a product (old axiom 7) if records are values in one set (7a) with …   (also uses C105, C111, C119)
-            C157 [theorem, unsure] A log grown birth by birth on strands, with one record for all strands together and …
+            C157 [theorem, unsure] A log grown birth by birth on paths, with one record for all paths together and every …
                 C159 [theorem, unsure] In a log grown birth by birth on one record, with no tie, odds or coin put in, if only …   (also uses C158)
             C158 [theorem, unsure] If only the record counts, the odds are the squares: when each run writes one answer at …
-                C160 [theorem, unsure] Why only the record counts: if runs are counted, idle strands change no share, the next …
+                C160 [theorem, unsure] Why only the record counts: if runs are counted, idle paths change no share, the next …
         C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, …   (also uses C109)
     C03 [theorem, known] At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), …
         C48 [checked result, reframing] Stam's graphics fluid is Navier–Stokes with the grain as a viscosity: on Burgers every …   (also uses C04)
@@ -430,7 +430,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
                 C139 [theorem, unsure, bound] With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero …   (also uses C136)
                 C161 [theorem, unsure] The tick already mixes arrows: read a cell's value now and before as one arrow, and each …   (also uses C160)
-                    C162 [theorem, unsure] One tick for two strands: if a birth that two strands share is one tick of their record …   (also uses C120)
+                    C162 [theorem, unsure] One tick for two paths: if a birth that two paths share is one tick of their record by …   (also uses C120)
                     C163 [theorem, unsure] Hands on a line of any length: compare each cell with one neighbour, and every tick of …
                         C164 [theorem, unsure] Two mirrors: in any number of directions of space, the tick that syncs clocks is one …
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
@@ -485,7 +485,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C151** Past a score of 2, the value at an entangled pair's far end changes with the setting chosen at the near end in an exactly counted, never … ([3.3.3.4.4-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_4__outside-the-future/README.md))
 - **C152** If nobody can tell which of two far-apart steps was written first, one a rule applied here to each branch of a joint table of whole-number … ([3.3.3.4.5-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md))
 - **C153** If nobody can tell in which order far-apart events were written, only the table of whole-number arrows counts and a zero arrow never … ([3.3.3.4.8-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_8__split-far-away-squares-here/README.md))
-- **C154** Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md))
+- **C154** Relativity's past and quantum theory's tie can be read off one list, of which paths met: if the pasts of two ends lie in groups of paths … ([3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-path/README.md))
 - **C155** If one end of a tie is read the quantum way, by mirrors on whole-number arrows with odds as squares, and the far end is anything at all, … ([3.3.3.4.11-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_11__past-the-cap/README.md))
 - **C156** A log grown birth by birth, where which events exist is an outcome, can carry a tied pair past Bell's 2 and still never show its birth … ([3.3.3.4.12-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_12__a-tie-in-a-growing-log/README.md))
 - **C165** A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a pull that keeps its … ([3.3.3.4.21-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md))
@@ -1267,11 +1267,11 @@ If nobody can tell in which order far-apart events were written, only the table 
 
 ### C154 · theorem · reframing
 
-Relativity's past and quantum theory's tie can be read off one list, of which strands met: if the pasts of two ends lie in groups of strands that started untied, their table is a product, whatever else meets, provided meetings keep squares; and one meeting can make any two-by-two whole-number tie.
+Relativity's past and quantum theory's tie can be read off one list, of which paths met: if the pasts of two ends lie in groups of paths that started untied, their table is a product, whatever else meets, provided meetings keep squares; and one meeting can make any two-by-two whole-number tie.
 
-- **Page:** [3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/README.md) No tie without a shared strand: two ends whose pasts, read off the list of meetings, start untied have a product table, and one meeting can make any two-by-two tie (Lean) (write-up ready)
-- **Lean:** `SharedStrand.no_tie_without_a_shared_strand`, `SharedStrand.pasts_first`, `SharedStrand.meeting_elsewhere`, `SharedStrand.every_tie_from_one_meeting`
-- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-strand/checks.py) (by hand)
+- **Page:** [3.3.3.4.10-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-path/README.md) No tie without a shared path: two ends whose pasts, read off the list of meetings, start untied have a product table, and one meeting can make any two-by-two tie (Lean) (write-up ready)
+- **Lean:** `SharedTimePath.no_tie_without_a_shared_time_path`, `SharedTimePath.pasts_first`, `SharedTimePath.meeting_elsewhere`, `SharedTimePath.every_tie_from_one_meeting`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-path/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_10__shared-path/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (it unifies: the past and the tie, handed in apart until now, come from one list of meetings). *Hinges on:* Rises if the fixed log with counted starts can be built from the same list.
 - **Sources and notes:** Standard for quantum circuits; Henson, Lal and Pusey 2014; Reichenbach 1956 (common cause). Ours: one induction over the list, whole numbers only, in core Lean, choice-free. Put in by hand: the list, that meetings keep squares, an untied start, odds as squares.
 
@@ -1297,10 +1297,10 @@ A log grown birth by birth, where which events exist is an outcome, can carry a 
 
 ### C157 · theorem · unsure
 
-A log grown birth by birth on strands, with one record for all strands together and every birth acting on its own strands only, leaves the same events and the same record in every legal order, for any number of ties; and ties need no rule for reading across: from strands at rest, one meeting gives one that no answers fixed beforehand can copy.
+A log grown birth by birth on paths, with one record for all paths together and every birth acting on its own paths only, leaves the same events and the same record in every legal order, for any number of ties; and ties need no rule for reading across: from paths at rest, one meeting gives one that no answers fixed beforehand can copy.
 
-- **Page:** [3.3.3.4.13-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md) One record, and nothing reaches across: a growing log whose births act only on their own strands leaves the same events and the same record in every order, any number of ties, and ties appear from strands at rest (Lean) (write-up ready)
-- **Lean:** `OneRecord.same_record_in_every_order`, `OneRecord.both_read`, `OneRecord.a_tie_nobody_put_in`, `SharedStrand.acts_swap`
+- **Page:** [3.3.3.4.13-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md) One record, and nothing reaches across: a growing log whose births act only on their own paths leaves the same events and the same record in every order, any number of ties, and ties appear from paths at rest (Lean) (write-up ready)
+- **Lean:** `OneRecord.same_record_in_every_order`, `OneRecord.both_read`, `OneRecord.a_tie_nobody_put_in`, `SharedTimePath.Act.on_comm`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (it unifies: the growing log of the gravity side and any number of quantum ties, with nothing reading across). *Hinges on:* Rises to 3 if the odds follow from the same record with nothing else put in.
 - **Uses:** C120
@@ -1313,7 +1313,7 @@ If only the record counts, the odds are the squares: when each run writes one an
 - **Page:** [3.3.3.4.14-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md) If only the record counts, the odds are the squares: for every log on one record, if logs that leave the same record come equally often, each comes as often as the sum of its squared arrows over its scale (Lean) (write-up ready)
 - **Lean:** `OnlyTheRecordCounts.odds_are_squares`, `OnlyTheRecordCounts.one_price`, `OnlyTheRecordCounts.zero_never_happens`, `OnlyTheRecordCounts.answers_by_squares`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
+- **Importance 2 (unifies):** Base 2 (it unifies: the squares, the even coin, dead zero arrows and the hidden reading order from one input). *Hinges on:* Rises to 3 if the reading that a path's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C120
 - **Sources and notes:** Everett 1957 and Gleason 1957 (odds that depend on arrows alone); Zurek 2003 (fine-graining into equal arrows). Ours: one finite proof for every log, over any commutative ring, with the zero arrow derived. The input that only the record counts is drawn from smaller parts on 3.3.3.4.16 (C160). That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
@@ -1330,14 +1330,14 @@ In a log grown birth by birth on one record, with no tie, odds or coin put in, i
 
 ### C160 · theorem · unsure
 
-Why only the record counts: if runs are counted, idle strands change no share, the next step's odds read only the record, and two runs of steps that do the same to every record have the same share, then any two logs that leave the same record come equally often; so the squares, the fair coin and the hidden order all follow.
+Why only the record counts: if runs are counted, idle paths change no share, the next step's odds read only the record, and two runs of steps that do the same to every record have the same share, then any two logs that leave the same record come equally often; so the squares, the fair coin and the hidden order all follow.
 
-- **Page:** [3.3.3.4.16-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/README.md) Why only the record counts: counting, idle strands, a next step that reads the record, and steps that are what they do give 'only the record counts', and so the squares (Lean) (write-up ready)
+- **Page:** [3.3.3.4.16-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/README.md) Why only the record counts: counting, idle paths, a next step that reads the record, and steps that are what they do give 'only the record counts', and so the squares (Lean) (write-up ready)
 - **Lean:** `WhyOnlyTheRecord.only_the_record_counts`, `WhyOnlyTheRecord.rest_reads_as_rest`, `WhyOnlyTheRecord.odds_from_local_rules`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_16__why-only-the-record-counts/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
+- **Importance 2 (unifies):** Base 2 (it unifies: the odds, the coin and the hidden order from locality read on records, grouping and counting). *Hinges on:* Rises to 3 if the reading that a path's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C158
-- **Sources and notes:** Operational equivalence of steps (Spekens 2005); Everett 1957 and Gleason 1957 for the squares. Ours: the look at the start, and a strand at rest found at rest as a theorem. The givens read axioms 1a and 3a and core result 2.14 on how often things happen; naming those readings is open. That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
+- **Sources and notes:** Operational equivalence of steps (Spekens 2005); Everett 1957 and Gleason 1957 for the squares. Ours: the look at the start, and a path at rest read at rest as a theorem. The givens read axioms 1a and 3a and core result 2.14 on how often things happen; naming those readings is open. That turns mix arrows and keep squares is found in the clock's tick on 3.3.3.4.17 (C161).
 
 ### C161 · theorem · unsure
 
@@ -1346,40 +1346,40 @@ The tick already mixes arrows: read a cell's value now and before as one arrow, 
 - **Page:** [3.3.3.4.17-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md) The tick already mixes arrows: a cell's value now and before is one arrow, a tick turns two neighbours' arrows into each other, the squares are what axiom 3c keeps, and the odds of crossing are the pull's strength (Lean) (write-up ready)
 - **Lean:** `TheTickMixesArrows.arrow_turns`, `TheTickMixesArrows.arrows_square_to_what_is_kept`, `TheTickMixesArrows.odds_of_crossing`, `TheTickMixesArrows.every_turn_is_a_tick`, `TheTickMixesArrows.floor_leaves_a_true_mix`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and the quantum turn that mixes answers are one step). *Hinges on:* Rises to 3 if the reading that a path's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C121, C160
-- **Sources and notes:** Leapfrog (Courant, Friedrichs and Lewy 1928), first-order form of a wave rule (Feshbach and Villars 1958) and quantum walks are known; the clock-sync tick as the log's mixing turn and the strength as odds are ours as a reading. That a strand's answers can be places is a reading not yet part of the theory. On a long line these arrows lean on cells further off.
+- **Sources and notes:** Leapfrog (Courant, Friedrichs and Lewy 1928), first-order form of a wave rule (Feshbach and Villars 1958) and quantum walks are known; the clock-sync tick as the log's mixing turn and the strength as odds are ours as a reading. That a path's answers can be places is a reading not yet part of the theory. On a long line these arrows lean on cells further off.
 
 ### C162 · theorem · unsure
 
-One tick for two strands: if a birth that two strands share is one tick of their record by both pulls at once, the pair ends up tied, with no rule for what one does to the other; no tie arises only if one isn't pulled or the strengths reach the floor's edge, which two or more directions of space rule out, and under the edge no answers fixed beforehand fit.
+One tick for two paths: if a birth that two paths share is one tick of their record by both pulls at once, the pair ends up tied, with no rule for what one does to the other; no tie arises only if one isn't pulled or the strengths reach the floor's edge, which two or more directions of space rule out, and under the edge no answers fixed beforehand fit.
 
-- **Page:** [3.3.3.4.18-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/README.md) One tick for two strands: a birth that two strands share, read as one tick of their record, ties them with no rule for what one does to the other; no tie only at the floor's edge, and no list of answers fits (Lean) (write-up ready)
+- **Page:** [3.3.3.4.18-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/README.md) One tick for two paths: a birth that two paths share, read as one tick of their record, ties them with no rule for what one does to the other; no tie only at the floor's edge, and no list of answers fits (Lean) (write-up ready)
 - **Lean:** `OneTickForTwo.shared_tick_turns`, `OneTickForTwo.tie_size`, `OneTickForTwo.no_tie_only_at_the_edges`, `OneTickForTwo.every_shared_tick_ties`, `OneTickForTwo.every_shared_tick_beats_every_list`, `OneTickForTwo.meeting_turns`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the meeting that ties, the turn of one strand and the clock-sync tick are one step). *Hinges on:* Rises to 3 if 'a birth is one tick of the record it touches' is drawn from the axioms or taken into them.
+- **Importance 2 (unifies):** Base 2 (it unifies: the meeting that ties, the turn of one path and the clock-sync tick are one step). *Hinges on:* Rises to 3 if 'a birth is one tick of the record it touches' is drawn from the axioms or taken into them.
 - **Uses:** C161, C120
 - **Sources and notes:** Hardy 1993 and Goldstein 1994 for ties that beat lists without counting; that one root over both energies acts on both is known. The clock-sync tick as the meeting that ties is ours as a reading. That a shared birth is one tick is a reading not yet part of the theory.
 
 ### C163 · theorem · unsure
 
-Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the cell's two parts into a mix with the cells beside it and no others; the tick is a turn in every cell, a step by one cell and the turn back, it keeps squares on a ring of any size, and a strand leaves its cell with odds equal to the pull's strength.
+Hands on a line of any length: compare each cell with one neighbour, and every tick of the clock-sync pull turns the cell's two parts into a mix with the cells beside it and no others; the tick is a turn in every cell, a step by one cell and the turn back, it keeps squares on a ring of any size, and a path leaves its cell with odds equal to the pull's strength.
 
-- **Page:** [3.3.3.4.19-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/README.md) Hands on a line of any length: the clock's tick is turn, step, turn back, with parts that reach one cell; a strand leaves its cell with odds equal to the strength (Lean) (write-up ready)
+- **Page:** [3.3.3.4.19-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/README.md) Hands on a line of any length: the clock's tick is turn, step, turn back, with parts that reach one cell; a path leaves its cell with odds equal to the strength (Lean) (write-up ready)
 - **Lean:** `HandsOnALine.line_tick_turns_parts`, `HandsOnALine.turn_step_turn_back`, `HandsOnALine.line_turns`, `HandsOnALine.odds_of_a_step`, `HandsOnALine.squares_are_energy_and_drift`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_19__hands-on-a-line/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
+- **Importance 2 (unifies):** Base 2 (it unifies: the wave tick that syncs clocks and a local quantum step are the same three moves, at any length). *Hinges on:* Rises to 3 if the reading that a path's answers can be places becomes part of the theory; the mixing itself now holds in any number of directions (C164).
 - **Uses:** C161
 - **Sources and notes:** Two-layer quantum walks and cellular automata are known (Aharonov, Davidovich and Zagury 1993; Meyer 1996); the exact split of the leapfrog tick at every strength, with parts from one neighbour, is ours (not searched). Places as answers is a reading not yet part of the theory.
 
 ### C164 · theorem · unsure
 
-Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed by the same mirror with a step to the next cell; it reaches one cell, keeps squares, and a strand leaves its cell along each direction with odds equal to that direction's strength and stays with the odds left over, the room that axiom 3c's floor leaves.
+Two mirrors: in any number of directions of space, the tick that syncs clocks is one mirror inside each cell followed by the same mirror with a step to the next cell; it reaches one cell, keeps squares, and a path leaves its cell along each direction with odds equal to that direction's strength and stays with the odds left over, the room that axiom 3c's floor leaves.
 
-- **Page:** [3.3.3.4.20-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md) Two mirrors: in any number of directions the clock's tick is two mirrors, one inside the cells and one with a step; a strand leaves along each direction with that direction's strength (Lean) (write-up ready)
+- **Page:** [3.3.3.4.20-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md) Two mirrors: in any number of directions the clock's tick is two mirrors, one inside the cells and one with a step; a path leaves along each direction with that direction's strength (Lean) (write-up ready)
 - **Lean:** `TwoMirrors.mirror_twice`, `TwoMirrors.two_mirrors_tick`, `TwoMirrors.mirror_reaches_one`, `TwoMirrors.mirror_turns`, `TwoMirrors.odds_of_a_direction`, `TwoMirrors.odds_of_staying`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and a local quantum step are one, in every direction of space). *Hinges on:* Rises to 3 if the reading that a strand's answers can be places becomes part of the theory.
+- **Importance 2 (unifies):** Base 2 (it unifies: the tick that syncs clocks and a local quantum step are one, in every direction of space). *Hinges on:* Rises to 3 if the reading that a path's answers can be places becomes part of the theory.
 - **Uses:** C163
 - **Sources and notes:** Clifford reflections, one part per set of directions (Becher and Joos 1982; Kogut and Susskind 1975) and walks made of two reflections (Szegedy 2004) are known; the exact two-mirror form of the leapfrog tick at every strength the floor allows is ours (searched briefly). Places as answers is a reading not yet part of the theory.
 

@@ -9,7 +9,7 @@
 
   A. `LineTicks`, `line_tick_turns_parts`: the parts `ahead` and `off` of 3.3.3.4.17, taken against one neighbour only, are turned by a tick into a mix with the next cell's.
   B. `turn_step_turn_back`: the tick as two turns with a step between them.
-  C. `stepped_turns`, `line_turns`: on a ring of any size it is a turn of the log's record. `odds_of_a_step`: a strand moves on with odds equal to the strength.
+  C. `stepped_turns`, `line_turns`: on a ring of any size it is a turn of the log's record. `odds_of_a_step`: a path moves on with odds equal to the strength.
   D. `squares_are_energy_and_drift`: what the squares add up to, and the other hand's.
 
   Known: quantum walks and quantum cellular automata built from two layers. See the page's Known vs new.
@@ -88,7 +88,7 @@ end Line
 section Ring
 variable {C : Type} [Entries C] [DecidableEq C]
 
-/-- A strand on a ring: a cell, and the arrow's two parts there. -/
+/-- A path on a ring: a cell, and the arrow's two parts there. -/
 abbrev OnRing (C : Type) [Entries C] [DecidableEq C] : World := ⟨C × Bool⟩
 
 /-- Entries carried from place to place: what stands at x afterwards stood at f x. -/
@@ -177,10 +177,10 @@ theorem line_table_is_the_tick (o : Row C) (k m : Int) (v : C × Bool → Int) (
     show -m * onArrows (spun fun _ => (k, m)) v (o.back j, false) + k * onArrows (spun fun _ => (k, m)) v (o.next (o.back j), true) = _
     rw [(onArrows_spun k m v (o.back j)).1, (onArrows_spun k m v _).2, o.home]; constructive_ring
 
-/-- A strand that stood at j, after one tick of the ring. -/
+/-- A thing that stood at j, after one tick of the ring. -/
 def stepped (o : Row C) (k m : Int) (some : 0 < m * m + k * k) (j : C) : Log (OnRing C) := .turn (.rest (j, false)) _ _ (line_turns o some)
 
-/-- **A strand leaves its cell with odds equal to the strength,** and is never found past the cells on either side.
+/-- **What follows a path leaves its cell with odds equal to the strength,** and is never found past the cells on either side.
 Formal: on a ring where the next cell is another one, (m² + k²) · share(found where it stood) = k², and every arrow away from j and its two neighbours is 0. -/
 theorem odds_of_a_step (s : LocalShares Moves.Fraction) (o : Row C) (k m : Int) (some : 0 < m * m + k * k) (j : C) (apart : o.next j ≠ j) :
     ((m * m + k * k : Int) : Moves.Fraction) * s.share ((stepped o k m some j).read ⟨Bool⟩ (fun p => decide (p.1 = j)) true) = ((k * k : Int) : Moves.Fraction) ∧

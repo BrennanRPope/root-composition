@@ -7,9 +7,9 @@
   "S4 the clock net's rule comes out": true,
   "S5 turned the other way the clocks push each other off": true,
   "S6 the average count moves by the sine too": true,
-  "S7 with more strands the average hand follows longer": true,
+  "S7 with more paths the average hand follows longer": true,
   "S8 a sharp count has no direction": true,
-  "S9 a faster full cell needs more strands": true
+  "S9 a faster full cell needs more paths": true
  },
  "S4 misses": {
   "1": [
@@ -58,7 +58,7 @@
    0.005
   ]
  },
- "S7 many strands": {
+ "S7 many paths": {
   "20": [
    0.6,
    1.737,

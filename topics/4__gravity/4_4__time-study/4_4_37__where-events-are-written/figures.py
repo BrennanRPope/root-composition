@@ -51,7 +51,7 @@ for t, (f, cum) in enumerate(hist):
     n = len(f)
     for i in range(n):
         c.dot(cx + (i - (n - 1) / 2) * dx, y0 - t * dy, 10, shade(min(1, max(0, f[i]))))
-c.text(30, 480, "Blue strands carry\nthe account: right,\nthen left, by turns,\nso it stays in place.", 14, INK)
+c.text(30, 480, "Blue paths carry\nthe account: right,\nthen left, by turns,\nso it stays in place.", 14, INK)
 save_small(c, "figures/we1_accounts.png")
 
 # ---- we2: even growth against waves, and the bends

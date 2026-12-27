@@ -6,9 +6,9 @@
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
   3.3.3.4.14 takes one input: logs that leave the same record have the same share. Here it is a theorem.
-  A. `Step`, `Log.andThen`: steps put on a log. Every log is some steps put on strands at rest.
-  B. `LocalShares`: counting, idle strands change nothing, the next step reads the record, and a step is what it does.
-  C. `rest_reads_as_rest`: a strand at rest is always found at rest.
+  A. `Step`, `Log.andThen`: steps put on a log. Every log is some steps put on paths at rest.
+  B. `LocalShares`: counting, idle paths change nothing, the next step reads the record, and a step is what it does.
+  C. `rest_reads_as_rest`: a path at rest is always read at rest.
   D. `only_the_record_counts`, `LocalShares.shares`: so the shares hang on the record alone, and all of 3.3.3.4.14 and 3.3.3.4.15 holds.
 
   Known: operational equivalence of steps is standard in the foundations of quantum theory. See the page's Known vs new.
@@ -73,7 +73,7 @@ def SameRecord (l l' : Log X) : Prop := (∀ x, l.record x = l'.record x) ∧ l.
 
 /-- **How the runs divide over the logs, from local rules.**
 `starts`: all runs start at rest. `splits`: each run through a reading writes one answer. `turns`: a turn sends every run on.
-`idle` (axiom 3a): strands that stand idle elsewhere change no share.
+`idle` (axiom 3a): paths left idle elsewhere change no share.
 `next_reads_the_record` (axiom 3a, read on records): if two logs have the same record, whatever is done next splits the shares of both in the same way. It doesn't compare the shares of the two.
 `a_step_is_what_it_does` (core result 2.14): two runs of steps that would leave every log with the same record, up to one scale, leave the same share. -/
 structure LocalShares (K : Type) [Lean.Grind.CommRing K] where
@@ -86,12 +86,12 @@ structure LocalShares (K : Type) [Lean.Grind.CommRing K] where
   a_step_is_what_it_does : ∀ {X : World} (l : Log X) (s r : List (Step X)) (m n : Int), 0 < m → 0 < n →
     (∀ k : Log X, (∀ x, m * (Log.andThen k s).record x = n * (Log.andThen k r).record x) ∧ m * m * (Log.andThen k s).scale = n * n * (Log.andThen k r).scale) → share (Log.andThen l s) = share (Log.andThen l r)
 
-/-! ## C. A strand at rest is found at rest -/
+/-! ## C. A path at rest is read at rest -/
 
-/-- The question "do the strands stand at z?" -/
+/-- The question "do the values on the paths stand at z?" -/
 def isAt (z : X.Ways) (x : X.Ways) : Bool := decide (x = z)
 
-/-- Look whether the strands stand at z, and find the answer b. -/
+/-- Look whether the values on the paths stand at z, and find the answer b. -/
 def find (z : X.Ways) (b : Bool) : Step X := .read ⟨Bool⟩ (isAt z) b
 
 theorem find_record (l : Log X) (z : X.Ways) (b : Bool) (x : X.Ways) : ((find z b).on l).record x = if isAt z x = b then l.record x else 0 := rfl
@@ -112,8 +112,8 @@ theorem wiped_out (o : LocalShares K) (l : Log X) (s : List (Step X)) (z : X.Way
   rw [two] at this; rw [this]; constructive_ring
 
 /-- **Rest is found at rest.**
-Plain words: suppose some runs looked at strands at rest and found them elsewhere. Their record would be empty. An empty record looks the same from every place, so from then on they would find every place equally often. They never find z, which wipes the record out. So they find no place at all, and there are no such runs.
-Formal: if no share but 0 has square 0, looking whether strands at rest at z stand at z finds "yes" in every run. -/
+Plain words: suppose some runs looked at paths at rest and read them as elsewhere. Their record would be empty. An empty record looks the same from every place, so from then on they would find every place equally often. They never find z, which wipes the record out. So they find no place at all, and there are no such runs.
+Formal: if no share but 0 has square 0, looking whether paths at rest at z read as z finds "yes" in every run. -/
 theorem rest_reads_as_rest (o : LocalShares K) (reduced : ∀ u : K, u * u = 0 → u = 0) (z : X.Ways) : o.share ((find z true).on (.rest z)) = 1 := by
   let a : Log X := (find z false).on (.rest z)
   have empty : ∀ x, a.record x = 0 := fun x => by
@@ -182,7 +182,7 @@ theorem from_one_start (o : LocalShares K) (reduced : ∀ u : K, u * u = 0 → u
   · rw [after, after, Int.mul_left_comm, same, Int.mul_left_comm]
   · rw [grows, grows, Int.mul_left_comm, fit, Int.mul_left_comm]
 
-/-- Every log is some steps put on strands at rest. -/
+/-- Every log is some steps put on paths at rest. -/
 theorem steps_from_rest : ∀ l : Log X, ∃ (z : X.Ways) (s : List (Step X)), l = Log.andThen (.rest z) s
   | .rest z => ⟨z, [], rfl⟩
   | .turn l M q t => by
@@ -193,13 +193,13 @@ theorem steps_from_rest : ∀ l : Log X, ∃ (z : X.Ways) (s : List (Step X)), l
     exact ⟨z, s ++ [.read A ask a], by rw [andThen_append, ← e]; rfl⟩
 
 /-- **Only the record counts.**
-Plain words: two logs that leave the same record come equally often, whatever else was done or written along the way. Nothing that was given compares two pasts: only that what comes next reads the record, that a step is what it does, that idle strands change nothing, and that runs are counted.
+Plain words: two logs that leave the same record come equally often, whatever else was done or written along the way. Nothing that was given compares two pasts: only that what comes next reads the record, that a step is what it does, that idle paths change nothing, and that runs are counted.
 Shape: two paths to one place. Look at the start, where both stand at rest: from there on the look has wiped out all but the place they reach.
 Formal: for local shares in a commutative ring where only 0 has square 0, logs with m·record = n·record' and m²·scale = n²·scale' (m, n positive) have equal shares. -/
 theorem only_the_record_counts (o : LocalShares K) (reduced : ∀ u : K, u * u = 0 → u = 0) (l l' : Log X) (m n : Int) (hm : 0 < m) (hn : 0 < n) (same : ∀ x, m * l.record x = n * l'.record x) (fit : m * m * l.scale = n * n * l'.scale) : o.share l = o.share l' := by
   obtain ⟨z, s, rfl⟩ := steps_from_rest l
   obtain ⟨z', r, rfl⟩ := steps_from_rest l'
-  -- carry the strands from z to z' first
+  -- carry the paths from z to z' first
   let carry : Step X := .turn (renamed (exchange z z') still) 1 (still_turns.renamed (exchange_back z z'))
   have there : SameRecord (carry.on (.rest z)) (.rest z') := ⟨fun x => by
     refine Eq.trans ?_ (unit_renamed (exchange_back z z') x z')

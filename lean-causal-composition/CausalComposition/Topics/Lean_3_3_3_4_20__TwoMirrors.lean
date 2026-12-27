@@ -250,13 +250,13 @@ theorem mirror_turns (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (
     rw [unit_pair z.1 z.2 x]
   exact ⟨some, by rw [even]; exact twice, by rw [even]; exact twice⟩
 
-/-- A strand in a finite world: a set of directions and a cell. -/
+/-- A path in a finite world: a set of directions and a cell. -/
 abbrev Placed (C : Type) [Entries C] [DecidableEq C] (n : Nat) : World := ⟨Corner n × C⟩
 
 omit [Entries C] [DecidableEq C] in
 theorem still_space (n : Nat) : Space (stay C) n := fun _ _ => ⟨fun _ _ _ => ⟨rfl, rfl⟩, fun _ _ _ => ⟨rfl, rfl⟩⟩
 
-/-- A strand that stood at the cell j with the set p, after one tick. -/
+/-- A thing that stood at the cell j with the set p, after one tick. -/
 def ticked (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C) : Log (Placed C n) :=
   .turn (.turn (.rest (p, j)) _ _ (mirror_turns c s (stay C) n (still_space n) some)) _ _ (mirror_turns c s o n h some)
 
@@ -288,7 +288,7 @@ theorem total_corner {n : Nat} (f : Corner (n + 1) → Int) : total f = (total f
   show total _ + (total _ + 0) = _; rw [Int.add_zero])
 
 omit [Entries C] [DecidableEq C] in
-/-- With all of a strand at one cell, the squares found one step along a direction, either way, are that direction's weight squared times what there was. -/
+/-- With all of a path's arrow at one cell, the squares found one step along a direction, either way, are that direction's weight squared times what there was. -/
 theorem leave_squares (c : Int) (s : Nat → Int) (o : Nat → Row C) (i : Nat) (j : C) (two : (o i).next ((o i).next j) ≠ j) : ∀ n (ψ : Corner n → C → Int), i < n → (∀ q k, k ≠ j → ψ q k = 0) → BesideOnly o n i j ((o i).next j) → BesideOnly o n i j ((o i).back j) →
     (total fun p => mirror c s o n ψ p ((o i).next j) * mirror c s o n ψ p ((o i).next j)) + (total fun p => mirror c s o n ψ p ((o i).back j) * mirror c s o n ψ p ((o i).back j)) = s i * s i * total fun p => ψ p j * ψ p j
   | 0, _, h, _, _, _ => absurd h (Nat.not_lt_zero i)
@@ -316,7 +316,7 @@ theorem leave_squares (c : Int) (s : Nat → Int) (o : Nat → Row C) (i : Nat) 
       simp only [f _ after, f _ before, t _ after, t _ before]
       rw [Int.mul_add, ← part false, ← part true]; constructive_ring
 
-/-- What a strand's arrows are after the first mirror. -/
+/-- What a path's arrows are after the first mirror. -/
 def inside (c : Int) (s : Nat → Int) (n : Nat) (p : Corner n) (j : C) : Corner n → C → Int := mirror c s (stay C) n (only p j)
 
 omit [Entries C] in
@@ -335,7 +335,7 @@ theorem inside_all (c : Int) (s : Nat → Int) (n : Nat) (some : 0 < whole c s n
   · rw [show unit j i = 1 from ite_eq_left e, Int.mul_one]
   · rw [inside_only c s n p j q i e, Int.zero_mul, Int.zero_mul]
 
-/-- **Reading off where a strand is.** For any set of cells: if the squares there add up to w times N, it is found there in w out of N runs. -/
+/-- **Reading off where a path is.** For any set of cells: if the squares there add up to w times N, it is found there in w out of N runs. -/
 theorem odds_among (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C) (look : C → Bool) (w : Int)
     (counts : (total fun q => total fun i => if look i = true then mirror c s o n (inside c s n p j) q i * mirror c s o n (inside c s n p j) q i else 0) = w * whole c s n) :
     ((whole c s n : Int) : Moves.Fraction) * sh.share ((ticked c s o n h some p j).read ⟨Bool⟩ (fun x => look x.2) true) = (w : Moves.Fraction) := by
@@ -349,8 +349,8 @@ theorem odds_among (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int)
   · rw [ite_eq_left e, ite_eq_left e, second]
   · rw [ite_eq_right e, ite_eq_right e, Int.zero_mul]
 
-/-- **A strand stays with the odds left over.**
-Plain words: one tick after it stood at a cell, a strand is found there in c² out of N runs.
+/-- **A path stays with the odds left over.**
+Plain words: one tick after it stood at a cell, the thing that follows the path is found there in c² out of N runs.
 Formal: in a world where a step leads to another cell, N · share(found at j) = c², with N = c² + Σ sᵢ². -/
 theorem odds_of_staying (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C)
     (apart : ∀ i, i < n → (o i).next j ≠ j ∧ (o i).back j ≠ j) :
@@ -362,8 +362,8 @@ theorem odds_of_staying (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat →
   · rw [ite_eq_left (decide_eq_true e), show unit j i = 1 from ite_eq_left e, Int.mul_one]
   · rw [ite_eq_right fun k => e (of_decide_eq_true k), show unit j i = 0 from ite_eq_right e, Int.mul_zero]
 
-/-- **A strand moves along a direction with that direction's strength.**
-Plain words: one tick after it stood at a cell, a strand is found one step along the direction i, one way or the other, in sᵢ² out of N runs.
+/-- **A path moves along a direction with that direction's strength.**
+Plain words: one tick after it stood at a cell, the thing that follows the path is found one step along the direction i, one way or the other, in sᵢ² out of N runs.
 Formal: N · share(found at nextᵢ j or backᵢ j) = sᵢ², where those two cells lie beside j along i only and two steps don't lead back. -/
 theorem odds_of_a_direction (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C) (i : Nat) (hi : i < n)
     (two : (o i).next ((o i).next j) ≠ j) (after : BesideOnly o n i j ((o i).next j)) (before : BesideOnly o n i j ((o i).back j)) :

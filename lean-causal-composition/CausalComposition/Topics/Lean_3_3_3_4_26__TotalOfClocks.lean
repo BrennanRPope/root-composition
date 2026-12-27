@@ -10,7 +10,7 @@
   1. `total_pull_zero_if_and_only_if_balanced`: the pulls total nought, whatever the clocks show, exactly when each clock pulls as hard as it is pulled. Strengths equal on both sides of every link are enough.
   2. `total_moved_only_by_rest`: so the total coasts, and only a rest can push it. `clock_is_total_and_gaps`: the total and the gaps together are all there is.
   3. `no_pull_if_and_only_if_linked_clocks_agree`: a pull is quiet only where linked clocks agree. `PullByPosition.connected_only_common` has it for four clocks in a ring, over any ordered field.
-  4. `total_of_strands_ticks_as_one_clock`: strands, each with a clock in every cell. Their total ticks by the cells' pull, and nothing the strands do to each other shows in it. `total_is_a_clock_if_and_only_if_strands_pulled_alike`: this needs every strand to be pulled alike, and nothing more.
+  4. `total_of_time_paths_ticks_as_one_clock`: paths, each with a clock in every cell. Their total ticks by the cells' pull, and nothing the paths do to each other shows in it. `total_is_a_clock_if_and_only_if_time_paths_pulled_alike`: this needs every path to be pulled alike, and nothing more.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere
 
@@ -128,12 +128,12 @@ theorem no_pull_if_and_only_if_linked_clocks_agree [DecidableEq I] {strength : I
     · rw [linked, Int.zero_mul]
     · rw [agree j i linked, Int.sub_self, Int.mul_zero]
 
-/-! ## 4. Strands, and the clock that is their total -/
+/-! ## 4. Paths, and the clock that is their total -/
 
-/-- **The total of the strands is one clock.** Plain words: every strand has a clock in every cell. Cells pull on each other, alike for every strand. The strands may pull on each other too, in each cell as they like, equally on both sides. Add the strands up in every cell. The totals tick by the cells' pull, and nothing the strands do to each other shows in them.
-Formally: for x with x″ₛⱼ = 2x′ₛⱼ − xₛⱼ + restₛⱼ + (cells' pull) + (strands' pull at j), the totals Xⱼ = Σₛ xₛⱼ have X″ = 2X′ − X + Σₛ rest + cells' pull on X′. -/
-theorem total_of_strands_ticks_as_one_clock (cells : I → I → Int) {strands : I → S → S → Int} (equal_both_sides : ∀ j s t, strands j s t = strands j t s) {rest before now next : S → I → Int}
-    (tick : ∀ s j, next s j = 2 * now s j - before s j + rest s j + pullOn cells (now s) j + pullOn (strands j) (fun t => now t j) s) :
+/-- **The total of the paths is one clock.** Plain words: every path has a clock in every cell. Cells pull on each other, alike for every path. The paths may pull on each other too, in each cell as they like, equally on both sides. Add the paths up in every cell. The totals tick by the cells' pull, and nothing the paths do to each other shows in them.
+Formally: for x with x″ₛⱼ = 2x′ₛⱼ − xₛⱼ + restₛⱼ + (cells' pull) + (paths' pull at j), the totals Xⱼ = Σₛ xₛⱼ have X″ = 2X′ − X + Σₛ rest + cells' pull on X′. -/
+theorem total_of_time_paths_ticks_as_one_clock (cells : I → I → Int) {paths : I → S → S → Int} (equal_both_sides : ∀ j s t, paths j s t = paths j t s) {rest before now next : S → I → Int}
+    (tick : ∀ s j, next s j = 2 * now s j - before s j + rest s j + pullOn cells (now s) j + pullOn (paths j) (fun t => now t j) s) :
     ClocksTick cells (fun j => total fun s => rest s j) (fun j => total fun s => before s j) (fun j => total fun s => now s j) fun j => total fun s => next s j := fun j => by
   have pulled : (total fun s => pullOn cells (now s) j) = pullOn cells (fun i => total fun s => now s i) j := by
     refine (total_swap _).trans (total_congr fun i => ?_)
@@ -142,12 +142,12 @@ theorem total_of_strands_ticks_as_one_clock (cells : I → I → Int) {strands :
     rw [total_times] at h
     exact (total_congr fun s => by constructive_ring).trans (h.trans (by constructive_ring))
   show (total fun s => next s j) = 2 * (total fun s => now s j) - (total fun s => before s j) + (total fun s => rest s j) + _
-  have opened : (total fun s => next s j) = 2 * (total fun s => now s j) + (-1 * (total fun s => before s j) + ((total fun s => rest s j) + ((total fun s => pullOn cells (now s) j) + total fun s => pullOn (strands j) (fun t => now t j) s))) := by
+  have opened : (total fun s => next s j) = 2 * (total fun s => now s j) + (-1 * (total fun s => before s j) + ((total fun s => rest s j) + ((total fun s => pullOn cells (now s) j) + total fun s => pullOn (paths j) (fun t => now t j) s))) := by
     rw [← total_times, ← total_times, ← total_add, ← total_add, ← total_add, ← total_add]; exact total_congr fun s => by rw [tick s j]; constructive_ring
-  rw [opened, pulled, show (total fun s => pullOn (strands j) (fun t => now t j) s) = 0 from total_pullOn_eq_zero (equal_both_sides j) _]; constructive_ring
+  rw [opened, pulled, show (total fun s => pullOn (paths j) (fun t => now t j) s) = 0 from total_pullOn_eq_zero (equal_both_sides j) _]; constructive_ring
 
-/-- **It needs every strand pulled alike, and nothing more.** Plain words: say each strand feels the cells in its own strength. If the totals are to be a clock of their own, so that equal totals are always pulled equally, then every link must pull every strand alike. And that is enough. -/
-theorem total_is_a_clock_if_and_only_if_strands_pulled_alike [DecidableEq I] [DecidableEq S] (cells : S → I → I → Int) :
+/-- **It needs every path pulled alike, and nothing more.** Plain words: say each path feels the cells in its own strength. If the totals are to be a clock of their own, so that equal totals are always pulled equally, then every link must pull every path alike. And that is enough. -/
+theorem total_is_a_clock_if_and_only_if_time_paths_pulled_alike [DecidableEq I] [DecidableEq S] (cells : S → I → I → Int) :
     (∀ x y : S → I → Int, (∀ j, (total fun s => x s j) = total fun s => y s j) → ∀ j, (total fun s => pullOn (cells s) (x s) j) = total fun s => pullOn (cells s) (y s) j) ↔ ∀ s t j i, i ≠ j → cells s j i = cells t j i := by
   have lone : ∀ s i j, i ≠ j → (total fun r => pullOn (cells r) (fun k => unit s r * unit i k) j) = cells s j i := fun s i j away => by
     refine (total_congr fun r => ?_).trans (total_unit (fun r => cells r j i) s)

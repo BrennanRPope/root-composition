@@ -2,15 +2,15 @@
 
 **Tree [4.4.35-W](../../../../docs/TREE.md)** · working · 4 Gravity, spacetime, time › 4.4 The time study · follows [4.4.34](../4_4_34__joined-wedges/README.md) (joined wedges)
 
-> **Names:** "log" is the append-only record of [4.4.19](../4_4_19__append-only-log/README.md), not a logarithm. A "strand" is a value
-> on its way from one event to the next. A "start" is a new strand pair, made where one event splits into two neighbours. "Content" is a mark already
-> written in the log that rides a strand and now and then turns round; each turn is an event. A "patch" is everything between two light rays
+> **Names:** "log" is the append-only record of [4.4.19](../4_4_19__append-only-log/README.md), not a logarithm. A "path" is a path
+> through time: a value on its way from one event to the next. A "start" is a new pair of paths, made where one event splits into two neighbours. "Content" is a mark already
+> written in the log that rides a path and now and then turns round; each turn is an event. A "patch" is everything between two light rays
 > out of one event and two into a later one. Its "bend" is the log of four corner counts, below. The "pull" is one number: what a turn takes off the
 > starts at its place. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
 ![Two fans of lines rising. With nothing there the lines spread evenly; with a shaded clump in the middle, the lines on both sides curve towards each other](figures/cg1_fall_together.png)
 
-**What this is.** In the expanding log of [4.4.33](../4_4_33__strands-and-frames/README.md) and 4.4.34, space grows because new strands start. Here the number that start
+**What this is.** In the expanding log of [4.4.33](../4_4_33__paths-and-frames/README.md) and 4.4.34, space grows because new paths start. Here the number that start
 depends on what is written at that place. The page asks what that does to the geometry, read from order and counts alone. Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt),
 **11 of 11 pass** in about 15 s (Python and numpy); one records a miss and one a bound. Pictures: [`figures.py`](figures.py). No Lean yet.
 
@@ -38,7 +38,7 @@ So growth by itself is flat, *a change in growth* is curvature, and the curvatur
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
 | The patch statement | **Passes.** Order, counts and turns are the same for everyone, and content on the move obeys it with the same number | **Open.** Content here is a definite entry. What happens when it is in two places at once is not tried |
-| How the starts are laid out | **Put in by hand.** They come in rows, and evenly over a place. Another observer sees other rows | **Open**, though two strands go in and out everywhere and it undoes exactly |
+| How the starts are laid out | **Put in by hand.** They come in rows, and evenly over a place. Another observer sees other rows | **Open**, though two paths go in and out everywhere and it undoes exactly |
 | Match with the known weight of energy in a tie | – | **Miss:** same middle, same zero at the edges, different shape between (step 6) |
 
 **Is it a lead worth following? Yes.** One whole-number rule reproduces the known stand-in for gravity with one direction of space, and says plainly what a derivation would have to supply.
@@ -49,7 +49,7 @@ So growth by itself is flat, *a change in growth* is curvature, and the curvatur
 
 An event splits in two, and there is one more place in every later row.
 
-![A net of strands without and with a split; the split adds one event to the row and two new red strands](figures/cg3_split.png)
+![A net of paths without and with a split; the split adds one event to the row and two new red paths](figures/cg3_split.png)
 
 If each place makes the same number of starts row after row, neighbours drift apart at a steady rate. *Shape:* straight lines fanning out on a flat sheet. The fan
 grows, the sheet isn't curved. That holds even when some places grow faster than others (C3). So the thing for content to change isn't
@@ -84,7 +84,7 @@ So *where* starts happen matters twice, for ties and for curvature.
 
 ### 4. What counts as content: turns
 
-A mark at rest zigzags along strands, right then left, turning each time. A moving mark makes long runs one way and short runs the other. Say it runs p events right, then q left. Its
+A mark at rest zigzags along paths, right then left, turning each time. A moving mark makes long runs one way and short runs the other. Say it runs p events right, then q left. Its
 speed is (p − q)/(p + q) of light's, and it turns twice in every p + q rows. Holding pq fixed, *(p + q)² − (p − q)² = 4pq* says its turns per row
 fall as √(1 − speed²) (C9). **Turns are the ticks of the mark's own clock.** So counting turns is counting the content's own time, which every observer agrees on, and the same pull works for moving content (C8).
 
@@ -100,8 +100,8 @@ the real test, since it never looks at places or rows.
 
 ### 6. Two edges of the result
 
-**A bound (C10).** Content only uses up starts. A place that begins with s starts a row runs out after s ÷ (pull × turns per row) rows. To go on, and let space shrink, strands would have to *end*. In an append-only log
-an ended strand's value stays written, but nothing reads it on. Whether that is allowed is a real question for the quantum side.
+**A bound (C10).** Content only uses up starts. A place that begins with s starts a row runs out after s ÷ (pull × turns per row) rows. To go on, and let space shrink, paths would have to *end*. In an append-only log
+an ended path's value stays written, but nothing reads it on. Whether that is allowed is a real question for the quantum side.
 
 **A miss (C11).** There is a known answer, checked in a row of cells on [4.5.6.2](../../4_5_6__shared-records/4_5_6_2__part-ties/README.md), for how much a little energy adds to the *tie* of a stretch of half-length R: it weighs the energy at place x by (R² − x²)/(2R). Our rule changes the bend of that stretch's patch
 with weight R − |x|. Both are largest in the middle and nothing at the edges; with the middles matched they differ by up to a factor of two near the edges. *Shape:* a tent against a dome. So this rule doesn't make up, stretch by stretch,
@@ -110,7 +110,7 @@ for what energy does to ties. That page shows on paper that no rule can, by losi
 ## What it could become
 
 1. **Derive the pull rather than put it in.** Tried on [4.4.36](../4_4_36__content-in-the-tick/README.md): crowding out (a place holds only so many events) fails, but the tick the core results already give leaves content one slot, and most of the rule follows.
-2. **Turn the tent into a dome.** In another known stand-in (Jackiw–Teitelboim) it isn't the number of cells that answers to energy, but how much an edge can carry. Let content change the values a strand holds, and compare weights again.
+2. **Turn the tent into a dome.** In another known stand-in (Jackiw–Teitelboim) it isn't the number of cells that answers to energy, but how much an edge can carry. Let content change the values a path holds, and compare weights again.
 3. **Slowed clocks instead.** Rather than fewer starts, let fewer rows pass near content. That needs energy to have weight, and all masses to slow clocks alike; [the axioms page](../../../../docs/AXIOMS.md) lists what is unproven there.
 4. **Two directions of space,** where Einstein's equation first says something.
 
@@ -132,7 +132,7 @@ for what energy does to ties. That page shows on paper that no rule can, by losi
 | Gravity sourced by an average allows signalling | Known (Eppley and Hannah 1977; Gisin 1990) |
 | Weight (R² − x²)/(2R) of energy in a tie | Known (Casini, Huerta and Myers 2011) |
 | **The bend of a patch as minus two times the pull times the content turns inside, read from order and counts on a grown history** | The smooth statement is known geometry; the counted form was not found in a short search |
-| **Content turns that use up strand starts, as the rule behind it** | Ours, put in by hand; not found in a short search |
+| **Content turns that use up path starts, as the rule behind it** | Ours, put in by hand; not found in a short search |
 
 ## Sources
 

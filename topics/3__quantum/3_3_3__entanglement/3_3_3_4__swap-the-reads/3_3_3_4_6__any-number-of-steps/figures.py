@@ -1,4 +1,4 @@
-"""3.3.3.4.6 figure: one log on four strands, written in two orders, and the one table both give."""
+"""3.3.3.4.6 figure: one log on four paths, written in two orders, and the one table both give."""
 import os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small
@@ -31,6 +31,6 @@ for k in range(4):
     a.text(k + .465, 4.06, format(k, "02b"), ha="center", color=GREY, fontsize=9.5); a.text(-.12, 3 - k + .465, format(k, "02b"), ha="right", va="center", color=GREY, fontsize=9.5)
 a.text(1.96, 4.38, "entries on C and D", ha="center", color=GREY, fontsize=9.5); a.text(-.62, 1.96, "entries on A and B", rotation=90, va="center", ha="center", color=GREY, fontsize=9.5)
 a.set_xlim(-.9, 4.1); a.set_ylim(-.3, 4.9); a.set_aspect("equal"); a.axis("off")
-fig.text(.36, .035, "Dots: steps, numbered in the order written. Blue: sum and difference. Orange: a quarter turn. Green: a slide.\nGrey arrows, and each strand upward: happened before.", ha="center", color=GREY)
+fig.text(.36, .035, "Dots: steps, numbered in the order written. Blue: sum and difference. Orange: a quarter turn. Green: a slide.\nGrey arrows, and each path upward: happened before.", ha="center", color=GREY)
 fig.tight_layout(rect=(0, .09, 1, 1)); save_small(fig, os.path.join(here, "figures/ma1_one_table.png"), dpi=125)
 print(first, last, len(orders))

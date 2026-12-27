@@ -5,7 +5,7 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_15__a-coin-nobody-holds/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  A. `Doing`: what a birth does to its own strands, a turn and perhaps a reading. `grown`: the log of births as a log of steps.
+  A. `Doing`: what a birth does to its own paths, a turn and perhaps a reading. `grown`: the log of births as a log of steps.
   B. `same_share_in_every_order`: a finished log has one share in every order of births.
   C. `a_fair_coin`, `no_guess_beats_it`, `the_record_never_settles_it`; `an_even_tie_tosses`: the first reading of an evenly tied pair is such a coin.
 
@@ -16,16 +16,16 @@ import CausalComposition.Topics.Lean_3_3_3_4_14__OnlyTheRecordCounts
 
 namespace CoinNobodyHolds
 
-open AnyNumberOfSteps EvenHere SquaresHere SharedStrand OneHiddenOrder OneRecord OnlyTheRecordCounts
+open AnyNumberOfSteps EvenHere SquaresHere SharedTimePath OneHiddenOrder OneRecord OnlyTheRecordCounts
 
 /-! ## A. What a birth does -/
 
 variable {I V E W : Type} [Entries V] [DecidableEq V] [Entries (I → V)] [DecidableEq (I → V)]
 
-/-- All the ways the strands I can stand. -/
-abbrev Strands (I V : Type) [Entries (I → V)] [DecidableEq (I → V)] : World := ⟨I → V⟩
+/-- All the ways the values can stand on the paths I. -/
+abbrev timePaths (I V : Type) [Entries (I → V)] [DecidableEq (I → V)] : World := ⟨I → V⟩
 
-/-- An act as a table over all the ways the strands can stand. -/
+/-- An act as a table over all the ways the values can stand on the paths. -/
 def table (d : Act I V) : Tab (I → V) (I → V) := fun x y => total fun p => d.rule x p * unit (d.before x p) y
 
 omit [Entries V] [DecidableEq V] in
@@ -34,7 +34,7 @@ theorem table_on (d : Act I V) (v : Arrows I V) (x : I → V) : (total fun y => 
   rw [total_congr fun y => (Int.mul_comm _ _).trans (total_times _ _).symm, total_swap]
   exact total_congr fun p => (total_congr fun y => show v y * (d.rule x p * unit (d.before x p) y) = (d.rule x p * v y) * unit (d.before x p) y by constructive_ring).trans (total_unit _ _)
 
-/-- **What a birth does:** a turn of its own strands, and perhaps a reading of one of them, with the answer it writes. -/
+/-- **What a birth does:** a turn of its own paths, and perhaps a reading of one of them, with the answer it writes. -/
 structure Doing (I V : Type) [Entries V] [DecidableEq V] [Entries (I → V)] [DecidableEq (I → V)] where
   act : Act I V
   scale : Int
@@ -47,7 +47,7 @@ def agrees : Option (I × V) → (I → V) → Bool
   | none, _ => true
   | some (i, p), x => decide (x i = p)
 
-/-- Turn and reading together, as one act on the birth's own strands. -/
+/-- Turn and reading together, as one act on the birth's own paths. -/
 def Doing.whole (d : Doing I V) : Act I V where
   Way := d.act.Way
   uses := d.act.uses
@@ -61,12 +61,12 @@ def Doing.whole (d : Doing I V) : Act I V where
     rw [this, d.act.own x y h]
 
 /-- The birth's step, put on a log. -/
-def Doing.step (d : Doing I V) (l : Log (Strands I V)) : Log (Strands I V) :=
+def Doing.step (d : Doing I V) (l : Log (timePaths I V)) : Log (timePaths I V) :=
   match d.reads with
   | none => l.turn (table d.act) d.scale d.turns
   | some (i, p) => (l.turn (table d.act) d.scale d.turns).read ⟨V⟩ (fun x => x i) p
 
-theorem Doing.step_record (d : Doing I V) (l : Log (Strands I V)) : (d.step l).record = d.whole.on l.record := funext fun x => by
+theorem Doing.step_record (d : Doing I V) (l : Log (timePaths I V)) : (d.step l).record = d.whole.on l.record := funext fun x => by
   have pull : d.whole.on l.record x = if agrees d.reads x = true then d.act.on l.record x else 0 := by
     show (total fun p => (if agrees d.reads x = true then d.act.rule x p else 0) * l.record (d.act.before x p)) = _
     by_cases h : agrees d.reads x = true
@@ -82,11 +82,11 @@ theorem Doing.step_record (d : Doing I V) (l : Log (Strands I V)) : (d.step l).r
     · rw [ite_eq_left h, ite_eq_left (decide_eq_true h)]
     · rw [ite_eq_right h, ite_eq_right fun k => h (of_decide_eq_true k)]
 
-theorem Doing.step_scale (d : Doing I V) (l : Log (Strands I V)) : (d.step l).scale = d.scale * l.scale := by
+theorem Doing.step_scale (d : Doing I V) (l : Log (timePaths I V)) : (d.step l).scale = d.scale * l.scale := by
   unfold Doing.step; split <;> rfl
 
-/-- **A log of births as a log of steps:** the births l, the latest first, one after the other from strands at rest at z. -/
-def grown (does : E → W → Doing I V) (h : History E W) (z : I → V) (l : List E) : Log (Strands I V) :=
+/-- **A log of births as a log of steps:** the births l, the latest first, one after the other from paths at rest at z. -/
+def grown (does : E → W → Doing I V) (h : History E W) (z : I → V) (l : List E) : Log (timePaths I V) :=
   l.foldr (fun e k => (h e).elim k fun w => (does e w).step k) (.rest z)
 
 theorem grown_record (does : E → W → Doing I V) (h : History E W) (z : I → V) : ∀ l : List E, (grown does h z l).record = record (fun e w => (does e w).whole) h l (unit z)
@@ -98,7 +98,7 @@ theorem grown_record (does : E → W → Doing I V) (h : History E W) (z : I →
     | some w => exact ((does e w).step_record _).trans (congrArg _ (grown_record does h z l))
 
 theorem grown_scale (does : E → W → Doing I V) (h : History E W) (z : I → V) {l l' : List E} (p : l.Perm l') : (grown does h z l).scale = (grown does h z l').scale := by
-  have one : ∀ e (k : Log (Strands I V)), ((h e).elim k fun w => (does e w).step k).scale = ((h e).elim 1 fun w => (does e w).scale) * k.scale := fun e k => by
+  have one : ∀ e (k : Log (timePaths I V)), ((h e).elim k fun w => (does e w).step k).scale = ((h e).elim 1 fun w => (does e w).scale) * k.scale := fun e k => by
     cases h e with
     | none => exact (Int.one_mul _).symm
     | some w => exact (does e w).step_scale k
@@ -116,8 +116,8 @@ variable {K : Type} [Lean.Grind.CommRing K]
 attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
 
 /-- **The order never shows, and nothing was put in.**
-Plain words: a log grows birth by birth. A birth reads its parents, and acts on its own strands. Which events come to exist may hang on the answers. Grow a finished log in any other order it allows: it comes in as many of the runs. So any question about finished logs has the same odds in every order. There is no tie among the givens, no odds, and no coin.
-Formal: for a rule that reads parents only and strands that are lines of births, and any shares by which only the record counts, two finished growths have equal histories and equal shares. -/
+Plain words: a log grows birth by birth. A birth reads its parents, and acts on its own paths. Which events come to exist may hang on the answers. Grow a finished log in any other order it allows: it comes in as many of the runs. So any question about finished logs has the same odds in every order. There is no tie among the givens, no odds, and no coin.
+Formal: for a rule that reads parents only and paths that are lines of births, and any shares by which only the record counts, two finished growths have equal histories and equal shares. -/
 theorem same_share_in_every_order [DecidableEq E] {Parent : E → E → Prop} {write : E → History E W → Option W} (R : ReadsParentsOnly Parent write) (does : E → W → Doing I V) {l l' : List E} {h h' : History E W}
     (g : Grows write l h) (g' : Grows write l' h') (done : Finished write h) (done' : Finished write h') (line : Lines Parent (fun e w => (does e w).whole) h) (z : I → V) (o : Shares K) :
     h' = h ∧ o.share (grown does h' z l') = o.share (grown does h z l) := by
@@ -162,7 +162,7 @@ theorem the_record_never_settles_it (o : Shares K) (l : Log X) {ask : X.Ways →
   rw [← s, a_fair_coin o l even false x, a_fair_coin o l even true x, settled]; constructive_ring
 
 /-- **An evenly tied pair tosses a fair coin.** Its table is a turn. Read one end first, at any setting g: every answer has as much behind it, so all come equally often. The coin that 3.3.3.4.12 put into the start is what the first reading finds.
-Formal: l holds the table t of two strands, t and g are turns; every answer p of the end turned by g has the same share. -/
+Formal: l holds the table t of two paths, t and g are turns; every answer p of the end turned by g has the same share. -/
 theorem an_even_tie_tosses {A B : World} (o : Shares K) (l : Log (A.with B)) {t : Tab A.Ways B.Ways} {q r : Int} (tied : Turn t q) (holds : ∀ x, l.record x = t x.1 x.2) {g : Tab A.Ways A.Ways} (hg : Turn g r) (p p' : A.Ways) :
     o.share ((l.turn (onFirst g) r (onFirst_turns hg)).read A (fun x => x.1) p) = o.share ((l.turn (onFirst g) r (onFirst_turns hg)).read A (fun x => x.1) p') := by
   let k := l.turn (onFirst g) r (onFirst_turns hg)

@@ -2,11 +2,11 @@
 
 # Hands on a line of any length
 
-**What this is.** [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) found the turn that mixes arrows in the clock's own tick, for two neighbouring cells. On a longer line its hands leaned on cells far off. This page finds hands that reach one cell and no further, on a line or ring of any length.
+**What this is.** [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) found the turn that mixes arrows in the clock's own tick, for two neighbouring cells. On a longer line its hands leaned on cells far off. This page finds hands that reach one cell and no further, on a line or ring of any length. (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 **Dec 25, 2026. Proved, in Lean, for any number of cells and every strength of pull.** Compare each cell with *one* of its neighbours instead of both. Then each tick turns a cell's two parts into a mix of its own and those of the cells beside it. The whole tick comes apart into three moves: turn, step, turn back.
 
-![Above, a row of cells with two dots each. In every cell the two dots are turned into each other, then the orange dot steps over to the cell beside it, then the pair is turned back. Below, three panels show where a strand is found as the ticks go by, for strengths one tenth, one half and four fifths: a cone that never passes one cell a tick, with its front at the root of the strength](figures/hl1_turn_step_turn_back.png)
+![Above, a row of cells with two dots each. In every cell the two dots are turned into each other, then the orange dot steps over to the cell beside it, then the pair is turned back. Below, three panels show where the thing that follows the path is found as the ticks go by, for strengths one tenth, one half and four fifths: a cone that never passes one cell a tick, with its front at the root of the strength](figures/hl1_turn_step_turn_back.png)
 
 *The picture:* two rows of people side by side, holding hands in pairs. Every pair turns a little. One row takes a step along. Every new pair turns back by the same amount. If nobody had stepped, everyone would be back where they were. So all that moves, moves by the step, and the step is one cell.
 
@@ -22,7 +22,7 @@ Lean, 221 lines, with no real numbers and no choice: [`Lean_3_3_3_4_19__HandsOnA
 1. `line_tick_turns_parts`: (a + b) × the next `ahead` = b × its own + a × the next cell's + t × the step between the two `off`s; and the same for `off` with the cell before. Nothing further away comes in. This holds on an endless line too;
 2. `turn_step_turn_back`: for a = m², b = k² that is a turn by k to m in every cell, a step of the second part by one cell, and the same turn back;
 3. `line_turns`, `line_table_is_the_tick`: on a ring of any size it is a turn of the log's record, so it keeps squares;
-4. `odds_of_a_step`: a strand that stood at one cell is found there after one tick in k² out of k² + m² runs. Else it is in one of the two cells beside it. So it leaves with odds equal to the strength;
+4. `odds_of_a_step`: a thing that stood at one cell is found there after one tick in k² out of k² + m² runs. Else it is in one of the two cells beside it. So it leaves with odds equal to the strength;
 5. `squares_are_energy_and_drift`, `mirror_ticks`: the squares add up to the kept quantity of axiom 3c plus a drift term. Taken against the other neighbour, the drift counts the other way.
 
 ## How it was done
@@ -50,7 +50,7 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 | | |
 |---|---|
 | **No longer put in** | that there are only two cells |
-| **A reading, not yet part of the theory** | as on 3.3.3.4.17: a strand's answers can be places, and the parts made of a cell's values are its arrow there |
+| **A reading, not yet part of the theory** | as on 3.3.3.4.17: a path's answers can be places, and the parts made of a cell's values are its arrow there |
 | **A choice** | which neighbour a cell is compared with. Nothing that is kept depends on it but the sign of the drift |
 | **The strength** | any from 0 to 1. [AXIOMS](../../../../../docs/AXIOMS.md) doesn't pick one |
 
@@ -58,11 +58,11 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 
 ## What came of it
 
-**A lead worth following? Yes.** The quantum step of one strand is now a local step on a line of any length, and it is the clock-sync tick itself. The choice of side looks like the two ways a light strand can turn, and that is worth asking next.
+**A lead worth following? Yes.** The quantum step of one path is now a local step on a line of any length, and it is the clock-sync tick itself. The choice of side looks like the two ways a light strand can turn, and that is worth asking next.
 
 **What it could become**
 - *More directions of space.* Done on [3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md), for any number of directions: one part for each set of directions, and two mirrors in place of the turns.
-- *Two strands on a line.* The shared tick of [3.3.3.4.18](../3_3_3_4_18__one-tick-for-two/README.md) with parts that reach one cell.
+- *Two paths on a line.* The shared tick of [3.3.3.4.18](../3_3_3_4_18__one-tick-for-two/README.md) with parts that reach one cell.
 - *A mass.* A pull toward a cell's own rest slows the front further. What it would take: a turn inside the cell that doesn't undo itself.
 
 ## Set down before the proof
@@ -78,7 +78,7 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 1. a cell's two parts, made of its own values and those of one neighbour, are turned by each tick into a mix of its own and the next cell's, and no other;
 2. on a ring the squares of all parts add up to the same total after every tick;
 3. the tick comes apart into turns of two parts at a time: turn in each cell, step one part over by a cell, turn back. So it is a step of the log, for whole numbers k and m with strength m²/(k² + m²);
-4. a strand that stood at one cell is found one tick later at that cell or the next one, and moves on with odds equal to the strength.
+4. a thing that stood at one cell is found one tick later at that cell or the next one, and moves on with odds equal to the strength.
 
 *Pass:* one argument for any number of cells and every strength, hands that reach one cell at most. *Miss:* a hand that needs more than its own cell and one neighbour; an extra rule for the ends; a strength picked.
 
@@ -88,7 +88,7 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 
 ## How the bars came out
 
-A pass, with one correction. The bar said a strand would be found "at that cell or the next one". It can be in either of the two cells beside it: one part steps left, the other sits between two cells. The odds of leaving are the strength, as said.
+A pass, with one correction. The bar said the thing would be found "at that cell or the next one". It can be in either of the two cells beside it: one part steps left, the other sits between two cells. The odds of leaving are the strength, as said.
 
 ## Assumptions
 
@@ -103,7 +103,7 @@ A pass, with one correction. The bar said a strand would be found "at that cell 
 | Quantum steps made of two layers of turns with a shift between them | known: quantum walks and quantum cellular automata (Meyer 1996; Aharonov, Davidovich and Zagury 1993) |
 | The wave rule on a line taken apart into two first-order parts, one for each side | known in the continuum and for staggered grids |
 | The exact split of the leapfrog tick, at every strength, into turn, step and turn back, with parts made of one neighbour's values | ours; not found in general knowledge, not searched for |
-| The clock-sync tick as the step of a strand | ours as a reading |
+| The clock-sync tick as the step of a path | ours as a reading |
 
 ## Sources
 

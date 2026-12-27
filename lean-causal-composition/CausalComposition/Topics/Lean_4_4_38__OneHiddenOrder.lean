@@ -261,14 +261,14 @@ theorem legal_order_grows (R : ReadsParentsOnly Parent write) (g : Grows write l
 
 /-! ## B. The accounts of 4.4.37 -/
 
-/-- **The name of a birth,** made from its parents' names alone. `first i` writes the i-th event of the first row. `meet a i b j` is where the right strand
-of one event of birth a meets the left strand of one event of birth b; i and j say which of the two events, false for the left one. -/
+/-- **The name of a birth,** made from its parents' names alone. `first i` writes the i-th event of the first row. `meet a i b j` is where the right path
+of one event of birth a meets the left path of one event of birth b; i and j say which of the two events, false for the left one. -/
 inductive Birth
   | first (i : Nat)
   | meet (a : Birth) (i : Bool) (b : Birth) (j : Bool)
 deriving DecidableEq
 
-/-- The parents of a birth: the births whose events send its two strands. -/
+/-- The parents of a birth: the births whose events send its two paths. -/
 def IsParent (p : Birth) : Birth → Prop
   | .first _ => False
   | .meet a _ b _ => p = a ∨ p = b
@@ -291,7 +291,7 @@ def step (unit : Int) (x : Account) : Record :=
     (⟨x.room + x.gain - (x.room + x.gain) / 2, x.gain - x.gain / 2 - (x.toll - x.toll / 2), x.toll - x.toll / 2, !x.wentRight⟩,
       some ⟨(x.room + x.gain) / 2, x.gain / 2 - x.toll / 2, x.toll / 2, !x.wentRight⟩)
 
-/-- Two births lie side by side if one event sent its left strand to the first and its right strand to the second, or if both are of the first row. -/
+/-- Two births lie side by side if one event sent its left path to the first and its right path to the second, or if both are of the first row. -/
 def sideBySide : Birth → Birth → Bool
   | .first m, .first n => n == m + 1
   | .meet _ _ b j, .meet a i _ _ => decide (b = a) && j == i
@@ -303,9 +303,9 @@ def depth : Birth → Nat
   | .first _ => 0
   | .meet a _ b _ => 1 + max (depth a) (depth b)
 
-/-- Do these two strands meet? Inside a birth that split, its two events do. Between two births side by side, the last event of one and the first of
+/-- Do these two paths meet? Inside a birth that split, its two events do. Between two births side by side, the last event of one and the first of
 the other do. `twoAtA`: birth a split. -/
-def strandsMeet (a : Birth) (i : Bool) (b : Birth) (j : Bool) (twoAtA : Bool) : Bool :=
+def timePathsMeet (a : Birth) (i : Bool) (b : Birth) (j : Bool) (twoAtA : Bool) : Bool :=
   if a = b then !i && j && twoAtA else sideBySide a b && i == twoAtA && !j
 
 /-- One of the events of a record. -/
@@ -314,7 +314,7 @@ def event (r : Record) (second : Bool) : Option Account := if second then r.2 el
 /-- **The rule, as a function of the two parents' records.** The birth takes over the account of the parent whose account now turns its way, and lets it
 take one step. `last` is the depth at which the run stops. -/
 def child (unit : Int) (last : Nat) (a : Birth) (i : Bool) (b : Birth) (j : Bool) (x y : Record) : Option Record :=
-  if strandsMeet a i b j x.2.isSome && decide (1 + max (depth a) (depth b) ≤ last) then
+  if timePathsMeet a i b j x.2.isSome && decide (1 + max (depth a) (depth b) ≤ last) then
     (event x i).bind fun p => (event y j).bind fun q => some (step unit (if p.wentRight then p else q))
   else none
 
@@ -366,7 +366,7 @@ theorem accounts_same_history_in_every_order (unit : Int) (last : Nat) (row : Li
   same_history_in_every_order (accounts_read_parents_only unit last row) g g' done done'
 
 /-- **Finished logs with births in them exist.** Two first events with room 3 and a gain of 2, one row more, room for one event being 4: the two
-strands between them meet once, that birth is written, and nothing else is ready. So the theorems above aren't about nothing. -/
+paths between them meet once, that birth is written, and nothing else is ready. So the theorems above aren't about nothing. -/
 theorem small_log_grows_and_finishes : let x : Account := ⟨3, 2, 1, true⟩
     ∃ h, Grows (accounts 4 1 [x, x]) [.meet (.first 0) false (.first 1) false, .first 1, .first 0] h ∧ Finished (accounts 4 1 [x, x]) h := by
   intro x

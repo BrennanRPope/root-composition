@@ -2,9 +2,9 @@
 
 # Can clock readings still give the arrow after someone looks?
 
-**What this is.** A strand's arrow can be made from what neighbouring clocks show ([3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md), [3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)). That holds until someone looks at the strand. This page asks what a look does to that link, and what would carry it through. It takes up an open question of [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md): are a clock and an arrow one thing seen two ways? Nothing here is an axiom or a core result. Parent: [3.3.3.4](../README.md).
+**What this is.** A path's arrow can be made from what neighbouring clocks show ([3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md), [3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)). That holds until someone looks at the path. This page asks what a look does to that link, and what would carry it through. It takes up an open question of [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md): are a clock and an arrow one thing seen two ways? Nothing here is an axiom or a core result. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
-**The answer: partly.** Not from a value for each clock. Yes, on a line, from how each clock *moves* and its *gap* to the next. But then a strand's clocks are its own, and not the clocks of the world.
+**The answer: partly.** Not from a value for each clock. Yes, on a line, from how each clock *moves* and its *gap* to the next. But then a path's clocks are its own, and not the clocks of the world.
 
 ## 1. What breaks
 
@@ -12,15 +12,15 @@
 
 *Picture:* a ring of clocks, each a little ahead of the one before it. The gaps are stairs. If every clock has one value, going once round brings you back to where you began: **the gaps total nought** (`gaps_of_one_table_total_zero`).
 
-An arrow's part *across* is such a gap. A look keeps the part of the arrow where the strand is found and wipes the rest, so one step is left. Stairs with a single step don't close. So **no values for the clocks give that arrow**, on a ring of any size (`look_leaves_arrow_of_no_table`).
+An arrow's part *across* is such a gap. A look keeps the part of the arrow where the thing that follows the path is found and wipes the rest, so one step is left. Stairs with a single step don't close. So **no values for the clocks give that arrow**, on a ring of any size (`look_leaves_arrow_of_no_table`).
 
-*The smallest case, by hand.* Two clocks, strength one half. The strand stood at the first. After one tick its arrow is (along 1, across 1) there and (1, −1) at the second. The across parts total nought. Someone finds it at the first: (1, 1) and nothing. They total 1.
+*The smallest case, by hand.* Two clocks, strength one half. The thing stood at the first. After one tick its arrow is (along 1, across 1) there and (1, −1) at the second. The across parts total nought. Someone finds it at the first: (1, 1) and nothing. They total 1.
 
 **What gives way** is this: *each clock has one value of its own, and a gap is only the difference of two values.*
 
 ### Could a cleverer recipe do it? No.
 
-Take any recipe that makes arrows from the clocks' values now and before. It may read every clock in the world. If it adds, and keeps step with the tick, the arrows it makes all point, in total, along one line (`recipe_from_values_makes_proportional_totals`). A strand found here and the same strand found next door don't (`no_recipe_from_values_makes_both_looks`).
+Take any recipe that makes arrows from the clocks' values now and before. It may read every clock in the world. If it adds, and keeps step with the tick, the arrows it makes all point, in total, along one line (`recipe_from_values_makes_proportional_totals`). A thing found here and the same thing found next door don't (`no_recipe_from_values_makes_both_looks`).
 
 One argument covers any strength and any number of directions. *A tick keeps the arrows' totals.* Of the clocks' values it keeps only one thing that adds, their common motion, because a pull is quiet only where linked clocks agree ([3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md)). So every total an arrow has must be a multiple of that one number.
 
@@ -39,14 +39,14 @@ This is more than a new name for the arrow. The two readings follow the rules cl
 
 **On a line only.** In a plane or in space, a motion and one gap for each direction are too few numbers: the step of [3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md) has four parts a cell in a plane and eight in space, against three and four readings. Section 1's no, and section 4, hold in any number of directions.
 
-**And these clocks are the strand's own.** If they were the clocks of the world, a look here would show next door at once: the clock there has moved and has a gap, and when the strand is found here both are nought (check W3). So the link needs two readings put in:
+**And these clocks are the path's own.** If they were the clocks of the world, a look here would show next door at once: the clock there has moved and has a gap, and when the thing is found here both are nought (check W3). So the link needs two readings put in:
 
 1. *a gap is a reading of its own;*
-2. *each strand has its own set of these clocks, and only looks reach them.*
+2. *each path has its own set of these clocks, and only looks reach them.*
 
 Both readings are put in on this page only. Neither is adopted, neither is one of the named readings of [docs/AXIOMS.md](../../../../../docs/AXIOMS.md), and no core result rests on them.
 
-The second is the big one. It says that the clocks gravity works on and the clocks that make up a strand's arrow follow one rule without being the same clocks. [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md) takes up what could join them.
+The second is the big one. It says that the clocks gravity works on and the clocks that make up a path's arrow follow one rule without being the same clocks. [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md) takes up what could join them.
 
 ## 3. One small fact, read on each side
 
@@ -93,9 +93,9 @@ What survived is the smallest change: keep the gaps, and drop the demand that th
 
 - *A relativity result that needs a ring's total gap.* Take a ring of clocks that pull as core result 2.11 says, or frames in motion round a loop, and prove something about them that can't be had without the total. Section 3's fact would then serve both sides.
 - *More than one direction.* Read more than motions and gaps, for instance the gap of a gap round a small square, or show that fewer parts will do.
-- *Two tied strands* need an arrow for each *pair* of cells. The readings are then the pair's too, and no longer a set for each strand.
-- *What joins a strand's clocks to the world's.* See [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md).
-- *A strand's whole tick as the far step.* Section 4 has the far gap, a reading. That the tick of a far strand's *arrow* is also a far step whose parts make one whole is still worked only by hand (3.3.3.4.24).
+- *Two tied paths* need an arrow for each *pair* of cells. The readings are then the pair's too, and no longer a set for each path.
+- *What joins a path's clocks to the world's.* See [3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md).
+- *A path's whole tick as the far step.* Section 4 has the far gap, a reading. That the tick of a far path's *arrow* is also a far step whose parts make one whole is still worked only by hand (3.3.3.4.24).
 
 ## Files
 
@@ -105,7 +105,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_25__GapsCarryArrows.lea
 
 - Whole numbers, up to one scale for everything. The strengths are m² out of m² + k² where the log's own tick is used.
 - Section 1's recipe adds and keeps step with the tick; some of the arrow stays and some goes; every cell can be reached from every other; and the world isn't so small that two steps lead back.
-- Section 2: one line of cells, one strand, and the two readings above. Both are put in on this page only. Neither is adopted, neither is one of the named readings of docs/AXIOMS.md, and no core result rests on them. That a strand's answers can be places is a reading too, as on 3.3.3.4.17.
+- Section 2: one line of cells, one path, and the two readings above. Both are put in on this page only. Neither is adopted, neither is one of the named readings of docs/AXIOMS.md, and no core result rests on them. That a path's answers can be places is a reading too, as on 3.3.3.4.17.
 - Section 4: the same rule is used on every page of one shared table; a look keeps a page or wipes it. That nature's far-apart steps hide their order this way is a given, not a result.
 
 ## Known vs new

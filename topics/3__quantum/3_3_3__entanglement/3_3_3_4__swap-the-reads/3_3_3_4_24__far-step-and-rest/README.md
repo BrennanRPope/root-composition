@@ -2,7 +2,7 @@
 
 # One result under the pull: a proposal for core result 2.11, under review
 
-**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. This page proves a short result that sits under it, and under steps that add arrows too, and proposes that 2.11 become that one result with two halves. The proofs stand by themselves. **The proposal is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** 2.11 reads today as it did before. Parent: [3.3.3.4](../README.md).
+**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. This page proves a short result that sits under it, and under steps that add arrows too, and proposes that 2.11 become that one result with two halves. The proofs stand by themselves. **The proposal is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** 2.11 reads today as it did before. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 ## The picture
 
@@ -42,8 +42,8 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 **What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves that bridge for a clock's tick, with one condition: the order has to be hidden on the averages themselves, since they are the numbers the pull acts on. The averages are taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
-- *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far strand takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
-  **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look closes that: with it, no far step that adds up weighted pages leaves a rest, at least two of the weights not nought (proved on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md)). *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. That a strand's whole tick is such a far step is [future work](#future-work).
+- *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far path takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
+  **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look closes that: with it, no far step that adds up weighted pages leaves a rest, at least two of the weights not nought (proved on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md)). *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. That a path's whole tick is such a far step is [future work](#future-work).
 - *The hidden order* is proved for the births of the growing log (4.4.38), and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). To take it off the list, the shared table of values would have to be shown to come from such a log. Then axiom 3a, that a step touches only its own place, would give it. **That is the most useful next piece: it would leave the readings half resting on axioms alone.**
 
 ## Does it serve both sides?
@@ -55,7 +55,7 @@ The build's [both-sides check](../../../../../docs/BOTH-SIDES.md) asks for one p
 | | Relativity | Quantum | Sides |
 |---|---|---|---|
 | **2.11 now** | how the gap between clocks moves, which axiom 3c's floor turns into a bound on their strength (`OwnZeroTick.checker_gap_of_pull`) | missing | 1 of 2 |
-| **The one result** | how that gap moves, from the hidden order (`checker_gap_when_order_hidden`); the bound isn't drawn from it yet | a step that keeps squares has columns at right angles, equally long, once it and a far strand taking half a tick write the same in either order (`step_is_table_of_orthogonal_columns_of_equal_length_when_trades_with_far_mirror_and_squares_kept`) | 2 of 2 |
+| **The one result** | how that gap moves, from the hidden order (`checker_gap_when_order_hidden`); the bound isn't drawn from it yet | a step that keeps squares has columns at right angles, equally long, once it and a far path taking half a tick write the same in either order (`step_is_table_of_orthogonal_columns_of_equal_length_when_trades_with_far_mirror_and_squares_kept`) | 2 of 2 |
 | *Readings half alone* | yes | missing | 1 of 2 |
 | *Arrows half alone* | missing | yes | 1 of 2 |
 
@@ -64,7 +64,7 @@ The build's [both-sides check](../../../../../docs/BOTH-SIDES.md) asks for one p
 So two separate core results would each stand on one side only. That is why the proposal keeps one.
 
 **Known gaps**
-- *Each half still leans on the other for its second side.* The readings half would fill its own with a strand's average reading, taken from its arrows, shown to tick by this pull. The arrows half would fill its own with a light cone for every step that hides its order.
+- *Each half still leans on the other for its second side.* The readings half would fill its own with a path's average reading, taken from its arrows, shown to tick by this pull. The arrows half would fill its own with a light cone for every step that hides its order.
 - *Reality Check:* no target is met through 2.11 on either side, before or after. The [score](../../../../../docs/BOTH-SIDES.md#the-score-beside-it-reality-check) stays empty for this piece.
 - *3.3.3.4.21's piece still has both sides open.* The clocks' gap was meant to fill one of them. The shorter proof here goes round it.
 
@@ -74,7 +74,7 @@ What is proved here is how the gap between clocks that pull on each other moves.
 
 The rest is where gravity would come in. On [4.4.36](../../../../4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md), if the size of a place ticks by 2.11's form, content has one slot to enter by: the rest. And this page says where a rest can stay: where the far parts make one whole, as a coasting clock's do, and not in arrows facing a far step that adds two pages, or a far mirror. So to reach gravity it would take
 1. a proof that the size of a place ticks this way, which 4.4.36 assumes, and
-2. a link from arrows to that rest: how much content a strand carries, counted from its squares, entering the tick of the place's size. For that, the clocks of the world have to be tied to the clocks that make up a strand's arrow, for instance as their total ([3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md)).
+2. a link from arrows to that rest: how much content a path carries, counted from its squares, entering the tick of the place's size. For that, the clocks of the world have to be tied to the clocks that make up a path's arrow, for instance as their total ([3.3.3.4.26](../3_3_3_4_26__total-of-clocks/README.md)).
 
 Both are open. The second is where quantum theory and gravity would really meet.
 
@@ -83,7 +83,7 @@ Both are open. The second is where quantum theory and gravity would really meet.
 | Result | Where it rests |
 |---|---|
 | Complex values (C82) | turns are multiplications (C119, from axiom 2b) and core results 2.13 to 2.15 |
-| Threads, the ties between strands (C98) | the same |
+| Threads, the ties between paths (C98) | the same |
 | Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. Its wording still names 2.11, and would need a second look |
 | The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, now and as proposed. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
 
@@ -109,7 +109,7 @@ f(a·u + b·v) − f(0) = a·(f(u) − f(0)) + b·(f(v) − f(0)).
 |---|---|
 | Any number of far pages, not only two, with one argument | pass |
 | The clock half from own zero, own motion and the hidden order, with no fourth condition, on every dial | pass |
-| The arrow half without a far step that adds: a far strand's mirror is enough, and no circle through 2.11 | pass, along one direction. A mirror is half a tick. The whole tick isn't settled: by hand it seems to need a look besides, as said above. The mirror's Lean uses nothing of 2.11 |
+| The arrow half without a far step that adds: a far path's mirror is enough, and no circle through 2.11 | pass, along one direction. A mirror is half a tick. The whole tick isn't settled: by hand it seems to need a look besides, as said above. The mirror's Lean uses nothing of 2.11 |
 | The build's check finds a quantum and a relativity result on it | pass |
 | *Hoped for as well:* the same work fills 3.3.3.4.21's missing relativity side | miss, as said above |
 
@@ -121,7 +121,7 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## Future work
 
-- *A whole far tick.* Prove that a far strand's whole tick is a far step whose parts make one whole. With the far look of [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md), which asks that a blank page gets nought and so leaves no rest, the arrows half could then stand on a far strand that ticks and may be looked at, with no adding put in. That page has it for a far *gap* between clocks.
+- *A whole far tick.* Prove that a far path's whole tick is a far step whose parts make one whole. With the far look of [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md), which asks that a blank page gets nought and so leaves no rest, the arrows half could then stand on a far path that ticks and may be looked at, with no adding put in. That page has it for a far *gap* between clocks.
 - *A clock and an arrow as one thing* in more than one direction of space, and without the two readings that 3.3.3.4.25 puts in, neither of them adopted.
 - *The bound on how hard clocks pull,* drawn from the hidden order in place of the no-signal condition.
 
@@ -136,7 +136,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean
 | `pull_is_rest_and_gaps_when_order_hidden` | 2.11's conclusion, on every dial, from the one result |
 | `step_hides_order_if_and_only_if_tick_of_rest_and_gaps` | own zero, own motion and a hidden order are all it takes |
 | `order_hidden_if_and_only_if_shares` | the arrows half, weights 1 and 1 |
-| `shares_without_rest_when_trades_with_far_mirror` | half a tick on the far strand, its inner mirror, is enough, if both orders write the same |
+| `shares_without_rest_when_trades_with_far_mirror` | half a tick on the far path, its inner mirror, is enough, if both orders write the same |
 | `step_is_table_of_orthogonal_columns_of_equal_length_when_trades_with_far_mirror_and_squares_kept` | with squares kept, the columns of the step here then stand at right angles and are equally long |
 | `keeps_own_zero_if_and_only_if_shares_total_zero` | own zero is a separate matter: the shares total nought, so only gaps are read |
 | `mirrors_hide_order` | the step of 3.3.3.4.20 is one of the steps this is about |

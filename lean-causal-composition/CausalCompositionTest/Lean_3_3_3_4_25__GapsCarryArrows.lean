@@ -34,7 +34,7 @@ def oneMoved : Readings (Fin 3) := readingsOf (ring 2) (fun _ => 0) fun j => if 
 -- The same by the log's own table, from the arrow 2 along at cell 0.
 #guard arrowShown (onArrows (lineTable (ring 2) 1 1) (arrowOf 1 1 1 oneMoved)) = ([2, 0, 2], [2, -2, 0])
 
--- Someone looks, and the strand is at cell 0. The gaps left are 2, 0, 0. They total 2, and no three values have such gaps.
+-- Someone looks, and the path is at cell 0. The gaps left are 2, 0, 0. They total 2, and no three values have such gaps.
 #guard shown (lookReadings (fun j => decide (j = 0)) (tickReadings (ring 2) 1 1 oneMoved)) = ([0, 0, 0], [2, 0, 0])
 
 -- A tick after that look. New gaps 2, 0, 0; pulls −2, 0, 2; so motions −2, 0, 2 and gaps 4, 0, 0. The gaps' total has grown by 2, as everything does, and by nothing else.

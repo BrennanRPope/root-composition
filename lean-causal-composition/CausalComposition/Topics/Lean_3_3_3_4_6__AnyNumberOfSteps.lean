@@ -5,9 +5,9 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_6__any-number-of-steps/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  Any number of strands share one table: a whole number for each way of choosing one entry on every strand. A step sits on one strand and applies to it a rule that adds.
+  Any number of paths share one table: a whole number for each way of choosing one entry on every path. A step sits on one path and applies to it a rule that adds.
   1. `adding_is_a_mix`: on finitely many entries, a rule that adds is a whole-number matrix.
-  2. `steps_on_two_strands_swap`: two such steps on different strands trade places. It is 3.3.3.4.5's `adding_trades_places`, with the other strand's entries as the far branches.
+  2. `steps_on_two_time_paths_swap`: two such steps on different paths trade places. It is 3.3.3.4.5's `adding_trades_places`, with the other path's entries as the far branches.
   3. `any_legal_order_one_table`: any number of steps, in any legal write order, give one table. 3.3.3.4.1's `legal_orders_agree` carries 2 to the whole log.
 
   Known: 2 is the textbook fact that operators on different factors commute. The joint table is put in. See the page's Known vs new.
@@ -20,15 +20,15 @@ open WriteOrder HiddenOrderForcesAdding
 
 variable {P ι κ E : Type} [DecidableEq P] [DecidableEq ι]
 
-/-! ## The shared table and a step on one strand -/
+/-! ## The shared table and a step on one path -/
 
-/-- The joint table of the strands P, each with entries ι: one whole number for each way x of choosing an entry on every strand. -/
+/-- The joint table of the paths P, each with entries ι: one whole number for each way x of choosing an entry on every path. -/
 abbrev Joint (P ι : Type) := (P → ι) → Int
 
-/-- The choice x with strand p's entry changed to i. -/
+/-- The choice x with path p's entry changed to i. -/
 def put (p : P) (i : ι) (x : P → ι) : P → ι := fun q => if q = p then i else x q
 
-/-- **A step on strand p:** the other strands' entries say which branch we are on, and the rule f is applied to each branch by itself. -/
+/-- **A step on path p:** the other paths' entries say which branch we are on, and the rule f is applied to each branch by itself. -/
 def stepOn (p : P) (f : (ι → Int) → ι → Int) (T : Joint P ι) : Joint P ι := fun x => f (fun i => T (put p i x)) (x p)
 
 /-! ## 1. A rule that adds is a matrix -/
@@ -58,7 +58,7 @@ theorem adding_is_a_mix {entries : List ι} (once : entries.Nodup) (all : ∀ i,
   rw [whole] at this
   exact this.trans (congrArg List.sum (List.map_congr_left fun b _ => Int.mul_comm ..))
 
-/-! ## 2. Two strands -/
+/-! ## 2. Two paths -/
 
 omit [DecidableEq ι] in
 theorem put_put {p q : P} (h : p ≠ q) (i b : ι) (x : P → ι) : put q b (put p i x) = put p i (put q b x) := funext fun r => by
@@ -70,9 +70,9 @@ theorem put_put {p q : P} (h : p ≠ q) (i b : ι) (x : P → ι) : put q b (put
 omit [DecidableEq ι] in
 theorem put_elsewhere {p q : P} (h : q ≠ p) (i : ι) (x : P → ι) : put p i x q = x q := ite_eq_right h
 
-/-- **Adding steps on two different strands trade places.** Shape: one works along the rows of the table and the other along its columns.
+/-- **Adding steps on two different paths trade places.** Shape: one works along the rows of the table and the other along its columns.
 To the rule on p, the step on q is a far matrix that mixes its branches, and a rule that adds doesn't notice that. -/
-theorem steps_on_two_strands_swap {entries : List ι} (once : entries.Nodup) (all : ∀ i, i ∈ entries) {p q : P} (h : p ≠ q) {f g : (ι → Int) → ι → Int} (hf : Adds f) (hg : Adds g) (T : Joint P ι) :
+theorem steps_on_two_time_paths_swap {entries : List ι} (once : entries.Nodup) (all : ∀ i, i ∈ entries) {p q : P} (h : p ≠ q) {f g : (ι → Int) → ι → Int} (hf : Adds f) (hg : Adds g) (T : Joint P ι) :
     stepOn p f (stepOn q g T) = stepOn q g (stepOn p f T) := funext fun x => by
   have far : (fun i => g (fun b => T (put q b (put p i x))) (put p i x q)) = mix entries (fun (_ : Unit) b => g (unit b) (x q)) (fun b i => T (put p i (put q b x))) () := funext fun i => by
     rw [put_elsewhere h.symm, adding_is_a_mix once all hg]
@@ -83,13 +83,13 @@ theorem steps_on_two_strands_swap {entries : List ι} (once : entries.Nodup) (al
 
 /-! ## 3. The whole log -/
 
-/-- The table after the steps of the list l, written one after another: step e sits on strand `at_ e` and applies `rule e`. -/
+/-- The table after the steps of the list l, written one after another: step e sits on path `at_ e` and applies `rule e`. -/
 def written (at_ : E → P) (rule : E → (ι → Int) → ι → Int) (T : Joint P ι) (l : List E) : Joint P ι := l.foldl (fun T e => stepOn (at_ e) (rule e) T) T
 
 /-- **Any number of adding steps, one table.**
-Plain words: many far-apart writers share one ledger, and each applies steps that add to their own strand. However the steps are shuffled, as long as causes still come before effects, the finished ledger is the same, signs and all.
-Shape: a net of events hanging on parallel strands; any way of reading it from the bottom up ends in the same picture.
-Formal: let every `rule e` add, let the entries be listed, and let `before` relate any two different events on one strand one way round or the other. Then two legal write orders of the same events give equal tables, from any table T. -/
+Plain words: many far-apart writers share one ledger, and each applies steps that add to their own path. However the steps are shuffled, as long as causes still come before effects, the finished ledger is the same, signs and all.
+Shape: a net of events hanging on parallel paths; any way of reading it from the bottom up ends in the same picture.
+Formal: let every `rule e` add, let the entries be listed, and let `before` relate any two different events on one path one way round or the other. Then two legal write orders of the same events give equal tables, from any table T. -/
 theorem any_legal_order_one_table {entries : List ι} (once : entries.Nodup) (all : ∀ i, i ∈ entries) {before : E → E → Prop} {at_ : E → P} {rule : E → (ι → Int) → ι → Int} (adds : ∀ e, Adds (rule e))
     (own : ∀ d e, at_ d = at_ e → d = e ∨ before d e ∨ before e d) (T : Joint P ι) {l l' : List E} (legal : Legal before l) (legal' : Legal before l') (same : l.Perm l') :
     written at_ rule T l = written at_ rule T l' := by
@@ -102,6 +102,6 @@ theorem any_legal_order_one_table {entries : List ι} (once : entries.Nodup) (al
     · rw [r]
     · exact absurd r free'
     · exact absurd r free
-  · exact steps_on_two_strands_swap once all h (adds e) (adds d) _
+  · exact steps_on_two_time_paths_swap once all h (adds e) (adds d) _
 
 end AnyNumberOfSteps
