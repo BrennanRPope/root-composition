@@ -85,7 +85,7 @@ The first result needs nothing of a value but that two of them can be put togeth
 | **Untied** | far-apart ticks have no order that shows, whatever pull with its own zero the clocks have (`every_pull_hides_order_on_own_readings`) | a step that doesn't care how long the arrow is hides its order from a far step that adds two pages, bent or not (`bent_step_hides_order_on_own_arrows`) |
 | **One tied step** | the pull has to be straight | the step has to add (`adds_if_and_only_if_trades_with_one_tied_step`) |
 
-*For quantum theory* this is a fact with a history. Weinberg looked for bent versions of quantum theory in 1989, and kept just this freedom from length. Gisin and Polchinski then showed that such steps send signals as soon as two things are tied. Here the size of the tie comes out: one step is enough.
+*For quantum theory* this is a fact with a history. Weinberg looked for bent versions of quantum theory in 1989, and kept just this freedom from length. Gisin then showed that such steps can send signals once two things are tied. Polchinski showed that the signals can be kept out, by treating separated things in another way, but that the branches of the wave function can then talk to each other. Here each page of the table is stepped by itself, as in Gisin's case, and the size of the tie comes out: one step is enough.
 
 *Where the sides differ.* Arrows get their ties from shared meetings. Clocks that each keep their own readings have none. **That is the gap, seen from both sides at once.**
 
@@ -161,7 +161,8 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_34__OneTiedStep.lean`](
 | Piece | Status |
 |---|---|
 | A log whose events read only their parents is the same in every order | known: confluence; 4.4.38 |
-| Bent steps that don't care for the arrow's length are harmless on untied systems and signal through tied ones | known: Weinberg 1989; Gisin 1990; Polchinski 1991 |
+| Bent steps that don't care for the arrow's length are harmless on untied systems and can signal through tied ones | known: Weinberg 1989; Gisin 1990 |
+| Bent steps can be kept from signalling, at the price of branches that talk to each other | known: Polchinski 1991. The steps on this page aren't treated that way |
 | A table is a sum of a row part and a column part exactly when its little squares close | known: elementary, the "no interaction" case in statistics |
 | Equal changes up and down make a whole-number function a straight line | known: Jensen's equation, in whole steps |
 | The hidden order of two clocks drawn from a growing log, that it leaves the pull free, and that one tied step in one entry settles it | ours as statements and Lean proofs, put together from the known pieces above. Not searched for in print. Not new physics |
@@ -170,6 +171,6 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_34__OneTiedStep.lean`](
 
 - S. Weinberg, "Testing quantum mechanics", Ann. Phys. 194 (1989) 336–386.
 - N. Gisin, "Weinberg's non-linear quantum mechanics and supraluminal communications", Phys. Lett. A 143 (1990) 1–2.
-- J. Polchinski, "Weinberg's nonlinear quantum mechanics and the Einstein–Podolsky–Rosen paradox", Phys. Rev. Lett. 66 (1991) 397–400.
+- J. Polchinski, "Weinberg's nonlinear quantum mechanics and the Einstein–Podolsky–Rosen paradox", Phys. Rev. Lett. 66 (1991) 397–400. [Abstract](https://ntrs.nasa.gov/citations/19910038898) read for this page.
 
-Cited from general knowledge, not reread for this page.
+The first two are cited from general knowledge, not reread.
