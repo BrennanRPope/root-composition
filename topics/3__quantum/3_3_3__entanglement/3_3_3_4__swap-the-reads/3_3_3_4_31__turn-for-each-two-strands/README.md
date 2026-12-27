@@ -2,7 +2,7 @@
 
 **Tree [3.3.3.4.31-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3.3.4 Swap the reads
 
-**What this is.** On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) a clock's rate is how many strands stand in its cell, if each two strands there add one fixed turn at each tick. That turn is put in by hand. **The axioms that were looked at don't give it, and they don't forbid it** (the meeting of core results 2.13 to 2.15, locality and a hidden order; put together by hand). Axioms 3b and 3c are tried on [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md): on a clock made of strands, 3b does give some two of them a turn, and 3c gives none. A meeting only multiplies, so strands that meet get no turn for two. But one sentence is enough, and it is about motion: *strands that stand by in a cell show only as the cell's own zero running, and they do make it run.* That is axiom 2c, own motion, read on a clock made of strands. It asks for exactly what it gives: one and the same turn for each two strands, and not nought. The equivalences are proved in Lean for any rule by which a page's turn goes by the count of strands. The sentence is a candidate and is not adopted. Parent: [3.3.3.4](../README.md).
+**What this is.** On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) a clock's rate is how many strands stand in its cell, if each two strands there add one fixed turn at each tick. That turn is put in by hand. **The axioms that were looked at don't give it, and they don't forbid it** (the meeting of core results 2.13 to 2.15, locality and a hidden order; put together by hand). Axioms 3b and 3c are tried on [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md): on a clock made of strands, 3b does give some two of them a turn, and 3c gives none (3c by hand). A meeting only multiplies, so strands that meet get no turn for two. But one sentence is enough, and it is about motion: *strands that stand by in a cell show only as the cell's own zero running, and they do make it run.* That is axiom 2c, own motion, read on a clock made of strands. It asks for exactly what it gives: one and the same turn for each two strands, and not nought. The equivalences are proved in Lean for any rule by which a page's turn goes by the count of strands. The sentence is a candidate and is not adopted. Parent: [3.3.3.4](../README.md).
 
 ![How far a page is turned over how many strands stand in the cell: a straight line, one bend everywhere, and a bend that doubles](figures/tt1_the_bend.png)
 
@@ -58,7 +58,7 @@ The turn that 3.3.3.4.30 put in by hand is this one (`pairTurn_equal_one_turn_fo
 
 ## 4. The one sentence
 
-> **Strands are motion** (a candidate, not adopted): strands that stand by in a cell show only as that cell's own zero running, and they do make it run.
+> **Each strand adds the same bit of motion to its clock** (a candidate, not adopted): strands that stand by in a cell show only as that cell's own zero running, and they do make it run.
 
 It isn't on the axioms page. There, 2c says that no point can tell it is moving. It doesn't say what in a cell *is* its motion. This sentence says it: how many strands stand there. By the results above it is the same demand as "each two strands in a cell add one fixed turn, not nought", so it is an assumption and not a derivation. What it gains is that it says the turn in the words of an axiom that is already there, and that it ties the two sides. How large the turn is stays open: it says how many strands it takes to get a clock going, as a mass does.
 
@@ -79,7 +79,7 @@ No shared piece is offered yet. The equivalence speaks to both sides, but neithe
 
 **What it could become**
 
-- **What in a cell is its motion?** If something already on the axioms page answers that, the sentence is derived and nothing is added. One place to look is the pull (axiom 3b with core result 2.11): what a clock's motion gains, its neighbours lose, as strands do when they move over. That route must not take the clock net's rule as given. The rule is made of that pull, and the turn is meant to explain the rule. *Tried since* on [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md): if a clock is made of strands and strands are kept, the sentence follows. It takes that there is a pull, and not the rule. The strands we have meet its conditions nearly.
+- **What in a cell is its motion?** If something already on the axioms page answers that, the sentence is derived and nothing is added. One place to look is the pull (axiom 3b with core result 2.11): what a clock's motion gains, its neighbours lose, as strands do when they move over. That route must not take the clock net's rule as given. The rule is made of that pull, and the turn is meant to explain the rule. *Tried since* on [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md): if a clock is made of strands that are kept, its neighbours see its hand and not its count, and it is pulled at all, the sentence follows (with some gaps that bring one strand to an empty cell). It takes that there is a pull, and not the rule. The strands we have meet its conditions nearly.
 - **Own motion for the whole tick.** Here strands standing by don't show in the *turns*. How readily strands move over does go by how many there are, and P5 leaves that out. For large crowds it hardly matters. As a theorem it needs a bound.
 
 ## How it was found
@@ -127,7 +127,7 @@ One argument for every count, not count by count.
 - That the tick which turns each strand alone meets the axioms looked at (locality, meetings that group and lose nothing, a hidden order) is put together by hand from results proved elsewhere. Axioms 3b and 3c are not among them: such a tick can't meet 3b on a clock made of strands (3.3.3.4.32).
 - That a tick *with* a turn for two meets them too is in Lean for the hidden order only (3.3.3.4.30). That it reads only its own cell and loses nothing is by its form. Whether such a tick is still a multiplication by a cell's values (C119) was not looked at.
 - In P4 the size of the turn for each two strands is chosen, as on 3.3.3.4.30, so that a full cell of the 320 turns by one radian a tick. Which rule follows the clock net is shown at that size and for 60 ticks.
-- "Strands are motion" is a candidate. Nothing on this page is adopted, and AXIOMS.md is not changed.
+- The sentence of section 4 is a candidate. Nothing on this page is adopted, and AXIOMS.md is not changed.
 - Checked and not proved: P4, P5 and P6. P2 shows core result 2.14 at work for crowds of up to three and could not have come out otherwise.
 
 ## Files

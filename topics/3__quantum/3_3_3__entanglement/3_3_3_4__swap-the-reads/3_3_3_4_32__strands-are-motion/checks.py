@@ -1,4 +1,4 @@
-"""3.3.3.4.32: are strands a clock's motion? M1 to M3 are exact, in whole numbers; M4 and M5 are floats."""
+"""3.3.3.4.32: does each strand add the same bit of motion to its clock? M1 to M3 are exact, in whole numbers; M4 and M5 are floats."""
 import itertools, json, os
 from math import lgamma
 import numpy as np

@@ -60,7 +60,7 @@ Put the halves together. The gap moves what stands there, by the sine. What stan
 
 *Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, all within 0.7 of a radian, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
 
-*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
+*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does, by hand: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
 
 ![The average hand of 20, 80 and 800 strands against the clock net](figures/wr4_many_strands.png)
 

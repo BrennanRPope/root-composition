@@ -1,5 +1,5 @@
 /-
-  Tests of Lean_3_3_3_4_32__StrandsAreMotion: how far a clock moved, crowds built on a dial, and the clock whose crowd doubles.
+  Tests of Lean_3_3_3_4_32__StrandsAreMotion: how far a clock moved, the clock whose strands are kept, crowds built on a dial, and the clock whose crowd doubles.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_32__StrandsAreMotion
@@ -8,6 +8,14 @@ open StrandsAreMotion TurnForEachTwoStrands OwnZeroTick
 
 -- From 3 to 7 is 4 marks on, and from 7 to 3 is 4 back.
 #guard moved intSteps 3 7 = 4 ∧ moved intSteps 7 3 = -4
+
+-- The clock whose strands are kept went from 2 to 5. With no gaps it goes on to 8, with its left neighbour one mark ahead to 9, and with gaps of 2 and 1 behind to 5.
+#guard pulledByBothGaps 2 5 5 5 = 8 ∧ pulledByBothGaps 2 5 6 5 = 9 ∧ pulledByBothGaps 2 5 3 4 = 5
+-- With 3 strands there: nobody moves, one comes, and all three leave. The last asks for three to stand there, and the others for none.
+#guard [(5, 5), (6, 5), (3, 4)].map (fun (left, right) => crowdFollowsGaps 3 5 left right) = [3, 4, 0]
+#guard [(5, 5), (6, 5), (3, 4)].map (fun (left, right) => leavingByGaps 5 left right) = [0, 0, 3]
+-- A ring shows 5, 7 and 4, with 3, 6 and 2 strands. The gaps add up to 1, -5 and 4, so 4, 1 and 6 stand there next: eleven, as before.
+#guard (crowdFollowsGaps 3 5 7 4, crowdFollowsGaps 6 7 5 4, crowdFollowsGaps 2 4 7 5) = (4, 1, 6)
 
 -- Crowds built in five steps. Dial 0: one comes each time. Dial 1: 0, 1, 3, 7, 15. Dial 2: 0, 1, 4, 13, 40.
 #guard [0, 1, 2, 3, 4].map (crowdOnDial 0) = [0, 1, 2, 3, 4]
