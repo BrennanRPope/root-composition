@@ -117,7 +117,7 @@ def Dom : Cone → Cone → K × K → Prop
   | c1, c1, _ => True
   | c2, c2, _ => True
 
-theorem chart_trans (c d : Cone) (v : K × K) (h : Dom c d v) :
+theorem transition_keeps_chart_point (c d : Cone) (v : K × K) (h : Dom c d v) :
     chart d (trans c d v) = chart c v := by
   rcases v with ⟨x, y⟩
   cases c <;> cases d <;> dsimp only [Dom, trans, chart] at h ⊢
@@ -135,16 +135,16 @@ theorem inChart_iff (c d : Cone) (v : K × K) : InChart d (chart c v) ↔ Dom c 
       | (cases hw; done)
       | (injection hw with hw <;> (try injection hw with hw) <;> (try constructive_split_parts) <;> constructive_arith)
       | constructive_arith
-  · intro h; exact ⟨_, chart_trans c d v h⟩
+  · intro h; exact ⟨_, transition_keeps_chart_point c d v h⟩
 
 /-- The cocycle condition, from injectivity: c → d → e equals c → e on the
 triple overlap. -/
 theorem trans_cocycle (c d e : Cone) (v : K × K) (hd : Dom c d v) (he : Dom c e v) :
     trans d e (trans c d v) = trans c e v := by
   have hde : Dom d e (trans c d v) := by
-    rw [← inChart_iff, chart_trans c d v hd, inChart_iff]; exact he
+    rw [← inChart_iff, transition_keeps_chart_point c d v hd, inChart_iff]; exact he
   apply chart_injective e
-  rw [chart_trans d e _ hde, chart_trans c d v hd, chart_trans c e v he]
+  rw [transition_keeps_chart_point d e _ hde, transition_keeps_chart_point c d v hd, transition_keeps_chart_point c e v he]
 
 /-- Each chart's origin is one of the three fixed points [0:0:1], [1:0:0],
 [0:1:0], and it lies in that chart only. -/

@@ -363,7 +363,6 @@ CircleOp.Toric.InChart2 name
 CircleOp.Toric.P1 name
 CircleOp.Toric.P1.equivProjectivization name
 CircleOp.Toric.P2.Dom name
-CircleOp.Toric.P2.chart_trans variables
 CircleOp.Toric.P2.chart_wind variables
 CircleOp.Toric.P2.fan_count name
 CircleOp.Toric.P2.origin_in_one_chart name
@@ -373,6 +372,7 @@ CircleOp.Toric.P2.trans01_circ name+variables
 CircleOp.Toric.P2.trans02_circ name+variables
 CircleOp.Toric.P2.trans_cocycle name+variables
 CircleOp.Toric.P2.trans_wind name
+CircleOp.Toric.P2.transition_keeps_chart_point variables
 CircleOp.Toric.chart1 name
 CircleOp.Toric.chart1_cover name
 CircleOp.Toric.chart1_trans variables

@@ -16,7 +16,7 @@
 
 **Lead worth following:** Klauder's *affine quantization* is built on this very group, with [Q, D] = iħQ in place of [Q, P] = iħ. It is the closest existing bridge from our affine twist to quantum mechanics, and it is where the order dial's i would enter. Next step: see whether the dial k (and its centre −1/k) has a natural meaning there.
 
-Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: `lean/Lean_3_1__WhyI.lean`, 21 small integer identities, **compiled** in the shared library (`CausalComposition.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
+Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: [Lean_3_1__WhyI.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1__WhyI.lean), small integer identities, in the physics library (`CausalComposition.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
 
 Method (Nov 25): build from existing published work, not new inventions. Every claim below cites its source; anything beyond the sources is labeled *ours*.
 
@@ -147,14 +147,13 @@ Multiply the steps of a path in the Heisenberg group and the central part record
 - "Length" means an invariant inner product on the group (left-invariant metric); "keeps size" means a unitary representation; characters are assumed continuous.
 - Checks G1–G4 use a discretized wave (4096 points, FFT); "keeps sign" means less than 10⁻³ of the weight crosses zero frequency.
 - The literature survey is from my reading, spot-checked against current sources for Renou et al., the 2022 experiments, the 2026 dispute, Stueckelberg, Hestenes and Klauder; other citations are textbook and not re-fetched.
-- `lean/Lean_3_1__WhyI.lean` was written without a Lean toolchain; it is plain integer algebra proved with `grind`, but it must be compiled before it joins the library.
 - Path checks P1–P9 use finite matrices and finite lattices; for unbounded Hamiltonians the convergence statement is Chernoff's theorem, cited, not proved here. "Sum over paths" means sums over lattice positions; continuum path measures are not claimed.
 
 ## Files
 
 - `checks.py` → `checks_output.txt`: 44/44 pass (numpy, sympy, scipy).
 - `figures.py` → `figures/fig1` … `fig14` (PNG, labeled; fig10–14 are the path-integral section).
-- `lean/Lean_3_1__WhyI.lean`: 21 theorems, core Lean 4, no imports, no `sorry`. Compiled in the shared library as `CausalComposition/Topics/Lean_3_1__WhyI.lean` (standard axioms only).
+- [Lean_3_1__WhyI.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1__WhyI.lean): core Lean 4, no `sorry`. In the physics library, standard axioms only.
 - `bridge-paper/` (DRAFT, Nov 28): this paper's widened version, "why quantum needs i, and a small bridge toward gravity": a constant energy shift is invisible only when it commutes with everything, which is why quantum mechanics needs i and exactly where gravity differs. 17 checks, 7 figures; only Part 1 (the short paper's theorem) has steps in Lean. ([write-up](3_1_10__bridge-paper/README.md))
 
 ## Sources

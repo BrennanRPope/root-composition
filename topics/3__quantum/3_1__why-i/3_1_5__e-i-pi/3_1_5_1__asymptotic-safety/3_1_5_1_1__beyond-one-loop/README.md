@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 25, 2026. Follows [asymptotic-safety](../README.md), whose strongest lead was that in 1/g the one-loop flow of g = G k² is exactly a ∘ₖ b = a + b + k·ab with k = −g\*. The task: follow that lead and make sure it holds. Checks: `checks.py`, 23/23 pass (`checks_output.txt`). Pictures: `figures.py`. Lean: `lean/Lean_3_1_5_1_1__BeyondOneLoop.lean` (exact identities only; compiled in the physics library, see below).*
+*Nov 25, 2026. Follows [asymptotic-safety](../README.md), whose strongest lead was that in 1/g the one-loop flow of g = G k² is exactly a ∘ₖ b = a + b + k·ab with k = −g\*. The task: follow that lead and make sure it holds. Checks: `checks.py`, 23/23 pass (`checks_output.txt`). Pictures: `figures.py`. Lean: [Lean_3_1_5_1_1__BeyondOneLoop.lean](../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_5_1_1__BeyondOneLoop.lean) (exact identities only; in the physics library, whose build compiles it).*
 
 ## Verdict
 
@@ -125,14 +125,14 @@ So graviton loops are what turn the plane elliptic (L7). Λ is not the plane's d
 
 ## Lean
 
-`lean/Lean_3_1_5_1_1__BeyondOneLoop.lean` holds exact Int identities: the plane law's generator and its ± exponents, Litim's partial fractions and the 1/46 mismatch, the large-N decoupling in (1/g, λ/g), DEP's extra term with C − A = 30, and the Gaussian boost J² = 4. Proofs use `grind`/`omega`/`decide`, as in `EIPi.lean`. No Lean toolchain was available when this page was written; the file has since joined the physics library, whose build compiles it.
+[Lean_3_1_5_1_1__BeyondOneLoop.lean](../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_5_1_1__BeyondOneLoop.lean) holds exact Int identities: the plane law's generator and its ± exponents, Litim's partial fractions and the 1/46 mismatch, the large-N decoupling in (1/g, λ/g), DEP's extra term with C − A = 30, and the Gaussian boost J² = 4. The file is in the physics library, whose build compiles it.
 
 ## Files
 
 - `README.md` (this page)
 - `checks.py`, `checks_output.txt`, `flows.py`
 - `figures.py`, `figures/b1`–`b5` (SVG and PNG)
-- `lean/Lean_3_1_5_1_1__BeyondOneLoop.lean`
+- [Lean_3_1_5_1_1__BeyondOneLoop.lean](../../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_5_1_1__BeyondOneLoop.lean)
 
 ## Sources
 

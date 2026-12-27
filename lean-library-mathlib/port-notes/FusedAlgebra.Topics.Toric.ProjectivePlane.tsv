@@ -9,7 +9,7 @@ chart_cover	ported	CircleOp.Toric.P2.chart_cover
 InChart	ported	CircleOp.Toric.P2.InChart	
 trans	ported	CircleOp.Toric.P2.trans	
 Dom	ported	CircleOp.Toric.P2.Dom	
-chart_trans	ported	CircleOp.Toric.P2.chart_trans	
+chart_trans	ported	CircleOp.Toric.P2.transition_keeps_chart_point	
 inChart_iff	ported	CircleOp.Toric.P2.inChart_iff	
 trans_cocycle	ported	CircleOp.Toric.P2.trans_cocycle	
 origin_in_one_chart	ported	CircleOp.Toric.P2.origin_in_one_chart	
