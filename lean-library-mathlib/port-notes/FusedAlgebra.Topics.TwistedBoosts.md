@@ -16,7 +16,7 @@
   `den_eq`, `normSq_den`, `den_ne_zero`, `norm_twist` (`‖twist‖ = 1`), `shapeSubmonoid` and
   `shape_mem_shapeSubmonoid` (the shape is a submonoid of the matrices: the "one group per dial"
   remark, as far as it is cheap; it is a monoid, the group needs `sdet ≠ 0`), `det_shape`
-  (`sdet` is `Matrix.det`). `sdet_mul` is now a corollary of `Matrix.det_mul`.
+  (`sdet` is `Matrix.det`). `determinant_of_shape_product_equal_product_of_determinants` is now a corollary of `Matrix.det_mul`.
 - `twist_half_angle` lost its second hypothesis (`X * X + Y * Y ≠ 0`), which follows from
   `X ≠ 0` over an ordered field.
 - `entry_tl`, `entry_br`, `shape_mul` write `1 - q * z` and `α * γ - q * (β * conj δ)` where the

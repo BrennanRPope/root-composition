@@ -98,8 +98,8 @@ theorem under_light [LinearOrder K] [IsStrictOrderedRing K] (u v : K) (hu0 : 0 �
 /-- The unnormalised boost `!![1, u; u, 1]`. -/
 def boost (u : R) : Matrix (Fin 2) (Fin 2) R := !![1, u; u, 1]
 
-/-- Boosts multiply as speeds velocity-add: `B u * B v = (1 + u * v) • B (vel u v)`, written
-without division. -/
+/-- The product of two boosts, entry by entry: `1 + u * v` on the diagonal and `u + v` off it. Where
+`1 + u * v ≠ 0` this is `(1 + u * v) • B (vel u v)`, so boosts multiply as speeds velocity-add. -/
 theorem product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum (u v : R) :
     boost u * boost v = !![1 + u * v, u + v; u + v, 1 + u * v] := by
   rw [boost, boost, mul_fin_two]

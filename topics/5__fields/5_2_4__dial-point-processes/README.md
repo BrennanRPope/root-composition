@@ -14,7 +14,7 @@ Finding: the α-determinantal processes (Shirai–Takahashi 2003) are the dial w
 - checks.py -> checks_output.txt: 101 of 101 checks pass (numpy, scipy). Exact count laws by convolving independent modes;
   Monte Carlo at k = −1, −1/2, −1/3 (superposed fermion copies, spectral sampler), 0 (Poisson), 1/2, 1, 2 (Cox processes
   with m squared real Gaussian fields). Writes results.json (simulation summaries, sample pictures).
-- lean/Lean_5_2_4__DialPointProcesses.lean: 40 theorems, compiles clean, no sorry, standard axioms. See lean/README.md.
+- [Lean_5_2_4__DialPointProcesses.lean](../../../lean-library/FusedAlgebra/Topics/Lean_5_2_4__DialPointProcesses.lean): in the library, no sorry, standard axioms. See [the guide to the file](lean/README.md).
 
 ## Findings
 1. Void = the eigenvalues' aggregate on dial k: 1 + k·aggregate = det(I + kK); −log P(empty) = Σ ℓₖ(μ), so voids look Poisson with mean Σℓₖ(μ). Matches

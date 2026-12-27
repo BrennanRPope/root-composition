@@ -64,7 +64,7 @@ theorem step_is_turned_w (z w : ComplexNumber R) : z ◯ w - z = (1 + z) * w := 
 /-- Squared distances from the wall multiply under the circle operation. -/
 theorem wall_distance_mul (z w : ComplexNumber R) :
     squaredNorm (1 + (z ◯ w)) = squaredNorm (1 + z) * squaredNorm (1 + w) := by
-  rw [slope_of_circ_equal_product_of_slopes]; exact squaredNorm_mul _ _
+  rw [slope_of_circ_equal_product_of_slopes]; exact squared_norm_of_product_equal_product_of_squared_norms _ _
 
 /-- The circle |1 + z| = 1 (centre the wall, through 0) is closed under the circle operation. -/
 theorem circle_closed (z w : ComplexNumber R) (hz : squaredNorm (1 + z) = 1) (hw : squaredNorm (1 + w) = 1) :
