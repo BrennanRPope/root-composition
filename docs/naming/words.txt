@@ -890,6 +890,7 @@ past
 pasts
 patch
 path
+paths
 patterns
 peaked
 per
