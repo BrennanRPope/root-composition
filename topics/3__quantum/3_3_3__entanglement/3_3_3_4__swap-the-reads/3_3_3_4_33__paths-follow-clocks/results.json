@@ -1,0 +1,25 @@
+{
+ "passes": 6,
+ "checks": {
+  "F1 the crowd of the Lean file is the crowd of the runs": true,
+  "F2 no run gets past the limit": true,
+  "F3 floor, worse, nought": true,
+  "F4 for a clock that swings it is very loose": true,
+  "F5 no limit for every start can grow slower": true,
+  "F6 the average hand's own miss goes as one over the number": true
+ },
+ "asked": {
+  "4": 3550.0,
+  "8": 79400.0,
+  "16": 20000000.0,
+  "32": 562000000000.0,
+  "60": 2e+19
+ },
+ "enough": {
+  "4": 4,
+  "8": 16,
+  "16": 16,
+  "32": 26,
+  "60": 42
+ }
+}

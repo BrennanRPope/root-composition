@@ -10,8 +10,8 @@ fundamental ... what if one, like the curvature we found, is really k and d toge
 fundamental if they really are derived."
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **37 of 37 pass** (sympy, numpy, scipy,
-mpmath; three polish checks at 30 digits). Lean: [`FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean)
-(copy in [`lean/`](lean/)), **9 theorems**, core Lean, no `sorry`, compiled in the shared library (3,560 theorems).
+mpmath; three polish checks at 30 digits). Lean: [`FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean),
+core Lean, no `sorry`, compiled in the library.
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). This audit renames and removes nothing; section 9 is a
 proposal for the maintainer to decide.
 

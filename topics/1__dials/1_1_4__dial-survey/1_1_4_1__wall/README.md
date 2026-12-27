@@ -43,5 +43,5 @@ the dial settings where those counts switch off.
 - `wall_checks.py`, `wall_checks_output.txt`, `wall_results.json`: 15 of 15 checks pass.
 - `make_figs.py` → `figs/walls_by_k.svg`, `figs/points_pile_up.svg`, `figs/strength_by_k.svg`
   (the `.inline.svg` copies use the page's colour classes).
-- `Lean_1_1_4_1__DialWall.lean` (library module `FusedAlgebra.Topics.Lean_1_1_4_1__DialWall`): 15 theorems, core Lean 4.37,
-  no sorry. Library build: 116 modules, 2,930 theorems, standard axioms only.
+- [Lean_1_1_4_1__DialWall.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_1_1_4_1__DialWall.lean), in the library: core Lean 4.37,
+  no sorry, standard axioms only.

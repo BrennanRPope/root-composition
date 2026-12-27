@@ -1,4 +1,4 @@
-"""Checks with sympy every identity stated in Lean_1_4_3__CornerWeights.lean (the Lean file could not be compiled here)."""
+"""Checks with sympy every identity stated in the library's Lean_1_4_3__CornerWeights.lean, beside the Lean proofs."""
 import sympy as sp
 ok = []
 def chk(name, e):
