@@ -48,7 +48,7 @@ This rule isn't new. For each event it is the operation on dial minus one, a + b
 
 *The gap:* what action such an event has isn't derived anywhere here. A theory of light needs it.
 
-**Has it been said before?** The pieces, yes. That an event brings its own action is in print for causal sets, and so are actions that count a shared part once and pairs that are tied by an action they share. The one thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
+**Has it been said before?** The pieces, yes. That an event brings its own action is in print for causal sets, and so are a rule of the same shape for functionals of fields, and pairs that are tied by an action they share. The thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
 
 One warning comes from there. The usual action of a causal set belongs to *pairs* of events and not to single ones, and for it the rule of counting once fails. So part 2 of the proposal says something: that the amounts sit on events.
 
@@ -160,13 +160,15 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 | Counting what lies behind either of two, once | known: inclusion and exclusion; the operation on dial minus one, page 1.2.1 |
 | A clock that went and came back counts less | known: relativity |
 | An event that carries an amount of action of its own | known as an idea: each element of a causal set brings an action of about one unit, its sign going up and down at random, or better a phase (Ahmed, Dodelson, Greene and Sorkin 2002, for the size of the dark energy). A recent preprint offers, as a speculation, that every event is one indivisible quantum of action ([*Relational Theory of Time Emerging from Events*](https://www.researchgate.net/publication/392706472_Relational_Theory_of_Time_Emerging_from_Events)). Action as a count of changes: Margolus, Toffoli |
-| Two regions' actions with the shared part counted once | known: for local actions in field theory, F(φ₁ + φ₂ + φ₃) = F(φ₁ + φ₃) − F(φ₃) + F(φ₂ + φ₃), and the operators made from them put the shared part in once by multiplying, where one region is later (Buchholz and Fredenhagen 2020). *It fails* for the usual action of a causal set, which counts pairs: pairs with one end in each part are missed (Dowker, Liu and Lloyd-Jones 2024). So the rule holds here because each event has its own amount |
+| A sum of two with what they share taken off once, for actions | the same shape is known in field theory: a local functional of fields obeys F(φ₁ + φ₂ + φ₃) = F(φ₁ + φ₃) − F(φ₃) + F(φ₂ + φ₃), for φ₁ and φ₂ that live in separate places and a background φ₃ that both share (Buchholz and Fredenhagen 2020). It is said there of fields, not of two regions and their overlap. For regions *it fails* for the usual action of a causal set, which counts pairs: pairs with one end in each part are missed (Dowker, Liu and Lloyd-Jones 2024). So the rule holds here because each event has its own amount |
 | Odds of two far-apart regions with the common past put in once | known: quantum factorizability, formally so in field theory (discussed by Dowker and others, arXiv 2305.16828, 2023) |
 | An action that belongs to a pair and not to either, and ties it | known: the direct action of two charges has one term for both worldlines (Fokker 1929; Wheeler and Feynman 1949); two masses in superposition are tied exactly when the phases from their joint action don't split into a part for each (Christodoulou and others 2022) |
 | Quantum clocks that act on each other get tied | known: Castro Ruiz, Giacomini and Brukner 2017, through gravity |
-| That the action of the shared past, counted once, or two clocks' disagreement at a meeting, is exactly one tied step between the two clocks' readings, and what else is needed for it to make a pull straight | ours as statements and Lean proofs. None found in this search (Dec 27, 2026: about a dozen searches and a dozen papers looked at, most in extracts). The pieces are all known, as the rows above say |
+| That the action of the shared past, counted once, or two clocks' disagreement at a meeting, is exactly one tied step between the two clocks' readings, and what else is needed for it to make a pull straight | ours as statements and Lean proofs. None found in this search (Dec 27, 2026: about a dozen searches and a dozen papers looked at, read in extracts, not whole). The pieces are all known, as the rows above say |
 
 ## Sources
+
+"Looked at" means that extracts were read for this page, not the whole paper.
 
 - L. Lamport, "Time, clocks, and the ordering of events in a distributed system", Commun. ACM 21 (1978) 558–565.
 - A. Berti and others, [*OCEL (Object-Centric Event Log) 2.0 Specification*](https://arxiv.org/pdf/2403.01975), 2023. Looked at for this page.
