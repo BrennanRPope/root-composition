@@ -63,11 +63,11 @@ footer{border-top:1px solid var(--rule)}
 <div>
 <h1>The algebra redraws dark matter and dark energy cleanly, but it does not explain either away</h1>
 <p class="lede">Combining gravity by <span class="b">the circle operation ∘₁ (called mult-add before 1.0)</span> boosts the pull where it is already strong, but the missing pull in galaxies shows up where gravity is <span class="r">weak</span>. And every fused expansion law that drops the cosmological constant is ruled out once supernovae and the DESI acoustic rulers are fit together.</p>
-<p>What the algebra does give is an exact geometric picture: redshifts compose by the circle operation, the standard model's expansion is a circle-operation cube with dial k, a cosmological constant is "growth that composes by the circle operation", and the next rung up cannot carry expansion at all. Nineteen of these statements are proved in core Lean.</p>
+<p>What the algebra does give is an exact geometric picture: redshifts compose by the circle operation, the standard model's expansion is a circle-operation cube with dial k, a cosmological constant is "growth that composes by the circle operation", and the next rung up cannot carry expansion at all. The exact statements behind it are proved in core Lean.</p>
 <div class="figs">
 <div><b class="r">1 to 5%</b><span>of the galaxy gap closed by circle-operation gravity (MOND: 92%)</span></div>
 <div><b class="r">Δχ² ≥ 83</b><span>worse than ΛCDM for every fused law without dark energy</span></div>
-<div><b class="b">19 proofs</b><span>core Lean, no sorry, standard axioms only</span></div>
+<div><b class="b">Proofs</b><span>core Lean, no sorry, standard axioms only</span></div>
 </div>
 </div>
 <div>
@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--rule)}
 <section class="band top" id="lean">
 <div class="wrap">
 <h2>Proofs in core Lean</h2>
-<p><code>Lean_5_5_3__DarkSector.lean</code>: 19 theorems, core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, only the standard axioms (several use none). The physics inputs (Friedmann's equation, Newtonian superposition, the data) are given, not formalised.</p>
+<p><code>lean-causal-composition/CausalComposition/Topics/Lean_5_5_3__DarkSector.lean</code>: core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, only the standard axioms (several use none). The physics inputs (Friedmann's equation, Newtonian superposition, the data) are given, not formalised.</p>
 <div class="scroll">
 <table class="stack">
 <thead><tr><th>Theorem</th><th>What it says</th></tr></thead>
@@ -210,9 +210,9 @@ footer{border-top:1px solid var(--rule)}
 <tr><td><code>redshift_compose</code>, <code>redshift_power</code>, <code>_int</code></td><td>(1+z₁)(1+z₂) = 1 + z₁∘₁z₂; (1+z)ⁿ = 1 + n-fold circle power; blueshifts too</td></tr>
 <tr><td><code>cube_layers</code>, <code>cube_is_mpow3</code></td><td>(1+z)³ = 1 + 3z + 3z² + z³ = 1 + z∘₁z∘₁z</td></tr>
 <tr><td><code>lcdm_is_weighted_cube</code></td><td>Ωm(1+z)³ + (1−Ωm) = 1 + Ωm·(3z + 3z² + z³), over the rationals</td></tr>
-<tr><td><code>madd_growth_is_exponential</code></td><td>growth that composes by the circle operation over time is exponential (constant H)</td></tr>
+<tr><td><code>circ_growth_is_exponential</code></td><td>growth that composes by the circle operation over time is exponential (constant H)</td></tr>
 <tr><td><code>fexp_growth_trivial</code>, <code>'</code>, <code>pow_growth_trivial</code></td><td>rung-3 composition, either order, with no growth at t = 0 forces no growth ever</td></tr>
-<tr><td><code>madd_ge_add</code>, <code>mfold_ge_sum</code>, <code>madd_excess</code></td><td>The circle operation of non-negative pulls is at least their sum; the extra is the corner ab</td></tr>
+<tr><td><code>circ_ge_add</code>, <code>foldCirc_ge_sum</code>, <code>CircleOp.circ_def</code></td><td>The circle operation of non-negative pulls is at least their sum; the extra is the corner ab</td></tr>
 <tr><td><code>corner_le_quarter</code></td><td>4ab ≤ (a+b)²: the corner fades as pulls weaken</td></tr>
 <tr><td><code>minv_lift</code>, <code>mu_is_neg_minv</code></td><td>x ∘₁ y = 0 gives (1+x)(1+y) = 1 and (1+x)(−y) = x: MOND's simple μ is minus the circle inverse</td></tr>
 <tr><td><code>simple_mond_square</code>, <code>deep_mond_square</code></td><td>simple MOND as square = two rectangles; deep MOND as square = rectangle g<sub>N</sub> × a0</td></tr>
@@ -237,7 +237,7 @@ footer{border-top:1px solid var(--rule)}
 <footer class="band" id="files">
 <div class="wrap">
 <h2>Files and sources</h2>
-<p>In this page's folder: <code>sparc_fits.py</code>, <code>expansion_fits.py</code>, <code>uncertainties.py</code>, <code>figures.py</code>, results as JSON, <code>Lean_5_5_3__DarkSector.lean</code>, and <code>data/SOURCES.md</code>.</p>
+<p>In this page's folder: <code>sparc_fits.py</code>, <code>expansion_fits.py</code>, <code>uncertainties.py</code>, <code>figures.py</code>, results as JSON, and <code>data/SOURCES.md</code>.</p>
 <p class="mute">Data: SPARC (Lelli, McGaugh &amp; Schombert 2016; the official server was unreachable, so public GitHub copies were used and spot-checked), Pantheon+ (Scolnic et al. 2022; Brout et al. 2022), DESI DR2 BAO (2025). MOND and RAR forms: Milgrom 1983; McGaugh, Lelli &amp; Schombert 2016. Halo: Navarro, Frenk &amp; White 1996, with H₀ = 73 to match SPARC distances.</p>
 <p class="mute">Polish (Nov 26): every fitted number on this page was refined from its stored answer (Newton steps for the expansion laws and the one- and two-number gravity laws, tighter per-galaxy mass-to-light searches, a finer scan of the exp-map scale, and the NFW halos re-solved from the same starts to 1e-14), about 15 s in all. Ωm, β, the layer weights, every scale and every χ² in the tables are unchanged at the quoted digits. Three free mass-to-light totals moved: Newton and the circle operation 685,295 → 685,294 (60% of galaxies sit on the 1.5 cap and the search had stopped just short of it), NFW 10,774 → 10,730 (some galaxies had stopped at a worse fit). No verdict changes.</p>
 </div>

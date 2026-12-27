@@ -58,3 +58,8 @@ private def betaExample : ShellBounds Fraction :=
 -- B(2, 1), with 2 at least 2: 32/4 is missing at first toward 0, and 4·16 outward.
 #guard (betaOfNumber (ofRat 2) (ofRat 1) (σa := (2 : Fraction)) (σb := 1) (by decide) (fun _ => OrderedFieldFacts.le_refl) (by decide)
   (fun _ => OrderedFieldFacts.le_refl)).lo 0 = 0 - 72
+-- The upper end adds the first step from 1/2 to 2: one box 3/2 wide, at most 2² high, times the falling part to the power 2 + 1.
+#guard (betaOfNumber (ofRat 2) (ofRat 1) (σa := (2 : Fraction)) (σb := 1) (by decide) (fun _ => OrderedFieldFacts.le_refl) (by decide)
+  (fun _ => OrderedFieldFacts.le_refl)).hi 0 =
+  3 / 2 * ((powOfNumber (2 : Fraction) (by decide) (ofRat 2)).hi 0 *
+    (betaFalling (ofRat 3) (w := (1 / 2 : Fraction)) (by decide)).hi 0) + 72

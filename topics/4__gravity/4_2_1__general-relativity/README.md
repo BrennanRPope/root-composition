@@ -99,5 +99,4 @@ decay 0.9983 ± 0.0016 of GR's prediction; LIGO). Pressure was not tested here.
 ## Files
 - checks.py → checks_output.txt, results.json: 44 of 44 checks pass (sympy, mpmath, scipy, numpy).
 - grtools.py: small sympy helper (Christoffels, Riemann, Ricci, Einstein, divergence).
-- lean/Lean_4_2_1__GeneralRelativity.lean: 28 theorems, core Lean 4.37.0-rc1, no sorry; compiled here and merged into
-  the shared library as CausalComposition/Topics/Lean_4_2_1__GeneralRelativity (library builds clean, 2,715 theorems).
+- [Lean_4_2_1__GeneralRelativity.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_2_1__GeneralRelativity.lean): core Lean 4.37.0-rc1, no sorry; in the physics library.

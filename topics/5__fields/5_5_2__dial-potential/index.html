@@ -166,11 +166,11 @@ a{color:var(--dar)}
 
 <section class="band zone" id="lean">
 <h2>Proved in Lean</h2>
-<p>24 theorems in <code>CausalComposition/Topics/Lean_5_5_2__DialPotential</code>, core Lean 4.37, no mathlib, no sorry, standard axioms only; merged into the shared library, which builds clean at 2,807 theorems.</p>
+<p>The theorems are in <code>CausalComposition/Topics/Lean_5_5_2__DialPotential</code>, core Lean 4.37, no mathlib, no sorry, standard axioms only; in the physics library.</p>
 <ul>
-<li>The dial's two symmetries: flip (circK (−k) a b = −circK k (−a) (−b)) and rescaling (if k′s = k, the dial k′ on s·a, s·b is s times the dial k).</li>
+<li>The dial's rescaling: if k′s = k, the dial k′ on s·a, s·b is s times the dial k. The other symmetry, the flip circK (−k) a b = −circK k (−a) (−b), is <code>Conventions.circle_mirror</code> in the library.</li>
 <li>A potential with V(s·k) = sⁿV(k) is V(1)·kⁿ; the double well satisfies that for no n, so an outside scale must set k0.</li>
-<li>The mirror well: k ∘₁ (−k) = −k², (k ∘₁ (−k) + k0²)² = (k0² − k²)², even, zero at ±k0, hump k0⁴, expansion at the dip 4k0²h² + 4k0h³ + h⁴; in the usual normalisation m² = 2λv² and hump height m²v²/8.</li>
+<li>The mirror well: (k ∘₁ (−k) + k0²)² = (k0² − k²)², even, zero at ±k0, hump k0⁴, expansion at the dip 4k0²h² + 4k0h³ + h⁴; in the usual normalisation m² = 2λv² and hump height m²v²/8. The step k ∘₁ (−k) = −k² is <code>CircleOp.Rulecraft.thermostat_residue</code>.</li>
 <li>Exponential fixed point: Ω = 1 and w = λ²/3 − 1 (−7/9 and −1/9 for the conformal slopes), existing only for λ² ≤ 6.</li>
 <li>Exact arithmetic on measured masses: the Coleman–Weinberg mass squared is negative (and stays so with 10 GeV shifts), the Veltman mass is over twice m<sub>H</sub>, and the conformal coupling gives γ = 5/7.</li>
 </ul>
@@ -178,7 +178,7 @@ a{color:var(--dar)}
 
 <section class="band" id="files">
 <h2>Files</h2>
-<p>In this page's folder: <code>search.py</code> (all four rounds, scoring, chance and held-out checks; writes <code>search_output.txt</code> and <code>results.json</code>), <code>sm_rge.py</code> (Higgs running, checked against the published NNLO result: −0.0141 against −0.0143), <code>quintessence.py</code> (rolling-field expansion fits, reusing the dark-sector data), <code>lean/Lean_5_5_2__DialPotential.lean</code>, and this page's builder.</p>
+<p>In this page's folder: <code>search.py</code> (all four rounds, scoring, chance and held-out checks; writes <code>search_output.txt</code> and <code>results.json</code>), <code>sm_rge.py</code> (Higgs running, checked against the published NNLO result: −0.0141 against −0.0143), <code>quintessence.py</code> (rolling-field expansion fits, reusing the dark-sector data), and this page's builder. The Lean file is in the library: <code>lean-causal-composition/CausalComposition/Topics/Lean_5_5_2__DialPotential.lean</code>.</p>
 <p class="mut">Sources: PDG 2024; Buttazzo et al., JHEP 12 (2013) 089; Froggatt and Nielsen, PLB 368 (1996) 96; Shaposhnikov and Wetterich, PLB 683 (2010) 196; Gildener and Weinberg, PRD 13 (1976) 3333; Copeland, Liddle and Wands, PRD 57 (1998) 4686; Damour and Esposito-Farèse, CQG 9 (1992) 2093; Bertotti, Iess and Tortora (Cassini), Nature 425 (2003) 374; Murphy et al. (ESPRESSO), A&A 658 (2022) A123; Pantheon+ (Scolnic et al. 2022); DESI DR2 BAO (2025).</p>
 </section>
 

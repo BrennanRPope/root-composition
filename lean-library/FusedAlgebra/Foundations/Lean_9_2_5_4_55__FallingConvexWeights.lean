@@ -51,7 +51,7 @@ theorem squaredNorm_arrowSum_succ (z : ComplexNumber R) (on_circle : ComplexNumb
         show (1 + (z * arrowSum z n).re) * (1 + (z * arrowSum z n).re) + (0 + (z * arrowSum z n).im) * (0 + (z * arrowSum z n).im)
           = (z * arrowSum z n).re * (z * arrowSum z n).re + (z * arrowSum z n).im * (z * arrowSum z n).im + _
         constructive_ring
-    _ = _ := by rw [ComplexNumber.squaredNorm_mul, on_circle]; constructive_ring
+    _ = _ := by rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, on_circle]; constructive_ring
 
 /-- **The weighted total of the shadows is the bends times the squared lengths, plus what is left at the end.**
     Plain words: weigh the shadows of a turning arrow, and the total comes back as each bend of the weights times the

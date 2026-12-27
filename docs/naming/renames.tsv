@@ -307,7 +307,7 @@ math	ComplexAnalysis.Cx.conj_add	CircleOp.ComplexNumber.conjugate_add	Dec 26, 20
 math	ComplexAnalysis.Cx.I_mul_I_eq_neg_one	CircleOp.ComplexNumber.imaginaryUnit_mul_self_eq_neg_one	Dec 26, 2026	i·i = −1
 math	ComplexAnalysis.Cx.eq_ofReal_add_I_mul	CircleOp.ComplexNumber.eq_ofReal_add_imaginaryUnit_mul	Dec 26, 2026	z = re + i·im
 math	ComplexAnalysis.I_mul_I	CircleOp.ComplexNumber.mul_imaginaryUnit_imaginaryUnit_eq_wall	Dec 26, 2026	i·i = −1, with the wall written out
-math	ComplexAnalysis.normSq_mul	CircleOp.ComplexNumber.squaredNorm_mul	Dec 26, 2026	|z·w|² = |z|²·|w|²
+math	ComplexAnalysis.normSq_mul	CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms	Dec 26, 2026	|z·w|² = |z|²·|w|²
 math	Moves.Limits.BracketConstructiveReals.ComplexNumber	Moves.Limits.BracketConstructiveReals.BracketConstructiveComplex	Dec 26, 2026	complex numbers whose parts are constructive reals
 math	ChebyshevCircle.normSq_nonneg	ChebyshevCircle.squaredNorm_nonneg	Dec 26, 2026	|z|² is not negative
 math	Moves.Limits.ComplexFromConstructiveReals.mul_inv_of_normSq_mul_eq_one	Moves.Limits.ComplexFromConstructiveReals.mul_ofReal_mul_conjugate_eq_one_of_squaredNorm_mul_eq_one	Dec 26, 2026	z times (s·z̄) is 1 when |z|²·s is 1
@@ -459,6 +459,13 @@ mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
 mathlib	CircleOp.Toric.P2.chart_trans	CircleOp.Toric.P2.transition_keeps_chart_point	Dec 26, 2026	moving from chart c to chart d names the same point
+physics	TwistedBoosts.sdet_mul	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	Dec 26, 2026	|α|² + q·|β|² multiplies, for each q
+physics	Precession.nsq_mul	Precession.squared_norm_of_product_equal_product_of_squared_norms	Dec 26, 2026	|a·b|² = |a|²·|b|² for four-part numbers
+physics	Electromagnetism.vD_mul	Electromagnetism.speed_of_composed_boosts_equal_velocity_addition	Dec 26, 2026	v(D₁·D₂) = v(D₁) ⊕ v(D₂)
+physics	Electromagnetism.inv1_boost	Electromagnetism.boost_keeps_difference_of_squared_fields	Dec 26, 2026	E² − B² is the same in every frame
+physics	Electromagnetism.inv2_boost	Electromagnetism.boost_keeps_dot_product_of_fields	Dec 26, 2026	E·B is the same in every frame
+math	CircleOp.ComplexNumber.squaredNorm_mul	CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms	Dec 26, 2026	|z·w|² = |z|²·|w|²
+mathlib	TwistedBoosts.sdet_mul	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	Dec 26, 2026	|α|² + q·|β|² multiplies, for each q
 physics	SharedStrand.Arrows	SharedTimePath.Arrows	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put	SharedTimePath.put	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put_here	SharedTimePath.put_self	Dec 27, 2026	the value set on a path is the value there

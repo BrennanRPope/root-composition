@@ -287,7 +287,7 @@ theorem eq_zero_of_boxStack_eq_zero (P : NonnegPart R) (w : ComplexNumber R) (ou
         calc _ = ComplexNumber.ofReal (d 0) + (w - 1) * (ComplexNumber.ofReal (d 0) * arrowSum w (N + 1) + w * 0) := by constructive_ring
           _ = _ := by rw [vanishes]; constructive_ring
       have sizes := congrArg squaredNorm turned
-      rw [show squaredNorm (ComplexNumber.ofReal (d 0) * w ^ (N + 1)) = _ from ComplexNumber.squaredNorm_mul _ _, ComplexNumber.squaredNorm_pow,
+      rw [show squaredNorm (ComplexNumber.ofReal (d 0) * w ^ (N + 1)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, ComplexNumber.squaredNorm_pow,
         show squaredNorm (ComplexNumber.ofReal (d 0)) = d 0 * d 0 by show d 0 * d 0 + 0 * 0 = _; constructive_ring] at sizes
       exact P.eq_zero_of_mul_self (eq_zero_of_pow_sub_one_mul_eq_zero P (ChebyshevCircle.squaredNorm_nonneg P w) outside apart (P.mul_self _) N (by
         calc _ = d 0 * d 0 * squaredNorm w ^ (N + 1) - d 0 * d 0 := by constructive_ring
@@ -338,7 +338,7 @@ theorem falling_concave_weights_with_zero_total_off_the_unit_circle_are_zero (P 
     | M + 1, rises, turned =>
       refine eq_zero_of_boxStack_eq_zero P w outside apart (M + 1) _ rises (eq_zero_of_squaredNorm_eq_zero P ?_)
       have longer := reversed_boxes_never_longer_outside_the_unit_circle P w outside (M + 1) _ rises
-      rw [← turned, show squaredNorm (w ^ (M + 1) * boxStack w (fallIncrement h) (M + 1)) = _ from ComplexNumber.squaredNorm_mul _ _, ComplexNumber.squaredNorm_pow] at longer
+      rw [← turned, show squaredNorm (w ^ (M + 1) * boxStack w (fallIncrement h) (M + 1)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, ComplexNumber.squaredNorm_pow] at longer
       refine eq_zero_of_pow_sub_one_mul_eq_zero P (ChebyshevCircle.squaredNorm_nonneg P w) outside apart (ChebyshevCircle.squaredNorm_nonneg P _) M (P.eq_zero
         (P.mul (pow_sub_one_nonneg P outside _) (ChebyshevCircle.squaredNorm_nonneg P _)) ?_)
       exact (congrArg P.nonneg (by constructive_ring)).mp longer
@@ -479,8 +479,8 @@ theorem sq_sub_one_mul_rsum_le_squaredNorm_mul_squaredNorm_boxStack (P : NonnegP
     exact rsum_property P.nonneg P.zero (fun _ _ => P.add) _ N fun i below => P.mul (rises i below) (P.natCast _)
   have length : squaredNorm (w - 1) * squaredNorm (boxStack w d N) = r ^ N * r ^ N * squaredNorm (v ^ N * ((w - 1) * boxStack w d N)) := by
     have back := pow_mul_pow_eq_one undo N
-    rw [show squaredNorm (v ^ N * ((w - 1) * boxStack w d N)) = _ from ComplexNumber.squaredNorm_mul _ _,
-      show squaredNorm ((w - 1) * boxStack w d N) = _ from ComplexNumber.squaredNorm_mul _ _, ComplexNumber.squaredNorm_pow, back_length_squared, CommSemiring.mul_pow]
+    rw [show squaredNorm (v ^ N * ((w - 1) * boxStack w d N)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _,
+      show squaredNorm ((w - 1) * boxStack w d N) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, ComplexNumber.squaredNorm_pow, back_length_squared, CommSemiring.mul_pow]
     calc _ = r ^ N * r' ^ N * (r ^ N * r' ^ N) * (squaredNorm (w - 1) * squaredNorm (boxStack w d N)) := by rw [back]; constructive_ring
       _ = _ := by constructive_ring
   have power := CompoundingLimit.pow_nonneg P nonnegative N
@@ -522,18 +522,18 @@ theorem falling_concave_weights_total_off_the_unit_circle_at_least_a_margin (P :
   obtain ⟨b, is_b⟩ : ∃ b, b = rsum (fun j => ComplexNumber.ofReal (rsum (fallIncrement h) (j + 1)) * v ^ j) N := ⟨_, rfl⟩
   have size_b : r ^ N * r ^ N * squaredNorm b = r * r * squaredNorm (reversedBoxStack w (fallIncrement h) N) := by
     have same := congrArg squaredNorm (pow_mul_rsum_eq_mul_reversedBoxStack w v turned_back (fallIncrement h) N)
-    rw [← is_b, show squaredNorm (w ^ N * b) = _ from ComplexNumber.squaredNorm_mul _ _,
-      show squaredNorm (w * _) = _ from ComplexNumber.squaredNorm_mul _ _, ComplexNumber.squaredNorm_pow, length_squared, CommSemiring.mul_pow] at same
+    rw [← is_b, show squaredNorm (w ^ N * b) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _,
+      show squaredNorm (w * _) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, ComplexNumber.squaredNorm_pow, length_squared, CommSemiring.mul_pow] at same
     exact same
   have far := mul_sq_le_squaredNorm_sub P back_nonnegative undo N (pow_sub_one_nonneg P at_least_one N) (w * boxStack w (fallIncrement h) N) b
     (p := squaredNorm (boxStack w (fallIncrement h) N))
-    (by rw [show squaredNorm (w * _) = _ from ComplexNumber.squaredNorm_mul _ _, length_squared])
+    (by rw [show squaredNorm (w * _) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, length_squared])
     (by rw [size_b]; exact (congrArg P.nonneg (by constructive_ring)).mp (P.mul (P.mul nonnegative nonnegative) shorter))
   have parts : (w - 1) * (ComplexNumber.ofReal (h 0) + rsum (fun j => ComplexNumber.ofReal (h (j + 1)) * (w ^ (j + 1) + v ^ (j + 1))) N)
       = w * boxStack w (fallIncrement h) N - b := by
     rw [sub_one_mul_add_rsum_eq_rsum w v turned_back h N ends_at_zero, is_b, boxStack_eq_rsum, ← rsum_mul, ← rsum_sub]
     exact rsum_congr N fun j _ => by rw [rsum_fallIncrement, Semiring.pow_succ]; constructive_ring
-  rw [show squaredNorm ((w - 1) * _) = _ from ComplexNumber.squaredNorm_mul _ _, parts]
+  rw [show squaredNorm ((w - 1) * _) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, parts]
   exact (congrArg P.nonneg (by constructive_ring)).mp
     (P.add (P.mul (ChebyshevCircle.squaredNorm_nonneg P (w - 1)) far) (P.mul reach (P.mul_self (r * (1 - r' ^ N)))))
 
