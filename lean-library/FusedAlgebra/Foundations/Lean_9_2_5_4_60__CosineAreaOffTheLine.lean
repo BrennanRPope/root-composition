@@ -126,10 +126,10 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
   let i : BracketConstructiveComplex α := ComplexNumber.ofReal x * z
   have sum : (ComplexNumber.ofReal (x + d) * z : BracketConstructiveComplex α) = i + j := by
     show _ = ComplexNumber.ofReal x * z + ComplexNumber.ofReal d * z
-    rw [ComplexNumber.ofReal_mul_eq_mk, ComplexNumber.ofReal_mul_eq_mk, ComplexNumber.ofReal_mul_eq_mk]
+    rw [ComplexNumber.ofReal_mul_eq_re_im, ComplexNumber.ofReal_mul_eq_re_im, ComplexNumber.ofReal_mul_eq_re_im]
     exact ComplexNumber.ext (by show (x + d) * z.re = x * z.re + d * z.re; constructive_ring) (by show (x + d) * z.im = x * z.im + d * z.im; constructive_ring)
-  have i_re : i.re = x * z.re := by show (ComplexNumber.ofReal x * z).re = _; rw [ComplexNumber.ofReal_mul_eq_mk]
-  have j_re : j.re = d * z.re := by show (ComplexNumber.ofReal d * z).re = _; rw [ComplexNumber.ofReal_mul_eq_mk]
+  have i_re : i.re = x * z.re := by show (ComplexNumber.ofReal x * z).re = _; rw [ComplexNumber.ofReal_mul_eq_re_im]
+  have j_re : j.re = d * z.re := by show (ComplexNumber.ofReal d * z).re = _; rw [ComplexNumber.ofReal_mul_eq_re_im]
   have undo := expOfComplex_mul_neg j
   have change : twoWaves z (x + d) - twoWaves z x = expOfComplex i * (expOfComplex j - 1) + expOfComplex (-(i + j)) * (1 - expOfComplex j) := by
     show expOfComplex (ComplexNumber.ofReal (x + d) * z) + expOfComplex (-(ComplexNumber.ofReal (x + d) * z)) - (expOfComplex i + expOfComplex (-i)) = _
@@ -139,7 +139,7 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
       _ = _ := by rw [undo]; constructive_ring
   have small := squaredNorm_expOfComplex_sub_one_le j (by rw [j_re]; exact P.mul step_nonneg forward)
   have size_j : squaredNorm j = d * d * squaredNorm z := by
-    show squaredNorm (ComplexNumber.ofReal d * z) = _; rw [ComplexNumber.ofReal_mul_eq_mk]
+    show squaredNorm (ComplexNumber.ofReal d * z) = _; rw [ComplexNumber.ofReal_mul_eq_re_im]
     show d * z.re * (d * z.re) + d * z.im * (d * z.im) = d * d * (z.re * z.re + z.im * z.im); constructive_ring
   have Z0 := ChebyshevCircle.squaredNorm_nonneg P z
   have e0 := fun t : BracketConstructiveReal α => expOfConstructiveReal_nonneg t
@@ -197,7 +197,7 @@ def waveIm (V U : Bracket α) (t : α) : Bracket α :=
 /-- The two brackets are the two parts of the pair of waves. -/
 theorem twoWaves_eq (V U : Bracket α) (t : α) :
     twoWaves (complexOfNumbers V U) (BracketConstructiveReal.ofQ t) = ⟨BracketConstructiveReal.mk (waveRe V U t), BracketConstructiveReal.mk (waveIm V U t)⟩ := by
-  unfold twoWaves; rw [ComplexNumber.ofReal_mul_eq_mk]
+  unfold twoWaves; rw [ComplexNumber.ofReal_mul_eq_re_im]
   show expOfComplex ⟨BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk V, BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk U⟩
     + expOfComplex (-⟨BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk V, BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk U⟩) = _
   rw [← mk_scale, ← mk_scale]; rfl
@@ -320,7 +320,7 @@ theorem cosineSum_eq_sampleSum (F : FallingWeight α) (V U : Bracket α) (n : Na
     rw [BoxAreas.boxPoint_count, last]; show (0 : BracketConstructiveComplex α) * _ = 0; constructive_ring
   have begins : H 0 = 2 * ComplexNumber.ofReal (F.heightAt 0) := by
     show ComplexNumber.ofReal (F.heightAt (boxPoint 0 1 n 0)) * twoWaves _ _ = _
-    rw [BoxAreas.boxPoint_zero, show BracketConstructiveReal.ofQ (0 : α) = 0 from rfl, twoWaves_zero, ComplexNumber.ofReal_mul_eq_mk]
+    rw [BoxAreas.boxPoint_zero, show BracketConstructiveReal.ofQ (0 : α) = 0 from rfl, twoWaves_zero, ComplexNumber.ofReal_mul_eq_re_im]
     exact ComplexNumber.ext (by show F.heightAt 0 * 2 = 2 * F.heightAt 0 - 0 * 0; constructive_ring) (by show F.heightAt 0 * 0 = 2 * 0 + 0 * F.heightAt 0; constructive_ring)
   have shifted : rsum H (boxCount n) = 2 * ComplexNumber.ofReal (F.heightAt 0) + rsum (fun j => H (j + 1)) (boxCount n) := by
     have a := rsum_shift H (boxCount n)
@@ -334,13 +334,13 @@ theorem cosineSum_eq_sampleSum (F : FallingWeight α) (V U : Bracket α) (n : Na
       show _ * twoWaves _ _ = _
       unfold twoWaves
       have at_point : ComplexNumber.ofReal (BracketConstructiveReal.ofQ (boxPoint (0 : α) 1 n (j + 1))) = ((j + 1 : Nat) : BracketConstructiveComplex α) * δ := by
-        rw [natCast_ofReal, ComplexNumber.ofReal_mul_eq_mk]
+        rw [natCast_ofReal, ComplexNumber.ofReal_mul_eq_re_im]
         refine ComplexNumber.ext ?_ (by show (0 : BracketConstructiveReal α) = _ * 0; constructive_ring)
         show BracketConstructiveReal.ofQ (0 + ((j + 1 : Nat) : α) * boxWidth 0 1 n) = BracketConstructiveReal.ofQ ((j + 1 : Nat) : α) * BracketConstructiveReal.ofQ (boxWidth 0 1 n)
         rw [← BracketConstructiveReal.ofQ_mul]; congr 1; constructive_ring
       rw [at_point, Semiring.mul_assoc]
   rw [inner, show ComplexNumber.ofReal (BracketConstructiveReal.ofQ (boxWidth (0 : α) 1 n) * F.heightAt 0) = δ * ComplexNumber.ofReal (F.heightAt 0) by
-    show _ = ComplexNumber.ofReal _ * _; rw [ComplexNumber.ofReal_mul_eq_mk]; exact ComplexNumber.ext rfl (by show (0 : BracketConstructiveReal α) = _ * 0; constructive_ring)]
+    show _ = ComplexNumber.ofReal _ * _; rw [ComplexNumber.ofReal_mul_eq_re_im]; exact ComplexNumber.ext rfl (by show (0 : BracketConstructiveReal α) = _ * 0; constructive_ring)]
   show δ * (ComplexNumber.ofReal (F.heightAt (boxPoint 0 1 n 0)) + _) = _
   rw [BoxAreas.boxPoint_zero]
   have key : ∀ o S : BracketConstructiveComplex α, δ * (o + S) = δ * (2 * o + S) - δ * o := fun o S => by constructive_ring
