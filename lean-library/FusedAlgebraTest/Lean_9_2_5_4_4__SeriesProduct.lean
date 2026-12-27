@@ -22,7 +22,7 @@ private def leftColumn : Nat → Fraction := fun j => [7, 11, 13].getD j 0
 #guard [0, 1, 2].map (diag topRow leftColumn) = [14, 43, 94]
 -- A range too short keeps only part of the third diagonal.
 #guard (diagIn topRow leftColumn 2 2 2, diagIn topRow leftColumn 2 3 1, diagIn topRow leftColumn 2 1 3) = (33, 35, 26)
--- Up to the middle diagonal, and from there on. In the full square they are 151 and 159, and 310 is 10 times 31.
+-- Up to the middle diagonal, with it, and what lies past it. In the full square they are 151 and 159, and 310 is 10 times 31.
 #guard [0, 1, 2, 3].map (tri topRow leftColumn) = [0, 14, 57, 151]
 #guard [0, 1, 2, 3].map (corner topRow leftColumn) = [0, 0, 33, 159]
 
