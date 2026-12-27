@@ -1313,7 +1313,6 @@ DialPointProcesses.fact2 name
 DialPointProcesses.fact2_formula name
 DialPointProcesses.fano_line name
 DialPointProcesses.fermion_subpoisson name+variables
-DialPointProcesses.fold_fermion name
 DialPointProcesses.fold_scale name
 DialPointProcesses.fold_swap name
 DialPointProcesses.fold_two name

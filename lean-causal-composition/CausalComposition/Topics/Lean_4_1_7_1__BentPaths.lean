@@ -258,6 +258,6 @@ theorem only_difference_in_ticks_shows_for_bent_paths {arrow : List Leg → Unit
     rw [turned whole_second, ticks_more, OrderedFieldFacts.pow_add, ← turned whole_first]
     show _ = (arrow first).1 * (1 + (arrow (waitFor 1)).1 ^ more)
     constructive_ring
-  rw [shared, ComplexNumber.squaredNorm_mul, (arrow first).2, Fraction.one_mul]
+  rw [shared, ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, (arrow first).2, Fraction.one_mul]
 
 end BentPaths

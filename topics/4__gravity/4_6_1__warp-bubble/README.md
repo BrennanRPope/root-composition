@@ -9,8 +9,8 @@ the bending of spacetime? Is there a way to create artificial gravity, or to ben
 there a way to make small wormholes, or work already done on them? Wormholes are covered on this page too.
 
 Checks: `checks.py` → `checks_output.txt` (**26 of 26 pass**; sympy, numpy, scipy; reuses
-`../4_2_1__general-relativity/grtools.py`). Pictures: `figures.py` → `figures/` (9 figures). Lean: `lean/Lean_4_6_1__WarpWormhole.lean`
-(6 theorems, core Lean, Rat + grind like GRBridges; compiled into the library as `CausalComposition.Topics.Lean_4_6_1__WarpWormhole` on Nov 26, with two pre-1.0 names updated).
+`../4_2_1__general-relativity/grtools.py`). Pictures: `figures.py` → `figures/` (9 figures). Lean: [Lean_4_6_1__WarpWormhole.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_6_1__WarpWormhole.lean)
+(core Lean, in the physics library).
 DRAFT: everything below reproduces known physics unless marked **ours**, and the "ours" items are readings, not
 predictions.
 
@@ -288,5 +288,5 @@ excited states were not.
 ## Files
 - `checks.py` → `checks_output.txt`, `results.json`: 26 of 26 checks pass (about 2 minutes).
 - `figures.py` → `figures/fig1`–`fig9` (PNG).
-- `lean/Lean_4_6_1__WarpWormhole.lean`: 6 theorems, core Lean 4.37.0-rc1 style (Rat + grind), imports Base; compiled into the library as `Topics/Lean_4_6_1__WarpWormhole` (Nov 26).
+- [Lean_4_6_1__WarpWormhole.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_6_1__WarpWormhole.lean): core Lean 4.37.0-rc1; in the physics library.
 - Reuses `../4_2_1__general-relativity/grtools.py`.

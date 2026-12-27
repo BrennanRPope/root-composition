@@ -68,7 +68,7 @@ theorem CrowdAtMost.mono {whole : Fraction} {far : Nat} {crowd : Crowd} {times m
 /-- Times one number throughout. -/
 theorem squareAt_mul (z : ComplexNumber Fraction) (crowd : Crowd) (place : Nat) : squareAt (fun going place => z * crowd going place) place = ComplexNumber.squaredNorm z * squareAt crowd place := by
   show ComplexNumber.squaredNorm (ComplexNumber.mul _ _) + ComplexNumber.squaredNorm (ComplexNumber.mul _ _) = _ * (ComplexNumber.squaredNorm _ + ComplexNumber.squaredNorm _)
-  rw [ComplexNumber.squaredNorm_mul, ComplexNumber.squaredNorm_mul]; constructive_ring
+  rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms]; constructive_ring
 
 /-- Times a number that isn't below nought. -/
 theorem CrowdAtMost.scale {whole : Fraction} {far : Nat} {crowd : Crowd} {times size : Fraction} (size_nonneg : 0 ≤ size) (short : CrowdAtMost whole far crowd times) : CrowdAtMost whole far (fun going place => ⟨size, 0⟩ * crowd going place) (size * times) := by
