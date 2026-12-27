@@ -41,17 +41,17 @@ theorem hi_pos (n : Nat) : 0 < X.hi n := OrderedFieldFacts.lt_of_lt_of_le positi
 /-- **The two logs close in.** Some pair (cut of X, step of the log) leaves a gap of at most ε.
     Shape: the area under 1/x between the two cuts is at most their distance times 1/τ. -/
 theorem exists_log_hi_sub_log_lo_le (ε : α) (small : 0 < ε) :
-    ∃ k, (log (X.hi (diagonalPair k).1) (hi_pos positive floor (diagonalPair k).1)).hi (diagonalPair k).2
-      - (log (max (X.lo (diagonalPair k).1) τ) (max_lo_pos positive (diagonalPair k).1)).lo (diagonalPair k).2 ≤ ε := by
+    ∃ i, (log (X.hi (diagonalPair i).1) (hi_pos positive floor (diagonalPair i).1)).hi (diagonalPair i).2
+      - (log (max (X.lo (diagonalPair i).1) τ) (max_lo_pos positive (diagonalPair i).1)).lo (diagonalPair i).2 ≤ ε := by
   have inverse_pos := OrderedFieldFacts.inv_pos_of_pos positive
   have cancel := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt positive)
   obtain ⟨n, hn⟩ := X.narrows (ε / 2 * τ) (OrderedFieldFacts.mul_pos (by constructive_linarith) positive)
   let l := log (max (X.lo n) τ) (max_lo_pos positive n)
   let h := log (X.hi n) (hi_pos positive floor n)
   obtain ⟨m, hh, hl⟩ := narrows_both h l (ε / 4) (by constructive_linarith)
-  obtain ⟨k, hk⟩ := diagonalPair_onto n m
-  refine ⟨k, ?_⟩
-  rw [hk]
+  obtain ⟨i, found⟩ := diagonalPair_onto n m
+  refine ⟨i, ?_⟩
+  rw [found]
   show h.hi m - l.lo m ≤ ε
   have order := max_lo_le_hi positive floor n n
   have rise : h.lo m + -l.hi m ≤ (X.hi n - max (X.lo n) τ) * (max (X.lo n) τ)⁻¹ := (yield_log_rise_between_inner_and_outer_box_areas (max_lo_pos positive n) order).2 m
@@ -68,8 +68,8 @@ theorem exists_log_hi_sub_log_lo_le (ε : α) (small : 0 < ε) :
     Formal: the number between (log (max (lo n) τ)).lo m and (log (hi n)).hi m over all pairs (n, m).
     Standard term: ln x. Mathlib: `Real.log`. -/
 def logOfNumber : Bracket α :=
-  ofConsistentCuts (fun k => (log (max (X.lo (diagonalPair k).1) τ) (max_lo_pos positive (diagonalPair k).1)).lo (diagonalPair k).2)
-    (fun k => (log (X.hi (diagonalPair k).1) (hi_pos positive floor (diagonalPair k).1)).hi (diagonalPair k).2)
+  ofConsistentCuts (fun i => (log (max (X.lo (diagonalPair i).1) τ) (max_lo_pos positive (diagonalPair i).1)).lo (diagonalPair i).2)
+    (fun i => (log (X.hi (diagonalPair i).1) (hi_pos positive floor (diagonalPair i).1)).hi (diagonalPair i).2)
     (fun _ _ => lo_le_hi_of_le (log_mono (max_lo_pos positive _) (max_lo_le_hi positive floor _ _)) _ _)
     (exists_log_hi_sub_log_lo_le positive floor)
 

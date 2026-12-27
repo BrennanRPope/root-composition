@@ -373,18 +373,18 @@ theorem cosineSum_eq_sampleSum (F : FallingWeight α) (V U : Bracket α) (n : Na
   have key : ∀ o S : BracketConstructiveComplex α, δ * (o + S) = δ * (2 * o + S) - δ * o := fun o S => by constructive_ring
   exact key _ _
 
-/-- For any ε > 0 and k ≥ 0 there is a q in (0, 1] with 4kq ≤ ε. -/
-theorem exists_mul_le (ε k : α) (positive : 0 < ε) (nonnegative : 0 ≤ k) : ∃ q : α, 0 < q ∧ q ≤ 1 ∧ 4 * (k * q) ≤ ε := by
-  have D : 0 < 4 * (k + 1) + ε := by constructive_linarith
+/-- For any ε > 0 and factor ≥ 0 there is a q in (0, 1] with 4·factor·q ≤ ε. -/
+theorem exists_mul_le (ε factor : α) (positive : 0 < ε) (nonnegative : 0 ≤ factor) : ∃ q : α, 0 < q ∧ q ≤ 1 ∧ 4 * (factor * q) ≤ ε := by
+  have D : 0 < 4 * (factor + 1) + ε := by constructive_linarith
   have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt D)
   have ipos := OrderedFieldFacts.inv_pos_of_pos D
-  have a := OrderedFieldFacts.mul_nonneg (show 0 ≤ 4 * (k + 1) by constructive_linarith) (OrderedFieldFacts.le_of_lt ipos)
+  have a := OrderedFieldFacts.mul_nonneg (show 0 ≤ 4 * (factor + 1) by constructive_linarith) (OrderedFieldFacts.le_of_lt ipos)
   have b := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt positive) (OrderedFieldFacts.le_of_lt ipos)
-  refine ⟨ε * (4 * (k + 1) + ε)⁻¹, OrderedFieldFacts.mul_pos positive ipos, ?_, ?_⟩
-  · have e : (4 * (k + 1) + ε) * (4 * (k + 1) + ε)⁻¹ = 4 * (k + 1) * (4 * (k + 1) + ε)⁻¹ + ε * (4 * (k + 1) + ε)⁻¹ := by constructive_ring
+  refine ⟨ε * (4 * (factor + 1) + ε)⁻¹, OrderedFieldFacts.mul_pos positive ipos, ?_, ?_⟩
+  · have e : (4 * (factor + 1) + ε) * (4 * (factor + 1) + ε)⁻¹ = 4 * (factor + 1) * (4 * (factor + 1) + ε)⁻¹ + ε * (4 * (factor + 1) + ε)⁻¹ := by constructive_ring
     rw [i] at e; constructive_linarith
-  · have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt positive) (show 0 ≤ 4 * (4 * (k + 1) + ε)⁻¹ + ε * (4 * (k + 1) + ε)⁻¹ by constructive_linarith)
-    have e : ε * ((4 * (k + 1) + ε) * (4 * (k + 1) + ε)⁻¹) = 4 * (k * (ε * (4 * (k + 1) + ε)⁻¹)) + ε * (4 * (4 * (k + 1) + ε)⁻¹ + ε * (4 * (k + 1) + ε)⁻¹) := by constructive_ring
+  · have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt positive) (show 0 ≤ 4 * (4 * (factor + 1) + ε)⁻¹ + ε * (4 * (factor + 1) + ε)⁻¹ by constructive_linarith)
+    have e : ε * ((4 * (factor + 1) + ε) * (4 * (factor + 1) + ε)⁻¹) = 4 * (factor * (ε * (4 * (factor + 1) + ε)⁻¹)) + ε * (4 * (4 * (factor + 1) + ε)⁻¹ + ε * (4 * (factor + 1) + ε)⁻¹) := by constructive_ring
     rw [i] at e; constructive_linarith
 
 /-- From some grid on, the boxes are thinner than q. -/
@@ -404,11 +404,11 @@ theorem nonneg_sub_of_forall_exists_bounded (Z M A B : BracketConstructiveReal �
   obtain ⟨g, g0, hA⟩ := exists_bounded A
   obtain ⟨l, l0, hB⟩ := exists_bounded B
   let t := (g + 1) * (g + 1) + (l + 1) * (l + 1)
-  let k := z * t + (z * (g + 1 + g) + z * (l + 1 + l))
+  let factor := z * t + (z * (g + 1 + g) + z * (l + 1 + l))
   have t0 : 0 ≤ t := OrderedFieldFacts.add_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)) (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith))
-  have k0 : 0 ≤ k := OrderedFieldFacts.add_nonneg (OrderedFieldFacts.mul_nonneg z0 t0) (OrderedFieldFacts.add_nonneg
+  have factor_nonneg : 0 ≤ factor := OrderedFieldFacts.add_nonneg (OrderedFieldFacts.mul_nonneg z0 t0) (OrderedFieldFacts.add_nonneg
     (OrderedFieldFacts.mul_nonneg z0 (by constructive_linarith)) (OrderedFieldFacts.mul_nonneg z0 (by constructive_linarith)))
-  obtain ⟨η, η0, η1, small⟩ := exists_mul_le ε k positive k0
+  obtain ⟨η, η0, η1, small⟩ := exists_mul_le ε factor positive factor_nonneg
   obtain ⟨e, a, b, he, ha, hb, margin⟩ := close η η0 η1
   have ha' : Bounded a (g + 1) := bounded_mono (bounded_congr (by constructive_ring) (bounded_add hA ha)) (by constructive_linarith)
   have hb' : Bounded b (l + 1) := bounded_mono (bounded_congr (by constructive_ring) (bounded_add hB hb)) (by constructive_linarith)
@@ -416,8 +416,8 @@ theorem nonneg_sub_of_forall_exists_bounded (Z M A B : BracketConstructiveReal �
     (bounded_add (bounded_mul hZ (bounded_mul ha (bounded_add ha' hA))) (bounded_mul hZ (bounded_mul hb (bounded_add hb' hB))))
   have gap : Bounded (e * (Z * Z) * (a * a + b * b) - Z * Z * (A * A + B * B)) ε := by
     refine bounded_mono (bounded_congr (by constructive_ring) whole) ?_
-    have kη := OrderedFieldFacts.mul_nonneg k0 (OrderedFieldFacts.le_of_lt η0)
-    have e : z * (η * ((g + 1) * (g + 1) + (l + 1) * (l + 1))) + (z * (η * (g + 1 + g)) + z * (η * (l + 1 + l))) = k * η := by
+    have factorη := OrderedFieldFacts.mul_nonneg factor_nonneg (OrderedFieldFacts.le_of_lt η0)
+    have e : z * (η * ((g + 1) * (g + 1) + (l + 1) * (l + 1))) + (z * (η * (g + 1 + g)) + z * (η * (l + 1 + l))) = factor * η := by
       show _ = (z * ((g + 1) * (g + 1) + (l + 1) * (l + 1)) + (z * (g + 1 + g) + z * (l + 1 + l))) * η; constructive_ring
     rw [e]; constructive_linarith
   exact (congrArg P.nonneg (by constructive_ring)).mp (P.add margin gap.1)
