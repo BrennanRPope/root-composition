@@ -1222,15 +1222,15 @@ instance addCommMonoidAddCommutative {M : Type} [Lean.Grind.AddCommMonoid M] : S
   ⟨Lean.Grind.AddCommMonoid.add_comm⟩
 
 /-- Multiplication in any `Lean.Grind` semiring groups freely, so a product along a list is an aggregate like any other. -/
-instance instAssociativeMul {α : Type} [Lean.Grind.Semiring α] : Std.Associative (α := α) (· * ·) :=
+instance {α : Type} [Lean.Grind.Semiring α] : Std.Associative (α := α) (· * ·) :=
   ⟨Lean.Grind.Semiring.mul_assoc⟩
 
 /-- Multiplication in a commutative `Lean.Grind` semiring ignores order. -/
-instance instCommutativeMul {α : Type} [Lean.Grind.CommSemiring α] : Std.Commutative (α := α) (· * ·) :=
+instance {α : Type} [Lean.Grind.CommSemiring α] : Std.Commutative (α := α) (· * ·) :=
   ⟨Lean.Grind.CommSemiring.mul_comm⟩
 
 /-- 1 is the unit of multiplication in any `Lean.Grind` semiring. -/
-instance instLawfulIdentityMul {α : Type} [Lean.Grind.Semiring α] : Std.LawfulIdentity (α := α) (· * ·) 1 where
+instance {α : Type} [Lean.Grind.Semiring α] : Std.LawfulIdentity (α := α) (· * ·) 1 where
   left_id := Lean.Grind.Semiring.one_mul
   right_id := Lean.Grind.Semiring.mul_one
 

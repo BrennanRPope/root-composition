@@ -105,13 +105,13 @@ theorem circK_zero (k a : R) : circK k a 0 = a := by
   unfold circK; constructive_ring
 
 /-- Every dial groups, in the form that core Lean's tactics and the moves for any operation ask for. -/
-instance instAssociativeCircK (k : R) : Std.Associative (circK k) := ⟨circK_assoc k⟩
+instance (k : R) : Std.Associative (circK k) := ⟨circK_assoc k⟩
 
 /-- Every dial ignores order, in the same form. -/
-instance instCommutativeCircK (k : R) : Std.Commutative (circK k) := ⟨circK_comm k⟩
+instance (k : R) : Std.Commutative (circK k) := ⟨circK_comm k⟩
 
 /-- 0 is the unit of every dial, in the same form; so `constructive_ac` drops it. -/
-instance instLawfulIdentityCircK (k : R) : Std.LawfulIdentity (circK k) 0 where
+instance (k : R) : Std.LawfulIdentity (circK k) 0 where
   left_id a := (circK_comm k 0 a).trans (circK_zero k a)
   right_id := circK_zero k
 
