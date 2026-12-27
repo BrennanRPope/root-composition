@@ -82,7 +82,7 @@ So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../
 **What it could become**
 
 - **The turn for each two strands, out of the axioms.** It is the main thing put in here. On the axioms' side a *meeting* of two values is the operation itself (core result 2.13 in [AXIOMS](../../../../../docs/AXIOMS.md)). If two strands in one cell meet by it, does that give one fixed turn for each pair, at each tick? If so, a clock's rate would be a count of meetings and nothing would be put in but the strands. (Tried on [3.3.3.4.31](../3_3_3_4_31__turn-for-each-two-strands/README.md): a meeting gives none, and one sentence about own motion would.)
-- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers. For a count it has to say how many strands a faster full cell needs.
+- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers. For a count it has to say how many strands a faster full cell needs. ([3.3.3.4.33](../3_3_3_4_33__paths-follow-clocks/README.md) has one for a count and one gap; it is loose for a clock that swings.)
 - **Where more stands, ripples go faster.** The clock net's strength goes by how much stands in the cells, and the strength sets how fast a small ripple crosses it. A crowd that is thicker in one place would then bend ripples, as a curved space does. That much is known for fluids (Unruh 1981) and [5.3.1](../../../../5__fields/5_3_1__fluid-substrate/README.md) has it for a flow. It says how things move in a curved space and not what curves it.
 
 ## How it was found

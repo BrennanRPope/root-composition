@@ -14,7 +14,7 @@ Page: [index.html](index.html), a copy you can open in a browser.
 - checks.py / checks_output.txt: 34 of 34 pass (fractions, brute-force OR-convolution, zeta/Mobius uniqueness, complement, Bernoulli simulation).
 - primes_check.py / primes_output.txt: sieve to 10^7; zeta(s)/zeta(2s) at s=2,3; growth exponent of three halves of the primes.
 - sets_check.py / sets_output.txt: naturals by size (Li2), positive rationals zeta(s)^2/zeta(2s), Gaussian prime ideals.
-- lean/Lean_1_4_6__PowersetDials.lean: 48 theorems, merged and compiled in the shared library as Topics/Lean_1_4_6__PowersetDials (library now 2783 theorems, 110 modules).
+- [Lean_1_4_6__PowersetDials.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_6__PowersetDials.lean): in the library.
 - index.html: the page.
 
 ## Findings

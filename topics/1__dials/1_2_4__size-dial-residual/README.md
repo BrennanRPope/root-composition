@@ -27,4 +27,4 @@ Page: [index.html](index.html), a copy you can open in a browser (built by build
 - README.md, index.html, page_template.html, build_page.py
 - checks.py, checks_output.txt (mpmath, numpy)
 - figures.py, fig1-dimension-dial.svg, fig2-explained-residual.svg, fig3-doubling-ladder.svg
-- lean/Lean_1_2_4__SizeDialResidual.lean: 18 theorems, core Lean 4.37.0-rc1, no sorry. Compiled against a copy of the library (add `FusedAlgebra.Topics.Lean_1_2_4__SizeDialResidual` after DialSurvey in build.sh and an import line in FusedAlgebra.lean; library then 2819 theorems, 112 modules, Check passes).
+- [Lean_1_2_4__SizeDialResidual.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_2_4__SizeDialResidual.lean): core Lean 4.37.0-rc1, no sorry. It is in the library, so the library build checks it.

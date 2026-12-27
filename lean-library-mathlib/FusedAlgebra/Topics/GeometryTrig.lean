@@ -109,10 +109,10 @@ theorem pythagoras_from_areas (a b c : R) (h : (a + b) ^ 2 = c ^ 2 + 2 * a * b) 
 theorem triangles_compose (x y : R) :
     (1 + x ^ 2) * (1 + y ^ 2) = (1 - x * y) ^ 2 + (x + y) ^ 2 := by ring
 
-/-- The same, as an instance of `norm_mul` at the complex corner. -/
+/-- The same, as an instance of `norm_of_product_equal_product_of_norms` at the complex corner. -/
 theorem triangles_compose_norm (x y : R) :
     norm 0 1 (mre 1 1 x 1 y) (mu 0 1 x 1 y) = norm 0 1 1 x * norm 0 1 1 y :=
-  norm_mul 0 1 1 x 1 y
+  norm_of_product_equal_product_of_norms 0 1 1 x 1 y
 
 /-- Euclid's triples: square the triangle `q + p * i`. -/
 theorem euclid_triple_parts (p q : R) :

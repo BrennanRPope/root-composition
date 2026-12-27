@@ -2429,7 +2429,8 @@ meets the Kummer leash's range (shaded) with a little overlap.
   So the peak statement is a statement about Stirling remainders. Second step: with Binet's formula
   μ(z) = ∫ k(t) e^(−zt) dt, whose kernel k is positive, and a = q + 1, the gap splits into two areas:
   ∫ k(t) e^(−qt)(1 − e^(−t) cos st) dt, which is ≥ 0 point by point, and ∫ k(t) e^(−t) cos st dt, which is ≥ 0 by
-  Pólya's rule (a falling, convex curve has a cosine area ≥ 0: integrate by parts twice). The convexity comes from
+  Pólya's rule (a falling, convex curve has a cosine area ≥ 0: integrate by parts twice; the whole-step form is in Lean on page
+  [9.2.5.4.55](../../9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_55__falling-convex-weights/README.md)). The convexity comes from
   the partial fractions k(t) = Σ 2/(t² + (2πn)²): each term times e^(−t) is convex because 2/(2πn)² < 1. So the peak
   statement holds for every a > 1 and every s, one argument, no regions ([`gamma_peak.py`](gamma_peak.py) checks each
   step, [output](gamma_peak_output.txt)). Every piece is classical (Binet's formula, DLMF 5.9.1; the partial
