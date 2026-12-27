@@ -1,0 +1,6 @@
+{
+ "T1 every run of whole ticks is a wait, seen by someone else": true,
+ "T2 a clock that moved counts less": true,
+ "T3 each assumption is needed": true,
+ "T4 only the difference in ticks shows": true
+}
