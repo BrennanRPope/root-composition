@@ -24,8 +24,16 @@ and without choice, and widens two of them.
 ![The arrows wind one way](figures/4-the-arrows-wind-one-way.png)
 
 [Lean_7_2_12__ZerosOnTheCircle.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_12__ZerosOnTheCircle.lean) lists the zeros from the circle: T_n(cos X) = cos(n·X) for every constructive real X, so T_n is zero at
-cos((2j + 1)π/(2n)) for every j. Still open in the core version: that the first n of these are n different numbers (`roots_count`). It
-needs the cosine to fall steadily from 0 to π on the constructive reals, which the library doesn't have yet; that is future work. The
+cos((2j + 1)π/(2n)) for every j.
+
+**Exactly n zeros (Dec 27, 2026).** [Lean_7_2_12__ZerosCounted.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_12__ZerosCounted.lean) counts them.
+
+- **The n listed zeros are n different numbers:** the cosine falls all the way from 0 to π, so each is below the last, by at least
+  27/(64n³) (`zeros_on_circle_fall_in_order`).
+- **There are no others:** dividing out the n zeros leaves T_n(x) = 2ⁿ⁻¹·∏(x − zⱼ), and a number x with T_n(x) = 0 is one of the zⱼ. The
+  proof finds which one (`every_zero_is_listed_on_circle`).
+
+This is what `roots_count` says in the Mathlib file, for the constructive reals. The
 square root of a complex number and the side view (z + 1/z)/2 of every x are no longer needed for the result.
 
 ## The result first

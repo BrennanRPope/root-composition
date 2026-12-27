@@ -216,6 +216,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber` | 20 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle` | 42 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi` | 20 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosineFalls` | 5 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral` | 19 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules` | 27 | 2 |
@@ -300,7 +301,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__Reflect` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts` | 26 | 8 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__TryMoves` | 8 | 2 |
-| `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 81 | 2 |
+| `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 82 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField` | 4 | 0 |
 | `FusedAlgebra.Lean_0_1_2__Cube` | 7 | 2 |
 | `FusedAlgebra.Lean_0_1__Base` | 65 | 8 |
@@ -410,7 +411,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_1_6__LogicSets` | 35 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_11__FourierBridge` | 16 | 5 |
 | `FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle` | 20 | 1 |
-| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 11 | 0 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted` | 18 | 3 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 13 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_1__Calculus` | 29 | 3 |
 | `FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis` | 31 | 1 |
 | `FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis` | 33 | 2 |
@@ -449,7 +451,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions` | 13 | 12 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting` | 13 | 3 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial` | 15 | 2 |
-| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 24 | 1 |
+| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 23 | 1 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne` | 17 | 0 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson` | 28 | 1 |
 | `FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts` | 7 | 0 |

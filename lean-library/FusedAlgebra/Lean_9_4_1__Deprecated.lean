@@ -23,6 +23,7 @@
   local ✳ infixes, which were never exported.
 -/
 
+import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube
@@ -1538,7 +1539,7 @@ deprecated_alias MultAdd.Cube.coprime_of_lt := CircleOp.Cube.coprime_of_lt
 deprecated_alias MultAdd.Cube.cubeSum := CircleOp.Cube.cubeSum
 deprecated_alias MultAdd.Cube.digitProd := CircleOp.Cube.digitProd
 deprecated_alias MultAdd.Cube.divmod_of_eq := CircleOp.Cube.divmod_of_eq
-deprecated_alias MultAdd.Cube.exists_prime_factor := CircleOp.Cube.exists_prime_factor
+deprecated_alias MultAdd.Cube.exists_prime_factor := Moves.ProofGolf.yield_prime_factor
 deprecated_alias MultAdd.Cube.fermat := Moves.ProofGolf.Fermat.prime_power_congruence
 deprecated_alias MultAdd.Cube.frobenius := CircleOp.Cube.frobenius
 deprecated_alias MultAdd.Cube.layer_zero_left := CircleOp.Cube.layer_zero_left
@@ -1715,4 +1716,5 @@ deprecated_alias CircleOp.OsgoodInverse.csum_isq := CircleOp.OsgoodInverse.conde
 deprecated_alias SimpleLaws.norm_mul := SimpleLaws.norm_of_product_equal_product_of_norms since "2026-12-26"
 deprecated_alias SimpleLaws.ladder_fib := SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two since "2026-12-26"
 deprecated_alias CircleOp.DialAudit.qint_pow := CircleOp.DialAudit.slope_of_quantum_integer_equal_power since "2026-12-26"
+deprecated_alias Moves.InvariantDerivative.evaluate_polynomial := Moves.InvariantDerivative.evaluatePolynomial since "2026-12-27"
 deprecated_alias CircleOp.Toric.P2.chart_trans := CircleOp.Toric.P2.transition_keeps_chart_point since "2026-12-26"
