@@ -97,7 +97,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Mov
 -- move: yield aggregate relation by stepwise relation | query | candidate | Moves.yield_aggregate_relation_by_stepwise_relation, Moves.map_aggregate, def:CompositionCompatibleRelation
 -- Example (setting: the property "even", kept by composing on dial 2): even numbers compose to an even number.
 example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 = 0 := by
-  have c := yield_aggregate_relation_by_stepwise_relation (k := 2) (.ofProperty (fun a : Int => a % 2 = 0) rfl
+  have c := yield_aggregate_relation_by_stepwise_relation (op := circK 2) (e := 0) (.ofProperty (fun a : Int => a % 2 = 0) rfl
     fun a b ha hb => by
       show (a + b + 2 * a * b) % 2 = 0
       rw [Int.mul_assoc, Int.add_mul_emod_self_left, Int.add_emod, ha, hb]; rfl) (fun a => a) (fun _ => ()) l h

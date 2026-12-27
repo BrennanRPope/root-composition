@@ -316,7 +316,7 @@ def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (
     Plain words: a walk across a rectangle splits it in two: the region under the walk and the region beside it. Together,
     with the small corner that each slanted step cuts, they fill the rectangle.
     Formal: for a chain of steps v₁, …, vₙ on dial k, face i j + face j i + k·Σ v_t(i)·v_t(j) = k·(length i)·(length j).
-    A flow move: yield aggregate relation by stepwise relation, for any two operations (`CompositionCompatibleRelation.fold`), with the relation
+    A flow move: yield aggregate relation by stepwise relation, with the relation
     `fillsRectangle`.
     Settings: steps along one direction at a time, no corners; steps with as much of i as of j, two equal halves
     (`face_eq_of_equal_directions`); through corners, summation by parts
@@ -326,16 +326,17 @@ def fillsRectangle (k : R) (i j : ι) : CompositionCompatibleRelation (compose (
 theorem yield_opposite_faces_and_step_corners_equal_product_of_lengths (k : R) (l : List (ι → R)) (i j : ι) :
     (layerAggregatesOfSteps k l).face i j + (layerAggregatesOfSteps k l).face j i + k * (chain 0 (l.map fun v => v i * v j)).aggregate
       = k * ((layerAggregatesOfSteps k l).length i * (layerAggregatesOfSteps k l).length j) :=
-  (fillsRectangle k i j).fold step (fun v => v i * v j) l fun v _ => by
+  yield_aggregate_relation_by_stepwise_relation (fillsRectangle k i j) step (fun v => v i * v j) l fun v _ => by
     show (0 : R) + 0 + k * (v i * v j) = k * (v i * v j); constructive_ring
 
 /-- When every step has as much of i as of j, trading the two directions changes nothing, so the two regions are the
     same size: the diagonal cuts the rectangle in half. -/
 theorem face_eq_of_equal_directions (k : R) (l : List (ι → R)) (i j : ι) (h : ∀ v ∈ l, v i = v j) :
     (layerAggregatesOfSteps k l).face i j = (layerAggregatesOfSteps k l).face j i :=
-  ((CompositionCompatibleRelation.ofProperty (op := compose (ι := ι) k) (e := rest)
+  (yield_aggregate_relation_by_stepwise_relation
+    (.ofProperty (op := compose (ι := ι) k) (e := rest)
       (fun a => a.length i = a.length j ∧ a.face i j = a.face j i) ⟨rfl, rfl⟩ fun a b ha hb =>
-      ⟨by rw [length_compose, length_compose, ha.1, hb.1], by rw [face_compose, face_compose, ha.1, hb.1, ha.2, hb.2]⟩).fold
+      ⟨by rw [length_compose, length_compose, ha.1, hb.1], by rw [face_compose, face_compose, ha.1, hb.1, ha.2, hb.2]⟩)
     step (fun _ => ()) l fun v hv => ⟨h v hv, rfl⟩).2
 
 /-! ## 6. What layer aggregates forget -/
@@ -489,8 +490,8 @@ theorem layerAggregatesThroughCorners_succ (k : R) (P : Nat → ι → R) (m : N
 /-- **How far a walk goes is its last place less its first.** Carry takes the lengths of the steps to a plain sum, and collapse
     adds that sum up. -/
 theorem length_layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (i : ι) (m : Nat) : (layerAggregatesThroughCorners k P m).length i = P m i - P 0 i := by
-  have c := (CompositionCompatibleRelation.ofMap (fun a : LayerAggregates R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
-    fun a b => (length_compose k a b i).trans (circK_weight_zero _ _).symm).fold (fun t => step fun i => P (t + 1) i - P t i)
+  have c := yield_aggregate_relation_by_stepwise_relation (.ofMap (fun a : LayerAggregates R ι => a.length i) (op := compose k) (e := rest) (op' := circK 0) (e' := 0) rfl
+    fun a b => (length_compose k a b i).trans (circK_weight_zero _ _).symm) (fun t => step fun i => P (t + 1) i - P t i)
       (fun t => P (t + 1) i - P t i) (List.range m) fun _ _ => rfl
   rw [← rsum_telescope (fun t => P t i) m, ← aggregate_zero_range_eq_rsum]
   unfold layerAggregatesThroughCorners layerAggregatesOfSteps; rw [List.map_map]; exact c

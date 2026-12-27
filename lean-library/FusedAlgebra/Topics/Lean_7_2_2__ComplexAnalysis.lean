@@ -264,7 +264,7 @@ theorem fold_bound : ∀ (l : List (Moves.Fraction × Moves.Fraction)), (∀ x �
     -(foldCirc (l.map Prod.snd)) ≤ foldCirc (l.map Prod.fst) ∧
       foldCirc (l.map Prod.fst) ≤ foldCirc (l.map Prod.snd) := by
   intro l h
-  have c := within.fold Prod.fst Prod.snd l h
+  have c := Moves.yield_aggregate_relation_by_stepwise_relation within Prod.fst Prod.snd l h
   rw [aggregate_one_eq_foldCirc, aggregate_one_eq_foldCirc] at c; exact c
 
 /-! ## 6. Tate gluing -/

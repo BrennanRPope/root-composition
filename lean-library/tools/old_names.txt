@@ -2847,7 +2847,6 @@ Moves.CameraQuery.slope_does_not_determine_element_on_dial_zero name
 Moves.CameraQuery.test_after name+variables
 Moves.CameraQuery.test_after_eq name+variables
 Moves.CameraQuery.view_as_affine_map_keeps_eq name
-Moves.CompositionCompatibleRelation.fold name
 Moves.CompositionCompatibleRelation.ofProperty variables
 Moves.CompositionCompatibleRelation.ofTest variables
 Moves.CompositionCompatibleRelation.rel name
