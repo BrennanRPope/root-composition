@@ -133,7 +133,7 @@ On its own merits this removes an obstacle rather than opening a new direction. 
 - `cbv.py`: the chain with a potential (`evolve_v`), the independent Dirac/telegraph solver (`reference`), a Schrödinger solver and a heat-with-killing solver.
 - `checks.py` → `checks_output.txt`: **17/17 pass** (A1–A2, B1–B2, C1–C3, D1–D3, E1–E3, G1).
 - `figures.py` → `figures/p1`–`p8`.
-- `lean/Lean_3_1_3__CheckerboardPotential.lean`: `scalar_comm`, `tick_factor`, `subsetSum_eq_prod`. Compiled in the shared library.
+- [Lean_3_1_3__CheckerboardPotential.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_3__CheckerboardPotential.lean): `scalar_comm`, `tick_factor`, `subsetSum_eq_prod`. In the physics library.
 
 ## 11. Sources
 

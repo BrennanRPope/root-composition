@@ -4,7 +4,6 @@
   including the theorems `#rederive` added. Writes build/axioms-theorems.tsv.
 -/
 import Axioms.Lean_0_1_1__Rederive
-import Axioms.Lean_0_1_1__Independence
 import Lean
 
 open Lean Elab Command

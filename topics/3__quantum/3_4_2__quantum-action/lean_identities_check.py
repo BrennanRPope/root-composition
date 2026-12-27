@@ -1,4 +1,4 @@
-"""Sympy check of every identity in lean/Lean_3_4_2__QuantumAction.lean (the Lean file itself is uncompiled here)."""
+"""Sympy check of every identity in the library's Lean_3_4_2__QuantumAction.lean, beside the Lean proofs."""
 import sympy as sp
 q1,p1,q2,p2,s1,s2,q3,p3,s3,a,b,c,d,e,f,u,v,w,t,x,y,k,r,D = sp.symbols("q1 p1 q2 p2 s1 s2 q3 p3 s3 a b c d e f u v w t x y k r D")
 def mul(A,B): return (A[0]+B[0], A[1]+B[1], A[2]+B[2]+(A[0]*B[1]-A[1]*B[0])/2)

@@ -5,7 +5,7 @@
   Companion page and checks: ../index.html, ../checks.py (35 checks, sympy + numpy,
   against real 4×4 Lorentz matrices, SO(3) rotations and the triangle areas).
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Imports Base, Thermodynamics
-  and Relativity (reuses `vel`, `dop`, `dop_vel`). Place after Relativity.
+  and Relativity (reuses `vel`, `dop`, `velocity_addition_equal_composition_through_squared_light_shift`). Place after Relativity.
   Compiled in the shared library (clean build, 1,616 theorems); one step in sphere_no_wall fixed there. Written in the
   library's usual `ext <;> simp <;> grind` style for its first compile.
 
@@ -14,7 +14,7 @@
   sphere_no_wall, the two calls `Rat.le_total 0 u.re` and `Rat.le_total 0 u.im`
   became `(Rat.le_total : (0 : Rat) ≤ u.re ∨ u.re ≤ 0)` and the same for u.im,
   because Rat.le_total takes its arguments implicitly. No sorry, standard axioms
-  only, no exact twins of library theorems (half_kick_ruler is Relativity.dop_vel
+  only, no exact twins of library theorems (half_kick_ruler is Relativity.velocity_addition_equal_composition_through_squared_light_shift
   with u = v).
 
   Speeds are half-velocities on the disk: a velocity β in the plane becomes the
@@ -338,7 +338,7 @@ theorem half_kick (t : Rat) : vel t t = 2 * t / (1 + t * t) := by
     d(t ⊕ t) = d(t) ◯ d(t). The half-velocity is half a kick. -/
 theorem half_kick_ruler (t : Rat) (h : 1 - t ≠ 0) (h2 : 1 + t * t ≠ 0) :
     dop (vel t t) = dop t ◯ dop t :=
-  dop_vel t t h h h2
+  velocity_addition_equal_composition_through_squared_light_shift t t h h h2
 
 /-- The twist's tangent, written with the circle-operation corner: Y/X = q(u × v)/(1 − q(u·v)),
     and both parts come from the one corner ū·v. -/

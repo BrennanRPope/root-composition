@@ -109,7 +109,7 @@ theorem circK_zero_eq_add (x y : TwoByTwoMatrix R) : circK 0 x y = add x y := by
 /-! ## 2. Determinant and trace -/
 
 /-- determinant(I + kA) = 1 + k·trace A + k²·determinant A. -/
-theorem determinant_one_add_smul (k : R) (x : TwoByTwoMatrix R) :
+theorem determinant_of_one_plus_multiple_equal_quadratic_in_dial (k : R) (x : TwoByTwoMatrix R) :
     determinant (add one (smul k x)) = 1 + k * trace x + k * k * determinant x := by
   simp only [determinant, trace, add, smul, one]; constructive_ring
 
@@ -243,12 +243,12 @@ theorem circ_zero (x : M3 R) : circ x zero = x := by
   apply M3.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 /-- The circle-operation cube of a matrix: det(I + kA) = 1 + k·e₁ + k²·e₂ + k³·e₃. -/
-theorem det_one_add_smul (k : R) (x : M3 R) :
+theorem determinant_of_one_plus_multiple_equal_cubic_in_dial (k : R) (x : M3 R) :
     det (add one (smul k x)) = 1 + k * tr x + k * k * e2 x + k * k * k * det x := by
   simp only [det, tr, e2, add, smul, one]; constructive_ring
 
 /-- k = 1: det(I + A) = 1 + e₁ + e₂ + e₃. -/
-theorem det_one_add (x : M3 R) : det (add one x) = 1 + tr x + e2 x + det x := by
+theorem determinant_of_one_plus_matrix_equal_one_plus_sum_of_invariants (x : M3 R) : det (add one x) = 1 + tr x + e2 x + det x := by
   simp only [det, tr, e2, add, one]; constructive_ring
 
 set_option maxHeartbeats 2000000 in
@@ -340,7 +340,7 @@ theorem determinant_one_add_skew (s : K) : determinant (add one (skew s)) = 1 + 
 
 /-- The Cayley transform of a skew matrix is the rational rotation
     [[p, q], [−q, p]] with p = (1 − s²)/(1 + s²), q = 2s/(1 + s²). -/
-theorem rationalRotation_eq (s : K) :
+theorem rational_rotation_entries_equal_half_angle_fractions (s : K) :
     rationalRotation s = ⟨(1 - s * s) / (1 + s * s), 2 * s / (1 + s * s),
                 -(2 * s) / (1 + s * s), (1 - s * s) / (1 + s * s)⟩ := by
   apply TwoByTwoMatrix.ext <;>
@@ -352,7 +352,7 @@ theorem rationalRotation_eq (s : K) :
 /-- The Cayley transform is circle-operation subtraction of S from its transpose: I + (Sᵀ ⊟ S). -/
 theorem rationalRotation_eq_one_add_circDifference (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     rationalRotation s = add one (circDifference (transpose (skew s)) (skew s)) := by
-  rw [rationalRotation_eq s]
+  rw [rational_rotation_entries_equal_half_angle_fractions s]
   apply TwoByTwoMatrix.ext <;>
   · simp only [circDifference, mul, inv]
     rw [determinant_one_add_skew]
@@ -360,7 +360,7 @@ theorem rationalRotation_eq_one_add_circDifference (s : K) (one_add_mul_self_non
     constructive_arith
 
 /-- The Cayley point lies on the unit circle (the matrix is a rotation). -/
-theorem rationalRotation.mul_self_add_mul_self_eq_one (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
+theorem rational_rotation_on_unit_circle (s : K) (one_add_mul_self_nonzero : 1 + s * s ≠ 0) :
     ((1 - s * s) / (1 + s * s)) * ((1 - s * s) / (1 + s * s))
       + (2 * s / (1 + s * s)) * (2 * s / (1 + s * s)) = 1 := by
   constructive_arith

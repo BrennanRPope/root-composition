@@ -62,7 +62,7 @@ theorem mob_zero (p q : Int) : mob p q 0 = one := by
   apply TwoByTwoMatrix.ext <;> simp only [mob, one] <;> constructive_ring
 
 /-- Cayley–Hamilton for the generator: X² = pX − qI. -/
-theorem gen_sq (p q : Int) :
+theorem square_of_generator_equal_combination_of_generator_and_one (p q : Int) :
     mul (gen p q) (gen p q) = sub (smul p (gen p q)) (smul q one) := by
   apply TwoByTwoMatrix.ext <;> simp only [mul, sub, smul, gen, one] <;> constructive_ring
 

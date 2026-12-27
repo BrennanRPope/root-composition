@@ -318,3 +318,5 @@ deprecated_alias TwistedBoosts.C.ext' := CircleOp.ComplexNumber.ext on Moves.Fra
 deprecated_alias TwistedBoosts.M.ext' := CircleOp.TwoByTwoMatrix.ext on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
 deprecated_alias Electromagnetism.maC_lift := CircleOp.slope_of_circ_equal_product_of_slopes on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
 deprecated_alias Electromagnetism.nsq_mul := CircleOp.ComplexNumber.squaredNorm_mul on Moves.Fraction since "2026-12-26"
+deprecated_alias Relativity.boost_mul := Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum since "2026-12-26"
+deprecated_alias Relativity.dop_vel := Relativity.velocity_addition_equal_composition_through_squared_light_shift since "2026-12-26"
