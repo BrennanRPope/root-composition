@@ -209,7 +209,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces` | 14 | 1 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout` | 1 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor` | 4 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf` | 9 | 3 |
