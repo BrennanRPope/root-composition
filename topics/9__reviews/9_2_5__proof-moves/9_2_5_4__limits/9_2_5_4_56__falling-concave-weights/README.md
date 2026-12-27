@@ -4,6 +4,9 @@
 
 ## What this is
 
+The theorem is Pólya's (1918): a falling, concave curve has a cosine transform with only real zeros. This page gives it a proof
+from identities. **The whole-step form is in Lean; the curve form is on paper.**
+
 The partner of [9.2.5.4.55](../9_2_5_4_55__falling-convex-weights/README.md). There, weights that fall to 0 and bend up never
 give a turning arrow a negative total. Here the weights bend down, and the total is zero only when the arrow has length 1. It
 is the whole-step form of the fact that the Lee–Yang curves (1 − xᵖ)ᵃ have a cosine area with only real zeros when p ≥ 1 and
