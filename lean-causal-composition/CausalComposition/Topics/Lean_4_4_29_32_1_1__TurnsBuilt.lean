@@ -276,11 +276,11 @@ theorem undone_turn_is_mult (t s : T1) (undo : ∀ v, (s.subst t).eval v = v) :
 theorem square_loses (v : Int) : circ v v = circ (-2 - v) (-2 - v) := by
   simp only [circ]; constructive_ring
 
--- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem sq_add_pos (x y : Int) (h : x * x + x * y + y * y = 0) : x = 0 ∧ y = 0 := by
-  have h1 : 0 ≤ (2 * x + y) * (2 * x + y) := CircleOp.JetFields.sq_nonneg_int _
-  have h2 : 0 ≤ y * y := CircleOp.JetFields.sq_nonneg_int _
+  have h1 : 0 ≤ (2 * x + y) * (2 * x + y) := OrderedFieldFacts.mul_self_nonneg _
+  have h2 : 0 ≤ y * y := OrderedFieldFacts.mul_self_nonneg _
   have e : (2 * x + y) * (2 * x + y) + 3 * (y * y) = 4 * (x * x + x * y + y * y) := by constructive_ring
   have hy : y * y = 0 := by constructive_linarith
   have hy0 : y = 0 := by

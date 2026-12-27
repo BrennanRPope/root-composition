@@ -72,11 +72,11 @@ def Pauli.comp (p q : Pauli) : Pauli :=
     y := p.i*q.y + p.y*q.i + p.x*q.z + p.z*q.x
     z := p.i*q.z + p.z*q.i + p.x*q.y + p.y*q.x }
 
-theorem comp_lx (p q : Pauli) : (p.comp q).lx = p.lx * q.lx := by
+theorem first_coordinate_of_composition_equal_product_of_first_coordinates (p q : Pauli) : (p.comp q).lx = p.lx * q.lx := by
   simp only [Pauli.comp, Pauli.lx]; constructive_arith
-theorem comp_ly (p q : Pauli) : (p.comp q).ly = p.ly * q.ly := by
+theorem second_coordinate_of_composition_equal_product_of_second_coordinates (p q : Pauli) : (p.comp q).ly = p.ly * q.ly := by
   simp only [Pauli.comp, Pauli.ly]; constructive_arith
-theorem comp_lz (p q : Pauli) : (p.comp q).lz = p.lz * q.lz := by
+theorem third_coordinate_of_composition_equal_product_of_third_coordinates (p q : Pauli) : (p.comp q).lz = p.lz * q.lz := by
   simp only [Pauli.comp, Pauli.lz]; constructive_arith
 theorem comp_total (p q : Pauli) :
     (p.comp q).i + (p.comp q).x + (p.comp q).y + (p.comp q).z = (p.i+p.x+p.y+p.z) * (q.i+q.x+q.y+q.z) := by

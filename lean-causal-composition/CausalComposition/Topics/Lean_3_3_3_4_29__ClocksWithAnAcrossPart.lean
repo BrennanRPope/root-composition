@@ -52,8 +52,8 @@ theorem columns_at_right_angles_make_rows_at_right_angles {M : Tab Δ Δ} {q : I
     rw [total_congr row, total_add, total_times, diagonal, show (fun _ : Δ => q * q) = fun _ => q * q * 1 from funext fun _ => (Int.mul_one _).symm, total_times]
     constructive_ring
   refine funext fun a => funext fun b => ?_
-  have in_row := eq_zero_of_total_eq_zero (fun a => total_nonneg fun b => CircleOp.JetFields.sq_nonneg_int _) squares a
-  have entry := eq_zero_of_total_eq_zero (fun b => CircleOp.JetFields.sq_nonneg_int _) in_row b
+  have in_row := eq_zero_of_total_eq_zero (fun a => total_nonneg fun b => OrderedFieldFacts.mul_self_nonneg _) squares a
+  have entry := eq_zero_of_total_eq_zero (fun b => OrderedFieldFacts.mul_self_nonneg _) in_row b
   exact Int.sub_eq_zero.1 ((Int.mul_eq_zero.1 entry).elim id id)
 
 /-- What stands at right angles to every column of such a table is nought. -/
@@ -162,7 +162,7 @@ theorem one_cell_at_most_is_read_when_order_hidden_and_length_held {p r : Δ} (t
     refine .inl fun w w' same => same_shares w w' fun (j, c) => ?_
     by_cases e : j = i
     · have own : dot (fun k => share k (i, c)) (fun k => share k (i, c)) = 0 := (congrFun (congrFun columns c) c).trans (by show q * _ = 0; rw [none, Int.zero_mul])
-      exact .inl fun part => by rw [e]; exact (Int.mul_eq_zero.1 (eq_zero_of_total_eq_zero (fun k => CircleOp.JetFields.sq_nonneg_int _) own part)).elim id id
+      exact .inl fun part => by rw [e]; exact (Int.mul_eq_zero.1 (eq_zero_of_total_eq_zero (fun k => OrderedFieldFacts.mul_self_nonneg _) own part)).elim id id
     · exact .inr (same (j, c) e)
   · refine .inr fun w w' same => same_shares w w' fun (j, c) => ?_
     by_cases e : j = i

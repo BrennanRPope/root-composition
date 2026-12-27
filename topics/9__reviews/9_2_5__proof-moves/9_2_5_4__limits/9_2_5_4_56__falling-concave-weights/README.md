@@ -19,7 +19,7 @@ core Lean only, no `sorry`, no choice, no real-number type.
 
 ## The picture
 
-![Left: three lists of weights falling to 0. Right: the zeros of each weighted total](figures/falling-concave-weights.png)
+![Left: three lists of weights falling to 0. Right: the zeros of the totals for the two bent lists](figures/falling-concave-weights.png)
 
 Take an arrow w and its undoing v = 1/w. Turn both 0, 1, 2, … times, weigh the turns by h 0, h 1, h 2, …, and add up:
 h 0 + Σ h j·(wʲ + vʲ). On the unit circle v is the mirror of w, and this is the total of shadows from the page before.
@@ -30,16 +30,16 @@ h 0 + Σ h j·(wʲ + vʲ). On the unit circle v is the mirror of w, and this is 
 
 ## How it is proved
 
-Write S n for the first n arrows laid end to end, and d k for how much the k-th fall of the weights exceeds the one before (d 0 is
-the first fall). The weights bend down exactly when the falls keep growing, so every d k is not negative.
+Write S n for the first n arrows laid end to end, and d i for how much the i-th fall of the weights exceeds the one before (d 0 is
+the first fall). The weights bend down exactly when the falls keep growing, so every d i is not negative.
 
 | Step | Equation | Shape |
 |---|---|---|
 | sum by parts once | (w − 1)·total = Σ (fall at j)·(wʲ⁺¹ − vʲ) | only the falls are left, on the arrow forward and backward |
-| read the falls as boxes | P = Σ d k·wᵏ·S(N − k), and its reverse Q = Σ d k·S(N − k) | box k covers the turns from k on; the reverse pushes every box to the start |
+| read the falls as boxes | P = Σ d i·wⁱ·S(N − i), and its reverse Q = Σ d i·S(N − i) | box i covers the turns from i on; the reverse pushes every box to the start |
 | if the total is 0 | wᴺ·P = Q | the stack, turned N times, is its own reverse |
-| two boxes | 2·Re(S̄(k + m)·(wᵏ − 1)·S m) = \|S k\|²(\|w\|²ᵐ − 1) + \|S m\|²(\|w\|²ᵏ − 1) | cut k + m arrows after k, or after m; the two cross terms cancel |
-| take the bottom box off | \|P\|² − \|Q\|² = (\|w\|² − 1)\|P′\|² + (\|P′\|² − \|Q′\|²) + Σ d 0·d k·(two boxes) | the shorter stack, and the bottom box against each box above it |
+| two boxes | 2·Re(S̄(i + m)·(wⁱ − 1)·S m) = \|S i\|²(\|w\|²ᵐ − 1) + \|S m\|²(\|w\|²ⁱ − 1) | cut i + m arrows after i, or after m; the two cross terms cancel |
+| take the bottom box off | \|P\|² − \|Q\|² = (\|w\|² − 1)\|P′\|² + (\|P′\|² − \|Q′\|²) + Σ d 0·d i·(two boxes) | the shorter stack, and the bottom box against each box above it |
 
 When |w| > 1 every term in the last line is not negative, so |Q| ≤ |P|. But a zero total makes |Q| = |w|ᴺ·|P|, which is longer
 than |P| unless P = 0. Then every term in the last line is 0, so every box is empty and every weight is 0. Swapping w and v
@@ -55,7 +55,7 @@ fine, which is why the proof takes boxes off from the bottom.
 |---|---|---|
 | Two boxes | `two_mul_re_conjugate_arrowSum_add_mul_eq_boxExcess` | the identity above, for any arrow |
 | One box off | `squaredNorm_boxStack_succ_sub_squaredNorm_reversedBoxStack` | the identity above, with no division |
-| The reverse is never longer | `reversed_boxes_never_longer_off_the_unit_circle` | for \|w\|² ≥ 1 and boxes that are not negative |
+| The reverse is never longer | `reversed_boxes_never_longer_outside_the_unit_circle` | for \|w\|² ≥ 1 and boxes that are not negative |
 | By parts | `sub_one_mul_add_rsum_eq_rsum` | for any weights that end at 0 |
 | Zeros only on the circle | `falling_concave_weights_with_zero_total_off_the_unit_circle_are_zero` | off the circle, a zero total means every weight is 0 |
 | How far from zero | `falling_concave_weights_total_off_the_unit_circle_at_least_a_margin` | for an arrow of length r > 1, \|(w − 1)²·total\| ≥ (r − 1)·h 0·r·(1 − r⁻ᴺ), with both sides squared |
@@ -73,7 +73,7 @@ with v > 0:
 
 G is even, so the same holds above the line, and G has only real zeros. The bound is the same for every such curve.
 
-1. For |w| = R > 1, (w − 1)P = Σ d k·(wᴺ − wᵏ), so |w − 1|·|P| ≥ Σ d k·(Rᴺ − Rᵏ) ≥ (R − 1)·h 0.
+1. For |w| = R > 1, (w − 1)P = Σ d i·(wᴺ − wⁱ), so |w − 1|·|P| ≥ Σ d i·(Rᴺ − Rⁱ) ≥ (R − 1)·h 0.
 2. With the steps above, |total| ≥ (R − 1)·R·(1 − R^(−N))·h 0 / |w − 1|². Steps 1 and 2 are in Lean (the margin row).
 3. Take h j = W(j/N) and w = e^(iz/N). Divided by N, the total goes to 2·G(z). Divided by N, the right side goes to
    v(1 − e^(−v))/|z|², because N(R − 1) → v, R^(−N) = e^(−v) and N|w − 1| → |z|.
@@ -83,7 +83,7 @@ when a < 1, is never used. At p = a = 1 the bound can't be raised: near a double
 
 In Lean the curve form is on [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md), and (1 − xᵖ)ᵃ for constructive reals p
 and a on [9.2.5.4.61](../9_2_5_4_61__one-minus-power-weight/README.md).
-For a above 1 the curve bends up near x = 1 when p > 1, so this argument stops; the zeros need not leave the line, and page 2.2.5 has another proof
+For a above 1 the curve bends up near x = 1, so this argument stops; the zeros need not leave the line, and page 2.2.5 has another proof
 for part of that range.
 
 ## Assumptions

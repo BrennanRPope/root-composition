@@ -1297,6 +1297,7 @@ trading
 transfer
 transfers
 transform
+transition
 translation
 translations
 transport

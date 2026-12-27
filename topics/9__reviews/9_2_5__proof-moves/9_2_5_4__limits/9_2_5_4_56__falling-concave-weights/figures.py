@@ -1,6 +1,6 @@
 """Figure for page 9.2.5.4.56: falling, concave weights total zero only on the unit circle.
 
-Left: three lists of weights that fall to 0, bending up, straight and bending down. Right: the zeros of each weighted total
+Left: three lists of weights that fall to 0, bending up, straight and bending down. Right: the zeros of the totals for the two bent lists
 h 0 + Σ h j·(wʲ + w⁻ʲ) in the plane of w. The printout checks, with exact fractions, the two-box identity, the step that takes
 a box off and the summation by parts, on fixed weights and arrows; and, in floating point, how far the zeros sit from the circle.
 Run from this folder: python3 figures.py

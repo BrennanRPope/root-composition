@@ -17,7 +17,7 @@ private def growingTurn : ComplexNumber Int := ⟨1, 1⟩
 -- No boxes, nothing.
 #guard ((boxStack doubling (fun _ => 1) 0).re, (reversedBoxStack doubling (fun _ => 1) 0).re) = (0, 0)
 -- Heights 1, 0, 3 on 1 + i are the weights 1, 1, 4: 1 + (1 + i) + 4·2i = 2 + 9i, and in reverse 4 + (1 + i) + 2i = 5 + 3i.
-#guard let d := fun k : Nat => if k = 0 then (1 : Int) else if k = 2 then 3 else 0
+#guard let d := fun i : Nat => if i = 0 then (1 : Int) else if i = 2 then 3 else 0
   ((boxStack growingTurn d 3).re, (boxStack growingTurn d 3).im) = (2, 9)
     && ((reversedBoxStack growingTurn d 3).re, (reversedBoxStack growingTurn d 3).im) = (5, 3)
 -- 1·(4 − 1) + 1·(4 − 1) = 6 for two boxes of one arrow; a box of no arrows has no excess: 0·(4² − 1) + 9·(1 − 1) = 0.

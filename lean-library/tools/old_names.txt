@@ -867,9 +867,7 @@ CircleOp.Toric.IsEnumeration.length_eq variables
 CircleOp.Toric.P1 name
 CircleOp.Toric.P2.Dom name
 CircleOp.Toric.P2.card_plane variables
-CircleOp.Toric.P2.chart_cover name
 CircleOp.Toric.P2.chart_injective variables
-CircleOp.Toric.P2.chart_trans variables
 CircleOp.Toric.P2.fan_count name
 CircleOp.Toric.P2.inv_pow' name
 CircleOp.Toric.P2.origin_in_one_chart name
@@ -879,6 +877,7 @@ CircleOp.Toric.P2.trans01_circ name+variables
 CircleOp.Toric.P2.trans02_circ name+variables
 CircleOp.Toric.P2.trans_cocycle name+variables
 CircleOp.Toric.P2.trans_wind name
+CircleOp.Toric.P2.transition_keeps_chart_point variables
 CircleOp.Toric.card_P1_prod_P1 name+variables
 CircleOp.Toric.chart1 name
 CircleOp.Toric.chart1_cover name
@@ -1552,10 +1551,7 @@ Dynamics.wall_superattracting name
 EIPi.Kc name
 EIPi.Kq name
 EIPi.Kr name
-EIPi.complex_counts name
-EIPi.counts_circ name
 EIPi.dial_is_direction name
-EIPi.four_quarter_turns name
 EIPi.full_turn_lifts_to_one name
 EIPi.half_turn_lifts_to_minus_one name
 EIPi.kind_factor_sign variables
@@ -1572,7 +1568,6 @@ EIPi.quaternion_lacks_room variables
 EIPi.quaternion_mirror_fixed_iff name
 EIPi.real_hides_record variables
 EIPi.size_factor_pos name+variables
-EIPi.two_quarter_turns name
 EIPi.two_quaterbits name
 EIPi.two_qubits name
 EIPi.two_rebits name
@@ -1696,10 +1691,8 @@ Fermat3.Eis.npow name
 Fermat3.Eis.nsmul_im name
 Fermat3.Eis.nsmul_re name
 Fermat3.Eis.omega_cube name
-Fermat3.Eis.pow_succ' name
 Fermat3.Eis.pow_zero' name
 Fermat3.Eis.small_of_sq_le_one name+variables
-Fermat3.Eis.sq_pos' name+variables
 Fermat3.Eis.units_list name+variables
 Fermat3.Eis.zsmul_im name
 Fermat3.Eis.zsmul_re name
@@ -5859,8 +5852,6 @@ SeveralWaves.config_one_weights name
 SeveralWaves.config_two_rule name
 SeveralWaves.config_two_weights name
 SeveralWaves.crossR name
-SeveralWaves.cross_ratio_affine name
-SeveralWaves.cross_ratio_inversion name
 SeveralWaves.cross_ratio_minus_one name
 SeveralWaves.excess_agree name
 SeveralWaves.excess_curves name
@@ -5881,14 +5872,10 @@ SeveralWaves.tau4_exclusion name
 SeveralWaves.tau4_free name
 SeveralWaves.tau4_splits name
 ShapeDependencies.circ_needs_add_and_mul name
-ShapeDependencies.cusp_collinear name
-ShapeDependencies.cusp_is_addition name
 ShapeDependencies.disc name
 ShapeDependencies.law_is_addition_plus_corner name
 ShapeDependencies.merged_is_addition name
-ShapeDependencies.nodal_collinear name
 ShapeDependencies.nodal_negation name
-ShapeDependencies.nodal_on_curve name
 ShapeDependencies.nodal_phi name
 ShapeDependencies.turn_den name+variables
 ShapeDependencies.turn_disc name+variables

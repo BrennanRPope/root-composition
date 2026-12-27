@@ -97,14 +97,14 @@ theorem four_norm (k q a b : Int) :
     4 * norm k q a b = (2 * a + k * b) * (2 * a + k * b) + (4 * q - k * k) * (b * b) := by
   unfold norm; constructive_ring
 
--- `sq_nonneg` (a square is never negative (core Lean has no lemma by this name, so we prove it)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg` (a square is never negative (core Lean has no lemma by this name, so we prove it)): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- turning country: when 4q ≥ k² the norm is never negative (a true length) -/
 theorem norm_nonneg_turning (k q a b : Int) (h : k * k ≤ 4 * q) : 0 ≤ 4 * norm k q a b := by
   rw [four_norm]
-  have h1 : 0 ≤ (2 * a + k * b) * (2 * a + k * b) := CircleOp.JetFields.sq_nonneg_int _
+  have h1 : 0 ≤ (2 * a + k * b) * (2 * a + k * b) := OrderedFieldFacts.mul_self_nonneg _
   have h2 : 0 ≤ 4 * q - k * k := by constructive_linarith
-  have h3 : 0 ≤ (4 * q - k * k) * (b * b) := Int.mul_nonneg h2 (CircleOp.JetFields.sq_nonneg_int b)
+  have h3 : 0 ≤ (4 * q - k * k) * (b * b) := Int.mul_nonneg h2 (OrderedFieldFacts.mul_self_nonneg b)
   constructive_linarith
 
 /-- border: when k² = 4q the norm is one square, (2a + k b)²/4 (Galileo: lengths only one way) -/
