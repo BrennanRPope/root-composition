@@ -219,39 +219,48 @@ and to neither alone. -/
 def oneTiedStep [DecidableEq ι] [DecidableEq κ] (D : StepCoords X) (x : ι → X) (y : κ → X) (near₀ : ι) (far₀ : κ) (near : ι) (far : κ) : X :=
   D.op (D.op (x near) (y far)) (if near = near₀ ∧ far = far₀ then D.ofSteps 1 else D.zero)
 
-/-- **One tied step is enough.** Plain words: a clock's tick hides its order on every shared table exactly when it does on the tables that are a single tied step away
-from own readings. So all that has to be added to the log is one step that two places share. Shape: with the far clock's reading before tied to one reading here, the
-order can only stay hidden if a step up and a step down of that reading move the pull by equal amounts. So the sheet is ruled both ways, and tying the reading now
-does the same on the diagonal: it is flat. Formally: `HidesItsOrder (tick D P)` exactly when the two routes agree for all x, y and all places of the tie. -/
-theorem tick_hides_order_if_and_only_if_hidden_with_one_tied_step {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) :
-    HidesItsOrder (tick D P) ↔ ∀ x y near₀ far₀, (tick D P fun far => tick D P fun near => oneTiedStep D x y near₀ far₀ near far) = tick D P fun near => tick D P (oneTiedStep D x y near₀ far₀ near) := by
-  refine ⟨fun hidden x y near₀ far₀ => hidden (oneTiedStep D x y near₀ far₀), fun hidden => (tick_hides_order_if_and_only_if_pull_has_no_signal zero).2 ?_⟩
+/-- **One tied step makes the pull here straight, whatever far clock it is tied to.** Plain words: tie one reading here to what a far clock read before. The far clock
+goes on as it went, by any pull of its own. If the order stays hidden for every place of the tie here, the pull here is straight. Shape: a coasting far clock counts
+"before" backwards. So a step up of a reading here has to move the pull as much as a step down. The sheet is ruled both ways, and tying the reading now does the same
+on the diagonal: it is flat. Formally: if the ticks of P here and P′ there trade places on x ∘ y with one step more at (near₀, before), for all x, y, near₀, then
+`PairNoSignal (pullInSteps D P)`. -/
+theorem pull_has_no_signal_when_order_hidden_with_one_tied_step {D : StepCoords X} {P P' : X → X → X → X} (zero : KeepsZero D P) (zero' : KeepsZero D P')
+    (hidden : ∀ x y near₀, (tick D P' fun far => tick D P fun near => oneTiedStep D x y near₀ .before near far) = tick D P fun near => tick D P' (oneTiedStep D x y near₀ .before near)) :
+    PairNoSignal (pullInSteps D P) := by
   let level (c c' : Int) : Read → X := fun i => match i with | .before => D.zero | .now => D.zero | .left => D.ofSteps c | .right => D.ofSteps c'
-  have tied (c c' : Int) (near₀ : Read) := congrArg D.toSteps (hidden (level c c') (fun _ => D.zero) near₀ .before)
-  simp only [toSteps_tick zero, oneTiedStep, level, D.to_op, D.to_of, StepCoords.zero] at tied
+  have tied (c c' : Int) (near₀ : Read) := congrArg D.toSteps (hidden (level c c') (fun _ => D.zero) near₀)
+  simp only [toSteps_tick zero, toSteps_tick zero', oneTiedStep, level, D.to_op, D.to_of, StepCoords.zero] at tied
   have line := one_step_midpoints_affine (pullInSteps D P)
     (fun c c' => by
       have h := tied c c' .left
       simp only [reduceCtorEq, and_true, and_false, ite_true, ite_false, D.to_of, Int.add_zero, Int.zero_add, Int.mul_zero, Int.sub_zero, Int.sub_self] at h
-      generalize pullInSteps D P (0, 0) = rest at h
+      generalize pullInSteps D P' (0, 0) = rest at h
       rw [show 2 * c - (c + 1) + rest - rest = c - 1 by constructive_ring, show 2 * c' - c' + rest - rest = c' by constructive_ring] at h
       constructive_linarith)
     (fun c c' => by
       have h := tied c c' .right
       simp only [reduceCtorEq, and_true, and_false, ite_true, ite_false, D.to_of, Int.add_zero, Int.zero_add, Int.mul_zero, Int.sub_zero, Int.sub_self] at h
-      generalize pullInSteps D P (0, 0) = rest at h
+      generalize pullInSteps D P' (0, 0) = rest at h
       rw [show 2 * c - c + rest - rest = c by constructive_ring, show 2 * c' - (c' + 1) + rest - rest = c' - 1 by constructive_ring] at h
       constructive_linarith)
     (by
       have h := tied 0 0 .now
       simp only [reduceCtorEq, and_true, and_false, ite_true, ite_false, D.to_of, Int.add_zero, Int.zero_add, Int.mul_zero, Int.sub_zero, Int.sub_self, Int.zero_sub] at h
-      generalize pullInSteps D P (0, 0) = rest at h ⊢
+      generalize pullInSteps D P' (0, 0) = rest at h
       rw [show rest - (-1 + rest) = 1 by constructive_ring] at h
       constructive_linarith)
   have flat : pullInSteps D P = fun v => pullInSteps D P (0, 0) + (pullInSteps D P (1, 0) - pullInSteps D P (0, 0)) * v.1 + (pullInSteps D P (0, 1) - pullInSteps D P (0, 0)) * v.2 := funext fun v => by
     have h : pullInSteps D P v = _ := line v.1 v.2
     rw [h]; constructive_ring
   rw [flat]; exact affine_pairNoSignal _ _ _
+
+/-- **One tied step is enough.** Plain words: a clock's tick hides its order on every shared table exactly when it does on the tables that are a single tied step away
+from own readings. So all that has to be added to the log is one step that two places share. Shape: a sheet that is ruled both ways and level on one diagonal is flat
+(`pull_has_no_signal_when_order_hidden_with_one_tied_step`). Formally: `HidesItsOrder (tick D P)` exactly when the two routes agree for all x, y and all places of the tie. -/
+theorem tick_hides_order_if_and_only_if_hidden_with_one_tied_step {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) :
+    HidesItsOrder (tick D P) ↔ ∀ x y near₀ far₀, (tick D P fun far => tick D P fun near => oneTiedStep D x y near₀ far₀ near far) = tick D P fun near => tick D P (oneTiedStep D x y near₀ far₀ near) :=
+  ⟨fun hidden x y near₀ far₀ => hidden (oneTiedStep D x y near₀ far₀),
+    fun hidden => (tick_hides_order_if_and_only_if_pull_has_no_signal zero).2 (pull_has_no_signal_when_order_hidden_with_one_tied_step zero zero fun x y near₀ => hidden x y near₀ .before)⟩
 
 /-- **As a condition on a pull this is ensemble additivity, no more and no less.** Plain words: today core result 2.11 assumes that a tick adds up member by member over
 the readings a far frame leaves. A pull with its own zero does that exactly when it hides its order with one tied step. Each gives the other, so the tied step asks

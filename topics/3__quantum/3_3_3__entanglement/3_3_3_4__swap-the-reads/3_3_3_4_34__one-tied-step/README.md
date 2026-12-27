@@ -32,7 +32,7 @@ So the hidden order comes free of charge where it asks nothing, and it asks some
 - *Let the table's last entry, after both ticks, be one event of its own.* It can be written along the rows or along the columns. To call the two results one number is the hidden order itself, word for word. That is the circle, and it was on the list below.
 - *Count over many runs,* with the two clocks matched as you like, as [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md) counts its pairs. In each run the readings are each clock's own, so step 2 holds run by run, for bent pulls too (check O6). To say that the pull acts on the *average* reading instead is ensemble additivity again ([3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md)).
 
-**6. Ask for as little as possible.** Take own readings everywhere and add a single step in a single entry. That is already enough: a clock's tick hides its order on **every** shared table exactly when it does with **one tied step** (`tick_hides_order_if_and_only_if_hidden_with_one_tied_step`, for any pull with its own zero, on every dial).
+**6. Ask for as little as possible.** Take own readings everywhere and add a single step in a single entry. That is already enough: a clock's tick hides its order on **every** shared table exactly when it does with **one tied step** (`tick_hides_order_if_and_only_if_hidden_with_one_tied_step`, for any pull with its own zero, on every dial). The far clock may even pull by another rule than the one here (`pull_has_no_signal_when_order_hidden_with_one_tied_step`).
 
 *Why, in one line.* Tie the far clock's reading *before* to one reading here. A clock that goes on as it went counts "before" backwards, so a step up there comes back as a step down here. The order stays hidden only if the pull changes by equal amounts up and down:
 
@@ -51,7 +51,7 @@ P(gap + 1) − P(gap) = P(gap) − P(gap − 1).
 | Question | Answer |
 |---|---|
 | **Who takes part?** | One reading of the clock here (its left neighbour, its right one, or itself now) and one of the clock far away (itself before). Those are the ties the proof uses. |
-| **For every pair of clocks, or once?** | One pair is enough, if all clocks pull by the same rule. But it has to hold for that pair whatever their gaps are, so it is not a single event. |
+| **For every pair of clocks, or once?** | One pair is enough, if all clocks pull by the same rule; the clock it is tied to may pull by any rule. But it has to hold for that pair whatever their gaps are, so it is not a single event. |
 | **What does the step have to do?** | Nothing. It isn't a rule and it doesn't add, mix or copy. It stands in the table. The ticks do the work: both have to act on the shared table. |
 
 **What is no longer assumed.** That the order is hidden where each clock keeps its own readings. That much is derived, from axioms 3a and 2b and the log.
@@ -141,6 +141,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_34__OneTiedStep.lean`](
 | `log_of_own_readings_hides_order` | the same, read off any finished log of two clocks |
 | `bent_pull_hides_order_on_own_readings` | the miss: a bent pull passes there and fails elsewhere |
 | `same_gaps_on_every_page_if_and_only_if_own_readings` | which tables a log of own readings gives |
+| `pull_has_no_signal_when_order_hidden_with_one_tied_step` | tied to any far clock by one step, the pull here is straight |
 | `tick_hides_order_if_and_only_if_hidden_with_one_tied_step` | one tied step is enough, for clocks |
 | `hidden_with_one_tied_step_if_and_only_if_pair_tick_local` | on a pull with its own zero that is ensemble additivity |
 | `shared_tick_leaves_no_tied_step_on_own_readings` | the shared tick of 3.3.3.4.18 makes no such step out of clock readings |
