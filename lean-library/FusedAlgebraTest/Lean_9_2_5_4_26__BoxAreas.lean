@@ -81,6 +81,8 @@ private def tenLeftPlusRight (x y : Fraction) : Fraction := 10 * x + y
 -- From 2 to 4 in two boxes. Each piece fills its box.
 #guard gridPieces 2 4 1 tenLeftPlusRight 0 2 = [(3, 2, 3, 23), (4, 3, 4, 34)]
 #guard gridPieces 2 4 1 tenLeftPlusRight 1 1 = [(4, 3, 4, 34)]
+-- In four boxes, the second and the third.
+#guard gridPieces 2 4 2 tenLeftPlusRight 1 2 = [(3, 5 / 2, 3, 28), (7 / 2, 3, 7 / 2, 67 / 2)]
 #guard gridPieces 2 4 1 tenLeftPlusRight 0 0 = []
 -- 24·2, then 23 + 34, then half of 45/2 + 28 + 67/2 + 39.
 #guard [0, 1, 2].map (gridSum 2 4 tenLeftPlusRight) = [48, 57, 123 / 2]
