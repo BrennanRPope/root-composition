@@ -27,6 +27,21 @@ private def halfBump : BoxHeights (1 : Fraction) 5 :=
 
 #guard [0, 1, 2].map (fun m => (halfBump.floor m 2 4, halfBump.ceiling m 2 4)) = [(0, 56), (0, 28), (5, 14)]
 
+/-- 2 times the flat height 5, each given by its bracket. -/
+private def twiceFive : BoxHeights (1 : Fraction) 5 :=
+  scaledHeights two ofRat_zero_le_two
+    { le := by decide
+      rising := fun _ _ => five
+      falling := fun _ _ => ofRat 1
+      rising_nonneg := fun _ _ => fun | 0 => (by decide : (0 : Fraction) ≤ 7) | 1 => (by decide : (0 : Fraction) ≤ 6)
+                                      | _ + 2 => (by decide : (0 : Fraction) ≤ 5)
+      falling_nonneg := fun _ _ _ => (by decide : (0 : Fraction) ≤ 1)
+      rises := fun _ _ _ _ _ => le_refl _
+      falls := fun _ _ _ _ _ => le_refl _ }
+
+-- Both are read at the same step: 1·2 and 4·7, then 3/2·4 and 3·6, then 2·5.
+#guard [0, 1, 2].map (fun m => (twiceFive.floor m 2 4, twiceFive.ceiling m 2 4)) = [(2, 28), (6, 18), (10, 10)]
+
 /-- The height t·(9 − t) at t = 3u, for u from 1 to 2. -/
 private def bumpAtThree : RisingFalling (1 : Fraction) 2 :=
   linearPullback (c := 3) (by decide) (by decide) (bumpBetween 9 (by decide) (by decide) (by decide))
@@ -78,3 +93,9 @@ private def rateTwoStep (j : Nat) : Bracket Fraction :=
 -- What is missing at first is 32 and 192, as for Γ(2), times 2^(−2)'s first upper end.
 #guard (gammaRateOfNumber (ofRat 2) (σ := 1) (by decide) (fun _ => (by decide : (1 : Fraction) ≤ 2)) (c := 2) (by decide)).lo 0 =
   0 - 224 * (powOfNumber (2 : Fraction) (by decide) (neg (ofRat 2))).hi 0
+-- The upper end reads the first step too, from 1/4 to 1/2.
+#guard (gammaRateOfNumber (ofRat 2) (σ := 1) (by decide) (fun _ => (by decide : (1 : Fraction) ≤ 2)) (c := 2) (by decide)).hi 0 =
+  (rateTwoStep 0).hi 0 + 224 * (powOfNumber (2 : Fraction) (by decide) (neg (ofRat 2))).hi 0
+-- With 2 given by its bracket, the first upper ends of 2^(−2) and 2² differ. The whole number above is 4 now: 32 and 32·6!.
+#guard (gammaRateOfNumber two (σ := 1) (by decide) ofRat_one_le_two (c := 2) (by decide)).lo 0 =
+  0 - 23072 * (powOfNumber (2 : Fraction) (by decide) (neg two)).hi 0
