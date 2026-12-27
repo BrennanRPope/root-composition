@@ -117,6 +117,9 @@ theorem mk_neg (x : Bracket α) : -mk x = mk (neg x) := rfl
 theorem mk_mul (x y : Bracket α) : mk x * mk y = mk (mul x y) := rfl
 theorem mk_sub (x y : Bracket α) : mk x - mk y = mk (sub x y) := rfl
 
+/-- A bracket stretched by a fraction c, as a number: c·x. -/
+theorem mk_scale (c : α) (x : Bracket α) : mk (scale c x) = ofQ c * mk x := sound (equal_symm (mul_ofRat_eq_scale c x))
+
 /-- A fraction's sum, glued: ofQ (a + b) = ofQ a + ofQ b. -/
 theorem ofQ_add (a b : α) : ofQ (a + b) = ofQ a + ofQ b :=
   sound ⟨fun n => by show a + b ≤ a + b; constructive_linarith, fun n => by show a + b ≤ a + b; constructive_linarith⟩

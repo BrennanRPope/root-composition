@@ -345,7 +345,7 @@ theorem row_area_equal (t : α) (ht : x ≤ t ∧ t ≤ X) :
   have L := yield_equal_area_by_substitution_of_rising_falling_linear_map t0 hyY (gammaShape A hA ty tyY)
   refine equal_trans H (equal_trans Sc ?_)
   refine equal_trans (mul_assoc _ _ _) (mul_congr (equal_refl _) ?_)
-  exact equal_trans (mul_ofRat_equal_scale t _) (equal_symm L)
+  exact equal_trans (mul_ofRat_eq_scale t _) (equal_symm L)
 
 /-- **A column's area**: the line at w holds Beta's height at w times Γ(a+b)'s piece from (1+w)x to (1+w)X. -/
 theorem col_area_equal (w : α) (hw : y ≤ w ∧ w ≤ Y) :
@@ -368,7 +368,7 @@ theorem col_area_equal (w : α) (hw : y ≤ w ∧ w ≤ Y) :
   have L := yield_equal_area_by_substitution_of_rising_falling_linear_map c0 hxX (gammaShape (add A B) hAB cx cxX)
   refine equal_trans H (equal_trans Sc ?_)
   refine equal_trans (mul_assoc _ _ _) (mul_congr (equal_refl _) ?_)
-  exact equal_trans (mul_ofRat_equal_scale (1 + w) _) (equal_symm L)
+  exact equal_trans (mul_ofRat_eq_scale (1 + w) _) (equal_symm L)
 
 end Lines
 

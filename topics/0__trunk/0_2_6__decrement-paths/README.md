@@ -27,7 +27,7 @@ decide whether two forces are equal, or whether one is 0. On it both results hol
 - `constant_force_shares_are_proportional_to_forces`: (Σμ)·(cause j's area) = μⱼ·(1 − e^(−Σμ)), a sum of 0 included;
 - `uniform_shares_split_each_corner_into_equal_parts`: the equal split of corners, with 1/(m + 1) read off as the area under tᵐ.
 
-The areas themselves come from one series, exp's own with its terms weighed by 1/(p + k + 1)
+The areas themselves come from one series, exp's own with its terms weighed by 1/(p + i + 1)
 ([Lean_9_2_5_4_30__AreasUnderExp.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__AreasUnderExp.lean)).
 
 **Assumptions.** The causes are independent and their list is finite. The built ring holds sums of the pieces above and no other

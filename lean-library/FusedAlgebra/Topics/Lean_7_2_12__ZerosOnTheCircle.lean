@@ -134,19 +134,13 @@ theorem mk_times (X : Bracket α) : ∀ m : Nat, BracketConstructiveReal.mk (tim
     show _ = (_ + 1) * _
     constructive_ring
 
-omit [OrderedFieldFacts.WholeNumbersUnbounded α] [OrderedFieldFacts.WholeCeiling α] in
-/-- A share c of an angle, as a number: c·X. -/
-theorem mk_scale (c : α) (X : Bracket α) : BracketConstructiveReal.mk (scale c X) = BracketConstructiveReal.ofQ c * BracketConstructiveReal.mk X :=
-  BracketConstructiveReal.sound (equal_of_points fun k =>
-    ⟨_, _, scale_holds _ (holds_lo X k), mul_holds (ofRat_holds _ k) (holds_lo X k), rfl⟩)
-
 /-- A share 1/n of an angle, taken n times, is the angle; so every j has such an X, namely (2j + 1)·(quarter turn)/n. -/
 theorem times_scale (Y : Bracket α) {n : Nat} (hn : 0 < n) : times (scale (1 / (n : α)) Y) n ≈ Y := by
   have hone : BracketConstructiveReal.ofQ (n : α) * BracketConstructiveReal.ofQ (1 / (n : α)) = 1 :=
     BracketConstructiveReal.sound (equal_trans (mul_ofRat_equal _ _) (equal_of_points fun k => ⟨_, _, ofRat_holds _ k, ofRat_holds _ k,
       OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_pos.mpr hn))⟩))
   refine BracketConstructiveReal.exact ?_
-  rw [mk_times, mk_scale]
+  rw [mk_times, BracketConstructiveReal.mk_scale]
   calc BracketConstructiveReal.ofQ (n : α) * (BracketConstructiveReal.ofQ (1 / (n : α)) * BracketConstructiveReal.mk Y)
       = (BracketConstructiveReal.ofQ (n : α) * BracketConstructiveReal.ofQ (1 / (n : α))) * BracketConstructiveReal.mk Y := by constructive_ring
     _ = BracketConstructiveReal.mk Y := by rw [hone]; constructive_ring

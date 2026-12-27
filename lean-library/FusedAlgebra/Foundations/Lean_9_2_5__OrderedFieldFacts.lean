@@ -587,6 +587,10 @@ theorem mul_inv_of_ne_zero {a b : α} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b)⁻
 theorem mul_one_div_cancel {a : α} (h : a ≠ 0) : a * (1 / a) = 1 := by
   rw [div_def, one_mul, mul_inv_cancel a h]
 
+/-- Dividing is multiplying by the reciprocal: a / b = a·(1/b). -/
+theorem div_eq_mul_one_div (a b : α) : a / b = a * (1 / b) := by
+  rw [div_def, div_def 1, one_mul]
+
 variable [DecidableEq α]
 
 /-- Undoing an inverse gives the number back: (a⁻¹)⁻¹ = a. -/

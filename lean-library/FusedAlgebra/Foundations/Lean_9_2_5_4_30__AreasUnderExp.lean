@@ -1,8 +1,8 @@
 /-
   FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp: the area under tᵖ·e^(Xt) from 0 to 1, for any number X (tree 9.2.5.4.30)
 
-  Written out as a series the area is Σ Xᵏ/(k!·(p + i + 1)): exp's own series with its k-th term weighed by 1/(p + i + 1), the area
-  under tᵖ⁺ᵏ. The weights lie between 0 and 1, so the series settles wherever exp's does (page 9.2.5.4.10), and it needs no division
+  Written out as a series the area is Σ Xⁱ/(i!·(p + i + 1)): exp's own series with its i-th term weighed by 1/(p + i + 1), the area
+  under tᵖ⁺ⁱ. The weights lie between 0 and 1, so the series settles wherever exp's does (page 9.2.5.4.10), and it needs no division
   by X and no question whether X is 0. One identity between partial sums, true exactly at every step, gives the rule that pins the
   areas down (`area_under_rate_of_power_times_exponential_equal_rise`): X·Aₚ + p·Aₚ₋₁ = e^X − 0ᵖ, the rise of tᵖ·e^(Xt).
 
@@ -20,7 +20,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 set_option linter.unusedSectionVars false
 
-/-- The weight of Xᵏ/k!: the area 1/(p + i + 1) under tᵖ⁺ᵏ. -/
+/-- The weight of Xⁱ/i!: the area 1/(p + i + 1) under tᵖ⁺ⁱ. -/
 def areaWeight (p i : Nat) : α := (((p + i : Nat) : α) + 1)⁻¹
 
 theorem natCast_add_one_pos (n : Nat) : (0 : α) < (n : α) + 1 := by

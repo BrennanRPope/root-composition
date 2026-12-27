@@ -33,8 +33,8 @@ half turn, where cos is −1 and sin is 0.
 | Machin's angle | `machinAngle`, `machinAngle_angle` | four of the first less one of the second has angle (0, 1) |
 | π/2 | `halfPi`, `halfPi_equal_machinAngle` | half of π is Machin's angle: at every step both hold 8·G(1/5) − 2·G(1/239) |
 | the turning point | `cos_halfPi_equal_zero`, `sin_halfPi_equal_one`, `cos_pi_equal_neg_one` | cos (π/2) = 0, sin (π/2) = 1, cos π = −1, sin π = 0 |
-| falling all the way | `cosine_falls_from_zero_to_half_turn` | for 0 ≤ A, A + q ≤ B ≤ π, cos B is at least q³/64 below cos A |
-| the first zero | `cosine_stays_above_zero_before_quarter_turn` | q short of π/2, cos is still at least q³/64 |
+| falling all the way | `cosine_falls_from_zero_to_half_turn` | for a fraction q ≥ 0 and numbers 0 ≤ A, A + q ≤ B ≤ π, cos B is at least q³/64 below cos A |
+| the first zero | `cosine_stays_above_zero_before_quarter_turn` | for a fraction q ≥ 0 and numbers 0 ≤ A, A + q ≤ π/2, cos A is at least q³/64 |
 
 ## What is still open
 
@@ -52,9 +52,11 @@ half turn, where cos is −1 and sin is 0.
 ## Known vs new
 
 - **Known:** Machin's formula π/4 = 4 arctan (1/5) − arctan (1/239) (Machin 1706), cos (π/2) = 0 and cos π = −1.
+  That cos falls strictly from 0 to π and is above 0 before π/2 is known too (Mathlib `Real.strictAntiOn_cos`,
+  `Real.cos_pos_of_mem_Ioo`).
   Mathlib defines `Real.pi` as twice the first zero of cos (`Real.cos_pi_div_two`, `Real.cos_pi`).
 - **Reframed (ours):** π comes first, as the number Machin's brackets close on, and the zero of cos is proved for it
-  on brackets of fractions in core Lean. Not new math.
+  on brackets of fractions in core Lean. The fall comes with a gap that is written down, q³/64. Not new math.
 
 ## Files
 

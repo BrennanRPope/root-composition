@@ -184,6 +184,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Animate` | 15 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates` | 33 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Curves` | 13 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_1__DividingOutAPoint` | 7 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross` | 17 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative` | 8 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets` | 16 | 0 |
@@ -233,7 +234,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_25__NegativePowers` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas` | 47 | 4 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes` | 12 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm` | 28 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm` | 27 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity` | 12 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic` | 12 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp` | 6 | 0 |
@@ -248,7 +249,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare` | 30 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder` | 48 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare` | 15 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality` | 44 | 3 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality` | 45 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber` | 28 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep` | 12 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder` | 18 | 0 |
@@ -263,9 +264,10 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError` | 60 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail` | 5 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals` | 23 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals` | 24 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart` | 16 | 9 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative` | 6 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ApartFromZero` | 4 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals` | 19 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_55__FallingConvexWeights` | 4 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights` | 30 | 0 |
@@ -297,7 +299,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing` | 87 | 46 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges` | 7 | 1 |
-| `FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts` | 134 | 113 |
+| `FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts` | 135 | 114 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` | 26 | 7 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Reflect` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts` | 26 | 8 |
@@ -413,8 +415,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_1_6__LogicSets` | 35 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_11__FourierBridge` | 16 | 5 |
 | `FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle` | 20 | 1 |
-| `FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted` | 18 | 3 |
-| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 13 | 0 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted` | 7 | 0 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 12 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_1__Calculus` | 29 | 3 |
 | `FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis` | 31 | 1 |
 | `FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis` | 33 | 2 |

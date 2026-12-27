@@ -439,6 +439,22 @@ math	FreyPieces.Weier.b8	LongFormCubicCurve.b₈	Dec 27, 2026	a combination of t
 math	FreyPieces.Weier.c4	LongFormCubicCurve.c₄	Dec 27, 2026	a combination of the five coefficients
 math	FreyPieces.Weier.disc	LongFormCubicCurve.discriminant	Dec 27, 2026	the discriminant
 math	CounterexampleMap.c6	LongFormCubicCurve.c₆	Dec 27, 2026	a combination of the five coefficients
+math	ChebyshevCircle.leadingCoefficient	Moves.InvariantDerivative.leadingCoefficient	Dec 27, 2026	the coefficient of the highest power
+math	ChebyshevCircle.divideOutPoint	Moves.InvariantDerivative.divideOutPoint	Dec 27, 2026	the coefficients of (p(x) − p(z))/(x − z)
+math	ChebyshevCircle.evaluatePolynomial_eq_add_sub_mul	Moves.InvariantDerivative.evaluatePolynomial_eq_add_sub_mul	Dec 27, 2026	p(x) = p(z) + (x − z)·q(x)
+math	ChebyshevCircle.length_divideOutPoint	Moves.InvariantDerivative.length_divideOutPoint	Dec 27, 2026	dividing out a point shortens the list by one
+math	ChebyshevCircle.leadingCoefficient_divideOutPoint	Moves.InvariantDerivative.leadingCoefficient_divideOutPoint	Dec 27, 2026	and keeps the leading coefficient
+math	ChebyshevCircle.evaluatePolynomial_eq_leadingCoefficient_mul_prodL	Moves.InvariantDerivative.evaluatePolynomial_eq_leadingCoefficient_mul_prodL	Dec 27, 2026	the factor theorem, once per zero
+math	ChebyshevCircle.coefficientDifference	Moves.InvariantDerivative.coefficientDifference	Dec 27, 2026	p − q, coefficient by coefficient
+math	ChebyshevCircle.evaluatePolynomial_coefficientDifference	Moves.InvariantDerivative.evaluatePolynomial_coefficientDifference	Dec 27, 2026	its value
+math	ChebyshevCircle.length_coefficientDifference	Moves.InvariantDerivative.length_coefficientDifference	Dec 27, 2026	its length
+math	ChebyshevCircle.leadingCoefficient_coefficientDifference	Moves.InvariantDerivative.leadingCoefficient_coefficientDifference	Dec 27, 2026	its leading coefficient
+math	ChebyshevCircle.apart_of_nonneg_sub	Moves.Limits.ComplexFromConstructiveReals.apart_of_nonneg_sub	Dec 27, 2026	a number at least c > 0 is apart from 0
+math	ChebyshevCircle.exists_prodL_mul_eq_one	Moves.Limits.ComplexFromConstructiveReals.exists_prodL_mul_eq_one	Dec 27, 2026	a product of numbers apart from 0 can be undone
+math	ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart	Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_mul_eq_zero_of_apart	Dec 27, 2026	a factor apart from 0 divides out
+math	ChebyshevCircle.mem_of_prodL_sub_eq_zero	Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero	Dec 27, 2026	which factor is 0
+math	ChebyshevCircle.mk_scale	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale	Dec 27, 2026	a stretched bracket as a number
+math	Moves.Limits.GammaTForm.mul_ofRat_equal_scale	Moves.Limits.Bracket.mul_ofRat_eq_scale	Dec 27, 2026	multiplying by a fraction is stretching
 mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates

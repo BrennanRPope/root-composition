@@ -1,29 +1,10 @@
 /-
-  Tests of Lean_7_2_12__ZerosCounted: coefficient lists of Tₙ, dividing out a point, and which angle belongs to which zero.
+  Tests of Lean_7_2_12__ZerosCounted: coefficient lists of Tₙ, and which angle belongs to which zero.
   How tests work here: docs/TESTS.md.
 -/
 import FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted
 
 open ChebyshevCircle Moves Moves.Limits
-
-/-! ## Lists of coefficients, lowest power first -/
-
--- 5 + 6x + 7x² has 7 in front of its highest power. The empty list has 0 there.
-#guard leadingCoefficient ([5, 6, 7] : List Int) = 7
-#guard leadingCoefficient ([5] : List Int) = 5
-#guard leadingCoefficient ([] : List Int) = 0
-
--- x² − 5x + 6 is (x − 2)(x − 3), so dividing out 2 leaves −3 + x. Its value at 4 is 2, so (p(x) − 2)/(x − 4) = −1 + x: with x = 0,
--- (6 − 2)/(−4) = −1.
-#guard divideOutPoint 2 ([6, -5, 1] : List Int) = [-3, 1]
-#guard divideOutPoint 4 ([6, -5, 1] : List Int) = [-1, 1]
-#guard divideOutPoint 2 ([6] : List Int) = []
-#guard divideOutPoint 2 ([] : List Int) = []
-
--- Place by place, with either list the longer one.
-#guard coefficientDifference ([5, 6, 7] : List Int) [1, 2] = [4, 4, 7]
-#guard coefficientDifference ([5] : List Int) [1, 2, 3] = [4, -2, -3]
-#guard coefficientDifference ([] : List Int) [] = []
 
 /-! ## The coefficients of Tₙ -/
 
@@ -41,6 +22,9 @@ open ChebyshevCircle Moves Moves.Limits
 #guard (zeroAngle (α := Fraction) 3 0).lo 6 ≤ 5236 / 10000 ∧ 5235 / 10000 ≤ (zeroAngle (α := Fraction) 3 0).hi 6
 #guard (zeroAngle (α := Fraction) 3 1).lo 6 ≤ 15708 / 10000 ∧ 15707 / 10000 ≤ (zeroAngle (α := Fraction) 3 1).hi 6
 #guard (zeroAngle (α := Fraction) 3 2).lo 6 ≤ 26180 / 10000 ∧ 26179 / 10000 ≤ (zeroAngle (α := Fraction) 3 2).hi 6
+-- Each bracket is narrow, so a wrong angle could not hide in it.
+#guard (zeroAngle (α := Fraction) 3 0).hi 6 - (zeroAngle (α := Fraction) 3 0).lo 6 < 1 / 1000
+#guard (zeroAngle (α := Fraction) 3 1).hi 6 - (zeroAngle (α := Fraction) 3 1).lo 6 < 1 / 1000
 #guard (zeroAngle (α := Fraction) 3 2).hi 6 - (zeroAngle (α := Fraction) 3 2).lo 6 < 1 / 1000
 
 -- T₁ = x has one zero, and it is the shadow of a quarter turn.
