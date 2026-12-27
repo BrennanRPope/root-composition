@@ -57,7 +57,7 @@ small{color:var(--soft)}
 <header class="band"><div class="wrap">
 <p class="kicker">Fused Hyperoperation Algebra · solitons, rungs and the gluing number q · Nov 25, 2026</p>
 <h1>The circle operation is the q = 0 edge of a bigger shape, and solitons live on that edge</h1>
-<p class="lede">Your sense was right, in a precise and well-known way. The soliton cube is the q = 0 face of a lattice sum (the theta function of a Riemann surface). Turning q on glues each soliton into a repeating wave. One matrix holds both of your dials: q on its diagonal, the collision weight A off it, and both work the same way, as a weight paid once for every pair.</p>
+<p class="lede">The starting guess was right, in a precise and well-known way. The soliton cube is the q = 0 face of a lattice sum (the theta function of a Riemann surface). Turning q on glues each soliton into a repeating wave. One matrix holds both dials: q on its diagonal, the collision weight A off it, and both work the same way, as a weight paid once for every pair.</p>
 <div class="answers">
 <div><b>Which rung?</b>Exponentials lift the motion to rung 1, and exactly one whole rung step back down turns them into a soliton. Fractional steps never give one.</div>
 <div><b>Collisions</b>Two solitons look like rung s = A. With three or more they leave the rung flow and take their own road from rung 0 to rung 1.</div>
@@ -68,11 +68,11 @@ small{color:var(--soft)}
 
 <section class="band" id="bigger"><div class="wrap">
 <h2>The soliton cube is one square of a whole lattice</h2>
-<p>Two solitons have the tau function 1 + w₁ + w₂ + A·w₁w₂, your circle-operation cube with dial k, with w = e^η the exponential of each wave's phase. The periodic waves of the same equation use a theta function, a sum over every lattice point (n₁, n₂):</p>
+<p>Two solitons have the tau function 1 + w₁ + w₂ + A·w₁w₂, the circle-operation cube with dial k, with w = e^η the exponential of each wave's phase. The periodic waves of the same equation use a theta function, a sum over every lattice point (n₁, n₂):</p>
 <div class="eq">Θ = Σ q₁^(n₁(n₁−1)/2) · q₂^(n₂(n₂−1)/2) · A^(n₁n₂) · w₁^n₁ · w₂^n₂</div>
 <p>The q exponent n(n−1)/2 is zero only for n = 0 and n = 1. So at q = 0 every lattice point dies except the four corners of the unit square, and what is left is exactly the soliton cube. Turn q on and weight leaks onto the rest of the lattice.</p>
 <figure><img src="../figures/lattice.svg" alt="Theta lattice weights at q = 0.35 and at q = 0, with the circle-operation cube shaded"><figcaption>Left: with q on, the whole lattice carries weight. Right: at q = 0 only the circle-operation cube is left. Checked: the error shrinks in proportion to q (check 5a).</figcaption></figure>
-<p>The numbers in the exponent form one symmetric matrix, the period matrix of a Riemann surface. Its off-diagonal entries are log A, your circle-operation weights, which say how solitons push each other. Its diagonal entries are log q, the gluing numbers, which say how each wave closes into a loop. Both are a weight paid once per pair: A for each pair of different solitons, q for each pair of copies of the same wave. Solitons are the corner of this space where every handle of the surface pinches shut, the same degeneration that turns the Tate curve into the circle operation at q = 0 (already in the library as <code>tate_q0_is_circ</code>).</p>
+<p>The numbers in the exponent form one symmetric matrix, the period matrix of a Riemann surface. Its off-diagonal entries are log A, the circle-operation weights, which say how solitons push each other. Its diagonal entries are log q, the gluing numbers, which say how each wave closes into a loop. Both are a weight paid once per pair: A for each pair of different solitons, q for each pair of copies of the same wave. Solitons are the corner of this space where every handle of the surface pinches shut, the same degeneration that turns the Tate curve into the circle operation at q = 0 (already in the library as <code>tate_q0_is_circ</code>).</p>
 </div></section>
 
 <section class="band" id="glue"><div class="wrap">
@@ -136,14 +136,14 @@ small{color:var(--soft)}
 
 <section class="band" id="leads"><div class="wrap">
 <h2>Leads worth following</h2>
-<div class="lead"><h3>Worth following: draw the soliton road as a sheet</h3><p>The soliton road F_A(y) = Σ A^(n(n−1)/2) yⁿ/n! runs between the same two rungs as the rung flow and splits from it at three bodies. Its log counts connected graphs, with your circle-operation excess A − 1 as the weight on each edge. Why follow it: it is a second path from addition to the circle operation that comes from physics rather than from iterating E, and it carries q's triangular exponent, so the gluing dial and the collision dial would share one picture. Next step: draw its level curves the way the rung sheet was drawn and lay the two sheets over each other.</p></div>
+<div class="lead"><h3>Worth following: draw the soliton road as a sheet</h3><p>The soliton road F_A(y) = Σ A^(n(n−1)/2) yⁿ/n! runs between the same two rungs as the rung flow and splits from it at three bodies. Its log counts connected graphs, with the circle-operation excess A − 1 as the weight on each edge. Why follow it: it is a second path from addition to the circle operation that comes from physics rather than from iterating E, and it carries q's triangular exponent, so the gluing dial and the collision dial would share one picture. Next step: draw its level curves the way the rung sheet was drawn and lay the two sheets over each other.</p></div>
 <div class="lead"><h3>Worth following: waves with both dials on</h3><p>A soliton riding on a cnoidal background is a genus-2 theta solution with one q at 0 and the other above it, so A and q act at the same time. These solutions are known. Reading them on the rungs has not been tried. Why follow it: it is the one place where the claim "q and A are the same kind of weight" can fail, so it is a real test of the picture.</p></div>
 <div class="lead no"><h3>Not worth following: fractional rung steps on a soliton</h3><p>Only t = 1 gives a soliton. The fractional profiles solve nothing and never form a lump.</p></div>
 </div></section>
 
 <section class="band" id="lean"><div class="wrap">
 <h2>Lean</h2>
-<p>26 theorems in <code>math-theory/solitons-rungs/lean/SolitonsRungs.lean</code>, core Lean 4 in the library's style, with no mathlib and no sorry. They aren't compiled yet because Lean isn't installed where this was written; the library build should fold them in.</p>
+<p>The theorems are in <code>lean/Lean_5_4_1__SolitonsRungs.lean</code>, core Lean 4 in the library's style, with no mathlib and no sorry. The library has its own copy, which its build compiles; there <code>tri_zero_iff</code> is <code>rung_three_body_zero</code> (<a href="../../../../lean-library/THEOREMS.md">the library's theorem list</a>).</p>
 <ul>
 <li><b>Two solitons:</b> τ = 1 + (a ∘_A b); weight 1 gives (1+a)(1+b); weight 0 gives plain addition; A(τ − 1) = (Aa) ∘₁ (Ab).</li>
 <li><b>Three solitons:</b> corners multiply over pairs; a soliton that interacts with nobody factors off; equal weights give k³ where the circle operation with dial k gives k², and these agree only at k = 0 or 1.</li>

@@ -47,7 +47,7 @@ html{scroll-padding-top:72px}
 <p>3D vortex stretching is a different animal: a self-feeding square that leaves the ladder altogether. In a helical shell-model toy, switching on any amount of right-meets-left coupling broke smoothness in finite time, later as the dial went down (blow-up time roughly ε<sup>−1.8</sup>). With the coupling off, nothing broke, and that part can be proved.</p>
 <p>Climbing higher doesn't help: tetration and pentation outgrow everything but never become infinite, so <a href="#higher">no rung matches stretching</a>.</p>
 <p><b>New:</b> the rungs can be read at any real height, fractions and negatives included. <a href="#between">Between and below the rungs</a> shows one smooth family where the corner of the mult-add square fills to exactly the rung height.</p>
-<p class="soft">Nothing here solves the Millennium problem; this is how it looks through your lens. Every formula was checked in Python, the algebra was proved in core Lean, and the known/new line is near the end.</p>
+<p class="soft">Nothing here solves the Millennium problem; this is how it looks through the operation's lens. Every formula was checked in Python, the algebra was proved in core Lean, and the known/new line is near the end.</p>
 </div>
 <svg class="ladder" viewBox="0 0 560 470" role="img" aria-label="The ladder of rungs with Osgood's line">
   <defs><linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".18"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient></defs>
@@ -87,7 +87,7 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="rungs">
 <h2>The rungs, defined one way and checked</h2>
-<p>I used one rule for every rung: take the ordinary hyperoperation and look at it through x ↦ 1 + x. So <b>rung n</b> is a ⊛<sub>n</sub> b = H<sub>n</sub>(1+a, 1+b) − 1. On this numbering your "fused add" (mult-add) is rung 2, because it is multiplication seen through the shift; rung 1, a + b + 1, is plain addition with the zero moved.</p>
+<p>I used one rule for every rung: take the ordinary hyperoperation and look at it through x ↦ 1 + x. So <b>rung n</b> is a ⊛<sub>n</sub> b = H<sub>n</sub>(1+a, 1+b) − 1. On this numbering the "fused add" (mult-add) is rung 2, because it is multiplication seen through the shift; rung 1, a + b + 1, is plain addition with the zero moved.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Rung</th><th>Operation</th><th>What straightens it</th><th>Flow from a fixed step</th></tr></thead>
 <tbody>
@@ -110,7 +110,7 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="burgers">
 <h2>Rung 2 on Burgers: the empty corner is why shocks fuse</h2>
-<p>The mult-add log is Cole–Hopf: write u = −2ν ∂<sub>x</sub> log φ and Burgers becomes the heat equation for φ. Two waves sit on a square of terms: 1, e<sub>1</sub>, e<sub>2</sub> and the top corner e<sub>1</sub>e<sub>2</sub>. For Burgers that top corner must be <b>empty</b>. Each term solves the heat equation only if its rate equals ν·slope², and the corner misses by exactly −2ν a<sub>1</sub>a<sub>2</sub> (proved in Lean). With the corner empty, the two shocks meet at t = 8 and fuse into one, and the middle plateau is gone. That is information lost, the thing you dislike about 0 × 4 = 0.</p>
+<p>The mult-add log is Cole–Hopf: write u = −2ν ∂<sub>x</sub> log φ and Burgers becomes the heat equation for φ. Two waves sit on a square of terms: 1, e<sub>1</sub>, e<sub>2</sub> and the top corner e<sub>1</sub>e<sub>2</sub>. For Burgers that top corner must be <b>empty</b>. Each term solves the heat equation only if its rate equals ν·slope², and the corner misses by exactly −2ν a<sub>1</sub>a<sub>2</sub> (proved in Lean). With the corner empty, the two shocks meet at t = 8 and fuse into one, and the middle plateau is gone. That is information lost, as in 0 × 4 = 0.</p>
 <p>KdV is the same square with the corner <b>filled</b> by Hirota's weight A = ((k<sub>1</sub>−k<sub>2</sub>)/(k<sub>1</sub>+k<sub>2</sub>))². Then both solitons survive the collision with their heights kept, each shifted by log A. The PDE residual is 6×10<sup>−4</sup> with the right corner against 0.31 with plain mult-add (corner 1).</p>
 <figure><img src="figures/n2_cube_waves.png" alt="Burgers shocks fusing and KdV solitons crossing, with their two-wave squares"><figcaption>Left: the two-wave square. Middle: u(x, t). Right: snapshots. Burgers loses a plateau; KdV keeps both waves.</figcaption></figure>
 <p>For Navier–Stokes, the same log flattens the gradient ("landscape") part of the flow, which the pressure soaks up. What is left is spin, as in the <a href="../../6_2_1__navier-stokes/README.md">earlier Navier–Stokes write-up</a>. Rung 2 cannot touch spin, because vorticity is not a gradient of anything.</p>
@@ -160,7 +160,7 @@ html{scroll-padding-top:72px}
 <ul>
 <li><b>Stretching in the clock that matters:</b> a pole Z ~ (t* − t)<sup>−γ</sup> is exactly exponential (rung 2) in s = log(1/(t* − t)). The Sabra control gives γ ≈ 2.9 by this count, and the restricted Euler model gives γ = 1. The known 3D blow-up scenario with a boundary (Luo–Hou numerics, and Chen–Hou's computer-assisted proof for Euler) is self-similar in the same way. So blow-up is "rung 2 on a clock that runs out", not a higher rung.</li>
 <li><b>Why tetration still matters:</b> over any range a computer can reach, tetration growth looks just like blow-up. Its climb time grows like log*, which hardly moves. Adding 15 shells, as in the earlier test, would cost a tetration flow almost no time either. Telling the two apart is a job for proof, not simulation.</li>
-<li><b>The Millennium question, said in your ladder:</b> by the Beale–Kato–Majda criterion, if 3D vorticity were proved to stay below <i>any</i> rung, even pentation, smooth flow would follow forever. Blow-up means it outruns every rung. That is a restatement of the known criterion, not new progress, but it puts the whole ladder on the safe side.</li>
+<li><b>The Millennium question, said in the ladder's terms:</b> by the Beale–Kato–Majda criterion, if 3D vorticity were proved to stay below <i>any</i> rung, even pentation, smooth flow would follow forever. Blow-up means it outruns every rung. That is a restatement of the known criterion, not new progress, but it puts the whole ladder on the safe side.</li>
 </ul>
 <p class="soft">15 of 15 checks pass (<code>higher_rungs.py</code>); signature fits in <code>stretching_signature.py</code>.</p>
 </section>
@@ -190,8 +190,8 @@ html{scroll-padding-top:72px}
 <figure><img src="figures/r2_smooth_curve.png" alt="1 o 1 against rung height, corner weight line and bend parabola, and tower constants with two possible curves"><figcaption>Left: the smooth curve through every rung. Middle: its shape near 0, a line and a parabola. Right: the tower constants from the constants work (fused), with two different smooth curves that both fit them.</figcaption></figure>
 
 <h3>Is this the natural choice?</h3>
-<p><b>Inside this ladder, yes.</b> E fixes 0 with slope 1, and that pins down its in-between powers: the standard “regular iteration” (Szekeres 1958) is the one whose Taylor coefficients are the polynomials in s that the whole rungs force (proved to order 7). Any other smooth choice adds a ripple that repeats once per rung. One honest wrinkle: the in-between rungs are smooth, but their power series around 0 doesn't converge (Baker; my coefficient check agrees). They're computed separately on the two sides of 0, and the sides agree on every Taylor coefficient I checked, a bit like the mirror split you guessed for negatives.</p>
-<p><b>Across ladders, the shape depends on the choice.</b> Bennett's 1914 commutative ladder, exp<sup>n</sup>(log<sup>n</sup>a + log<sup>n</sup>b), uses exp itself, whose in-between powers are pinned only by complex-analytic conditions (Kneser's solution, proved unique by Paulsen and Cowgill in 2017), and its rungs don't keep 0 as identity. Your page's own ladder (fused exponent, tetration) has no accepted in-between rank at all. So the tower constants from the constants work (−1, 0, 0.4447, 0.641, 0.757, 0.832 … toward 1) are fixed dots, and any smooth curve through them is a choice, as the right panel above shows.</p>
+<p><b>Inside this ladder, yes.</b> E fixes 0 with slope 1, and that pins down its in-between powers: the standard “regular iteration” (Szekeres 1958) is the one whose Taylor coefficients are the polynomials in s that the whole rungs force (proved to order 7). Any other smooth choice adds a ripple that repeats once per rung. One honest wrinkle: the in-between rungs are smooth, but their power series around 0 doesn't converge (Baker; my coefficient check agrees). They're computed separately on the two sides of 0, and the sides agree on every Taylor coefficient I checked, a bit like the mirror split conjectured for negatives.</p>
+<p><b>Across ladders, the shape depends on the choice.</b> Bennett's 1914 commutative ladder, exp<sup>n</sup>(log<sup>n</sup>a + log<sup>n</sup>b), uses exp itself, whose in-between powers are pinned only by complex-analytic conditions (Kneser's solution, proved unique by Paulsen and Cowgill in 2017), and its rungs don't keep 0 as identity. This page's own ladder (fused exponent, tetration) has no accepted in-between rank at all. So the tower constants from the constants work (−1, 0, 0.4447, 0.641, 0.757, 0.832 … toward 1) are fixed dots, and any smooth curve through them is a choice, as the right panel above shows.</p>
 
 <h3>Below addition</h3>
 <ul>
@@ -214,7 +214,7 @@ html{scroll-padding-top:72px}
 <tr><td>One fused ladder at every real height with identity 0; corner = s, bend = s(s−1)/4; fusing leaves rungs below addition unchanged</td><td><span class="tag n">not seen in what I searched</span> (the pieces are classical)</td></tr>
 </tbody></table></div>
 <div class="box red"><b>Lead check:</b> nothing here is as strong as the soliton cube. The most useful new piece is the ladder itself: a clean answer to “can rungs be fractional?” with 0 kept as identity everywhere.</div>
-<p class="soft">42 of 42 exact algebra checks pass (<code>symbolic_proofs.py</code>, sympy) and 16 of 16 numeric checks (<code>regular_iteration.py</code>). <code>lean/FractionalRungs.lean</code> is written in core Lean but not compiled, because installing Lean was blocked in this workspace. Files are in <code>math-theory/fractional-rungs/</code>.</p>
+<p class="soft">42 of 42 exact algebra checks pass (<code>symbolic_proofs.py</code>, sympy) and 16 of 16 numeric checks (<code>regular_iteration.py</code>). <code>lean/FractionalRungs.lean</code> is the first draft, in core Lean; the library's FractionalRungs.lean is the compiled version. Files are in <code>math-theory/fractional-rungs/</code>.</p>
 </section>
 
 <section class="band" id="known">

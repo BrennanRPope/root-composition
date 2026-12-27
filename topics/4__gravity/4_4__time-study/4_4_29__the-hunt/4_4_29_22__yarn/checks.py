@@ -1,7 +1,7 @@
 """4.4.29.22 Twist and writhe: when does a twisted rope have to coil? One-time run (not CI).
-Brennan, Dec 1, 2026 (~19:40-20:04 call): yarn twist and writhe, Lk = Tw + Wr; a stiff coil and a loose coil; a black hole
+The picture (Dec 1, 2026): yarn twist and writhe, Lk = Tw + Wr; a stiff coil and a loose coil; a black hole
 as a tangle reeling in slack. The whirl page (4.4.29.19) settled that the rope's charge is the linking count Lk, which no
-whirl or sync can change, while twist Tw and writhe Wr trade. Since Dec 1, 22:05 each point carries a whole frame
+whirl or sync can change, while twist Tw and writhe Wr trade. Since Dec 1, 2026, each point carries a whole frame
 (axiom 2), so a rope's twist is its frames turning about the rope, and its bending is its frames turning across it.
 
 Rule-it-out tests, written before the runs:

@@ -60,7 +60,7 @@ Put the halves together. The gap moves what stands there, by the sine. What stan
 
 *Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, all within 0.7 of a radian, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
 
-*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
+*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does, by hand: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
 
 ![The average hand of 20, 80 and 800 strands against the clock net](figures/wr4_many_strands.png)
 
@@ -82,7 +82,7 @@ So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../
 **What it could become**
 
 - **The turn for each two strands, out of the axioms.** It is the main thing put in here. On the axioms' side a *meeting* of two values is the operation itself (core result 2.13 in [AXIOMS](../../../../../docs/AXIOMS.md)). If two strands in one cell meet by it, does that give one fixed turn for each pair, at each tick? If so, a clock's rate would be a count of meetings and nothing would be put in but the strands. (Tried on [3.3.3.4.31](../3_3_3_4_31__turn-for-each-two-strands/README.md): a meeting gives none, and one sentence about own motion would.)
-- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers. For a count it has to say how many strands a faster full cell needs. ([3.3.3.4.33](../3_3_3_4_33__strands-follow-clocks/README.md) has one for a count and one gap; it is loose for a clock that swings.)
+- **The clock net as a theorem.** A bound on how far the hands can get from the clock net after so many ticks, in whole numbers. For a count it has to say how many strands a faster full cell needs. ([3.3.3.4.33](../3_3_3_4_33__paths-follow-clocks/README.md) has one for a count and one gap; it is loose for a clock that swings.)
 - **Where more stands, ripples go faster.** The clock net's strength goes by how much stands in the cells, and the strength sets how fast a small ripple crosses it. A crowd that is thicker in one place would then bend ripples, as a curved space does. That much is known for fluids (Unruh 1981) and [5.3.1](../../../../5__fields/5_3_1__fluid-substrate/README.md) has it for a flow. It says how things move in a curved space and not what curves it.
 
 ## How it was found

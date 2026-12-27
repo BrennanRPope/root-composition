@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """One command to run before you push: rebuild every generated file, then run what CI runs.
 
-Borrowed from the Equational Theories Project's `run_before_push` script (Brennan, Dec 1, 2026: one of
-the six Polymath patterns). The repo has several generated files that must be committed with a change
+Borrowed from the Equational Theories Project's `run_before_push` script (one of the six
+Polymath patterns taken up on Dec 1, 2026). The repo has several generated files that must be committed with a change
 (the tree map, CLAIMS.md, the cached-values list, the claims map and open tasks, the coverage map, the theorem list and the
 assumptions ledger), and forgetting one turns CI red. This runs them all in the right order.
 

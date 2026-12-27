@@ -1,7 +1,7 @@
 """Is Wythoff depth a new dial, or derived?  (DRAFT, Nov 26 2026)
 
-Brennan: "make sure it's really a new dial ... in as rigorous a way as you can ... I also don't want things to be
-treated as fundamental if they really are derived."
+Goal: settle, as rigorously as possible, whether it is really a new dial. Nothing derived is to be treated as
+fundamental.
 
 Checks (all numeric; the proofs are written in README section 6):
   M  depth is a Minkowski sum of the family's corner shapes, weighted by chances (odds reading)

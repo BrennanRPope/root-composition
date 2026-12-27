@@ -1,7 +1,7 @@
 # Check scripts that need a Python module CI does not install yet.
 # Format: <script path from the repo root> <module name>
 # run_checks.py reports these as SKIP while the module can't be imported, and runs them once it can.
-# new-ties rounds 5 and 6 use python-flint's ball arithmetic (arb). CI installs it (Brennan said yes on Nov 27), so in CI these run;
+# new-ties rounds 5 and 6 use python-flint's ball arithmetic (arb). CI installs it (since Nov 27, 2026), so in CI these run;
 # the entries stay so a local run without python-flint skips them instead of failing.
 topics/1__dials/1_1_5__new-ties/checks5.py flint
 topics/1__dials/1_1_5__new-ties/checks6.py flint

@@ -10,12 +10,12 @@ Nov 25, 2026 · Brennan Pope
 
 ## The short version
 
-A 3D flow is your cube. Its layers 1, 3, 3, 1 are exactly pressure, velocity, spin (vorticity) and helicity, and the whole hard part of Navier–Stokes is that spin lives on the cube's faces, one layer below the top. The log move only reaches the "landscape" part of a flow, which has no spin at all, so it stops exactly where the problem starts.
+A 3D flow is the operation's cube. Its layers 1, 3, 3, 1 are exactly pressure, velocity, spin (vorticity) and helicity, and the whole hard part of Navier–Stokes is that spin lives on the cube's faces, one layer below the top. The log move only reaches the "landscape" part of a flow, which has no spin at all, so it stops exactly where the problem starts.
 
 Three findings, in order of how much they give you:
 
 1. **Spin lives on the faces, and faces can shrink (exact, known).** In 2D the flow is the square, spin is its top layer, and it can only be carried and smeared. 2D Navier–Stokes is proved smooth. In 3D the volume of a fluid cube is locked at 1 but its faces can shrink, and the spin through a face is locked too, so a shrinking face means growing spin. Blow-up would be a face shrinking to zero in finite time.
-2. **The danger is the cross term between the two helices (strong fit, known, active research).** Every flow splits into right-handed and left-handed helical waves, your helix via i. A single helix solves Navier–Stokes exactly. A flow made of one handedness only is proved smooth (Biferale and Titi, 2013). In my simulations over 90% of the stretching came from right meeting left, and a right-handed-only flow never stretched its spin up. Writing u = a + b with a right-handed and b left-handed, the open problem lives in the ab corner.
+2. **The danger is the cross term between the two helices (strong fit, known, active research).** Every flow splits into right-handed and left-handed helical waves, the helix via i. A single helix solves Navier–Stokes exactly. A flow made of one handedness only is proved smooth (Biferale and Titi, 2013). In my simulations over 90% of the stretching came from right meeting left, and a right-handed-only flow never stretched its spin up. Writing u = a + b with a right-handed and b left-handed, the open problem lives in the ab corner.
 3. **One product packs the whole obstruction (exact, mostly known).** The quaternion product of velocity and spin has a number part (minus the helicity) and an arrow part (the Lamb vector, the piece the log move cannot absorb). Every classic exact solution I tested is a flow where that arrow part is zero or a pure gradient.
 
 Nothing here is as fresh as the soliton lead. The handedness cross term is the most promising: it is exactly mult-add shaped, it is a live research area, and people have already found that turning the cross term up from zero flips the flow's behaviour suddenly.
@@ -50,7 +50,7 @@ The first piece is a gradient, a landscape, and the log move (or Bernoulli's pre
 
 **What I checked.** For every classic exact solution, the spin × spin piece of the Lamb vector has zero curl, so pressure soaks it up. The 3D Taylor–Green start, the standard test case for possible blow-up, is the first one where it does not.
 
-**A link back to your solitons.** For two Burgers fronts, φ = 1 + e^η1 + e^η2 and the far corner of the square is empty: its weight is 0, and the two fronts merge into one. KdV solitons have a far-corner weight between 0 and 1 and pass through each other with a jump. Weight 1 means no interaction at all. So "merge, pass through, ignore" is one dial on the same corner. This matches Kodama's resonant Y-junctions for KP solitons (known).
+**A link back to the solitons.** For two Burgers fronts, φ = 1 + e^η1 + e^η2 and the far corner of the square is empty: its weight is 0, and the two fronts merge into one. KdV solitons have a far-corner weight between 0 and 1 and pass through each other with a jump. Weight 1 means no interaction at all. So "merge, pass through, ignore" is one dial on the same corner. This matches Kodama's resonant Y-junctions for KP solitons (known).
 
 ## 2. The exact flows, tested
 
@@ -86,7 +86,7 @@ Mult-add in variables that square to zero and anticommute is the exterior algebr
 
 Degree by degree that is 1, 3, 3, 1: pressure (a number), velocity (a 1-form), vorticity (a 2-form, an oriented area) and helicity density (a 3-form, a volume). Spin is the derivative of velocity, ω = du. Kelvin's theorem says an ideal fluid carries its vorticity 2-form along unchanged.
 
-**Picture.** In 2D, vorticity is a top form, so carrying it along can't amplify it. In 3D it is not the top form, so carrying it along can stretch it. This is the cleanest one-line reason 2D is solved and 3D is open. Known: this is standard topological fluid dynamics (Arnold and Khesin). New: only the phrasing as your cube.
+**Picture.** In 2D, vorticity is a top form, so carrying it along can't amplify it. In 3D it is not the top form, so carrying it along can stretch it. This is the cleanest one-line reason 2D is solved and 3D is open. Known: this is standard topological fluid dynamics (Arnold and Khesin). New: only the phrasing as the cube.
 
 ![A fluid cube stretched at fixed volume: its face shrinks and its spin grows](figures/f2_stretching_cube.png)
 
@@ -94,7 +94,7 @@ Degree by degree that is 1, 3, 3, 1: pressure (a number), velocity (a 1-form), v
 
 In 1966 Arnold showed that ideal fluid flow is a geodesic, the straightest possible path, in the space of all volume-preserving shuffles of the fluid. Navier–Stokes is that geodesic plus friction. That space is negatively curved in many directions, so nearby flows spread apart exponentially. Arnold used this to argue that weather can't be forecast more than a few weeks out.
 
-**Your "the medium is what curves" idea, made exact.** It is not the water that curves. It is the space of all possible arrangements of the water, and its curvature is what makes turbulence unpredictable. Known (Arnold 1966; extensions by Khesin and others).
+**The idea that the medium is what curves, made exact.** It is not the water that curves. It is the space of all possible arrangements of the water, and its curvature is what makes turbulence unpredictable. Known (Arnold 1966; extensions by Khesin and others).
 
 ### Quaternions and Clifford algebra: spin as an oriented area, and i
 
@@ -106,11 +106,11 @@ u\,\omega = -(u\cdot\omega) + u\times\omega
 
 The number part is minus the helicity density. The arrow part is the Lamb vector. So "the log move works" means "the arrow part of u ω is a gradient". Beltrami flows are where u ω is a pure number.
 
-In Clifford (geometric) algebra the derivative of velocity splits the same way: ∇u = ∇·u + ∇∧u. For incompressible flow the first part is 0, so the derivative of velocity is pure bivector, which is spin as an oriented area. The unit volume element I squares to −1 and plays the role of your i: rotating by it is the quarter turn.
+In Clifford (geometric) algebra the derivative of velocity splits the same way: ∇u = ∇·u + ∇∧u. For incompressible flow the first part is 0, so the derivative of velocity is pure bivector, which is spin as an oriented area. The unit volume element I squares to −1 and plays the role of i: rotating by it is the quarter turn.
 
 Gibbon, Holm, Kerr and Roulstone (2006) built a quaternion that follows each fluid particle: its number part is the stretching rate (how fast the face shrinks) and its arrow part is the swing rate (how fast the spin axis turns). That one quaternion is the cube growth and the helix twist together. Known; the "exact solutions = arrow part is a gradient" phrasing is a restatement of what are called generalized Beltrami flows.
 
-### Helical waves: your helix via i
+### Helical waves: the helix via i
 
 Every incompressible flow splits, wave by wave, into a right-handed and a left-handed helical wave (Craya–Herring, Waleffe 1992). Each is a curl eigenmode: its curl is plus or minus its wavenumber times itself. Each helical wave is e^(ikz) times the complex direction e1 ± i e2, so the arrow turns a quarter turn every quarter wavelength.
 
@@ -127,7 +127,7 @@ Write u = a + b, with a right-handed and b left-handed. The nonlinearity has cor
 
 ![Left: stretching split by handedness in the 3D Taylor-Green vortex. Right: full Navier-Stokes vs right-handed waves only](figures/f5_handedness.png)
 
-**Why this is the best fit to this framework.** Its helix-via-i picture says curves come from quarter turns. Here, the two handednesses are the two directions of the quarter turn, the safe corners are a × a and b × b, and the open problem sits in a × b. That is the mult-add square with the danger in its ab corner. Known in substance; the corner phrasing is yours.
+**Why this is the best fit to this framework.** Its helix-via-i picture says curves come from quarter turns. Here, the two handednesses are the two directions of the quarter turn, the safe corners are a × a and b × b, and the open problem sits in a × b. That is the mult-add square with the danger in its ab corner. Known in substance; the corner phrasing is this project's.
 
 ### Knots: helicity is a linking number
 
@@ -139,11 +139,11 @@ On the 3-sphere, the flow along the Hopf fibration has circles for streamlines, 
 
 ## 4. The fluid as a medium: light and sound through moving water
 
-Your instinct is right in a precise way: a moving fluid acts as a curved spacetime for anything that travels through it, and the fluid's spin shows up as frame dragging.
+That intuition is right in a precise way: a moving fluid acts as a curved spacetime for anything that travels through it, and the fluid's spin shows up as frame dragging.
 
 **Light (Gordon 1923).** Light in a moving dielectric follows straight lines of an effective curved metric built from the refractive index and the medium's velocity. The index plays the role of curvature, and Fermat's least time becomes "follow a geodesic".
 
-**Fizeau's moving water, checked.** Light in still water travels at 224,900,568.6 m/s. In water moving at 7.06 m/s (Fizeau's 1851 speed), relativistic addition gives 224,900,571.7289 m/s. The water drags the light by a fraction 0.43722, which equals Fresnel's 1 − 1/n² for n = 1.333. Computing the same thing as mult-add of (Doppler factor − 1) gives the identical number. Known since Laue (1907); the mult-add form is from your Physical laws doc.
+**Fizeau's moving water, checked.** Light in still water travels at 224,900,568.6 m/s. In water moving at 7.06 m/s (Fizeau's 1851 speed), relativistic addition gives 224,900,571.7289 m/s. The water drags the light by a fraction 0.43722, which equals Fresnel's 1 − 1/n² for n = 1.333. Computing the same thing as mult-add of (Doppler factor − 1) gives the identical number. Known since Laue (1907); the mult-add form is from this project's notes on physical laws.
 
 **Sound (Unruh 1981, Visser).** Sound riding on a flowing fluid follows an acoustic metric built from the flow velocity and the sound speed. In a draining, swirling bathtub, the place where inflow beats the sound speed is a horizon at r = A/c, an acoustic black hole. The swirl adds an ergosphere out to r = √(A² + B²)/c, where the spin of the medium alone outruns sound, just like the region around a rotating black hole.
 
@@ -153,7 +153,7 @@ Your instinct is right in a precise way: a moving fluid acts as a curved spaceti
 
 **Sonoluminescence.** Some proposals in the 1990s tied sonoluminescence to light made from the quantum vacuum by a moving boundary, close in spirit to Unruh's horizon radiation. The accepted explanation is heating of the gas by violent compression (from memory, not checked here).
 
-**What the lens adds.** The medium picture gives your "curving" idea exact homes: the optical and acoustic metrics for waves on the flow, and Arnold's curvature for the flow itself. Mult-add enters only through how velocities compose. It is not a grip on the regularity question.
+**What the lens adds.** The medium picture gives the "curving" idea exact homes: the optical and acoustic metrics for waves on the flow, and Arnold's curvature for the flow itself. Mult-add enters only through how velocities compose. It is not a grip on the regularity question.
 
 ## 5. The 3D blow-up question, read geometrically
 
@@ -162,16 +162,16 @@ Every known criterion is a statement about the cube's faces or the helix's twist
 - **The cube (Cauchy, Kelvin):** a fluid cube keeps volume 1, its edges stretch, and spin grows exactly as much as its face shrinks. Blow-up would be a face collapsing to zero in finite time.
 - **Beale–Kato–Majda (1984):** a smooth solution breaks down only if the largest spin, added up over time, becomes infinite. In cube terms, some face collapses.
 - **Constantin–Fefferman (1993):** if the spin direction turns slowly wherever spin is large, there is no blow-up. In helix terms, blow-up would need vortex lines coiling ever more tightly. That is the arrow part of Gibbon's quaternion.
-- **Tao (2016):** an averaged Navier–Stokes, with the same energy law but the geometry scrambled, does blow up. So any proof of smoothness must use the geometry, such as handedness and alignment, which averaging destroys. That supports your rule that the answer has to be geometric.
+- **Tao (2016):** an averaged Navier–Stokes, with the same energy law but the geometry scrambled, does blow up. So any proof of smoothness must use the geometry, such as handedness and alignment, which averaging destroys. That supports the rule that the answer has to be geometric.
 - **Chen and Hou (2022, published 2025):** a computer-assisted proof that 3D axisymmetric Euler, with no viscosity and a wall, blows up in a nearly self-similar way. **DeepMind and collaborators (2025)** found families of unstable singularities in related fluid equations with neural networks. Neither settles Navier–Stokes itself.
 
-**In one sentence.** Smoothness would follow from showing that the ab corner between the two helices can never squeeze a face to zero faster than viscosity can smear it out. That restates the problem in your terms; it does not solve it.
+**In one sentence.** Smoothness would follow from showing that the ab corner between the two helices can never squeeze a face to zero faster than viscosity can smear it out. That restates the problem in the project's terms; it does not solve it.
 
 ## 6. Honest ratings
 
 | Piece | Rating | Already known? |
 | --- | --- | --- |
-| Layers 1, 3, 3, 1 = pressure, velocity, spin, helicity | exact | yes, exterior algebra; your cube phrasing is new |
+| Layers 1, 3, 3, 1 = pressure, velocity, spin, helicity | exact | yes, exterior algebra; the cube phrasing is new |
 | 2D square vs 3D cube explains why 2D is solved | exact | yes, standard |
 | Log move fails exactly at the Lamb vector | exact | yes (Ohkitani pushed furthest) |
 | Exact solutions = harmless spin × spin corner | exact on all tested | yes, as generalized Beltrami flows |

@@ -8,7 +8,7 @@ Nov 25, 2026 · Brennan Pope
 
 ## The short version
 
-The best fit is the oxygen clock inside photosystem II: it is n-fold mult-add, wound around a square, a quarter turn per flash of light. Every step of it is known chemistry and known math, but it uses three of your pieces at once (the Pascal cube, i as a quarter turn, and repeated mult-add) with a geometric picture we can be sure of.
+The best fit is the oxygen clock inside photosystem II: it is n-fold mult-add, wound around a square, a quarter turn per flash of light. Every step of it is known chemistry and known math, but it uses three of the project's pieces at once (the Pascal cube, i as a quarter turn, and repeated mult-add) with a geometric picture we can be sure of.
 
 - **The lead:** water is split by a four-step clock. Each flash moves it one step with probability 0.89, or not at all (a "miss"). After n flashes the number of steps taken is a Pascal row, and winding that row around a square gives exactly (1 + x)^n with x = 0.888(i − 1) − 0.056. That is the n-fold mult-add of x, and it reproduces the measured oxygen pattern: big bursts every fourth flash starting on flash 3, fading out.
 - **The cleanest everyday result:** a leaf's losses compound, they don't add. Hall and Rao's five loss fractions add up to 207%, which is impossible, yet the leaf keeps 5.6%. The mult-add form fixes the arithmetic, and it shows that "how much each step costs" depends on the order you list the steps in, unless you count losses in logs.
@@ -42,7 +42,7 @@ The measured 9.4 comes from Björkman and Demmig's mean yield of 0.106 O2 per ab
 
 **The mult-add view of the gap.** Write the measured count as the floor times (1 + o), where o is the odds of losing a photon. Then 9.4 = 8 × (1 + 0.18). The odds of an excitation in photosystem II failing to reach chemistry, from the same paper's Fv/Fm of 0.832, are 0.168 / 0.832 = 0.20. So most of the gap is photosystem II's own trapping loss. Odds combine by mult-add exactly (section 3), which is why this bookkeeping works.
 
-**Free energy.** Equilibrium constants multiply while free energies add, the log map you already have. Here K ≈ 10^−503, and each red photon could at most raise ln K by 71. That is the crawl map's chemistry family again, so I rate it known with no new gain.
+**Free energy.** Equilibrium constants multiply while free energies add, the log map again. Here K ≈ 10^−503, and each red photon could at most raise ln K by 71. That is the crawl map's chemistry family again, so I rate it known with no new gain.
 
 ## 2. The energy chain: losses compound
 
@@ -52,7 +52,7 @@ A leaf's losses multiply, so they combine by mult-add: 1 − ε\_total = ∏(1 �
 
 **The cross terms are most of the story.** Expanding the mult-add of the five losses is inclusion–exclusion: singles minus pairs plus triples and so on. Here the singles sum to 2.065, the pairs take away 1.646, the triples add back 0.635, the fours take away 0.119 and the five-way term adds 0.009. Only the full sum lands on 0.944, the true total loss. An additive budget is off by more than a factor of two, and it stays wrong until the third-order terms are in.
 
-**The cube picture.** Treat each step as a yes-or-no "would this step have stopped the photon?" A photon's fate is then a corner of a 5-cube, and its layers weigh 5.6%, 24.6%, 36.7%, 24.6%, 7.6% and 0.9% for zero to five stopping steps. Only the bottom corner, where no step stops it, becomes sugar. This is your Pascal cube with weighted corners, the same shape as the soliton result.
+**The cube picture.** Treat each step as a yes-or-no "would this step have stopped the photon?" A photon's fate is then a corner of a 5-cube, and its layers weigh 5.6%, 24.6%, 36.7%, 24.6%, 7.6% and 0.9% for zero to five stopping steps. Only the bottom corner, where no step stops it, becomes sugar. This is the Pascal cube with weighted corners, the same shape as the soliton result.
 
 **Who gets the blame depends on the order.** Textbook bar charts charge each step for what it removes from whatever reached it. That answer changes with the order you list the steps:
 
@@ -82,7 +82,7 @@ For Förster transfer (FRET) between two pigments the odds are (r / R₀)^6, wit
 
 **Where the cross terms matter, and where they don't.** In the antenna a hop takes well under a picosecond, while a stranded excitation lasts nanoseconds. So each hop's loss odds are tiny, around one in a thousand or less (an order of magnitude, not a measured value). With odds that small, the cross terms vanish and adding works fine. Photosystem II ends up with total odds of about 0.20 (Fv/Fm = 0.832). At the leaf scale (section 2) the losses are big, and the cross terms are most of the answer. The same formula covers both; only the size of the numbers decides whether you can get away with adding.
 
-**The helix, honestly.** Two pigments coupled with strength J swap the excitation back and forth as a rotation: the state turns like e^(−iJt), which is your i turning a circle. The surrounding protein jostles the phase, so the rotation shrinks into an inward spiral, a damped helix in time. Engel and colleagues reported long-lived coherence in 2007 ([source](https://www.doi.org/10.1038/NATURE05678)). Duan and colleagues re-examined it in 2017 and found the electronic coherence dies in about 60 fs at room temperature ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5559008)). After that the transfer is incoherent hopping, where the loss-odds rule above takes over.
+**The helix, honestly.** Two pigments coupled with strength J swap the excitation back and forth as a rotation: the state turns like e^(−iJt), which is i turning a circle. The surrounding protein jostles the phase, so the rotation shrinks into an inward spiral, a damped helix in time. Engel and colleagues reported long-lived coherence in 2007 ([source](https://www.doi.org/10.1038/NATURE05678)). Duan and colleagues re-examined it in 2017 and found the electronic coherence dies in about 60 fs at room temperature ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5559008)). After that the transfer is incoherent hopping, where the loss-odds rule above takes over.
 
 So the helix picture fits the math of the first moments, but it isn't what carries the energy most of the way. The same damped quarter-turn shape returns, on a scale of seconds instead of femtoseconds, in the water clock below.
 
@@ -96,19 +96,19 @@ Photosystem II pulls four electrons out of water one flash at a time, stepping t
 
 &#91;embedded content: Model output with the classic Kok parameters that Shinkarev (2005) fitted to Forbush et al.'s 1971 spinach data: miss 0.084, double hit 0.028, start 25% S0 and 73% S1.\]
 
-**Why this is your cube.** Ignore double hits for a moment. After n flashes, the number of steps taken follows a Pascal row: k steps with weight C(n, k) · 0.888^k · 0.084^(n−k). Those are exactly the layers of your n-cube, with corners weighted by hit or miss. The clock's position is k mod 4, so the layers get wound around a square, layer k landing at the quarter-turn i^k. Adding up the wound row is the binomial theorem:
+**Why this is the cube.** Ignore double hits for a moment. After n flashes, the number of steps taken follows a Pascal row: k steps with weight C(n, k) · 0.888^k · 0.084^(n−k). Those are exactly the layers of the n-cube, with corners weighted by hit or miss. The clock's position is k mod 4, so the layers get wound around a square, layer k landing at the quarter-turn i^k. Adding up the wound row is the binomial theorem:
 
 ```latex
 \sum_{k=0}^{n} \binom{n}{k}\,\gamma^{k}\alpha^{\,n-k}\, i^{k} = (\alpha + \gamma i)^{n} = (1 + x)^{n}, \qquad x = \gamma\,(i - 1)
 ```
 
-Here γ is the hit chance and α the miss chance. With double hits included, x = γ(i − 1) − 2β = −0.944 + 0.888i. So n flashes are the n-fold mult-add of x, the same construction you use for e^z as the n-fold mult-add of z/n.
+Here γ is the hit chance and α the miss chance. With double hits included, x = γ(i − 1) − 2β = −0.944 + 0.888i. So n flashes are the n-fold mult-add of x, the same construction as for e^z as the n-fold mult-add of z/n.
 
 &#91;embedded content: Same parameters. The rotation's direction is a sign convention; the size of the turn and shrink are not.\]
 
 **The four directions are the four powers of i.** The clock's motion splits into four patterns, one per quarter-turn direction. Direction 1 is the steady state. Directions i and −i are the period-4 bursts, shrinking 11% a flash. Direction −1 is a period-2 flicker (λ = −0.776) that dies faster. The turn is 86.4° rather than 90°, so the bursts slowly drift later: in this run flash 12 edges out flash 11.
 
-**What this buys you.** Two measured numbers, the miss and double-hit chances, fix one point x in the complex plane. Its distance from −1 sets the damping and its angle sets the period. That is a geometric underpinning we can be sure of, because it is just counting corners of the cube.
+**What this buys.** Two measured numbers, the miss and double-hit chances, fix one point x in the complex plane. Its distance from −1 sets the damping and its angle sets the period. That is a geometric underpinning we can be sure of, because it is just counting corners of the cube.
 
 ### The Z-scheme: two photosystems as a square
 
@@ -129,10 +129,10 @@ Every result here is known science or known math; what is new here is the single
 | Hop loss odds combine by mult-add | Known: it follows from competing rates and the Förster formula. Exact, not approximate. | Clean, small |
 | Helix for coherent transfer | Known: standard two-level quantum dynamics. Long-lived coherence disputed; about 60 fs at room temperature. | Fits the math, not the main energy path |
 | 8 = 2 × 4 photons; 9.4 ≈ 8 × (1 + 0.18) | Known textbook count; the odds reading is simple arithmetic. | Tidy bookkeeping |
-| Balanced equation, free energy | Linear algebra; the log map already in your crawl map. | No gain |
+| Balanced equation, free energy | Linear algebra; the log map already in the crawl map. | No gain |
 | Calvin cycle winding, glucose ring | Nothing found. | No fit |
 
-**Next step if you want one.** The water clock has published flash data with competing models (backward steps, inactivation). Writing each model as a different point x and seeing whether the mult-add picture makes them easier to compare would be a fair test of the lens. It would not be new chemistry.
+**A next step.** The water clock has published flash data with competing models (backward steps, inactivation). Writing each model as a different point x and seeing whether the mult-add picture makes them easier to compare would be a fair test of the lens. It would not be new chemistry.
 
 ### Sources
 

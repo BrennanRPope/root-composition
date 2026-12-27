@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Root Composition data model: build the whole repo as one JSON bundle and check it against its schema.
 
-The unit is the claim (Brennan, Dec 15, 2026: "The entity for that CSV is a claim. That's the unit"). The repo's own
+The unit is the claim (decided Dec 15, 2026). The repo's own
 files stay the single source of truth; this script only reads them:
 
     docs/claims.csv            core claims (C ids)
@@ -21,8 +21,8 @@ says how it fits together.
     python3 tools/data_model.py --check      # quick: build in memory, validate, check every link; writes nothing
     python3 tools/data_model.py --kit DIR    # the download kit: JSON, a CSV per table, use counts, loaders, zip
 
-CI runs --check on every push. The kit is built only for a release or when started by hand (Brennan, Dec 15, 2026:
-"not every merge needs a build").
+CI runs --check on every push. The kit is built only for a release or when started by hand (decided Dec 15, 2026:
+not every merge needs a build).
 """
 import csv
 import collections

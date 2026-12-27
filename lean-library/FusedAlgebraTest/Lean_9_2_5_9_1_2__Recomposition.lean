@@ -73,9 +73,14 @@ example : IsHeight 0 stepRight stepUp (fun x y => x * x * (y * y) + x) :=
 example : ¬ IsHeight 0 stepUp stepUp (fun x y => x * x * (y * y) + x) := fun h => absurd (h.1 0 0) (by decide)
 example : ¬ IsHeight 0 stepRight stepRight (fun x y => x * x * (y * y) + x) := fun h => absurd (h.2 0 0) (by decide)
 
+-- On dial 1 the same steps miss this height: up from 1, 1 they give 3 + 2 + 3·2 = 11, and the height there is 5.
+example : ¬ IsHeight 1 stepRight stepUp (fun x y => x * x * (y * y) + x) := fun h => absurd (h.2 1 1) (by decide)
+
 example : ClosesRoundEveryCell 0 stepRight stepUp := fun x y => by simp only [circK, stepRight, stepUp]; constructive_ring
--- On dial 1 the same steps don't close round the first cell: 1 + 1 + 1·1 one way, and 2 + 0 the other.
+-- On dial 1 the same steps don't close round the first cell: 1 + 1 + 1·1 one way, and 2 + 0 the other. Nor round the cell at 1, 1:
+-- 12 + 4 + 12·4 one way, and 13 + 3 + 13·3 the other.
 example : ¬ ClosesRoundEveryCell 1 stepRight stepUp := fun h => absurd (h 0 0) (by decide)
+example : ¬ ClosesRoundEveryCell 1 stepRight stepUp := fun h => absurd (h 1 1) (by decide)
 
 /-! ## A curve with its start
 

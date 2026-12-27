@@ -7,9 +7,9 @@ Page: [index.html](index.html) (slug 2b63cb86-ecf4-43fb-bbfe-a127715d93e0, versi
   3x3 Cauchy factoring; log/exp. 3x3 dial homomorphism proved over fields only (rings: sympy).
 Findings: see page ledger. Lead: KdV Hirota cube = det(I+M), M Cauchy-type (Sato; Poppe 1984).
 
-## Dial sweep (Nov 25, 07:08Z) — page version 1795590492-ba79
+## Dial sweep (Nov 25, 2026) — page version 1795590492-ba79
 - checks_dial.py: 31/31 pass (checks_dial_output.txt)
-- lean/Lean_7_1_2__DialSweep.lean: 28 theorems, imports Topics.Lean_7_1_2__LinearAlgebra, NOT COMPILED. Fold after LinearAlgebra.
+- lean/Lean_7_1_2__DialSweep.lean: 28 theorems, imports Topics.Lean_7_1_2__LinearAlgebra, written before a Lean toolchain was at hand; the library has its own compiled copy, Lean_7_1_2__DialSweep.lean.
 - Finding: every nonzero real k is one law (units); only k=0 (trace) and k→∞ (det) differ. Walls = eigenvalues
   (det(I+kA) = reversed char poly; Fredholm λ = −k). k=i: Hermitian→unitary Cayley.
 - Biggest: dial matrix U=[[0,−d],[1,k]] gives landscape lens law; det(I+aU)=1+ka+da²; walls −1/eig;

@@ -1,4 +1,4 @@
-"""DRAFT (Nov 28, 2026). Where could gravity's weakness come from? Two routes, Brennan's "Both".
+"""DRAFT (Nov 28, 2026). Where could gravity's weakness come from? Two routes, both tried.
 Route W: the strong coupling's chain and its -1/k wall.  Route H: the quantum helix reading of G.
 numpy + sympy, seconds. Constants: CODATA 2018 / PDG 2024 values typed in below."""
 import json, numpy as np, sympy as sp

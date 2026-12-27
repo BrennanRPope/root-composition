@@ -1,6 +1,6 @@
 """4.4.29.32.1 Deriving axioms 6 and 7: how far the core axioms go.
 
-Brennan, Dec 3, 2026: "Let's work on deriving 7 and 7", then "Yes, 6 and 7". Floating-point companions to
+Goal (Dec 3, 2026): derive axioms 6 and 7. Floating-point companions to
 lean-causal-composition/CausalComposition/Topics/Lean_4_4_29_32_1__ReadingsFromCore.lean, plus the pieces Lean can't hold here
 (complex and quaternion values in floating point, a continuous clock).
 D1  the operation's steps are the multiplications by slopes, on the real, complex and quaternion rungs, either side

@@ -443,5 +443,5 @@ exponent, not only up to 3: see round 1, [4.5.4.1 Fuzzy monogamy](4_5_4_1__fuzzy
 
 1. Try the same four-copy idea on the cyclic five-party rule (it needs a 2⁵-copy frame; whether one with the right
    parity structure exists is the question).
-2. Write the fuzzy-monogamy theorem as a short note (nothing goes out without your yes). Dec 17: written up as
+2. Write the fuzzy-monogamy theorem as a short note (nothing goes out without the maintainer's approval). Dec 17: written up as
    [4.5.4.1](4_5_4_1__fuzzy-monogamy/README.md), with the proof checked line by line and the Griffiths step in Lean.

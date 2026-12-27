@@ -1,5 +1,5 @@
 """Checks for topics/3__quantum/3_1__why-i/3_1_8__rotations-force-i (Nov 26, 2026). Run: python3 checks.py
-Brennan's question: can we prove quantum mechanics needs complex numbers because its steps are rotations?
+Question: can we prove quantum mechanics needs complex numbers because its steps are rotations?
 Setting: a real state space R^n. Observables are symmetric matrices. A Hamiltonian H generates steps exp(t A(H)).
 Assumptions (numbered as in the README):
   A1 rotations:        A(H) is antisymmetric (each step keeps size and can be undone)

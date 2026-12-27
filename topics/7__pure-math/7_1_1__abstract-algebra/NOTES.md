@@ -2,10 +2,9 @@
 
 Page: "Circle-Operation Algebra Atlas", [index.html](index.html).
 
-## For the library thread
-New file to fold in: `lean/Lean_7_1_1__AbstractAlgebra.lean` -> `lean-library/FusedAlgebra/Topics/Lean_7_1_1__AbstractAlgebra.lean`.
-Add `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` to build.sh (before `FusedAlgebra Check`) and an import line to
-FusedAlgebra.lean. Imports only FusedAlgebra.Lean_0_1__Base. Tested: full library + this file builds with core Lean
+## In the library
+`lean/Lean_7_1_1__AbstractAlgebra.lean` is the first copy; the library's is `lean-library/FusedAlgebra/Topics/Lean_7_1_1__AbstractAlgebra.lean`,
+which its build compiles. Imports only FusedAlgebra.Lean_0_1__Base. Tested: full library + this file builds with core Lean
 4.37.0-rc1, Check passes (653 theorems then; 53 written here plus 9 auto record-field lemmas).
 Namespace `AbstractAlgebra`. Defines records CommMonoidLaws, CommGroupLaws, OpIso; defs fadd, geom, tateRel,
 tateSetoid (a def, not an instance), TateQ, shiftIso, scaleIso.

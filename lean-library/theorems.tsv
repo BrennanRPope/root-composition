@@ -303,7 +303,6 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.Aff.id_comp	pro
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.dial_zero	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.eq_inv_of_mul_eq_one'	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.intercept_law	propext
-FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.inv_mul_of_ne_zero	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.lawMap_b	
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.lawMap_comm	propext
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.lawMap_comp	propext
@@ -860,7 +859,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.set
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.yield_area_to_infinity_equal_by_shrinking_bound	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity	Moves.Limits.ToInfinity.yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.X_pow_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.area_under_power_times_exp_neg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma	Moves.Limits.Gamma.close_congr	propext
@@ -1149,7 +1147,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.map
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.mul_ofRat_equal_scale	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.ofRat_le_scale	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.pow_in	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.pow_pos_of_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.pow_succ_sub_between	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.pullback_tSide_height	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.scale_le_ofRat	propext
@@ -3640,7 +3637,6 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.pow_mod_two	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.prime_dvd_gcd_false	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.prime_ne_two_odd	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.rat_div_pow	propext, Quot.sound
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.rat_mul_ne_zero	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.two_pow_dvd	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepArrows.dim_eq_genus	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.DeepArrows.mazur	
@@ -4007,7 +4003,6 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_50_digits	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_lo_le_hi	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_nested	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.machin_slopes	
-FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.mul_assoc'	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.one_div_succ_bounds	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.quarter_on_circle	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_four	

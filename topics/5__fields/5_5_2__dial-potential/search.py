@@ -2,7 +2,7 @@
 
 Run:  python3 -I search.py      (writes results.json and search_output.txt; about two minutes)
 
-Question (Brennan, Nov 25 2026): if the circle-operation dial k (a + b + k·ab) behaves like the Higgs field, with a
+Question (Nov 25, 2026): if the circle-operation dial k (a + b + k·ab) behaves like the Higgs field, with a
 hump at k = 0 and dips at ±k0, what is its potential and what does it couple to?  Make 20 guesses, score
 them against measured numbers, keep the closest, iterate.
 

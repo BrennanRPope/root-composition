@@ -1,6 +1,6 @@
 """DRAFT, round 21 (Nov 27, 2026): the river's push and twist as one jet, or as two velocities?
 
-Brennan's jet rule: wherever velocities combine, use the jet. Each river cell's map pushes its radial leg along the
+The jet rule: wherever velocities combine, use the jet. Each river cell's map pushes its radial leg along the
 time leg (the push, speed v) and along the azimuth leg (the twist, -v*alpha). Both are shears into the same leg, so
 as jets they compose into ONE shear, I + aN_P + bN_S (N_P N_S = N_S N_P = 0), and the field is that one ray squared:
     (k.p)^2 = (E + P + S)^2 = EE + PP + SS + 2EP + 2ES + 2PS.

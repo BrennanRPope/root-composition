@@ -153,7 +153,7 @@ a{color:var(--g1)}
 <tr><td><span class="math">x·x = x</span></td><td>The circle operation: (1+ax)(1+bx) = 1+(a∘₁b)x. Probability, logic, solitons. This page.</td></tr>
 <tr><td><span class="math">e·e = ±1</span>, order flips sign</td><td>Geometric algebra: rotations, and Maxwell's four equations as one (Hestenes). Spacetime algebra has exactly 16 basis pieces, in layers of 1, 4, 6, 4, 1.</td></tr>
 </tbody></table>
-<p style="margin-bottom:0">Each row is known on its own. Seeing them as one dial on one tesseract is the "same lens" you were after, and it's worth chasing. It isn't a new theorem yet.</p>
+<p style="margin-bottom:0">Each row is known on its own. Seeing them as one dial on one tesseract is the "same lens" this page looks for, and it's worth following. It isn't a new theorem yet.</p>
 </div>
 <p><b>A second, smaller find.</b> For KdV solitons, take the log of each corner weight and run the Möbius step (below). Everything lands in grade 2 and nothing in grades 3 or 4. In plain words, the coordinates show at a glance that these waves only ever interact in pairs. Checked in Python for four solitons. This is known in essence (Hirota's formula, and the same trick as cumulants in statistical physics), but the tesseract makes it visible.</p>
 </section>
@@ -279,7 +279,7 @@ a{color:var(--g1)}
 <tr><td>Totals per grade</td><td>1, a+b+c+d, ab+ac+…, abc+…, abcd</td><td>Loses which axis is which</td></tr>
 <tr><td>Sum of all corners</td><td>1 + a∘₁b∘₁c∘₁d</td><td>One number, most is lost</td></tr>
 </tbody></table>
-<p>The one trouble spot is −1, a box side of zero. The circle operation with −1 swallows everything: (−1)∘₁b = −1, just as 0×b = 0. So the information loss you dislike in ordinary multiplication moves to −1 here. It doesn't vanish.</p>
+<p>The one trouble spot is −1, a box side of zero. The circle operation with −1 swallows everything: (−1)∘₁b = −1, just as 0×b = 0. So the information loss in ordinary multiplication moves to −1 here. It doesn't vanish.</p>
 </section>
 
 <section class="band" id="simpler">
@@ -525,7 +525,7 @@ end CircleOp</pre>
 
 <section class="band" id="python">
 <h2>Python helpers</h2>
-<p>tesseract.py converts between ordinary and tesseract coordinates, lists corners by grade, runs the zeta and Möbius steps, composes points with the circle operation and builds soliton weights. Its 15 tests pass, and examples.py runs every before-and-after on this page. All of it is saved in your project folder under math-theory/tesseract.</p>
+<p>tesseract.py converts between ordinary and tesseract coordinates, lists corners by grade, runs the zeta and Möbius steps, composes points with the circle operation and builds soliton weights. Its 15 tests pass, and examples.py runs every before-and-after on this page. All of it is in this page's folder.</p>
 <div class="codehead"><b>tesseract.py</b><button data-copy="pycode">Copy</button></div>
 <pre id="pycode">&quot;&quot;&quot;Tesseract coordinates for Fused Hyperoperation Algebra.
 

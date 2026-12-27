@@ -264,7 +264,7 @@ pairs = [
 ]
 check("C8 checking a printed answer is one move for every problem: D(answer) = integrand in all 10 rungs "
       "(#3, #13, #17, #18, #19)", all(agrees(F, f, x0) for _, F, f, x0 in pairs))
-# the Gaussian, Brennan's favourite: square it, turn to polar
+# the Gaussian: square it, turn to polar
 g = integrate(lambda x: exp(-1 * x * x), -7, 7, 16, 56)
 check("C9a int e^(-x^2) dx = sqrt(pi): jets get the number directly, to 1e-12 (but not why it is sqrt(pi))",
       abs(g - math.sqrt(math.pi)) < 1e-12)

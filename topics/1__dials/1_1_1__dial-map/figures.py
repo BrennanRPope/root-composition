@@ -16,7 +16,7 @@ OUT = os.path.join(HERE, "figures")
 os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
 DCOL = {d[0]: d[2] for d in DIALS}
-# Each primary's verdict from the dial audit (Brennan, Nov 29: "clearly label them as fundamental or derived").
+# Each primary's verdict from the dial audit: each dial is labelled fundamental or derived (since Nov 29, 2026).
 FUND, PART = "#1b7a33", "#b8860b"
 VERDICT = {"k": ("FUNDAMENTAL", FUND), "d": ("FUNDAMENTAL", FUND), "s": ("FUNDAMENTAL", FUND),
            "p": ("FUNDAMENTAL", FUND), "t": ("FUNDAMENTAL (an input)", FUND),

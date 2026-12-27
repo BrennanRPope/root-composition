@@ -1,6 +1,6 @@
 """4.4.29.33.1 Free clock sizes near the critical point (Dec 2, 2026).
 
-Brennan said yes (07:53 his time) to letting each clock's size move as well as its turn. Built from docs/AXIOMS.md
+Here each clock's size may move as well as its turn. Built from docs/AXIOMS.md
 and the critical-point page 4.4.29.33 only. A clock is now any complex value psi = r e^{i theta} (axiom 6 lets turns
 multiply by any value). Four runs, writes runs_results.json, about 12 minutes on one core.
 

@@ -51,7 +51,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 <div class="eq">[m + n]<sub>q</sub> = [m]<sub>q</sub> ∘<sub>q−1</sub> [n]<sub>q</sub> &nbsp;&nbsp; and &nbsp;&nbsp; (1 + a)·qⁿ = 1 + (a ∘₁ (q − 1)·[n]<sub>q</sub>)</div>
 <p>The first line says q-integers add by the circle operation ∘ₖ with dial k (called weighted mult-add before 1.0). The second says that going n times round the torus's q-direction is one circle-operation step of length (q − 1)·[n]<sub>q</sub>. Both are proved in Lean for every n.</p>
 <div class="stats"><div><b>61</b>theorems in 4 Lean files</div><div><b>0</b>new theorems of mathematics</div><div><b>1</b>picture that joins them</div></div>
-<p class="mute" style="margin-top:12px">The Lean files are written but not yet compiled (Lean isn't installed where this was built). Every finite list in them was checked against a line-for-line Python copy.</p>
+<p class="mute" style="margin-top:12px">Copies of the Lean files have since joined the library, whose build compiles them. Every finite list in them was checked against a line-for-line Python copy.</p>
 </div>
 <figure>{{dial}}{{tate}}</figure>
 </div></section>
@@ -60,8 +60,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 <div>
 <h2>The dial is q − 1</h2>
 <p>The q-integer is [n]<sub>q</sub> = 1 + q + q² + … + q<sup>n−1</sup>. Standard algebra gives [m + n] = [m] + qᵐ[n]. Rewritten with k = q − 1 that rule is exactly the circle operation a + b + k·ab, so [n]<sub>q</sub> is n copies of 1 under ∘<sub>k</sub>.</p>
-<p>Your four dial settings land on the four famous values of q:</p>
-<table class="stack"><thead><tr><th>q</th><th>k</th><th>Your name</th><th>[n]<sub>q</sub></th></tr></thead><tbody>
+<p>The four dial settings land on the four famous values of q:</p>
+<table class="stack"><thead><tr><th>q</th><th>k</th><th>Name here</th><th>[n]<sub>q</sub></th></tr></thead><tbody>
 <tr><td>1</td><td>0</td><td>addition, counting</td><td>n</td></tr>
 <tr><td>2</td><td>1</td><td>The circle operation, volume</td><td>2ⁿ − 1, nonzero vectors over the two-element field</td></tr>
 <tr><td>0</td><td>−1</td><td>failure union, "or"</td><td>1 for every n ≥ 1 (the crystal limit)</td></tr>
@@ -80,7 +80,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 <tr><td><code>qnum_at_one / two / zero / neg_one</code></td><td>the four dial values above</td></tr>
 <tr><td><code>parity_xor, failure_or</code></td><td>k = −2 is xor, k = −1 is or, on {0, 1}</td></tr>
 </tbody></table>
-<p class="mute">Standard: q-integers (Gauss, Heine). In the language of formal group laws, (1 + x)ⁿ − 1 is the known n-series of the multiplicative law. The reading of the four famous q's as your four dial settings is the new arrangement.</p>
+<p class="mute">Standard: q-integers (Gauss, Heine). In the language of formal group laws, (1 + x)ⁿ − 1 is the known n-series of the multiplicative law. The reading of the four famous q's as the four dial settings is the new arrangement.</p>
 </div>
 </div></section>
 
@@ -177,7 +177,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 
 <section class="band" id="lean"><div class="wrap">
 <h2>The Lean files</h2>
-<p>Core Lean 4 in the shared library's style (no mathlib, no sorry). <b>Not yet compiled</b>: Lean isn't installed in the workspace where they were written, so they still need one build in the library. Each file says so at the top.</p>
+<p>Core Lean 4 in the shared library's style (no mathlib, no sorry). Copies have since joined the library, whose build compiles them; the first drafts here still say at the top that they were written without a Lean toolchain.</p>
 <table class="stack"><thead><tr><th>File</th><th>Theorems</th><th>Full proofs</th><th>Finite checks</th></tr></thead><tbody>
 <tr><td><code>q-across/lean/QDial.lean</code></td><td class="n">16</td><td>all, for every n</td><td>small dial values</td></tr>
 <tr><td><code>q-across/lean/Knots.lean</code></td><td class="n">19</td><td>loop value, Reidemeister I and II</td><td>six diagrams' invariants</td></tr>
@@ -189,7 +189,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
 
 <section class="band alt" id="honest"><div class="wrap">
 <h2>What is new and what isn't</h2>
-<p>Every identity on this page is standard mathematics. The new part is the arrangement: one substitution, k = q − 1, puts the famous q's on your dial (counting at 1, volume at 2, union at 0, parity at −1), makes the Tate gluing a circle-operation step, and shows the knot cube, the partition product and the Ising ring as circle-operation folds. The rung flow gives a clean geometric fact: the q dial is the flow's tangent at addition and its chord to rung 1.</p>
+<p>Every identity on this page is standard mathematics. The new part is the arrangement: one substitution, k = q − 1, puts the famous q's on the dial (counting at 1, volume at 2, union at 0, parity at −1), makes the Tate gluing a circle-operation step, and shows the knot cube, the partition product and the Ising ring as circle-operation folds. The rung flow gives a clean geometric fact: the q dial is the flow's tangent at addition and its chord to rung 1.</p>
 <p>Nothing here is a lead as strong as the KdV solitons. The one open thread is the q-integers along the flow, [n]<sub>s</sub>, a definition that nobody has studied, which may or may not lead anywhere.</p>
 <p class="mute">Earlier pages: <a href="../../7_4_2__elliptic/page/index.html">elliptic lead</a>, <a href="../../../0__trunk/0_2_3__rung-shape/page/index.html">rung sheet</a>, <a href="../../../0__trunk/0_4_1__landscape/index.html">landscape</a>.</p>
 </div></section>

@@ -68,7 +68,7 @@ html{scroll-padding-top:20px}
       <span>Corner's share of the growth</span><b id="s4"></b>
     </div>
     <p style="margin-top:14px">Divide by h and slide h toward 0: the strips become Leibniz's rule (FG)′ = F′G + FG′, and the corner shrinks like h² and disappears. That one disappearance is the only place a limit enters.</p>
-    <p class="mute">Relative growth says the same thing. Rates p and q over a step of size h give the product the rate p + q + h·p·q, your circle operation with the step size as the corner weight.</p>
+    <p class="mute">Relative growth says the same thing. Rates p and q over a step of size h give the product the rate p + q + h·p·q, the circle operation with the step size as the corner weight.</p>
   </div>
 </div>
 </div>
@@ -106,12 +106,12 @@ html{scroll-padding-top:20px}
 <tr><td>Input</td><td class="f">(f(x ∘₁ h) − f(x)) / (x ∘₁ h − x)</td><td class="f">Jackson's q-derivative, q = 1 + h</td><td>q-calculus (Jackson, 1908)</td></tr>
 <tr><td>Both</td><td class="f">(f(x ∘₁ h) ⊟ f(x)) / h</td><td class="f">(1 + x) f′ / (1 + f)</td><td>Bigeometric calculus (Grossman–Katz)</td></tr>
 </tbody></table>
-<p style="margin-top:12px">The q-derivative does appear, as you asked to check: stepping the input by the circle operation moves it by h(1 + x), which is Jackson's gap with q = 1 + h. In the output-lifted calculus the product rule is just the sum rule, D(f ∘₁ g) = Df + Dg, and the chain rule is D(f∘g) = (Df)(g)·g′. In exponential form that chain rule raises to the power g′, so it needs rung 3.</p>
+<p style="margin-top:12px">The q-derivative does appear: stepping the input by the circle operation moves it by h(1 + x), which is Jackson's gap with q = 1 + h. In the output-lifted calculus the product rule is just the sum rule, D(f ∘₁ g) = Df + Dg, and the chain rule is D(f∘g) = (Df)(g)·g′. In exponential form that chain rule raises to the power g′, so it needs rung 3.</p>
 </div>
 
 <div class="band" id="newton">
-<h2>Your nth-derivative formula is the cube's layers</h2>
-<p>Your original formula wasn't kept, but it matched the binomial theorem and Taylor's series, so this builds on the binomial form, Newton's forward formula: f(n) = Σ C(n,k)·Δᵏf(0). The n-th difference is a signed walk over the n-cube's layers, and the layers weigh the differences when you rebuild f. Lean proves this exactly.</p>
+<h2>The nth-derivative formula is the cube's layers</h2>
+<p>The original formula wasn't kept, but it matched the binomial theorem and Taylor's series, so this builds on the binomial form, Newton's forward formula: f(n) = Σ C(n,k)·Δᵏf(0). The n-th difference is a signed walk over the n-cube's layers, and the layers weigh the differences when you rebuild f. Lean proves this exactly.</p>
 <p>Now shrink the step to x/N. The layer weight C(N,k)·(x/N)ᵏ closes on xᵏ/k!, the same collapse that builds e on the e page, and Δᵏf/hᵏ closes on the k-th derivative. Newton's formula turns into Taylor's series. That last move is a limit, so it is checked numerically, not in Lean.</p>
 </div>
 
@@ -119,7 +119,7 @@ html{scroll-padding-top:20px}
 <h2>The strongest lead: time-scale calculus</h2>
 <div class="flag">
 <p><b>Time-scale calculus is the circle-operation calculus with dial k, with the corner weight equal to the step size.</b> Hilger (1988) and Bohner and Peterson (2001) built one calculus that covers both sums and integrals. Its ⊕ is p ⊕ q = p + q + μpq, where μ is the step size. Its inverse is ⊖p = −p/(1 + μp). It works only off the wall 1 + μp = 0, and its exponentials obey e_p·e_q = e_(p⊕q).</p>
-<p>That is your circle operation a + b + k·ab, with k = μ, your wall at −1/k and your lift. Step size 0 gives plain + and ordinary calculus. Step size 1 gives the plain circle operation and difference equations. The field is established, so this is solid ground for "calculus falls out", not new math. It is nowhere near as surprising as the soliton cube.</p>
+<p>That is the circle operation a + b + k·ab, with k = μ, its wall at −1/k and its lift. Step size 0 gives plain + and ordinary calculus. Step size 1 gives the plain circle operation and difference equations. The field is established, so this is solid ground for "calculus falls out", not new math. It is nowhere near as surprising as the soliton cube.</p>
 </div>
 </div>
 

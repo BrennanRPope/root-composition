@@ -1,8 +1,8 @@
 """Two-base letter product: Hoffman-Ihara's q letter product with q a jet 1 + N, N^2 = kN - d.  (DRAFT checks)
 Run: python3 two_base_checks.py   (sympy, exact)
 
-Asked by Brennan, Nov 27: "Yes" (build the two-base letter product), "Because you could hold one base constant",
-"At 1/2 perhaps?".
+Task (Nov 27, 2026): build the two-base letter product. With two bases, one can be held constant, at 1/2 for
+instance.
 """
 import json, random, itertools, sympy as sp
 from fractions import Fraction as Fr

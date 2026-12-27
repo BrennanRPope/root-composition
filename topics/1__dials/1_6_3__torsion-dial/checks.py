@@ -1,6 +1,6 @@
 """DRAFT checks: is torsion a new dial or a derived property of Root Composition Theory?
 
-Brennan (Nov 27 2026): "I'd like to take a look at torsion" / "That might be a new dial or a derived property".
+Conjecture (Nov 27, 2026): torsion might be a new dial or a derived property.
 Round 28 (S4) found the law's 3-sphere connection is the f = 1 member of the Cartan-Schouten family
 nabla_X Y = f[X,Y]/2, torsion 2(f - 1). Here we ask where f comes from.
 

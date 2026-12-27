@@ -1,21 +1,21 @@
 /-
-  Tests of Lean_3_3_3_4_33__StrandsFollowClocks: records of a few strands in two cells, one tick of them, a dial of marks, a clock that ticks, and the limit.
+  Tests of Lean_3_3_3_4_33__TimePathsFollowClocks: records of a few paths in two cells, one tick of them, a dial of marks, a clock that ticks, and the limit.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
-import CausalComposition.Topics.Lean_3_3_3_4_33__StrandsFollowClocks
+import CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks
 
-open StrandsFollowClocks CircleOp
+open TimePathsFollowClocks CircleOp
 
-/-- The four pages of two strands: both in the first cell, only the first strand there, only the second there, none there. -/
+/-- The four pages of two paths: both in the first cell, only the first path there, only the second there, none there. -/
 def pagesOfTwo : List (Page 2) := [(false, false, ()), (false, true, ()), (true, false, ()), (true, true, ())]
 
 -- How uneven: 2 and none, 1 and 1, 1 and 1, none and 2.
 #guard pagesOfTwo.map unevenness = [2, 0, 0, -2]
-#guard pagesOfTwo.map (standIn false) = [2, 1, 1, 0] ∧ pagesOfTwo.map (standIn true) = [0, 1, 1, 2]
--- Two strands with hand i from the first cell to the second: 1, i, i, i·i. The squares add up to 4.
+#guard pagesOfTwo.map (timePathsThrough false) = [2, 1, 1, 0] ∧ pagesOfTwo.map (timePathsThrough true) = [0, 1, 1, 2]
+-- Two paths with hand i from the first cell to the second: 1, i, i, i·i. The squares add up to 4.
 #guard pagesOfTwo.map (evenRecord (⟨0, 1⟩ : ComplexNumber Rat)) = [1, ⟨0, 1⟩, ⟨0, 1⟩, -1]
 #guard squareOf (evenRecord (⟨0, 1⟩ : ComplexNumber Rat) : Record Rat 2) = 4
--- Looked at from the page with both in the first cell, two pages have one strand less there: 2i + 2i. From a page with one there: 2 · (−1). With none there: 0. The clock's hand times 2 is 2i, so the misses are 2i, 0, 0 and 2i, and their squares add up to 8, which is 2 · 4.
+-- Looked at from the page with both in the first cell, two pages have one path less there: 2i + 2i. From a page with one there: 2 · (−1). With none there: 0. The clock's hand times 2 is 2i, so the misses are 2i, 0, 0 and 2i, and their squares add up to 8, which is 2 · 4.
 #guard pagesOfTwo.map (handInto false (evenRecord (⟨0, 1⟩ : ComplexNumber Rat))) = [⟨0, 4⟩, -2, -2, 0]
 #guard squareOf (fun page => handInto false (evenRecord (⟨0, 1⟩ : ComplexNumber Rat) : Record Rat 2) page - ⟨2, 0⟩ * ⟨0, 1⟩ * evenRecord ⟨0, 1⟩ page) = 8
 -- Into the second cell it is mirrored: from the page with none in the first, 2i + 2i.
@@ -25,9 +25,9 @@ def pagesOfTwo : List (Page 2) := [(false, false, ()), (false, true, ()), (true,
 -- Weighed by how uneven: 2, 0, 0, 2.
 #guard pagesOfTwo.map (weighUnevenness (evenRecord (⟨0, 1⟩ : ComplexNumber Rat))) = [2, 0, 0, 2]
 
--- One strand, three fifths stay and four fifths come over at a right angle. Hands 1 and i: 3/5 + (4/5)i·i = −1/5 and (3/5)i + (4/5)i = (7/5)i. The squares were 1 + 1 and are 1/25 + 49/25.
+-- One path, three fifths stay and four fifths come over at a right angle. Hands 1 and i: 3/5 + (4/5)i·i = −1/5 and (3/5)i + (4/5)i = (7/5)i. The squares were 1 + 1 and are 1/25 + 49/25.
 #guard [(false, ()), (true, ())].map (everyoneExchanges (3 / 5) (4 / 5) (evenRecord (⟨0, 1⟩ : ComplexNumber Rat)) : Page 1 → _) = [⟨-1 / 5, 0⟩, ⟨0, 7 / 5⟩]
--- Two strands do so each on its own: the products (1/25, −(7/25)i, −(7/25)i, −49/25).
+-- Two paths do so each on its own: the products (1/25, −(7/25)i, −(7/25)i, −49/25).
 #guard pagesOfTwo.map (everyoneExchanges (3 / 5) (4 / 5) (evenRecord (⟨0, 1⟩ : ComplexNumber Rat))) = [⟨1 / 25, 0⟩, ⟨0, -7 / 25⟩, ⟨0, -7 / 25⟩, ⟨-49 / 25, 0⟩]
 -- Then two in one cell turn the page by a quarter turn, and two apart don't.
 #guard pagesOfTwo.map (crowdTick (3 / 5) (4 / 5) ⟨0, 1⟩ (evenRecord (⟨0, 1⟩ : ComplexNumber Rat))) = [⟨0, 1 / 25⟩, ⟨0, -7 / 25⟩, ⟨0, -7 / 25⟩, ⟨0, -49 / 25⟩]

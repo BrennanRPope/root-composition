@@ -472,7 +472,7 @@ check("J3 at p = 1 the line holds only for a <= 1 (Polya's (1-t)^a family); at p
 
 
 # ---------------------------------------------------------------------------
-# P. Polishing step (Brennan, Nov 26: "add a polishing step ... as long as it doesn't take too much effort").
+# P. Polishing step (added Nov 26, 2026, kept cheap).
 #    Every numerical search above is finished with a cheap exact check or a few refinement steps; cost is printed.
 # ---------------------------------------------------------------------------
 POL = {}

@@ -164,7 +164,7 @@ chk("W8 wall-is-a-bound", ok, "the wall absorbs every element on three dials (w 
     "but by the element that erases")
 
 # ---------------------------------------------------------------- W9: a dial that runs, deterministically (exact)
-# Brennan's dynamic dial: let k change as the log runs. Each write is still a law element of that instant's dial and
+# A dynamic dial: let k change as the log runs. Each write is still a law element of that instant's dial and
 # still invertible, and lifts still multiply, so the climb's bookkeeping is unchanged. A dial rule that is its own
 # mirror (k(t+1) = r k(t), undone by r -> 1/r) adds no direction; a lopsided dial rule (k(t+1) = k(t) o k(t-2)) adds
 # one, by the same mechanism as W3 moved onto the dial.

@@ -1,7 +1,5 @@
 """N3, composition count: does composing -x^p with itself a times explain the Lee-Yang cutoff a <= p?
 
-Asked for by Brennan, Dec 8, 2026 (math channel): "Let's test it."
-
 G_a(s) = int_0^1 (1 - x^p)^a cos(s x) dx.  On dial k = 1, (1 - x^p)^a = 1 + (-x^p composed with itself a times).
 
 Checks (all with python-flint ball arithmetic unless said otherwise):

@@ -167,11 +167,11 @@ but on a coil with a dent the twist spikes to 1.1% with 12 mm tape. Held untwist
 | Tape closing turn = 2π − tantrix area (Fuller) | known; reading it as the swap rule at d = +1 is *ours* |
 | Test coils, the derating-error map, the twist budget numbers | *ours*, illustrative |
 
-## 6. If you still want to help make magnets stronger
+## 6. Where work on stronger magnets would help
 
 The levers are elsewhere: better pinning in the tape, stronger and cheaper structure, faster quench detection, and
-coil-shape optimisation. The last one is open-source software (SIMSOPT), where your software and architecture
-background is directly useful. This theory isn't required for any of them.
+coil-shape optimisation. The last one is open-source software (SIMSOPT), where software and architecture
+experience is directly useful. This theory isn't required for any of them.
 
 ## Files
 

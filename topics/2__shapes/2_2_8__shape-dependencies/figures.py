@@ -187,7 +187,7 @@ for b in ["point", "rod", "rect", "box", "hyper", "cube"]:
     lx += 30 + 8 * len(BNAME[b]) + 18
 (OUT / "laws.svg").write_text(svg(Wl, Hl, "".join(o), "Science laws by shape"))
 
-# ---- zoom: Brennan's chain
+# ---- zoom: one chain, from the product to gravity's tests
 chain = [("prod", 0, 0), ("em", 1, 0), ("sr", 2, 0), ("gr", 3, 0), ("gpb", 4, 0), ("thomas", 3, 1), ("pulsar", 4, 1)]
 P = {k: (90 + 190 * c, 190 + 150 * r) for k, c, r in chain}
 links = [("prod", "em"), ("em", "sr"), ("prod", "sr"), ("sr", "gr"), ("gr", "gpb"), ("sr", "thomas"), ("thomas", "gpb"), ("gr", "pulsar"), ("thomas", "pulsar")]

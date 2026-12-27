@@ -1,11 +1,11 @@
 """4.4.29.15 What the law gives the rope, and the coils-on-links picture.
 
-One-time run (Brennan, Dec 1: numerical checks run once by hand and their results are saved, not run in CI).
+One-time run (decided Dec 1, 2026: numerical checks run once by hand and their results are saved, not run in CI).
 Run through tools/run_checks.py. numpy only, about 90 s.
 The suspect rope (4.4.29.13) borrowed a second coil, a turn on every link and two stiffness values (8 and 1/4).
 Lean_4_4_29_15__RopeFromLaw proves where the first two come from (the gauge principle; the law on quaternions,
 which gives two coils with one shared turn and ONE width, so equal stiffness). These checks ask what that leaves:
-  C1 links only (Brennan's Gemini picture taken literally: coils on the links, none at the points): does a tangle hold?
+  C1 links only (the coils-on-links picture taken literally: coils on the links, none at the points): does a tangle hold?
   C2 equal stiffness (what the quaternion law gives): does the held electron keep one size?
   C3 the rope's two stiffness values: does it keep one size from different starts?
   C4 the picture's direction rule (stiff one way, stretchy the other): what happens to colour?

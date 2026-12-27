@@ -8,7 +8,7 @@ Table claims that are loose (no finding on statements):
 - `blockCount_eq` is listed as covered by `lucas_step`. `lucas_step` doesn't state it. It was a helper of the hand-made Lucas proof, and its content is `Nat.mul_add_div` / `Nat.mul_add_mod` / `Nat.div_eq_of_lt`. Marked DROPPED-OK, medium.
 - `divmod_of_eq` has no single mathlib lemma. It is covered by a combination of four lemmas (medium).
 
-Proof-route changes (your own proofs replaced by mathlib):
+Proof-route changes (the library's own proofs replaced by mathlib):
 - `prime_dvd_middle`: was absorption + coprimality; now `Nat.Prime.dvd_choose_self`.
 - `lucas_step`, `lucas`: the hand induction (carry cases on the cube) is gone; now `Choose.choose_modEq_choose_mod_mul_choose_div` and `Choose.lucas_theorem`.
 - `binomial`: was a hand induction; now `add_pow`.

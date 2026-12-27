@@ -208,7 +208,7 @@ the flat lattice and own clocks fix the rest. For full spin and for waves they d
 - `grtools.py`: the general-relativity helper shared with the earlier pages.
 - `figures.py`: the six figures in `figures/`.
 - `lean/Lean_4_2_4_2__JetRiver.lean`: the layer identities (`river_e2`, `river_e2_neg`, `river_e2_gauss`, `vacuum_e2`,
-  `friedmann_e2`, `e2_addSmul`). Written without a Lean toolchain, so not yet compiled; it builds on
+  `friedmann_e2`, `e2_addSmul`). Written without a Lean toolchain; a copy has since joined the physics library, whose build compiles it. It builds on
   `FusedAlgebra.Topics.Lean_0_1_7__JetFields`.
 
 ## Already known vs new here

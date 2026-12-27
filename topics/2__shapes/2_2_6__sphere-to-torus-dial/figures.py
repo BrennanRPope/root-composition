@@ -107,7 +107,7 @@ ax.set_xlim(-2.6, 2.6); ax.set_ylim(-1.5, 1.2); ax.axis("off"); ax.set_title("Th
 plt.savefig(os.path.join(FIG, "f3_law_reading.png"), dpi=110, bbox_inches="tight"); plt.close()
 print("ok")
 
-# ---------- f4: the fractional rung alone, as Brennan asked ----------
+# ---------- f4: the fractional rung alone ----------
 fig, axs = plt.subplots(1, 3, figsize=(24, 7.2), gridspec_kw={"width_ratios": [1, 1, 1.35]})
 fig.suptitle("f4 (DRAFT). The fractional rung alone, as a dimension dial: it slides the sphere toward the 3-sphere, not toward the doughnut", fontsize=15)
 ax = axs[0]; n = np.linspace(1.6, 3.4, 400)

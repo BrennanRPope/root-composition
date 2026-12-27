@@ -1,4 +1,4 @@
-"""Brennan's iterative search (about 20 s): score many seed settings, keep the closest few, search near them, repeat.
+"""An iterative search (about 20 s): score many seed settings, keep the closest few, search near them, repeat.
 
 A setting is either a number seed (state size w, seed value) or a switch setting (s switches spelling a word of law
 pieces, which pieces, state size).  Each setting writes 300 causal sets by transitive percolation (n = 30, p = 1/4).

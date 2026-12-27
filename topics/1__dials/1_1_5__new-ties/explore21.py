@@ -1,6 +1,6 @@
 """Round 21 exploration (DRAFT): what "the powers" can and cannot say about every length.
 
-Part A  the four letters' multipliers and their powers of 2 (Brennan's 1, 2, 4, 8), on the collision surface.
+Part A  the four letters' multipliers and their powers of 2 (the levels 1, 2, 4, 8), on the collision surface.
 Part B  vanishing sums of products of 2, 5 and 19 whose two sides are each 10-lacunary: how many primitive ones.
 Part C  the same, but each side "word-shaped" (consecutive ratios are products of word ratios): only 1 + 19 = 20.
 Part E  the same balances with only the 2- and 5-sizes rule (they never grow toward the small end): 319 to 10^8.
