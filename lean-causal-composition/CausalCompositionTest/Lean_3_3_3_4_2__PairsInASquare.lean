@@ -2,9 +2,10 @@
   Tests of Lean_3_3_3_4_2__PairsInASquare: rules that look at the far setting, two pairs wired in a square, and a log of pairs.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
+import CausalCompositionTest.SmallTables
 import CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare
 
-open PairsInASquare
+open PairsInASquare SmallTables
 
 /-! ## Rules that look at the far setting -/
 
@@ -63,17 +64,14 @@ private def twoPairs : Pairs (Fin 2 × Bool) (Fin 2) Nat (Fin 2 → Bool) where
 /-- The coins of the two pairs. -/
 private def coinPair (zero one : Bool) : Fin 2 → Bool := fun p => if p = 0 then zero else one
 
-/-- The four events, pair 0 first and first ends first. -/
-private def events : List (Fin 2 × Bool) := [(0, false), (0, true), (1, false), (1, true)]
-
 -- At a first end the own setting comes first, and at a second end the partner's: 3 < 4, but not 4 < 3. Pair 1 the other way round.
-#guard events.map (fun event => twoPairs.agrees (coinPair true true) event 3 4) = [true, false, false, true]
+#guard fourEnds.map (fun event => twoPairs.agrees (coinPair true true) event 3 4) = [true, false, false, true]
 
 #guard keep none (true, 3) = some (true, 3)
 #guard keep (some (false, 7)) (true, 3) = some (false, 7)
 
 /-- What is written at each of the four events. -/
-private def writtenBy (order : List (Fin 2 × Bool)) : List (Option (Bool × Nat)) := events.map (twoPairs.run (coinPair true false) order)
+private def writtenBy (order : List (Fin 2 × Bool)) : List (Option (Bool × Nat)) := fourEnds.map (twoPairs.run (coinPair true false) order)
 
 #guard writtenBy [] = [none, none, none, none]
 -- A second end that comes first writes the opposite of its coin.
@@ -111,6 +109,6 @@ example : ¬ twoPairs.Local fun _ _ => False := fun local_ =>
   absurd (local_ (fun _ => none) (fun _ => some (true, 8)) (1, true) fun _ no => no.elim) (by decide)
 
 -- Ties on top: pair 0's first end leads, so it comes before its partner. Pair 1's tie has no direction here.
-#guard events.map (fun x => events.filter fun y =>
+#guard fourEnds.map (fun x => fourEnds.filter fun y =>
     @decide (WithTies twoPairs Behind (fun event => decide (event = (0, false))) x y) (inferInstanceAs (Decidable (_ ∨ _)))) =
   [[(0, true), (1, true)], [], [(0, true)], []]

@@ -96,7 +96,7 @@ one adding step far away. This doesn't close claim C105, since the joint product
 
 ## How the bars came out
 
-All three parts are in one theorem, for any rule and any number of entries, with part 1 as two write orders of two events in a log. Nothing assumes adding or squares. The file has 176 lines, 20 of them about what each condition is for and the operation.
+All three parts are in one theorem, for any rule and any number of entries, with part 1 as two write orders of two events in a log. Nothing assumes adding or squares. The proof came out at about the length the bar set. The rest of the file says what each condition is for, and what the result says for the operation.
 
 ## Assumptions
 

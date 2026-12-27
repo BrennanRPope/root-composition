@@ -2,9 +2,10 @@
   Tests of Lean_3_3_3_4_3__OrderNeverShows: starts with a coin and a number for each pair, the log they give, the histories behind the
   counts, and quantum theory's counts. Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
+import CausalCompositionTest.SmallTables
 import CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows
 
-open PairsInASquare OrderNeverShows
+open PairsInASquare OrderNeverShows SmallTables
 
 /-! ## Starts -/
 
@@ -23,7 +24,9 @@ private def given : Start (Fin 2) := fun p => if p = 0 then (true, 4) else (fals
 #guard (startsFrom [(false, 1), (true, 5)] [(1 : Fin 2)]).map held = [[(false, 0), (false, 1)], [(false, 0), (true, 5)]]
 #guard coinAndNumber 3 = [(false, 0), (false, 1), (false, 2), (true, 0), (true, 1), (true, 2)]
 #guard coinAndNumber 0 = []
+-- 3 of 7 starts and the 4 left over. Past the box nothing is left over.
 #guard (share 3 7 true, share 3 7 false) = (3, 4)
+#guard share 9 7 false = 0
 
 /-! ## The log -/
 
@@ -33,12 +36,9 @@ private def countOf (p : Fin 2) (a b : Nat) : Nat := p.val + a + 2 * b
 /-- Setting 3 at the first ends and 1 at the second ends. So the counts are 3 + 2 and 1 + 3 + 2. -/
 private def fixedSetting (_ : Rec (End (Fin 2)) Nat) (event : End (Fin 2)) : Nat := if event.2 then 1 else 3
 
-/-- The four events, pair 0 first and first ends first. -/
-private def ends : List (End (Fin 2)) := [(0, false), (0, true), (1, false), (1, true)]
-
 /-- The answers after these events. -/
 private def answersAfter (order : List (End (Fin 2))) : List (Option Bool) :=
-  ends.map (answer ((shareLog countOf fixedSetting).run given order))
+  fourEnds.map (answer ((shareLog countOf fixedSetting).run given order))
 
 -- 4 is below 5, so pair 0 agrees; 6 isn't below 6, so pair 1 doesn't. First ends first, the answers start from the coins.
 #guard answersAfter [(0, false), (1, false), (0, true), (1, true)] = [some true, some true, some false, some true]
@@ -46,10 +46,11 @@ private def answersAfter (order : List (End (Fin 2))) : List (Option Bool) :=
 #guard answersAfter [(0, true), (1, true), (0, false), (1, false)] = [some false, some false, some false, some true]
 #guard answersAfter [(1, true)] = [none, none, none, some true]
 -- The settings are the log's own.
-#guard ends.map (fun event => ((shareLog countOf fixedSetting).run given ends event).map Prod.snd) = [some 3, some 1, some 3, some 1]
+#guard fourEnds.map (fun event => ((shareLog countOf fixedSetting).run given fourEnds event).map Prod.snd) =
+  [some 3, some 1, some 3, some 1]
 
 /-- The record after both pairs, first ends first. -/
-private def after : Rec (End (Fin 2)) Nat := (shareLog countOf fixedSetting).run given ends
+private def after : Rec (End (Fin 2)) Nat := (shareLog countOf fixedSetting).run given fourEnds
 
 /-- Yes, yes, no, yes: the answers in it. -/
 private def right (event : End (Fin 2)) : Bool := decide (event ≠ (1, false))
@@ -70,19 +71,19 @@ private def readingSetting (record : Rec (End (Fin 2)) Nat) (event : End (Fin 2)
 
 /-- The history with these answers, at each event. -/
 private def historyOf (order : List (End (Fin 2))) : List (Option (Bool × Nat)) :=
-  ends.map (history readingSetting right order)
+  fourEnds.map (history readingSetting right order)
 
 #guard historyOf [(0, false), (0, true)] = [some (true, 3), some (true, 7), none, none]
 #guard historyOf [(0, true), (0, false)] = [some (true, 3), some (true, 1), none, none]
 -- Pair 1's first end answers no, so its second end keeps 1. What is written stays written.
 #guard historyOf [(1, false), (1, true)] = [none, none, some (false, 3), some (true, 1)]
 #guard historyOf [(0, true), (0, false), (0, true)] = [some (true, 3), some (true, 1), none, none]
-#guard ends.map (settingIn readingSetting right [(0, false), (0, true), (1, true)]) = [3, 7, 3, 1]
+#guard fourEnds.map (settingIn readingSetting right [(0, false), (0, true), (1, true)]) = [3, 7, 3, 1]
 -- An event that isn't in the history has the setting it would have with nothing written.
 #guard settingIn readingSetting right [(0, false)] (0, true) = 1
 
 -- What one pair's coin and number write: alone, the coin at a first end and its opposite at a second.
-#guard ends.map (fun event => written countOf fixedSetting (fun _ => none) event (true, 4)) = [true, false, true, false]
+#guard fourEnds.map (fun event => written countOf fixedSetting (fun _ => none) event (true, 4)) = [true, false, true, false]
 -- After a yes with setting 3 at pair 0's first end, the count is 5: agree with 4, differ with 5. The coin no longer matters.
 #guard [(true, 4), (false, 4), (true, 5)].map
   (written countOf fixedSetting (writeGiven fixedSetting right (fun _ => none) (0, false)) (0, true)) = [true, true, false]
@@ -131,8 +132,9 @@ private def sixEnds : List (End (Fin 3)) := [(0, false), (1, false), (2, false),
 -- Each first end is behind the other two pairs' second ends.
 #guard sixEnds.map (fun x => sixEnds.filter fun y => decide (crossed x y)) =
   [[(1, true), (2, true)], [(0, true), (2, true)], [(0, true), (1, true)], [], [], []]
--- In the turned order only pair 2 has its second end first.
 #guard straightOrder = sixEnds
+-- In the turned order only pair 2 has its second end first.
+#guard turnedOrder = [(0, false), (1, false), (2, true), (2, false), (0, true), (1, true)]
 #guard [0, 1, 2].map (fun p : Fin 3 => firstEnd p turnedOrder) = [false, false, true]
 
 /-- The settings when only pair p's first end has answered, and answered so. -/

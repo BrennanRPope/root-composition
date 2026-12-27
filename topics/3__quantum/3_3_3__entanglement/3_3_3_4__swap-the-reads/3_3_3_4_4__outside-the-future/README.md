@@ -48,7 +48,7 @@ Part 2 alone, with no pair singled out and no score, is `nothing_shows_outside_t
 
 **5. Why the count can't be zero for both b₀ and b₁.** If both gaps were zero, a score past 2 would say 2 · k(a₀, b₀) > 2n, and no count is above n.
 
-**What came of the length.** The bar was about 250 lines, and past it a second look. The first complete version had about 300. The second look found two steps written out here and on 3.3.3.4.3 alike; they are now two lemmas on that page (`one_pair_asked`, `pair_values`), used by both. What is left is 254 lines, 27 of them the example.
+**What came of the length.** The bar was about 250 lines, and past it a second look. The first complete version had about 300. The second look found two steps written out here and on 3.3.3.4.3 alike; they are now two lemmas on that page (`one_pair_asked`, `pair_values`), used by both. That brought it back to about the bar, with the example in it.
 
 ## An example with wires, not flat in one direction of space
 
