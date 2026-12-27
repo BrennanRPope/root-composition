@@ -47,7 +47,7 @@ Four smaller results:
   log 2. For chaos the dial is a switch (§6, figure 11). Elementary; probably folklore.
 - **Feigenbaum is still unconnected.** Period doubling is "compose with yourself, then change units": the same two
   moves as the dial, but applied to maps, not numbers. The dial square is the first curve in the cascade, not its limit.
-- **Your data-structure question, answered for chaos.** Chaos is iterating `tail` on an infinite list. A finite orbit is
+- **The data-structure question, answered for chaos.** Chaos is iterating `tail` on an infinite list. A finite orbit is
   a linked list whose last node points back into itself (the ρ of Pollard's factoring method). After the fold, the
   logistic map's left/right record is the Gray code of the angle's binary digits.
 

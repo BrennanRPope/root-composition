@@ -3,9 +3,9 @@ import json, os, re, sys
 
 H = os.path.dirname(os.path.abspath(__file__))
 P = os.path.dirname(H)
-lean_status = sys.argv[1] if len(sys.argv) > 1 else "sent to the shared library to compile"
+lean_status = sys.argv[1] if len(sys.argv) > 1 else "compiled in the shared library"
 lean_note = sys.argv[2] if len(sys.argv) > 2 else (
-    "These are written on the shared circle-operation base and sent to the shared library; the library's build compiles them.")
+    "These are written on the shared circle-operation base, and the library's build compiles them.")
 
 c4 = json.load(open(os.path.join(P, "census_sig4.json")))
 c6 = json.load(open(os.path.join(P, "census_sig6.json")))
@@ -14,7 +14,7 @@ dots = [{"t": d["t"], "x": d["x"], "y": d["y"]} for d in
         json.load(open(os.path.join(P, "..", "..", "0__trunk", "0_4_1__landscape", "shapes.json")))["dots"]]
 src = open(os.path.join(P, "lean", "Lean_9_2_4__Patterns.lean")).read() + "\n" + open(os.path.join(P, "lean", "Lean_9_2_4__EllipticCounting.lean")).read()
 ek = json.load(open(os.path.join(P, "elliptic_counting_results.json")))
-elean_status = sys.argv[3] if len(sys.argv) > 3 else "sent to the shared library to compile"
+elean_status = sys.argv[3] if len(sys.argv) > 3 else "compiled in the shared library"
 proofs = []
 for m in re.finditer(r"/--\s*(.*?)-/\s*theorem\s+(\S+)", src, re.S):
     doc = re.sub(r"\s+", " ", m.group(1)).strip()

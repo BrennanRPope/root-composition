@@ -134,7 +134,7 @@ Nearly all of the remaining distance is overshoot (step 2); the angle is already
 
 The add part alone would give n · iθ/n = iθ: straight up the tangent line at 1, to 1 + iπ. The mult part, the cross terms, bends that straight push onto the circle. Euler's identity says a straight push of length π, together with all of its own cross terms, lands exactly halfway around.
 
-**The cube, layer by layer.** With all n inputs equal to iπ/n, layer k holds C(n, k) corners, each worth (iπ/n)ᵏ. Each layer points a quarter turn further than the last (i, −1, −i, 1, …), the turning you pictured as a helix, and as n grows each layer's size C(n, k)(π/n)ᵏ settles to πᵏ/k!.
+**The cube, layer by layer.** With all n inputs equal to iπ/n, layer k holds C(n, k) corners, each worth (iπ/n)ᵏ. Each layer points a quarter turn further than the last (i, −1, −i, 1, …), the turning pictured as a helix, and as n grows each layer's size C(n, k)(π/n)ᵏ settles to πᵏ/k!.
 
 | Layer k | Direction | Size at n = 100 | Size as n grows |
 | --- | --- | --- | --- |

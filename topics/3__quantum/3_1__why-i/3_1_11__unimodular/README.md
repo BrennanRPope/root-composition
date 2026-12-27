@@ -28,7 +28,7 @@ the way energy pairs with time, gets the observed size to within a factor of 2. 
 
 ![m1](figures/m1-fixed-cells-stretched-space.png)
 
-*m1. Your picture, drawn in one space dimension. A: with equal clock ticks, the cells of spacetime grow as space stretches
+*m1. The starting picture, drawn in one space dimension. A: with equal clock ticks, the cells of spacetime grow as space stretches
 (darker means more spacetime per cell). B: unimodular gravity fixes every cell's volume. Space still stretches, so each tick gets
 shorter. In three space dimensions the tick shrinks as 1/a³.*
 
@@ -48,7 +48,7 @@ shorter. In three space dimensions the tick shrinks as 1/a³.*
 *m2. Unimodular time against ordinary cosmic time. Because space keeps stretching, the four-volume so far runs ahead of cosmic
 time, fastest when the expansion accelerates.*
 
-So your "fixed but stretched" is right at the level of the cells. What isn't fixed is the total.
+So "fixed but stretched" is right at the level of the cells. What isn't fixed is the total.
 
 ## 2. The cosmological constant is the energy of that clock (known)
 
