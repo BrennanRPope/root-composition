@@ -115,12 +115,12 @@ def pairTurn (turn : ComplexNumber R) : Nat → ComplexNumber R
 theorem squaredNorm_pow_of_one {turn : ComplexNumber R} (whole : ComplexNumber.squaredNorm turn = 1) (n : Nat) : ComplexNumber.squaredNorm (turn ^ n) = 1 := by
   induction n with
   | zero => show (1 : R) * 1 + 0 * 0 = 1; constructive_ring
-  | succ n known => show ComplexNumber.squaredNorm (ComplexNumber.mul (turn ^ n) turn) = 1; rw [ComplexNumber.squaredNorm_mul, known, whole]; constructive_ring
+  | succ n known => show ComplexNumber.squaredNorm (ComplexNumber.mul (turn ^ n) turn) = 1; rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, known, whole]; constructive_ring
 
 theorem squaredNorm_pairTurn {turn : ComplexNumber R} (whole : ComplexNumber.squaredNorm turn = 1) (paths : Nat) : ComplexNumber.squaredNorm (pairTurn turn paths) = 1 := by
   induction paths with
   | zero => show (1 : R) * 1 + 0 * 0 = 1; constructive_ring
-  | succ paths known => show ComplexNumber.squaredNorm (ComplexNumber.mul (turn ^ paths) (pairTurn turn paths)) = 1; rw [ComplexNumber.squaredNorm_mul, squaredNorm_pow_of_one whole, known]; constructive_ring
+  | succ paths known => show ComplexNumber.squaredNorm (ComplexNumber.mul (turn ^ paths) (pairTurn turn paths)) = 1; rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, squaredNorm_pow_of_one whole, known]; constructive_ring
 
 /-- The hands on the pages after so many ticks in which nothing moves: each page is turned once a tick for each two paths in the cell. -/
 def afterTicks (turn : ComplexNumber R) (hands : Nat → ComplexNumber R) : Nat → Nat → ComplexNumber R

@@ -404,17 +404,16 @@ language it is the single top coefficient J_ABCO.
 
 ## Part 3. Lean (compiled Nov 26)
 
-`lean/Lean_4_5_4__HoloGluing.lean` (core Lean 4.37, the library's style, `grind`, no `sorry`) states with denominators cleared:
-Ptolemy's relation, the shadow numerator, the gluing law, "complements multiply" for ∘₋₁, the odds gluing by ∘₁,
+[Lean_4_5_4__HoloGluing.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_4__HoloGluing.lean) (core Lean 4.37, no `sorry`) states with denominators cleared:
+Ptolemy's relation, the shadow numerator, the gluing law, the odds gluing by ∘₁,
 the height-flow identity, cancellation of conformal factors, and the monogamy step
-max(1,X)·max(1,Y) ≤ max(1, X ∘₁ Y) on Rat. `lean/Lean_4_5_4__HoloGluingField.lean` has the same laws with division.
-`lean/Lean_4_5_4__FuzzyFrame.lean` checks the finite facts of the fuzzy proof by `decide` (orthogonal frame, the copy-4 flip,
+max(1,X)·max(1,Y) ≤ max(1, X ∘₁ Y) on fractions. "Complements multiply" for ∘₋₁ is the library's `CircleOp.one_sub_circK_neg_one`. [Lean_4_5_4__HoloGluingField.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_4__HoloGluingField.lean) has the same laws with division.
+[Lean_4_5_4__FuzzyFrame.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_5_4__FuzzyFrame.lean) checks the finite facts of the fuzzy proof by `decide` (orthogonal frame, the copy-4 flip,
 nonnegative moments up to exponent 3, where the pinned terminals sit).
 
 **Compiled.** The three files were written on a machine that couldn't download Lean. On Nov 26 they were ported to the 1.0
 names and compiled into the shared library as `CausalComposition/Topics/Lean_4_5_4__HoloGluing`, `HoloGluingField` and `FuzzyFrame`
-(19 theorems, no `sorry`, standard axioms only). Two proofs needed help: `HoloGluingField.gluing` splits the divisions
-into inverses before `grind`, and `FuzzyFrame.moments_nonneg` uses `decide +kernel`.
+(no `sorry`, standard axioms only).
 
 **Which steps can't be formalized in this library.** The Ryu–Takayanagi formula (a physical assumption), the
 hyperbolic-geometry part of the shadow lemma (core Lean has no hyperbolic plane, logarithms or exponentials), and

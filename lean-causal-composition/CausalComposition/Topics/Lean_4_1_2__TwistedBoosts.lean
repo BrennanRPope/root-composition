@@ -270,7 +270,7 @@ theorem shape_mul (q : Moves.Fraction) (α β γ δ : ComplexNumber Moves.Fracti
 def sdet (q : Moves.Fraction) (α β : ComplexNumber Moves.Fraction) : Moves.Fraction := squaredNorm α + q * squaredNorm β
 
 /-- **The determinant multiplies** (a two-square identity for each q). -/
-theorem sdet_mul (q : Moves.Fraction) (α β γ δ : ComplexNumber Moves.Fraction) :
+theorem determinant_of_shape_product_equal_product_of_determinants (q : Moves.Fraction) (α β γ δ : ComplexNumber Moves.Fraction) :
     sdet q (α * γ + ofReal (-q) * (β * conjugate δ))
            (α * δ + β * conjugate γ)
       = sdet q α β * sdet q γ δ := by

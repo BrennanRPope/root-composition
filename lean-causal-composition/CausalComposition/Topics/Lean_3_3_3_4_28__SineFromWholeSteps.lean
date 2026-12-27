@@ -91,7 +91,7 @@ theorem dot_self_eq_squaredNorm (u : Bool → Int) : dot u u = ComplexNumber.squ
 
 /-- Turning multiplies squared lengths. -/
 theorem dot_turned (u v : Bool → Int) : dot (turned u v) (turned u v) = dot u u * dot v v := by
-  rw [dot_self_eq_squaredNorm, dot_self_eq_squaredNorm, dot_self_eq_squaredNorm]; exact ComplexNumber.squaredNorm_mul ..
+  rw [dot_self_eq_squaredNorm, dot_self_eq_squaredNorm, dot_self_eq_squaredNorm]; exact ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms ..
 
 /-- **With a share of whole pulls, the hands together stand sideways by that share of the sine.** Plain words: all histories agree on where a clock would go with no pull (`coasting`), and on the gap to one neighbour. In some histories the neighbour pulls it by the whole gap, in the others not at all. Add up the hands of all histories. The sum stands to the side by the share that pulled times the sine of the gap, at every gap, though no history knows a sine. This is a height, sideways, and not an angle: the sum's own turn is the share times the sine only while the share is small.
 
@@ -116,7 +116,7 @@ theorem square_lost_by_mix_of_coasting_and_pulled_hand_equal_link_cost {now besi
   have gap_length : gap false * gap false + gap true * gap true = size * size := by
     have mirrored : ComplexNumber.squaredNorm (ComplexNumber.conjugate (toComplex now)) = size := (ComplexNumber.squaredNorm_conjugate _).trans ((dot_self_eq_squaredNorm now).symm.trans now_length)
     rw [← two, show size * size = ComplexNumber.squaredNorm (ComplexNumber.conjugate (toComplex now)) * ComplexNumber.squaredNorm (toComplex beside) by rw [mirrored, ← dot_self_eq_squaredNorm, beside_length], dot_self_eq_squaredNorm]
-    exact ComplexNumber.squaredNorm_mul ..
+    exact ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms ..
   have pulled_length : dot (turned coasting gap) (turned coasting gap) = size * size * dot coasting coasting := by
     rw [dot_turned, two gap, gap_length]; constructive_ring
   have lost := square_lost_by_mix_of_two stay go (fun part => size * coasting part) (turned coasting gap)

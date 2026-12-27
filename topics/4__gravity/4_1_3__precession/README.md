@@ -202,15 +202,12 @@ open edge of this page.
 
 - `checks.py` → `checks_output.txt`, `results.json`: **41/41 pass** (sympy, numpy, scipy). About 30 seconds.
 - `figures.py` → `figures/fig1` to `fig9` (labeled PNGs, read results.json).
-- `lean/Lean_4_1_3__Precession.lean`: **23 theorems** (including one ext lemma), core Lean 4.37.0-rc1, imports Base only, no
-  sorry, standard axioms only. Compiled here against a copy of the shared library (library unchanged; full build of
-  the copy: 3,125 theorems clean, then this module on top). To merge: copy to
-  `CausalComposition/Topics/Lean_4_1_3__Precession.lean`, add to build.sh after BinaryPulsar and to FusedAlgebra.lean.
+- [Lean_4_1_3__Precession.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_3__Precession.lean): core Lean 4.37.0-rc1, no
+  sorry, standard axioms only. In the physics library.
   Contents: quaternion ∘ₖ with lift and associativity; swap_is_turn; swap_diff; pure_commutator (the 90°);
-  cross_perp_left/right; nsq_mul (Euler's four squares); swap_keeps_size; collinear_commute; rodrigues and
-  rodrigues_same_axis (tan law); torque_perp_axle, torque_horizontal, gyroscope_steady; larmor_keeps_length,
-  larmor_keeps_tilt; drag_coordinate, drag_stack, spinning_bath_drag.
-- Pushed to the repo Nov 25 as a DRAFT. CI runs `checks.py`, and `lean/Lean_4_1_3__Precession.lean` is compiled into the library as `CausalComposition.Topics.Lean_4_1_3__Precession`.
+  cross_perp_left/right; squared_norm_of_product_equal_product_of_squared_norms (Euler's four squares); swap_keeps_size; collinear_commute; rodrigues and
+  rodrigues_same_axis (tan law); torque_perp_axle, torque_horizontal, gyroscope_steady; the two cross_perp facts also say that Larmor precession keeps length and tilt; drag_coordinate, drag_stack, spinning_bath_drag.
+- CI runs `checks.py` and builds the Lean file with the physics library.
 
 ## Already known vs new here (summary)
 

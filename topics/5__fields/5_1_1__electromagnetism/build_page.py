@@ -5,7 +5,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 F = lambda n: open(os.path.join(HERE, "figures", n + ".svg")).read()
 res = json.load(open(os.path.join(HERE, "results.json")))
 npass, nfail = res["passed"], res["failed"]
-nlean = 41
 
 
 def fig(name, cap):
@@ -71,7 +70,7 @@ html{{scroll-padding-top:72px}}
 <li class="no"><b class="pink">Where it stops.</b> The circle operation does not give the field equation itself; the source law ∇F = J comes from outside, as Einstein's equations did on the gravity page. Fields in empty space add by plain addition (the k = 0 rung), not the circle operation. Born–Infeld's field cap has the exact shape of the light-speed wall but does not compose by Einstein's rule.</li>
 <li class="no"><b class="pink">No new prediction and no lead toward new physics here.</b> What is worth keeping is the bridge: electromagnetism is the commuting half of the same loop rule gravity uses, which is why the river picture's swirl turning out to be teleparallel torsion (a gauge field) fits the family.</li>
 </ul>
-<p class="small">{npass} of {npass + nfail} exact checks pass (sympy, numpy, scipy); {nlean} Lean theorems, core Lean 4.37.0-rc1, no sorry, standard axioms only.</p>
+<p class="small">{npass} of {npass + nfail} exact checks pass (sympy, numpy, scipy); Lean theorems in core Lean 4.37.0-rc1, no sorry, standard axioms only.</p>
 </div></section>
 
 <section class="band" id="dial"><div class="wrap">
@@ -94,7 +93,7 @@ html{{scroll-padding-top:72px}}
 </ul>
 {fig("field", "The plane of E_y and B_z. The light lines (dashed) are where light waves live. A boost slides a field along its hyperbola E² − B² = constant; a light wave on the light line slides toward zero by 1/D per boost.")}
 <p>The same boost is the Clifford sandwich F′ = R F R̃ with rotor R = cosh(φ/2) − sinh(φ/2) σₓ, where D = e^φ: the half-velocities of the Clifford page, now acting on the field.</p>
-<p class="small">Known: the transformation of fields (Lorentz, Einstein 1905), light-cone components (standard in radiation theory), rotor form (Hestenes 1966). Checks B0 to B7; Lean <code>lc_plus</code>, <code>lc_minus</code>, <code>lc_pair2</code>, <code>lc_ratio</code>, <code>doppler_circ</code>, <code>dop_compose</code>, <code>vD_mul</code>, <code>inv1_boost</code>, <code>inv2_boost</code>, <code>null_stays_null</code>, <code>wave_boost</code>, <code>purcell</code>.</p>
+<p class="small">Known: the transformation of fields (Lorentz, Einstein 1905), light-cone components (standard in radiation theory), rotor form (Hestenes 1966). Checks B0 to B7; Lean <code>lc_plus</code>, <code>lc_minus</code>, <code>lc_pair2</code>, <code>lc_ratio</code>, <code>doppler_circ</code>, <code>dop_compose</code>, <code>speed_of_composed_boosts_equal_velocity_addition</code>, <code>boost_keeps_difference_of_squared_fields</code>, <code>boost_keeps_dot_product_of_fields</code>, <code>null_stays_null</code>, <code>wave_boost</code>, <code>purcell</code>.</p>
 </div></section>
 
 <section class="band" id="gauge"><div class="wrap">
@@ -108,7 +107,7 @@ html{{scroll-padding-top:72px}}
 </ul>
 {fig("circle", "Left: gauge phases on the unit circle; a and its conjugate are circle inverses; the circle wraps around and never reaches the wall 1 + a = 0. Right: boosts on the unit hyperbola obey the same rule with j² = +1; its arms run up to the light walls.")}
 <p>Gauge invariance itself checks out exactly: shifting the potential by a gradient, A → A + ∇χ and φ → φ − ∂χ/∂t, leaves E and B unchanged.</p>
-<p class="small">The circle-and-hyperbola pairing is the project's landscape picture (q page, Clifford page item 02); the a ∘₁ ā = 0 statement for both is this page's. Checks C1 to C5; Lean <code>maC_conj</code>, <code>maC_lift</code>, <code>phase_closed</code>, <code>wall_not_phase</code>, <code>maS_conj</code>, <code>boost_closed</code>, <code>half_charts</code>.</p>
+<p class="small">The circle-and-hyperbola pairing is the project's landscape picture (q page, Clifford page item 02); the a ∘₁ ā = 0 statement for both is this page's. Checks C1 to C5; Lean <code>circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one</code>, <code>maC_lift</code>, <code>phase_closed</code>, <code>wall_not_phase</code>, <code>maS_conj</code>, <code>boost_closed</code>, <code>half_charts</code>.</p>
 </div></section>
 
 <section class="band" id="loops"><div class="wrap">
@@ -195,7 +194,7 @@ html{{scroll-padding-top:72px}}
 <section class="band" id="files"><div class="wrap">
 <h2>Checks and proofs</h2>
 <p>Exact checks: <code>checks.py</code> ({npass} of {npass + nfail} pass), in six groups: A the dial, B boosts of the fields, C the gauge phase, loops and lattices, D Clifford form and Maxwell as one equation, E where it stops, F the bridge to gravity. Outputs in <code>checks_output.txt</code> and <code>results.json</code>.</p>
-<p>Lean: <code>lean/Lean_5_1_1__Electromagnetism.lean</code>, {nlean} theorems, core Lean 4.37.0-rc1 (no mathlib), no sorry, only the standard axioms. It imports the shared library's Base, Thermodynamics, Relativity and TwistedBoosts. What Lean does not check: derivatives, the Clifford products and the numerics; those are in the checks.</p>
+<p>Lean: <code>lean-causal-composition/CausalComposition/Topics/Lean_5_1_1__Electromagnetism.lean</code>, core Lean 4.37.0-rc1 (no mathlib), no sorry, only the standard axioms. What Lean does not check: derivatives, the Clifford products and the numerics; those are in the checks.</p>
 <p class="small">Files in this page's folder. Pictures: figures.py → figures/*.svg.</p>
 </div></section>
 </body></html>
