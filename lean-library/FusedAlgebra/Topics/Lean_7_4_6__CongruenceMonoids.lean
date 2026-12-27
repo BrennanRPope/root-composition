@@ -18,15 +18,15 @@
      monoid is the only one whose identity is one of its own numbers; every other one has its origin at the fraction
      (1 − a)/b, between the whole numbers, which is why 1 has to be added to the set by hand.
   2. **Multiples raise the dial, and only one way.** The multiples of m on dial k compose like dial k·m:
-     (m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y) (`composition_of_multiples_eq_multiple_on_product_dial`, the move
-     `view_as_scaled_one_number` on whole numbers). So the multiples of k on dial k are dial k² (the next step of the
+     (m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y) (`composition_of_multiples_eq_multiple_on_product_dial`, the base
+     fact `circK_rescale` on whole numbers). So the multiples of k on dial k are dial k² (the next step of the
      tower 1 + kℤ ⊃ 1 + k²ℤ). Over fractions the move runs both ways (C03); over whole numbers it can't run back:
      no dial from 0 to 2 is the same monoid as any dial from 3 up, because unique splitting is carried by any
      relabelling, either way (`every_irreducible_is_prime_transfers`, `every_irreducible_is_prime_transfers_back`,
      `no_relabelling_between_low_and_high_dials`,
      `no_relabelling_from_high_to_low_dial`).
 
-  Moves used: `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1), `CircleOp.circK_zero`. Page 7.4.5's words
+  Base facts used: `CircleOp.circK_rescale`, `CircleOp.circK_zero`. Page 7.4.5's words
   (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields.
 
   Known mathematics throughout (arithmetical congruence monoids: Banister, Chaika, Chapman and Meyerson 2007;
@@ -34,7 +34,6 @@
   reframings.
 -/
 import FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial
-import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CongruenceMonoids
@@ -90,11 +89,11 @@ theorem moved_origin_is_whole_iff_residue_one {a b : Int} (ha : 1 ≤ a) (hab : 
 
 /-! ## 2. Multiples raise the dial, and only one way -/
 
-/-- **The multiples of m on dial k compose like dial k·m**: (m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y). This is the move
-    `view_as_scaled_one_number` read on whole numbers, where it carries dial k·m into dial k but not back. -/
+/-- **The multiples of m on dial k compose like dial k·m**: (m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y). This is the base
+    fact `CircleOp.circK_rescale` read on whole numbers, where it carries dial k·m into dial k but not back. -/
 theorem composition_of_multiples_eq_multiple_on_product_dial (k m x y : Nat) :
     circK k (m * x) (m * y) = m * circK (k * m) x y :=
-  (Moves.Animate.view_as_scaled_one_number (k * m) k m x y rfl).symm
+  (circK_rescale (k * m) k m x y rfl).symm
 
 /-- **The multiples of k on dial k are dial k²**: (k·x) ∘ₖ (k·y) = k·(x ∘ₖ² y). In slopes, 1 + k·(k·x) = 1 + k²·x:
     the next step of the tower 1 + kℤ ⊃ 1 + k²ℤ. -/

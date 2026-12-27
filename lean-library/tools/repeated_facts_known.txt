@@ -2,4 +2,3 @@
 # One name a line. This list only shrinks: drop the theorem, cite the earlier fact in its place, and take its line out here.
 # What each one repeats is in build/repeated-facts.tsv after a build.
 CircleOp.Cube.exists_prime_factor
-Moves.Animate.view_as_scaled_one_number
