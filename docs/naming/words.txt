@@ -1220,6 +1220,7 @@ tail
 tails
 take
 taken
+takes
 tally
 tan
 tangent
@@ -1238,6 +1239,7 @@ test
 tetrahedra
 tetrahedral
 tetrahedron
+than
 that
 the
 then
