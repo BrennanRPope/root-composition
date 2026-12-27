@@ -50,6 +50,9 @@ private def flatProduct (first second : Bracket Fraction) (first_nonneg : ofRat 
 #guard [flatProduct half two ofRat_zero_le_half ofRat_zero_le_two,
     flatProduct two half ofRat_zero_le_two ofRat_zero_le_half].all fun surface =>
   [0, 1, 2].map (fun m => (surface.cellFloor m 0 1 0 1, surface.cellCeiling m 0 1 0 1)) = [(0, 8), (0, 3), (1, 1)]
+-- When both start below 0, each is read as 0, and not their product as above 0.
+#guard [0, 1, 2].map (fun m => ((flatProduct half half ofRat_zero_le_half ofRat_zero_le_half).cellFloor m 0 1 0 1,
+  (flatProduct half half ofRat_zero_le_half ofRat_zero_le_half).cellCeiling m 0 1 0 1)) = [(0, 4), (0, 1), (1 / 4, 1 / 4)]
 
 -- Along x = 1/2 at y = 1, and along y = 2 at x = 1/2.
 #guard (((tilted.lineAtX (1 / 2) (by decide)).rising 1 (by decide)).lo 0,
@@ -60,9 +63,11 @@ private def flatProduct (first second : Bracket Fraction) (first_nonneg : ofRat 
   (9 / 2, 27 / 2)
 
 -- Rows for x from 1/2 to 1. One box 4 wide: 1/2 times 7, and 9 times 39/2. Two boxes 2 wide: 13/2 and 63/2, and 195/2 and 243/2.
-#guard [0, 1].map (fun m => (tilted.rowAreas.floor m (1 / 2) 1, tilted.rowAreas.ceiling m (1 / 2) 1)) = [(14, 702), (76, 438)]
+-- The third place reads one box again, a step later.
+#guard [0, 1, 2].map (fun m => (tilted.rowAreas.floor m (1 / 2) 1, tilted.rowAreas.ceiling m (1 / 2) 1)) =
+  [(14, 702), (76, 438), (14, 702)]
 -- Columns for y from 1 to 2. One box 2 wide: 2 times 12, and 6 times 17. Two boxes 1 wide: 26 and 36, and 85 and 96.
-#guard [0, 1].map (fun m => (tilted.colAreas.floor m 1 2, tilted.colAreas.ceiling m 1 2)) = [(48, 204), (62, 181)]
+#guard [0, 1, 2].map (fun m => (tilted.colAreas.floor m 1 2, tilted.colAreas.ceiling m 1 2)) = [(48, 204), (62, 181), (48, 204)]
 -- The row at x = 1 with one box: 1 times 7 and 9 times 19, 4 wide. The column at y = 1: 2 times 15 and 4 times 17, 2 wide.
 #guard ((tilted.rowAreas.height 1 (by decide)).lo 0, (tilted.rowAreas.height 1 (by decide)).hi 0) = (28, 684)
 #guard ((tilted.colAreas.height 1 (by decide)).lo 0, (tilted.colAreas.height 1 (by decide)).hi 0) = (60, 136)
