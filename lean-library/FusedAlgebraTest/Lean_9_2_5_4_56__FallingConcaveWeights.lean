@@ -27,3 +27,10 @@ private def growingTurn : ComplexNumber Int := ⟨1, 1⟩
 -- Weights 9, 8, 5, 0 fall by 1, 3, 5: increments 1, 2, 2, and they add back to the fall 5.
 #guard [0, 1, 2].map (fallIncrement fun j => 9 - (j : Int) * j) = [1, 2, 2]
 #guard rsum (fallIncrement fun j => 9 - (j : Int) * j) 3 = 5
+-- The margin at w = 2, v = 1/2, r = 2 over fractions, weights 3, 2, 0: the total is 3 + 2·(2 + 1/2) = 8, and with w − 1 = 1 the
+-- bound is (2 − 1)·3·2·(1 − 1/4) = 9/2.
+#guard let w : ComplexNumber Rat := ⟨2, 0⟩
+  let v : ComplexNumber Rat := ⟨1 / 2, 0⟩
+  let h : Nat → Rat := fun j => if j = 0 then 3 else if j = 1 then 2 else 0
+  let total := ComplexNumber.ofReal (h 0) + rsum (fun j => ComplexNumber.ofReal (h (j + 1)) * (w ^ (j + 1) + v ^ (j + 1))) 2
+  total.re = 8 ∧ (2 - 1) * h 0 * (2 * (1 - (1 / 2) ^ 2)) = 9 / 2 ∧ (9 / 2 : Rat) ≤ total.re

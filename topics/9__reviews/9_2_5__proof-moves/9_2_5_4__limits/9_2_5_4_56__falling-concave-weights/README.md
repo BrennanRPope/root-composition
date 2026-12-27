@@ -57,14 +57,15 @@ fine, which is why the proof takes boxes off from the bottom.
 | The reverse is never longer | `reversed_boxes_never_longer_off_the_unit_circle` | for \|w\|² ≥ 1 and boxes that are not negative |
 | By parts | `sub_one_mul_add_rsum_eq_rsum` | for any weights that end at 0 |
 | Zeros only on the circle | `falling_concave_weights_with_zero_total_off_the_unit_circle_are_zero` | off the circle, a zero total means every weight is 0 |
+| How far from zero | `falling_concave_weights_total_off_the_unit_circle_at_least_a_margin` | for an arrow of length r > 1, \|(w − 1)²·total\| ≥ (r − 1)·h 0·r·(1 − r⁻ᴺ), with both sides squared |
 
-They hold over any commutative ring with a notion of "not negative"; the last also asks that |w|² − 1 have an inverse, which is how a
-constructive number says it isn't 0. [`figures.py`](figures.py) checks the identities with exact fractions and draws the zeros
+They hold over any commutative ring with a notion of "not negative". The zeros row also asks that |w|² − 1 have an inverse, which is
+how a constructive number says it isn't 0; the margin row asks for the length r, its inverse and a half. [`figures.py`](figures.py) checks the identities with exact fractions and draws the zeros
 ([output](figures_output.txt)).
 
 ## The curve, by hand, with a margin
 
-Not in Lean yet. Let W be continuous on [0, 1], concave, falling from 1 to 0, and G(z) = ∫₀¹ W(x) cos(zx) dx. For z = u − iv
+Its last step, letting the steps shrink, is not in Lean yet. Let W be continuous on [0, 1], concave, falling from 1 to 0, and G(z) = ∫₀¹ W(x) cos(zx) dx. For z = u − iv
 with v > 0:
 
 > |G(z)| ≥ v·(1 − e^(−v)) / (2|z|²)
@@ -72,7 +73,7 @@ with v > 0:
 G is even, so the same holds above the line, and G has only real zeros. The bound is the same for every such curve.
 
 1. For |w| = R > 1, (w − 1)P = Σ d k·(wᴺ − wᵏ), so |w − 1|·|P| ≥ Σ d k·(Rᴺ − Rᵏ) ≥ (R − 1)·h 0.
-2. With the steps above, |total| ≥ (R − 1)·R·(1 − R^(−N))·h 0 / |w − 1|².
+2. With the steps above, |total| ≥ (R − 1)·R·(1 − R^(−N))·h 0 / |w − 1|². Steps 1 and 2 are in Lean (the margin row).
 3. Take h j = W(j/N) and w = e^(iz/N). Divided by N, the total goes to 2·G(z). Divided by N, the right side goes to
    v(1 − e^(−v))/|z|², because N(R − 1) → v, R^(−N) = e^(−v) and N|w − 1| → |z|.
 
