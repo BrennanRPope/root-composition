@@ -725,7 +725,7 @@ theorem exists_stopEvery_add_eq_true {stretch : Nat} (some : 0 < stretch) {stops
   have part := Nat.mod_lt time some
   by_cases now : time % stretch = 0
   · exact ⟨0, Nat.zero_le _, within, by unfold stopEvery; rw [Nat.add_zero, now]; rfl⟩
-  · have fewer : time / stretch < stops := Nat.lt_of_mul_lt_mul_left (a := stretch) (by constructive_linarith_cases)
+  · have fewer : time / stretch < stops := Nat.lt_of_not_le fun no_fewer => now (by have := Nat.mul_le_mul_left stretch no_fewer; constructive_linarith_cases)
     have next : time + (stretch - time % stretch) = stretch * (time / stretch + 1) := by rw [Nat.mul_succ]; constructive_linarith_cases
     exact ⟨stretch - time % stretch, Nat.sub_le _ _, by rw [next]; exact Nat.mul_le_mul_left _ fewer, by unfold stopEvery; rw [next, Nat.mul_mod_right]; rfl⟩
 
