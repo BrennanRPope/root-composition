@@ -243,6 +243,7 @@ content
 context
 contraction
 contrary
+convex
 convolution
 coordinate
 coordinates
