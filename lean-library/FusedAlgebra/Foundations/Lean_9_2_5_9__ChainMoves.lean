@@ -235,7 +235,7 @@ variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
 /-- **yield end equal start composed with aggregate of steps** (working name: collapse).
     Plain words: if each step takes you from one place to the next, then all the steps together take you from the first
     place to the last, and the places in between drop out.
-    Formal: let op be any operation that groups and has e as its unit on the right. If op (g i) (d i) = g (i + 1) for
+    Formal: let op be any operation that groups and has e as its unit. If op (g i) (d i) = g (i + 1) for
     every i < m, then op (g 0) (the aggregate of d 0, …, d (m − 1)) = g m. Order is not asked for: each step is composed
     on the right of the place it leaves, and the steps stay in the order they were taken.
     No undo is needed: the steps are given, not worked out by taking places apart.
@@ -255,15 +255,17 @@ variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
     Mathlib: `Finset.sum_range_sub`, `Finset.prod_range_div`.
     Was: yield end equal start composed with chain of steps (renamed on review, Dec 24, 2026: the fact is about the
     aggregate, not the links); stated for a chain on dial k until Dec 27, 2026, with the start written on the right. -/
-theorem yield_end_equal_start_composed_with_aggregate_of_steps [Std.LawfulRightIdentity op e] (d g : Nat → A) :
+theorem yield_end_equal_start_composed_with_aggregate_of_steps [Std.LawfulIdentity op e] (d g : Nat → A) :
     ∀ m, (∀ i, i < m → op (g i) (d i) = g (i + 1)) → op (g 0) (Chain.mk op e ((List.range m).map d)).aggregate = g m
   | 0, _ => Std.LawfulRightIdentity.right_id (g 0)
   | m + 1, h => by
-    rw [List.range_succ_eq_map, List.map_cons, List.map_map]
-    show op (g 0) (op (d 0) (Chain.mk op e ((List.range m).map fun i => d (i + 1))).aggregate) = g (m + 1)
-    rw [← Std.Associative.assoc (op := op), h 0 (Nat.succ_pos m)]
-    exact yield_end_equal_start_composed_with_aggregate_of_steps (fun i => d (i + 1)) (fun i => g (i + 1)) m
-      fun i hi => h (i + 1) (Nat.succ_lt_succ hi)
+    have cut : (Chain.mk op e ((List.range (m + 1)).map d)).aggregate
+        = op (Chain.mk op e ((List.range m).map d)).aggregate (op (d m) e) := by
+      rw [List.range_succ, List.map_append]
+      exact foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _
+    rw [cut, Std.LawfulRightIdentity.right_id (op := op) (o := e), ← Std.Associative.assoc (op := op),
+      yield_end_equal_start_composed_with_aggregate_of_steps d g m fun i hi => h i (Nat.lt_succ_of_lt hi)]
+    exact h m (Nat.lt_succ_self m)
 
 /-- **A running fold is an aggregate**: a value that starts at the unit and composes one more link at the end is the
     aggregate of the links so far. Collapse with the running value as the places and the links as the steps.

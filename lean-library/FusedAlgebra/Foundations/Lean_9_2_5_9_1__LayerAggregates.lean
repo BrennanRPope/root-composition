@@ -161,10 +161,10 @@ theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a :
 
 /-- The operation on layer aggregates groups, in the form that the moves for any operation ask for. It sees order, so it has
     no instance for commuting. -/
-instance (k : R) : Std.Associative (compose (R := R) (ι := ι) k) := ⟨compose_assoc k⟩
+instance instAssociativeLayerAggregates (k : R) : Std.Associative (compose (R := R) (ι := ι) k) := ⟨compose_assoc k⟩
 
 /-- Not moving is the unit of the operation on layer aggregates, in the same form. -/
-instance (k : R) : Std.LawfulIdentity (compose (R := R) (ι := ι) k) rest where
+instance instIdentityLayerAggregates (k : R) : Std.LawfulIdentity (compose (R := R) (ι := ι) k) rest where
   left_id := rest_compose k
   right_id := compose_rest k
 

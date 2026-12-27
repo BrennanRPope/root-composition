@@ -299,8 +299,7 @@ reach two or all three chain moves and add an estimate.
   the aggregate.
 - Regroup asks for one operation that groups, ignores order and has a unit, given as core Lean's `Std.Associative`,
   `Std.Commutative` and `Std.LawfulLeftIdentity`. Every dial and every commutative product has all three.
-- Collapse asks for one operation that groups and has a unit on the right (`Std.Associative` and
-  `Std.LawfulRightIdentity`). It does not ask that order can be ignored.
+- Collapse asks for one operation that groups and has a unit (`Std.Associative` and `Std.LawfulIdentity`). It does not ask that order can be ignored.
 - The closed-loop reading asks for everything regroup asks for, and that the first place has an undo, given as a hypothesis.
 - Nothing on this page is checked only numerically.
 
