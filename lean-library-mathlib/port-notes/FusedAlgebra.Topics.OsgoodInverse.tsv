@@ -39,8 +39,8 @@ le_blk	ported	CircleOp.OsgoodInverse.le_blk	any linearly ordered field
 dsum	ported	CircleOp.OsgoodInverse.dsum	Finset sum over Ico 1 (2 ^ n); any field
 dsum_succ	ported	CircleOp.OsgoodInverse.dsum_succ	
 csum	ported	CircleOp.OsgoodInverse.csum	Finset sum over range n; the old recursion is csum_succ
-dsum_le_csum	ported	CircleOp.OsgoodInverse.dsum_le_csum	any linearly ordered field; the same fact is Finset.le_sum_condensed' in mathlib
-csum_le_dsum	ported	CircleOp.OsgoodInverse.csum_le_dsum	any linearly ordered field; compare Finset.sum_condensed_le
+dsum_le_csum	ported	CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum	any linearly ordered field; the same fact is Finset.le_sum_condensed' in mathlib
+csum_le_dsum	ported	CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum	any linearly ordered field; compare Finset.sum_condensed_le
 condensation	ported	CircleOp.OsgoodInverse.condensation	any linearly ordered field; summability form in mathlib is summable_condensed_iff_of_nonneg
 lt_pow2	mathlib	Nat.lt_two_pow_self	
 fsum_le_dsum	ported	CircleOp.OsgoodInverse.sum_Ico_le_dsum	renamed; fsum a 1 N is ∑ k ∈ Ico 1 (N + 1), a k
@@ -58,7 +58,7 @@ csum_harm	ported	CircleOp.OsgoodInverse.csum_harm
 harmonic_grows	ported	CircleOp.OsgoodInverse.harmonic_grows	
 isq	ported	CircleOp.OsgoodInverse.isq	
 isq_anti	ported	CircleOp.OsgoodInverse.isq_anti	
-csum_isq	ported	CircleOp.OsgoodInverse.csum_isq	
+csum_isq	ported	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_geometric_sum	
 inverse_squares_bounded	ported	CircleOp.OsgoodInverse.inverse_squares_bounded	
 rot1	ported	CircleOp.OsgoodInverse.rot1	generalised from ℤ to any commutative ring
 rot2	ported	CircleOp.OsgoodInverse.rot2	any commutative ring

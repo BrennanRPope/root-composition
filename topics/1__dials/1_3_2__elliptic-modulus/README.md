@@ -13,7 +13,7 @@ heights, the hypernatural logarithm), [`height-flow/`](../1_7_1__height-flow/) (
 
 **Checks:** `checks.py` → `checks_output.txt`, **30 of 30 pass** (sympy exact; mpmath 40 digits; about 30 s); section 7 adds `pendulum/pendulum_checks.py`, **12 of 12 pass**; section 8 adds `pendulum/lee-yang-ideas/ly_checks.py`, **11 of 11 pass**.
 **Polish:** `polish.py` → `polish_output.txt` (the fingerprint read off a 200,000-step orbit; wall distances by quadrature;
-a half height at 50 digits). **Lean:** `lean/Lean_1_3_2__EllipticModulus.lean`, **11 theorems, compiled** in the shared library as
+a half height at 50 digits). **Lean:** [Lean_1_3_2__EllipticModulus.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticModulus.lean), compiled in the library as
 `FusedAlgebra.Topics.Lean_1_3_2__EllipticModulus`, no `sorry`. **Pictures:** `figures.py` → `figures/`. Heights: `heights.py`; series: `series.py`, `numseries.py`.
 Colour key: **blue = round side, orange = relativity side, green = ours, grey = known background.**
 
@@ -215,7 +215,7 @@ positions. (c) The same τ as a KdV wave, u = 2∂²ₓ log τ: cnoidal for q = 
 
 This section works out the pendulum picture. Checks: `pendulum/pendulum_checks.py` →
 `pendulum/pendulum_checks_output.txt`, **12 of 12 pass** (mpmath 30 digits; the pendulum itself integrated with scipy at
-10⁻¹²). Lean: `pendulum/lean/Lean_1_3_2__EllipticPendulum.lean`, **7 theorems, compiled** in the shared library as `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum`, standard axioms only. Pictures:
+10⁻¹²). Lean: [Lean_1_3_2__EllipticPendulum.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticPendulum.lean), compiled in the library as `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum`, standard axioms only. Pictures:
 `pendulum/figures_pendulum.py` → Figs 6–8. Time is in units where ω = 1.
 
 ![Fig 6](figures/fig6-phase-plane.png)
@@ -281,7 +281,7 @@ Dashed green: the halfway lines, where the reading has size exactly 1.
 This section checks the three Lee–Yang ideas at the end of the
 pendulum report. Checks: `pendulum/lee-yang-ideas/ly_checks.py` → `ly_checks_output.txt`, **11 of 11 pass** (about 9 s).
 It reads the Lee–Yang page's `dialgas.py` and `fisher_zeros.pkl` and changes nothing there. Lean:
-`pendulum/lee-yang-ideas/lean/Lean_1_3_2__PendulumLeeYang.lean`, **5 theorems, compiled** (core Lean, no import). Pictures:
+[Lean_1_3_2__PendulumLeeYang.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__PendulumLeeYang.lean), compiled (core Lean, no import). Pictures:
 `ly_figures.py` → Figs 9–10. Background: [`lee-yang/`](../../5__fields/5_2_3__lee-yang/) (the dial gas Z = Σ z^|S| k^e(S), ζ = kz).
 
 ![Fig 9](figures/fig9-ring-zeros-as-a-pendulum.png)
@@ -348,13 +348,13 @@ at k_c = 3 + 2√2, and the pendulum's time to the top K blows up there.
 
 ## Lean
 
-`lean/Lean_1_3_2__EllipticModulus.lean`, 11 identities over Int with denominators cleared, compiled in the shared library as
+[Lean_1_3_2__EllipticModulus.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticModulus.lean), identities over Int with denominators cleared, compiled in the shared library as
 `FusedAlgebra.Topics.Lean_1_3_2__EllipticModulus` (the old name `MultAdd.multAdd` updated to `CircleOp.circ`): `wick_flips_kappa`, `slope_log_quartic`, `conic_is_square`, `fingerprint_general`,
 `slope_numerator`, `slope_numerator_wick`, `height_scales_fingerprint`, `normal_form_inverse`, `slope_monotone_sos`,
-`pendulum_kappa`, `theta_fold_three`. Section 7: `pendulum/lean/Lean_1_3_2__EllipticPendulum.lean`, 7 identities over Int (core Lean,
+`pendulum_kappa`, `theta_fold_three`. Section 7: [Lean_1_3_2__EllipticPendulum.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticPendulum.lean), 7 identities over Int (core Lean,
 no import): `kappa_is_energy`, `halfway_condition`, `halfway_root`, `cap_partner`, `cap_is_root`, `quartic_palindromic`,
 `complementary_time`; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum` (namespace
-`CircleOp.EllipticPendulum`), no proof changed. Section 8: `pendulum/lee-yang-ideas/lean/Lean_1_3_2__PendulumLeeYang.lean`, 5 identities
+`CircleOp.EllipticPendulum`), no proof changed. Section 8: [Lean_1_3_2__PendulumLeeYang.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__PendulumLeeYang.lean), 5 identities
 over Int (core Lean, no import): `lattice_gas_edge`, `onsager_separatrix`, `ring_edge_amplitude`, `ring_zero_pendulum`,
 `density_identity`. Compiled in the shared library on Nov 27 as `FusedAlgebra.Topics.Lean_1_3_2__PendulumLeeYang` (namespace
 `CircleOp.PendulumLeeYang`), no proof changed.
@@ -363,8 +363,8 @@ over Int (core Lean, no import): `lattice_gas_edge`, `onsager_separatrix`, `ring
 
 `checks.py`, `checks_output.txt`, `checks.json`; `polish.py`, `polish_output.txt`; `series.py` (exact series),
 `numseries.py` (high-precision series, Julia field, flows), `heights.py` (fractional heights on the real line),
-`julia_growth.py`, `julia_growth.json`; `figures.py`, `figures/`; `lean/Lean_1_3_2__EllipticModulus.lean`.
+`julia_growth.py`, `julia_growth.json`; `figures.py`, `figures/`; [Lean_1_3_2__EllipticModulus.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticModulus.lean).
 Section 7: `pendulum/pendulum_checks.py`, `pendulum/pendulum_checks_output.txt`, `pendulum/pendulum_checks.json`,
-`pendulum/figures_pendulum.py` (Figs 6–8), `pendulum/lean/Lean_1_3_2__EllipticPendulum.lean`.
+`pendulum/figures_pendulum.py` (Figs 6–8), [Lean_1_3_2__EllipticPendulum.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticPendulum.lean).
 Section 8: `pendulum/lee-yang-ideas/ly_checks.py`, `ly_checks_output.txt`, `ly_checks.json`, `ly_figures.py` (Figs 9–10),
-`lean/PendulumLeeYang.lean`.
+`lean-library/FusedAlgebra/Topics/Lean_1_3_2__PendulumLeeYang.lean`.

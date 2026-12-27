@@ -3678,20 +3678,19 @@ FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.way_back_of_strict
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.blk_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.block_start	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.condensation	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_geometric_sum	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.const_block	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_eq_aggregate	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_harm	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_isq	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_le_dsum	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_le_csum	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_succ	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_distinct	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_step	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_zero	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_append	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_eq_aggregate	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_eq_rsum	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_le_dsum	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_mono	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_nonneg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harm_anti	propext
@@ -3710,6 +3709,7 @@ FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_nonneg	p
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pos	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pow2	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_le_pow2	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.partial_sum_at_most_dyadic_sum	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_pos	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_succ	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rad_out	propext
@@ -4113,11 +4113,11 @@ FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_border	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_complex	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_conj	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_dual	propext
-FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_mul	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_multadd	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_multadd_lift	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_multadd_tilted	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_nonneg_turning	propext
+FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_of_product_equal_product_of_norms	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_split	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.norm_walls	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.split_point	propext
@@ -4533,8 +4533,8 @@ FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.odds_absorb_k_lift	
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.powOne_eq_aggregate	propext
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_eq_aggregate	propext
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_is_circ_power	propext, Quot.sound
-FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_pow	propext, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.ratio_unit_free	propext
+FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.slope_of_quantum_integer_equal_power	propext, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.swap_constant_unit_free	propext
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.trace_dial_moves_with_units	propext
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M2_zero_iff	propext, Quot.sound
@@ -6744,8 +6744,8 @@ FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.step_is_law	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.step_num	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.step_trace	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	Patterns.wall_absorbs	propext
-FusedAlgebra.Topics.Lean_9_2_4__Patterns	SimpleLaws.ladder_fib	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	SimpleLaws.ladder_hyperbola	propext
+FusedAlgebra.Topics.Lean_9_2_4__Patterns	SimpleLaws.ladder_values_equal_consecutive_terms_of_additive_sequence	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	SimpleLaws.ladder_walls	propext
 FusedAlgebra.Topics.Lean_9_2_4__Patterns	SimpleLaws.nonempty_subsets	propext
 FusedAlgebra.Topics.Lean_9_3_3__FreshLook	FreshLook.conic_norm_mul	propext

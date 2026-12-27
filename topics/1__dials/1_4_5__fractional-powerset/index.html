@@ -191,16 +191,16 @@ a{color:var(--blue)}
 
 <section class="band" id="files"><div class="wrap">
 <h2>Proofs and checks</h2>
-<p><b>Lean, core only, no sorry</b> in <code>lean/Lean_1_4_5__FractionalPowerset.lean</code>. Its facts have since joined the library, whose build compiles them; there <code>no_dyadic_dial</code> is <code>no_dyadic_dial_nat</code> (<a href="../../../lean-library/THEOREMS.md">the library's theorem list</a>).</p>
+<p><b>Lean, core only, no sorry</b>: the theorems are in <code>lean-library/FusedAlgebra/Topics/Lean_1_4_5__FractionalPowerset.lean</code>.</p>
 <ul>
 <li><code>no_monotone_half_pow2</code>: the finite wall.</li>
 <li><code>half_shift_even</code>, <code>no_half_shift_odd</code>: a monotone square root of "jump d" needs d even.</li>
-<li><code>dial_inflationary</code>, <code>no_dyadic_dial</code>, <code>no_descending</code>, <code>no_descending_wf</code>: the dial argument on a well-ordered scale.</li>
+<li><code>dial_inflationary</code>, <code>Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat</code>, <code>no_descending</code>, <code>no_descending_wf</code>: the dial argument on a well-ordered scale.</li>
 <li><code>flat_mul_flat_add</code>, <code>flat_add_flat_succ</code>, <code>flat_circ_iff_flat_mul</code>: the rung chain, from rules that hold without choice.</li>
 </ul>
 <p><b>Python: 18 of 18 checks pass</b>, including the half iterate of e<sup>x</sup> − 1 to order 9, the hand-built half step from n = 2 up, the even-jump search, the 2·3ⁿ count two ways, and the 2<sup>2n²</sup> growth for pairs.</p>
 <p><b>Not proved:</b> the ZFC and ZF results are cited, not reproved. The Mostowski computation is argued and checked as combinatorics, not formalised. Tarski's theorem itself is cited.</p>
-<p>Files in this page's folder: README.md, checks.py, checks_output.txt, lean/Lean_1_4_5__FractionalPowerset.lean, this page.</p>
+<p>Files in this page's folder: README.md, checks.py, checks_output.txt, this page. The Lean file is in the library: lean-library/FusedAlgebra/Topics/Lean_1_4_5__FractionalPowerset.lean.</p>
 <h3>Sources</h3>
 <p class="mute"><a href="https://arxiv.org/abs/math/0005179">Merimovich, A power function with a fixed finite gap everywhere</a>. <a href="https://arxiv.org/abs/1212.4396v4">Karagila, Embedding orders into the cardinals with DCκ</a>. <a href="https://arxiv.org/abs/math/9308220">Halbeisen and Shelah, Consequences of arithmetic for set theory</a>. <a href="https://arxiv.org/pdf/math/0010268">Halbeisen and Shelah, Relations between some cardinals in the absence of the axiom of choice</a>. <a href="https://oeis.org/A052104">OEIS A052104, half iterate of eˣ − 1</a>. <a href="https://www.arxiv.org/pdf/1810.06531">Simon, On ω-categorical structures with few finite substructures</a>. <a href="https://arxiv.org/pdf/math/0212405">Gitik, The power set function</a>.</p>
 </div></section>

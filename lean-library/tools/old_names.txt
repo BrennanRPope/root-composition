@@ -73,7 +73,7 @@ BooleanLattice.plane_chain3_num name
 BooleanLattice.plane_lift name
 BooleanLattice.tangent3 name
 BooleanLattice.velocity3 name
-BooleanLattice.way_back_of_strict_zeta name+variables
+BooleanLattice.way_back_of_strict_zeta variables
 CategoryTheory.Iso name
 CategoryTheory.TheseK name
 CategoryTheory.allThese_complete name+variables
@@ -241,7 +241,6 @@ CircleOp.CancelEquiv name
 CircleOp.CancelEquiv.append_right variables
 CircleOp.CancelEquiv.cons variables
 CircleOp.ChaosComposition.affine_centre_transfer name+variables
-CircleOp.ChaosComposition.affine_orders name
 CircleOp.ChaosComposition.dial_iter_units name
 CircleOp.ChaosComposition.doubling_shift variables
 CircleOp.ChaosComposition.iter_msq_ne_wall name+variables
@@ -252,9 +251,7 @@ CircleOp.ChaosComposition.logistic4 name
 CircleOp.ChaosComposition.logistic_iter_fold name+variables
 CircleOp.ChaosComposition.mod_two_pow_succ_half name
 CircleOp.ChaosComposition.msq_ne_wall name+variables
-CircleOp.ChaosComposition.order_invisible name
-CircleOp.ChaosComposition.order_is_a_shift name
-CircleOp.ChaosComposition.order_periodic name+variables
+CircleOp.ChaosComposition.order_periodic variables
 CircleOp.ChaosComposition.periodic_semiconj name+variables
 CircleOp.ChaosComposition.quadratic_lift name
 CircleOp.ChaosComposition.runB name
@@ -345,7 +342,6 @@ CircleOp.DialSurvey.kRise_bose name
 CircleOp.DialSurvey.kRise_fermi name
 CircleOp.DialSurvey.kRise_parafermi name+variables
 CircleOp.DialSurvey.kRise_poisson name
-CircleOp.DialSurvey.necklace_whole name
 CircleOp.DialSurvey.odds_complement name+variables
 CircleOp.DialSurvey.odds_union name+variables
 CircleOp.DialSurvey.units_change_weight name
@@ -611,9 +607,7 @@ CircleOp.NegativeOdds.rewind_cancels name+variables
 CircleOp.NegativeOdds.rewind_fixed name
 CircleOp.NegativeOdds.rewind_mirror name+variables
 CircleOp.NegativeOdds.rewind_rewind variables
-CircleOp.NegativeOdds.third_involution name
-CircleOp.NegativeOdds.third_swaps name
-CircleOp.NegativeOdds.turn_order_three name+variables
+CircleOp.NegativeOdds.turn_order_three variables
 CircleOp.NegativeOdds.wall_absorbs_inter name+variables
 CircleOp.NewTies.and_from_or name
 CircleOp.NewTies.centres_distinct_mod name+variables
@@ -678,20 +672,16 @@ CircleOp.OsgoodInverse.blk name
 CircleOp.OsgoodInverse.blk_le variables
 CircleOp.OsgoodInverse.block_start name
 CircleOp.OsgoodInverse.condensation name+variables
+CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum variables
 CircleOp.OsgoodInverse.const_block name
 CircleOp.OsgoodInverse.csum name
-CircleOp.OsgoodInverse.csum_le_dsum variables
 CircleOp.OsgoodInverse.dsum name
-CircleOp.OsgoodInverse.dsum_le_csum variables
-CircleOp.OsgoodInverse.fan_distinct name+variables
-CircleOp.OsgoodInverse.fan_step name
+CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum variables
+CircleOp.OsgoodInverse.fan_distinct variables
 CircleOp.OsgoodInverse.fsum name
-CircleOp.OsgoodInverse.fsum_le_dsum variables
 CircleOp.OsgoodInverse.fsum_nonneg variables
 CircleOp.OsgoodInverse.harm name+variables
 CircleOp.OsgoodInverse.harm_nonneg variables
-CircleOp.OsgoodInverse.harmonic_grows name
-CircleOp.OsgoodInverse.inverse_squares_bounded name
 CircleOp.OsgoodInverse.isq name+variables
 CircleOp.OsgoodInverse.le_blk variables
 CircleOp.OsgoodInverse.lipschitz_unique name+variables
@@ -703,6 +693,7 @@ CircleOp.OsgoodInverse.nr_mono variables
 CircleOp.OsgoodInverse.nr_pos variables
 CircleOp.OsgoodInverse.nr_pow2 name
 CircleOp.OsgoodInverse.one_le_pow2 name
+CircleOp.OsgoodInverse.partial_sum_at_most_dyadic_sum variables
 CircleOp.OsgoodInverse.pow2_pos name
 CircleOp.OsgoodInverse.pow2_succ name
 CircleOp.OsgoodInverse.rad1 name
@@ -728,7 +719,6 @@ CircleOp.OsgoodInverse.rung1_never_wall name+variables
 CircleOp.OsgoodInverse.steps_quarter name
 CircleOp.OsgoodInverse.time_left_pos name
 CircleOp.PendulumLeeYang.density_identity name+variables
-CircleOp.PendulumLeeYang.lattice_gas_edge name
 CircleOp.PendulumLeeYang.onsager_separatrix name
 CircleOp.PendulumLeeYang.ring_edge_amplitude name+variables
 CircleOp.PendulumLeeYang.ring_zero_pendulum name+variables
@@ -1258,7 +1248,6 @@ Conventions.weight_prob_flip name+variables
 CornerWeights.blend_three_body name
 CornerWeights.cauchy2_cleared name
 CornerWeights.cauchy3_cleared name
-CornerWeights.companion_cube name
 CornerWeights.det3 name
 CornerWeights.det3_I_add_tM name
 CornerWeights.hard_core_is_addition name
@@ -1974,7 +1963,6 @@ FractionalPowerset.no_descending_wf name+variables
 FractionalPowerset.no_half_shift_odd name+variables
 FractionalPowerset.no_monotone_half_pow2 name+variables
 FractionalPowerset.strictMono_add variables
-FractionalRungs.dial_or name
 FractionalRungs.dial_three name
 FractionalRungs.kdv_weight name
 FreshLook.conic_norm_mul name
@@ -2091,7 +2079,6 @@ FusedConstants.H_pow name
 FusedConstants.H_succ name+variables
 FusedConstants.H_two_one name
 FusedConstants.H_zero name+variables
-FusedConstants.all_rungs_two_two name
 FusedConstants.base_two_clears name+variables
 FusedConstants.base_two_tower_climbs name+variables
 FusedConstants.base_two_tower_unbounded name+variables
@@ -5733,7 +5720,7 @@ RepetitionDial.atoms_compose name+variables
 RepetitionDial.bose name
 RepetitionDial.cap_at_m name+variables
 RepetitionDial.cellCoeff name
-RepetitionDial.cells_exclusive name+variables
+RepetitionDial.cells_exclusive variables
 RepetitionDial.excl name
 RepetitionDial.excl_absorb name
 RepetitionDial.excl_over name+variables
@@ -6017,11 +6004,8 @@ SignSymmetric.toDial_ofDial variables
 SignSymmetric.toDial_of_nonneg variables
 SignSymmetric.toDial_signSymmetricComp variables
 SignSymmetric.undoOfToDial variables
-SimpleLaws.angle_addition name
 SimpleLaws.box_corners name
-SimpleLaws.complex_point name
 SimpleLaws.cube_layers name
-SimpleLaws.double_angle name
 SimpleLaws.dual_point name
 SimpleLaws.euclid_II_4 name
 SimpleLaws.euclid_triple name
@@ -6034,7 +6018,7 @@ SimpleLaws.flat_triangle_open name
 SimpleLaws.flat_triangle_shut name
 SimpleLaws.gnomon name
 SimpleLaws.gnomon_lift name
-SimpleLaws.ladder_hyperbola name+variables
+SimpleLaws.ladder_hyperbola variables
 SimpleLaws.ladder_walls name
 SimpleLaws.law_of_cosines_norm name
 SimpleLaws.mre name
@@ -6047,7 +6031,7 @@ SimpleLaws.mul_rule name+variables
 SimpleLaws.multadd_point_re name
 SimpleLaws.multadd_point_u name
 SimpleLaws.nonempty_subsets name
-SimpleLaws.norm_border name+variables
+SimpleLaws.norm_border variables
 SimpleLaws.norm_complex name
 SimpleLaws.norm_conj name+variables
 SimpleLaws.norm_dual name
@@ -6056,19 +6040,13 @@ SimpleLaws.norm_multadd_lift name
 SimpleLaws.norm_multadd_tilted name
 SimpleLaws.norm_nonneg_turning name+variables
 SimpleLaws.norm_split name
-SimpleLaws.norm_walls name
 SimpleLaws.pythagoras_from_areas name+variables
 SimpleLaws.rectangle_corner name
-SimpleLaws.split_point name
 SimpleLaws.square_cube name
-SimpleLaws.tangent_addition name
 SimpleLaws.tilted_re name
 SimpleLaws.tilted_u name
 SimpleLaws.triangle_lengths_real name+variables
-SimpleLaws.triangles_compose name
-SimpleLaws.triangles_compose_norm name
-SimpleLaws.triple_angle name
-SimpleLaws.unit_circle_closed name+variables
+SimpleLaws.unit_circle_closed variables
 SimpleLaws.unit_circle_is_hyperbola name
 SizeDialResidual.A name
 SizeDialResidual.A_eq_aggregate name
@@ -6081,7 +6059,6 @@ SizeDialResidual.S_eq_aggregate name
 SizeDialResidual.alt_doubling name+variables
 SizeDialResidual.alt_eq_sum_sub_evens name
 SizeDialResidual.at_most_m name
-SizeDialResidual.at_most_one name
 SizeDialResidual.distinct_times_doubled name
 SizeDialResidual.ev name
 SizeDialResidual.even_half name
@@ -6425,8 +6402,6 @@ ZoomDial.halving_weight name
 ZoomDial.uneven_depth_three name
 ZoomDial.wall_every_depth name+variables
 ZoomDial.wall_partial name
-ZoomDial.word_series name
-ZoomDial.words_weigh name
 ZoomDial.zoom_is_twist name
 fermat4 name+variables
 fourth_power_ne_mpow_four name+variables

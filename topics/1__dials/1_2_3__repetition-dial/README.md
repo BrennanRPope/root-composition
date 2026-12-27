@@ -33,4 +33,4 @@ Question: the framework isn't complete "until we figure out how repetition can f
 
 ## Files (for the repo push)
 - README.md, checks.py, checks_output.txt (29/29; needs sympy, numpy, mpmath), figures.py, fig1–fig4 PNGs.
-- lean/Lean_1_2_3__RepetitionDial.lean: 22 theorems, core Lean 4.37.0-rc1, no sorry, standard axioms only. Imports Base only. To add to the library: put it at FusedAlgebra/Topics/Lean_1_2_3__RepetitionDial.lean, add `FusedAlgebra.Topics.Lean_1_2_3__RepetitionDial` to build.sh after DialPotential and an import line in FusedAlgebra.lean. Key theorems: atoms_compose, gbinom_cells, cap_at_m, cells_exclusive, unlimited_when_nonpos, bose_pos, two_thirds_negative, fluctuation, inverse_gap, semion_no_constant_k.
+- [Lean_1_2_3__RepetitionDial.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_2_3__RepetitionDial.lean): core Lean 4.37.0-rc1, no sorry, standard axioms only. Imports Base only. Key theorems: atoms_compose, gbinom_cells, cap_at_m, cells_exclusive, unlimited_when_nonpos, bose_pos, two_thirds_negative, fluctuation, inverse_gap, semion_no_constant_k.

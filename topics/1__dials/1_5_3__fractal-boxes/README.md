@@ -25,7 +25,7 @@ Joining yes; iterating no; canonical number yes, canonical shape no; fits the ci
 ## Files
 - checks.py / checks_output.txt: 27 of 27 pass (pure Python: fractions, math, itertools).
 - figures.py, figures/p1..p6 *.svg: the six plates (white ground). build_page.py assembles index.html.
-- lean/Lean_1_5_3__FractalBoxes.lean: 15 theorems, core Lean 4, no imports, no sorry. Compiled in the shared library as Topics/Lean_1_5_3__FractalBoxes.
+- [Lean_1_5_3__FractalBoxes.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_5_3__FractalBoxes.lean): core Lean 4, no imports, no sorry. In the library.
 
 ## Known or new
 Everything here is known math; it closes a route but isn't a new result.

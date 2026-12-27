@@ -129,13 +129,13 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="lean">
 <h2>Lean</h2>
-<p><code>Lean_0_1_6__OsgoodInverse.lean</code>: 53 theorems in core Lean 4, no mathlib, no sorry, written against the shared library (imports Base, Pi and NSContinuum). No Lean toolchain was available when this page was written; the file has since joined the library, whose build compiles it. Nothing was weakened to make it fit.</p>
+<p><code>Lean_0_1_6__OsgoodInverse.lean</code>: core Lean 4, no mathlib, no sorry, written against the shared library (imports Base, Pi and NSContinuum). No Lean toolchain was available when this page was written; the file has since joined the library, whose build compiles it. Nothing was weakened to make it fit.</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th>Part</th><th>Theorems</th><th>Main statements</th></tr></thead>
 <tbody>
 <tr><td>Riccati climb and its wall</td><td class="num">16</td><td><code>ric_step</code>, <code>ric_step_circ</code>, <code>riccati_clock</code>, <code>riccati_hits_wall</code>, <code>mirror_step</code>, <code>rung1_lift</code>, <code>rung1_never_wall</code>, <code>ric_near_one</code></td></tr>
 <tr><td>Non-uniqueness out of 0</td><td class="num">5</td><td><code>fan_step</code>, <code>fan_zero</code>, <code>fan_distinct</code>, <code>lipschitz_unique</code></td></tr>
-<tr><td>The rung shift (condensation)</td><td class="num">28</td><td><code>block_start</code>, <code>dsum_le_csum</code>, <code>csum_le_dsum</code>, <code>condensation</code>, <code>fsum_le_dsum</code>, <code>harmonic_grows</code>, <code>inverse_squares_bounded</code></td></tr>
+<tr><td>The rung shift (condensation)</td><td class="num">28</td><td><code>block_start</code>, <code>dyadic_sum_at_most_condensed_sum</code>, <code>condensed_sum_at_most_first_term_plus_twice_dyadic_sum</code>, <code>condensation</code>, <code>partial_sum_at_most_dyadic_sum</code>, <code>harmonic_grows</code>, <code>inverse_squares_bounded</code></td></tr>
 <tr><td>Direction decides</td><td class="num">4</td><td><code>rot_perp</code>, <code>rad_out</code>, <code>rot_speed</code>, <code>rad_speed</code></td></tr>
 </tbody></table></div>
 <p><b>Left out</b> (needs real analysis): the integrals themselves, blow-up as a limit, the continuous fan Ω⁻¹(t − c), the rung growth of fractional iterates, the harmonic sums being unbounded (only the n/2 lower bound is stated, no Archimedean step), the iterated-log instance 1/(k·log k), and anything about Navier–Stokes solutions.</p>
@@ -143,6 +143,6 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="files">
 <h2>Files</h2>
-<p>All in this page's folder: <code>lean/Lean_0_1_6__OsgoodInverse.lean</code>; <code>checks.py</code> with <code>checks_output.txt</code> (22 of 22 pass); <code>figures.py</code> and <code>figures/</code>.</p>
+<p>In this page's folder: <code>checks.py</code> with <code>checks_output.txt</code> (22 of 22 pass); <code>figures.py</code> and <code>figures/</code>. The Lean file is in the library: <code>lean-library/FusedAlgebra/Topics/Lean_0_1_6__OsgoodInverse.lean</code>.</p>
 </section>
 </body></html>

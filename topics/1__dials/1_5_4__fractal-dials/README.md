@@ -49,7 +49,7 @@ D uneven 9/100 and 49/100; E four at 1/16.
 Multifractal α range on A: p = 0.3 → [0.26, 0.87]; p = 0.1 → [0.08, 1.66].
 Four-corner set vs binary tree distance ratio: 0.50 … 2.05 through depth 4 (bi-Lipschitz).
 
-## Lean (lean/Lean_1_5_4__FractalDials.lean → library Topics/Lean_1_5_4__FractalDials, 14 theorems; whole library builds clean)
+## Lean (in the library)
 
 half_dimension_certificates, mulAdd_shift, mulAdd_identity, two_pow_mod7, uneven_not_lattice,
 weights_odds, pieces_join_closed, four_corner_is_tree, dyadic_glue, same_dimension_gasket_dust,
@@ -60,10 +60,7 @@ gasket_vertices, gasket_touches, powerset_branch, powerset_not_selfsimilar.
 - `fractals.py` — the sets and measuring tools; `checks.py` → `checks_output.txt`, `results.json`
 - `figures.py` → `figures/p1…p7*.svg` (and `png/` renders)
 - `build_page.py` → `index.html` (self-contained page, plates inline)
-- `lean/Lean_1_5_4__FractalDials.lean` (same file as lean-library/FusedAlgebra/Topics/Lean_1_5_4__FractalDials.lean;
-  library edits: build.sh, FusedAlgebra.lean, README.md, theorems.tsv)
-
-Not pushed to the repo.
+- [Lean_1_5_4__FractalDials.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_5_4__FractalDials.lean): the theorems, in the library
 
 ## Sources
 

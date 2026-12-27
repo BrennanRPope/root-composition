@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 25, 2026. 54 of 54 checks pass (`checks.py`). Parts marked **DRAFT** are not finished. Pushed Nov 25. The Lean file (`lean/Lean_1_4_3__CornerWeights.lean`, 12 theorems) compiles and is in the shared library as `FusedAlgebra.Topics.Lean_1_4_3__CornerWeights`.*
+*Nov 25, 2026. 54 of 54 checks pass (`checks.py`). Parts marked **DRAFT** are not finished. Pushed Nov 25. The Lean file ([Lean_1_4_3__CornerWeights.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_3__CornerWeights.lean)) compiles and is in the shared library as `FusedAlgebra.Topics.Lean_1_4_3__CornerWeights`.*
 
 ## Verdict
 
@@ -180,9 +180,9 @@ I have not done a full literature search on the last three rows. They could alre
 
 ## 8. Lean status
 
-`lean/Lean_1_4_3__CornerWeights.lean` has 12 theorems in the style of `boolean-lattice/lean/BooleanLattice.lean` (core Lean 4.37 + `grind`): the 3×3 corner sum, the cleared Cauchy 2×2 and 3×3 determinants, the KP cross-ratio, the KdV velocity law, the blend's 3-body term, the two Lucas determinant identities, the resolvent map, the companion cube, size × pair not iterated, and hard core = addition.
+[Lean_1_4_3__CornerWeights.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_3__CornerWeights.lean) is in the style of `Lean_0_1_2__BooleanLattice.lean` (core Lean 4.37 + `grind`): the 3×3 corner sum, the cleared Cauchy 2×2 and 3×3 determinants, the KP cross-ratio, the KdV velocity law, the blend's 3-body term, the two Lucas determinant identities, the resolvent map, the companion cube, size × pair not iterated, and hard core = addition.
 
-- **Compiled Nov 25** with core Lean 4.37.0-rc1: all 12 theorems check, no `sorry`, standard axioms only.
+- **Compiled Nov 25** with core Lean 4.37.0-rc1: every theorem checks, no `sorry`, standard axioms only.
 - Every identity is confirmed by `lean/identities_sympy_check.py` (16 of 16 hold).
 - It is in the shared library as `FusedAlgebra.Topics.Lean_1_4_3__CornerWeights`, which CI builds on every push.
 
@@ -190,7 +190,7 @@ I have not done a full literature search on the last three rows. They could alre
 
 - `checks.py` → `checks_output.txt`, `results.json` (54 checks; needs numpy and sympy)
 - `figures.py` → `fig1`–`fig9` (reads `results.json`; needs matplotlib)
-- `lean/Lean_1_4_3__CornerWeights.lean`, `lean/identities_sympy_check.py`
+- [Lean_1_4_3__CornerWeights.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_3__CornerWeights.lean), `lean/identities_sympy_check.py`
 
 ## Sources (cited from memory; not reopened for this page)
 

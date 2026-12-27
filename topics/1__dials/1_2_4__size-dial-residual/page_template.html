@@ -68,7 +68,7 @@ small{color:var(--sub)}
 <h2>Is size weighting a new dial? It is the twist, one per element</h2>
 <div class="two">
 <div>
-<p>Weighing an element by w and then applying the circle operation is the twisted circle operation with k = w (Base's <code>circK_scale</code>, restated as <code>weight_is_twist</code>). So counting by size gives every element its own twist kₙ = qⁿ. It is not a new kind of parameter; it is the twist, spread across the elements.</p>
+<p>Weighing an element by w and then applying the circle operation is the twisted circle operation with k = w (Base's <code>circK_scale</code>, restated as <code>ZoomDial.zoom_is_twist</code>). So counting by size gives every element its own twist kₙ = qⁿ. It is not a new kind of parameter; it is the twist, spread across the elements.</p>
 <p>For small dials the spread acts like one twist exactly: k = 2<sup>−β</sup>. The circle operation (k = 1) is the sharp count, β = 0; plain addition (k = 0) is β = ∞. Over the whole range of dials a single twist comes within 0.06 percentage points of the β = 1 curve (k = 0.441), but never exactly. That makes β a geometric reading of k: the twist is the dimension of the size measure.</p>
 </div>
 <div>
@@ -121,7 +121,7 @@ small{color:var(--sub)}
 <h2>Files</h2>
 <ul>
 <li><code>checks.py</code> and <code>checks_output.txt</code>: every number on this page (mpmath; sieves to 10⁶; Euler's identity to n = 400; ideal counts in Z[i] and Z[√−5] to norm 200,000).</li>
-<li><code>lean/Lean_1_2_4__SizeDialResidual.lean</code>: 18 theorems in core Lean 4.37, no sorry: weight = twist, the merge gap, sharp weights commute, the twisted half, subsets × doubled = multisets, the finite η–ζ doubling law, at most m copies, sign dials and the class-group half. Library builds with 2,819 theorems in 112 modules.</li>
+<li><code>lean-library/FusedAlgebra/Topics/Lean_1_2_4__SizeDialResidual.lean</code>: core Lean 4.37, no sorry: weight = twist, the merge gap, sharp weights commute, the twisted half, subsets × doubled = multisets, the finite η–ζ doubling law, at most m copies, sign dials and the class-group half.</li>
 <li><code>figures.py</code> and the three SVG figures; <code>README.md</code>.</li>
 </ul>
 <p><small>The polylogarithm limits and the growth laws (Meinardus, Selberg–Delange, Hecke for ideal counts) are cited and checked numerically, not proved in Lean.</small></p>
