@@ -371,12 +371,8 @@ theorem sym_e2_sumsq (a b c e f : R) :
     (-2) * S.e2 = S.fsq := by
   simp only [M3.e2, M3.fsq]; constructive_ring
 
-/-- A square is never negative (core Lean has no ready-made lemma for it). -/
-theorem sq_nonneg_int (a : Int) : 0 ≤ a * a := by
-  rcases Int.le_total 0 a with h | h
-  · exact Int.mul_nonneg h h
-  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h)
-    rwa [Int.neg_mul_neg] at this
+-- `sq_nonneg_int` (0 ≤ a·a for whole numbers): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one
+-- proof per fact, Dec 27, 2026).
 
 /-- So on the integers (and likewise any ordered ring) Q ≤ 0 for a pure strain:
     the strain's second layer only ever dissipates. -/
@@ -384,9 +380,9 @@ theorem sym_e2_nonpos (a b c e f : Int) :
     (⟨a, b, c, b, e, f, c, f, -a - e⟩ : M3 Int).e2 ≤ 0 := by
   have h := sym_e2_sumsq a b c e f
   simp only [M3.fsq] at h
-  have h1 := sq_nonneg_int a; have h2 := sq_nonneg_int b
-  have h3 := sq_nonneg_int c; have h4 := sq_nonneg_int e
-  have h5 := sq_nonneg_int f; have h6 := sq_nonneg_int (-a - e)
+  have h1 := OrderedFieldFacts.mul_self_nonneg a; have h2 := OrderedFieldFacts.mul_self_nonneg b
+  have h3 := OrderedFieldFacts.mul_self_nonneg c; have h4 := OrderedFieldFacts.mul_self_nonneg e
+  have h5 := OrderedFieldFacts.mul_self_nonneg f; have h6 := OrderedFieldFacts.mul_self_nonneg (-a - e)
   generalize (⟨a, b, c, b, e, f, c, f, -a - e⟩ : M3 Int).e2 = q at h ⊢
   generalize a * a = p1 at h h1; generalize b * b = p2 at h h2
   generalize c * c = p3 at h h3; generalize e * e = p4 at h h4

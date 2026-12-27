@@ -1696,10 +1696,8 @@ Fermat3.Eis.npow name
 Fermat3.Eis.nsmul_im name
 Fermat3.Eis.nsmul_re name
 Fermat3.Eis.omega_cube name
-Fermat3.Eis.pow_succ' name
 Fermat3.Eis.pow_zero' name
 Fermat3.Eis.small_of_sq_le_one name+variables
-Fermat3.Eis.sq_pos' name+variables
 Fermat3.Eis.units_list name+variables
 Fermat3.Eis.zsmul_im name
 Fermat3.Eis.zsmul_re name

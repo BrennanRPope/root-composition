@@ -1742,8 +1742,8 @@ theorem keptQ_floor_iff (c : Int) : (∀ a b, 0 ≤ keptQ c a b) ↔ (-2 ≤ c �
     simp only [keptQ] at h1 h2
     constructor <;> constructive_linarith
   · rintro ⟨lo, hi⟩ a b
-    have s1 := CircleOp.JetFields.sq_nonneg_int (a + b)
-    have s2 := CircleOp.JetFields.sq_nonneg_int (a - b)
+    have s1 := OrderedFieldFacts.mul_self_nonneg (a + b)
+    have s2 := OrderedFieldFacts.mul_self_nonneg (a - b)
     have p1 := Int.mul_nonneg (show 0 ≤ 2 - c by constructive_linarith) s1
     have p2 := Int.mul_nonneg (show 0 ≤ 2 + c by constructive_linarith) s2
     have e : 4 * keptQ c a b = (2 - c) * ((a + b) * (a + b)) + (2 + c) * ((a - b) * (a - b)) := by
@@ -1774,7 +1774,7 @@ theorem floor_whole_strength (n : Int) (h : ∀ a b, 0 ≤ keptQ (2 - 4 * n) a b
 /-- Equal gaps m, m with m ≥ 1 sit at or below −m when c ≥ 3. -/
 theorem keptQ_diag_le (c m : Int) (hc : 3 ≤ c) (hm : 1 ≤ m) : keptQ c m m ≤ -m := by
   have p := Int.mul_nonneg (show 0 ≤ c - 3 by constructive_linarith)
-    (CircleOp.JetFields.sq_nonneg_int m)
+    (OrderedFieldFacts.mul_self_nonneg m)
   have q := Int.mul_nonneg (show 0 ≤ m by constructive_linarith) (show 0 ≤ m - 1 by constructive_linarith)
   rw [show (c - 3) * (m * m) = c * m * m - 3 * (m * m) by constructive_ring] at p
   rw [show m * (m - 1) = m * m - m by constructive_ring] at q
@@ -1785,10 +1785,10 @@ theorem keptQ_diag_le (c m : Int) (hc : 3 ≤ c) (hm : 1 ≤ m) : keptQ c m m �
 pair of gaps whose kept quantity is below it: there is no cheapest state. Formally: for |c| ≥ 3 and every F there
 are a, b with keptQ c a b < F (a = F² + 1, b = ±a). -/
 theorem keptQ_no_floor (c : Int) (hc : 3 ≤ c ∨ c ≤ -3) (F : Int) : ∃ a b, keptQ c a b < F := by
-  have s := CircleOp.JetFields.sq_nonneg_int (2 * F + 1)
+  have s := OrderedFieldFacts.mul_self_nonneg (2 * F + 1)
   rw [show (2 * F + 1) * (2 * F + 1) = 4 * (F * F) + 4 * F + 1 by constructive_ring] at s
   have m1 : 1 ≤ F * F + 1 := by
-    have := CircleOp.JetFields.sq_nonneg_int F; constructive_linarith
+    have := OrderedFieldFacts.mul_self_nonneg F; constructive_linarith
   rcases hc with hc | hc
   · have k := keptQ_diag_le c (F * F + 1) hc m1
     exact ⟨F * F + 1, F * F + 1, by constructive_linarith⟩
@@ -2084,8 +2084,8 @@ theorem scaledKept_floor_iff (D C : Int) : (∀ a b, 0 ≤ scaledKept D C a b) �
     rw [show D * (1 * 1 + -1 * -1) - C * 1 * -1 = 2 * D + C by constructive_ring] at h2
     constructor <;> constructive_linarith
   · rintro ⟨lo, hi⟩ a b
-    have s1 := CircleOp.JetFields.sq_nonneg_int (a + b)
-    have s2 := CircleOp.JetFields.sq_nonneg_int (a - b)
+    have s1 := OrderedFieldFacts.mul_self_nonneg (a + b)
+    have s2 := OrderedFieldFacts.mul_self_nonneg (a - b)
     have p1 := Int.mul_nonneg (show 0 ≤ 2 * D - C by constructive_linarith) s1
     have p2 := Int.mul_nonneg (show 0 ≤ 2 * D + C by constructive_linarith) s2
     have e : 4 * scaledKept D C a b = (2 * D - C) * ((a + b) * (a + b)) + (2 * D + C) * ((a - b) * (a - b)) := by
@@ -2297,9 +2297,9 @@ theorem whole_turn_least_angle (a b c d : Int) (h : a * a + b * b + c * c + d * 
       (show (0 : Int) ≤ a - 2 by clear h hmove ha; constructive_linarith)
     rw [show (a - 2) * 4 = 4 * a - 8 by constructive_ring,
       show (a - 2) * (a + 2) = a * a - 4 by constructive_ring] at p
-    have zb := CircleOp.JetFields.sq_nonneg_int b
-    have zc := CircleOp.JetFields.sq_nonneg_int c
-    have zd := CircleOp.JetFields.sq_nonneg_int d
+    have zb := OrderedFieldFacts.mul_self_nonneg b
+    have zc := OrderedFieldFacts.mul_self_nonneg c
+    have zd := OrderedFieldFacts.mul_self_nonneg d
     have sq0 : ∀ x : Int, x * x ≤ 0 → x = 0 := fun x hx =>
       match Int.decEq x 0 with
       | isTrue hx0 => hx0
@@ -2740,17 +2740,17 @@ theorem whole_three_part_turn (a b c : Int) (h : a * a + b * b + c * c = 1) :
   | isTrue ha, isTrue hb, _ => Or.inr (Or.inr ⟨ha, hb⟩)
   | isFalse ha, isFalse hb, _ => by
     have p := one_le_sq_of_ne a ha; have q := one_le_sq_of_ne b hb
-    have r := CircleOp.JetFields.sq_nonneg_int c
+    have r := OrderedFieldFacts.mul_self_nonneg c
     generalize a * a = A at h p; generalize b * b = B at h q; generalize c * c = C at h r
     exact absurd h (by intro e; constructive_linarith)
   | isFalse ha, _, isFalse hc => by
     have p := one_le_sq_of_ne a ha; have q := one_le_sq_of_ne c hc
-    have r := CircleOp.JetFields.sq_nonneg_int b
+    have r := OrderedFieldFacts.mul_self_nonneg b
     generalize a * a = A at h p; generalize c * c = C at h q; generalize b * b = B at h r
     exact absurd h (by intro e; constructive_linarith)
   | _, isFalse hb, isFalse hc => by
     have p := one_le_sq_of_ne b hb; have q := one_le_sq_of_ne c hc
-    have r := CircleOp.JetFields.sq_nonneg_int a
+    have r := OrderedFieldFacts.mul_self_nonneg a
     generalize b * b = B at h p; generalize c * c = C at h q; generalize a * a = A at h r
     exact absurd h (by intro e; constructive_linarith)
 

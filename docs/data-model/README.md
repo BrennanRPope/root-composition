@@ -84,8 +84,8 @@ The proof labels (route, scope) and the importance of each supporting claim were
 reading each row's statement and Lean names, opening the Lean file where that didn't settle it. No literature search
 was done, so no proof is labelled new, and a route that only a search could judge is unsure. A supporting claim
 that backs a core claim takes that core claim's importance; the rest are mostly 1. Moves that are the operation's
-own algebra are 0, and moves that join facts known apart are 2. The counts by label are on
-[PROOF-INDEX.md](../PROOF-INDEX.md), which is generated, so they stay current. Change any label in its file, in the same push as the reason.
+own algebra are 0, and moves that join facts known apart are 2. `python3 tools/proof_index.py --check`
+prints the counts by label, worked out afresh from the rows. Change any label in its file, in the same push as the reason.
 
 ## Checks and the download kit
 

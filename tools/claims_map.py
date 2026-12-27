@@ -208,7 +208,7 @@ def tasks_md(rows, st):
              "Before you start, open or find the GitHub issue for it and comment `/claim` so two people "
              "don't do the same work (see [CONTRIBUTING.md](../CONTRIBUTING.md#how-we-work)). The list is "
              "regenerated from the [claims map](CLAIMS-MAP.md) and the tree, so it is never stale on main.", "",
-             f"## 1. Move a claim up: {len(ready)} unblocked claims", "",
+             "## 1. Move a claim up: the unblocked claims", "",
              "Each is checked by a script, and every claim it uses is already proved in Lean, so nothing "
              "upstream blocks it. Where the claim is a mathematical statement, prove it in Lean (core Lean 4, "
              "no mathlib unless the page says otherwise, no `sorry`); the check script says what has to hold. "
@@ -217,18 +217,16 @@ def tasks_md(rows, st):
              "a checked result. Both answers are progress.", ""]
     for r in ready:
         lines.append(f"- {claim_line(r)} Check: `{r['checks'] or 'none named'}`.")
-    lines += ["", f"## 2. One step away: {len(one_away)} claims", "",
+    lines += ["", "## 2. One step away", "",
               "Each would be unblocked once one claim it uses is proved. Proving that one first unblocks it.", ""]
     for r, m in one_away:
         lines.append(f"- **{r['id']}** waits on **{m}**: {r['claim']}")
-    total_open = sum(len(v) for v in open_pages.values())
-    lines += ["", f"## 3. Open pages: {total_open} pages with a named gap", "",
+    lines += ["", "## 3. Open pages: each with a named gap", "",
               "Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.", ""]
     for b in sorted(open_pages):
-        ps = open_pages[b]
-        lines.append(f"<details><summary>Branch {b}: {len(ps)} open pages</summary>")
+        lines.append(f"<details><summary>Branch {b}: open pages</summary>")
         lines.append("")
-        for t in ps:
+        for t in open_pages[b]:
             lines.append(f"- [{t['code']}](../{t['path']}/README.md) {t['title']}")
         lines += ["", "</details>", ""]
     lines += ["## 4. Smaller jobs", "",
