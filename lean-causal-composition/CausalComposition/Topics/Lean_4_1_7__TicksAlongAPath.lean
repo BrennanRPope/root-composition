@@ -195,7 +195,7 @@ theorem straight_run_takes_at_least_its_ticks_and_more_if_it_moves {q c : Fracti
   have scale : 0 < q := OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff positive).2 down))
   have least := OrderedFieldFacts.le_of_lt whole.2.1
   refine ⟨Moves.Roots.le_of_sq_le least ?_, fun moved => OrderedFieldFacts.lt_of_not_le fun above => ?_⟩
-  · have across := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (Moves.Missing.sq_nonneg step.y)
+  · have across := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (OrderedFieldFacts.mul_self_nonneg step.y)
     constructive_linarith
   · have across := OrderedFieldFacts.mul_pos scale (LeaningHelix.Spin.sq_pos' step.y moved)
     have squares : step.x * step.x ≤ (ticks : Fraction) * ticks := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left above least) (OrderedFieldFacts.mul_le_mul_of_nonneg_right above (OrderedFieldFacts.le_trans least above))

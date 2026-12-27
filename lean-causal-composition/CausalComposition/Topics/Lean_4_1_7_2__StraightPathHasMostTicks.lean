@@ -70,7 +70,7 @@ theorem lossOfTwoLegs_nonneg_and_pos {q c : Fraction} (light : q * (c * c) = 1) 
   have product := loss_and_slant_multiply_to_square_of_area light whole_first whole_second
   constructor
   · refine OrderedFieldFacts.not_lt.1 fun less => ?_
-    have square := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (Moves.Missing.sq_nonneg (signedArea first.step second.step))
+    have square := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (OrderedFieldFacts.mul_self_nonneg (signedArea first.step second.step))
     have below := OrderedFieldFacts.mul_lt_mul_of_pos_right less slant_pos
     rw [product, Fraction.zero_mul] at below
     exact OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_le_of_lt square (by constructive_linarith))
@@ -85,7 +85,7 @@ theorem lossOfTwoLegs_nonneg_and_pos {q c : Fraction} (light : q * (c * c) = 1) 
 theorem ticks_multiply_loss_at_most_square_of_area {q c : Fraction} (light : q * (c * c) = 1) {first second : Leg} (whole_first : WholeTicks c first.step first.ticks) (whole_second : WholeTicks c second.step second.ticks) :
     first.ticks * second.ticks * lossOfTwoLegs c first second ≤ q * (signedArea first.step second.step * signedArea first.step second.step) := by
   have product := loss_and_slant_multiply_to_square_of_area light whole_first whole_second
-  have square := Moves.Missing.sq_nonneg (lossOfTwoLegs c first second)
+  have square := OrderedFieldFacts.mul_self_nonneg (lossOfTwoLegs c first second)
   rw [Fraction.left_distrib] at product
   constructive_linarith
 
@@ -250,7 +250,7 @@ theorem arrow_of_path_near_the_straight_one_is_near {arrow : List Leg → UnitCi
     rw [← loss]; constructive_linarith
   have twice : (0 : Fraction) ≤ 2 * ticksOfLegs path * (direct.ticks - ticksOfLegs path) * size := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) lost) size_nonneg
   have sized := OrderedFieldFacts.mul_le_mul_of_nonneg_right short size_nonneg
-  have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left apart (Moves.Missing.sq_nonneg (2 * (ticksOfLegs path : Fraction)))
+  have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left apart (OrderedFieldFacts.mul_self_nonneg (2 * (ticksOfLegs path : Fraction)))
   have squares := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left sized twice) (OrderedFieldFacts.mul_le_mul_of_nonneg_right sized (OrderedFieldFacts.le_trans twice sized))
   refine OrderedFieldFacts.le_trans scaled (OrderedFieldFacts.le_trans (OrderedFieldFacts.le_of_eq ?_) squares)
   show _ * ((((direct.ticks : Fraction) - ticksOfLegs path) * size) * ((direct.ticks - ticksOfLegs path) * size)) = _

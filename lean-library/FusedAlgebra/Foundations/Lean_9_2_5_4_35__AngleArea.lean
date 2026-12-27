@@ -38,7 +38,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α]
 
 theorem two_mul_le_one_add_sq (x : α) : 2 * x ≤ 1 + x * x := by
-  have := Moves.Missing.sq_nonneg (x - 1); constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg (x - 1); constructive_linarith
 
 end Generic
 
@@ -225,7 +225,7 @@ theorem geoAlt_even_le {s : α} (m : Nat) : geoAlt s (2 * m) ≤ angleRate s := 
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m)) := by
     rw [show 2 * (2 * m) = 2 * m + 2 * m by constructive_linarith, Lean.Grind.Semiring.pow_add]
-    exact Moves.Missing.sq_nonneg (s ^ (2 * m))
+    exact OrderedFieldFacts.mul_self_nonneg (s ^ (2 * m))
   have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; constructive_linarith
 
@@ -235,7 +235,7 @@ theorem angleRate_le_geoAlt_odd {s : α} (m : Nat) : angleRate s ≤ geoAlt s (2
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m + 1)) := by
     rw [show 2 * (2 * m + 1) = (2 * m + 1) + (2 * m + 1) by constructive_linarith, Lean.Grind.Semiring.pow_add]
-    exact Moves.Missing.sq_nonneg (s ^ (2 * m + 1))
+    exact OrderedFieldFacts.mul_self_nonneg (s ^ (2 * m + 1))
   have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; constructive_linarith
 

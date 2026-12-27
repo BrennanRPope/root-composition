@@ -554,7 +554,7 @@ theorem interpolation_steps_core {x y a b d w : K} (hx : 1 ≤ x) (hy : 0 ≤ y)
   have hc : 0 ≤ (2 * x * y + x - y) * d := by
     have : 0 ≤ y * (2 * x - 1) := yield_product_keeps_sign_above_zero .weak hy (by constructive_linarith)
     exact yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (yield_weak_bound_from_strict_bound hd)
-  have sq : 0 ≤ (x - y - 1) * (x - y - 1) := Moves.Missing.sq_nonneg _
+  have sq : 0 ≤ (x - y - 1) * (x - y - 1) := OrderedFieldFacts.mul_self_nonneg _
   have hyy : 0 ≤ y * (y + 1) := yield_product_keeps_sign_above_zero .weak hy (by constructive_linarith)
   have hxx : 0 ≤ x * (x - 1) := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (by constructive_linarith)
   if hab : a ≤ b then
