@@ -17,7 +17,7 @@ V = {"slides": "slides into another law (both ends proved, link checked along th
 J = {
  0: ("slides", "C1", "d = 0 is the core law; turning d moves its wall -1/k and brings the second wall in from infinity (Landscape assoc_num/assoc_den, DialSweep)"),
  1: ("slides", "C2", "the corner sum becomes a ratio of two corner sums with Lucas weights U_|S|(k,d); at d = 0 U_n = k^(n-1) gives the cube back (checks B1-B3)"),
- 2: ("slides", "C2", "1 + k a^(n) = (1 + k a)^n becomes V(a^(n)) A_n^2 = V(a)^n, the norm of the number plane (NumberPlane norm_mul; check B5)"),
+ 2: ("slides", "C2", "1 + k a^(n) = (1 + k a)^n becomes V(a^(n)) A_n^2 = V(a)^n, the norm of the number plane (SimpleLaws.norm_of_product_equal_product_of_norms; check B5)"),
  3: ("plausible", "C8", "at fixed k, d sets the rung height s = k^2/Delta (Landscape rung_equivalent); the formal residue Delta/(3k^2) = 1/(3s) matches the rung's, analytic match not proved"),
  4: ("no", "", "the Calculus module is built on o_k steps at d = 0; a plane-law calculus would go through the ruler dx/V(x), not in the repo"),
  5: ("self", "C1", "the (k, d) plane law; d is one of its two coordinates (Landscape, DialSweep, DialWall, DialSurvey)"),

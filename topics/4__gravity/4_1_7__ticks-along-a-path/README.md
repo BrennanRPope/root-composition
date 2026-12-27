@@ -6,7 +6,7 @@
 
 *Picture:* two people with step counters part. The one who stays reads 5. The other went straight on, fast, and at that moment reads 4. Each trusts their own counter, and everyone who watches agrees on both.
 
-**What this is.** A *path* on this page is one road through space and time, the road of one clock. It isn't yet the path of [the swapped reads](../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md), where paths are contributions that add up until someone looks ([section 4](#4-one-word-two-meanings) says how the two could meet).
+**What this is.** A *path* on this page is one road through space and time, the road of one clock. It isn't yet the path of [3.3.3.4.33](../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md), where paths are contributions that add up until someone looks ([section 4](#4-one-word-two-meanings) says how the two could meet).
 
 Two things are said to go along a path: a clock's count, in relativity, and the turning of an arrow, in quantum theory. This page takes the first step towards showing that they are one count. **Along a straight run of n own ticks, any mark that looks the same to every observer, and adds tick by tick for a path that stays where it is, is one fixed mark, n times over.** If marks are numbers, that is a clock. If they are turns, it is an arrow. It is one statement, proved once, in Lean. The physics is known: it is proper time, and the phase of a path as a multiple of it. What is done here is to derive it from named assumptions, with whole numbers and fractions only. Bent paths, and what it is that ticks, are still to come. Parent: [4.1](../README.md). Main file:
 [`Lean_4_1_7__TicksAlongAPath.lean`](../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7__TicksAlongAPath.lean).
@@ -63,7 +63,7 @@ Both results use the one statement, and the build checks that they do ([both sid
 
 ## 4. One word, two meanings
 
-| | Here: a road | On the pages of 3.3.3.4: a contribution |
+| | Here: a road | On [3.3.3.4.33](../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md): a contribution |
 |---|---|---|
 | What it is | one line through space and time, with a count of its own | one thing followed through time, called a strand on the older pages; it may have a hand in several cells at once |
 | What is done with it | its ticks are counted | its hands are added to others', and the odds are read off the sum |

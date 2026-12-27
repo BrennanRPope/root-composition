@@ -239,7 +239,7 @@ On any commutative ring (fields only for the final division), choice-free:
   `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
 - **Duplicates, settled Dec 25, 2026**: topic pages no longer define their own copy of the operation run along a list; they
   read a chain's aggregate (page 9.2.5.9).
-  The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_mul`; whole
+  The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_of_product_equal_product_of_norms`; whole
   numbers only and not choice-free) is the two-element case of `mulOnDials`.
 
 ## Assumptions

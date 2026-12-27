@@ -17,7 +17,7 @@ V = {"slides": "carries a proved law into another proved law; link checked along
 R = {
  1: ("no", "", "t is what the circle operation composes (DialSurvey.odds_union); the law holds at every t, so nothing moves"),
  2: ("self", "", "with x_i = t_i the corner expansion IS the dialled power-set count (PowersetDials.total_W_chain)"),
- 3: ("slides", "C1", "uniform t = 2^a - 1 carries 1 + t^(n) = (1+t)^n onto the exponent ruler 2^(an) (DialSurvey.exponent_ruler)"),
+ 3: ("slides", "C1", "uniform t = 2^a - 1 carries 1 + t^(n) = (1+t)^n onto the exponent ruler 2^(an) (SimpleLaws.nonempty_subsets)"),
  4: ("no", "", "rungs live on the rung position; only the circle-operation rung's fractional powers meet t, and that is C1"),
  5: ("no", "", "calculus laws do not depend on a per-element weight"),
  6: ("no", "", "plane law (k, d) is a two-dial law; t is its argument"),

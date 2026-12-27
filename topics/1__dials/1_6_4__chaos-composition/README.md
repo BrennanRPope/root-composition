@@ -9,8 +9,8 @@
 This page takes chaos in the same frame: category theory, chosen as the frame for the composition work.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **52 of 52 pass** (sympy, numpy, mpmath). Plus [`checks_free_symbols.py`](checks_free_symbols.py) → [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), **7 of 7 pass** (plain Python, integers only).
-Lean: [`lean/Lean_1_6_4__ChaosComposition.lean`](lean/Lean_1_6_4__ChaosComposition.lean), **23 theorems**, core Lean 4.37, no `sorry`, standard
-axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition` (namespace `CircleOp.ChaosComposition`; imports `Dynamics` and `OrderDial`), all 23 theorems, no proof changed.
+Lean: [Lean_1_6_4__ChaosComposition.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean), core Lean 4.37, no `sorry`, standard
+axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition` (namespace `CircleOp.ChaosComposition`).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key: **orange = known, blue = known pieces in our
 reading, green = not found in print.** (Dec 15, 2026: the green trace-monoid items of §6 turned out to be in print;
 see *Known vs new*.)
@@ -146,7 +146,7 @@ A ∘ B and B ∘ A have the same slope. Each has its own centre (its fixed poin
 For any maps f and g, g ∘ (f ∘ g)ⁿ = (g ∘ f)ⁿ ∘ g (`order_invisible`). So **the two orders are the same system, seen
 through g**:
 
-- the same periods, in both directions (`order_periodic`, `order_periodic_back`; in the library `order_periodic` covers both, with f and g exchanged);
+- the same periods, in both directions (`order_periodic`, which covers both with f and g exchanged);
 - the same multipliers;
 - the same Lyapunov exponent (check E3).
 
@@ -434,7 +434,7 @@ we read. The Nov 27 "not found in print" label was wrong.
 - `checks.py` → `checks_output.txt`: 52 checks in sections A–J (A: dial as units; B: fold; C: Lyapunov; D: period
   doubling; E: order invisible; F, F': branch growth and centre patterns; G: laps; H: Pollard rho; I: streams and Gray code; J: the order dial q).
 - `figures.py` → `figures/fig1` to `fig11`; `fig12_run_weights.py` → `figures/fig12-run-weights.png`.
-- `lean/Lean_1_6_4__ChaosComposition.lean`: 23 theorems (copy of the library module `FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean`).
+- [Lean_1_6_4__ChaosComposition.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean): the theorems, in the library.
 
 ## References
 

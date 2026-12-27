@@ -14,7 +14,7 @@ complex_point	ported	SimpleLaws.complex_point	any commutative ring
 split_point	ported	SimpleLaws.split_point	any commutative ring
 dual_point	ported	SimpleLaws.dual_point	any commutative ring
 norm	ported	SimpleLaws.norm	any commutative ring; equals QuadraticAlgebra.norm (SimpleLaws.norm_eq_norm)
-norm_mul	ported	SimpleLaws.norm_mul	any commutative ring; now map_mul for QuadraticAlgebra.norm
+norm_mul	ported	SimpleLaws.norm_of_product_equal_product_of_norms	any commutative ring; now map_mul for QuadraticAlgebra.norm
 norm_conj	ported	SimpleLaws.norm_conj	any commutative ring; hypothesis written u ^ 2 = k * u - q
 four_norm	ported	SimpleLaws.four_norm	any commutative ring; squares written ^ 2; mathlib's QuadraticAlgebra.four_mul_norm_eq in coordinates
 sq_nonneg	mathlib	mul_self_nonneg	also sq_nonneg for x ^ 2
@@ -26,5 +26,5 @@ norm_split	ported	SimpleLaws.norm_split	any commutative ring; squares written ^ 
 norm_dual	ported	SimpleLaws.norm_dual	any commutative ring; squares written ^ 2
 norm_multadd	ported	SimpleLaws.norm_circ	renamed (circ spelling); any commutative ring
 norm_multadd_tilted	ported	SimpleLaws.norm_circ_tilted	renamed; any commutative ring
-norm_multadd_lift	ported	SimpleLaws.norm_circ_lift	renamed; any commutative ring; now from norm_mul
+norm_multadd_lift	ported	SimpleLaws.norm_circ_lift	renamed; any commutative ring; now from norm_of_product_equal_product_of_norms
 unit_circle_is_hyperbola	ported	SimpleLaws.unit_circle_is_hyperbola	any commutative ring

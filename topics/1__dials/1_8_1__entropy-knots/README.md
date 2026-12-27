@@ -9,7 +9,7 @@
 and [knot-theory](../../7__pure-math/7_3_2__knot-theory/README.md) (tangle sum as the circle operation at the loop value). on Nov 27: "Can we look at the tie of entropy to knot theory in finding zeros or stable orbits".
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **25 of 25 pass** (numpy, scipy, sympy,
-mpmath; about 2 minutes). Lean: [`lean/Lean_1_8_1__EntropyKnots.lean`](lean/Lean_1_8_1__EntropyKnots.lean), **12 theorems**, core Lean 4.37, no
+mpmath; about 2 minutes). Lean: [Lean_1_8_1__EntropyKnots.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_8_1__EntropyKnots.lean), core Lean 4.37, no
 `sorry`, standard axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots`.
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key where it applies: **orange = known, blue =
 known pieces in our reading, green = the exception in a picture.**
@@ -282,4 +282,4 @@ textbook, so it is labelled folklore rather than new.
 - `posbraid.py` → `posbraid.json`: positive braids by Burau products and by Deligne's formula.
 - `checks.py` → `checks_output.txt`: 25 checks in three groups (A: line, B: plane, C: zeros). Reruns the four scripts.
 - `figures.py` → `figures/fig1`–`fig8`.
-- `lean/Lean_1_8_1__EntropyKnots.lean`: copy of the library module (12 theorems).
+- [Lean_1_8_1__EntropyKnots.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_8_1__EntropyKnots.lean): the theorems, in the library.
