@@ -5,6 +5,8 @@
   `e_pow_lt`, `sq_bound`, `inv_lo`, `inv_hi`) and left the step to `log 2` to the reader; with
   mathlib's `Real.log_two_lt_d9` / `Real.log_two_gt_d9` the real statements are two lines. The
   integer facts are kept so the names still exist, but they are no longer needed for anything.
+  Since Dec 27, 2026 the core file has these bounds too, for the core library's own logarithm
+  (`two_mul_log_two_sq_le`, `le_invNum_log_four`, `invNum_log_four_le`).
 - `grow` is generalised to an ordered commutative semiring, which costs the explicit hypotheses
   `0 ≤ p` and `0 ≤ q`. On `ℕ` pass `(Nat.zero_le _)`.
 - `two_lt` and `e_pow_lt` need `set_option exponentiation.threshold 1000 in`, as in the original.

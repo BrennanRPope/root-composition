@@ -394,6 +394,7 @@ everyone
 everywhere
 evidence
 exact
+exactly
 example
 excess
 exchange
@@ -772,6 +773,7 @@ mixing
 mode
 model
 modular
+modulo
 moment
 momentum
 monic

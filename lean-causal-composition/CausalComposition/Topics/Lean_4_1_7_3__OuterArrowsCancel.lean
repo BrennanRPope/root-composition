@@ -9,7 +9,7 @@
 
   1. `turn_place_is_fixed_by_ticks`: the ticks of the two legs fix when the turn is, and how far to the side. The distance is a square root, which may not be a fraction, so its square is used.
   2. `one_more_way_to_turn_for_each_tick_more`: so the paths can be counted. To each side there is one way to have two ticks, two to have three, and so on, up to one tick fewer than the clock at home. Both results below rest on it.
-  3. For relativity, `clock_comes_home_short_by_any_number_of_ticks`. For quantum theory, `arrows_of_paths_with_one_turn_cancel`: all those arrows together are the straight path's own arrow, turned and stretched, but for one arrow's length. `total_of_arrows_at_most_twice_ticks` bounds it.
+  3. For relativity, `clock_comes_home_short_by_any_number_of_ticks`. For quantum theory, `arrows_of_paths_with_one_turn_cancel`: all those arrows together, taken twice by the difference that one tick makes, are the straight path's own arrow, turned and stretched, and one arrow more. `total_of_arrows_at_most_twice_ticks` bounds it.
   4. A tick must turn the arrow: `without_turning_all_arrows_add`. And one turn is needed: `with_many_turns_more_paths_bend_than_go_straight` and `sum_of_arrows_with_many_turns_does_not_cancel`.
 
   Known mathematics and physics: Heron's formula with one sign changed, the sum of k·wᵏ, and the stationary phase of paths near the classical one. That arrows of different paths add, and that each path counts once, are put in by hand.
@@ -139,7 +139,7 @@ theorem one_more_way_to_turn_for_each_tick_more (home : Nat) (f : Nat → α) : 
 
 /-! ## One result for each side -/
 
-/-- **A clock can come home short by any whole number of ticks, in as many ways as are left.** For relativity. Plain words: a clock goes out, turns once and comes home. What it shows goes by the ticks of its two legs alone. It can be short of the clock at home by one tick, by two, and so on until it has only two ticks left. To each side the ways to be short by a number are the ticks at home, less that number, less one. So the smaller the loss, the more ways there are to have it. -/
+/-- **A clock can come home short by any whole number of ticks, in as many ways as are left.** For relativity. Plain words: a clock goes out, turns once and comes home. What it shows goes by the ticks of its two legs alone. It can be short of the clock at home by one tick, by two, and so on until it has only two ticks left. To each side the ways to be short by a number are the ticks at home, less that number, less one. So the smaller the loss, the more ways there are to have it. The ways are counted by the ticks of the two legs. Where the turn isn't at a fraction, no two legs in fractions have just those ticks. -/
 theorem clock_comes_home_short_by_any_number_of_ticks {mark : V → Fraction} {turn : Event → V → V → Fraction} {q c : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
     (never_less : NoTurnTakesTicksAway c turn) (undone : UndoneTurnLeavesNothing c turn) (start : Event) (home : Nat) :
     (∀ out back : Leg, WholeLegs c [out, back] → countAlong mark turn start [out, back] = ((out.ticks + back.ticks : Nat) : Fraction) * mark tick) ∧
@@ -151,23 +151,21 @@ theorem clock_comes_home_short_by_any_number_of_ticks {mark : V → Fraction} {t
     · rw [ite_eq_left (by constructive_linarith_cases), ite_eq_left hit, show k + 1 = home - lost - 1 by constructive_linarith_cases]; exact Fraction.mul_one _
     · rw [ite_eq_right (by constructive_linarith_cases), ite_eq_right hit]; exact Fraction.mul_zero _
 
-/-- **The arrows of the paths with one turn cancel, but for the two ends.** For quantum theory. Plain words: let an arrow go only by its clock's count. Add the arrows of all the paths out and back with one turn, one for each, which is quantum theory's own rule and is put in here. Each path's arrow is that of a wait of as many ticks. Then the total, taken twice by the difference that one tick makes, is the straight path's own arrow, stretched and turned, but for exactly one arrow's length. However many ticks the straight path has, that one arrow is all that the other end leaves.
+/-- **The arrows of the paths with one turn cancel, but for the two ends.** For quantum theory. Plain words: let an arrow go only by its clock's count. Add the arrows of all the paths out and back with one turn, one for each, which is quantum theory's own rule and is put in here. Each path's arrow is that of a wait of as many ticks. Then the total, taken twice by the difference that one tick makes, is the straight path's own arrow, stretched and turned, and one arrow more, that of a wait of two ticks. However many ticks the straight path has, that one arrow is all that the other end leaves.
 
 *Shape:* laid end to end, those that lose the fewest ticks first, the arrows go round and round in rings that shrink to a point. *Formally:* (1 − w)²·S + ((N − 1) − (N − 2)·w)·wᴺ = w², for one tick's arrow w and the straight path's ticks N. It says nothing when w = 1. -/
 theorem arrows_of_paths_with_one_turn_cancel {arrow : List Leg → UnitCircle Fraction} {mark : V → Fraction} {turn : Event → V → V → Fraction} {q c : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
     (never_less : NoTurnTakesTicksAway c turn) (undone : UndoneTurnLeavesNothing c turn) {start : Event} (by_count : GoesOnlyByCount c (countAlong mark turn start) arrow) (waits : AddsWhileWaiting (· * ·) 1 arrow) (more : Nat) :
     (∀ out back : Leg, WholeLegs c [out, back] → (arrow [out, back]).1 = (arrow (waitFor (out.ticks + back.ticks))).1) ∧
-    ComplexNumber.squaredNorm ((1 - (arrow (waitFor 1)).1) * (1 - (arrow (waitFor 1)).1) * overTurns (more + 2) (fun ticks => (arrow (waitFor ticks)).1) + (((more + 1 : Nat) : ComplexNumber Fraction) - (more : ComplexNumber Fraction) * (arrow (waitFor 1)).1) * (arrow (waitFor (more + 2))).1) = 1 := by
+    (1 - (arrow (waitFor 1)).1) * (1 - (arrow (waitFor 1)).1) * overTurns (more + 2) (fun ticks => (arrow (waitFor ticks)).1) + (((more + 1 : Nat) : ComplexNumber Fraction) - (more : ComplexNumber Fraction) * (arrow (waitFor 1)).1) * (arrow (waitFor (more + 2))).1 = (arrow (waitFor 2)).1 := by
   have turned {path : List Leg} (whole : WholeLegs c path) : (arrow path).1 = (arrow (waitFor 1)).1 ^ ticksOfLegs path := by
     rw [mark_that_goes_by_the_count_is_one_mark_for_each_tick light same adds never_less undone by_count waits whole, marksInARow_mul_eq_pow]
   have waited (ticks : Nat) : (arrow (waitFor ticks)).1 = (arrow (waitFor 1)).1 ^ ticks := (turned (wholeLegs_waitFor c ticks)).trans (by rw [ticksOfLegs_waitFor])
   refine ⟨fun out back whole => (turned whole).trans (waited _).symm, ?_⟩
   have powers : (fun ticks => (arrow (waitFor ticks)).1) = fun ticks => (arrow (waitFor 1)).1 ^ ticks := funext waited
-  rw [powers, one_more_way_to_turn_for_each_tick_more, waited (more + 2)]
-  show ComplexNumber.squaredNorm (_ * rsum _ more + _) = 1
-  rw [powers_with_rising_counts_leave_two_ends]
-  generalize (arrow (waitFor 1)) = one_tick
-  rw [show ∀ x y : ComplexNumber Fraction, x * x - y + y = ComplexNumber.mul x x from fun x y => by show _ = x * x; constructive_ring, ComplexNumber.squaredNorm_mul, one_tick.2, Fraction.one_mul]
+  rw [powers, one_more_way_to_turn_for_each_tick_more, waited (more + 2), waited 2]
+  show _ * rsum _ more + _ = _
+  rw [powers_with_rising_counts_leave_two_ends]; constructive_ring
 
 /-- **So the total is short, though the arrows are many.** Plain words: with N ticks at home there are about N times N over two arrows. Their total, taken twice by the difference that one tick makes, is at most 2·(N − 1) arrows long. If they all agreed it would grow as the square of N. -/
 theorem total_of_arrows_at_most_twice_ticks {one_tick : UnitCircle Fraction} (more : Nat) :
