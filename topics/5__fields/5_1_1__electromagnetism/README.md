@@ -25,10 +25,7 @@ order (EM, then special relativity, then gravity: "general relativity... stood o
 
 ## Files (for the repo thread to push; nothing pushed from here)
 - checks.py -> checks_output.txt, results.json: 49/49 pass (sympy, numpy, scipy). Uses ../../4__gravity/4_2_2__gr-bridges/ga.py by path.
-- lean/Lean_5_1_1__Electromagnetism.lean: 41 theorems, core Lean 4.37.0-rc1, no sorry, standard axioms only (checked with #print axioms).
-  Compiled against the shared library's build/ (imports Base, Topics.Lean_5_2_1__Thermodynamics, Topics.Lean_4_1_1__Relativity, Topics.Lean_4_1_2__TwistedBoosts).
-  NOT yet merged into lean-library: to fold in, copy to CausalComposition/Topics/Lean_5_1_1__Electromagnetism.lean, add
-  CausalComposition.Topics.Lean_5_1_1__Electromagnetism to build.sh after GRBridges (needs TwistedBoosts earlier, which it is) and an import line in
-  FusedAlgebra.lean, then ./build.sh. It uses the shared square lemma OrderedFieldFacts.mul_self_nonneg (its own local copy was merged into that one, Dec 17, 2026).
+- [Lean_5_1_1__Electromagnetism.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_5_1_1__Electromagnetism.lean): core Lean 4.37.0-rc1, no sorry, standard axioms only (checked with #print axioms).
+  In the physics library. It uses the shared square fact `OrderedFieldFacts.mul_self_nonneg`.
 - figures.py -> figures/*.svg (history, dial, field, circle, holonomy, commute, corner, one, walls).
 - build_page.py -> index.html.

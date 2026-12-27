@@ -41,6 +41,7 @@ import CausalComposition.Topics.Lean_0_4_2__EarlyScience
 import CausalComposition.Topics.Lean_3_5_2__EntropyNoise
 import CausalComposition.Topics.Lean_3_5_1__QuantumNoise
 import CausalComposition.Topics.Lean_2_1_3__Hypersphere
+import CausalComposition.Topics.Lean_4_1_3__Precession
 import CausalComposition.Topics.Lean_4_2_1__GeneralRelativity
 import CausalComposition.Topics.Lean_4_2_2__GRBridges
 import CausalComposition.Topics.Lean_5_1_1__Electromagnetism
@@ -318,10 +319,15 @@ deprecated_alias Electromagnetism.maC_conj := Electromagnetism.circ_conjugate_eq
 deprecated_alias TwistedBoosts.C.ext' := CircleOp.ComplexNumber.ext on Moves.Fraction since "2026-12-26"
 deprecated_alias TwistedBoosts.M.ext' := CircleOp.TwoByTwoMatrix.ext on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
 deprecated_alias Electromagnetism.maC_lift := CircleOp.slope_of_circ_equal_product_of_slopes on (CircleOp.ComplexNumber Moves.Fraction) since "2026-12-26"
-deprecated_alias Electromagnetism.nsq_mul := CircleOp.ComplexNumber.squaredNorm_mul on Moves.Fraction since "2026-12-26"
+deprecated_alias Electromagnetism.nsq_mul := CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms on Moves.Fraction since "2026-12-26"
 deprecated_alias Relativity.boost_mul := Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum since "2026-12-26"
 deprecated_alias Relativity.dop_vel := Relativity.velocity_addition_equal_composition_through_squared_light_shift since "2026-12-26"
 deprecated_alias Hypersphere.norm_mul := Hypersphere.norm_of_product_equal_product_of_norms since "2026-12-26"
 deprecated_alias QuantumNoise.comp_lx := QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates since "2026-12-26"
 deprecated_alias QuantumNoise.comp_ly := QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates since "2026-12-26"
 deprecated_alias QuantumNoise.comp_lz := QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates since "2026-12-26"
+deprecated_alias TwistedBoosts.sdet_mul := TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants since "2026-12-26"
+deprecated_alias Precession.nsq_mul := Precession.squared_norm_of_product_equal_product_of_squared_norms since "2026-12-26"
+deprecated_alias Electromagnetism.vD_mul := Electromagnetism.speed_of_composed_boosts_equal_velocity_addition since "2026-12-26"
+deprecated_alias Electromagnetism.inv1_boost := Electromagnetism.boost_keeps_difference_of_squared_fields since "2026-12-26"
+deprecated_alias Electromagnetism.inv2_boost := Electromagnetism.boost_keeps_dot_product_of_fields since "2026-12-26"

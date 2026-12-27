@@ -64,7 +64,7 @@ J = [
  ("slides", "C5", "R[e]/(e^2 - k e): k = 0 jets (derivative), k = h two-point difference (ofTwoPt_twoPt, dual_units_add) (F7)"),
  ("no", "", "the order dial q"),
  ("self", "", "the group that proves k is units (ShapeDirections: F_(lam k)(a, b) = F_k(lam a, lam b)/lam)"),
- ("no", "", "dial_rescale, dial_flip: k is a unit choice there"),
+ ("no", "", "dial_rescale, circle_mirror: k is a unit choice there"),
  ("disguise", "", "size and corner weights: k rescales the per-element weight (t dial in disguise)"),
  ("no", "", "cross-ratios glue by o_-1 and odds by o_1; the flip x/(1 - x) links them, not a turn of k"),
  ("no", "", "conics on the d dial"),
