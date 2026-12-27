@@ -53,9 +53,9 @@ No new Lean in this pass. Colour key: <strong>blue = our reading, orange = alrea
    odds dial, not k. This sharpens a sentence in <code>affine-names/</code> §6 ("the weight rᴰ acts as the trace dial k"),
    which is true only at a fixed s. Worth fixing in the wording; it is not a new result.</li>
 <li><strong>Kraft's sum slides into Moran's wall (C4, slides).</strong> The library proves every full binary tree has Kraft sum 1
-   (<code>kraft_one</code>, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (<code>wall_every_depth</code>). One
+   (<code>full_binary_tree_code_sum_equal_one</code>, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (<code>wall_every_depth</code>). One
    statement holds both: give every branch its own ratio, and every full tree weighs 1 at Moran's D. Checked on 40
-   random trees and 5 ratio pairs. The proof is <code>kraft_one</code>'s induction with 1/2 replaced by rᵢᴰ. Small and clean;
+   random trees and 5 ratio pairs. The proof is <code>full_binary_tree_code_sum_equal_one</code>'s induction with 1/2 replaced by rᵢᴰ. Small and clean;
    worth adding to Lean. I did not find it stated in my search, but it is close to folklore.</li>
 <li><strong>Box layers slide with D (C2, slides).</strong> Newton's layers C(D, k) carry the cube (D = n) into the half box
    (D = 1/2) and every D between, exactly. New reading: the "Moran box" of side 1/r holds exactly N pieces, but its
@@ -163,12 +163,12 @@ and trades weight between them.</em></p>
 leaf weights add to exactly 1. Kraft's sum is the case where both ratios are 1/2 and D = 1. Right: Rényi dimensions of a
 uniform-ratio measure are Rényi entropies divided by log(1/r). Natural weights make them flat at D.</em></p>
 <ul>
-<li><strong>Both ends (slides):</strong> <code>InformationFull.kraft_one</code> (every full binary tree has Kraft sum 1) and
-  <code>ZoomDial.wall_every_depth</code> (all depth-n words weigh 1 at Moran's D). Check K1 re-proves <code>kraft_one</code> on 40 random
+<li><strong>Both ends (slides):</strong> <code>InformationFull.full_binary_tree_code_sum_equal_one</code> (every full binary tree has Kraft sum 1) and
+  <code>ZoomDial.wall_every_depth</code> (all depth-n words weigh 1 at Moran's D). Check K1 re-proves <code>full_binary_tree_code_sum_equal_one</code> on 40 random
   trees in exact fractions.</li>
 <li><strong>The operation in between:</strong> give left and right branches their own ratios r₁, r₂. Then every full tree weighs
   Σ over leaves of Π rᴰ = 1 at the Moran D, and not at D + 0.1 (K2: 5 ratio pairs × 40 trees). The induction is
-  <code>kraft_one</code>'s with 1/2 replaced by rᵢᴰ, so it is a few lines of Lean. With c + 1 branches at ratio 1/(c + 1) it gives
+  <code>full_binary_tree_code_sum_equal_one</code>'s with 1/2 replaced by rᵢᴰ, so it is a few lines of Lean. With c + 1 branches at ratio 1/(c + 1) it gives
   D = 1 for every c (<code>dary_full</code>'s tree; K3).</li>
 <li><strong>Rényi (plausible):</strong> at a uniform ratio the Rényi dimension is D_q = H_q(p)/log(1/r), exactly (K4). Natural
   weights pᵢ = rᵢᴰ make every D_q equal D (K5). With unequal ratios the multifractal formalism takes over:
@@ -176,7 +176,7 @@ uniform-ratio measure are Rényi entropies divided by log(1/r). Natural weights 
   (group 23) is proved; the multifractal law between is not, so this is plausible.</li>
 <li><strong>Known:</strong> Kraft (1949), McMillan (1956); Moran (1946); Hentschel–Procaccia (1983), Halsey et al. (1986),
   Cawley–Mauldin (1992).</li>
-<li><strong>Ours:</strong> the one statement that holds <code>kraft_one</code> and <code>wall_every_depth</code> both. Not found stated in my search (queries
+<li><strong>Ours:</strong> the one statement that holds <code>full_binary_tree_code_sum_equal_one</code> and <code>wall_every_depth</code> both. Not found stated in my search (queries
   below); it is close to folklore, since a prefix code is a self-similar tree.</li>
 <li><strong>Verdict: worth adding to Lean.</strong> It is small, it joins two proved modules, and it costs little.</li>
 </ul>
@@ -322,7 +322,7 @@ covering starts.</p>
 <tr>
 <td>Kraft ↔ Moran</td>
 <td>Kraft 1949, McMillan 1956, Moran 1946</td>
-<td>one statement holding <code>kraft_one</code> and <code>wall_every_depth</code> (not found stated)</td>
+<td>one statement holding <code>full_binary_tree_code_sum_equal_one</code> and <code>wall_every_depth</code> (not found stated)</td>
 </tr>
 <tr>
 <td>Rényi dimension</td>

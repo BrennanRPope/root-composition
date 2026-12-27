@@ -23,8 +23,8 @@ PASS  W4 one piece turned alone: the weights r_i^D stay on the simplex (sum 1); 
 PASS  W5 Bowen's equation: the soft maximum of log r_i at temperature 1/D is exactly 0 (free energy zero)
 PASS  W6 depth-n words weigh x(s)^n; the k = -1 word series 1/(1 - x) converges for s > D and hits its wall at s = D (zoom-dial)
 == C4  Kraft's sum is Moran's wall at D = 1; Renyi entropy becomes Renyi dimension
-PASS  K1 every full binary tree has Kraft sum exactly 1 (InformationFull.kraft_one), 40 random trees, exact fractions
-PASS  K2 with branch ratios (r1, r2) at every node, every full tree weighs 1 at the Moran D (and not at D + 0.1): Kraft slides to Moran  [5 ratio pairs x 40 trees; the induction is kraft_one's with 1/2 replaced by r_i^D]
+PASS  K1 every full binary tree has Kraft sum exactly 1 (InformationFull.full_binary_tree_code_sum_equal_one), 40 random trees, exact fractions
+PASS  K2 with branch ratios (r1, r2) at every node, every full tree weighs 1 at the Moran D (and not at D + 0.1): Kraft slides to Moran  [5 ratio pairs x 40 trees; the induction is full_binary_tree_code_sum_equal_one's with 1/2 replaced by r_i^D]
 PASS  K3 c+1 branches at ratio 1/(c+1) give D = 1 for every c (dary_full's tree); at ratio r they give log(c+1)/log(1/r)
 PASS  K4 uniform ratio: the Renyi dimension D_q = tau(q)/(q-1) equals H_q(p)/log(1/r) (q = 0, 1/2, 2, 3)
 PASS  K5 natural weights p_i = r_i^D make every D_q equal D (a monofractal), uneven ratios

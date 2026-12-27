@@ -91,14 +91,12 @@ CategoryTheory.kc name
 CategoryTheory.ofPairK name
 CategoryTheory.optionTheseK name
 CategoryTheory.padd name
-CategoryTheory.pair_unique name+variables
+CategoryTheory.pair_unique variables
 CategoryTheory.pmul name
-CategoryTheory.reduced_product name
 CategoryTheory.s2_s2 name
 CategoryTheory.sphere_rchi name
 CategoryTheory.suspension_split name
 CategoryTheory.toPairK name
-CategoryTheory.toPair_natural name
 CategoryTheory.torus_cells name
 CategoryTheory.unitL name
 CategoryTheory.wedge_smash name
@@ -1041,14 +1039,13 @@ CliffordW.dial_discriminant name
 CliffordW.dial_lift name
 CliffordW.dial_sq name
 CliffordW.division_cases name
-CliffordW.division_only name
 CliffordW.dual_circ name
 CliffordW.dual_nilpotent name
 CliffordW.lift_tconj name
 CliffordW.omega_projector name
 CliffordW.omega_split name
 CliffordW.plusBlades name
-CliffordW.quaternion_no_zero_norm name+variables
+CliffordW.quaternion_no_zero_norm variables
 CliffordW.sig name
 CliffordW.sig_bott_8 name
 CliffordW.sig_examples name
@@ -1091,7 +1088,6 @@ Combinatorics.flow_at_two name
 Combinatorics.flow_order2 name
 Combinatorics.flow_order3 name
 Combinatorics.flow_order4 name
-Combinatorics.graphs_from_connected name
 Combinatorics.half_rung_x4 name
 Combinatorics.kfold name
 Combinatorics.kfold_lift name
@@ -1105,7 +1101,6 @@ Combinatorics.prodL_eq_zero_of_mem variables
 Combinatorics.quarter_rung_negative name
 Combinatorics.rprod name
 Combinatorics.rung_three name
-Combinatorics.sign_balance name
 Combinatorics.stirling_row4 name
 Combinatorics.wall_entry_absorbs name+variables
 ComplexAnalysis.Eis name
@@ -1116,12 +1111,11 @@ ComplexAnalysis.affine_fixing_wall name+variables
 ComplexAnalysis.cayley_tan name+variables
 ComplexAnalysis.circle_closed name+variables
 ComplexAnalysis.circle_equation name
-ComplexAnalysis.corner_bound name+variables
+ComplexAnalysis.corner_bound variables
 ComplexAnalysis.double_wall_adds name
 ComplexAnalysis.eis_root_three name
 ComplexAnalysis.eis_roots_total name
 ComplexAnalysis.fixed_points_are_walls name
-ComplexAnalysis.fold_bound name
 ComplexAnalysis.fold_wall_iff_int name
 ComplexAnalysis.fold_wall_of_mem name+variables
 ComplexAnalysis.gauss_root_four name
@@ -1523,7 +1517,7 @@ Dynamics.iter_msq_lift name
 Dynamics.iter_wall name
 Dynamics.joukowski_circ name+variables
 Dynamics.logistic_T2 name
-Dynamics.logistic_fold name+variables
+Dynamics.logistic_fold variables
 Dynamics.msq name
 Dynamics.msqJet name
 Dynamics.msq_inv variables
@@ -2126,7 +2120,6 @@ GameTheory.banzhaf3 name
 GameTheory.bigger_smaller_bonus name+variables
 GameTheory.bonus_gap name
 GameTheory.corners3 name
-GameTheory.dial_game_union name
 GameTheory.edge_compose name+variables
 GameTheory.edge_prob variables
 GameTheory.hedge_step name
@@ -2180,7 +2173,6 @@ GraphTheory.indepPoly name
 GraphTheory.isIndep name
 GraphTheory.ising_fixed name+variables
 GraphTheory.ising_fixed_witness name
-GraphTheory.join_adds name
 GraphTheory.p3_strong_p3 name
 GraphTheory.parallel_join name
 GraphTheory.parallel_lift name+variables
@@ -2380,11 +2372,11 @@ InfoFused.vadd name
 InfoFused.velocity_corners name
 InformationFull.BT name
 InformationFull.bsc_from_union name
-InformationFull.channel_cascade name
 InformationFull.channel_det name
 InformationFull.dary_full name
 InformationFull.dary_graft name
 InformationFull.dary_leaves name
+InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms variables
 InformationFull.flip_weight name
 InformationFull.graft name
 InformationFull.kraft name
@@ -2395,7 +2387,6 @@ InformationFull.qexpN_mul variables
 InformationFull.qexp_climb name
 InformationFull.qlogN name
 InformationFull.qlogN_lift name+variables
-InformationFull.qlogN_mul variables
 InformationFull.qlogN_one_weight name
 InformationFull.qlogNeg name
 InformationFull.qlogNeg_mul variables
@@ -2433,6 +2424,7 @@ KnotTheory.cfracAux name
 KnotTheory.closeD name
 KnotTheory.closeD_wall name+variables
 KnotTheory.closeN name
+KnotTheory.closure_of_twist_equal_power_of_kink_factor variables
 KnotTheory.conway_add name+variables
 KnotTheory.conway_stack name+variables
 KnotTheory.conway_twist name+variables
@@ -2472,7 +2464,6 @@ KnotTheory.tangle_trefoil name
 KnotTheory.tq name
 KnotTheory.tsum name
 KnotTheory.tsum_lift name
-KnotTheory.twist_closeD variables
 KnotTheory.twist_formula name+variables
 KnotTheory.twist_step_y name+variables
 KnotTheory.twists_close name+variables
@@ -2642,7 +2633,6 @@ LogicSets.ham_zero_cusp name
 LogicSets.hamacher_line name
 LogicSets.idem_defect name+variables
 LogicSets.lift_iso name
-LogicSets.one_time_pad name
 LogicSets.or_from_xor_and name+variables
 LogicSets.or_keeps_idem name+variables
 LogicSets.or_wall name
@@ -5215,7 +5205,7 @@ Numerical.circ_sensitivity name
 Numerical.fma_shape_corner name
 Numerical.fma_shape_left name
 Numerical.fma_shape_right name
-Numerical.gamma_bound name+variables
+Numerical.gamma_bound variables
 Numerical.gamma_lift name+variables
 Numerical.gold_lift name
 Numerical.horner name
@@ -5237,8 +5227,7 @@ Numerical.relerr_mul name
 Numerical.relerr_mul3 name
 Numerical.sterbenz_window_neg name+variables
 Numerical.sterbenz_window_pos name+variables
-Numerical.theta_bound name+variables
-Numerical.theta_is_fold name
+Numerical.theta_bound variables
 OrderDial.E11 name
 OrderDial.E12 name
 OrderDial.E21 name
@@ -5631,10 +5620,9 @@ QKnots.trefoilL_cube name
 QKnots.trefoilL_f name
 QKnots.trefoilR name
 QKnots.trefoilR_f name
-QKnots.trefoil_chiral name
 QKnots.trefoil_mirror name
 QKnots.unknot_f name
-QKnots.writhe_cancels name+variables
+QKnots.writhe_cancels variables
 QPartitions.divAux name
 QPartitions.divOneMinus name+variables
 QPartitions.eulerCirc name
@@ -6127,7 +6115,6 @@ StatFused.complement_cancels name+variables
 StatFused.complement_is_inverse name+variables
 StatFused.conv name
 StatFused.convPow name
-StatFused.convPow_k2 variables
 StatFused.convPow_k3 variables
 StatFused.convPow_k4 variables
 StatFused.convPow_mass variables
@@ -6135,7 +6122,6 @@ StatFused.convPow_mean name+variables
 StatFused.count_table name
 StatFused.cov_is_corner_excess name+variables
 StatFused.de_morgan_and name
-StatFused.evidence_circ name
 StatFused.fair_coin_kurt name+variables
 StatFused.gen name
 StatFused.gen_conv name
@@ -6144,8 +6130,6 @@ StatFused.heads_kmoment name
 StatFused.heads_none name
 StatFused.heads_parity name
 StatFused.incl_excl_two name
-StatFused.inclusion_exclusion name
-StatFused.inclusion_exclusion_general name
 StatFused.ind_cases name+variables
 StatFused.k2 name
 StatFused.k3 name
@@ -6185,10 +6169,10 @@ StatFused.sq_diff_is_xor name+variables
 StatFused.union_add_overlap name
 StatFused.union_corners name
 StatFused.union_disjoint name+variables
-StatFused.union_general name
 StatFused.union_lift name+variables
 StatFused.union_pieces name
 StatFused.var_add name+variables
+StatFused.variance_of_repeated_sum_equal_count_times_variance variables
 StatFused.xor_complement name
 StatFused.xor_ind name+variables
 StatFused.xor_lift name+variables

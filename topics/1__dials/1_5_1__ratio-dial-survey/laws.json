@@ -189,7 +189,7 @@
   "modules": "InformationFull",
   "verdict": "slides",
   "candidate": "C4",
-  "reason": "Kraft sum 1 for every full binary tree (InformationFull.kraft_one, r = 1/2, D = 1) slides to the Moran wall (ZoomDial.wall_every_depth) for any branch ratios at their D; checked on random trees along r"
+  "reason": "Kraft sum 1 for every full binary tree (InformationFull.full_binary_tree_code_sum_equal_one, r = 1/2, D = 1) slides to the Moran wall (ZoomDial.wall_every_depth) for any branch ratios at their D; checked on random trees along r"
  },
  {
   "n": 25,

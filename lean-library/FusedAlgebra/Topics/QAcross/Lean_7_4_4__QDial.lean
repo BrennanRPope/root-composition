@@ -11,7 +11,7 @@
   they are the circle operation (called weighted mult-add before 1.0) with weight k = q − 1:
 
       [n]_q          = n copies of 1 under ◯[k]           (qnum_eq_wpow)
-      [m+n]_q        = [m]_q ◯[k] [n]_q                    (qnum_add)
+      [m+n]_q        = [m]_q ◯[k] [n]_q                    (quantum_integer_of_sum_equal_composition_of_quantum_integers)
       (q − 1)·[n]_q  = (q − 1)^(◯n), the circle power  (qnum_mpow)
       (1+a)·qⁿ       = 1 + (a ◯ (q−1)·[n]_q)             (tate_glue_n)
 
@@ -53,14 +53,14 @@ theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
   congr 1; constructive_ring
 
 /-- q-integers add by the circle operation, weight q − 1: [m+n] = [m] ◯[k] [n]. -/
-theorem qnum_add (q : R) (m n : Nat) :
+theorem quantum_integer_of_sum_equal_composition_of_quantum_integers (q : R) (m n : Nat) :
     qnum q (m + n) = circK (q - 1) (qnum q m) (qnum q n) := by
   simp only [qnum_eq_wpow]; exact Moves.wpow_add_copies (q - 1) 1 m n
 
 /-- The standard form of the same rule: [m+n] = [m] + qᵐ·[n]. -/
 theorem qnum_add_std (q : R) (m n : Nat) :
     qnum q (m + n) = qnum q m + q ^ m * qnum q n := by
-  rw [qnum_add, ← qnum_lift q m]
+  rw [quantum_integer_of_sum_equal_composition_of_quantum_integers, ← qnum_lift q m]
   unfold circK; constructive_ring
 
 /-- (q − 1)·[n]_q is the circle power (q − 1)^(◯n). -/

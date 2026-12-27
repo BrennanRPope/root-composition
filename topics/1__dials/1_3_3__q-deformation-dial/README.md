@@ -31,7 +31,7 @@ diagonal mirror. The two Mathlib files beside this page are the earlier versions
 *Fig 1. Left: q-integers add by our line law with k = q − 1. Right: Hoffman–Ihara's q letter product, and the identity
 that makes it work, qⁿ = 1 + (q − 1)[n]_q, which is the line dial again.*
 
-- [m + n]_q = [m]_q + [n]_q + (q − 1)[m]_q[n]_q (Q1; Lean `qnum_add`). So q-integers are the line dial with k = q − 1.
+- [m + n]_q = [m]_q + [n]_q + (q − 1)[m]_q[n]_q (Q1; Lean `quantum_integer_of_sum_equal_composition_of_quantum_integers`). So q-integers are the line dial with k = q − 1.
 - Hoffman–Ihara's §6.4 letter product, zᵢ ◇ zⱼ = z_(i+j) + (1 − q)z_(i+j−1), holds on Bradley's q-MZV letters
   fᵢ(n) = q^((i−1)n)/[n]^i (Q2; Lean `q_letter_product`). The only fact used is qⁿ = 1 + (q − 1)[n]_q (Q2b; Lean
   `pow_eq`), so the correction coefficient 1 − q is −k.

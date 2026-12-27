@@ -46,8 +46,7 @@ d - p^2/4 = -(non-scalar part of K)^2. A dictionary to known math, no new predic
 
 ## Files
 - README.md (this), checks.py -> checks_output.txt, results.json: 60/60 pass (sympy, numpy). Uses gr-bridges/ga.py (imported by path).
-- lean/Lean_7_1_4__Clifford.lean: 53 theorems (incl. ext lemmas), core Lean 4.37.0-rc1, no sorry, imports Base and Topics.Lean_7_1_3__GroupsLie.
-  In the shared library as FusedAlgebra/Topics/Lean_7_1_4__Clifford.lean, standard axioms only.
+- [Lean_7_1_4__Clifford.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_4__Clifford.lean): core Lean 4.37.0-rc1, no sorry. In the library, standard axioms only.
 - figures.py -> figures/*.svg (17 pairs NN-a = Clifford, NN-b = the circle operation, plus hero.svg), figures/index.json.
 - build_page.py + page_template.html -> index.html (the published page), table.json.
 Cited, not repeated: groups-lie, twisted-boosts, general-relativity, gr-bridges (sandwich law S6, task u0e0947bdcc22bc5ce8edb50a6fbb7654).

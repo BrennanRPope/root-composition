@@ -121,7 +121,7 @@ theorem ffold_eq_aggregate (n : Nat) : ffold n = (CircleOp.chain 1 ((List.range 
   Moves.running_fold_eq_aggregate ffold _ rfl (fun _ => (CircleOp.circK_one _ _).symm) n
 
 /-- **n! − 1 is a circle-operation fold**: 1 + (1 ◯ 2 ◯ ⋯ ◯ m) = (m + 1)!. -/
-theorem ffold_fact (m : Nat) : ffold m + 1 = fact (m + 1) := by
+theorem slope_of_factorial_composition_equal_factorial (m : Nat) : ffold m + 1 = fact (m + 1) := by
   induction m with
   | zero => rfl
   | succ m ih =>

@@ -12,7 +12,7 @@
   What this file shows, through the project's words:
     * in x = g/f the sum is the dial x₁ ◯_d x₂ with weight d (ratio_dial);
     * the lift 1 + d·x is closing the tangle (D joins left ends and right ends), and the lift
-      law is ⟨D(S + T)⟩ = ⟨D(S)⟩·⟨D(T)⟩: connected sum (closeD_tsum);
+      law is ⟨D(S + T)⟩ = ⟨D(S)⟩·⟨D(T)⟩: connected sum (closure_of_tangle_sum_equal_product_of_closures);
     * in y = A²·g/f one crossing is the q-dial step y ↦ q·y + 1 with q = −A⁻⁴ = −t, so n twists
       give y = [n]_q (twist_formula, twist_step_y);
     * the twist's two walls merge exactly when A⁴ = −1, where d = 0, q = 1 and y is Conway's
@@ -61,7 +61,7 @@ theorem tsum_zeroT (d : R) (S : R × R) : tsum d S zeroT = S := by
   unfold tsum zeroT; cases S; congr 1 <;> constructive_arith
 
 /-- The lift law is connected sum: closing a sum gives the product of the closures. -/
-theorem closeD_tsum (d : R) (S T : R × R) : closeD d (tsum d S T) = closeD d S * closeD d T := by
+theorem closure_of_tangle_sum_equal_product_of_closures (d : R) (S T : R × R) : closeD d (tsum d S T) = closeD d S * closeD d T := by
   unfold closeD tsum; constructive_arith
 
 /-- The homogeneous form of the dial: the [∞]-part of a sum, times d, plus its [0]-part, is the
@@ -74,14 +74,14 @@ theorem tsum_lift (d : R) (S T : R × R) :
     (A relabelling: it is the lift of P(K # L) = P(K)·P(L).) -/
 theorem closeD_circ (d : R) (S T : R × R) :
     closeD d (tsum d S T) - 1 = (closeD d S - 1) ◯ (closeD d T - 1) := by
-  rw [closeD_tsum]; unfold circ; constructive_ring
+  rw [closure_of_tangle_sum_equal_product_of_closures]; unfold circ; constructive_ring
 
 /-- The same for any multiplicative knot polynomial (Jones, Alexander, HOMFLY). -/
 theorem poly_circ (P Q : R) : P * Q - 1 = (P - 1) ◯ (Q - 1) := (circ_sub_one P Q).symm
 
 /-- The wall: a tangle whose closure has bracket 0 absorbs everything added to it. -/
 theorem closeD_wall (d : R) (S T : R × R) (h : closeD d S = 0) : closeD d (tsum d S T) = 0 := by
-  rw [closeD_tsum, h]; constructive_ring
+  rw [closure_of_tangle_sum_equal_product_of_closures, h]; constructive_ring
 
 /-- The second wall, x = ∞: adding [∞] leaves only [∞], carrying the closure ⟨D(S)⟩. -/
 theorem tsum_infT (d : R) (S : R × R) : tsum d S infT = (0, closeD d S) := by
@@ -134,11 +134,11 @@ theorem kink (A Ai : R) (h : A * Ai = 1) : closeD (loopv A Ai) (A, Ai) = -(Ai * 
   unfold closeD loopv; constructive_arith
 
 /-- Closing [n] gives n kinks: (−A⁻³)ⁿ. -/
-theorem twist_closeD (A Ai : R) (h : A * Ai = 1) (n : Nat) :
+theorem closure_of_twist_equal_power_of_kink_factor (A Ai : R) (h : A * Ai = 1) (n : Nat) :
     closeD (loopv A Ai) (twist A Ai n) = (-(Ai * Ai * Ai)) ^ n := by
   induction n with
   | zero => rw [Semiring.pow_zero]; show (1 : R) + _ * 0 = 1; constructive_ring
-  | succ n ih => rw [twist, closeD_tsum, ih, kink A Ai h, Semiring.pow_succ]
+  | succ n ih => rw [twist, closure_of_tangle_sum_equal_product_of_closures, ih, kink A Ai h, Semiring.pow_succ]
 
 /-- The twist matrix [[A, 0], [A⁻¹, −A⁻³]] has two eigenvalues, A and −A⁻³ (the two walls);
     they coincide exactly when A⁴ = −1. -/
@@ -173,7 +173,7 @@ theorem potts_Q (A Ai : R) (h : A * Ai = 1) :
 /-! ## 3. Torus knots: Alexander polynomials as q-numbers -/
 
 /-- [pq]_t = [p]_t·[q]_(t^p) (the q-number behind Δ(T(p,q)) = [q]_(t^p)/[q]_t). -/
-theorem qnum_mul (t : R) (p n : Nat) :
+theorem quantum_integer_of_product_equal_product_with_second_base_raised_to_first_factor (t : R) (p n : Nat) :
     QDial.qnum t (p * n) = QDial.qnum t p * QDial.qnum (t ^ p) n := by
   induction n with
   | zero => rw [Nat.mul_zero, QDial.qnum_zero, QDial.qnum_zero]; constructive_ring

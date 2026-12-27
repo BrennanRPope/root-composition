@@ -8,7 +8,7 @@
 - index.html: the page (self-contained, four live SVG figures: multiplicative weights, Kelly growth,
   Elo curve with rulers, the 3-player cube with Shapley bars).
 - checks.py -> checks_output.txt: 31 checks (numpy/scipy simulations, exact Fractions), all pass.
-- lean/Lean_7_5_3__GameTheory.lean: 36 theorems, compiles clean (see lean/README.md).
+- [Lean_7_5_3__GameTheory.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_5_3__GameTheory.lean): compiles clean (see lean/README.md).
 
 ## Findings
 1. Multiplicative weights (Littlestone-Warmuth 1994, Hedge 1997): each expert's weight is

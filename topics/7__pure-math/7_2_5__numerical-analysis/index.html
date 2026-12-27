@@ -142,7 +142,7 @@ footer{color:var(--soft);font-size:14px}
 <p>Lean proves the new residual is exactly −e² (<code>newton_residual</code>), so after n steps it is −(−e₀)^(2ⁿ) (<code>newton_iter_residual</code>). In the lift the step multiplies by (1 − e), and (1 + e)(1 − e) = 1 − e²: the picture shows the e × e corner is the only thing that survives. That is quadratic convergence, digits doubling (0.9, 1.4, 2.3, 4.0, 7.6, 14.7, 16 in float64). It converges exactly when |e₀| < 1, i.e. 0 &lt; (1 + u)(1 + v₀) &lt; 2.</p>
 <p>Goldschmidt's division (1964) is the same corner, unrolled: (−e) ∘₁ e ∘₁ e² ∘₁ e⁴ ∘₁ … = −e^(2ⁿ) (<code>gold_eq</code>).</p>
 <h2>Horner's rule walks the cube</h2>
-<p>Combining with b by the circle operation is the affine step acc ↦ acc·(1 + b) + b, which is one Horner step and one fma. So x₁ ∘₁ x₂ ∘₁ … ∘₁ xₙ in n fma steps adds up all 2ⁿ − 1 corners of the circle-operation cube (<code>horner_cube</code>), and the power a^(∘₁n) is Horner on b(1 + y + … + yⁿ⁻¹), y = 1 + b (<code>mpow_horner</code>).</p>
+<p>Combining with b by the circle operation is the affine step acc ↦ acc·(1 + b) + b, which is one Horner step and one fma. So x₁ ∘₁ x₂ ∘₁ … ∘₁ xₙ in n fma steps adds up all 2ⁿ − 1 corners of the circle-operation cube (<code>horner_cube</code>), and the power a^(∘₁n) is Horner on b(1 + y + … + yⁿ⁻¹), y = 1 + b (<code>composition_power_equal_nested_polynomial_evaluation</code>).</p>
 </div>
 </div>
 </section>
@@ -171,7 +171,7 @@ footer{color:var(--soft);font-size:14px}
 </section>
 
 <section class="band" style="padding-top:0">
-<div class="wrap"><footer>41 of 41 float64 and exact checks pass (checks.py). 32 Lean theorems, core Lean 4.37, no sorry, standard axioms only (lean/Lean_7_2_5__Numerical.lean).</footer></div>
+<div class="wrap"><footer>41 of 41 float64 and exact checks pass (checks.py). The Lean theorems are in core Lean 4.37, no sorry, standard axioms only (lean-library/FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean).</footer></div>
 </section>
 
 <script>

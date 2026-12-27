@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Follow-up to [the hat tile and primes](../README.md). Nov 27 2026. Numbers are evidence, not proofs;
-29 of 29 checks pass (`checks.py`); `lean/Lean_7_4_3_1__HiddenSpace.lean` has 2 statements; a copy has since joined the library, whose build compiles it.*
+29 of 29 checks pass (`checks.py`); [Lean_7_4_3_1__HiddenSpace.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_3_1__HiddenSpace.lean) has the exact statements, in the library.*
 
 ## The answer first
 
@@ -258,7 +258,7 @@ by-product is the closing-turn function m(t) ≈ 0.85 s², a quick way to flag L
 `margin_local.py` (gap margins, writes `margin_local.json`, `margin_local.npz`) · `figures_margin.py` ·
 `gaps/apart.py`, `gaps/closing.py`, `gaps/polys.py` (section 5, each writes its `.json` and `.npz`; `polys.py` takes about 2 minutes) · `gaps/figures_gaps.py` ·
 `checks.py` (29 checks, about 20 s) ·
-`lean/Lean_7_4_3_1__HiddenSpace.lean`.
+[Lean_7_4_3_1__HiddenSpace.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_3_1__HiddenSpace.lean).
 
 ## Sources
 
