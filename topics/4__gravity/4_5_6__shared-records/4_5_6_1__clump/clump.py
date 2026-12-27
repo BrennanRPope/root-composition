@@ -27,7 +27,7 @@ def missing(ly, t0, x, w, e):
 
 
 def tie_between(ly, a, b):
-    """Cheapest cut between top bonds a and b, in strands: the entropy of cells a to b - 1 (unless a cut to the start is cheaper)."""
+    """Cheapest cut between top bonds a and b, in paths: the entropy of cells a to b - 1 (unless a cut to the start is cheaper)."""
     off = [0]
     for n, _, _ in ly: off.append(off[-1] + n + 1)
     floor = off[-1]; R, C, W = [], [], []

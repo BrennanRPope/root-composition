@@ -43,7 +43,7 @@ def atSum (z : α) : Nat → α
 /-- A bound on the rest past n terms: 2|z|·(z²)ⁿ/(1 − z²), the geometric series with every 1/(2k + 1) set to 1. -/
 def tail (z : α) (n : Nat) : α := 2 * size z * (z * z) ^ n * (1 - z * z)⁻¹
 
--- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_nonneg'`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -78,7 +78,7 @@ theorem tail_nonneg (n : Nat) : 0 ≤ tail z n := by
   unfold tail
   have hs := size_nonneg z
   exact yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak
-    (show (0 : α) ≤ 2 * size z by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z)))
+    (show (0 : α) ≤ 2 * size z by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z)))
     (yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD))
 
 /-- The bound drops by exactly 2|z|·(z²)ⁿ from one step to the next. -/
@@ -95,7 +95,7 @@ end
 /-- Each term is at most 2|z|·(z²)ᵏ either side of 0. -/
 theorem atTerm_bound (z : α) (k : Nat) :
     -(2 * size z * (z * z) ^ k) ≤ atTerm z k ∧ atTerm z k ≤ 2 * size z * (z * z) ^ k := by
-  have hw : 0 ≤ (z * z) ^ k := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z)
+  have hw : 0 ≤ (z * z) ^ k := OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z)
   have hs := size_nonneg z
   obtain ⟨hd0, hd1⟩ := odd_inv_le_one (α := α) k
   have hA : 0 ≤ 2 * size z * (z * z) ^ k :=
@@ -128,7 +128,7 @@ theorem pow_mul_le_one {r : α} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∀ n : Nat, r ^
     have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := n)
     have hq : 0 ≤ r ^ n * ((1 - r) * (1 - r)) * ((n : α) + 1) :=
       yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hp
-        (Moves.Missing.sq_nonneg (1 - r))) (by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith)
+        (OrderedFieldFacts.mul_self_nonneg (1 - r))) (by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith)
     rw [view_as_power_with_one_factor_split_off, Semiring.natCast_succ]
     have e : r ^ n * r * (1 + ((n : α) + 1) * (1 - r)) =
         r ^ n * (1 + (n : α) * (1 - r)) - r ^ n * ((1 - r) * (1 - r)) * ((n : α) + 1) := by constructive_ring
@@ -206,7 +206,7 @@ def log (y : α) (hy : 0 < y) : Bracket α where
   narrows ε hε := by
     let z := zOf y
     have hD := one_sub_sq_zOf hy
-    have hr0 := Moves.Missing.sq_nonneg z
+    have hr0 := OrderedFieldFacts.mul_self_nonneg z
     have hs := size_nonneg z
     let A := 4 * size z * (1 - z * z)⁻¹
     have hA : 0 ≤ A := yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ 4 * size z by constructive_linarith)
@@ -267,14 +267,14 @@ theorem two_z_bounds {y : α} (hy : 0 < y) :
   obtain ⟨hy1, hu⟩ := OrderedFieldFacts.add_one_pos_and_mul_inv hy
   have hupos : 0 < (y + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict hy1
   have hD := one_sub_sq_zOf hy
-  have sq := Moves.Missing.sq_nonneg ((y - 1) * (y + 1)⁻¹)
+  have sq := OrderedFieldFacts.mul_self_nonneg ((y - 1) * (y + 1)⁻¹)
   have e1 : (y - 1) * (1 - zOf y * zOf y) - 2 * zOf y = 2 * (((y - 1) * (y + 1)⁻¹) * ((y - 1) * (y + 1)⁻¹)) :=
     Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-((y - 1) * (1 + (y - 1) * (y + 1)⁻¹))) hu
       (by unfold zOf; constructive_ring)
   have e2 : (y - 1) - 2 * zOf y = (y - 1) * (y - 1) * (y + 1)⁻¹ :=
     Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (1 - y) hu (by unfold zOf; constructive_ring)
   have sq2 : 0 ≤ (y - 1) * (y - 1) * (y + 1)⁻¹ := yield_product_keeps_sign_above_zero .weak
-    (Moves.Missing.sq_nonneg (y - 1)) (yield_weak_bound_from_strict_bound hupos)
+    (OrderedFieldFacts.mul_self_nonneg (y - 1)) (yield_weak_bound_from_strict_bound hupos)
   refine ⟨?_, by constructive_linarith⟩
   have h : 2 * zOf y ≤ (y - 1) * (1 - zOf y * zOf y) := by constructive_linarith
   have hi := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD)
@@ -290,7 +290,7 @@ theorem atSum_le_first {z : α} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atTe
     (by show (0 : α) + atTerm z 0 ≤ atTerm z 0; constructive_linarith) fun n _ => by
     have : atTerm z (n + 1) ≤ 0 := by
       unfold atTerm
-      have hw : 0 ≤ (z * z) ^ (n + 1) := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z)
+      have hw : 0 ≤ (z * z) ^ (n + 1) := OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z)
       have hd := (odd_inv_le_one (α := α) (n + 1)).1
       have h : 0 ≤ (z * z) ^ (n + 1) * (2 * ((n + 1 : Nat) : α) + 1)⁻¹ * -(2 * z) :=
         yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hw hd)

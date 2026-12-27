@@ -419,3 +419,95 @@ mathlib	CircleOp.OsgoodInverse.csum_le_dsum	CircleOp.OsgoodInverse.condensed_sum
 mathlib	CircleOp.OsgoodInverse.csum_isq	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two	Dec 26, 2026	Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ
 mathlib	SimpleLaws.norm_mul	SimpleLaws.norm_of_product_equal_product_of_norms	Dec 26, 2026	the norm of a + bu with u² = ku − q multiplies
 mathlib	SimpleLaws.ladder_fib	SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two	Dec 26, 2026	n sections of the ladder give F(2n + 2)/F(2n + 1)
+physics	SharedStrand.Arrows	SharedTimePath.Arrows	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.put	SharedTimePath.put	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.put_here	SharedTimePath.put_self	Dec 27, 2026	the value set on a path is the value there
+physics	SharedStrand.put_there	SharedTimePath.put_of_ne	Dec 27, 2026	setting one path leaves the others alone
+physics	SharedStrand.Act	SharedTimePath.Act	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.Way	SharedTimePath.Act.Way	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.uses	SharedTimePath.Act.uses	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.put	SharedTimePath.Act.put	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.rule	SharedTimePath.Act.rule	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.own	SharedTimePath.Act.own	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.before	SharedTimePath.Act.before	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Act.on	SharedTimePath.Act.on	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.acts_swap	SharedTimePath.Act.on_comm	Dec 27, 2026	acts with no path in common trade places
+physics	SharedStrand.Meeting	SharedTimePath.Meeting	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.a	SharedTimePath.Meeting.first	Dec 27, 2026	the first of the two paths that meet
+physics	SharedStrand.Meeting.b	SharedTimePath.Meeting.second	Dec 27, 2026	the second of the two paths that meet
+physics	SharedStrand.Meeting.apart	SharedTimePath.Meeting.apart	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.rule	SharedTimePath.Meeting.rule	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.scale	SharedTimePath.Meeting.scale	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.keeps	SharedTimePath.Meeting.keeps	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.set	SharedTimePath.Meeting.set	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.on	SharedTimePath.Meeting.on	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.run	SharedTimePath.run	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.touches	SharedTimePath.Meeting.touches	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.past	SharedTimePath.past	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Only	SharedTimePath.Only	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.act	SharedTimePath.Meeting.act	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.Meeting.act_on	SharedTimePath.Meeting.act_on	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.meetings_swap	SharedTimePath.meetings_swap	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.meeting_inside	SharedTimePath.Meeting.on_mul	Dec 27, 2026	a meeting inside G leaves a factor that looks only outside G alone
+physics	SharedStrand.still_only	SharedTimePath.Meeting.on_only	Dec 27, 2026	a meeting inside G keeps arrows that look only at G so
+physics	SharedStrand.or_three	SharedTimePath.or_three	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.in_past	SharedTimePath.past_eq_true	Dec 27, 2026	what is in a set of paths is in its past
+physics	SharedStrand.past_the_rest	SharedTimePath.Meeting.on_run_comm	Dec 27, 2026	a meeting trades places with a list of meetings that share no path with it
+physics	SharedStrand.pasts_first	SharedTimePath.pasts_first	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp	SharedTimePath.addUp	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.squares	SharedTimePath.squares	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp_congr	SharedTimePath.addUp_congr	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp_append	SharedTimePath.addUp_append	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp_times	SharedTimePath.addUp_mul_left	Dec 27, 2026	a fixed factor comes out of the sum
+physics	SharedStrand.put_put	SharedTimePath.put_put	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp_perm	SharedTimePath.addUp_perm	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.keeps_the_square	SharedTimePath.addUp_pair_squares_on	Dec 27, 2026	a meeting keeps the squares on its two paths, up to its scale
+physics	SharedStrand.meeting_elsewhere	SharedTimePath.meeting_elsewhere	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.meetings_elsewhere	SharedTimePath.exists_addUp_squares_run_eq_mul	Dec 27, 2026	any number of meetings elsewhere take the sum of squares by one scale
+physics	SharedStrand.addUp_only	SharedTimePath.addUp_only	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.addUp_product	SharedTimePath.addUp_mul	Dec 27, 2026	a product over two groups of paths adds up to a product
+physics	SharedStrand.table	SharedTimePath.table	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.no_tie_without_a_shared_strand	SharedTimePath.no_tie_without_a_shared_time_path	Dec 27, 2026	two ends whose pasts share no path are independent
+physics	SharedStrand.tieRule	SharedTimePath.tieRule	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	SharedStrand.every_tie_from_one_meeting	SharedTimePath.every_tie_from_one_meeting	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	CoinNobodyHolds.Strands	CoinNobodyHolds.worldOfTimePaths	Dec 27, 2026	the world of the values on a set of paths
+physics	TotalOfClocks.total_of_strands_ticks_as_one_clock	TotalOfClocks.total_of_time_paths_ticks_as_one_clock	Dec 27, 2026	the total of paths that the cells pull alike ticks as one clock
+physics	TotalOfClocks.total_is_a_clock_if_and_only_if_strands_pulled_alike	TotalOfClocks.total_is_a_clock_if_and_only_if_time_paths_pulled_alike	Dec 27, 2026	the total is a clock exactly when the cells pull every path alike
+physics	HeldLength.tick_of_strand_holds_total	HeldLength.tick_of_time_path_holds_total	Dec 27, 2026	a path's tick keeps the total of the squares
+physics	HeldLength.tick_of_strand_holds_length_of_no_cell	HeldLength.tick_of_time_path_holds_length_of_no_cell	Dec 27, 2026	a path's tick keeps the length in no cell whose next cell is another one
+physics	WhatSetsAClocksRate.clock_goes_on_by_one_turn_for_each_strand_in_cell	WhatSetsAClocksRate.clock_goes_on_by_one_turn_for_each_time_path_in_cell	Dec 27, 2026	with nothing moving, the gap goes on by one turn for each path in the cell
+physics	TurnForEachTwoStrands.rateAt	TurnForEachTwoTimePaths.rateAt	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.turnForTwo	TurnForEachTwoTimePaths.turnForTwo	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.DifferByOwnZero	TurnForEachTwoTimePaths.DifferByOwnZero	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.same_turns_for_two_if_and_only_if_marks_differ_by_own_zero	TurnForEachTwoTimePaths.same_turns_for_two_if_and_only_if_marks_differ_by_own_zero	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.rateAt_eq_add_mul	TurnForEachTwoTimePaths.rateAt_eq_add_mul	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.turn_for_two_is_one_for_all_if_and_only_if_pair_picks_add	TurnForEachTwoTimePaths.turn_for_two_is_one_for_all_if_and_only_if_pair_picks_add	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.turn_for_two_is_one_for_all_if_and_only_if_more_strands_only_run_zero	TurnForEachTwoTimePaths.turn_for_two_is_one_for_all_if_and_only_if_more_time_paths_only_run_zero	Dec 27, 2026	one turn for each two paths, exactly when paths standing by show only as a zero that runs
+physics	TurnForEachTwoStrands.clock_with_two_rates_has_a_turn_for_two	TurnForEachTwoTimePaths.clock_with_two_rates_has_a_turn_for_two	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.pairsAmong	TurnForEachTwoTimePaths.pairsAmong	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.pairTurn_equal_one_turn_for_each_pair	TurnForEachTwoTimePaths.pairTurn_equal_one_turn_for_each_pair	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	TurnForEachTwoStrands.turn_for_two_of_items_of_record	TurnForEachTwoTimePaths.turn_for_two_of_items_of_record	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.moved	EachTimePathAddsItsMotion.moved	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.MadeOfStrands	EachTimePathAddsItsMotion.MadeOfTimePaths	Dec 27, 2026	a clock whose motion goes by the count of paths in its cell
+physics	StrandsAreMotion.StrandsAreItsMotion	EachTimePathAddsItsMotion.EachTimePathAddsSameMotion	Dec 27, 2026	each path adds the same bit of motion, and not nought
+physics	StrandsAreMotion.CrowdDrawsNoMore	EachTimePathAddsItsMotion.CrowdDrawsNoMore	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.StrandsAreKept	EachTimePathAddsItsMotion.TimePathsAreKept	Dec 27, 2026	a tick makes no path and loses none
+physics	StrandsAreMotion.crowd_draws_no_more_when_strands_are_kept	EachTimePathAddsItsMotion.crowd_draws_no_more_when_time_paths_are_kept	Dec 27, 2026	if paths are kept, as many come over whoever stands by
+physics	StrandsAreMotion.motion_gained_is_same_for_any_count	EachTimePathAddsItsMotion.motion_gained_is_same_for_any_count	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.some_two_strands_get_a_turn_when_pull_is_not_always_nought	EachTimePathAddsItsMotion.some_two_time_paths_get_a_turn_when_pull_is_not_always_nought	Dec 27, 2026	a pull that is not always nought gives some two paths a turn
+physics	StrandsAreMotion.strands_are_motion_if_and_only_if_crowd_draws_no_more	EachTimePathAddsItsMotion.each_time_path_adds_same_motion_if_and_only_if_crowd_draws_no_more	Dec 27, 2026	the same motion for each path, exactly when a crowd draws no more
+physics	StrandsAreMotion.strands_are_motion_when_strands_are_kept	EachTimePathAddsItsMotion.each_time_path_adds_same_motion_when_time_paths_are_kept	Dec 27, 2026	the same motion for each path, if paths are kept
+physics	StrandsAreMotion.pulls_cancel_round_ring_when_strands_are_kept	EachTimePathAddsItsMotion.pulls_cancel_round_ring_when_time_paths_are_kept	Dec 27, 2026	on a ring of three such clocks the pulls add up to nought
+physics	StrandsAreMotion.pulledByBothGaps	EachTimePathAddsItsMotion.pulledByBothGaps	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.crowdFollowsGaps	EachTimePathAddsItsMotion.crowdFollowsGaps	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.leavingByGaps	EachTimePathAddsItsMotion.leavingByGaps	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.clock_made_of_kept_strands_meets_all_conditions	EachTimePathAddsItsMotion.clock_made_of_kept_time_paths_meets_all_conditions	Dec 27, 2026	a clock that meets every condition
+physics	StrandsAreMotion.crowdOnDial	EachTimePathAddsItsMotion.crowdOnDial	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.motion_counts_steps_when_more_come_to_a_crowd	EachTimePathAddsItsMotion.motion_counts_steps_when_more_come_to_a_crowd	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.pulledByOne	EachTimePathAddsItsMotion.pulledByOne	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.crowdDoubles	EachTimePathAddsItsMotion.crowdDoubles	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.marksOfDoublings	EachTimePathAddsItsMotion.marksOfDoublings	Dec 27, 2026	as before; only the module is renamed, path for strand
+physics	StrandsAreMotion.clock_made_of_strands_that_are_not_motion	EachTimePathAddsItsMotion.clock_made_of_time_paths_that_add_different_motion	Dec 27, 2026	a clock of paths that are not kept, whose paths add unequal motion
+physics	AnyNumberOfSteps.steps_on_two_strands_swap	AnyNumberOfSteps.steps_on_two_time_paths_swap	Dec 27, 2026	adding steps on two paths trade places
+physics	OneHiddenOrder.strandsMeet	OneHiddenOrder.timePathsMeet	Dec 27, 2026	do these two paths meet
+math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring

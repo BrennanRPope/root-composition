@@ -2,7 +2,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from the author's own write-up, so it can be read in the repo. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its counts are from that day; [ASSUMPTIONS.md](../ASSUMPTIONS.md) and [THEOREMS.md](THEOREMS.md) have the current ones.
+> Copied into the repo on Nov 29, 2026 from the author's own write-up, so it can be read in the repo. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its counts are from that day; [ASSUMPTIONS.md](../ASSUMPTIONS.md) and [THEOREMS.md](THEOREMS.md) have the current ones, module by module.
 
 Every Lean proof in the project now compiles as one library built on a shared mult-add base: 2,735 theorems, none left as sorry, using core Lean only.
 
@@ -104,9 +104,9 @@ These were checked numerically or with sympy, but never written in Lean.
 
 ## Files
 
-All in the lean-library folder under math-theory:
+All in the `lean-library/` folder:
 
 - **README.md:** status, how to build, the layout, and how to add a new proof.
-- **THEOREMS.md:** every one of the 2,735 theorems with its one-line meaning.
+- **THEOREMS.md:** every theorem with its one-line meaning.
 - **theorems.tsv:** the same list as data.
 - **build.sh:** rebuilds what changed and runs the checks.

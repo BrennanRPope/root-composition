@@ -4,8 +4,8 @@
 
   Companion: topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`; its numbers are the repo's own fractions
-  (`Moves.Fraction`) with the choice-free provers, and besides those it imports only the shared `sq_nonneg` lemma (one
-  proof per fact, Dec 17, 2026).
+  (`Moves.Fraction`) with the choice-free provers, and facts the library already proves, like a square never being
+  negative, are cited from there (one proof per fact, Dec 17, 2026).
 
   A lean of a clock's time direction is a pair (a, b): the new time direction is a·(time) + b·(space), and its speed
   is b / a. Two ways to lean: circular (a² + b² = r², the way axiom 6's turns turn) or hyperbolic (a² − b² = 1).
@@ -129,7 +129,8 @@
      `speed_top`: it reaches c at cos k = 0; `speed_rest`: 0 at cos k = 1; `massless_light`: with no turn weight every
      moving wave goes at light speed. Known: Feynman checkerboard, quantum walks. Rests on axiom 6's tick and axiom 7 (flagged).
 -/
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
@@ -375,14 +376,8 @@ theorem moller_shift (a b M S : Moves.Fraction) (ha : a ≠ 0) (hM : M ≠ 0) :
   have : a * M ≠ 0 := by intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> contradiction
   constructive_arith
 
-/-- A nonzero square is positive. -/
-theorem sq_pos' {α : Type} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
-    [Lean.Grind.OrderedRing α] [DecidableLE α] (x : α) (h : x ≠ 0) : 0 < x * x := by
-  rcases OrderedFieldFacts.le_total (a := 0) (b := x) with h' | h'
-  · have hx : 0 < x := by constructive_arith
-    exact OrderedFieldFacts.mul_pos hx hx
-  · have hx : 0 < -x := by constructive_arith
-    have := OrderedFieldFacts.mul_pos hx hx; constructive_arith
+-- `sq_pos'` (x ≠ 0 gives 0 < x·x): one direction of `OrderedFieldFacts.mul_self_pos`, kept there
+-- (one proof per fact, Dec 27, 2026).
 
 /-- The shift stays inside the disc of radius S / M (Møller's radius, S/(Mc)): at speeds below light it is smaller. -/
 theorem moller_inside (a b M S : Moves.Fraction) (h : b * b < a * a) (ha : a ≠ 0) :
@@ -392,13 +387,13 @@ theorem moller_inside (a b M S : Moves.Fraction) (h : b * b < a * a) (ha : a ≠
   · left
     have hq : (b / a) * (b / a) < 1 := by
       have e : (b / a) * (b / a) = (b * b) / (a * a) := by constructive_arith
-      have ha2 : 0 < a * a := sq_pos' a ha
+      have ha2 : 0 < a * a := OrderedFieldFacts.mul_self_pos.2 ha
       rw [e]
       have hm : b * b / (a * a) * (a * a) = b * b := OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ne_of_gt ha2)
       apply OrderedFieldFacts.lt_of_le_imp_false; intro h1
       have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt ha2)
       constructive_arith
-    have hs2 : 0 < (S / M) * (S / M) := sq_pos' _ hS
+    have hs2 : 0 < (S / M) * (S / M) := OrderedFieldFacts.mul_self_pos.2 hS
     have := OrderedFieldFacts.mul_lt_mul_of_pos_right hq hs2
     constructive_arith
 
@@ -420,16 +415,16 @@ theorem light_moved_across (c s : Moves.Fraction) (hs : s ≠ 0) : turnAcross c 
   simp only [turnAcross] at this
   exact hs (by constructive_arith)
 
--- `sqn` (A square is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sqn` (A square is never negative): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **At the wall the writer has to sit at the centre.** If the centre moves at light speed (1 along x) and the writer adds a turning velocity u, then u and its half-turn opposite −u can't both keep the writer at or below light unless u = 0, for every axis, propeller included. -/
 theorem wall_writer_centred (ux uy uz : Moves.Fraction)
     (h₁ : (1 + ux) * (1 + ux) + uy * uy + uz * uz ≤ 1)
     (h₂ : (1 - ux) * (1 - ux) + uy * uy + uz * uz ≤ 1) :
     ux = 0 ∧ uy = 0 ∧ uz = 0 := by
-  have a := Moves.Missing.sq_nonneg ux
-  have b := Moves.Missing.sq_nonneg uy
-  have c := Moves.Missing.sq_nonneg uz
+  have a := OrderedFieldFacts.mul_self_nonneg ux
+  have b := OrderedFieldFacts.mul_self_nonneg uy
+  have c := OrderedFieldFacts.mul_self_nonneg uz
   have hx : ux * ux = 0 := by constructive_arith
   have hy : uy * uy = 0 := by constructive_arith
   have hz : uz * uz = 0 := by constructive_arith
@@ -1100,7 +1095,7 @@ theorem det_sq (x : M3) : det3 (x * x) = det3 x * det3 x := by
     g*a + h*d + i*g, g*b + h*e + i*h, g*c + h*f + i*i⟩ = det3 ⟨a, b, c, d, e, f, g, h, i⟩ * det3 ⟨a, b, c, d, e, f, g, h, i⟩
   simp only [det3, CornerWeights.det3]; constructive_arith
 
--- `sq_nn3`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn3`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- No mass turn on three real parts: nothing squares to −1. -/
 theorem no_turn_three (B : M3) : B * B ≠ negI := by
@@ -1108,7 +1103,7 @@ theorem no_turn_three (B : M3) : B * B ≠ negI := by
   have h1 := det_sq B
   rw [hB] at h1
   have : det3 negI = -1 := by simp [det3, CornerWeights.det3, negI]; constructive_arith
-  have := Moves.Missing.sq_nonneg (det3 B)
+  have := OrderedFieldFacts.mul_self_nonneg (det3 B)
   constructive_arith
 
 -- `no_turn_one` (Nor on one real part): no plain number squares to −1; proved once, now for the constructive reals, as `WhyComplex.real_no_turn` (one proof per fact, Dec 17, 2026; moved to constructive reals Dec 20, 2026).
@@ -1309,9 +1304,9 @@ def speed (D : Moves.Fraction) : Moves.Fraction := mag (Wall.speed (D * D))
 /-- The moving clock's rate against a resting one: 2D/(D² + 1), the 1/a of the lean (a² = (s + 1)²/(4s), s = D²). -/
 def rate (D : Moves.Fraction) : Moves.Fraction := 2 * D / (D * D + 1)
 
--- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem den_pos (D : Moves.Fraction) : 0 < D * D + 1 := by have := Moves.Missing.sq_nonneg D; constructive_arith
+theorem den_pos (D : Moves.Fraction) : 0 < D * D + 1 := by have := OrderedFieldFacts.mul_self_nonneg D; constructive_arith
 
 theorem mag_sq (x : Moves.Fraction) : mag x * mag x = x * x := by unfold mag; split <;> constructive_arith
 
@@ -1657,14 +1652,14 @@ def speedSq (c p : Moves.Fraction) : Moves.Fraction := c * c * (1 - p * p) / (1 
 
 /-- With a turn weight (s ≠ 0, so c² < 1), no wave outruns c: speed² ≤ c² < 1. -/
 theorem speed_below (c p : Moves.Fraction) (hc : c * c < 1) (hp : p * p ≤ 1) : speedSq c p ≤ c * c := by
-  have h0 := Moves.Missing.sq_nonneg c
+  have h0 := OrderedFieldFacts.mul_self_nonneg c
   have hd : 0 < 1 - c * c * p * p := by
     have : c * c * (p * p) ≤ c * c * 1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hp h0
     constructive_arith
   have hm : speedSq c p * (1 - c * c * p * p) = c * c * (1 - p * p) := by
     unfold speedSq; exact OrderedFieldFacts.div_mul_cancel (by constructive_arith)
   have key : c * c * (1 - p * p) ≤ c * c * (1 - c * c * p * p) := by
-    have h1 : 0 ≤ c * c * (p * p) := OrderedFieldFacts.mul_nonneg h0 (Moves.Missing.sq_nonneg p)
+    have h1 : 0 ≤ c * c * (p * p) := OrderedFieldFacts.mul_nonneg h0 (OrderedFieldFacts.mul_self_nonneg p)
     have h2 : c * c * (p * p) * (c * c) ≤ c * c * (p * p) * 1 :=
       OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.le_of_lt hc) h1
     constructive_arith

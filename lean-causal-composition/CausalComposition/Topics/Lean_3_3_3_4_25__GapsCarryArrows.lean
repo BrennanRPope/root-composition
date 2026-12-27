@@ -10,7 +10,7 @@
   3. What carries it. `every_arrow_is_one_motion_and_one_gap`; `arrow_of_ticked_readings`; `readings_carry_arrow_through_every_history`: a clock's motion and its gap to the neighbour, through any ticks and looks.
   4. The two halves. `trades_with_far_gap_if_and_only_if_rest_and_shares`: a far gap that ticks is a far step of 3.3.3.4.24 with weights 1, 1 and −1, so it leaves fixed shares and any rest. A far look asks one plain thing of a rule here, that it writes nought on a blank page. `adds_if_and_only_if_trades_with_far_row_and_look`: so the result of 3.3.3.4.24 with the rest set to nought is adding. `adds_if_and_only_if_trades_with_far_gap_and_look` is the case of the far gap.
 
-  Two readings are put in here, and neither is adopted: a gap is a reading of its own (`Readings`), and each strand has its own set of these clocks, which only looks reach (`lookReadings`).
+  Two readings are put in here, and neither is adopted: a gap is a reading of its own (`Readings`), and each path has its own set of these clocks, which only looks reach (`lookReadings`).
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_24__FarStepAndRest
 import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks
@@ -58,7 +58,7 @@ theorem gaps_of_one_table_total_zero (o : Row C) (value : C → Int) : total (ga
 theorem total_gap_unchanged_by_own_zeros (o : Row C) (gap zero : C → Int) : (total fun j => gap j + gapOf o zero j) = total gap := by
   rw [total_add, gaps_of_one_table_total_zero, Int.add_zero]
 
-/-- **A look leaves an arrow of no table.** Plain words: someone looks, and the strand is here. Its arrow stays in this one cell. If it points across at all, no value for each clock gives it, whatever the values and however big the ring.
+/-- **A look leaves an arrow of no table.** Plain words: someone looks, and the thing that follows the path is here. Its arrow stays in this one cell. If it points across at all, no value for each clock gives it, whatever the values and however big the ring.
 Shape: a staircase that closes on itself can't have just one step. -/
 theorem look_leaves_arrow_of_no_table (o : Row C) {across : Int} (points : across ≠ 0) (here : C) : ¬ ∃ (scale : Int) (value : C → Int), ∀ j, off scale (value j) (value (o.back j)) = across * unit here j := fun ⟨scale, value, made⟩ => points <| by
   have left : (total fun j => scale * gapOf o value j) = 0 := by rw [total_times, gaps_of_one_table_total_zero, Int.mul_zero]
@@ -152,7 +152,7 @@ theorem strengthAlong_nonneg (s : Nat → Int) (o : Nat → Row C) (j i : C) : �
   | 0 => Int.le_refl 0
   | n + 1 => by
     have one : ∀ k : C, 0 ≤ unit k i := fun k => by unfold unit; by_cases e : i = k <;> simp only [e, ite_true, ite_false] <;> decide
-    exact Int.add_nonneg (strengthAlong_nonneg s o j i n) (Int.mul_nonneg (CircleOp.JetFields.sq_nonneg_int _) (Int.add_nonneg (one _) (one _)))
+    exact Int.add_nonneg (strengthAlong_nonneg s o j i n) (Int.mul_nonneg (OrderedFieldFacts.mul_self_nonneg _) (Int.add_nonneg (one _) (one _)))
 
 omit [Entries C] in
 /-- A link pulls both its ends alike: next door this way is next door back. -/
@@ -175,10 +175,10 @@ theorem strengthAlong_next_pos (s : Nat → Int) (o : Nat → Row C) (j : C) : �
     have one : ∀ k l : C, 0 ≤ unit k l := fun k l => by unfold unit; by_cases e : l = k <;> simp only [e, ite_true, ite_false] <;> decide
     by_cases e : i = n
     · subst e
-      have square : 0 < s i * s i := Int.lt_iff_le_and_ne.2 ⟨CircleOp.JetFields.sq_nonneg_int _, fun h => pulling ((Int.mul_eq_zero.1 h.symm).elim id id)⟩
+      have square : 0 < s i * s i := Int.lt_iff_le_and_ne.2 ⟨OrderedFieldFacts.mul_self_nonneg _, fun h => pulling ((Int.mul_eq_zero.1 h.symm).elim id id)⟩
       refine Int.add_pos_of_nonneg_of_pos (strengthAlong_nonneg s o j _ i) (Int.mul_pos square (Int.add_pos_of_nonneg_of_pos (one _ _) ?_))
       rw [show unit ((o i).next j) ((o i).next j) = 1 from ite_eq_left rfl]; decide
-    · exact Int.add_pos_of_pos_of_nonneg (strengthAlong_next_pos s o j n i (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ small) e) pulling) (Int.mul_nonneg (CircleOp.JetFields.sq_nonneg_int _) (Int.add_nonneg (one _ _) (one _ _)))
+    · exact Int.add_pos_of_pos_of_nonneg (strengthAlong_next_pos s o j n i (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ small) e) pulling) (Int.mul_nonneg (OrderedFieldFacts.mul_self_nonneg _) (Int.add_nonneg (one _ _) (one _ _)))
 
 /-- A mirror passes over to the totals. -/
 theorem total_mirror (c : Int) (s : Nat → Int) (o : Nat → Row C) : ∀ n (ψ : Corner n → C → Int) p, total (mirror c s o n ψ p) = mirror c s (stay Unit) n (fun q _ => total (ψ q)) p ()
@@ -312,10 +312,10 @@ theorem recipe_from_values_makes_proportional_totals {c : Int} {s : Nat → Int}
   rw [parted, ← together, weighed, ← total_times]
   exact total_congr fun j => by rw [flat p j start]; constructive_ring
 
-/-- What a look leaves, if the strand is found at the cell k. -/
+/-- What a look leaves, if the thing that follows the path is found at the cell k. -/
 def foundAt {n : Nat} (k : C) (ψ : Corner n → C → Int) : Corner n → C → Int := fun q i => ψ q i * unit k i
 
-/-- **No recipe from values makes what every look leaves.** Plain words: a strand stood here. One tick, then someone looks. It is found here still, or next door along one direction. Take any recipe that makes arrows from the clocks' values now and before, adds, and keeps step. It can't make both arrows, whatever the values and up to any size.
+/-- **No recipe from values makes what every look leaves.** Plain words: the thing that follows a path stood here. One tick, then someone looks. It is found here still, or next door along one direction. Take any recipe that makes arrows from the clocks' values now and before, adds, and keeps step. It can't make both arrows, whatever the values and up to any size.
 Shape: the arrow found next door points along, the one found here points partly across. The recipe has only one line to give.
 Given: some stays (c ≠ 0), some goes (s n ≠ 0), and the world isn't so small that two steps lead back. -/
 theorem no_recipe_from_values_makes_both_looks {c : Int} {s : Nat → Int} {o : Nat → Row C} {n : Nat} (counts : 0 < TwoMirrors.whole c s (n + 1)) (joined : Joined s o (n + 1)) (stays : c ≠ 0) (goes : s n ≠ 0)
@@ -412,7 +412,7 @@ theorem arrow_of_ticked_readings (o : Row C) (k m : Int) (r : Readings C) : arro
   · rw [turned.1]; simp only [arrowOf, tickReadings]; rw [o.there]; constructive_ring
   · rw [turned.2]; simp only [arrowOf, tickReadings]; constructive_ring
 
-/-- What a look leaves of the readings, if the strand is found among the cells that say yes: nought everywhere else. Here the second reading enters: each strand has its own set of these clocks, and only looks reach them. It is put in, and not adopted. -/
+/-- What a look leaves of the readings, if the thing that follows the path is found among the cells that say yes: nought everywhere else. Here the second reading enters: each path has its own set of these clocks, and only looks reach them. It is put in, and not adopted. -/
 def lookReadings (kept : C → Bool) (r : Readings C) : Readings C := ⟨fun j => if kept j then r.motion j else 0, fun j => if kept j then r.gap j else 0⟩
 
 omit [Entries C] [DecidableEq C] in
@@ -432,7 +432,7 @@ theorem every_arrow_is_one_motion_and_one_gap {a b t : Int} (counts : a + b ≠ 
     exact Int.eq_of_mul_eq_mul_left counts (by constructive_linarith)
   cases r; cases q; cases gaps; cases motions; rfl
 
-/-- What can happen to a strand on a ring: a tick, or a look that finds it among some cells. -/
+/-- What can happen to a thing that follows a path on a ring: a tick, or a look that finds it among some cells. -/
 inductive Event (C : Type)
   | tick
   | look (kept : C → Bool)
@@ -447,7 +447,7 @@ def Event.onReadings (o : Row C) (a b : Int) : Readings C → Event C → Readin
   | r, .tick => tickReadings o a b r
   | r, .look kept => lookReadings kept r
 
-/-- **The link holds through every look.** Plain words: start with the readings that make the strand's arrow. Let the clocks tick and let anyone look, as often as they like and in any order. The readings still make the arrow that the log has written.
+/-- **The link holds through every look.** Plain words: start with the readings that make the path's arrow. Let the clocks tick and let anyone look, as often as they like and in any order. The readings still make the arrow that the log has written.
 Shape: the staircase may be left climbing, and that is no trouble when each step is a reading of its own. -/
 theorem readings_carry_arrow_through_every_history (o : Row C) {k m : Int} (some : 0 < m * m + k * k) (scale : Int) : ∀ (history : List (Event C)) (l : Log (OnRing C)) (r : Readings C), (∀ x, arrowOf (m * m) (k * k) (k * m) r x = scale * l.record x) →
     ∀ x, arrowOf (m * m) (k * k) (k * m) (history.foldl (Event.onReadings o (m * m) (k * k)) r) x = scale * (Log.andThen l (history.map (Event.step o some))).record x

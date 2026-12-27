@@ -41,7 +41,7 @@ inside = [r for r in rows if r["where"] == "inside"]; path = [r for r in rows if
 check("K5 growing row, tie below the cap: a clump inside the stretch and off the light path changes neither reading",
       all(r["tie"] == 0 for r in inside), f"{len(inside)} clumps; ties without a clump {sorted({r['base'] for r in rows})}, cap 100")
 same = [r["tie"] for r in path if r["M"] in (12, 14, 15)]
-check("K6 on the light path the tie moves by a few strands and not in proportion: equal-sized clumps give different changes",
+check("K6 on the light path the tie moves by a few paths and not in proportion: equal-sized clumps give different changes",
       min(same) < max(same) and max(r["tie"] for r in path) <= 8, f"clumps of 12 to 15 meetings: {min(same)} to {max(same)}; of 60: "
       f"{min(r['tie'] for r in path if r['M'] == 60)} to {max(r['tie'] for r in path if r['M'] == 60)}")
 print(f"\n{n_pass}/{n} pass")

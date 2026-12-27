@@ -1,4 +1,4 @@
-"""3.3.3.4.28 figures. ws1: a share of whole pulls lands on the chord, as high as the share of the sine. ws2: tick after tick the crowd's average hands shrink. ws3: what a crowd loses, a strand keeps across."""
+"""3.3.3.4.28 figures. ws1: a share of whole pulls lands on the chord, as high as the share of the sine. ws2: tick after tick the crowd's average hands shrink. ws3: what a crowd loses, a path keeps across."""
 import os, sys, pathlib, runpy
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -43,9 +43,9 @@ save(fig, "ws2_the_average_fades.png")
 
 # ws3: k = m = 1, a cell showing 3 and the next -1: 2 * (9 + 1) = 20, the mix 3 - 1 = 2, across 1 * (-1 - 3) = -4
 fig, ax = plt.subplots(figsize=(8, 5.6)); fig.subplots_adjust(left=.03, right=.97, top=.8, bottom=.1); ax.axis("off")
-for y, name, second, color, style in ((1, "A crowd of clocks", "lost: 16", "white", dict(edgecolor=GREY, ls=(0, (4, 3)), lw=2)), (0, "A strand", "kept across: 16", BLUE, dict(edgecolor=BLUE, lw=2))):
+for y, name, second, color, style in ((1, "A crowd of clocks", "lost: 16", "white", dict(edgecolor=GREY, ls=(0, (4, 3)), lw=2)), (0, "A path", "kept across: 16", BLUE, dict(edgecolor=BLUE, lw=2))):
     ax.barh(y, 4, color=ORANGE, height=.42, edgecolor=ORANGE, lw=2); ax.barh(y, 15.8, left=4.2, color=color, height=.42, **style)
     ax.text(0, y + .27, name, va="bottom", fontsize=17); ax.text(2, y, "4", ha="center", va="center", color="white"); ax.text(12.1, y, second, ha="center", va="center", color="white" if y == 0 else INK)
 ax.set_xlim(-.1, 20.2); ax.set_ylim(-.3, 1.6)
-fig.text(.03, .91, "Same mix. The strand keeps the rest", fontsize=20); fig.text(.03, .845, "Orange: the square of the mix, for a cell with 3 and its neighbour with −1.", color=GREY, fontsize=15)
-save(fig, "ws3_a_strand_keeps_the_rest.png")
+fig.text(.03, .91, "Same mix. The path keeps the rest", fontsize=20); fig.text(.03, .845, "Orange: the square of the mix, for a cell with 3 and its neighbour with −1.", color=GREY, fontsize=15)
+save(fig, "ws3_a_path_keeps_the_rest.png")

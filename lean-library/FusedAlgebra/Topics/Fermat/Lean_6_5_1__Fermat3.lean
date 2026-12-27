@@ -270,7 +270,6 @@ instance : HPow Eis Nat Eis := ⟨npow⟩
 @[simp] theorem one_re : (1 : Eis).re = 1 := rfl
 @[simp] theorem one_im : (1 : Eis).im = 0 := rfl
 theorem pow_zero' (x : Eis) : x ^ 0 = ⟨1, 0⟩ := rfl
-theorem pow_succ' (x : Eis) (n : Nat) : x ^ (n + 1) = x ^ n * x := rfl
 
 instance : Lean.Grind.CommRing Eis where
   add_zero := by intro a; ext <;> simp
@@ -295,6 +294,9 @@ instance : Lean.Grind.CommRing Eis where
   intCast_ofNat := by intro n; rfl
   intCast_neg := by intro i; ext <;> simp
   mul_comm := by intro a b; ext <;> simp <;> constructive_arith
+
+-- `pow_succ'` (x^(n+1) = x^n·x): same statement as `OrderedFieldFacts.pow_succ`, kept there (one proof per fact,
+-- Dec 27, 2026).
 
 instance : Dvd Eis := ⟨fun a b => ∃ c, b = a * c⟩
 
@@ -333,28 +335,26 @@ theorem N_conj (x : Eis) : N (conj x) = N x := by
 theorem mul_conj (x : Eis) : x * conj x = ⟨N x, 0⟩ := by
   ext <;> simp [conj, N] <;> constructive_arith
 
--- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem sq_pos' {x : Int} (h : x ≠ 0) : 0 < x * x := by
-  rcases Int.lt_or_gt_of_ne h with h | h
-  · exact Int.mul_pos_of_neg_of_neg h h
-  · exact Int.mul_pos h h
+-- `sq_pos'` (x ≠ 0 gives 0 < x·x): one direction of `OrderedFieldFacts.mul_self_pos`, kept there
+-- (one proof per fact, Dec 27, 2026).
 
 theorem four_N (x : Eis) : 4 * N x = (2 * x.re - x.im) * (2 * x.re - x.im) + 3 * (x.im * x.im) := by
   simp only [N]; constructive_arith
 
 theorem N_nonneg (x : Eis) : 0 ≤ N x := by
-  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * x.re - x.im)
-  have h2 := CircleOp.JetFields.sq_nonneg_int x.im
+  have h1 := OrderedFieldFacts.mul_self_nonneg (2 * x.re - x.im)
+  have h2 := OrderedFieldFacts.mul_self_nonneg x.im
   have := four_N x
   constructive_linarith_cases
 
 theorem eq_zero_of_N {x : Eis} (h : N x = 0) : x = 0 := by
   have h4 := four_N x
-  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * x.re - x.im)
+  have h1 := OrderedFieldFacts.mul_self_nonneg (2 * x.re - x.im)
   have him : x.im = 0 := by
     apply Decidable.byContradiction; intro hne
-    have := sq_pos' hne
+    have := OrderedFieldFacts.mul_self_pos.2 hne
     constructive_linarith_cases
   have hre : x.re * x.re = 0 := by simp only [N, him] at h; constructive_arith
   rcases Int.mul_eq_zero.1 hre with e | e <;> ext <;> simp_all
@@ -390,8 +390,8 @@ theorem N_of_isUnit {u : Eis} (h : IsUnit u) : N u = 1 := by
   exact Int.eq_one_of_mul_eq_one_right (N_nonneg u) this.symm
 
 theorem small_of_sq_le_one {b : Int} (h : b * b ≤ 1) : b = -1 ∨ b = 0 ∨ b = 1 := by
-  have h1 := CircleOp.JetFields.sq_nonneg_int (b - 2)
-  have h2 := CircleOp.JetFields.sq_nonneg_int (b + 2)
+  have h1 := OrderedFieldFacts.mul_self_nonneg (b - 2)
+  have h2 := OrderedFieldFacts.mul_self_nonneg (b + 2)
   have : -1 ≤ b ∧ b ≤ 1 := by constructive_arith
   constructive_linarith_cases
 
@@ -399,7 +399,7 @@ theorem small_of_sq_le_one {b : Int} (h : b * b ≤ 1) : b = -1 ∨ b = 0 ∨ b 
 theorem units_list {u : Eis} (h : N u = 1) :
     u = ⟨1, 0⟩ ∨ u = ⟨-1, 0⟩ ∨ u = ⟨0, 1⟩ ∨ u = ⟨0, -1⟩ ∨ u = ⟨1, 1⟩ ∨ u = ⟨-1, -1⟩ := by
   have h4 := four_N u
-  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * u.re - u.im)
+  have h1 := OrderedFieldFacts.mul_self_nonneg (2 * u.re - u.im)
   have hb : u.im * u.im ≤ 1 := by constructive_linarith_cases
   obtain ⟨a, b⟩ := u
   simp only [N] at h h4 hb
@@ -785,8 +785,8 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
     exact hz0 (by have := eq_zero_of_cube this; constructive_linarith_cases)
   have hodd := odd_norm hpar
   have hN1 : 1 ≤ p^2 + 3*q^2 := by
-    have := Eis.sq_pos' hp0
-    have := CircleOp.JetFields.sq_nonneg_int q
+    have := OrderedFieldFacts.mul_self_pos.2 hp0
+    have := OrderedFieldFacts.mul_self_nonneg q
     have e : p^2 + 3*q^2 = p*p + 3*(q*q) := by constructive_ring
     rw [e]; constructive_linarith
   by_cases h3 : (3 : Int) ∣ p
@@ -875,8 +875,8 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
           · rw [e] at o1; exact absurd o1 (by decide)
         · rw [e] at o2; exact absurd o2 (by decide)
       have hQ : 1 ≤ (q^2 + 3*r^2).natAbs := by
-        have := CircleOp.JetFields.sq_nonneg_int q
-        have := Eis.sq_pos' hr0
+        have := OrderedFieldFacts.mul_self_nonneg q
+        have := OrderedFieldFacts.mul_self_pos.2 hr0
         have h1 : 1 ≤ q^2 + 3*r^2 := by
           have e : q^2 + 3*r^2 = q*q + 3*(r*r) := by constructive_ring
           rw [e]; constructive_linarith
@@ -951,8 +951,8 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
       · exfalso
         have hq0 : q = 0 := by
           apply Decidable.byContradiction; intro hq
-          have := Eis.sq_pos' hq
-          have := Eis.sq_pos' hp0
+          have := OrderedFieldFacts.mul_self_pos.2 hq
+          have := OrderedFieldFacts.mul_self_pos.2 hp0
           have e : p^2 + 3*q^2 = p*p + 3*(q*q) := by constructive_ring
           rw [e] at hbig
           have := Int.not_le.mp hbig

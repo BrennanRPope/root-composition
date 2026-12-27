@@ -10,7 +10,7 @@
   1. `length_held_if_and_only_if_columns_at_right_angles`: a step writes a rest and fixed shares of any finite number of hands. The total of its squares is the same whatever the hands show exactly when all that it writes stands at right angles: the rest to every column, every two columns to each other, and the two columns of one hand equally long.
   2. `one_hand_at_most_is_read_when_order_hidden_and_length_held`: a step that writes one arrow, hides its order from a far step that adds weighted pages, and holds the arrow's length reads one hand at most: its own, or a neighbour's, and never both. A plane has no room for a second.
   3. Relativity's job, `length_of_pulled_hand_not_held`: clocks whose arrows go on straight, twice now less before, can't be hands. Not with no pull, and no pull of this kind mends it: one that hides its order from such a far step, has a zero of its own and doesn't ask what was shown before.
-  4. Quantum theory's job, `tick_of_strand_holds_length_of_no_cell`: a strand's tick lets the length go in every cell whose next cell is another one. `tick_of_strand_holds_total`: over all cells it holds the total of the squares.
+  4. Quantum theory's job, `tick_of_time_path_holds_length_of_no_cell`: a path's tick lets the length go in every cell whose next cell is another one. `tick_of_time_path_holds_total`: over all cells it holds the total of the squares.
   5. The way round, `pull_on_dial_is_rest_and_whole_marks_for_each_mark`: a hand kept as a mark on a dial has its length for free. Then a pull that hides its order from a far clock that coasts goes in whole marks for each mark of the gap.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_23__SinePullOnArrows
@@ -214,8 +214,8 @@ theorem eq_zero_of_dot_eq_zero {v p q : Bool → Int} (first : dot v p = 0) (sec
     have h : area * area = (p false * p false + p true * p true) * (q false * q false + q true * q true) - (p false * q false + p true * q true) * (p false * q false + p true * q true) := by show (p false * q true - p true * q false) * (p false * q true - p true * q false) = _; constructive_ring
     rw [h, square, ← even]; constructive_ring
   have long : p false * p false + p true * p true ≠ 0 := fun none => by
-    have a := CircleOp.JetFields.sq_nonneg_int (p false)
-    have c := CircleOp.JetFields.sq_nonneg_int (p true)
+    have a := OrderedFieldFacts.mul_self_nonneg (p false)
+    have c := OrderedFieldFacts.mul_self_nonneg (p true)
     cases b
     · exact live ((Int.mul_eq_zero.1 (show p false * p false = 0 from Int.le_antisymm (by constructive_linarith) a)).elim id id)
     · exact live ((Int.mul_eq_zero.1 (show p true * p true = 0 from Int.le_antisymm (by constructive_linarith) c)).elim id id)
@@ -339,15 +339,15 @@ theorem length_of_pulled_hand_not_held {q : Int} (grows : q ≠ 0) {pull : (Read
 
 end Clocks
 
-/-! ## 4. The tick of a strand -/
+/-! ## 4. The tick of a path -/
 
-section Strand
+section TimePath
 variable [Entries C] [DecidableEq C]
 
-/-- **A strand's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. Its two numbers may be any but both nought. (`line_turns` says it for arrows of any length.)
+/-- **A path's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. Its two numbers may be any but both nought. (`line_turns` says it for arrows of any length.)
 
 *Shape:* over the whole record the columns of the tick stand at right angles, and there are as many directions as columns, so all of them fit. -/
-theorem tick_of_strand_holds_total (o : Row C) {k m : Int} (some : 0 < m * m + k * k) : LengthHeld (onArrows (lineTable o k m)) := by
+theorem tick_of_time_path_holds_total (o : Row C) {k m : Int} (some : 0 < m * m + k * k) : LengthHeld (onArrows (lineTable o k m)) := by
   have turned := line_turns o some
   have columns : ∀ x y, dot (fun z => lineTable o k m z x) (fun z => lineTable o k m z y) = ((m * m + k * k) * (m * m + k * k)) * still x y := fun x y => congrFun (congrFun turned.columns x) y
   have none : (total fun _ : C × Bool => (0 : Int)) = 0 := total_zero
@@ -357,10 +357,10 @@ theorem tick_of_strand_holds_total (o : Row C) {k m : Int} (some : 0 < m * m + k
   · rw [columns, show (still x y : Int) = 0 from ite_eq_right other, Int.mul_zero]
   · rw [columns, columns, show (still (i, false) (i, false) : Int) = 1 from ite_eq_left rfl, show (still (i, true) (i, true) : Int) = 1 from ite_eq_left rfl]
 
-/-- **A strand's tick holds the length of no cell.** Plain words: the tick lets each cell read itself and the next one. So it keeps the length of no single cell's arrow, wherever the next cell is another one.
+/-- **A path's tick holds the length of no cell.** Plain words: the tick lets each cell read itself and the next one. So it keeps the length of no single cell's arrow, wherever the next cell is another one.
 
 *Shape:* in one cell there are only two directions, and one hand fills them. -/
-theorem tick_of_strand_holds_length_of_no_cell (o : Row C) {k m : Int} (stays : k ≠ 0) (goes : m ≠ 0) {j : C} (moves : o.next j ≠ j) : ¬ LengthHeld fun w part => onArrows (lineTable o k m) w (j, part) := by
+theorem tick_of_time_path_holds_length_of_no_cell (o : Row C) {k m : Int} (stays : k ≠ 0) (goes : m ≠ 0) {j : C} (moves : o.next j ≠ j) : ¬ LengthHeld fun w part => onArrows (lineTable o k m) w (j, part) := by
   intro held
   have hidden : ∀ part, TradesWithFarRow coastingWeights fun w => onArrows (lineTable o k m) w (j, part) := fun part =>
     (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) _).2 ⟨by
@@ -383,7 +383,7 @@ theorem tick_of_strand_holds_length_of_no_cell (o : Row C) {k m : Int} (stays : 
     rw [← entry, beside, blank] at gone
     exact Int.mul_ne_zero goes goes gone
 
-end Strand
+end TimePath
 
 /-! ## 5. The way round: a hand as a turn -/
 

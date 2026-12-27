@@ -1,8 +1,8 @@
 /-
   3.3.3.4.33: a limit on how far a crowd of paths gets from the clocks.
 
-  A path is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through. (Older pages say
-  "strand".) Many paths run through two cells. At each tick every path takes the same exchange at a right angle, and then each two paths in a
+  A path is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through.
+  Many paths run through two cells. At each tick every path takes the same exchange at a right angle, and then each two paths in a
   cell add one fixed turn (3.3.3.4.30). A clock beside them ticks by the clock net's rule for one gap. Two lengths are followed at once:
   how far the crowd is from having the clock's hand, and from having its pace. Each can grow only by a share of the other, so weighed and
   added they grow by one share of themselves at each tick, and that is a composition power on the dial of that share. One argument
@@ -10,7 +10,7 @@
 
   No square roots: a length is said by a bound on its square. No angles: a turn is a whole number of marks, as fine as you like.
 -/
-import CausalComposition.Topics.Lean_3_3_3_4_32__StrandsAreMotion
+import CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion
 
 namespace TimePathsFollowClocks
 
@@ -385,8 +385,8 @@ theorem overPages_le : {paths : Nat} → {f g : Page paths → R} → (∀ page,
     constructive_linarith
 
 theorem squaredNorm_nonneg (z : ComplexNumber R) : 0 ≤ ComplexNumber.squaredNorm z := by
-  have h := Moves.Missing.sq_nonneg z.re
-  have h' := Moves.Missing.sq_nonneg z.im
+  have h := OrderedFieldFacts.mul_self_nonneg z.re
+  have h' := OrderedFieldFacts.mul_self_nonneg z.im
   show 0 ≤ z.re * z.re + z.im * z.im; constructive_linarith
 
 theorem squareOf_nonneg {paths : Nat} (record : Record R paths) : 0 ≤ squareOf record := by
@@ -418,8 +418,8 @@ theorem eq_zero_of_squareOf_le_zero : {paths : Nat} → {record : Record R paths
   | 0, record, short, () => by
     letI : DecidableEq R := fun a b => decidable_of_iff (a ≤ b ∧ b ≤ a) ⟨fun h => Std.IsPartialOrder.le_antisymm _ _ h.1 h.2, fun h => h ▸ ⟨OrderedFieldFacts.le_refl, OrderedFieldFacts.le_refl⟩⟩
     change (record ()).re * (record ()).re + (record ()).im * (record ()).im ≤ 0 at short
-    have h := Moves.Missing.sq_nonneg (record ()).re
-    have h' := Moves.Missing.sq_nonneg (record ()).im
+    have h := OrderedFieldFacts.mul_self_nonneg (record ()).re
+    have h' := OrderedFieldFacts.mul_self_nonneg (record ()).im
     exact ComplexNumber.ext ((fun h => (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim id id) (Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h)) ((fun h => (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim id id) (Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h'))
   | paths + 1, record, short, (through, rest) => by
     change squareOf (fun others => record (false, others)) + squareOf (fun others => record (true, others)) ≤ 0 at short
@@ -448,8 +448,8 @@ theorem alongEachOther_le {whole : R} {paths : Nat} {f g : Record R paths} {a b 
     have b_pos := OrderedFieldFacts.lt_of_not_le b_small
     have square := squareOf_nonneg fun page => ⟨b, 0⟩ * f page + ⟨-a, 0⟩ * g page
     rw [squareOf_add] at square
-    have first := OrderedFieldFacts.mul_le_mul_of_nonneg_left first_short.2 (Moves.Missing.sq_nonneg b)
-    have second := OrderedFieldFacts.mul_le_mul_of_nonneg_left second_short.2 (Moves.Missing.sq_nonneg a)
+    have first := OrderedFieldFacts.mul_le_mul_of_nonneg_left first_short.2 (OrderedFieldFacts.mul_self_nonneg b)
+    have second := OrderedFieldFacts.mul_le_mul_of_nonneg_left second_short.2 (OrderedFieldFacts.mul_self_nonneg a)
     have both : a * b * alongEachOther f g ≤ a * b * (a * b * whole) := by constructive_linarith
     exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (a * b)]) (OrderedFieldFacts.mul_pos a_pos b_pos)
 
@@ -679,7 +679,7 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
       (inHand + 2 * (go * go) * paths + 2 * (stay * go) * uneven + paths * (eachSize + (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip)))
       (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip) := by
   have stay_go : 0 ≤ stay * go := OrderedFieldFacts.mul_nonneg stay_nonneg go_nonneg
-  have go_go : 0 ≤ go * go := Moves.Missing.sq_nonneg go
+  have go_go : 0 ≤ go * go := OrderedFieldFacts.mul_self_nonneg go
   have whole_nonneg := squareOf_nonneg record
   have itself : LengthAtMost (squareOf record) record 1 := ⟨by constructive_linarith, by constructive_linarith⟩
   have paths_nonneg : 0 ≤ (paths : R) := OrderedFieldFacts.natCast_nonneg
@@ -699,13 +699,13 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
   have pace_after : LengthAtMost (squareOf record) (fun page => ⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page) (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip) := by
     have evens := near.uneven.mul (size := 2 * (go * go) * eachSize) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) go_go) eachSize_nonneg) (c := 2 * E * (G * G)) (by
       show ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * 0 - go * go) - (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * go + go * 0)) * ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * 0 - go * go) - (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * go + go * 0)) + ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * go + go * 0) + (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * 0 - go * go)) * ((2 * ((each : R) * marks.size) - 0 * 0) * (0 * go + go * 0) + (2 * 0 + 0 * ((each : R) * marks.size)) * (0 * 0 - go * go)) ≤ _
-      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (Moves.Missing.sq_nonneg (2 * (go * go)))
+      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (OrderedFieldFacts.mul_self_nonneg (2 * (go * go)))
       constructive_linarith)
     have pulls (way : ComplexNumber R) (one : way * way = 1) (real : way.im = 0) (cell : Bool) := (near.hand cell).mul (size := stay * go * eachSize) (OrderedFieldFacts.mul_nonneg stay_go eachSize_nonneg) (c := way * (E * (A * G))) (by
       have length_one : way.re * way.re = 1 := by have h := congrArg ComplexNumber.re one; change way.re * way.re - way.im * way.im = 1 at h; rw [real] at h; constructive_linarith
       show (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - way.im * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) * (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - way.im * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) + (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + way.im * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) * (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + way.im * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) ≤ _
       rw [real]
-      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (Moves.Missing.sq_nonneg (stay * go))
+      have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left each_small (OrderedFieldFacts.mul_self_nonneg (stay * go))
       rw [show (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - 0 * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) * (way.re * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0)) - 0 * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go))) + (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + 0 * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) * (way.re * ((each : R) * marks.size * (stay * go + 0 * 0) + 0 * (stay * 0 - 0 * go)) + 0 * ((each : R) * marks.size * (stay * 0 - 0 * go) - 0 * (stay * go + 0 * 0))) =
         way.re * way.re * (stay * go * (stay * go) * ((each : R) * marks.size * ((each : R) * marks.size))) by constructive_ring, length_one]
       constructive_linarith)
@@ -738,7 +738,7 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
     have less : ComplexNumber.squaredNorm (A * A + G * G) ≤ (1 : R) * 1 := by
       show (stay * stay - 0 * 0 + (0 * 0 - go * go)) * (stay * stay - 0 * 0 + (0 * 0 - go * go)) + (stay * 0 + 0 * stay + (0 * go + go * 0)) * (stay * 0 + 0 * stay + (0 * go + go * 0)) ≤ 1 * 1
       have h : (stay * stay + go * go) * (stay * stay + go * go) = 1 * 1 := by rw [weights]
-      have h' := Moves.Missing.sq_nonneg (stay * go)
+      have h' := OrderedFieldFacts.mul_self_nonneg (stay * go)
       constructive_linarith
     have sum := ((near.uneven.mul (size := 1) (by constructive_linarith) less).add (apart.mul stay_go sideways)).everyoneExchanges weights
     refine (sum.mono whole_nonneg (by constructive_linarith)).of_eq fun page => ?_
@@ -843,7 +843,7 @@ theorem misses_stay_within_limit_for_any_number_of_ticks {marks : Marks R} {each
     ∃ handMiss paceMiss, Within marks each (crowdAfter stay go (marks.turn each) record ticks) (clock ticks) (uneven + ticks * (2 * (stay * go) * paths)) handMiss paceMiss ∧
       growth * handMiss + paths * paceMiss ≤ limitOnMiss stay go eachSize slip growth inHand inPace most paths ticks := by
   have stay_go : 0 ≤ stay * go := OrderedFieldFacts.mul_nonneg stay_nonneg go_nonneg
-  have go_go : 0 ≤ go * go := Moves.Missing.sq_nonneg go
+  have go_go : 0 ≤ go * go := OrderedFieldFacts.mul_self_nonneg go
   have paths_nonneg : 0 ≤ (paths : R) := OrderedFieldFacts.natCast_nonneg
   have per_tick : 0 ≤ 2 * (stay * go) * (paths : R) := by have h := OrderedFieldFacts.mul_nonneg stay_go paths_nonneg; constructive_linarith
   induction ticks with
@@ -918,7 +918,7 @@ theorem average_hand_is_near_when_crowd_is_near {marks : Marks R} {each : Int} {
     show (z.re * (record page).re - z.im * (record page).im) * (off page).re + (z.re * (record page).im + z.im * (record page).re) * (off page).im = _; constructive_ring
   have square := squareOf_nonneg fun page => ⟨squareOf record, 0⟩ * off page + ⟨-1, 0⟩ * (z * record page)
   rw [squareOf_add, squareOf_mul, show alongEachOther off (fun page => z * record page) = alongEachOther (fun page => z * record page) off from overPages_congr fun page => by constructive_ring, along] at square
-  have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left miss (Moves.Missing.sq_nonneg (squareOf record))
+  have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left miss (OrderedFieldFacts.mul_self_nonneg (squareOf record))
   change squareOf record * squareOf record * squareOf off ≤ _ at scaled
   have both : squareOf record * ComplexNumber.squaredNorm z ≤ squareOf record * (squareOf record * inHand * (squareOf record * inHand)) := by constructive_linarith
   exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (squareOf record)]) square_pos

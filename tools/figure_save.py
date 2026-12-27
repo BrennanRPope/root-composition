@@ -22,7 +22,10 @@ from PIL import Image
 
 def overlapping_words(fig, slack=1.0):
     """The pairs of texts in a matplotlib figure that are drawn over each other by more than slack pixels, as they
-    will be seen: hidden and empty texts and tick labels outside the axes are left out."""
+    will be seen: hidden and empty texts and tick labels outside the axes are left out. A drawing that isn't a matplotlib
+    figure, such as tools/draw_small.py's Canvas, keeps no list of its texts, so none are named for it."""
+    if not hasattr(fig, "canvas"):
+        return []
     from matplotlib.text import Text
     fig.canvas.draw()
     ink, ticks, drawn = fig.canvas.get_renderer(), set(), set()

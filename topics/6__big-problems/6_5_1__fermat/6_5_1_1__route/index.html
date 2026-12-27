@@ -129,12 +129,12 @@ a{color:var(--pr)}
 <h2>Lean status: 148 theorems in four files, every one on Lean's three standard axioms</h2>
 <p>Core Lean 4.37.0-rc1 with no mathlib, built on the project's circle-operation library. No <code>sorry</code> and no new axioms; <code>#print axioms</code> on every main theorem lists only propext, Classical.choice and Quot.sound.</p>
 <div class="scroll"><table>
-<thead><tr><th>File</th><th>What it proves</th><th class="n">Lines</th><th class="n">Theorems</th></tr></thead>
+<thead><tr><th>File</th><th>What it proves</th><th class="n">Theorems</th></tr></thead>
 <tbody>
-<tr><td><code>Fermat4.lean</code></td><td>x⁴ + y⁴ ≠ z² and so FLT for 4, by Fermat's descent; a nonzero rational 4th power is never a circle operation 4th power</td><td class="n">270</td><td class="n">9</td></tr>
-<tr><td><code>Fermat3.lean</code></td><td>FLT for 3 in full: first case by cubes mod 9; Euler's descent, with the Eisenstein integers (Euclidean division, Bézout, units, cube lemma) built from scratch; the mod-3 cube layers</td><td class="n">1,067</td><td class="n">84</td></tr>
-<tr><td><code>FreyPieces.lean</code></td><td>exponent reduction, coprime reduction, parity, normalization; the Frey curve's torsion, discriminant, minimal model, c₄, semistability, node chord law, p-th power discriminant; the genus count of X₀(2)</td><td class="n">718</td><td class="n">46</td></tr>
-<tr><td><code>FermatRoute.lean</code></td><td>the join: FLT for all n ≥ 3 from the prime case p ≥ 5, and from the single statement <code>NoFreyCurve</code></td><td class="n">186</td><td class="n">9</td></tr>
+<tr><td><code>Lean_6_5_1__Fermat4.lean</code></td><td>x⁴ + y⁴ ≠ z² and so FLT for 4, by Fermat's descent; a nonzero rational 4th power is never a circle operation 4th power</td><td class="n">9</td></tr>
+<tr><td><code>Lean_6_5_1__Fermat3.lean</code></td><td>FLT for 3 in full: first case by cubes mod 9; Euler's descent, with the Eisenstein integers (Euclidean division, Bézout, units, cube lemma) built from scratch; the mod-3 cube layers</td><td class="n">84</td></tr>
+<tr><td><code>Lean_6_5_1__FreyPieces.lean</code></td><td>exponent reduction, coprime reduction, parity, normalization; the Frey curve's torsion, discriminant, minimal model, c₄, semistability, node chord law, p-th power discriminant; the genus count of X₀(2)</td><td class="n">46</td></tr>
+<tr><td><code>Lean_6_5_1__FermatRoute.lean</code></td><td>the join: FLT for all n ≥ 3 from the prime case p ≥ 5, and from the single statement <code>NoFreyCurve</code></td><td class="n">9</td></tr>
 </tbody></table></div>
 <p style="margin-top:14px">The capstone, word for word:</p>
 <pre>def NoFreyCurve : Prop :=

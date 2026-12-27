@@ -150,13 +150,22 @@ def by_label(rows, col, values):
     return ", ".join(f"{c[v]} {v}" for v in values if c[v])
 
 
+def totals(rows):
+    """The running totals, for the terminal only: on the page they would clash in any two changes that add a row."""
+    n_core = sum(1 for r in rows if not r["copy"])
+    repeated = {r["duplicate"] for r in rows if r["duplicate"]}
+    return (f"{len(rows)} rows: {n_core} places in core Lean or on pages, {len(rows) - n_core} Mathlib ports; "
+            f"{sum(1 for r in rows if r['moves'])} rows written in moves; "
+            f"{len(repeated)} results proved in more than one place. "
+            f"By route: {by_label(rows, 'proof novelty', NOVELTY)}. By scope: {by_label(rows, 'scope', SCOPE)}.")
+
+
 def render(rows, versions=()):
     groups = collections.OrderedDict()
     for r in rows:
         if r["duplicate"]:
             groups.setdefault(r["duplicate"], []).append(r)
     moves = [r for r in rows if r["moves"]]
-    n_core = sum(1 for r in rows if not r["copy"])
     out = []
     out.append("# Proof index: every known theorem proved in the repo\n")
     out.append("**What this is.** One list of the known theorems (results from the literature) that the repo proves, "
@@ -177,12 +186,9 @@ def render(rows, versions=()):
                "*general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. "
                "Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature "
                "search. Every word is defined in [terms.tsv](terms.tsv).\n")
-    out.append(f"**Counts.** {len(rows)} rows: {n_core} places in core Lean or on pages, "
-               f"{len(rows) - n_core} Mathlib ports; {len(moves)} rows written in moves; "
-               f"{len(groups)} results proved in more than one place. "
-               f"By route: {by_label(rows, 'proof novelty', NOVELTY)}. By scope: {by_label(rows, 'scope', SCOPE)}. Rows were gathered by a search of every branch "
-               "(Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name "
-               "in its file may still be missing, so add it when you find it.\n")
+    out.append("**Coverage.** Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name "
+               "in its file may still be missing, so add it when you find it. The script prints how many rows there "
+               "are, by route and by scope.\n")
     out.append("## Rules versions\n")
     out.append("The move set of Root Composition Language (RCL, working name), the rules a proof in moves may use, has its own version, separate from the repo's "
                "release version, so each proof below can say which rules it was written under. Started Dec 11, 2026. "
@@ -255,6 +261,7 @@ def main():
     for e in errors:
         print("!!", e)
     page = render(rows, versions)
+    print(totals(rows))
     if "--check" in sys.argv:
         with open(OUT, encoding="utf-8") as f:
             stale = f.read() != page
@@ -263,7 +270,7 @@ def main():
         sys.exit(1 if errors or stale else 0)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(page)
-    print(f"Wrote docs/PROOF-INDEX.md ({len(rows)} rows).")
+    print("Wrote docs/PROOF-INDEX.md.")
     sys.exit(1 if errors else 0)
 
 

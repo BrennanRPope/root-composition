@@ -51,9 +51,9 @@ def halfAngleCosine (s : α) : α := halfAngleRate s - 1
 
 /-- On [0, 1]: 1/2 ≤ 1/(1 + s²) ≤ 1. -/
 theorem angleRate_between {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) : 1 / 2 ≤ angleRate s ∧ angleRate s ≤ 1 := by
-  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg s; constructive_linarith))
-  have p : 0 < angleRate s := OrderedFieldFacts.inv_pos.mpr (by have := Moves.Missing.sq_nonneg s; constructive_linarith)
-  have q := Moves.Missing.sq_nonneg s
+  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg s; constructive_linarith))
+  have p : 0 < angleRate s := OrderedFieldFacts.inv_pos.mpr (by have := OrderedFieldFacts.mul_self_nonneg s; constructive_linarith)
+  have q := OrderedFieldFacts.mul_self_nonneg s
   have ss : s * s ≤ 1 := by
     have : _ ≤ _ := yield_product_monotone_in_one_input .weak .first h1 h0
     simp only [ProductInput.withFactor] at this; constructive_linarith
@@ -66,7 +66,7 @@ theorem angleRate_between {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) : 1 / 2 ≤ ang
 theorem halfAngle_circle (s : α) :
     halfAngleCosine s * halfAngleCosine s + halfAngleSine s * halfAngleSine s = 1 := by
   unfold halfAngleCosine halfAngleSine halfAngleRate
-  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg s; constructive_linarith))
+  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg s; constructive_linarith))
   generalize angleRate s = a at e ⊢
   have : (2 * a - 1) * (2 * a - 1) + s * (2 * a) * (s * (2 * a)) = 4 * a * (a * (1 + s * s)) - 4 * a + 1 := by constructive_linarith
   rw [this, e]; constructive_linarith
@@ -76,10 +76,10 @@ theorem halfAngle_ranges {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     (0 ≤ halfAngleSine s ∧ halfAngleSine s ≤ 1) ∧ (0 ≤ halfAngleCosine s ∧ halfAngleCosine s ≤ 1) ∧
     (1 ≤ halfAngleRate s ∧ halfAngleRate s ≤ 2) := by
   obtain ⟨l, u⟩ := angleRate_between h0 h1
-  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg s; constructive_linarith))
+  have e : angleRate s * (1 + s * s) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg s; constructive_linarith))
   unfold halfAngleSine halfAngleCosine halfAngleRate
   generalize angleRate s = a at l u e ⊢
-  have d := Moves.Missing.sq_nonneg (1 - s)
+  have d := OrderedFieldFacts.mul_self_nonneg (1 - s)
   have ad : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ a by constructive_linarith) d
   have sa : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak h0 (show (0 : α) ≤ 2 * a by constructive_linarith)
   have k : s * (2 * a) = 1 - a * ((1 - s) * (1 - s)) := by
@@ -93,8 +93,8 @@ theorem halfAngle_ranges {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
 /-- The angle rates at two points: 1/(1 + y²) − 1/(1 + x²) = −(y − x)(x + y)/((1 + x²)(1 + y²)). -/
 theorem angleRate_sub (x y : α) :
     angleRate y - angleRate x = -(angleRate x * angleRate y * ((y - x) * (x + y))) := by
-  have ex : angleRate x * (1 + x * x) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg x; constructive_linarith))
-  have ey : angleRate y * (1 + y * y) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg y; constructive_linarith))
+  have ex : angleRate x * (1 + x * x) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg x; constructive_linarith))
+  have ey : angleRate y * (1 + y * y) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg y; constructive_linarith))
   generalize angleRate x = a at ex ⊢
   generalize angleRate y = b at ey ⊢
   have : -(a * b * ((y - x) * (x + y))) = b * (a * (1 + x * x)) - a * (b * (1 + y * y)) := by constructive_linarith
@@ -103,8 +103,8 @@ theorem angleRate_sub (x y : α) :
 /-- The sine at two points: y/(1 + y²) − x/(1 + x²) = (y − x)(1 − xy)/((1 + x²)(1 + y²)). -/
 theorem sineHalf_sub (x y : α) :
     y * angleRate y - x * angleRate x = angleRate x * angleRate y * ((y - x) * (1 - x * y)) := by
-  have ex : angleRate x * (1 + x * x) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg x; constructive_linarith))
-  have ey : angleRate y * (1 + y * y) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg y; constructive_linarith))
+  have ex : angleRate x * (1 + x * x) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg x; constructive_linarith))
+  have ey : angleRate y * (1 + y * y) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg y; constructive_linarith))
   generalize angleRate x = a at ex ⊢
   generalize angleRate y = b at ey ⊢
   have : a * b * ((y - x) * (1 - x * y)) = y * b * (a * (1 + x * x)) - x * a * (b * (1 + y * y)) := by constructive_linarith
@@ -171,7 +171,7 @@ theorem close_one_add_sq (a b : α) : CloseAntiderivative (fun t => 1 + t * t) (
     have : 1 + y * y - (1 + x * x) - 2 * x * (y - x) = 1 * (y - x) * (y - x) := by constructive_linarith
     show 1 + y * y - (1 + x * x) - 2 * x * (y - x) ≤ 1 * (y - x) * (y - x) ∧
       -(1 * (y - x) * (y - x)) ≤ 1 + y * y - (1 + x * x) - 2 * x * (y - x)
-    have q := Moves.Missing.sq_nonneg (y - x)
+    have q := OrderedFieldFacts.mul_self_nonneg (y - x)
     rw [this]; constructor <;> constructive_linarith⟩
 
 /-- **The rate's rate**: 2/(1 + s²) changes at the rate −sin · rate. -/
@@ -186,7 +186,7 @@ theorem close_halfAngleRate :
       simp only [ProductInput.withFactor] at *; constructive_linarith)
     (fun t ht ht1 => by
       have : _ ≤ _ := yield_product_monotone_in_one_input .weak .first ht1 ht
-      have := Moves.Missing.sq_nonneg t; simp only [ProductInput.withFactor] at *; constructor <;> constructive_linarith)
+      have := OrderedFieldFacts.mul_self_nonneg t; simp only [ProductInput.withFactor] at *; constructor <;> constructive_linarith)
     (fun x y hx hxy hy => by
       have m1 : _ ≤ _ := yield_product_monotone_in_one_input .weak .first (show x + y ≤ 2 by constructive_linarith) (show (0 : α) ≤ y - x by constructive_linarith)
       have m0 : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ y - x by constructive_linarith) (show (0 : α) ≤ x + y by constructive_linarith)
@@ -215,7 +215,7 @@ theorem close_halfAngleSine :
     (fun t ht ht1 => by have := halfAngle_ranges ht ht1; constructor <;> constructive_linarith) halfAngleRate_slope
     (by constructive_linarith) (by constructive_linarith) (by constructive_linarith) (by constructive_linarith)
   refine close_congr (close_same_rise p (fun t => by unfold halfAngleSine; rfl)) (fun t _ _ => ?_)
-  have e : angleRate t * (1 + t * t) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := Moves.Missing.sq_nonneg t; constructive_linarith))
+  have e : angleRate t * (1 + t * t) = 1 := OrderedFieldFacts.inv_mul_cancel _ (OrderedFieldFacts.ne_of_gt (by have := OrderedFieldFacts.mul_self_nonneg t; constructive_linarith))
   unfold halfAngleCosine halfAngleSine halfAngleRate
   generalize angleRate t = a at e ⊢
   have : 1 * (2 * a) + t * -(t * (2 * a) * (2 * a)) = (2 * a - 1) * (2 * a) + 2 * a * (2 - 2 * (a * (1 + t * t))) := by

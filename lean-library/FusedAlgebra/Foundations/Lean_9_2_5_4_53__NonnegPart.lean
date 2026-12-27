@@ -15,7 +15,6 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace Moves.Limits
 
@@ -59,7 +58,7 @@ def ofLinearOrder {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.
   nonneg x := 0 ≤ x
   add := OrderedFieldFacts.add_nonneg
   mul := OrderedFieldFacts.mul_nonneg
-  mul_self := Moves.Missing.sq_nonneg
+  mul_self := OrderedFieldFacts.mul_self_nonneg
   eq_zero h1 h2 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
   eq_zero_of_mul_self h := (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h).elim (fun h => h) (fun h => h)
 

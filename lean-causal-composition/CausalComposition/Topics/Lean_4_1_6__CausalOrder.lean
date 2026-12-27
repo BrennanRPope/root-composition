@@ -245,10 +245,10 @@ The weights are written down: M² + 1 on the first and −P on the second; the s
 M² − M + 1 is above 0 because four times it is (2M − 1)² + 3. -/
 theorem weighted_sum_negative_witness {P : Fraction} (hP : P < 0) (M : Fraction) :
     ∃ a b : Fraction, 0 < a ∧ 0 < b ∧ P * a + M * b < 0 := by
-  have hsq := Moves.Missing.sq_nonneg M
+  have hsq := OrderedFieldFacts.mul_self_nonneg M
   refine ⟨M * M + 1, -P, by constructive_linarith, by constructive_linarith, ?_⟩
   have h1 : 0 < M * M - M + 1 := by
-    have h := Moves.Missing.sq_nonneg (2 * M - 1)
+    have h := OrderedFieldFacts.mul_self_nonneg (2 * M - 1)
     have e : (2 * M - 1) * (2 * M - 1) = 4 * (M * M) - 4 * M + 1 := by constructive_ring
     rw [e] at h
     constructive_linarith

@@ -1,0 +1,4 @@
+(12 - j)^2, then 0               identity exact: True  totals: 64.957  17.815  12.000
+12 - j, then 0                   identity exact: True  totals: 2.171  0.704  0.000
+144 - j^2, then 0 (bends down)   identity exact: True  totals: -12.852  -0.916  -12.000
+1/(j + 1), not ending at 0       identity exact: True  totals: 0.763  0.428  0.460

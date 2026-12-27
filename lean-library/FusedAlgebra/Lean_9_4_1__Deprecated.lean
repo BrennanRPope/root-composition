@@ -184,6 +184,7 @@ deprecated_alias CircleOp.mpow_lift := CircleOp.slope_of_circ_power_equal_power_
 deprecated_alias CircleOp.aggregate_lift := CircleOp.slope_of_circK_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircleOp.foldCirc_lift := CircleOp.slope_of_circ_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircFound.FusedPeano.circ_eq' := CircFound.FusedPeano.circ_eq_add_add_mul since "2026-12-25"
+deprecated_alias Moves.Missing.sq_nonneg := OrderedFieldFacts.mul_self_nonneg since "2026-12-27"
 
 -- The shared 2×2 matrix in place of each page's own (Dec 26, 2026). The linear algebra page's
 deprecated_alias LinearAlgebraCirc.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
@@ -1008,7 +1009,7 @@ deprecated_alias FinanceMultAdd.pow_le_pow' := Moves.Limits.FractionPowers.pow_l
 -- The exponent is implicit in the new fact: an old call `pow_nonneg' h n` becomes `pow_nonneg' (n := n) h`.
 deprecated_alias FinanceMultAdd.pow_nonneg' := OrderedFieldFacts.pow_nonneg
 deprecated_alias FinanceMultAdd.power_mean := FinanceCircle.power_mean
-deprecated_alias FinanceMultAdd.sq_nonneg' := Moves.Missing.sq_nonneg
+deprecated_alias FinanceMultAdd.sq_nonneg' := OrderedFieldFacts.mul_self_nonneg
 
 -- FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset
 deprecated_alias FractionalPowerset.flat_madd_iff_flat_mul := FractionalPowerset.flat_circ_iff_flat_mul
@@ -1137,7 +1138,7 @@ deprecated_alias MultAdd.JetFields.re_dQ := CircleOp.JetFields.re_dQ
 deprecated_alias MultAdd.JetFields.re_dR := CircleOp.JetFields.re_dR
 deprecated_alias MultAdd.JetFields.re_traceless := CircleOp.JetFields.re_traceless
 deprecated_alias MultAdd.JetFields.shift_is_corner := CircleOp.JetFields.shift_is_corner
-deprecated_alias MultAdd.JetFields.sq_nonneg_int := CircleOp.JetFields.sq_nonneg_int
+deprecated_alias MultAdd.JetFields.sq_nonneg_int := OrderedFieldFacts.mul_self_nonneg
 deprecated_alias MultAdd.JetFields.sumTo := CircleOp.E.rsum
 deprecated_alias MultAdd.JetFields.sumTo_congr := CircleOp.E.rsum_congr
 deprecated_alias MultAdd.JetFields.sumTo_sub := CircleOp.E.rsum_sub
@@ -1501,7 +1502,7 @@ deprecated_alias MultAdd.Rulecraft.fused_price_expand := CircleOp.Rulecraft.fuse
 deprecated_alias MultAdd.Rulecraft.fused_price_step := CircleOp.Rulecraft.fused_price_step
 deprecated_alias MultAdd.Rulecraft.panel_grid := CircleOp.Rulecraft.panel_grid
 deprecated_alias MultAdd.Rulecraft.recovery := CircleOp.Rulecraft.recovery
-deprecated_alias MultAdd.Rulecraft.sq_nonneg' := CircleOp.JetFields.sq_nonneg_int
+deprecated_alias MultAdd.Rulecraft.sq_nonneg' := OrderedFieldFacts.mul_self_nonneg
 deprecated_alias MultAdd.Rulecraft.thermostat_residue := CircleOp.Rulecraft.thermostat_residue
 
 -- FusedAlgebra.Topics.Lean_5_4_1__SolitonsRungs

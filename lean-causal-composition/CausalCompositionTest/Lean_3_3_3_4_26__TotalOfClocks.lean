@@ -1,5 +1,5 @@
 /-
-  Tests of Lean_3_3_3_4_26__TotalOfClocks: three clocks in a row, and two strands on two cells.
+  Tests of Lean_3_3_3_4_26__TotalOfClocks: three clocks in a row, and two paths on two cells.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks

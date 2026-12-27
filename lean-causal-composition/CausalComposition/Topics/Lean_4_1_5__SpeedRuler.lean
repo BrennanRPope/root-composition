@@ -50,7 +50,7 @@
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix
 import CausalComposition.Topics.Lean_4_4_29_32_1_2__NoSharedZero
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace SpeedRuler
 
@@ -213,15 +213,15 @@ theorem size_speed (p q : Moves.Fraction) (z : V) (hz : z.x ≠ 0) :
 theorem wall_absorbs (p q : Moves.Fraction) (z w : V) (h : psize p q z = 0) : psize p q (pmul p q z w) = 0 := by
   rw [psize_mul, h]; constructive_arith
 
--- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
--- `sq_pos`: same statement as `LeaningHelix.Spin.sq_pos'`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_pos`: one direction of `OrderedFieldFacts.mul_self_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- With p = 0 and q·c² = 1, a ray moves at speed c exactly when its size is zero. -/
 theorem light_iff_wall (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z = c * c ↔ psize 0 q z = 0 := by
   rw [size_speed 0 q z hz]
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   constructor
   · intro e; rw [e, hq]; constructive_arith
   · intro e
@@ -237,10 +237,10 @@ theorem light_iff_wall (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz
 theorem below_light_iff (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z < c * c ↔ 0 < psize 0 q z := by
   rw [size_speed 0 q z hz]
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   have hc : 0 < c * c := by
     have : c ≠ 0 := by intro h0; subst h0; constructive_arith
-    exact LeaningHelix.Spin.sq_pos' c this
+    exact OrderedFieldFacts.mul_self_pos.2 this
   have hq0 : 0 < q := by
     rcases (OrderedFieldFacts.le_total (a := q) (b := 0)) with h1 | h1
     · have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt hc); constructive_arith
@@ -272,7 +272,7 @@ theorem below_light_iff (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (h
 /-- A ray of positive size has a clock part. -/
 theorem clock_part_of_size (q : Moves.Fraction) (hq : 0 ≤ q) (z : V) (h : 0 < psize 0 q z) : z.x ≠ 0 := by
   intro h0
-  have := OrderedFieldFacts.mul_nonneg hq (Moves.Missing.sq_nonneg z.y)
+  have := OrderedFieldFacts.mul_nonneg hq (OrderedFieldFacts.mul_self_nonneg z.y)
   unfold psize at h; rw [h0] at h; constructive_arith
 
 /-- **Light stays light.** A ray at speed c, after any change of frame that leaves it a clock part, is at c. -/
@@ -295,8 +295,8 @@ theorem galileo_no_light (z : V) (h : psize 0 0 z = 0) : z.x = 0 := by
 /-- On a complex plane (q < 0) only the zero value has size zero: no speed is shared, and none is a limit. -/
 theorem circle_no_light (q : Moves.Fraction) (hq : q < 0) (z : V) (h : psize 0 q z = 0) : z.x = 0 ∧ z.y = 0 := by
   unfold psize at h
-  have h1 := Moves.Missing.sq_nonneg z.x
-  have h2 := Moves.Missing.sq_nonneg z.y
+  have h1 := OrderedFieldFacts.mul_self_nonneg z.x
+  have h2 := OrderedFieldFacts.mul_self_nonneg z.y
   have h3 : 0 ≤ -q * (z.y * z.y) := OrderedFieldFacts.mul_nonneg (by constructive_arith) h2
   have ex : z.x * z.x = 0 := by constructive_arith
   have ey : -q * (z.y * z.y) = 0 := by constructive_arith
@@ -415,7 +415,7 @@ r² = 1 − q·v². With q = 1/c² that is r²·c² = c² − v². -/
 theorem clock_rate (q : Moves.Fraction) (z : V) (hz : z.x ≠ 0) (h : psize 0 q z = 1) :
     (1 / z.x) * (1 / z.x) = 1 - q * (speed z * speed z) := by
   rw [size_speed 0 q z hz] at h
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   generalize speed z * speed z = s at *
   have e : (1 / z.x) * (1 / z.x) * (z.x * z.x) = 1 := by
     have : 1 / z.x * z.x = 1 := OrderedFieldFacts.div_mul_cancel hz
@@ -481,14 +481,14 @@ theorem turn_is_turnOf (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (h 
   · simp only; rw [hy, hM]; generalize plus c z = P at *; constructive_arith
 
 theorem turnOf_speed (c D : Moves.Fraction) (hD : D ≠ 0) : speed (turnOf c D) = c * (D * D - 1) / (D * D + 1) := by
-  have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; constructive_arith
+  have hp : D * D + 1 ≠ 0 := by have := OrderedFieldFacts.mul_self_nonneg D; constructive_arith
   unfold speed turnOf; simp only; constructive_arith
 
 /-- The clock rate of the turn by D: one over its clock part, 2D/(D² + 1). -/
 def rate (D : Moves.Fraction) : Moves.Fraction := 2 * D / (D * D + 1)
 
 theorem turnOf_rate (c D : Moves.Fraction) (hD : D ≠ 0) : 1 / (turnOf c D).x = rate D := by
-  have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; constructive_arith
+  have hp : D * D + 1 ≠ 0 := by have := OrderedFieldFacts.mul_self_nonneg D; constructive_arith
   unfold turnOf rate; simp only; constructive_arith
 
 /-- Positive below light. -/
@@ -497,7 +497,7 @@ theorem rate_pos (D : Moves.Fraction) (h : 0 < D) : 0 < rate D := LeaningHelix.D
 /-- The same direction with no division, at c = 1: D = 0 is the wall itself, a ray of light. -/
 def clockRay (D : Moves.Fraction) : V := ⟨D * D + 1, D * D - 1⟩
 
-theorem ray_clock (D : Moves.Fraction) : (clockRay D).x ≠ 0 := by have := Moves.Missing.sq_nonneg D; unfold clockRay; simp only; constructive_arith
+theorem ray_clock (D : Moves.Fraction) : (clockRay D).x ≠ 0 := by have := OrderedFieldFacts.mul_self_nonneg D; unfold clockRay; simp only; constructive_arith
 
 /-- A ray is its turn in other units. -/
 theorem ray_is_turn (D : Moves.Fraction) (hD : D ≠ 0) : clockRay D = ⟨2 * D * (turnOf 1 D).x, 2 * D * (turnOf 1 D).y⟩ := by
@@ -515,7 +515,7 @@ theorem ray_speed_sq_lt (D : Moves.Fraction) : speed (clockRay D) * speed (clock
   rw [below_light_iff 1 1 (by constructive_arith) (clockRay D) (ray_clock D), ray_size]
   constructor
   · intro h h0; subst h0; constructive_arith
-  · intro h; have := LeaningHelix.Spin.sq_pos' D h; constructive_arith
+  · intro h; have := OrderedFieldFacts.mul_self_pos.2 h; constructive_arith
 
 /-- It is light exactly at D = 0, the wall. -/
 theorem ray_speed_sq_eq (D : Moves.Fraction) : speed (clockRay D) * speed (clockRay D) = 1 * 1 ↔ D = 0 := by
@@ -534,7 +534,7 @@ theorem ray_chain_speed (D E : Moves.Fraction) : speed (pmul 0 1 (clockRay D) (c
 theorem rate_sq_ray (D : Moves.Fraction) (hD : D ≠ 0) :
     rate D * rate D = 1 - speed (clockRay D) * speed (clockRay D) := by
   have hx : (turnOf 1 D).x ≠ 0 := by
-    have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; constructive_arith
+    have hp : D * D + 1 ≠ 0 := by have := OrderedFieldFacts.mul_self_nonneg D; constructive_arith
     unfold turnOf; simp only; intro h0
     have : (D * D + 1) / (2 * D) * (2 * D) = D * D + 1 := OrderedFieldFacts.div_mul_cancel (by constructive_arith)
     rw [h0] at this; constructive_arith
