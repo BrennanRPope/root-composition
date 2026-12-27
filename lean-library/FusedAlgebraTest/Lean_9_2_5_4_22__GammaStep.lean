@@ -16,6 +16,8 @@ private def halfStep : NumberCurve (0 : Fraction) (1 / 2) := stepCurve 0 1 (1 / 
 
 -- At 1/2: 1/4 times 25/32, less half of 299/384, which is one step further along the bell.
 #guard halfStep.approx 0 (1 / 2) = -149 / 768
+-- At 1/4: 1/16 times 481/512, less half of 481/512 − 1/24576.
+#guard halfStep.approx 0 (1 / 4) = -20201 / 49152
 -- 1/4 of 1/192, and half of 1/3072.
 #guard halfStep.gap 0 = 3 / 2048
 

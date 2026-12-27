@@ -13,6 +13,8 @@ private def tiltedBell : NumberCurve (0 : Fraction) (1 / 2) := fracCurve 1 1 (1 
 -- 1/2 times 1 − 1/4 + 1/32, and then −1/384 with it. The gap is half of twice 1/384.
 #guard [0, 1].map (fun k => tiltedBell.approx k (1 / 2)) = [25 / 64, 299 / 768]
 #guard tiltedBell.gap 0 = 1 / 384
+-- Out to 1 there are four terms at first, also at 1/2.
+#guard (fracCurve 1 1 (1 : Fraction) (by decide)).approx 0 (1 / 2) = 299 / 768
 -- 1/2 times the bell's own 247/192, and 1 + (247/192)/4 for the factor u.
 #guard tiltedBell.slope = 503 / 256
 
@@ -24,6 +26,7 @@ private def tiltedBell : NumberCurve (0 : Fraction) (1 / 2) := fracCurve 1 1 (1 
 -- u·e^(−u³) from 0 to 1: no height at 0, half the slope bound 33/4 + 15/4, and the same gap.
 #guard ((fracArea 1 2 0).lo 0, (fracArea 1 2 0).hi 0) = ((-73 / 12, 73 / 12) : Fraction × Fraction)
 #guard (((fracOutward (α := Fraction) 0 1).area 0).lo 0, ((fracOutward (α := Fraction) 1 2).area 0).lo 0) = (-11 / 6, -73 / 12)
+#guard ((fracOutward (α := Fraction) 0 1).area 1).lo 0 = (fracArea (α := Fraction) 0 1 1).lo 0
 -- Twice 24, over 1, 2 and 3.
 #guard [0, 1, 2].map (fracOutward (α := Fraction) 2 1).tail = [48, 24, 16]
 -- Γ(1/2) is twice the area out to infinity, whose first cut leaves room for 4 more on either side.
