@@ -144,4 +144,4 @@ Not tested yet, most fundamental first:
 - **Numbers as shrinking brackets** (the pages of 9.2.5.4 on Γ in t, on e^(log t), on Γ at numbers, and the ones after them).
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
-- **The tools that keep the lists of claims and theorems** (`claims.py`, `theorem_lists.py`).
+- **The tool that keeps the list of claims** (`claims.py`).
