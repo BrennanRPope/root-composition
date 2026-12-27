@@ -163,7 +163,7 @@ private def pieceToTwo (n : Nat) : Bracket Fraction := twoTerms.ratePiece n (p :
 #guard ((twoTerms.mainPiece (p := 1) (q := 2) (by decide) (by decide) 2).lo 0,
     (twoTerms.mainPiece (p := 1) (q := 2) (by decide) (by decide) 2).hi 0) =
   (3 * (pieceToTwo 0).lo 0 - 5 * (pieceToTwo 1).hi 0, 3 * (pieceToTwo 0).hi 0 - 5 * (pieceToTwo 1).lo 0)
--- The boxes are twice as high as that, since they are 1/2 wide.
+-- From 1/2 to 1 again, the boxes are twice as high as the pieces there, since they are 1/2 wide.
 #guard [0, 1, 2].map (fun k => ((termsBoxes k).floor 0 (1 / 2) 1, (termsBoxes k).ceiling 0 (1 / 2) 1)) =
   [(0, 0), (0, 6 * (exp (-1)).hi 0), (-10 * (exp (-1)).hi 0, 6 * (exp (-1)).hi 0)]
 
@@ -173,6 +173,10 @@ private def termsToTwo : BoxHeights (1 : Fraction) 2 := twoTerms.mainHeights (by
 
 #guard (termsToTwo.floor 0 1 2, termsToTwo.ceiling 0 1 2) =
   (3 * (boxToTwo 0).floor 0 1 2 - 5 * (boxToTwo 1).ceiling 0 1 2, 3 * (boxToTwo 0).ceiling 0 1 2 - 5 * (boxToTwo 1).floor 0 1 2)
+-- A sum walks the pairs of steps (0, 0), (1, 0), (0, 1). The boxes before the second term move first, and their own sum then starts
+-- with the empty one, so both terms still stand at step 0. At the third step the second term alone goes on to its step 1.
+#guard [1, 2].map (fun k => (termsToTwo.floor k 1 2, termsToTwo.ceiling k 1 2)) = [0, 1].map fun step =>
+  (3 * (boxToTwo 0).floor 0 1 2 - 5 * (boxToTwo 1).ceiling step 1 2, 3 * (boxToTwo 0).ceiling 0 1 2 - 5 * (boxToTwo 1).floor step 1 2)
 
 /-- 2^(−n), by its first upper end. -/
 private def firstEnd (n : Fraction) : Fraction := (powOfNumber (2 : Fraction) (by decide) (neg (ofRat n))).hi 0
