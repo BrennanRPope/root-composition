@@ -75,10 +75,10 @@ theorem whole_step_cosine_total_off_the_line_at_least_a_margin (z : BracketConst
     exact rsum_congr N fun j _ => by
       rw [← expOfComplex_natCast_mul s, ← expOfComplex_natCast_mul (-s),
         show ((j + 1 : Nat) : BracketConstructiveComplex α) * -s = -(((j + 1 : Nat) : BracketConstructiveComplex α) * s) by constructive_ring]
-  rw [same, show squaredNorm (ComplexNumber.ofReal δ * _) = _ from ComplexNumber.squaredNorm_mul _ _,
+  rw [same, show squaredNorm (ComplexNumber.ofReal δ * _) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _,
     show squaredNorm (ComplexNumber.ofReal δ) = δ * δ by show δ * δ + 0 * 0 = _; constructive_ring, ← s_re]
-  rw [far_end, show squaredNorm ((expOfComplex s - 1) * ((expOfComplex s - 1) * _)) = _ from ComplexNumber.squaredNorm_mul _ _,
-    show squaredNorm ((expOfComplex s - 1) * _) = _ from ComplexNumber.squaredNorm_mul _ _] at margin
+  rw [far_end, show squaredNorm ((expOfComplex s - 1) * ((expOfComplex s - 1) * _)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _,
+    show squaredNorm ((expOfComplex s - 1) * _) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _] at margin
   have size_s : squaredNorm s = δ * δ * squaredNorm z := by
     show s.re * s.re + s.im * s.im = δ * δ * (z.re * z.re + z.im * z.im); rw [s_re, s_im]; constructive_ring
   rw [size_s] at small
@@ -154,14 +154,14 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
   have dz := P.mul step_nonneg forward
   have E1 := expOfConstructiveReal_sub_one_nonneg forward
   have one : P.nonneg (expOfConstructiveReal z.re * expOfConstructiveReal z.re * squaredNorm z * (d * d) - squaredNorm (expOfComplex i * (expOfComplex j - 1))) := by
-    rw [show squaredNorm (expOfComplex i * (expOfComplex j - 1)) = _ from ComplexNumber.squaredNorm_mul _ _, squaredNorm_expOfComplex]
+    rw [show squaredNorm (expOfComplex i * (expOfComplex j - 1)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, squaredNorm_expOfComplex]
     refine moved _ (e0 _) ?_
     have whole : expOfConstructiveReal z.re = expOfConstructiveReal i.re * expOfConstructiveReal j.re * expOfConstructiveReal ((1 - (x + d)) * z.re) := by
       rw [← expOfConstructiveReal_add, ← expOfConstructiveReal_add, i_re, j_re]; congr 1; constructive_ring
     rw [whole]
     exact (congrArg P.nonneg (by constructive_ring)).mp (P.mul (P.mul (e0 i.re) (e0 j.re)) (expOfConstructiveReal_sub_one_nonneg (P.mul end_at_most_one forward)))
   have two : P.nonneg (expOfConstructiveReal z.re * expOfConstructiveReal z.re * squaredNorm z * (d * d) - squaredNorm (expOfComplex (-(i + j)) * (1 - expOfComplex j))) := by
-    rw [show squaredNorm (expOfComplex (-(i + j)) * (1 - expOfComplex j)) = _ from ComplexNumber.squaredNorm_mul _ _, squaredNorm_expOfComplex,
+    rw [show squaredNorm (expOfComplex (-(i + j)) * (1 - expOfComplex j)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, squaredNorm_expOfComplex,
       show squaredNorm (1 - expOfComplex j) = squaredNorm (expOfComplex j - 1) by
         show (1 - (expOfComplex j).re) * (1 - (expOfComplex j).re) + (0 - (expOfComplex j).im) * (0 - (expOfComplex j).im)
           = ((expOfComplex j).re - 1) * ((expOfComplex j).re - 1) + ((expOfComplex j).im - 0) * ((expOfComplex j).im - 0)
