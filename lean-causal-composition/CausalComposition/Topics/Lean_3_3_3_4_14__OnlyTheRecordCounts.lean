@@ -5,7 +5,7 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_14__only-the-record-counts/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  A. `Log`: steps on one record, turns and readings. `Log.fresh`: the same log with idle strands beside it.
+  A. `Log`: steps on one record, turns and readings. `Log.fresh`: the same log with idle paths beside it.
   B. `Shares`: how the runs divide over the logs. A reading splits, no other step does, and only the record counts.
   C. `zero_never_happens`, `one_arrow_alone`, `cells`: the pieces.
   D. `odds_are_squares`: the share of a log is the sum of its squared arrows over its scale. `squares_are_shares`: and the squares do obey the rules.
@@ -13,7 +13,7 @@
   Known: Everett (1957), Gleason (1957), Zurek (2003). See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere
-import CausalComposition.Topics.Lean_3_3_3_4_10__SharedStrand
+import CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace OnlyTheRecordCounts
@@ -22,7 +22,7 @@ open AnyNumberOfSteps EvenHere SquaresHere
 
 /-! ## A. A log and its record -/
 
-/-- The ways that some strands can stand, listed once each. -/
+/-- The ways that the values on some paths can stand, listed once each. -/
 structure World where
   Ways : Type
   [list : Entries Ways]
@@ -30,7 +30,7 @@ structure World where
 
 attribute [instance] World.list World.same
 
-/-- The strands of X together with those of Y. -/
+/-- The paths of X together with those of Y. -/
 abbrev World.with (X Y : World) : World := ⟨X.Ways × Y.Ways⟩
 
 theorem unit_pair {A B : Type} [DecidableEq A] [DecidableEq B] (a : A) (b : B) (p : A × B) : unit a p.1 * unit b p.2 = unit (a, b) p := by
@@ -54,7 +54,7 @@ theorem onFirst_turns {A B : World} {g : Tab A.Ways A.Ways} {r : Int} (hg : Turn
   refine ⟨hg.positive, half hg, ?_⟩
   have := half hg.transpose; rw [← flip] at this; exact this
 
-/-- **A log of steps on one record.** It starts with all its strands at rest. A turn mixes the arrows and keeps squares, up to its scale; it may join any strands. A reading asks a question about how the strands stand, writes one answer, and keeps the arrows that agree with it. -/
+/-- **A log of steps on one record.** It starts with all its paths at rest. A turn mixes the arrows and keeps squares, up to its scale; it may join any paths. A reading asks a question about what stands on the paths, writes one answer, and keeps the arrows that agree with it. -/
 inductive Log (X : World) : Type 1
   | rest (z : X.Ways) : Log X
   | turn (l : Log X) (M : Tab X.Ways X.Ways) (q : Int) (turns : Turn M q) : Log X
@@ -62,7 +62,7 @@ inductive Log (X : World) : Type 1
 
 variable {X : World}
 
-/-- The record: an arrow for each way the strands can stand. -/
+/-- The record: an arrow for each way the values can stand on the paths. -/
 def Log.record : Log X → X.Ways → Int
   | .rest z => unit z
   | .turn l M _ _ => fun x => total fun y => M x y * l.record y
@@ -74,7 +74,7 @@ def Log.scale : Log X → Int
   | .turn l _ q _ => q * l.scale
   | .read l .. => l.scale
 
-/-- **The same log with fresh strands Y beside it.** They stand idle at y from the start, and no step touches them. -/
+/-- **The same log with fresh paths Y beside it.** They stand idle at y from the start, and no step touches them. -/
 def Log.fresh (Y : World) (y : Y.Ways) : Log X → Log (X.with Y)
   | .rest z => .rest (z, y)
   | .turn l M q t => .turn (l.fresh Y y) (onFirst M) q (onFirst_turns t)
@@ -110,7 +110,7 @@ attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
 def addUp {A : Type} [Entries A] (f : A → K) : K := ((Entries.list : List A).map f).foldr (· + ·) 0
 
 /-- **How the runs divide over the logs.** A share says how large a part of the runs go that way; its values may be in any commutative ring, such as fractions.
-`splits`: each run through a reading writes one answer. `turns` and `waits`: a step that writes no answer sends every run on, and so do fresh strands standing idle.
+`splits`: each run through a reading writes one answer. `turns` and `waits`: a step that writes no answer sends every run on, and so do fresh paths left idle.
 `only_the_record`: two logs that leave the same record, up to its scale, have the same share. Nothing says that a share is positive, how it depends on the record, or that a zero arrow has none. -/
 structure Shares (K : Type) [Lean.Grind.CommRing K] where
   share : {X : World} → Log X → K
@@ -133,7 +133,7 @@ theorem addUp_times {A : Type} [Entries A] (f : A → Int) (u : K) : addUp (fun 
     exact (Lean.Grind.Semiring.right_distrib ..).symm
 
 /-- **A zero arrow never happens.**
-Plain words: a log with nothing on its record. Look at a fresh strand beside it. Both answers leave nothing too, so each has the share of the whole: twice the share is the share, and it is none.
+Plain words: a log with nothing on its record. Look at a fresh path beside it. Both answers leave nothing too, so each has the share of the whole: twice the share is the share, and it is none.
 Formal: if every arrow of l is 0 then share l = 0. -/
 theorem zero_never_happens (o : Shares K) {X : World} (l : Log X) (dead : ∀ x, l.record x = 0) : o.share l = 0 := by
   let Two : World := ⟨Bool⟩
@@ -195,7 +195,7 @@ theorem cut_total (n : S.Ways → Int) (x : X.Ways) (s : S.Ways) : total (cut (X
   constructive_ring
 
 /-- **One arrow, cut into cells.**
-Plain words: one arrow of length n, and beside it fresh strands at rest. One turn spreads it over n squared equal arrows of length one. No answer is written, so the share stays.
+Plain words: one arrow of length n, and beside it fresh paths at rest. One turn spreads it over n squared equal arrows of length one. No answer is written, so the share stays.
 Shape: a square of side n, cut into its unit squares. -/
 theorem cut_open (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.Ways} {s : S.Ways} (live : n s ≠ 0) (alone : ∀ y, k.record y = n s * unit x y) :
     ∃ r : Log (X.with (room n)), o.share r = o.share k ∧ (∀ p, r.record p = (n s * n s) * cut n x s p) ∧ r.scale = (n s * n s) * (n s * n s) * k.scale := by
@@ -245,7 +245,7 @@ theorem worth_its_square (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.
 
 /-! ## D. The squares -/
 
-/-- The strands of a log as they stood at rest. -/
+/-- What stands on a log's paths at rest. -/
 def Log.origin : Log X → X.Ways
   | .rest z => z
   | .turn l .. => l.origin
@@ -299,7 +299,7 @@ theorem some_live {A : Type} [Entries A] {f : A → Int} (h : total f ≠ 0) : �
     | cons a l ih => exact fun h => if z : f a = 0 then ih fun k => h (by rw [List.map_cons, List.sum_cons, z, k]; rfl) else ⟨a, z⟩
   exact this _ h
 
-/-- **One price for all arrows of a log.** Read how all its strands stand. Each answer x has the square of its arrow, times one share u that is the same for all; and the share at rest is the scale times u.
+/-- **One price for all arrows of a log.** Read what stands on all its paths. Each answer x has the square of its arrow, times one share u that is the same for all; and the share at rest is the scale times u.
 So equal arrows are equally likely, whatever the log has written before. -/
 theorem one_price (o : Shares K) (l : Log X) : ∃ u : K, (∀ x, o.share (l.read X id x) = ((l.record x * l.record x : Int) : K) * u) ∧ o.share (.rest l.origin) = (l.scale : K) * u := by
   let S : World := ⟨X.Ways ⊕ X.Ways⟩
@@ -329,7 +329,7 @@ theorem one_price (o : Shares K) (l : Log X) : ∃ u : K, (∀ x, o.share (l.rea
   rw [← unread_share, ← o.splits l.unread X id, ← whole]
   exact (addUp_congr (worth l.unread .inr (fun _ => rfl) (unread_scale l))).trans (addUp_times _ _)
 
-/-- **Any question, one price.** Ask a log anything about how its strands stand. Each answer's share is what its arrows' squares add up to, times one u that is the same for every question and answer.
+/-- **Any question, one price.** Ask a log anything about what stands on its paths. Each answer's share is what its arrows' squares add up to, times one u that is the same for every question and answer.
 So two answers whose arrows' squares add up to the same come equally often, whatever the log has written before. -/
 theorem answers_by_squares (o : Shares K) (l : Log X) : ∃ u : K, ∀ (A : World) (ask : X.Ways → A.Ways) (a : A.Ways), o.share (l.read A ask a) = ((l.read A ask a).squares : K) * u := by
   obtain ⟨u, each, _⟩ := one_price o l

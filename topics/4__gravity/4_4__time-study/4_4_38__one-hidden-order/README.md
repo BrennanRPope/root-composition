@@ -3,7 +3,7 @@
 **Tree [4.4.38-W](../../../../docs/TREE.md)** · working · 4 Gravity, spacetime, time › 4.4 The time study · follows [4.4.37](../4_4_37__where-events-are-written/README.md) (where the log writes its next event)
 
 > **Names:** "Happened before" is the order of events a signal could join. A "legal order" puts events one after another and never contradicts it. A "birth" writes one event, or two neighbours when an account splits. The "past count" of an event is how
-> many events lie behind it, its age on [4.4.33](../4_4_33__strands-and-frames/README.md). The "longest chain" is the most births one can pass on the way back to the first row. "Account", "room", "gain", "bend" and "turn" are as on 4.4.37. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
+> many events lie behind it, its age on [4.4.33](../4_4_33__paths-and-frames/README.md). The "longest chain" is the most births one can pass on the way back to the first row. A "path" is a path through time, a value on its way from one event to the next. "Account", "room", "gain", "bend" and "turn" are as on 4.4.37. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
 ![Three pictures of the same dotted history, each half blue. In the first the blue fills level by level; in the second it runs up one corner; in the third it is ragged](figures/oh1_three_orders.png)
 
@@ -16,7 +16,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 **Yes. And gravity can't tell which order it is.** Growth needs no order at all, only parents. A programmer knows this world: when every part of a network waits only for its own inputs, any schedule gives the same result.
 
-1. **No rows are needed.** *An event is born when the two strands that meet there have been sent.* That is the whole rule of when.
+1. **No rows are needed.** *An event is born when the two paths that meet there have been sent.* That is the whole rule of when.
 2. **Every legal order writes the same history,** event for event and account for account. So every patch bends the same. The order is as hidden from gravity as it is from the answers of an entangled pair.
 3. **"Least behind it first" is an order the entangled pair may use.** Growth doesn't need it and is not disturbed by it. It never contradicts a signal, it can be run as the log grows with no look ahead, and it is the past count of [3.3.3.4.1](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md).
 4. **The past count is itself a tick,** the one of [4.4.36](../4_4_36__content-in-the-tick/README.md): next = left + right − before + what is written here.
@@ -31,7 +31,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 ## Set down before the run
 
-**The candidate.** 4.4.37's rule with no shared rows: *an event is born when the two strands that meet there have been sent. It takes its account from one parent, by turns, and splits if there is room for two.* Its content rides in the account.
+**The candidate.** 4.4.37's rule with no shared rows: *an event is born when the two paths that meet there have been sent. It takes its account from one parent, by turns, and splits if there is room for two.* Its content rides in the account.
 
 1. **No rows needed.** *Pass:* born one at a time, the history is 4.4.37's, event for event, account for account. *Miss:* one difference.
 2. **Any legal order gives the same history.** *Pass:* identical for every order tried, wild ones included, and one argument why. *Miss:* one order that differs.
@@ -40,16 +40,16 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 5. **Where the clocks part.** *Expected:* past count and longest chain order few far-apart pairs in opposite ways, more of them with a clump.
 6. **The bend.** *Pass:* with content carried in the accounts, patches bend as on 4.4.37, within 10%.
 7. **What would break it.** *Expected miss:* if a place keeps one shared pot, the history depends on the birth order.
-8. **Strands against light cones.** *Expected:* the two pasts differ by a thin edge, and its share shrinks with age.
+8. **Paths against light cones.** *Expected:* the two pasts differ by a thin edge, and its share shrinks with age.
 9. **A reading that decides content.** *Expected:* a single run's geometry depends on the write order, the table of geometries doesn't.
 
 All nine came out as passed or expected.
 
 ## The journey
 
-### 1. Two strands meet
+### 1. Two paths meet
 
-4.4.37 already made each event look only at its two parents. What was left of the rows was a shared beat: all events of a row at once. It isn't needed. Let any event be born as soon as both its strands have been sent. "By turns", which looked like
+4.4.37 already made each event look only at its two parents. What was left of the rows was a shared beat: all events of a row at once. It isn't needed. Let any event be born as soon as both its paths have been sent. "By turns", which looked like
 a shared clock, is one mark in the account: *last time I went right, so now I go left.*
 
 One thing had to change first. On 4.4.37 the pull of content was looked up at a place and shared out over it. That is a look around, so it went: each account now **carries its own share of the content**, and shares it when it splits. The bends stay
@@ -85,12 +85,12 @@ with a push of one for each event. The longest chain obeys it too, with no push 
 
 Other clocks from the same log are just as legal: the longest chain, or any blend of the two. They order 0.4% of far-apart pairs in opposite ways in empty space, and 1.4% with a clump (H5). Where content has slowed the growth, a light cone reaches back over *more* events, so an equal
 count comes sooner. By step 2 the choice can't show in the geometry. **So the log still offers more than one order, and gravity adds no reason to prefer one.** What speaks for the past count is that it counts events and nothing else.
-Since growth needs no order, the order could also belong to the strands of entangled pairs alone, and everywhere else be mere bookkeeping.
+Since growth needs no order, the order could also belong to the paths of entangled pairs alone, and everywhere else be mere bookkeeping.
 
-### 5. Strands or light cones
+### 5. Paths or light cones
 
-What lies behind an event can be counted in two ways: along its own strands, or as everything its birth had to read. They differ when an event is one of a split pair, since each twin has only one strand from the past. The strands miss a thin edge of the light cone, 1.6% on average
-at depth 10 and 1.2% at depth 120, and the two orders disagree on 1.2% of far-apart pairs (H8). **The second is the one to use:** a twin's account may come from the parent on the other side, so the strands alone would allow an event to be born before something it reads.
+What lies behind an event can be counted in two ways: along its own paths, or as everything its birth had to read. They differ when an event is one of a split pair, since each twin has only one path from the past. The paths miss a thin edge of the light cone, 1.6% on average
+at depth 10 and 1.2% at depth 120, and the two orders disagree on 1.2% of far-apart pairs (H8). **The second is the one to use:** a twin's account may come from the parent on the other side, so the paths alone would allow an event to be born before something it reads.
 
 ### 6. A reading that moves content
 

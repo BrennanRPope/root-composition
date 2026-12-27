@@ -20,7 +20,7 @@ def spot(p):
 c = Canvas(1080, 620)
 c.text(30, 18, "Joining the wedges: a signal now crosses every one", 22, bold=True)
 c.text(30, 50, "Across: place. Up: age since the beginning, each tick a doubling-like step, so that light always runs at 45 degrees.", 14, GREY)
-for col, (k, lab) in enumerate(((0, "Before: strands run along the wedge edges"), (1, "After: each event aims one wedge further"))):
+for col, (k, lab) in enumerate(((0, "Before: paths run along the wedge edges"), (1, "After: each event aims one wedge further"))):
     x0 = 30 + 525 * col
     c.text(x0, 82, lab, 15, INK, bold=True)
     p = Panel(c, (x0, 108, x0 + 500, 560), (-1.45, 3.4), (0.45, 4.834))
@@ -46,8 +46,8 @@ for col, (k, lab) in enumerate(((0, "Before: strands run along the wedge edges")
         e = jw.add(e, rule.right(e))
     p.line([a for a, _ in path], [b for _, b in path], RED, 3)
     p.dots([a for a, _ in path], [b for _, b in path], 5, RED)
-c.text(30, 574, "Orange: light. Red: the log's signal. Pink lines: wedge edges, where new strands start.", 14)
-c.text(30, 594, "Per wedge, the signal takes the age up by a ratio of Fibonacci numbers, 3, then 8/3, 21/8 for longer strands; light takes 2.618.", 14, GREY)
+c.text(30, 574, "Orange: light. Red: the log's signal. Pink lines: wedge edges, where new paths start.", 14)
+c.text(30, 594, "Per wedge, the signal takes the age up by a ratio of Fibonacci numbers, 3, then 8/3, 21/8 for longer paths; light takes 2.618.", 14, GREY)
 save_small(c, "figures/jf1_joined.png")
 
 # ---- jf2: ties
@@ -56,7 +56,7 @@ c = Canvas(1060, 560)
 c.text(30, 18, "How strongly a stretch is tied to the rest, against how wide it is", 21, bold=True)
 c.text(30, 48, "Dots: the cheapest cut through the history at age 60. Lines: worked out from the rule alone, nothing fitted.", 14, GREY)
 p = Panel(c, (90, 90, 740, 480), (0, 4.2), (0, 720))
-p.ticks([(i, str(i)) for i in range(5)], [(i, str(i)) for i in range(0, 701, 100)], "gap between the two places (rapidity; one wedge is 0.96)", "tie, in strands")
+p.ticks([(i, str(i)) for i in range(5)], [(i, str(i)) for i in range(0, 701, 100)], "gap between the two places (rapidity; one wedge is 0.96)", "tie, in paths")
 for key, marks, k, col in (("two", 2, 1, GREEN), ("one", 1, 1, BLUE), ("unjoined", 1, 0, RED)):
     if k:
         rule = jw.Rule(jw.BASES[marks], k)

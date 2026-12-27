@@ -5,11 +5,11 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_29__clocks-with-an-across-part/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  Give each clock's hand an across part and let it tick as a strand does. Three questions, three answers.
+  Give each clock's hand an across part and let it tick as a path does. Three questions, three answers.
 
   1. The length: no. `one_cell_at_most_is_read_when_order_hidden_and_length_held`: a step that writes one cell's arrow, of any finite number of parts, two or more, hides its order from a far step that adds weighted pages, and holds the arrow's length whatever the cells show, reads one cell at most. More parts make no more room, since every cell read has as many.
   2. The sine: yes. `turning_changes_by_sines_tick_after_tick`: in any number of directions, how far a hand turns in a tick, counted by the area it sweeps, changes at every tick by the strengths times the sideways parts of the neighbours' hands.
-  3. Turning on: no. `tick_of_cells_alike_stands_still`: with no gap a strand's tick leaves every part as it was. `no_step_goes_on_turning_when_order_hidden_from_adding`: no step that hides its order from such a far step and reads the hands before and now takes a hand on at every steady rate, not even these four: at rest, a quarter turn either way and a half turn.
+  3. Turning on: no. `tick_of_cells_alike_stands_still`: with no gap a path's tick leaves every part as it was. `no_step_goes_on_turning_when_order_hidden_from_adding`: no step that hides its order from such a far step and reads the hands before and now takes a hand on at every steady rate, not even these four: at rest, a quarter turn either way and a half turn.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_20__TwoMirrors
 import CausalComposition.Topics.Lean_3_3_3_4_28__SineFromWholeSteps
@@ -186,7 +186,7 @@ theorem mul_pulls_sub_mul_pulls (s : Nat → K) (o : Nat → Row C) (f g : C →
   | 0 => by simp only [pulls, sines]; constructive_ring
   | n + 1 => by simp only [pulls, sines]; rw [← mul_pulls_sub_mul_pulls s o f g j n]; constructive_ring
 
-/-- **The sine is felt, tick after tick.** Plain words: give each of a hand's two parts across parts of its own, and tick each as a strand ticks, in any number of directions. How far the hand turns in a tick is counted by the area it sweeps: its value now against its value next. At every tick that area is what it was before, plus the strengths times how far each neighbour's hand stands to the side. For hands of one length that is the sine of each gap. (Every tick grows both parts by the whole, so the area by its square.)
+/-- **The sine is felt, tick after tick.** Plain words: give each of a hand's two parts across parts of its own, and tick each as a path ticks, in any number of directions. How far the hand turns in a tick is counted by the area it sweeps: its value now against its value next. At every tick that area is what it was before, plus the strengths times how far each neighbour's hand stands to the side. For hands of one length that is the sine of each gap. (Every tick grows both parts by the whole, so the area by its square.)
 
 *Shape:* a planet's hand sweeps equal areas when nothing pulls sideways. Here each neighbour pulls sideways by the sine of its gap, and the swept area changes by just that. -/
 theorem turning_changes_by_sines_tick_after_tick (c : K) (s : Nat → K) (o : Nat → Row C) (n : Nat) (any_order : Space o n) (first second : Corner n → C → K) (p : Corner n) (j : C) :
@@ -208,7 +208,7 @@ theorem mirror_eq_mirror_stay (c : K) (s : Nat → K) (o : Nat → Row C) : ∀ 
     · show s n * ψ (false, p) ((o n).next j) - mirror c s o n (fun q => ψ (true, q)) p j = s n * ψ (false, p) j - mirror c s (stay C) n (fun q => ψ (true, q)) p j
       rw [mirror_eq_mirror_stay c s o n _ fun q => alike (true, q), alike (false, p) _ j]
 
-/-- **With no gap a strand's hand stands still.** Plain words: let all cells show the same, whatever stands in their across parts. One tick of a strand, in any number of directions, then leaves every part as it was, but for the common growth. So an across part gives a hand no turn of its own. -/
+/-- **With no gap a path's hand stands still.** Plain words: let all cells show the same, whatever stands in their across parts. One tick of a path, in any number of directions, then leaves every part as it was, but for the common growth. So an across part gives a hand no turn of its own. -/
 theorem tick_of_cells_alike_stands_still (c : K) (s : Nat → K) (o : Nat → Row C) (n : Nat) (ψ : Corner n → C → K) (alike : ∀ p j k, ψ p j = ψ p k) (p : Corner n) (j : C) : tick c s o n ψ p j = whole c s n * ψ p j := by
   have still : Space (stay C) n := fun _ _ => ⟨fun _ _ _ => ⟨rfl, rfl⟩, fun _ _ _ => ⟨rfl, rfl⟩⟩
   have inside : ∀ n (ψ : Corner n → C → K), (∀ p j k, ψ p j = ψ p k) → ∀ p j k, mirror c s (stay C) n ψ p j = mirror c s (stay C) n ψ p k := fun n => by

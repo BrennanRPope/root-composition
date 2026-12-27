@@ -19,7 +19,7 @@ a.set_xlim(-2.1, 1.3); a.set_ylim(-1.45, 1.3); a.set_aspect("equal"); a.axis("of
 X = [i / 50 for i in range(201)]; b.plot(X, [(1 + cos(x * t)) / 2 for x in X], color="#bcd4ee", lw=2, zorder=1); b.plot(X, [1 - x * t / pi for x in X], color=ORANGE, lw=2.2)
 b.plot(list(K), [(1 + cos(k * t)) / 2 for k in K], "o", ms=10, color=BLUE)
 b.text(1.55, .87, "by height: the order never shows", color=BLUE); b.text(.12, .62, "by arc: the order shows", color=ORANGE)
-b.set_xticks(list(K)); b.set_yticks([0, .5, 1], ["never", "half", "always"]); b.set_xlabel("tilts between the question here and the strand", color=GREY); b.set_title("How often the answer is yes", fontsize=12, loc="left"); b.set_ylim(-.03, 1.06)
+b.set_xticks(list(K)); b.set_yticks([0, .5, 1], ["never", "half", "always"]); b.set_xlabel("tilts between the question and the thing here", color=GREY); b.set_title("How often the answer is yes", fontsize=12, loc="left"); b.set_ylim(-.03, 1.06)
 for s in ("top", "right"): b.spines[s].set_visible(False)
 for s in ("left", "bottom"): b.spines[s].set_color(LINE)
 b.tick_params(colors=GREY, length=0); fig.tight_layout(w_pad=3); save_small(fig, os.path.join(here, "figures/ha1_height.png"), dpi=125)

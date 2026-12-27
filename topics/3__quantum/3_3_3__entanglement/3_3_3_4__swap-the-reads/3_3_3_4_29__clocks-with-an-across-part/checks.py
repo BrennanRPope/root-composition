@@ -1,4 +1,4 @@
-"""3.3.3.4.29: hands with an across part, ticked as a strand ticks. Is the length held, is the sine felt, do hands go on turning? Tables and pulses are exact; the long runs are floats."""
+"""3.3.3.4.29: hands with an across part, ticked as a path ticks. Is the length held, is the sine felt, do hands go on turning? Tables and pulses are exact; the long runs are floats."""
 import itertools, json, os
 import numpy as np
 here = os.path.dirname(os.path.abspath(__file__)); results, data = {}, {}
@@ -20,7 +20,7 @@ def mirror(c, s, parts, inside=False):
 def tick(c, s, parts): return mirror(c, s, mirror(c, s, parts, True))
 
 
-def strand_run(shape, hands, share, ticks):
+def path_run(shape, hands, share, ticks):
     """The hands at every tick, nothing across at first. share: the pull's strength along each direction, the weights' squares adding up to one."""
     s = [np.sqrt(share)] * len(shape); c = np.sqrt(1 - share * len(shape)); parts = [hands.astype(complex)] + [np.zeros(shape, complex)] * (2 ** len(shape) - 1); run = [parts]
     for _ in range(ticks): parts = tick(c, s, parts); run.append(parts)
@@ -29,23 +29,23 @@ def strand_run(shape, hands, share, ticks):
 
 # X1: a long run on a ring of twelve
 start = np.exp(1j * np.radians([0, 20, 35, 40, 35, 20, 0, -20, -35, -40, -35, -20]))
-ring = strand_run((12,), start, .1, 2000)
+ring = path_run((12,), start, .1, 2000)
 squares = np.array([[np.abs(p) ** 2 for p in parts] for parts in ring]); lengths = np.sqrt(squares[:, 0]); both = np.sqrt(squares.sum(1)); totals = squares.sum((1, 2))
 check("X1 the total is held and no clock's length is", np.allclose(totals, 12) and lengths.min() < .9 and lengths.max() > 1.1 and both.min() < .9 and both.max() > 1.1,
       f"ring of 12, 2000 ticks: the squares total 12 throughout; a hand's length runs from {lengths.min():.2f} to {lengths.max():.2f}, and with its across part from {both.min():.2f} to {both.max():.2f}. It doesn't fade: over the last hundred ticks the hands' lengths still average {lengths[-100:].mean():.2f}")
 
 # X2: on a grid with four neighbours the swept area changes by the strengths times the sideways parts, at every tick
 side = lambda u, v: (u.conj() * v).imag
-grid = [parts[0] for parts in strand_run((8, 8), np.exp(1j * rng.normal(0, .5, (8, 8))), .1, 1000)]
+grid = [parts[0] for parts in path_run((8, 8), np.exp(1j * rng.normal(0, .5, (8, 8))), .1, 1000)]
 beside = lambda z: [np.roll(z, step, axis) for axis in (0, 1) for step in (1, -1)]
 changes = [side(now, then) - side(before, now) for before, now, then in zip(grid, grid[1:], grid[2:])]; sines = [.1 * sum(side(now, z) for z in beside(now)) for now in grid[1:]]
 off = max(np.abs(a - b).max() for a, b in zip(changes, sines))
 check("X2 the sine is felt at every tick", off < 1e-12, f"8 by 8 cells, four neighbours each, 1000 ticks: the largest miss is {off:.0e}, while the hands' lengths run from {min(np.abs(z).min() for z in grid):.2f} to {max(np.abs(z).max() for z in grid):.2f}")
 
-# X3: no gap: a strand's hand stands still, whatever stands across
+# X3: no gap: a path's hand stands still, whatever stands across
 alike = [np.full((8, 8), z) for z in rng.normal(size=4) + 1j * rng.normal(size=4)]; s = [np.sqrt(.1)] * 2; after = alike
 for _ in range(50): after = tick(np.sqrt(.8), s, after)
-check("X3 with no gap a strand's hand stands still", all(np.allclose(a, b) for a, b in zip(alike, after)), "all cells alike, anything across, 50 ticks in two directions: every part is where it was")
+check("X3 with no gap a path's hand stands still", all(np.allclose(a, b) for a, b in zip(alike, after)), "all cells alike, anything across, 50 ticks in two directions: every part is where it was")
 
 # X4: no gap, going on straight from two hands: the arrow leaves the circle and never gets past a quarter turn
 rate = .2; straight = [np.exp(-1j * rate), 1 + 0j]
@@ -86,7 +86,7 @@ check("X8 the sine is in the area, not in the angle", all(abs(area - sine) < 1e-
 
 # X9: what the sine moves is the swept area, not the square
 areas = np.array([side(a, b).sum() for a, b in zip(grid, grid[1:])]); one_cell = np.array([side(a, b)[0, 0] for a, b in zip(grid, grid[1:])])
-flat = strand_run((64,), (1 + .3 * np.random.default_rng(5).normal(size=64)).astype(complex), .1, 50); amount = [sum(np.abs(p) ** 2 for p in parts) for parts in flat]
+flat = path_run((64,), (1 + .3 * np.random.default_rng(5).normal(size=64)).astype(complex), .1, 50); amount = [sum(np.abs(p) ** 2 for p in parts) for parts in flat]
 no_sine = max(np.abs(side(parts[0], np.roll(parts[0], 1))).max() for parts in flat); moved = max(np.abs(b - a).max() for a, b in zip(amount, amount[1:]))
 check("X9 the sine moves the swept area and not the square", np.ptp(areas) < 1e-10 and np.ptp(one_cell) > .1 and no_sine < 1e-12 and moved > .1, "on the grid of X2 the swept areas of all cells total the same at every tick, while one cell's goes up and down. On a ring where all hands point one way and differ in length, no sine is felt, and what stands in a cell, all parts squared and added, still changes from tick to tick")
 

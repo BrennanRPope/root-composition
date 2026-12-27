@@ -2,7 +2,7 @@
 
 **Tree [4.4.39-W](../../../../docs/TREE.md)** · working · 4 Gravity, spacetime, time › 4.4 The time study · follows [4.4.38](../4_4_38__one-hidden-order/README.md) (one hidden order for growth and for writing)
 
-> **Names:** A "row" is one step of depth: events with equally long chains behind them. The "loop" is all of space at one row. "Account", "room", "gain", "bend" and "content" are as on [4.4.37](../4_4_37__where-events-are-written/README.md), "past count" as on 4.4.38. A "turn" here is
+> **Names:** A "row" is one step of depth: events with equally long chains behind them. The "loop" is all of space at one row. "Account", "room", "gain", "bend" and "content" are as on [4.4.37](../4_4_37__where-events-are-written/README.md), "path" (through time) and "past count" as on 4.4.38. A "turn" here is
 > once round the loop. See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
 ![Two nets of dots in rings round one middle dot. On the left the orange dots sit together on certain rings; on the right they are strewn evenly](figures/ob1_two_loops.png)
@@ -16,12 +16,12 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 **Yes, and it needs less put in than before.**
 
-1. **One event is enough.** Its two strands meet each other, so space is a small loop, and the loop grows.
+1. **One event is enough.** Its two paths meet each other, so space is a small loop, and the loop grows.
 2. **The even mix comes by itself,** for a wide class of ways to share. 4.4.37 had to hand out its first accounts with care. Now there is one first account, and any will do that was tried. The page uses the simplest share that never strays: the room two to one, the gain in halves.
 3. **The frame has moved, not gone.** No frame is laid across space by hand any more. What is left is the frame of the expansion itself: at each event, the motion that comes straight from the beginning. Every place has its own, and every place sees the same. Bends don't show it. Past counts do, and so does light
    that has gone once round the whole loop.
 4. **Content still bends** patches by the rule of [4.4.35](../4_4_35__content-sets-growth/README.md): 1.05 of what is expected with content everywhere, 1.06 with content on one stretch.
-5. **Any legal order still writes the same history,** although the first strands meet each other. The proof of 4.4.38 covers every rule that reads its parents only, and this one does.
+5. **Any legal order still writes the same history,** although the first paths meet each other. The proof of 4.4.38 covers every rule that reads its parents only, and this one does.
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
@@ -32,7 +32,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 ## Set down before the run
 
-**The candidate.** Start from one event. Its two strands leave left and right. With one direction of space and finitely many events they either run off and never meet anything, or meet each other. So let them meet: space is a small loop that grows. The rule stays: an account of room and gain, by turns, a split at room for two.
+**The candidate.** Start from one event. Its two paths leave left and right. With one direction of space and finitely many events they either run off and never meet anything, or meet each other. So let them meet: space is a small loop that grows. The rule stays: an account of room and gain, by turns, a split at room for two.
 
 1. **Halves.** *Expected miss:* accounts that split in halves from one beginning are all alike, so all split at once, and space grows in steps: 1, 2, 4, 8.
 2. **Unequal shares.** *Pass:* split one third to two thirds, in room and gain alike, and the sizes spread by themselves. Events per unit of room settle within 3% of the known value for such splitting, 1/(2H) with H the entropy of the split.
@@ -40,7 +40,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 4. **No row, no frame.** *Pass:* a place sends light to a far event and gets it back. The far event's past count is the geometric mean of the place's own counts at sending and return, within 3%, from every place. That is what a count that every steadily moving
    observer agrees on must do. *Contrast:* a log started from a row fails it at early ages.
 5. **Every place alike.** *Pass:* at one depth, past counts differ by less than 2% round the loop.
-6. **Any legal order.** *Pass:* the history is the same in every order tried, although the first strands meet each other.
+6. **Any legal order.** *Pass:* the history is the same in every order tried, although the first paths meet each other.
 7. **Content.** *Pass:* with content everywhere, and with content on one stretch, patches bend by the same rule within 10%.
 
 Two questions were asked after the run, with no bar set beforehand: which other shares work (step 3), and where the frame went (step 4).
@@ -87,7 +87,7 @@ The test is one any observer can do. Send light to a far event, get it back, and
 Why a geometric mean: with one beginning a count is a clock time squared, and a clock time to a far event is, for light sent and returned, √(first · second). That is ordinary flat spacetime seen from inside the light cone of one event, where places part at steady speeds and each may call itself at rest.
 It is known as the Milne universe. Here it isn't put in. It is what an empty log with one beginning looks like.
 
-**Where did the frame go?** Not away. [4.4.33](../4_4_33__strands-and-frames/README.md) found that finitely many strands always bring a rest frame, and one beginning is no way round that. It is now the frame of the expansion, and it shows in two ways that agree:
+**Where did the frame go?** Not away. [4.4.33](../4_4_33__paths-and-frames/README.md) found that finitely many paths always bring a rest frame, and one beginning is no way round that. It is now the frame of the expansion, and it shows in two ways that agree:
 
 - **By past counts, at each event.** Equal counts lie across one motion, the one that comes straight from the beginning. From a row, that motion was the same for all of space and set by hand. From one event each place has its own, moving against its neighbour's, and no place is special.
 - **By light round the loop.** Sent both ways, it comes back together only for those who ride with the growth (B8: the two trips take equal time within 6%, against 1.2, 1.8 and 3.3 to one for observers at rapidity 0.1, 0.3 and 0.6). This is known for any closed space.
@@ -107,7 +107,7 @@ Let the accounts on one stretch start to carry content at row 300. Patches there
 
 ## What would the whole rule be now?
 
-*Start from one event. An event is born where two strands meet. It takes over one parent's account, by turns. Room grows by the gain. At room for two it becomes two events, which share the room two to one and all else in halves. Content is taken off the gain.*
+*Start from one event. An event is born where two paths meet. It takes over one parent's account, by turns. Room grows by the gain. At room for two it becomes two events, which share the room two to one and all else in halves. Content is taken off the gain.*
 
 Everything in it is local, in whole numbers, and reads the two parents only. **Put in by hand:** the split at room for two, the turns, the shares, and that content comes off the gain ([4.4.36](../4_4_36__content-in-the-tick/README.md) says how far that last one follows from the size tick).
 
@@ -122,7 +122,7 @@ Everything in it is local, in whole numbers, and reads the two parents only. **P
 ## Assumptions
 
 - The rule above, put in by hand; the sharing two to one is chosen from a wide class because it never strays, not derived from the axioms.
-- Space closes into a loop. The other choice with finitely many events, two strands that never meet anything, writes nothing further.
+- Space closes into a loop. The other choice with finitely many events, two paths that never meet anything, writes nothing further.
 - Light rays and bends are read off as on 4.4.35. All results of the runs are numerical, at the sizes given; the argument of step 3 is exact for rows made very short, and holds here up to the rounding to whole rows.
 - That any legal order writes the same history is proved in Lean on 4.4.38 for every rule that reads its parents only. The accounts there start from a row in a line. That the loop's accounts are such a rule too is read off the code, not proved in Lean; it is checked in 103 orders.
 

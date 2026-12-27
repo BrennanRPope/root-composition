@@ -2,10 +2,9 @@
   Tests of Lean_9_2_5_4_11__ArctanAngle: the turn that a slope makes, without square roots, and twice its angle as a number. How
   tests work here: docs/TESTS.md.
 -/
-import FusedAlgebraTest.SmallBrackets
 import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 
-open Moves Moves.Limits Moves.Limits.ArctanAngle SmallBrackets
+open Moves Moves.Limits Moves.Limits.ArctanAngle
 
 -- 1 − 4 + 16 and 1 + 4 + 16, one more term each time. With 3 for 2: 1 − 9 + 81 and 1 + 9 + 81.
 #guard [0, 1, 2, 3].map (geoAlt (2 : Fraction)) = [0, 1, -3, 13]
@@ -29,5 +28,6 @@ open Moves Moves.Limits Moves.Limits.ArctanAngle SmallBrackets
 /-- Twice the angle of slope 1/2. -/
 private def twiceAngleOfHalf : Bracket Fraction := doubleArctanBracket (1 / 2) (by decide) (by decide)
 
--- Twice 1/2 − 1/24 + 1/160: an even number of terms below, one more above.
-#guard [0, 1].map (fun n => (twiceAngleOfHalf.lo n, twiceAngleOfHalf.hi n)) = [(0, 1), (11 / 12, 223 / 240)]
+-- Twice 1/2 − 1/24 + 1/160 − 1/896 + 1/4608: an even number of terms below, one more above.
+#guard [0, 1, 2].map (fun n => (twiceAngleOfHalf.lo n, twiceAngleOfHalf.hi n)) =
+  [(0, 1), (11 / 12, 223 / 240), (6229 / 6720, 74783 / 80640)]

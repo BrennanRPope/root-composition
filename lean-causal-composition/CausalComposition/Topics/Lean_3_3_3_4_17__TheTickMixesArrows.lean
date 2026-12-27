@@ -87,7 +87,7 @@ theorem floor_leaves_a_true_mix {a b d : Int} (more : 2 ≤ d) (pulls : a ≠ 0)
 
 /-! ## C. The tick as a turn of the record -/
 
-/-- A strand that can stand here (false) or there (true), its arrow in two parts: along (false) and across (true). -/
+/-- The arrow of a thing that can stand here (false) or there (true) in two parts: along (false) and across (true). -/
 abbrev Place : World := ⟨Bool × Bool⟩
 
 /-- Four entries, added up. -/
@@ -134,7 +134,7 @@ theorem mixing_turns {k m : Int} (some : 0 < m * m + k * k) : Turn (mixing k m) 
     obtain ⟨p, q⟩ := x; obtain ⟨r, s⟩ := z
     cases p <;> cases q <;> cases r <;> cases s <;> entries [transpose, mixing, byHand, scaled, still, unit]
 
-/-- A strand that stood here, after one tick. -/
+/-- A thing that stood here, after one tick. -/
 def ticked (k m : Int) (some : 0 < m * m + k * k) : Log Place := .turn (.rest (false, false)) (mixing k m) _ (mixing_turns some)
 
 /-- **Reading off the odds.** A log whose turns scale by q² and whose squares are q·p has the share p out of q. -/
@@ -148,7 +148,7 @@ theorem share_out_of (o : LocalShares Moves.Fraction) {X : World} (l : Log X) {p
   exact OrderedFieldFacts.mul_left_cancel_of_ne_zero (fun z => Int.ne_of_gt some (Moves.Fraction.intCast_inj z)) this
 
 /-- **The odds of crossing are the pull's strength.**
-Plain words: a strand stood here. One tick later, ask where it is. It is found there in m² out of m² + k² runs, and that is the strength of the pull between the two cells.
+Plain words: the thing that follows a path stood here. One tick later, ask where it is. It is found there in m² out of m² + k² runs, and that is the strength of the pull between the two cells.
 Formal: for the local rules of 3.3.3.4.16 with fractions, (m² + k²) · share(found there) = m². -/
 theorem odds_of_crossing (o : LocalShares Moves.Fraction) (k m : Int) (some : 0 < m * m + k * k) :
     ((m * m + k * k : Int) : Moves.Fraction) * o.share ((ticked k m some).read ⟨Bool⟩ (fun p => p.1) true) = ((m * m : Int) : Moves.Fraction) :=
@@ -177,7 +177,7 @@ theorem every_turn_is_a_tick (k m : Int) : times ownQuarter (times (mixing k m) 
   obtain ⟨p, q⟩ := x; obtain ⟨r, s⟩ := z
   cases p <;> cases q <;> cases r <;> cases s <;> entries [transpose, mixing, ownQuarter, together, plain, byHand, unit]
 
-/-- **A turn that both cells share never shows in where the strand is.** It scales the squares at each place alike. -/
+/-- **A turn that both cells share never shows in where the thing is.** It scales the squares at each place alike. -/
 theorem shared_turn_never_shows (k m : Int) (v : Place.Ways → Int) (place : Bool) :
     let w := fun x => total fun y => together k m x y * v y
     w (place, false) * w (place, false) + w (place, true) * w (place, true) = (m * m + k * k) * (v (place, false) * v (place, false) + v (place, true) * v (place, true)) := by
