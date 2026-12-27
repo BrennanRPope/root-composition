@@ -2,7 +2,7 @@
 
 **Tree [3.3.3.4.33-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3.3.4 Swap the reads
 
-**What this is.** On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) many paths run through two cells, and their average hand follows the clock net's rule for a while, in trials. (A *path* is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through. Pages up to 3.3.3.4.32 call it a strand.) This page proves it, **with a limit on the miss, for one gap between two cells**. One argument covers every number of paths, every turn for each two of them, every strength and every number of ticks. Add paths fast enough while each cell turns faster, and the miss goes to nought. Two things have to be said at once. The limit is **very loose for a clock that swings**: for one full swing it asks for about a million million paths, where a few dozen are enough in the runs. And for a clock that starts upright it is close, so no limit that covers every start can grow much slower. That a clock is made of paths is still assumed, and so are their count and the turn for each two of them. That a crowd follows its average rule, with a bound on the miss, is known mathematics, and so is the physics of two linked cells; what may be ours is the form it takes here (section 5). Nothing is added to the axioms. Parent: [3.3.3.4](../README.md).
+**What this is.** On [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) many paths run through two cells, and their average hand follows the clock net's rule for a while, in trials. (A *path* is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through. Its hand adds up with the others' on every page, and it has no one cell until the record is looked at. Pages up to 3.3.3.4.32 call it a strand.) This page proves it, **with a limit on the miss, for one gap between two cells**. One argument covers every number of paths, every turn for each two of them, every strength and every number of ticks. Add paths fast enough while each cell turns faster, and the miss goes to nought. Two things have to be said at once. The limit is **very loose for a clock that swings**: for one full swing it asks for about a million million paths, where a few dozen are enough in the runs. And for a clock that starts upright it is close, so no limit that covers every start can grow much slower (by hand). That a clock is made of paths is still assumed, and so are their count and the turn for each two of them. That a crowd follows its average rule, with a bound on the miss, is known mathematics, and so is the physics of two linked cells; what may be ours is the form it takes here (section 5). Nothing is added to the axioms. Parent: [3.3.3.4](../README.md).
 
 ![Four faces, at the start and after 2, 4 and 6 ticks: the clock's hand, the average hand of 2000 paths on top of it, and a ring round its tip that grows](figures/sf1_the_ring.png)
 
@@ -25,17 +25,17 @@ That is all the dynamics there is. The rest is adding up. Two amounts that feed 
 
 It is the operation of this repo at work on an error: a + b + k·ab, with the growth as k. On dial 0 the misses would only add up. The pull is what moves the dial off nought. How far? The growth's square is the pull's strength times one plus the growth, the slope. For a strength of 0.04 the growth is about a fifth.
 
-**The size of the ring.** Let N paths start evenly, let a cell with half of them turn its hand by R in a tick, and let λ be the size of the pull's strength. Take the growth g with g² = λ(1 + g), and write s for λ/2R, b for the weight of what comes over (so b is about s/2). A clock's hand has length one. After T ticks the ring's radius is
+**The size of the ring.** Let N paths start evenly (each runs through both cells alike, all with the same hand), let a cell with half of them turn its hand by R in a tick, and let λ be the size of the pull's strength. Take the growth g with g² = λ(1 + g), and write s for λ/2R, b for the weight of what comes over (so b is about s/2). A clock's hand has length one. After T ticks the ring's radius is
 
 > (1 + 2R/g)/√N · (1 + g)ᵀ + c · ((1 + g)ᵀ − 1)/g,
 > where c = 2b² + s·u + 2R/N + 4Rb²·u·(1 + g)/g and u = 1/√N + s·T.
 
-This is the line that Lean proves, written out for an even start and a clock with no rounding (F3 holds the two against each other). It has two parts:
+This is the line that Lean proves, written out for an even start and a clock with no rounding: Lean counts turns in whole marks, and the line is what its limit comes to as the marks get finer (F3 holds the two against each other). The pictures show the limit taken tick by tick, which is a little smaller. It has two parts:
 
 - **The start:** about R over the root of N. A crowd's hand is only so sharp, and so is its pace.
 - **The floor:** what the ticks add. With no end of paths it is still there, and it goes down as one over the square of R.
 
-**Both grow by the factor 1 + g at each tick.** So it takes a fast cell for the floor and more than R² paths for the start. At strength 0.04 after ten ticks:
+**Both grow by the factor 1 + g at each tick.** So it takes a fast cell for the floor and more than R² paths for the start. And the longer the run, the more of both: to stay under one fixed miss for T ticks, R² has to grow like T·(1 + g)ᵀ and the number of paths like T·(1 + g)³ᵀ (by hand, read off the line). At strength 0.04 each further tick asks for nearly twice the paths. At strength 0.04 after ten ticks:
 
 | Paths | R = 0.5 | R = 2 | R = 10 |
 |---|---|---|---|
@@ -50,13 +50,13 @@ Down a column the ring stops at its floor. Along a row it gets smaller and then 
 
 An even crowd, all with one hand, starts as near to a clock at rest as its number allows: the square of its miss is one for each path (`even_crowd_starts_near_clock_at_rest`). From there:
 
-> **The average hand follows the clock net's rule, within the limit.** It holds for one gap, for any number of paths that start evenly with one hand, any fixed turn for each two, any exchange at a right angle that keeps the total, and any number of ticks.
+> **The average hand follows the clock net's rule, within the limit.** It holds for one gap, for any number of paths that all start alike in both cells with one hand, any fixed turn for each two, any exchange at a right angle that keeps the total, and any number of ticks.
 > (`average_hand_of_crowd_follows_clock_within_limit`)
 
 The length of the hand counts here. A hand that has faded is a miss, however well it points. So the same line says how long a crowd keeps a direction:
 
 > **A crowd near a clock keeps its direction.** Seen along the clock's hand, the average hand is as long as the number of paths, less the miss.
-> (`average_hand_along_clock_at_least_time_paths_less_miss`)
+> (`average_hand_along_clock_at_least_number_of_paths_less_miss`)
 
 A clock in Lean counts its pace in whole marks, as fine as you like, and any turn makes such a dial of marks (`marksOfTurn`). Its pace may be off by a rounding, the *slip*, and the limit carries that along.
 
@@ -85,7 +85,7 @@ It is still listed as a link and not offered as a shared piece ([BOTH-SIDES](../
 
 **This kind of result is known.** The page walks on known ground, and it helps to see where.
 
-- **Two linked cells of many particles sharing one hand** are two linked superconductors (Josephson 1962). Their standard model has many particles on two sites and a cost for each pair on one site (Milburn and others 1997), and its average rule is a pendulum (Smerzi and others 1997). A path here is one of those particles, followed from tick to tick.
+- **Two linked cells of many particles sharing one hand** are two linked superconductors (Josephson 1962). Their standard model has many particles on two sites and a cost for each pair on one site (Milburn and others 1997), and its average rule is a pendulum (Smerzi and others 1997). A path here is what one of those particles adds, followed from tick to tick.
 - **A proof that such a crowd follows its average rule** goes back to Hepp (1974), for starts that are a mix of counts, and to Spohn (1980), for a sharp count and pulls that stay bounded. Spohn's gives no bound on the miss. Rodnianski and Schlein (2009) do, for any stretch of time: for N particles that start alike, each one's state is off by at most C·e^(Kt)/√N at time t, and by one over N if the start is a mix of counts. For pulls that stay bounded, one over N holds for a sharp count too, with every constant written out (Erdős and Schlein 2009). Pickl (2011) gets there by counting the share of particles that have left the common state, and that share feeds itself, as our two misses do.
 - **The word.** In Feynman's sum over paths (1948) a path is one route, and a particle's hand adds up over all of them. A path here can have a hand in both cells at once, so it is such a sum already, and not one of his routes.
 
@@ -101,12 +101,14 @@ So the shape of the limit is theirs: a small start that goes down with the numbe
 
 The third row matters here. The clock net's rule is only near when R is large, so a growth that goes with R would lose the clock: at R = 1 and strength 0.04 theirs, read across, is a factor of millions at each tick, and ours is 1.22. It stays put because the pace is followed as a miss of its own. That is a reading of the bounds as they are stated. It isn't shown that their proofs couldn't be made to do the same.
 
+**A second family of known bounds does have such a growth.** N alike paths in two cells are one spin of size N/2 (the kicked top below), and many paths is its limit of a large spin, with one over N in the place of ħ. For a sharp start that is followed along the classical rule, the miss is bounded through that rule's own stability; near an unstable point the packet spreads through the classical rule's own instability, up to a time that goes as the logarithm of one over ħ (Combescure and Robert 1997). For spins, Fröhlich, Knowles and Lenzmann (2007) prove that the quantum motion goes over to the classical one, for a large spin and for the mean field (an Egorov-type theorem). For kicked tops, Yin and Lucas (2021) bound how fast an operator grows by a rate that stays finite as the spin grows. How a crowd in two kicked cells loses its common hand is studied, without a bound of this kind that we saw, by Khripkov, Cohen and Vardi (2013). These four are cited from their abstracts, and reading ħ as one over N is by hand. In our line, 2R is how steeply the turn goes with the unevenness, and 1 + g is the clock's own growth at its upright point.
+
 **What theirs says about tightening ours.**
 
 - *The start.* Our line bounds the average hand by the pages, and an even crowd's pages start one over the root of N off. The average hand does better in the runs: from one radian, after 20 ticks, its own miss halves each time the crowd doubles, and that of the pages goes down slower (F6). That is their one over N. So there is a root to win, by following the average by itself and the spread only as what bends it.
 - *The growth.* The next step in that work follows the spread itself: about the average it moves by a linear rule of its own (Hepp; for the mean field, Lewin, Nam and Schlein 2015). About a clock that swings, that rule is a small swing. So the spread should grow evenly there, and not by a factor at each tick. With whole ticks and a large R that is a lead and not a proof.
 
-What may be ours is then narrow: the whole ticks, the one line for every number at once with a growth that doesn't go with R, the Lean, and that the crowd's tick is the one that [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) works out in this project's words, with the count, the turn for each two and "a clock is made of paths" put in by hand. A short search found none of these for two cells in print. It was a short search.
+What may be ours is then narrow: the whole ticks, the one line for every number at once, the Lean, and that the crowd's tick is the one that [3.3.3.4.30](../3_3_3_4_30__what-sets-a-clocks-rate/README.md) works out in this project's words, with the count, the turn for each two and "a clock is made of paths" put in by hand. A short search found none of these for two cells in print. It was a short search.
 
 ## 6. Against what was set down
 
@@ -169,17 +171,18 @@ The setting is that of 3.3.3.4.30: N paths in two cells. At each tick every path
 |---|---|
 | Two linked cells of many particles share one hand each, swing like a pendulum, and their average hand follows it for a while and fades | known: Josephson 1962; Milburn, Corney, Wright and Walls 1997; Smerzi, Fantoni, Giovanazzi and Shenoy 1997. In steps, a kicked top (Haake, Kuś and Scharf 1987) beside a kicked pendulum, the standard map (Chirikov 1979) |
 | Many alike parts follow a mean rule, with a limit that grows by a factor in time and shrinks as parts are added | known: Hepp 1974; Spohn 1980; Rodnianski and Schlein ([0711.3087](https://arxiv.org/abs/0711.3087)); Erdős and Schlein ([0804.3774](https://arxiv.org/abs/0804.3774)); Pickl ([0907.4464](https://arxiv.org/abs/0907.4464)); a review by Napiórkowski ([2101.04594](https://arxiv.org/abs/2101.04594)). For particles in space and going on without steps. What Hepp and Spohn proved is cited here from the later papers |
+| For a sharp start near the classical limit, the miss is bounded through the classical rule's own stability. Many alike paths are such a limit, of a large spin | known, for flowing time: Combescure and Robert 1997 (*Asymptotic Analysis* 14, 377–404). That a large spin goes over to the classical rule: Fröhlich, Knowles and Lenzmann ([0709.4561](https://arxiv.org/abs/0709.4561)). A rate that stays finite for kicked tops: Yin and Lucas ([2010.06592](https://arxiv.org/abs/2010.06592)). The kicked two-site model itself: Khripkov, Cohen and Vardi ([1209.4426](https://arxiv.org/abs/1209.4426)). All four from their abstracts |
 | About the average the spread moves by a linear rule of its own | known: Hepp 1974; Lewin, Nam and Schlein 2015 (from the review) |
 | Following a miss that feeds itself at each step | known, textbook: the discrete Grönwall inequality |
 | Near an upright start small gaps grow by a factor at each tick | known, textbook |
 | This limit: explicit, in steps, for any number of paths and any rate at once, with the miss as a composition power | maybe ours, as far as a short search shows; the method is the known one |
-| A growth that goes with the clock's strength and not with R | maybe ours, in the same sense |
+| A growth that goes with the clock's strength and not with R | known in kind, by the row on large spins. Written out in whole ticks for this crowd: not found in a short search |
 | All the Lean, with no square roots, no angles, no real numbers and no choice | ours |
 
 ## Assumptions
 
 - That a clock is made of paths is assumed, and it isn't on the axioms page. The count on the page, that every path takes the same exchange, and one fixed turn for each two paths in a cell are put in by hand, as on 3.3.3.4.30.
-- Two cells, so one gap. The exchange has a right angle in it and its two weights' squares add up to one. The turn has length one and is a whole number of marks. It may go either way round.
+- Two cells, so one gap. The exchange has a right angle in it, and its two weights are not negative and their squares add up to one. The turn has length one and is a whole number of marks. It may go either way round.
 - The average hand is proved for a crowd that starts evenly, all paths with one hand, beside a clock at rest. For another start the general line needs its two misses and its unevenness given.
 - The clock may be off by the slip at each tick. The runs and the numbers on this page have slip nought.
 - The growth can be any number that isn't negative and whose square is at least the strength times one plus itself. The numbers here use the least one.
