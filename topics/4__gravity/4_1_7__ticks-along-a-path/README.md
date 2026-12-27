@@ -77,7 +77,7 @@ So for now the two share a word. Whether they are more is what step 4 below has 
 ## 5. Next steps
 
 - **Are whole ticks forced for an arrow?** Turns whose parts are fractions can't be halved without end (known: such turns are the four quarter turns and a free abelian group). So an arrow that adds over every fraction of a tick shouldn't turn at all. Whole ticks, or some grain of time, would then be forced and not put in. This rests on turns having parts that are fractions: with constructive reals for parts, an arrow can turn steadily and add over every fraction. It isn't in Lean yet, and is worth one short proof.
-- **Step 2, bent paths:** done on [4.1.7.1](4_1_7_1__bent-paths/README.md). Travel along a curve costs time, and only the instant of turning is free. That comes from two smaller assumptions about turns.
+- **Step 2, bent paths:** done on [4.1.7.1](4_1_7_1__bent-paths/README.md). Travel along a curve costs time, and only the instant of turning is free. That is put in as two halves that can be judged one at a time.
 - **Step 3, the straight path has the most ticks,** by one argument for all legs at once.
 - **Step 4, what ticks?** This is the open question, and until it has an answer this page is known physics, derived. *What it would take:* a process inside the model whose count no observer disputes.
 

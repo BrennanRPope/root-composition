@@ -8,7 +8,7 @@
 
 **Travelling along a curve costs time, like any travel. Only the instant of changing direction is free.** The wanderer's fourteen ticks all come from the legs between turns. The four that are missing were lost on those legs too, by moving. The turns took nothing away and put nothing on.
 
-**What this is.** Step two of [the ticks along a path](../README.md). Step one was a straight run. Here a path is made of straight legs, each of whole own ticks, with a turn by any amount between them. Its clock counts the ticks of its legs, added up. That a turn adds nothing isn't assumed outright. It comes from two plainer ideas: no turn takes ticks away, and a turn undone on the spot leaves nothing. A third is needed for quantum theory's arrow. All are named assumptions, not axioms. The physics is known. The main file is [`Lean_4_1_7_1__BentPaths.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_1__BentPaths.lean).
+**What this is.** Step two of [the ticks along a path](../README.md). Step one was a straight run. Here a path is made of straight legs, each of whole own ticks, with a turn by any amount between them. Its clock counts the ticks of its legs, added up. That a turn adds nothing is split into two halves: no turn takes ticks away, and a turn undone on the spot leaves nothing. A third is needed for quantum theory's arrow. All are named assumptions, not axioms. The physics is known. The main file is [`Lean_4_1_7_1__BentPaths.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_1__BentPaths.lean).
 
 > **Names:** *path*, *tick* and *mark* are as on [4.1.7](../README.md): a path is one clock's road. A *leg* is a straight piece between two turns.
 
@@ -43,10 +43,11 @@ The assumptions of step one stay. These are added, and each is in the statement.
 | A turn undone on the spot leaves nothing | `UndoneTurnLeavesNothing` | **a tick for each corner:** never takes away, but there and back leaves two (`cost_at_each_corner_is_left_after_undoing`). **A cost that grows with sharpness:** the same, though all observers agree on it (`cost_by_sharpness_is_left_after_undoing`) |
 | For the arrow only: it goes by the clock's count and by nothing else | `GoesOnlyByCount` | **the area between two paths:** the clocks agree and the arrows don't (`arrow_turned_by_area_does_not_go_by_the_count`) |
 
-- **The second carries the weight.** It is close to what it proves. It is easier to judge, though: could anyone tell that a turn undone on the spot had happened?
+- **The first two together say exactly the same as "a turn is free".** A free turn meets both, and both make it free. Each one alone says less. So nothing is saved in what is assumed. The gain is two halves that can be judged, and broken, one at a time.
+- **The second half carries the weight.** To judge it, ask whether anyone could tell that a turn undone on the spot had happened.
 - **What a cost for corners would do.** At a tick a corner the wavy line of the picture has 26, more than the 18 of the clock that stayed. Any cost at all does this with corners enough: at a hundredth of a tick, cutting one zigzag into 26 small ones is enough ([check B4](checks_output.txt)).
 - **What is measured.** Muons in a storage ring, turning at about 10¹⁸ times the pull of the Earth, live as long as their speed alone says, to a tenth of a percent (Bailey and others 1977, as given by H. R. Brown, [arXiv:0911.4440](https://arxiv.org/abs/0911.4440)). That is a limit and not a proof. A cost of less than about 3·10⁻¹⁴ seconds for a turn of one unit of sharpness (rapidity) would not have shown.
-- **The third is false in a field.** A charge in an electric field has an arrow turned by the area between its paths. So this page is about paths with no field.
+- **The third is false in a field.** A charge in an electric field has an arrow turned by the area between its paths. With more than one direction of space there are two exceptions more: a magnetic field, which turns the arrow by an area too, and spin, whose own turn goes by how the path bends. So this page is about paths with no field, and about an arrow without spin.
 
 ## 3. What it does for each side
 
@@ -68,7 +69,7 @@ The assumptions of step one stay. These are added, and each is in the statement.
 
 ## Assumptions
 
-- Those of [4.1.7](../README.md#assumptions), and the three of section 2.
+- Those of [4.1.7](../README.md#assumptions), and the three of section 2. The first two of the three amount to "a turn is free".
 - What a path puts on its clock is what its legs put on and what its turns put on, one after another. A mark that belongs to a path only as a whole isn't covered, except for the arrow, where it is ruled out by the third assumption.
 - Legs go slower than light, by times and places that are fractions, and each is a whole number of ticks long. Such directions come as close as one likes to any direction.
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).
@@ -77,7 +78,7 @@ The assumptions of step one stay. These are added, and each is in the statement.
 
 | Piece | Status |
 |---|---|
-| A clock's rate doesn't depend on how it turns (the clock hypothesis) | Known, and usually assumed in one piece. Here derived from two smaller assumptions. That is short, and wasn't searched for in print |
+| A clock's rate doesn't depend on how it turns (the clock hypothesis) | Known, and usually assumed in one piece. Here split into two halves that together say the same, each with its rivals. That is short, and wasn't searched for in print |
 | Clocks that part and meet again differ | Known (Einstein 1905, Langevin 1911) |
 | The phase of a path as a multiple of its proper time, and an extra phase by area in a field | Known (de Broglie 1924; the area is the textbook phase of a charge) |
 | A cost that grows with bending | Known as a model of a particle, sometimes called rigid: for example [arXiv:1303.0483](https://arxiv.org/abs/1303.0483), which gets a particle of spin one half from it, at one chosen size of the cost. So if turns do cost something, spin is a place to look |

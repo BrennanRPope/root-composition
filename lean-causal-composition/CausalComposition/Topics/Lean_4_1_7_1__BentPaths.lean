@@ -7,7 +7,7 @@
 
   The picture. Two dots on paper, with time running across from one to the other. A straight line joins them, and a wavy one. The wavy line takes more ink and counts fewer ticks. Travel along a curve costs time like any travel. Only the instant of changing direction is free.
 
-  1. `turn_adds_nothing`: from two plain ideas, a turn puts nothing on a clock.
+  1. `turn_adds_nothing`: from two halves, a turn puts nothing on a clock. Together they say exactly that, since a free turn meets both. Each alone says less.
      `NoTurnTakesTicksAway`: a turn never takes ticks off.
      `UndoneTurnLeavesNothing`: a turn, undone on the spot, leaves nothing.
      Turns may be by any amount and either way. No grid is used, and no matching of left and right.
@@ -64,7 +64,7 @@ def NoTurnTakesTicksAway (c : Fraction) (turn : Event → V → V → Fraction) 
 def UndoneTurnLeavesNothing (c : Fraction) (turn : Event → V → V → Fraction) : Prop :=
   ∀ here before after, IsFrame c before → IsFrame c after → turn here before after + turn here after before = 0
 
-/-- **A mark goes only by the count.** Plain words: on two paths of whole ticks whose clocks count the same, the mark is the same, whatever the paths look like. Asked of quantum theory's arrow, it says that the arrow is turned by the clock and by nothing else. -/
+/-- **A mark goes only by the count.** Plain words: on two paths of whole ticks whose clocks count the same, the mark is the same, whatever the paths look like. Asked of quantum theory's arrow, it says that the arrow is turned by the clock and by nothing else. That fails in a field, and with more than one direction of space also for spin. -/
 def GoesOnlyByCount {M : Type} (c : Fraction) (count : List Leg → Fraction) (mark : List Leg → M) : Prop :=
   ∀ first second, WholeLegs c first → WholeLegs c second → count first = count second → mark first = mark second
 
@@ -90,7 +90,7 @@ theorem isFrame_of_wholeTicks {q c : Fraction} (light : q * (c * c) = 1) {step :
 
 /-- **A turn adds nothing.** Plain words: a turn takes no ticks away, and neither does the turn back. Together they leave nothing. So neither put anything on. It holds for a turn by any amount, either way, anywhere.
 
-*Shape:* two lengths laid end to end that come to no length at all are both no length. *Known:* the clock hypothesis of relativity, here from two smaller assumptions. -/
+*Shape:* two lengths laid end to end that come to no length at all are both no length. *Known:* the clock hypothesis of relativity. The two halves together say no less than it: a free turn meets both. The gain is that each can be judged, and broken, by itself. -/
 theorem turn_adds_nothing {c : Fraction} {turn : Event → V → V → Fraction} (never_less : NoTurnTakesTicksAway c turn) (undone : UndoneTurnLeavesNothing c turn) (here : Event) {before after : V} (goes_before : IsFrame c before) (goes_after : IsFrame c after) : turn here before after = 0 := by
   have there := never_less here before after goes_before goes_after
   have back := never_less here after before goes_after goes_before
