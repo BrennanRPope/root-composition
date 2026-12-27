@@ -26,7 +26,7 @@ private def answersOf (f g : Bool → Bool) (start start' : Bool) : List (Bool �
   [(false, false), (false, true), (true, false), (true, true)].filter fun answer =>
     @decide (Answer turnedHere turnedThere start start' true false f g answer.1 answer.2) (inferInstanceAs (Decidable (_ ∧ _)))
 
--- A writes the opposite of g y, and B writes f x. Copied both ways, x is its own opposite; with g turned round, x is y twice over.
+-- A writes the opposite of g y, and B writes f x. Copied both ways, x would be its own opposite. With g turned round x is y, and y is x.
 #guard answersOf id id true true = []
 #guard answersOf id not true true = [(false, false), (true, true)]
 -- With g always yes A writes no, and B then no or yes.
@@ -39,8 +39,8 @@ private def answersOf (f g : Bool → Bool) (start start' : Bool) : List (Bool �
 /-! ## A log of pairs -/
 
 /-- Pair 0 agrees when the first setting is below the second, and pair 1 when it isn't. The settings are 3 and 4 at the first ends. The
-second end of pair 0 has 5 after a yes at pair 1's first end and otherwise 2, and the second end of pair 1 has two more than pair 0's
-first end, or 1 before that is written. -/
+second end of pair 0 has 5 after a yes at pair 1's first end and otherwise 2, and the second end of pair 1 has two more than the
+setting at pair 0's first end, or 1 before that is written. -/
 private def twoPairs : Pairs (Fin 2 × Bool) (Fin 2) Nat (Fin 2 → Bool) where
   pair := Prod.fst
   side := Prod.snd
@@ -76,7 +76,7 @@ private def events : List (Fin 2 × Bool) := [(0, false), (0, true), (1, false),
 private def writtenBy (order : List (Fin 2 × Bool)) : List (Option (Bool × Nat)) := events.map (twoPairs.run (coinPair true false) order)
 
 #guard writtenBy [] = [none, none, none, none]
--- Alone, a first end writes its coin and a second end its opposite.
+-- A second end that comes first writes the opposite of its coin.
 #guard writtenBy [(0, true)] = [none, some (false, 2), none, none]
 -- First ends first: yes and no, the coins. Then 3 < 2 fails, so pair 0 differs; and 4 < 5, so pair 1 differs too.
 #guard writtenBy [(0, false), (1, false), (0, true), (1, true)] = [some (true, 3), some (false, 2), some (false, 4), some (true, 5)]
@@ -88,7 +88,7 @@ private def writtenBy (order : List (Fin 2 × Bool)) : List (Option (Bool × Nat
 -- What is written stays, though the setting would now be 5.
 #guard writtenBy [(1, true), (0, false), (1, true)] = [some (true, 3), none, none, some (true, 1)]
 
--- Of three starts, two have a yes for pair 0, one for pair 1 and one for both.
+-- Of three starts, two have a yes for pair 0 and one for pair 1. An event that isn't in the order is never written.
 #guard twoPairs.table [coinPair true true, coinPair true false, coinPair false false] [(0, false), (1, false)]
   (fun record => (record (0, false)).map Prod.fst = some true) = 2
 #guard twoPairs.table [coinPair true true, coinPair true false, coinPair false false] [(0, false), (1, false)]
@@ -106,7 +106,7 @@ example : twoPairs.Local Behind := fun record record' event same => match event 
     show (if (record (1, false)).map Prod.fst = some true then 5 else 2) = _; rw [same (1, false) ⟨rfl, rfl, by decide⟩]; rfl
   | (1, true) => by
     show ((record (0, false)).map fun entry => entry.2 + 2).getD 1 = _; rw [same (0, false) ⟨rfl, rfl, by decide⟩]; rfl
--- With nothing behind anything, the settings may read nothing, and these do.
+-- With nothing behind anything a setting may not look at the record, and pair 1's second end does.
 example : ¬ twoPairs.Local fun _ _ => False := fun local_ =>
   absurd (local_ (fun _ => none) (fun _ => some (true, 8)) (1, true) fun _ no => no.elim) (by decide)
 

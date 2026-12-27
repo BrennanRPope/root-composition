@@ -55,7 +55,7 @@ private def after : Rec (End (Fin 2)) Nat := (shareLog countOf fixedSetting).run
 private def right (event : End (Fin 2)) : Bool := decide (event ≠ (1, false))
 
 #guard answersAre [0, 1] right after
--- One wrong answer is enough, at either end, and only for a pair that is asked about.
+-- One wrong answer is enough, at either end, and only for a pair that is asked about. An answer that isn't written is wrong too.
 #guard !answersAre [0, 1] (fun _ => true) after
 #guard !answersAre [0] (fun event => event.2) after
 #guard !answersAre [0] (fun event => !event.2) after
@@ -101,6 +101,7 @@ private def fitsAlong (p : Fin 2) (order : List (End (Fin 2))) : Bool × Nat →
 #guard [(false, 6), (false, 5), (true, 6)].map (fitsAlong 1 [(1, true), (1, false)]) = [true, false, false]
 #guard fitsAlong 0 [(1, true)] (false, 9)
 
+-- Which end of the pair comes first: yes for the second end, and no for the first end or for a pair that isn't there.
 #guard firstEnd 1 [((0 : Fin 2), false), (1, true), (1, false)] = true
 #guard firstEnd 0 [((1 : Fin 2), true), (0, false), (0, true)] = false
 #guard firstEnd 0 [((1 : Fin 2), true)] = false
@@ -130,6 +131,7 @@ private def sixEnds : List (End (Fin 3)) := [(0, false), (1, false), (2, false),
 -- Each first end is behind the other two pairs' second ends.
 #guard sixEnds.map (fun x => sixEnds.filter fun y => decide (crossed x y)) =
   [[(1, true), (2, true)], [(0, true), (2, true)], [(0, true), (1, true)], [], [], []]
+-- In the turned order only pair 2 has its second end first.
 #guard straightOrder = sixEnds
 #guard [0, 1, 2].map (fun p : Fin 3 => firstEnd p turnedOrder) = [false, false, true]
 
