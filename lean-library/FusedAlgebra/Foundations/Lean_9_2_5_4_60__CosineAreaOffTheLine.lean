@@ -8,7 +8,7 @@
   Page 9.2.5.4.56 proves this for a total in whole steps, with a margin. Here the steps shrink and the total becomes an area.
 
   The wave is e^(tζ) + e^(−tζ) = 2·cosh(tζ) with ζ = V + iU, which is 2·cos(zt) for z = U − iV; so V is how far z is off the
-  real line. Its two parts are steady curves, so the area under weight times wave is a number (page 9.2.5.4.59). On each grid the
+  real line. Its two parts fall at a bounded speed, so the area under weight times wave is a number (page 9.2.5.4.59). On each grid the
   whole-step margin holds, the samples settle to the area, and a bound that holds for numbers as close as you like holds for the
   numbers themselves:
       |ζ|⁴·|area|² ≥ (V·F(0)·(1 − e^(−V)))²,
@@ -100,7 +100,7 @@ theorem whole_step_cosine_total_off_the_line_at_least_a_margin (z : BracketConst
         - (r * r') * (r * r') * ((N : BracketConstructiveReal α) * δ) * ((N : BracketConstructiveReal α) * δ) * (z.re * (h 0 * q) * (z.re * (h 0 * q))) := by constructive_ring
     _ = _ := by rw [undo, steps]; constructive_ring
 
-/-! ## 2. The waves are steady -/
+/-! ## 2. The waves move at a bounded speed -/
 
 /-- **The pair of waves** e^(tz) + e^(−tz), which is 2·cosh(tz). -/
 def twoWaves (z : BracketConstructiveComplex α) (t : BracketConstructiveReal α) : BracketConstructiveComplex α :=
@@ -119,7 +119,7 @@ theorem squaredNorm_add_le (P : NonnegPart (BracketConstructiveReal α)) (a b : 
     - ((a.re + b.re) * (a.re + b.re) + (a.im + b.im) * (a.im + b.im))
   constructive_ring
 
-/-- **The waves are steady**: from x to x + d the pair moves by at most 2·e^(re z)·|z|·d, squared. -/
+/-- **The waves move at a bounded speed**: from x to x + d the pair moves by at most 2·e^(re z)·|z|·d, squared. -/
 theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward : (NonnegPart.ofConstructiveReals (α := α)).nonneg z.re)
     (x d : BracketConstructiveReal α) (start_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg x) (step_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg d)
     (end_at_most_one : (NonnegPart.ofConstructiveReals (α := α)).nonneg (1 - (x + d))) :
@@ -284,8 +284,8 @@ theorem zero_le_add_of_nonneg {A B : Bracket α} {C x : α} (speed_nonneg : 0 �
   show _ = BracketConstructiveReal.mk B + BracketConstructiveReal.ofQ C - 0
   rw [e]; constructive_ring
 
-/-- The real part of the waves, as a steady curve. -/
-def steadyWaveRe (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : SteadyCurve α where
+/-- The real part of the waves, as a curve of bounded fall. -/
+def waveReCurve (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : CurveOfBoundedFall α where
   value := waveRe V U
   speed := waveSpeed V U
   speed_nonneg := (waveSpeed_sq V U).1
@@ -296,8 +296,8 @@ def steadyWaveRe (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : Stead
     have start : BracketConstructiveReal.mk (waveRe V U 0) = 2 := congrArg ComplexNumber.re ((twoWaves_eq V U 0).symm.trans (twoWaves_zero _))
     exact zero_le_add_of_nonneg (waveSpeed_sq V U).1 hx1 (by rw [start]; exact ofQ_nonneg (α := α) (q := 2) (by constructive_linarith)) (waveRe_sub_le_and_waveIm_sub_le V U nonnegative 0 x OrderedFieldFacts.le_refl hx hx1).1
 
-/-- The imaginary part of the waves, as a steady curve. -/
-def steadyWaveIm (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : SteadyCurve α where
+/-- The imaginary part of the waves, as a curve of bounded fall. -/
+def waveImCurve (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : CurveOfBoundedFall α where
   value := waveIm V U
   speed := waveSpeed V U
   speed_nonneg := (waveSpeed_sq V U).1
@@ -314,7 +314,7 @@ def steadyWaveIm (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : Stead
     Formal: the pair of weighted areas under F·Re(e^(tζ) + e^(−tζ)) and F·Im(e^(tζ) + e^(−tζ)), ζ = V + iU.
     Standard terms: the cosine transform of F at a complex frequency; the characteristic function of the even weight F(|t|). -/
 def cosineArea (F : FallingWeight α) (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : BracketConstructiveComplex α :=
-  ⟨weightedArea F (steadyWaveRe V U nonnegative), weightedArea F (steadyWaveIm V U nonnegative)⟩
+  ⟨weightedArea F (waveReCurve V U nonnegative), weightedArea F (waveImCurve V U nonnegative)⟩
 
 /-- A whole number as a complex number is the whole number on the real line. -/
 theorem natCast_ofReal (j : Nat) : ((j : Nat) : BracketConstructiveComplex α) = ComplexNumber.ofReal ((j : Nat) : BracketConstructiveReal α) := rfl
@@ -447,8 +447,8 @@ theorem cosine_area_of_falling_concave_weight_off_the_line_at_least_a_margin (F 
   have halves : η * (1 / 2) + η * (1 / 2) = η := by
     calc _ = η * (2 * (1 / 2)) := by constructive_ring
       _ = η := by rw [OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (by constructive_linarith))]; constructive_ring
-  obtain ⟨N1, near_re⟩ := sample_sums_settle_to_the_weighted_area F (steadyWaveRe V U nonnegative) _ half
-  obtain ⟨N2, near_im⟩ := sample_sums_settle_to_the_weighted_area F (steadyWaveIm V U nonnegative) _ half
+  obtain ⟨N1, near_re⟩ := sample_sums_settle_to_the_weighted_area F (waveReCurve V U nonnegative) _ half
+  obtain ⟨N2, near_im⟩ := sample_sums_settle_to_the_weighted_area F (waveImCurve V U nonnegative) _ half
   let n := N0 + N1 + N2
   have w1 := thin n (by show N0 ≤ N0 + N1 + N2; constructive_linarith)
   have hre := near_re n (by show N1 ≤ N0 + N1 + N2; constructive_linarith)
@@ -531,7 +531,7 @@ theorem cosine_area_of_falling_concave_weight_off_the_line_at_least_a_margin (F 
     have := OrderedFieldFacts.mul_nonneg f0 (OrderedFieldFacts.le_of_lt q0)
     have e : (f + g) * q = f * q + g * q := by constructive_ring
     rw [e] at small; constructive_linarith
-  · exact bounded_mono (bounded_congr (by rw [S_re]; show _ + -(δ * F.heightAt 0) = _ - _ - weightedArea F (steadyWaveRe V U nonnegative); constructive_ring)
+  · exact bounded_mono (bounded_congr (by rw [S_re]; show _ + -(δ * F.heightAt 0) = _ - _ - weightedArea F (waveReCurve V U nonnegative); constructive_ring)
       (bounded_add hre (P.sizeAtMost_neg hdF))) (by rw [halves]; exact OrderedFieldFacts.le_refl)
   · rw [S_im]; exact bounded_mono him (by constructive_linarith)
   · exact (congrArg P.nonneg (by rw [BoxAreas.boxPoint_zero]; rfl)).mp margin

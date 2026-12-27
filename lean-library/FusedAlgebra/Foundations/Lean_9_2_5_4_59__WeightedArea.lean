@@ -145,9 +145,9 @@ structure FallingWeight (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrde
   nonneg : ∀ t ht, ofRat (0 : α) ≤ height t ht
   falls : ∀ x y hx hy, x ≤ y → height y hy ≤ height x hx
 
-/-- **A steady curve** on [0, 1]: it never falls faster than `speed`, and never goes below −`depth`.
+/-- **A curve of bounded fall** on [0, 1]: it never falls faster than `speed`, and never goes below −`depth`.
     Standard term: a one-sided Lipschitz function. -/
-structure SteadyCurve (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α] where
+structure CurveOfBoundedFall (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α] where
   value : α → Bracket α
   speed : α
   speed_nonneg : 0 ≤ speed
@@ -157,7 +157,7 @@ structure SteadyCurve (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder 
   at_least : ∀ x, 0 ≤ x → x ≤ 1 → ofRat (0 : α) ≤ add (value x) (ofRat depth)
 
 /-- The weight times the curve with its ramp added: rising times falling. -/
-def tiltedProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 : α) 1 where
+def tiltedProduct (F : FallingWeight α) (g : CurveOfBoundedFall α) : RisingFalling (0 : α) 1 where
   le := OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
   rising t _ := add (g.value t) (ofRat (g.speed * t + g.depth))
   falling := F.height
@@ -173,7 +173,7 @@ def tiltedProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0
   falls := F.falls
 
 /-- The weight times the ramp alone: rising times falling. -/
-def rampProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 : α) 1 where
+def rampProduct (F : FallingWeight α) (g : CurveOfBoundedFall α) : RisingFalling (0 : α) 1 where
   le := OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
   rising t _ := ofRat (g.speed * t + g.depth)
   falling := F.height
@@ -189,7 +189,7 @@ def rampProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 :
 /-- **The area under weight times curve**, from 0 to 1.
     Plain words: tilt the curve until it only rises, take the area, then take the tilt's own area away.
     Formal: ∫ F·(g + L·t + M) − ∫ F·(L·t + M). Standard term: ∫₀¹ F(t)·g(t) dt. -/
-def weightedArea (F : FallingWeight α) (g : SteadyCurve α) : BracketConstructiveReal α :=
+def weightedArea (F : FallingWeight α) (g : CurveOfBoundedFall α) : BracketConstructiveReal α :=
   BracketConstructiveReal.mk (tiltedProduct F g).toBoxHeights.area - BracketConstructiveReal.mk (rampProduct F g).toBoxHeights.area
 
 /-- The weight as a function on all fractions, 0 outside [0, 1]. -/
@@ -200,7 +200,7 @@ def FallingWeight.heightAt (F : FallingWeight α) (t : α) : BracketConstructive
 theorem FallingWeight.heightAt_eq (F : FallingWeight α) (t : α) (inside : 0 ≤ t ∧ t ≤ 1) : F.heightAt t = BracketConstructiveReal.mk (F.height t inside) := dite_eq_left inside
 
 /-- **Samples of weight times curve settle to the weighted area**, within any ε from some grid on. -/
-theorem sample_sums_settle_to_the_weighted_area (F : FallingWeight α) (g : SteadyCurve α) (ε : α) (positive : 0 < ε) :
+theorem sample_sums_settle_to_the_weighted_area (F : FallingWeight α) (g : CurveOfBoundedFall α) (ε : α) (positive : 0 < ε) :
     ∃ N, ∀ n, N ≤ n → (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
       (sampleSum (a := 0) (b := 1) (fun t => F.heightAt t * BracketConstructiveReal.mk (g.value t)) n - weightedArea F g) (BracketConstructiveReal.ofQ ε) := by
   let P := NonnegPart.ofConstructiveReals (α := α)

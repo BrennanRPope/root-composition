@@ -13,7 +13,7 @@ private def straightWeight : FallingWeight Fraction where
   falls x y _ _ ordered := fun _ => by show 1 - y ≤ 1 - x; constructive_linarith
 
 /-- The curve 1 − t, which falls at speed 1 and stays above −1. -/
-private def straightCurve : SteadyCurve Fraction where
+private def straightCurve : CurveOfBoundedFall Fraction where
   value t := ofRat (1 - t)
   speed := 1
   speed_nonneg := by decide

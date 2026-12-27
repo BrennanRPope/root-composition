@@ -20,7 +20,7 @@ stays above a floor that is written down, not only known to exist (dashed):
 | Step | Equation | Shape |
 |---|---|---|
 | a wave is two arrows | 2·cos(zx) = e^(xζ) + e^(−xζ), ζ = v + iu | one arrow turns and grows, the other undoes it |
-| the waves are steady | from x to x + d the pair moves at most 2·e^v·\|ζ\|·d | so weight times wave has an area (page 9.2.5.4.59) |
+| the waves have a top speed | from x to x + d the pair moves at most 2·e^v·\|ζ\|·d | so weight times wave has an area (page 9.2.5.4.59) |
 | the margin on a grid | (e^(v/N))²·\|ζ\|⁴·\|total\|² ≥ (v·F(0)·(1 − e^(−v)))² | page 9.2.5.4.56, at the arrow w = e^(ζ/N) |
 | let the grid get finer | total → area and e^(v/N) → 1 | a bound that holds for numbers as close as you like holds for the numbers |
 
@@ -31,7 +31,7 @@ The weight's slope is never used, so it may drop straight down at x = 1.
 | Piece | Lean | What it says |
 |---|---|---|
 | The margin on one grid | `whole_step_cosine_total_off_the_line_at_least_a_margin` | the third step, for any weights that end at 0 and bend down |
-| The waves are steady | `squaredNorm_twoWaves_sub_le` | the second step |
+| The waves' speed | `squaredNorm_twoWaves_sub_le` | the second step |
 | The cosine area | `cosineArea` | 2·∫₀¹ F(x)·cos(zx) dx, as a complex number |
 | A bound survives the limit | `nonneg_sub_of_forall_exists_bounded` | the last step |
 | The theorem | `cosine_area_of_falling_concave_weight_off_the_line_at_least_a_margin` | the floor, both sides squared |
