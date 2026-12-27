@@ -1,0 +1,6 @@
+PASS  S1 the ticks fix the place of the turn: 9880 turns, with up to 40 ticks at home
+PASS  S2 one way fewer for each tick more that is lost: with 12 ticks at home: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+PASS  S3 all but one arrow's length is the straight path's own: 4 sizes of tick, 5 lengths of wait
+PASS  S4 the far paths can be faded out: 19701 arrows come to 311 arrow lengths; faded to nothing at 40 lost ticks, which leaves out 12720 of them, the total moves by under a twentieth
+PASS  S5 with many turns they don't cancel: 20 ticks at home: 1 lose 0, 23256 lose 1, 3063060 lose 2, 5717712 lose 3, 12870 lose 4; share of the arrows' whole length left at 20, 40, 80: 0.95, 0.92, 0.85
+5 of 5 pass
