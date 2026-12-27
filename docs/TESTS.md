@@ -145,7 +145,6 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Conditions inside one proof** (page 9.2.5.9.1.7, `SameCurve`): `Paced`, `Fits`, `Ready`, `FineFor`, `Choices` and `Written`. Each only
   gathers what one step of that proof hands to the next, and nothing else builds on them, so they can wait.
-- **The physics definitions,** where a definition is furthest from the plain words it stands for. The tables, turns, steps and
-  write orders that the pages under 3.3.3.4 share have tests; the other files
-  that most others build on come next.
+- **The physics definitions,** where a definition is furthest from the plain words it stands for. The tables, turns,
+  write orders, logs and ticks that the pages under 3.3.3.4 share have tests; the other files that most others build on come next.
 - **The tool that keeps the list of claims** (`claims.py`).
