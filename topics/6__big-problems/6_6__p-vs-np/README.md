@@ -19,7 +19,7 @@ over a problem's witnesses, k = −1 asks "is there one?" (NP), k = 0 asks "how 
 and k = −2 asks "odd or even?" (⊕P), which is a clean picture of known classes and a good
 landscape page, but not a route to a proof.
 
-Your hunch is the mainstream one: almost everyone expects P ≠ NP. And you're right that
+The hunch is the mainstream one: almost everyone expects P ≠ NP. And it's right that
 there's no easy counterexample to look for. A counterexample would be an algorithm, and the
 map below is mostly a list of whole families of algorithms and whole families of proofs that
 are already known to fail.
@@ -111,7 +111,7 @@ answers, in base k + 1 (`witness_fold`):
 
 The picture is correct and tidy: NP is the one point on the dial that throws information away
 (`np_point_forgets`: one witness and five look the same at k = −1), and almost every other
-point keeps the count. It fits your theme of operations that keep information, with a twist:
+point keeps the count. It fits the theme of operations that keep information, with a twist:
 keeping information makes problems harder, not easier. Toda's theorem says counting (#P) is
 at least as strong as the whole polynomial hierarchy.
 

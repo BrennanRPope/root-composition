@@ -8,7 +8,7 @@ Nov 24, 2026 · Brennan Pope
 
 ## The short version
 
-The mult-add lens gives a clean picture of almost every famous open problem, but it only gets a real grip where the hard part is secretly a multiplication. Three leads stand out. None of them is new to the literature, but the first is a live open question shaped exactly like your cube.
+The mult-add lens gives a clean picture of almost every famous open problem, but it only gets a real grip where the hard part is secretly a multiplication. Three leads stand out. None of them is new to the literature, but the first is a live open question shaped exactly like the operation's cube.
 
 1. **Integrable equations (most promising, open, cube-shaped):** a family of solitons is a weighted cube. Every equation fills the square (two solitons), only integrable ones fill the 3-cube, and whether filling the 3-cube forces every bigger cube to fill has never been proved. A 2026 preprint claims a family that fills the 3-cube but not the 4-cube. Rating: exact. Known framing (Hirota 1971, Hietarinta 1987), active right now.
 2. **Hilbert's 12th problem:** mult-add's finite-order points are the roots of unity shifted by one. They build every abelian number field over the rationals, and the Galois symmetries are mult-add powers. Rating: exact. Classical (Kronecker–Weber); the open part is doing the same over other number fields.
@@ -36,7 +36,7 @@ In Hirota's method an N-soliton solution is the N-cube itself: one term per corn
 \tau = \sum_{S \subseteq \{1,\dots,N\}} \Big(\prod_{i<j \in S} A_{ij}\Big)\, e^{\sum_{i \in S} \eta_i}
 ```
 
-For N = 2 this is your weighted square 1 + a + b + A·ab. For N = 3 it is the weighted cube with corners 1, 3, 3, 1, and the far corner's weight is A12·A13·A23.
+For N = 2 this is the weighted square 1 + a + b + A·ab. For N = 3 it is the weighted cube with corners 1, 3, 3, 1, and the far corner's weight is A12·A13·A23.
 
 **What I checked.** I built these cubes with exact fractions for equations of the form (DxDt + Q(Dx)) f·f = 0 and tested every corner sum.
 
@@ -49,11 +49,11 @@ For N = 2 this is your weighted square 1 + a + b + A·ab. For N = 3 it is the we
 
 The square always fills, so two solitons tell you nothing. The 3-cube is the real test. In every case I tried, filling the 3-cube was enough for every bigger cube up to 6. I have not confirmed whether the exact KdV/Sawada–Kotera blend appears in Hietarinta's tables, so treat that row as probably known.
 
-**The open question, in your language.** Does filling the 3-cube force every higher cube to fill? Practitioners assume yes, and Hietarinta's 1987 classification rests on it, but it has never been proved in general. A November 2026 arXiv preprint claims the family L·(Dx³ + Λ)^(2n+1) fills the 3-cube for every n ≥ 1 and fails the 4-cube, which would settle a conjecture of Gürses and Pekcan. It is not yet peer-reviewed. So the precise frontier is: which weightings let the 3-cube's success propagate up the tower of cubes, and why some stop at 4.
+**The open question, in the project's language.** Does filling the 3-cube force every higher cube to fill? Practitioners assume yes, and Hietarinta's 1987 classification rests on it, but it has never been proved in general. A November 2026 arXiv preprint claims the family L·(Dx³ + Λ)^(2n+1) fills the 3-cube for every n ≥ 1 and fails the 4-cube, which would settle a conjecture of Gürses and Pekcan. It is not yet peer-reviewed. So the precise frontier is: which weightings let the 3-cube's success propagate up the tower of cubes, and why some stop at 4.
 
 **A second cube, from lattice equations.** Adler, Bobenko and Suris (2003) classified integrable equations on a grid by "consistency around the cube": put values on the corners of a square obeying the equation, extend to a cube three ways, and call the equation integrable when all three routes agree at the far corner. I checked their equation H1, (u − u12)(u1 − u2) = p − q: the three routes agree exactly. Adding a small extra term ε·u·u12 breaks the agreement.
 
-**Geometric picture.** Integrability is a stacking property of weighted cubes: squares always close, cubes close only for special weights, and the open question is whether closed cubes always stack into closed 4-cubes, 5-cubes and beyond. This meets your rule: the object is a cube with weighted corners, not a formula that happens to be drawn.
+**Geometric picture.** Integrability is a stacking property of weighted cubes: squares always close, cubes close only for special weights, and the open question is whether closed cubes always stack into closed 4-cubes, 5-cubes and beyond. This meets the rule that the answer be geometric: the object is a cube with weighted corners, not a formula that happens to be drawn.
 
 **What it buys and what it doesn't.** It turns "is this equation integrable?" into a question about cubes, which is exactly how the experts already phrase it. It does not give a new criterion yet. The thread testing a weighted-cube ansatz on Fisher–KPP and Kuramoto–Sivashinsky is running this same test; expect those to fill a square at best, with the special Ablowitz–Zeppetella wave for Fisher–KPP as the known exception.
 
@@ -92,7 +92,7 @@ The mult-add log move (Cole–Hopf) turns Burgers' equation into the heat equati
 
 **Geometric picture.** Split any flow into a curl-free part and a spinning part. The mult-add log solves the curl-free part completely and cannot see the spinning part. The open problem lives entirely on the side the lens cannot reach.
 
-**Your quarter turn shows up here.** Ohkitani (2024) notes that rotating the velocity gradient of 2D Navier–Stokes by 90° gives a system equivalent to Burgers. He interpolates by the angle and finds the flow's good properties degrade as the angle goes from 0 to a quarter turn. In 2017 he built a Cole–Hopf analogue for Navier–Stokes; it does not linearize, and the leftover term ties to a known blow-up criterion.
+**The quarter turn shows up here.** Ohkitani (2024) notes that rotating the velocity gradient of 2D Navier–Stokes by 90° gives a system equivalent to Burgers. He interpolates by the angle and finds the flow's good properties degrade as the angle goes from 0 to a quarter turn. In 2017 he built a Cole–Hopf analogue for Navier–Stokes; it does not linearize, and the leftover term ties to a known blow-up criterion.
 
 **Turbulence.** Burgers turbulence is solved exactly through Cole–Hopf (reviewed by Bec and Khanin, 2007). The real turbulence closure problem gets nothing from it.
 

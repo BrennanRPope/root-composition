@@ -10,12 +10,12 @@
 
 **This is a lead, and it is worth following as the frame that organizes the work.** It does not give new physics yet.
 
-You were right that the pair weights come from something more basic. There are two ways to see it, and they turn out to be the same thing:
+The starting guess was right: the pair weights come from something more basic. There are two ways to see it, and they turn out to be the same thing:
 
 - **Matrix picture.** Every corner of the cube is a principal minor of one matrix M. The corner sum is det(I + tM). When M is a Cauchy matrix 1/(pᵢ + qⱼ), which means all the waves share one channel, each corner comes out as exactly a product over its pairs. That is Hirota's weighting.
 - **Face picture.** Each wave is a vertex operator of a free field: a *multiply* part times a *shift* part. Putting them in order costs one factor per pair, and that factor is ((pᵢ − pⱼ)/(pᵢ + pⱼ))². A free field has nothing else to pay, so you get pairs only.
 
-Cauchy's determinant is the dictionary between the two pictures (bosons = fermions). Your size weight is a separate choice: the number you put in for t. For solitons it is a gauge, meaning it only slides the waves. Putting a 2×2 matrix in for t instead gives the Lucas weights. On the soliton matrix, the dial points (0, 1) and (0, −1) give sine-Gordon and sinh-Gordon.
+Cauchy's determinant is the dictionary between the two pictures (bosons = fermions). The size weight is a separate choice: the number put in for t. For solitons it is a gauge, meaning it only slides the waves. Putting a 2×2 matrix in for t instead gives the Lucas weights. On the soliton matrix, the dial points (0, 1) and (0, −1) give sine-Gordon and sinh-Gordon.
 
 Almost all the ingredients are known (the table is below). What is ours is how they are put together, plus a few findings. Four questions are still open; see Leads.
 
@@ -36,9 +36,9 @@ Every weighting we have met is this one formula with two choices:
 | **which matrix** | diagonal / Cauchy / generic | decides whether there are pair factors and 3-body terms |
 | **which dial t** | a number k / a 2×2 matrix N (trace k, det d) | decides the size weight or the Lucas weight |
 
-- **Diagonal M** gives your operation: the corners are ∏xᵢ, and every pair factor is 1 (A2). With the size dial, the sum is your ∘ₖ folded over the eigenvalues (A1b, already on the [linear-algebra page](../../7__pure-math/7_1_2__linear-algebra/)).
+- **Diagonal M** gives the operation: the corners are ∏xᵢ, and every pair factor is 1 (A2). With the size dial, the sum is ∘ₖ folded over the eigenvalues (A1b, already on the [linear-algebra page](../../7__pure-math/7_1_2__linear-algebra/)).
 - **Cauchy M**, with Mᵢⱼ = 2pᵢxᵢ/(pᵢ + pⱼ), gives every corner = ∏xᵢ · ∏ over pairs Aᵢⱼ with Aᵢⱼ = ((pᵢ − pⱼ)/(pᵢ + pⱼ))². That is Hirota's KdV weight (A3).
-- **Size × pair**, the weighting you first asked for, w(S) = k^(|S|−1) ∏Aᵢⱼ, is exactly (det(I + kM) − 1)/k. That is your operation run on the eigenvalues of the Cauchy matrix (A3b).
+- **Size × pair**, the weighting first tried, w(S) = k^(|S|−1) ∏Aᵢⱼ, is exactly (det(I + kM) − 1)/k. That is the operation run on the eigenvalues of the Cauchy matrix (A3b).
 
 ![The four cubes](fig2-cube-corners.png)
 
@@ -47,7 +47,7 @@ Every weighting we have met is this one formula with two choices:
 - **The pair factor in any matrix.** For any matrix, the pair factor is Aᵢⱼ = 1 − mᵢⱼmⱼᵢ/(mᵢᵢmⱼⱼ) (A4).
 - **One source, no 3-body terms.** A Cauchy-like matrix solves the Sylvester equation PM + MQ = r sᵀ, where the right-hand side has rank one: one source feeds every wave. For any r and s, the corners are then pure pair products (A5a, A5b).
 - **A second channel adds them.** Add a second, rank-2 source and a 3-body term appears. It grows with the second source's strength (A5c).
-- **Each wave on its own channel.** If every wave has its own channel (a diagonal source), you are back to your operation (A5d).
+- **Each wave on its own channel.** If every wave has its own channel (a diagonal source), you are back to the operation (A5d).
 - **Exclusion.** Two waves at the same speed give a pair factor of 0, and the matrix loses rank (A6).
 
 ![Three matrices and the 3-body term](fig3-matrices-three-body.png)
@@ -99,22 +99,22 @@ How this answers the [cube-weights page](../1_4_4__cube-weights/)'s three catche
 
 ---
 
-## 3. Your size dial k, in soliton land
+## 3. The size dial k, in soliton land
 
 - **k is a gauge.** Multiplying the corner weights by k^|S| is the same as multiplying each wave by k. That shifts each wave's phase, sliding it by −log(k)/pᵢ.
   - Every k still solves KdV: the same two solitons, met at a different moment (B1, B1b).
   - k < 0 gives singular solitons.
 - **Other size weights fail.** A size weight that is not a power of k breaks KdV (B2).
-- **Your operation alone is not a soliton.** A diagonal matrix gives separate waves that never collide (B3).
+- **The operation alone is not a soliton.** A diagonal matrix gives separate waves that never collide (B3).
 - **Blending fails too.** A straight-line blend from the diagonal matrix to the Cauchy matrix solves KdV only at the Cauchy end (B4).
-- **The integrable route to your operation is to spread the speeds.** As the speeds pull apart, the couplings go to 0, every A goes to 1, and the eigenvalues go to the bare waves (B5).
+- **The integrable route to the operation is to spread the speeds.** As the speeds pull apart, the couplings go to 0, every A goes to 1, and the eigenvalues go to the bare waves (B5).
 
 ![KdV tests](fig6-kdv-tests.png)
 
 **k against A.** For two waves, only the product kA matters (fig 8). From three waves on they come apart:
 
 - With all pair factors equal to A, the size × pair rule is not an iterated two-input law. The excess at the triple corner is k²A²(A − 1)abc (F1).
-- A = 0 (hard core) gives plain addition, and A = 1 gives your operation. So the pair dial runs between the same two ends as k (F2).
+- A = 0 (hard core) gives plain addition, and A = 1 gives the operation. So the pair dial runs between the same two ends as k (F2).
 - In statistical-mechanics terms, A = 1 + f is a Mayer bond, and log τ minus the one-body logs is the sum of connected clusters (F3).
 
 ![k against A](fig8-k-against-A.png)
@@ -139,7 +139,7 @@ The Lucas thread found that the Lucas weights U_m(k, d) are **known**, and the c
 
 - **Put the 2×2 companion N = [[k, 1], [−d, 0]] in for t.** Cayley–Hamilton gives Nᵐ = U_m N − d U_{m−1} I. So det(I + tM) evaluated at t = N has U_m on top and −d U_{m−1} below (E1, E2), which is the plane law (x + y + kxy)/(1 − dxy) folded over the eigenvalues.
 - **The same value as a ratio of two ordinary determinants:** (det(I + αM) − det(I + βM)) / (α det(I + βM) − β det(I + αM)), with α + β = k and αβ = d (E3).
-- **Or as your operation on a resolvent:** use dial α − β on M(I + βM)⁻¹, then map back with y → y/(1 − βy) (E4).
+- **Or as the operation on a resolvent:** use dial α − β on M(I + βM)⁻¹, then map back with y → y/(1 − βy) (E4).
 - **Run on the soliton Cauchy matrix:**
   - (0, 1): φ = 4 arctan(Lucas-weighted corners) solves sine-Gordon φ_xt = sin φ for three kinks, and φ/4 = Σ arctan(eigenvalue) (E5, E5b).
   - (0, −1): φ = 4 artanh(…) solves sinh-Gordon (E6).
@@ -163,7 +163,7 @@ The Lucas thread found that the Lucas weights U_m(k, d) are **known**, and the c
 | Hard core / Mayer reading | known (lattice gas) |
 | Earlier project pages: weighted cube, KdV corners multiply over pairs, 3-body breaks KdV, q-commuting faces | ours, earlier ([solitons-rungs](../../5__fields/5_4_1__solitons-rungs/), [boolean-lattice](../../0__trunk/0_1_2__boolean-lattice/), [cube-weights](../1_4_4__cube-weights/)) |
 | The two-choice frame (which matrix × which dial); "one shared channel = pairs only" stated as the reason | **ours (framing)** |
-| k is a gauge for solitons, stated and checked; speed-spreading as the route to your operation | ours (easy, probably known in pieces) |
+| k is a gauge for solitons, stated and checked; speed-spreading as the route to the operation | ours (easy, probably known in pieces) |
 | Lucas dial on the soliton Cauchy matrix giving sine-Gordon at (0, 1) and sinh-Gordon at (0, −1) | ours as a connection; sine-Gordon via arctan is classical |
 | artanh in the KdV pair cost = the (0, −1) flat coordinate | ours (an observation) |
 | KP: equal pair factor needs A > 1 | **ours, numerical**, not checked against the literature |

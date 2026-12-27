@@ -12,7 +12,7 @@ Colour key: **green = known GR or derived, blue = numeric check, orange = open, 
 
 ## The result first
 
-**The operation as one number per place can't tilt the time axis, ever (A1). Your chain hunch is exactly what fixes it: when each
+**The operation as one number per place can't tilt the time axis, ever (A1). The chain hunch is exactly what fixes it: when each
 point's function carries a direction, composing them in order leaves a turn, and that turn is the tilt's twist (A5, A6).**
 
 1. **Why one number fails.** A winding rate that varies any way in place and time gives zero magnetic curvature (A1). A passing
@@ -48,7 +48,7 @@ detector frame, side-on, wave moving up (A3). C: the twist pattern is the windin
 
 ![tl2](figures/tl2_chain.png)
 
-*tl2. Left: your hunch drawn as a chain of functions, with what each kind of step gives. Right: the leftover turn after a square
+*tl2. Left: the hunch drawn as a chain of functions, with what each kind of step gives. Right: the leftover turn after a square
 loop of tilts, numeric (blue) against the known v² (green).*
 
 ![tl3](figures/tl3_arrow.png)

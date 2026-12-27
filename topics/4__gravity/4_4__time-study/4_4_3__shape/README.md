@@ -21,7 +21,7 @@ Colour key: **green = known, blue = check, magenta = the chain inputs or reading
 4. **Balanced for one observer isn't enough.** It removes 1 of the 4, and the spin 1 pieces survive (D4). **Balanced for every
    moving observer removes all 4 and leaves exactly the 2 four-leaf pieces (D5).**
 5. **In chain words:** "balanced" means each place's step equals the average of its neighbours' steps, which is the rest state
-   of your neighbour chain from `../4_4_4__tilt` S1. One observer's averaging only fixes the trace (D7); every observer's is needed.
+   of the neighbour chain from `../4_4_4__tilt` S1. One observer's averaging only fixes the trace (D7); every observer's is needed.
 
 **So the chain alone does not give the shape.** The missing input is one plain statement: a small ball of free clocks keeps its
 balance (its volume) for every observer. That statement **is** Einstein's vacuum equation, just said in plain words (Baez–Bunn

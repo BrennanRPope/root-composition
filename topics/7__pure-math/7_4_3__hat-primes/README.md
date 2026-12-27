@@ -22,7 +22,7 @@ primes exactly as often as the gaps between them do. The only number the hat "kn
 tell a prime apart only by its last digit pattern mod 5 (Figure 3). Its spectrum is built from √5 alone, so it can never
 be the never-repeating pattern behind the zeta zeros that Dyson asked about.
 
-**But the surface you asked for does exist, and it is easy to build:** put the hats on their lattice and colour each one
+**But the surface this page looks for does exist, and it is easy to build:** put the hats on their lattice and colour each one
 by the arithmetic of its position (Figure 4). That surface never repeats twice over: once because of the hat, once
 because of the primes. The primes part is a known kind of object, a *prime sieve* (the visible points and the
 square-free numbers of Baake, Moody and Pleasants 2000), and its density comes out of **our union rule (k = −1)**
@@ -117,7 +117,7 @@ every prime p, and the log p are independent over the rationals (unique factoris
 no finite set generates them. This holds for the whole hat family and the Spectre. (The observation is standard in
 the Dyson discussion; see Lagarias 2000.)
 
-## 3. The surface you asked for: the hat lattice with a prime sieve
+## 3. The surface itself: the hat lattice with a prime sieve
 
 Since the hat is blind to primes, the primes have to be painted on. The natural paint is the arithmetic of the lattice
 it lives on:

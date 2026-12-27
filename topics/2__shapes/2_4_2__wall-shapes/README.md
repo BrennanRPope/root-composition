@@ -12,7 +12,7 @@ The 25 walls fall into four shapes. One idea links the two biggest shapes (turn 
 
 On the Lee–Yang side the same statement is already known. Ruelle (Ann. of Math. 2010) proved that a Lee–Yang property that holds at all high temperatures forces ferromagnetic pair interactions. That theorem explains our Riemann chain wall: Knauf's chain is many-body, so its circle has to fail on the hot side, and chain-fix measured the failure there (circle only above a threshold near β ≈ 2, while RH sits at β = 3/2). It does not prove the circle fails at 3/2.
 
-**Verdict.** This is a clear organizing idea with one small new theorem in our language. It is not a breakthrough. I don't think it is a version bump, but that is your call. It points to two concrete leads (end of page).
+**Verdict.** This is a clear organizing idea with one small new theorem in our language. It is not a breakthrough. It points to two concrete leads (end of page).
 
 ## 1. The walls, where each stopped, and what kind of break
 
