@@ -33,11 +33,16 @@ def times(turn, n):
     out = (F(1), F(0))
     for _ in range(n): out = turned(out, turn)
     return out
-time_differs = seen_by((F(1), F(0)), (F(5, 4), F(3, 4)))[0]
-square_jumps = [n * n for n in (1, 2)]
+own_time, readings = (lambda step: step[0]), (lambda step: step[0] ** 2 - step[1] ** 2)
+def same_for_all(mark): return all(mark(seen_by((t, x), f)) == mark((t, x)) for t, x, n in runs for f in frames)
+def adds_at_rest(mark): return mark((0, 0)) == 0 and all(mark((n + 1, 0)) == mark((n, 0)) + mark((1, 0)) for n in range(50))
+def one_mark_each(mark): return all(mark((t, x)) == n * mark((1, 0)) for t, x, n in runs)
+time_differs = own_time(seen_by((F(1), F(0)), (F(5, 4), F(3, 4))))
+time_fails = adds_at_rest(own_time) and not same_for_all(own_time) and not one_mark_each(own_time)
+square_fails = same_for_all(readings) and not adds_at_rest(readings) and not one_mark_each(readings)
 left, right = (F(0), F(1)), (F(0), F(-1)); agree = all(times(left, 2 * n) == times(right, 2 * n) for n in range(50))
-check("T3 each assumption is needed", time_differs != 1 and square_jumps[1] != 2 * square_jumps[0] and agree and left != right,
-      f"an observer's own time adds, and one tick of mine takes {time_differs} for someone at three fifths of light speed; the square of the ticks looks the same to all, and two ticks give {square_jumps[1]}; for turns, a quarter turn left or right for half a tick agree on every whole tick")
+check("T3 each assumption is needed", time_fails and square_fails and agree and left != right,
+      f"an observer's own time adds, and one tick of mine takes {time_differs} for someone at three fifths of light speed; the square of the ticks looks the same to all, and two ticks give {readings((2, 0))}; for turns, a quarter turn left or right for half a tick agree on every whole tick")
 
 # T4: two arrows that add show only the difference of their ticks
 turn = (F(4, 5), F(3, 5))

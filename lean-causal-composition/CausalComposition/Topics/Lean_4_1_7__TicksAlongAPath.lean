@@ -11,10 +11,10 @@
   2. What goes in, each named and each in the statement:
      `WholeTicks`: legs come in whole ticks, read off the two light readings of the step.
      `SameForEveryObserver`: every observer reads the same mark.
-     `AddsAtRest`: at rest, one tick more adds the mark of one tick, and no tick carries nothing.
-  3. Each is needed. `time_of_observer_adds_and_is_not_same_for_every_observer`, `size_of_step_is_same_for_every_observer_and_does_not_add`, and for turns `whole_ticks_leave_half_tick_of_turn_open`. For numbers a run may be cut into any fractions: `clock_settles_every_fraction_of_tick`.
+     `AddsAtRest`: at rest, one tick more adds the mark of one tick, and nought ticks carry nothing.
+  3. Each is needed. `time_of_observer_adds_and_is_not_same_for_every_observer`, `size_of_step_is_same_for_every_observer_and_does_not_add`, and for turns `whole_ticks_leave_half_tick_of_turn_open`. A clock that adds over every fraction of a tick, and not over whole ticks only, is settled on every fraction: `clock_settles_every_fraction_of_tick`.
   4. Nothing says how big the mark of one tick is: `every_mark_is_carried_by_some_rule`.
-  5. For relativity, `clock_that_moved_counts_less_than_clock_at_rest`. For quantum theory, `only_difference_in_ticks_shows_when_two_arrows_add`.
+  5. For relativity, for a clock that goes forward, `clock_that_moved_counts_less_than_clock_at_rest`. For quantum theory, `only_difference_in_ticks_shows_when_two_arrows_add`.
 
   Known physics: proper time, and the phase of a path as mass times proper time (de Broglie 1924). Bent paths aren't here yet, and neither is anything that says which process ticks.
 -/
@@ -31,7 +31,7 @@ def WholeTicks (c : Fraction) (step : V) (ticks : Nat) : Prop :=
 
 instance (c : Fraction) (step : V) (ticks : Nat) : Decidable (WholeTicks c step ticks) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
-/-- **Every observer reads the same mark.** Plain words: tell the step to someone who moves past at a steady speed, slower than light and in the same units. They read the same mark off it. This asks more than own motion (axiom 2c), which says that no observer is singled out and not that a mark looks alike to all. -/
+/-- **Every observer reads the same mark.** Plain words: tell the step to someone who moves past at a steady speed, slower than light and in the same units. They read the same mark off it. It is asked for observers whose speed is a fraction, which is all that the proof needs. This asks more than own motion (axiom 2c), which says that no observer is singled out and not that a mark looks alike to all. -/
 def SameForEveryObserver {M : Type} (q c : Fraction) (mark : V → M) : Prop :=
   ∀ step frame, IsFrame c frame → psize 0 q frame = 1 → mark (pmul 0 q step frame) = mark step
 
@@ -39,7 +39,7 @@ def SameForEveryObserver {M : Type} (q c : Fraction) (mark : V → M) : Prop :=
 def AddsAtRest {M : Type} (join : M → M → M) (nothing : M) (mark : V → M) : Prop :=
   mark ⟨0, 0⟩ = nothing ∧ ∀ ticks : Nat, mark ⟨((ticks + 1 : Nat) : Fraction), 0⟩ = join (mark ⟨(ticks : Fraction), 0⟩) (mark tick)
 
-/-- The same mark put on again and again, starting from nothing. -/
+/-- The same mark put on again and again, starting from nothing. Elsewhere: the n-fold power (or multiple) of a mark; core Lean's `Nat.repeat` with the joining as its function. -/
 def marksInARow {M : Type} (join : M → M → M) (nothing one : M) : Nat → M
   | 0 => nothing
   | ticks + 1 => join (marksInARow join nothing one ticks) one
@@ -101,7 +101,7 @@ theorem arrow_of_straight_run_equal_power_of_one_tick {mark : V → UnitCircle F
 
 /-! ## What the assumptions do -/
 
-/-- Of two whole numbers, the one with the smaller square is smaller. -/
+/-- Of two whole numbers, the one with the smaller square is smaller. Core Lean's `Nat.mul_self_lt_mul_self_iff` says it too, but rests on choice. -/
 theorem lt_of_mul_self_lt_mul_self {a b : Nat} (squares : a * a < b * b) : a < b :=
   (Nat.lt_or_ge a b).resolve_right fun at_least => Nat.not_le_of_lt squares (Nat.mul_le_mul at_least at_least)
 
@@ -148,9 +148,10 @@ theorem every_mark_is_carried_by_some_rule {M : Type} (q c : Fraction) {join : M
   have of_one : ruleOfOneMark q 1 join nothing one tick = one := (at_rest 1).trans joined_to_nothing
   exact ⟨_, sameForEveryObserver_ruleOfOneMark q c 1 join nothing one, ⟨at_rest 0, fun ticks => by rw [at_rest, at_rest, of_one]; rfl⟩, of_one⟩
 
-/-- **An observer's own time adds, and isn't a mark that all agree on.** Plain words: how long a step takes me adds up at rest. But someone at three fifths of light speed says that my one tick took them five quarters. So "every observer reads the same" can't be left out. -/
-theorem time_of_observer_adds_and_is_not_same_for_every_observer : AddsAtRest (· + ·) 0 (fun step : V => step.x) ∧ ¬ SameForEveryObserver 1 1 (fun step : V => step.x) := by
-  refine ⟨⟨rfl, Fraction.natCast_succ⟩, fun same => ?_⟩
+/-- **An observer's own time adds, and isn't a mark that all agree on.** Plain words: how long a step takes me adds up at rest. But someone at three fifths of light speed says that my one tick took them five quarters. And at that speed five of my time units are four ticks, and still count five. So "every observer reads the same" can't be left out. -/
+theorem time_of_observer_adds_and_is_not_same_for_every_observer : AddsAtRest (· + ·) 0 (fun step : V => step.x) ∧ ¬ SameForEveryObserver 1 1 (fun step : V => step.x) ∧
+    WholeTicks 1 ⟨5, 3⟩ 4 ∧ (5 : Fraction) ≠ marksInARow (· + ·) 0 1 4 := by
+  refine ⟨⟨rfl, Fraction.natCast_succ⟩, fun same => ?_, by decide +kernel, by decide +kernel⟩
   have read := same tick ⟨5 / 4, 3 / 4⟩ ⟨by decide +kernel, by decide +kernel⟩ (by decide +kernel)
   exact absurd read (by decide +kernel)
 
@@ -161,7 +162,7 @@ theorem size_of_step_is_same_for_every_observer_and_does_not_add (q c : Fraction
   simp only [tick, psize_eq_mul_self] at two
   exact absurd two (by decide +kernel)
 
-/-- **For turns, whole ticks don't settle half a tick.** Plain words: say that one tick turns the arrow half way round. Then half a tick could be a quarter turn to the left or to the right, and two rules that do one and the other agree on every run of whole ticks. So for arrows "legs come in whole ticks" can't be left out. For numbers it can (`clock_settles_every_fraction_of_tick`). -/
+/-- **For turns, whole ticks don't settle half a tick.** Plain words: say that one tick turns the arrow half way round. Then half a tick could be a quarter turn to the left or to the right, and two rules that do one and the other agree on every run of whole ticks. So adding over whole ticks leaves half a tick open. That holds for a clock too. For numbers, adding over every fraction closes it (`clock_settles_every_fraction_of_tick`). -/
 theorem whole_ticks_leave_half_tick_of_turn_open {q c : Fraction} (light : q * (c * c) = 1) : ∃ left right : V → UnitCircle Fraction, (SameForEveryObserver q c left ∧ AddsAtRest (· * ·) 1 left) ∧ (SameForEveryObserver q c right ∧ AddsAtRest (· * ·) 1 right) ∧
     (∀ step ticks, WholeTicks c step ticks → left step = right step) ∧ left ⟨1 / 2, 0⟩ ≠ right ⟨1 / 2, 0⟩ := by
   have rule (quarter : UnitCircle Fraction) : SameForEveryObserver q c (ruleOfOneMark q 2 (· * ·) 1 quarter) ∧ AddsAtRest (· * ·) 1 (ruleOfOneMark q 2 (· * ·) 1 quarter) ∧ ruleOfOneMark q 2 (· * ·) 1 quarter tick = quarter * quarter := by
@@ -189,7 +190,7 @@ theorem clock_settles_every_fraction_of_tick {mark : V → Fraction} {q c : Frac
 
 /-! ## One result for each side -/
 
-/-- **A clock that moved counts less.** For relativity. Plain words: a clock leaves at a steady speed. When it has made its n-th tick, my own clock, which stayed, stands at N. Then its count is the smaller one, if it moved at all. It holds for every clock that meets the assumptions, however fast it goes. This is the straight half of the two step counters. That they also differ when they meet again needs a bent path.
+/-- **A clock that moved counts less.** For relativity. Plain words: a clock leaves at a steady speed. When it has made its n-th tick, my own clock, which stayed, stands at N. Then its count is the smaller one, if it moved at all. It holds for every clock that meets the assumptions and goes forward (`goes_on`: the mark of one tick is more than nought), however fast that is, when N is a whole number. This is the straight half of the two step counters. That they also differ when they meet again needs a bent path.
 
 *Shape:* n·n is N·N less a square, so the curve of all n-tick runs lies above its lowest point. -/
 theorem clock_that_moved_counts_less_than_clock_at_rest {mark : V → Fraction} {q c : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) (goes_on : 0 < mark tick)

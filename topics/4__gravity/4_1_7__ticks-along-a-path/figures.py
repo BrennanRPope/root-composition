@@ -6,7 +6,6 @@ sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().p
 from figure_save import save_small
 HERE = pathlib.Path(__file__).parent / "figures"; HERE.mkdir(exist_ok=True)
 BLUE, ORANGE, GREY, FAINT = "#1f5fa8", "#c8640f", "#5b6470", "#c9ced6"
-TURN = 2 * math.pi / 8
 
 
 def counter(ax, x, y, count, name, color):
@@ -22,7 +21,7 @@ def step_counters():
     ax.plot([0, 5.6], [0, 5.6], color=GREY, lw=1, ls=":"); ax.text(4.95, 4.45, "light", color=GREY, fontsize=12)
     for n in range(1, 6): ax.plot(0, n, "o", color=BLUE, ms=9); ax.text(-.28, n, str(n), color=BLUE, fontsize=14, ha="right", va="center")
     for n in range(1, 5): ax.plot(3 * n / 4, 5 * n / 4, "o", color=ORANGE, ms=9); ax.text(3 * n / 4 + .26, 5 * n / 4 - .1, str(n), color=ORANGE, fontsize=14, ha="left", va="center")
-    ax.plot([-.1, 3.1], [5, 5], color=GREY, lw=1, ls="--"); ax.text(1.5, 5.26, "", color=GREY)
+    ax.plot([-.1, 3.1], [5, 5], color=GREY, lw=1, ls="--")
     ax.text(0, -.3, "they part", color=GREY, fontsize=12, ha="center")
     counter(ax, 6.6, 3.7, 5, "stayed", BLUE); counter(ax, 6.6, 1.2, 4, "went straight on, fast", ORANGE)
     ax.annotate("", (-1.25, 4.3), (-1.25, 1.2), arrowprops=dict(arrowstyle="->", color=GREY)); ax.text(-1.45, 2.7, "time", color=GREY, fontsize=12, rotation=90, ha="right", va="center")

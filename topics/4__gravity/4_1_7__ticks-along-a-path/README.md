@@ -24,7 +24,7 @@ Read where a step ends by the two sides of the light cone, x + y/c and x − y/c
 
 *Shape:* the ends of all runs of n ticks lie on one grey curve in the picture. One mark belongs to the whole curve, and the point straight above the start says which.
 
-*Why.* A run that goes n ticks at a steady speed is a wait of n ticks, seen by someone who moves (`exists_isFrame_of_plus_mul_minus_eq_mul_self`). The mark looks the same to them as to the one who waits. And for the one who waits it adds.
+*Why.* A run that goes n ticks at a steady speed is a wait of n ticks, seen by someone who moves (`exists_isFrame_of_plus_mul_minus_eq_mul_self`). The mark looks the same to them as to the one who waits. And for the one who waits it adds. So the statement is exactly this: what holds at rest is carried to every straight run.
 
 **One statement for both.** How marks are put together is left open. So nothing is proved twice:
 
@@ -39,19 +39,19 @@ Each of these is named, and stands in the statement.
 
 | Put in by hand | In Lean | Without it |
 |---|---|---|
-| Legs come in whole ticks | `WholeTicks` | for turns, half a tick is open: a quarter turn to the left or to the right agree on every whole tick (`whole_ticks_leave_half_tick_of_turn_open`) |
-| Every observer reads the same mark | `SameForEveryObserver` | an observer's own time also adds, and someone at three fifths of light speed gets five quarters for one tick (`time_of_observer_adds_and_is_not_same_for_every_observer`) |
+| Legs come in whole ticks | `WholeTicks` | half a tick is open. For turns, a quarter turn to the left or to the right agree on every whole tick (`whole_ticks_leave_half_tick_of_turn_open`) |
+| Every observer reads the same mark | `SameForEveryObserver` | an observer's own time also adds, and someone at three fifths of light speed gets five quarters for one tick. A run of four ticks can take five (`time_of_observer_adds_and_is_not_same_for_every_observer`) |
 | The mark adds at rest | `AddsAtRest` | the product of the two readings looks the same to all, and after two ticks it is four (`size_of_step_is_same_for_every_observer_and_does_not_add`) |
 | One speed of light, the same for all | `light` | the two readings are taken at it |
 
 - *Every observer reads the same mark* asks **more** than own motion ([axiom 2c](../../../docs/AXIOMS.md)). Own motion says that no observer is singled out. It doesn't say that a mark on a path looks alike to all.
 - *It adds at rest* is asked only of a path that stays. That it adds along a path that moves comes out.
-- **For numbers, whole ticks can go.** If a clock's mark adds over any stretches of time, a run of r ticks carries r times the mark of one, for every fraction r (`clock_settles_every_fraction_of_tick`). An arrow has no such luck, since a turn has two halves.
-- **Nothing here says how big one tick's mark is.** Pick any, and some rule carries it (`every_mark_is_carried_by_some_rule`). So the assumptions also hold together. How fast an arrow turns is where mass would come in, and it is put in.
+- **A clock can do without whole ticks, if more is asked.** Adding over whole ticks leaves half a tick open, for a clock as for an arrow. If a clock's mark adds over any stretches of time, a run of r ticks carries r times the mark of one, for every fraction r (`clock_settles_every_fraction_of_tick`). For an arrow that way out seems closed ([next steps](#5-next-steps)).
+- **Nothing here says how big one tick's mark is.** Pick any that is unchanged when put on nothing, as every number and every turn is, and some rule carries it (`every_mark_is_carried_by_some_rule`). So the assumptions also hold together. How fast an arrow turns is where mass would come in, and it is put in.
 
 ## 3. What it does for each side
 
-**For relativity: a clock that moved counts less.** When a clock that went off straight makes its n-th tick, a clock that stayed stands at N. If the first one moved at all, its mark is the smaller (`clock_that_moved_counts_less_than_clock_at_rest`). That a moving clock runs slow is on 4.1.5 for a frame. Here it is said of every clock that meets the assumptions, as a count. When two such clocks *meet again* takes a bent path, and isn't here.
+**For relativity: a clock that moved counts less.** Take a clock that goes forward: one tick's mark is more than nought. When it has gone off straight and makes its n-th tick, one like it that stayed stands at a whole number N. If the first one moved at all, its mark is the smaller (`clock_that_moved_counts_less_than_clock_at_rest`). That a moving clock runs slow is on 4.1.5 for a frame. Here it is said of every clock that meets the assumptions and goes forward, as a count. When two such clocks *meet again* takes a bent path, and isn't here.
 
 **For quantum theory: when two arrows add, only the difference in ticks shows.** Two paths start in step at two places, each goes straight, and they meet. One makes m ticks and the other d more. That their arrows add is quantum theory's own rule, put in here. The square of the sum is then the square of 1 plus d turns of one tick (`only_difference_in_ticks_shows_when_two_arrows_add`). Neither speed shows, nor how many ticks they share.
 
@@ -76,6 +76,7 @@ So for now the two share a word. Whether they are more is what step 4 below has 
 
 ## 5. Next steps
 
+- **Are whole ticks forced for an arrow?** Turns whose parts are fractions can't be halved without end (known: such turns are the four quarter turns and a free group). So an arrow that adds over every fraction of a tick shouldn't turn at all. Whole ticks, or some grain of time, would then be forced and not put in. This rests on turns having parts that are fractions: with constructive reals for parts, an arrow can turn steadily and add over every fraction. It isn't in Lean yet, and is worth one short proof.
 - **Step 2, bent paths.** Only the number of ticks should count, whatever the bends. That needs one more assumption, that a corner adds nothing. Two rival marks show it can't be left out: one that adds up the bends, and one that adds the area between two paths, as a field would.
 - **Step 3, the straight path has the most ticks,** by one argument for all legs at once.
 - **Step 4, what ticks?** This is the open question, and until it has an answer this page is known physics, derived. *What it would take:* a process inside the model whose count no observer disputes.
