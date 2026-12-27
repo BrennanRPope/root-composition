@@ -24,7 +24,8 @@ example : ¬ OrderUnread opposite [true] := by unfold OrderUnread; decide
 /-- The second reading writes the first one's setting, and a first reading writes the start. -/
 private def copies : Writer Bool := fun start log _ _ => (log.head?.map Reading.setting).getD start
 
--- With settings (yes, yes) A first writes (start, yes) and B first (yes, start): the same over both starts only when settings agree.
+-- With settings (yes, yes) A first writes (start, yes) and B first (yes, start). Over both starts A first counts (no, yes) once, and
+-- B first counts (yes, no) once.
 example : ¬ OrderUnread copies [true, false] := by unfold OrderUnread; decide
 
 -- When each reading writes its own setting, the order never shows, also when the two settings differ.
