@@ -5026,7 +5026,7 @@ Moves.Veneer.scan_guard' name+variables
 Moves.Veneer.yield_zero_product_property_of_aggregate variables
 Moves.aggregate_map_congr variables
 Moves.aggregate_map_rescale name+variables
-Moves.aggregate_property_of_any_operation name+variables
+Moves.aggregate_property_of_any_operation variables
 Moves.circK_eq_zero_iff_view_as_affine_map_comp_eq_id name
 Moves.compose_apply name
 Moves.compose_intercept name
@@ -5034,7 +5034,6 @@ Moves.element_eq_one_sub_slope_on_dial_neg_one name
 Moves.list_fold_eq_aggregate name
 Moves.list_fold_eq_aggregate_of_any_operation name
 Moves.list_product_eq_prodL name
-Moves.map_aggregate_of_any_operation name
 Moves.map_append_map_perm_pairs name
 Moves.mem_of_prodL_eq_zero variables
 Moves.norm_circ name

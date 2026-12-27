@@ -5,13 +5,14 @@
 ## What this is
 
 The theorem is Pólya's (1918): a falling, concave curve has a cosine transform with only real zeros. This page gives it a proof
-from identities. **The whole-step form is in Lean; the curve form is on paper.**
+from identities. **This page has the whole-step form in Lean; the curve form is in Lean on
+[9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md).**
 
 The partner of [9.2.5.4.55](../9_2_5_4_55__falling-convex-weights/README.md). There, weights that fall to 0 and bend up never
 give a turning arrow a negative total. Here the weights bend down, and the total is zero only when the arrow has length 1. It
 is the whole-step form of the fact that the Lee–Yang curves (1 − xᵖ)ᵃ have a cosine area with only real zeros when p ≥ 1 and
 0 < a ≤ 1 ([2.2.5](../../../../2__shapes/2_2_5__shape-dial-survey/README.md)), which rests there on a cited theorem. One
-argument covers every such list of weights. Status: working; the whole-step form is proved in Lean, the curve form is proved on this page by hand only. Parent:
+argument covers every such list of weights. Status: working; the whole-step form is proved in Lean here, the curve form on 9.2.5.4.60. Parent:
 [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_56__FallingConcaveWeights.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_56__FallingConcaveWeights.lean),
 core Lean only, no `sorry`, no choice, no real-number type.
@@ -65,7 +66,7 @@ how a constructive number says it isn't 0; the margin row asks for the length r,
 
 ## The curve, by hand, with a margin
 
-Its last step, letting the steps shrink, is not in Lean yet. Let W be continuous on [0, 1], concave, falling from 1 to 0, and G(z) = ∫₀¹ W(x) cos(zx) dx. For z = u − iv
+This is the argument by hand; page 9.2.5.4.60 has it in Lean. Let W be continuous on [0, 1], concave, falling from 1 to 0, and G(z) = ∫₀¹ W(x) cos(zx) dx. For z = u − iv
 with v > 0:
 
 > |G(z)| ≥ v·(1 − e^(−v)) / (2|z|²)
@@ -80,7 +81,8 @@ G is even, so the same holds above the line, and G has only real zeros. The boun
 For (1 − xᵖ)ᵃ with p ≥ 1 and 0 < a ≤ 1: 1 − xᵖ is concave, and the power a keeps it concave. The slope at x = 1, which has no bound
 when a < 1, is never used. At p = a = 1 the bound can't be raised: near a double zero of (1 − cos z)/z² the ratio goes to 1.
 
-What it would take in Lean: cos and exp at a complex constructive number, the cosine area there, and (1 − xᵖ)ᵃ for a fraction a.
+In Lean the curve form is on [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md), and (1 − xᵖ)ᵃ for constructive reals p
+and a on [9.2.5.4.61](../9_2_5_4_61__one-minus-power-weight/README.md).
 For a above 1 the curve bends up near x = 1, so this argument stops; the zeros need not leave the line, and page 2.2.5 has another proof
 for part of that range.
 
@@ -93,11 +95,11 @@ for part of that range.
 ## Known vs new
 
 - **Known:** that a falling, concave curve has a cosine transform with only real zeros is Pólya's (1918, *Über die
-  Nullstellen gewisser ganzer Funktionen*, Math. Z. 2; quoted as Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)). That rising coefficients keep a polynomial's zeros in the
+  Nullstellen gewisser ganzer Funktionen*, Math. Z. 2; page [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md) says which form each later paper gives). That rising coefficients keep a polynomial's zeros in the
   unit disk is Eneström's (1893) and Kakeya's (1912), and taking a polynomial down one degree at a time against its reverse is Schur's
   and Cohn's.
 - **Reframed:** the same road with each cited theorem replaced by an identity, so nothing is divided and equal falls need no separate case.
-- **Unsure:** the two-box identity in this form and the explicit margin. A short search (three web searches, the paper above and
+- **Unsure:** the two-box identity in this form and the explicit margin. A short search (three web searches, [arXiv 2110.01885](https://arxiv.org/abs/2110.01885) and
   Dimitrov and Rusev's survey of zeros of Fourier transforms) didn't turn them up; Pólya's paper itself was not read.
 
 ## Files

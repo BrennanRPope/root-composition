@@ -46,6 +46,6 @@ theorem fold_cube (xs : List Moves.Fraction) (h : ∀ x ∈ xs, 0 ≤ x ∧ x �
 /-- The k = −1 aggregate is "at least one of": 1 − the aggregate is the product of the 1 − xᵢ. -/
 theorem fold_either (xs : List Moves.Fraction) : 1 - (chain (-1) xs).aggregate = prodL (xs.map (fun x => 1 - x)) := by
   rw [← aggregate_mul_eq_prodL]
-  exact Moves.map_aggregate (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one xs
+  exact Moves.map_aggregate_of_any_operation (fun a => 1 - a) (by constructive_ring) one_sub_circK_neg_one xs
 
 end CubeSimplex
