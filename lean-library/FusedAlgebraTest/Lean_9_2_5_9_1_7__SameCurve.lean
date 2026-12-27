@@ -36,6 +36,7 @@ private def walkStep : Nat → Nat → Fraction := stepOf fun t direction => wal
 
 -- From size 3 and needle 1, 4: 3 + 2·(4·1 − 2·4), 1 + 3·4 and 4 − 3·2.
 #guard readingPair (pull [0, 1] 2 (walkStep 2) (3, fun i => if i = 0 then 1 else 4)) = (-5, 13, -2)
+-- Over direction 0 alone: 3 + 2·(4·1).
 #guard readingPair (pull [0] 2 (walkStep 2) (3, fun i => if i = 0 then 1 else 4)) = (11, 13, -2)
 #guard readingPair still = (1, 0, 0)
 #guard [0, 1, 2, 3].map (fun s => readingPair (carry [0, 1] 2 walkStep still s)) = [(1, 0, 0), (1, 2, 1), (3, 1, 4), (-5, 13, -2)]
