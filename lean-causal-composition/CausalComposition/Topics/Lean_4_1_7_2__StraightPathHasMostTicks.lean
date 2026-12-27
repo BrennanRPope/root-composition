@@ -8,7 +8,7 @@
   The picture. Draw a path by its two light readings, one across and one up. Each leg is then the diagonal of a rectangle whose area is its ticks squared, and the rectangles stand corner to corner in the big one, whose area is the straight path's ticks squared. What the bends lose is what the squares don't reach.
 
   1. `square_of_straight_path_is_square_of_ticks_and_loss_of_each_two_legs`: the square of the straight path is the square of the bent path's ticks, and for each two legs a loss. It is exact, for any number of legs.
-  2. `loss_and_slant_multiply_to_square_of_area`: the loss of two legs goes by the square of the area they span. So it is never negative (`lossOfTwoLegs_nonneg`), and nought only if they go the same way.
+  2. `loss_of_two_legs_goes_by_square_of_area`: the loss of two legs goes by the square of the area they span. So it is never negative (`lossOfTwoLegs_nonneg_and_pos`), and nought only if they go the same way.
   3. `no_path_has_more_ticks_than_the_straight_one` and `path_has_the_ticks_of_the_straight_one_only_if_it_is_straight`: on squares, so the straight path needn't be a whole number of ticks.
   4. For relativity, `clock_on_straight_path_counts_the_most`. For quantum theory, `arrow_of_path_near_the_straight_one_is_near`.
 
@@ -45,7 +45,7 @@ theorem pos_of_mul_mul_self_eq_one {q c : Fraction} (light : q * (c * c) = 1) : 
 /-- **The loss of two legs goes by the square of the area that they span.** Plain words: the loss, times the loss and four times the product of the ticks, is four times the square of the area (in units where light goes one place in a tick). So a small bend loses very little: half the bend, a quarter of the loss.
 
 *Shape:* the area is the corner between the two legs, and the loss is as good as its square. *Known:* the square of the hyperbolic cosine is one more than the square of the sine. -/
-theorem loss_and_slant_multiply_to_square_of_area {q c : Fraction} (light : q * (c * c) = 1) {first second : Leg} (whole_first : WholeTicks c first.step first.ticks) (whole_second : WholeTicks c second.step second.ticks) :
+theorem loss_of_two_legs_goes_by_square_of_area {q c : Fraction} (light : q * (c * c) = 1) {first second : Leg} (whole_first : WholeTicks c first.step first.ticks) (whole_second : WholeTicks c second.step second.ticks) :
     lossOfTwoLegs c first second * (lossOfTwoLegs c first second + 4 * (first.ticks * second.ticks)) = 4 * q * (signedArea first.step second.step * signedArea first.step second.step) := by
   have readings (step other : V) : (plus c step * minus c other + plus c other * minus c step) * (plus c step * minus c other + plus c other * minus c step) - 4 * ((plus c step * minus c step) * (plus c other * minus c other)) = 4 * q * (signedArea step other * signedArea step other) := by
     have inverse : q = 1 / (c * c) := by constructive_arith
@@ -62,29 +62,29 @@ theorem lossOfTwoLegs_nonneg_and_pos {q c : Fraction} (light : q * (c * c) = 1) 
   have goes_first := isFrame_of_wholeTicks light whole_first
   have goes_second := isFrame_of_wholeTicks light whole_second
   have ticks_pos : (0 : Fraction) < first.ticks * second.ticks := OrderedFieldFacts.mul_pos (OrderedFieldFacts.natCast_pos.2 whole_first.1) (OrderedFieldFacts.natCast_pos.2 whole_second.1)
-  have slant_pos : 0 < lossOfTwoLegs c first second + 4 * (first.ticks * second.ticks) := by
+  have with_ticks_pos : 0 < lossOfTwoLegs c first second + 4 * (first.ticks * second.ticks) := by
     have one := OrderedFieldFacts.mul_pos goes_first.forward goes_second.backward
     have two := OrderedFieldFacts.mul_pos goes_second.forward goes_first.backward
     unfold lossOfTwoLegs; constructive_linarith
   have scale := pos_of_mul_mul_self_eq_one light
-  have product := loss_and_slant_multiply_to_square_of_area light whole_first whole_second
+  have product := loss_of_two_legs_goes_by_square_of_area light whole_first whole_second
   constructor
   · refine OrderedFieldFacts.not_lt.1 fun less => ?_
     have square := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (OrderedFieldFacts.mul_self_nonneg (signedArea first.step second.step))
-    have below := OrderedFieldFacts.mul_lt_mul_of_pos_right less slant_pos
+    have below := OrderedFieldFacts.mul_lt_mul_of_pos_right less with_ticks_pos
     rw [product, Fraction.zero_mul] at below
     exact OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_le_of_lt square (by constructive_linarith))
   · intro apart
     refine OrderedFieldFacts.lt_of_not_le fun low => ?_
     have square := OrderedFieldFacts.mul_pos scale (LeaningHelix.Spin.sq_pos' _ apart)
-    have below := OrderedFieldFacts.mul_le_mul_of_nonneg_right low (OrderedFieldFacts.le_of_lt slant_pos)
+    have below := OrderedFieldFacts.mul_le_mul_of_nonneg_right low (OrderedFieldFacts.le_of_lt with_ticks_pos)
     rw [product, Fraction.zero_mul] at below
     exact OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_lt_of_le square (by constructive_linarith))
 
 /-- **The loss is at most the square of the area over the product of the ticks.** Plain words: near the straight path a bend costs next to nothing, since the loss goes by the square of the bend. -/
 theorem ticks_multiply_loss_at_most_square_of_area {q c : Fraction} (light : q * (c * c) = 1) {first second : Leg} (whole_first : WholeTicks c first.step first.ticks) (whole_second : WholeTicks c second.step second.ticks) :
     first.ticks * second.ticks * lossOfTwoLegs c first second ≤ q * (signedArea first.step second.step * signedArea first.step second.step) := by
-  have product := loss_and_slant_multiply_to_square_of_area light whole_first whole_second
+  have product := loss_of_two_legs_goes_by_square_of_area light whole_first whole_second
   have square := OrderedFieldFacts.mul_self_nonneg (lossOfTwoLegs c first second)
   rw [Fraction.left_distrib] at product
   constructive_linarith
@@ -221,7 +221,7 @@ theorem clock_on_straight_path_counts_the_most {mark : V → Fraction} {turn : E
   rw [clock_of_bent_path_equal_ticks_of_its_legs_times_one_tick light same adds never_less undone start whole, clock_of_bent_path_equal_ticks_of_its_legs_times_one_tick light same adds never_less undone start whole_one]
   exact ⟨OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast.2 at_most) (OrderedFieldFacts.le_of_lt goes_on), fun bends => OrderedFieldFacts.mul_lt_mul_of_pos_right (OrderedFieldFacts.natCast_lt_natCast.2 (fewer bends)) goes_on⟩
 
-/-- **Near the straight path, arrows agree.** For quantum theory. Plain words: let an arrow go only by its clock's count, and let one tick move it by at most `size`. Compare the straight path with a bent one to the same end. Twice the ticks of the bent one, times how far apart the two arrows point, is at most the bent path's loss times that size. The loss goes by the square of the bend. So paths near the straight one have arrows that nearly agree, and they add up instead of cancelling.
+/-- **Near the straight path, arrows agree.** For quantum theory. Plain words: let an arrow go only by its clock's count, and let one tick move it by at most `size`. Compare the straight path with a bent one to the same end. Twice the ticks of the bent one, times how far apart the two arrows point, is at most the bent path's loss times that size. The loss goes by the square of the bend. Both paths are whole ticks long, so a bent one is at least one tick short. So its arrow nearly agrees with the straight one's when one tick turns an arrow a little and few ticks are lost, and such arrows add up.
 
 *Shape:* the count is flat at its highest point. *Known:* the stationary phase of paths near the classical one. -/
 theorem arrow_of_path_near_the_straight_one_is_near {arrow : List Leg → UnitCircle Fraction} {mark : V → Fraction} {turn : Event → V → V → Fraction} {q c size : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
