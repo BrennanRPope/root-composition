@@ -42,6 +42,5 @@ the area.
 
 ## Files
 
-- [`Lean_9_2_5_4_59__WeightedArea.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_59__WeightedArea.lean): the theorems; worked values in
-  [`FusedAlgebraTest`](../../../../../lean-library/FusedAlgebraTest/Lean_9_2_5_4_59__WeightedArea.lean).
+- [`Lean_9_2_5_4_59__WeightedArea.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_59__WeightedArea.lean): the theorems.
 - [`figures.py`](figures.py), [`figures_output.txt`](figures_output.txt): the picture and the checks on a grid.

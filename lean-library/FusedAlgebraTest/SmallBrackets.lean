@@ -61,4 +61,7 @@ def minusFive : Bracket Fraction := closingOn (-5) (-7) (-2) (-6) (-4) (by decid
 /-- The two ends at the first three steps. -/
 def firstThree (x : Bracket Fraction) : List (Fraction × Fraction) := [0, 1, 2].map fun n => (x.lo n, x.hi n)
 
+/-- Both of step n's cuts lie between low and high. For numbers whose cuts are too long to write out. -/
+def closesBetween (x : Bracket Fraction) (n : Nat) (low high : Fraction) : Bool := low ≤ x.lo n && x.hi n ≤ high
+
 end SmallBrackets

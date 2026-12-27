@@ -6,9 +6,6 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine
 
 open Moves Moves.Limits SmallBrackets Moves.Limits.Bracket Moves.Limits.CosineAreaOffTheLine
 
-/-- Both of step n's cuts lie between low and high. -/
-private def closesBetween (X : Bracket Fraction) (n : Nat) (low high : Fraction) : Bool := low ≤ X.lo n && X.hi n ≤ high
-
 -- ζ = 1, t = 1: e + 1/e = 3.0861…, and no imaginary part.
 #guard closesBetween (waveRe (ofRat (1 : Fraction)) (ofRat 0) 1) 8 (30861 / 10000) (30862 / 10000)
 #guard closesBetween (waveIm (ofRat (1 : Fraction)) (ofRat 0) 1) 8 (-1 / 100) (1 / 100)

@@ -405,6 +405,7 @@ expected
 expert
 exponent
 exponential
+exponentials
 exponents
 extends
 extension
@@ -688,6 +689,7 @@ level
 levels
 levelwise
 library
+lies
 light
 limit
 limits

@@ -6,9 +6,6 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_58__LogOfNumber
 
 open Moves Moves.Limits SmallBrackets Moves.Limits.Bracket Moves.Limits.LogOfNumber
 
-/-- Both of step n's cuts lie between low and high. -/
-private def closesBetween (X : Bracket Fraction) (n : Nat) (low high : Fraction) : Bool := low ≤ X.lo n && X.hi n ≤ high
-
 private theorem one_le_two : ofRat (1 : Fraction) ≤ two := fun n => match n with
   | 0 => (by decide : (1 : Fraction) ≤ 4)
   | 1 => (by decide : (1 : Fraction) ≤ 3)
