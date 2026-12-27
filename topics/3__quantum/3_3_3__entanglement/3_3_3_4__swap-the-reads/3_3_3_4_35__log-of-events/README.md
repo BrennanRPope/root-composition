@@ -48,6 +48,10 @@ This rule isn't new. For each event it is the operation on dial minus one, a + b
 
 *The gap:* what action such an event has isn't derived anywhere here. A theory of light needs it.
 
+**Has it been said before?** The pieces, yes. That an event brings its own action is in print for causal sets, and so are actions that count a shared part once and pairs that are tied by an action they share. The one thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
+
+One warning comes from there. The usual action of a causal set belongs to *pairs* of events and not to single ones, and for it the rule of counting once fails. So part 2 of the proposal says something: that the amounts sit on events.
+
 ## How much of the theory already reads this way? Most of it
 
 | Where | What it has |
@@ -155,7 +159,12 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 | A turn that only the pair gets, where both went through one event, ties it | known: the controlled phase of quantum computing |
 | Counting what lies behind either of two, once | known: inclusion and exclusion; the operation on dial minus one, page 1.2.1 |
 | A clock that went and came back counts less | known: relativity |
-| That a shared event's action, counted once, or two clocks' disagreement at a meeting, is exactly the one tied step, and what else is needed for it to make the pull straight | ours as statements and Lean proofs. A short search on Dec 27, 2026 was for the picture of events, not for this |
+| An event that carries an amount of action of its own | known as an idea: each element of a causal set brings an action of about one unit, its sign going up and down at random, or better a phase (Ahmed, Dodelson, Greene and Sorkin 2002, for the size of the dark energy). A recent preprint offers, as a speculation, that every event is one indivisible quantum of action ([*Relational Theory of Time Emerging from Events*](https://www.researchgate.net/publication/392706472_Relational_Theory_of_Time_Emerging_from_Events)). Action as a count of changes: Margolus, Toffoli |
+| Two regions' actions with the shared part counted once | known: for local actions in field theory, F(φ₁ + φ₂ + φ₃) = F(φ₁ + φ₃) − F(φ₃) + F(φ₂ + φ₃), and the operators made from them put the shared part in once by multiplying, where one region is later (Buchholz and Fredenhagen 2020). *It fails* for the usual action of a causal set, which counts pairs: pairs with one end in each part are missed (Dowker, Liu and Lloyd-Jones 2024). So the rule holds here because each event has its own amount |
+| Odds of two far-apart regions with the common past put in once | known: quantum factorizability, formally so in field theory (discussed by Dowker and others, arXiv 2305.16828, 2023) |
+| An action that belongs to a pair and not to either, and ties it | known: the direct action of two charges has one term for both worldlines (Fokker 1929; Wheeler and Feynman 1949); two masses in superposition are tied exactly when the phases from their joint action don't split into a part for each (Christodoulou and others 2022) |
+| Quantum clocks that act on each other get tied | known: Castro Ruiz, Giacomini and Brukner 2017, through gravity |
+| That the action of the shared past, counted once, or two clocks' disagreement at a meeting, is exactly one tied step between the two clocks' readings, and what else is needed for it to make a pull straight | ours as statements and Lean proofs. None found in this search (Dec 27, 2026: about a dozen searches and a dozen papers looked at, most in extracts). The pieces are all known, as the rows above say |
 
 ## Sources
 
@@ -167,5 +176,14 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 - A. Mazurkiewicz, *Concurrent program schemes and their interpretations*, Aarhus University, 1977.
 - L. de Broglie, *Recherches sur la théorie des quanta*, thesis, Paris, 1924.
 - R. P. Feynman, "Space-time approach to non-relativistic quantum mechanics", Rev. Mod. Phys. 20 (1948) 367–387.
+- M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, [*Everpresent Λ*](https://arxiv.org/pdf/astro-ph/0209274), 2002. Looked at for this page.
+- D. Buchholz and K. Fredenhagen, [*A C\*-algebraic approach to interacting quantum field theories*](https://arxiv.org/pdf/1902.06062), Commun. Math. Phys., 2020. Looked at for this page.
+- F. Dowker, R. Liu and D. Lloyd-Jones, [*Timelike boundary and corner terms in the causal set action*](https://arxiv.org/html/2501.00139), 2024. Looked at for this page.
+- [*An intrinsic causality principle in histories-based quantum theory: a proposal*](https://arxiv.org/pdf/2305.16828), 2023. Looked at for this page.
+- M. Christodoulou and others, [*Locally mediated entanglement in linearised quantum gravity*](https://arxiv.org/pdf/2202.03368), 2022. Looked at for this page.
+- E. Castro Ruiz, F. Giacomini and Č. Brukner, [*Entanglement of quantum clocks through gravity*](https://arxiv.org/abs/1507.01955), 2017. Abstract read for this page.
+- [*Variational principle for the Wheeler–Feynman electrodynamics*](https://ar5iv.labs.arxiv.org/html/0901.1077), arXiv 0901.1077. Looked at for the direct action's form.
+- T. Toffoli, [*Action, or the fungibility of computation*](https://www.taylorfrancis.com/books/9780429500459/chapters/10.1201/9780429500459-21). Abstract read for this page.
+- N. Margolus, [*Looking at nature as a computer*](https://people.csail.mit.edu/people/nhm/looking-at-nature.pdf). Looked at for this page.
 
-Lamport, Bombelli and others, Mazurkiewicz, de Broglie and Feynman are cited from general knowledge, not reread.
+Fokker, Wheeler and Feynman (1949), Lamport, Bombelli and others, Mazurkiewicz, de Broglie and Feynman are cited from general knowledge, not reread.
