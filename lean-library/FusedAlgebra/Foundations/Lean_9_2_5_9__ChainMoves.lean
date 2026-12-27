@@ -25,7 +25,8 @@
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
   logical relation, or a submonoid of a product), collapse is the telescoping sum (`Finset.sum_range_sub`). What is
-  ours is stating them once for the operation on any dial and building the rest of the language on them.
+  ours is stating each once, so that a chain on any dial, a product and a walk's layer aggregates are settings of it, and
+  building the rest of the language on them.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -181,8 +182,8 @@ variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] 
     Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
     aggregate.
     Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
-    so a goal written with `chain k` matches as it stands, and the three properties are found by Lean); products of a
-    list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
+    so a goal written with `chain k` matches as it stands, and the three properties are found by Lean; name the two by hand
+    in a rewrite); products of a list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
     9.2.5.9.1), can be cut but not reordered: that half is `CircleOp.foldr_append_of_assoc`.
     Settings of the blocks: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
     (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
@@ -246,7 +247,8 @@ variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
     No undo is needed: the steps are given, not worked out by taking places apart.
     Shape: a staircase; the climb from bottom to top is the first height composed with every rise.
     Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
-    so a goal written with `chain k` matches as it stands; there the start may be written on either side, by
+    so a goal written with `chain k` matches as it stands; name the two by hand in a rewrite, or where there is no goal to
+    read them from; there the start may be written on either side, by
     `CircleOp.circK_comm`); a product along a list, op := (· * ·) and e := 1; the operation on layer aggregates, which sees
     order, op := compose k and e := rest (page 9.2.5.9.1), where the places are the layer aggregates of the walk so far
     (`Layers.Curve.sum_over_pieces_of_cut_eq_layerAggregates`).

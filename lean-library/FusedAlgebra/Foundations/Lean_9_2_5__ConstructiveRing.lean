@@ -1236,7 +1236,9 @@ instance instIdentityMultiplication {α : Type} [Lean.Grind.Semiring α] : Std.L
 
 /-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
 that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), and, when the
-operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice. -/
+operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice.
+It takes the first operation with both instances that heads a side, left side first, so a goal with a product on the left
+and a sum on the right is read as a product. -/
 elab "constructive_ac" : tactic => withMainContext do
   let goal ← getMainGoal
   let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations

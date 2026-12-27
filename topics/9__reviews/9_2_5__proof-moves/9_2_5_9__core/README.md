@@ -310,8 +310,8 @@ reach two or all three chain moves and add an estimate.
   relations in computer science (Mathlib `List.rel_foldr`). Collapse is the telescoping sum or product (Mathlib
   `Finset.sum_range_sub`, `Finset.prod_range_div`), and the closed-loop reading is the statement that an exact term sums to
   zero round a closed loop.
-- **Ours:** stating them once for the operation on any dial, naming the relation as an object with fields, and building the
-  rest of the language on them. This is an arrangement of known mathematics, not new mathematics.
+- **Ours:** stating each once, so that a chain on any dial, a product and a walk's layer aggregates are settings of it, naming
+  the relation as an object with fields, and building the rest of the language on them. This is an arrangement of known mathematics, not new mathematics.
 
 ## Next steps
 
