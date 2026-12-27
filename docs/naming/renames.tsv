@@ -454,6 +454,7 @@ math	ChebyshevCircle.exists_prodL_mul_eq_one	Moves.Limits.ComplexFromConstructiv
 math	ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart	Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_mul_eq_zero_of_apart	Dec 27, 2026	a factor apart from 0 divides out
 math	ChebyshevCircle.mem_of_prodL_sub_eq_zero	Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero	Dec 27, 2026	which factor is 0
 math	ChebyshevCircle.mk_scale	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale	Dec 27, 2026	a stretched bracket as a number
+math	Moves.Limits.CosineAreaOffTheLine.mk_scale	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale	Dec 27, 2026	a stretched bracket as a number
 math	Moves.Limits.GammaTForm.mul_ofRat_equal_scale	Moves.Limits.Bracket.mul_ofRat_eq_scale	Dec 27, 2026	multiplying by a fraction is stretching
 math	ChebyshevCircle.three_div_eq_three_mul_one_div	OrderedFieldFacts.div_eq_mul_one_div	Dec 27, 2026	dividing is multiplying by the reciprocal; it was stated for 3 only
 math	Moves.Limits.CompoundingLimit.ofQ_pow	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_pow	Dec 27, 2026	a fraction's power as a number

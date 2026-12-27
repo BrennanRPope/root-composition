@@ -182,10 +182,6 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
 /-- The complex number V + iU of two bracketed numbers. -/
 def complexOfNumbers (V U : Bracket α) : BracketConstructiveComplex α := ⟨BracketConstructiveReal.mk V, BracketConstructiveReal.mk U⟩
 
-/-- Scaling a bracket by a fraction multiplies its number by that fraction. -/
-theorem mk_scale (c : α) (X : Bracket α) : BracketConstructiveReal.mk (scale c X) = BracketConstructiveReal.ofQ c * BracketConstructiveReal.mk X :=
-  BracketConstructiveReal.sound (equal_of_points fun n => ⟨_, _, scale_holds _ (holds_lo _ n), mul_holds (ofRat_holds _ n) (holds_lo _ n), rfl⟩)
-
 /-- The real part of e^(tζ) + e^(−tζ), ζ = V + iU, as a bracket. -/
 def waveRe (V U : Bracket α) (t : α) : Bracket α :=
   add (mul (expOfNumber (scale t V)) (cosOfNumber (scale t U))) (mul (expOfNumber (neg (scale t V))) (cosOfNumber (neg (scale t U))))
@@ -200,7 +196,7 @@ theorem twoWaves_eq (V U : Bracket α) (t : α) :
   unfold twoWaves; rw [ComplexNumber.ofReal_mul_eq_re_im]
   show expOfComplex ⟨BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk V, BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk U⟩
     + expOfComplex (-⟨BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk V, BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk U⟩) = _
-  rw [← mk_scale, ← mk_scale]; rfl
+  rw [← BracketConstructiveReal.mk_scale, ← BracketConstructiveReal.mk_scale]; rfl
 
 /-- A fraction at or above 2·e^V·|ζ|, the fastest the waves can move. -/
 def twoWavesChangeBound (V U : Bracket α) : α :=
@@ -212,7 +208,7 @@ theorem twoWavesChangeBound_sq (V U : Bracket α) : 0 ≤ twoWavesChangeBound V 
       - 4 * (expOfConstructiveReal (complexOfNumbers V U).re * expOfConstructiveReal (complexOfNumbers V U).re * squaredNorm (complexOfNumbers V U))) := by
   let P := NonnegPart.ofConstructiveReals (α := α)
   let B : Bracket α := scale 4 (mul (mul (expOfNumber V) (expOfNumber V)) (add (mul V V) (mul U U)))
-  have is_B : BracketConstructiveReal.mk B = 4 * (expOfConstructiveReal (complexOfNumbers V U).re * expOfConstructiveReal (complexOfNumbers V U).re * squaredNorm (complexOfNumbers V U)) := mk_scale 4 _
+  have is_B : BracketConstructiveReal.mk B = 4 * (expOfConstructiveReal (complexOfNumbers V U).re * expOfConstructiveReal (complexOfNumbers V U).re * squaredNorm (complexOfNumbers V U)) := BracketConstructiveReal.mk_scale 4 _
   have B0 : ofRat (0 : α) ≤ B := (NonnegPart.le_iff_nonneg _ _).2 (by
     refine (congrArg P.nonneg ?_).mp (P.two_mul (P.two_mul (P.mul (P.mul_self (expOfConstructiveReal (complexOfNumbers V U).re)) (ChebyshevCircle.squaredNorm_nonneg P (complexOfNumbers V U)))))
     rw [is_B]; show _ = _ - (0 : BracketConstructiveReal α); constructive_ring)

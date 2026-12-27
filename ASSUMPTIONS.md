@@ -275,7 +275,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_58__LogOfNumber` | 7 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_59__WeightedArea` | 16 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin` | 35 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine` | 16 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine` | 15 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_61__OneMinusPowerWeight` | 23 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log` | 26 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi` | 7 | 0 |

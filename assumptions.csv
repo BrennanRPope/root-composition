@@ -5059,7 +5059,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.Cosi
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.exists_forall_boxWidth_le,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.exists_mul_le,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.le_add_of_nonneg_sub,yes,,yes,
-FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.mk_scale,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.natCast_ofReal,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.nonneg_sub_of_forall_exists_sizeAtMostFraction,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine,Moves.Limits.CosineAreaOffTheLine.squaredNorm_add_le,yes,,yes,

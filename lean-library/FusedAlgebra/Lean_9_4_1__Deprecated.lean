@@ -1734,6 +1734,7 @@ deprecated_alias ChebyshevCircle.exists_prodL_mul_eq_one := Moves.Limits.Complex
 deprecated_alias ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart := Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_mul_eq_zero_of_apart since "2026-12-27"
 deprecated_alias ChebyshevCircle.mem_of_prodL_sub_eq_zero := Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero since "2026-12-27"
 deprecated_alias ChebyshevCircle.mk_scale := Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale since "2026-12-27"
+deprecated_alias Moves.Limits.CosineAreaOffTheLine.mk_scale := Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale since "2026-12-27"
 deprecated_alias Moves.Limits.GammaTForm.mul_ofRat_equal_scale := Moves.Limits.Bracket.mul_ofRat_eq_scale since "2026-12-27"
 deprecated_alias Moves.Limits.CompoundingLimit.ofQ_pow := Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_pow since "2026-12-27"
 deprecated_alias CircleOp.Toric.P2.chart_trans := CircleOp.Toric.P2.transition_keeps_chart_point since "2026-12-26"
