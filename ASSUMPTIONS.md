@@ -71,7 +71,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_2__ThreadsFromProducts` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_3_1__AlgebraicJoint` | 38 | 6 |
 | `CausalComposition.Topics.Lean_3_3_3_3__ProductForced` | 24 | 13 |
-| `CausalComposition.Topics.Lean_3_3_3_4_10__SharedStrand` | 26 | 4 |
+| `CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath` | 26 | 4 |
 | `CausalComposition.Topics.Lean_3_3_3_4_11__PastTheCap` | 15 | 2 |
 | `CausalComposition.Topics.Lean_3_3_3_4_12__TieInAGrowingLog` | 22 | 15 |
 | `CausalComposition.Topics.Lean_3_3_3_4_13__OneRecord` | 5 | 0 |
@@ -94,8 +94,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_29__ClocksWithAnAcrossPart` | 10 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_2__PairsInASquare` | 32 | 18 |
 | `CausalComposition.Topics.Lean_3_3_3_4_30__WhatSetsAClocksRate` | 9 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoStrands` | 7 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_32__StrandsAreMotion` | 9 | 0 |
+| `CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoTimePaths` | 7 | 0 |
+| `CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 66 | 9 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |

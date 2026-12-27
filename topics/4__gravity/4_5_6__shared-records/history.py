@@ -3,7 +3,7 @@
 A history is a row of cells in layers. In each layer every other neighbouring pair meets, and between layers fresh cells
 may be slipped in (births), so the row can grow. A meeting is taken to tie its two cells as fully as it can.
 
-  tie        the cheapest cut through the history, counted in strands. For fully tying meetings it equals the entropy
+  tie        the cheapest cut through the history, counted in paths. For fully tying meetings it equals the entropy
              of the region, which `ranks` computes exactly with whole numbers mod a prime (checks.py compares them).
   shared     how many meetings lie in the past of both places: the log entries both have heard of.
 """
@@ -37,7 +37,7 @@ def widen(n_old, pos):
 
 # ---- the cheapest cut ---------------------------------------------------------------------------------------------------
 class Cuts:
-    """Cheapest cuts through a history. Crossing a strand costs 1. A cut can't pass between two cells while they meet."""
+    """Cheapest cuts through a history. Crossing a path costs 1. A cut can't pass between two cells while they meet."""
     def __init__(self, h):
         self.h, off = h, [0]
         for n, _, _ in h: off.append(off[-1] + n + 1)
@@ -53,7 +53,7 @@ class Cuts:
         self.G = coo_matrix((np.concatenate(W), (np.concatenate(R), np.concatenate(C))), shape=(N, N)).tocsr()
 
     def to_start(self):
-        """Strands cut between each top bond and the start: the entropy of everything on one side of it."""
+        """Paths cut between each top bond and the start: the entropy of everything on one side of it."""
         d = dijkstra(self.G, directed=False, indices=self.floor)
         return np.rint(d[self.top:self.top + self.h[-1][0] + 1]).astype(int)
 

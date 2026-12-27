@@ -1,4 +1,4 @@
-"""3.3.3.4.18: two strands that share one tick. Strengths n (first strand) and m (second); each strand stands here (0) or there (1).
+"""3.3.3.4.18: two paths that share one tick. Strengths n (first path) and m (second); the thing on each path stands here (0) or there (1).
 Exact at strength 1/10, where every hand is a fraction (3, 4, 5); decimals elsewhere."""
 import json, math, os, random
 from fractions import Fraction as F
@@ -21,9 +21,9 @@ for _ in range(400):
 check("Y1 one shared tick turns the four arrows and keeps their squares", max(bad, worst) < 1e-9, "400 random pairs of strengths under the floor")
 grid = {(i, j): tie(wave(hands(i / 40, j / 40))) for i in range(41) for j in range(41 - i)}
 none = {k for k, t in grid.items() if t < 1e-9}; top = max(grid, key=grid.get)
-check("Y2 no tie exactly when one strand isn't pulled or the strengths add to 1", none == {k for k in grid if k[0] * k[1] == 0 or sum(k) == 40}, f"largest tie after one tick: {grid[top]:.3f} at strengths {top[0]/40:.3f} and {top[1]/40:.3f}")
+check("Y2 no tie exactly when one path isn't pulled or the strengths add to 1", none == {k for k in grid if k[0] * k[1] == 0 or sum(k) == 40}, f"largest tie after one tick: {grid[top]:.3f} at strengths {top[0]/40:.3f} and {top[1]/40:.3f}")
 apart = max(tie({(p, q): a[p] * b[q] for p, q in CELLS}) for a, b in (([1 + hand(n), 1 - hand(n)], [1 + hand(m), 1 - hand(m)]) for n, m in ((rng.random(), rng.random()) for _ in range(200))))
-check("Y3 two ticks apart, one on each strand, never tie", apart < 1e-12)
+check("Y3 two ticks apart, one on each path, never tie", apart < 1e-12)
 class G:
     """A complex number with fractions for parts."""
     def __init__(s, a, b=0): s.a, s.b = F(a), F(b)

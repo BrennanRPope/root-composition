@@ -74,7 +74,7 @@ get round it, as step 1 of the ways out shows.
 
 ![Four sketches. A hidden order: an arrow from A's reading to B's. One entry for the pair: both readings feed one entry, and A has no value yet. Settings already in the log: the earlier log knows both choices. Values from outside: both values arrive from outside the log.](figures/sr3_ways_out.png)
 
-**One strand seen in two places.** Take the pair as one thing with two ends. This is 3.3.3's "one cell in two places", so it
+**One strand seen in two places.** Take the pair as one thing with two ends. (This *strand* is a link between two places, and not one of the paths through time of the later pages.) This is 3.3.3's "one cell in two places", so it
 is not a new object. It answers *how* the second end knows about the first: along the strand the two ends are neighbours,
 through a link that space doesn't show, and the link still can't carry a message, because the first end's choice never
 shifts the second end's odds. It has known relatives in ER = EPR (an entangled pair as a bridge nothing can cross;

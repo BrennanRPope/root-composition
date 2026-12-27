@@ -1,11 +1,11 @@
 /-
-  3.3.3.4.18 One tick for two strands
+  3.3.3.4.18 One tick for two paths
   ===================================
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_18__one-tick-for-two/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  Two strands, each here (false) or there (true): four cells, one for each way both can stand. A birth that both share is one tick of the four cells, by the pulls of both strands, with strengths a/N and a'/N.
+  Two paths, each thing on them here (false) or there (true): four cells, one for each way both can stand. A birth that both share is one tick of the four cells, by the pulls of both paths, with strengths a/N and a'/N.
 
   A. `SharedTick`, `wave_ticks`, `shared_tick_turns`: the four cells swing in four ways, each a hand that turns; so the tick turns the four arrows.
   B. `apart_never_ties`, `tie_size`, `no_tie_only_at_the_edges`, `every_shared_tick_ties`: when the pair ends up tied.
@@ -25,7 +25,7 @@ variable {K : Type} [Lean.Grind.CommRing K]
 
 /-! ## A. One tick of the pair -/
 
-/-- **A birth that two strands share is one tick of the pair's record.** The cell (p, q), first strand at p and second at q, has two neighbours by the first strand's moves and two by the second's. Multiplied through by N. -/
+/-- **A birth that two paths share is one tick of the pair's record.** The cell (p, q), first path at p and second at q, has two neighbours by the first path's moves and two by the second's. Multiplied through by N. -/
 def SharedTick (N a a' : K) (before now next : Bool → Bool → K) : Prop := ∀ p q,
   N * next p q = N * (2 * now p q - before p q) + a * ((now (!p) q - now p q) + (now (!p) q - now p q)) + a' * ((now p (!q) - now p q) + (now p (!q) - now p q))
 
@@ -36,7 +36,7 @@ def sign : Bool → Bool → K
   | true, false => 1
   | true, true => -1
 
-/-- The part of the four values that swings in the way (c, d): c says whether the first strand's two places swing against each other, d the same for the second. The same sum turns four hands back into four arrows. -/
+/-- The part of the four values that swings in the way (c, d): c says whether the first path's two places swing against each other, d the same for the second. The same sum turns four hands back into four arrows. -/
 def wave (f : Bool → Bool → K) (c d : Bool) : K :=
   (sign c false * sign d false * f false false + sign c false * sign d true * f false true) + (sign c true * sign d false * f true false + sign c true * sign d true * f true true)
 
@@ -47,7 +47,7 @@ def pull (a a' : K) : Bool → Bool → K
   | true, false => a
   | true, true => a + a'
 
-/-- **Each way of swinging ticks by itself,** pulled by the strands that take part in it. -/
+/-- **Each way of swinging ticks by itself,** pulled by the paths that take part in it. -/
 theorem wave_ticks {N a a' : K} {before now next : Bool → Bool → K} (tick : SharedTick N a a' before now next) (c d : Bool) :
     N * wave next c d = (2 * N - 4 * pull a a' c d) * wave now c d - N * wave before c d := by
   have gather : N * wave next c d = (sign c false * sign d false * (N * next false false) + sign c false * sign d true * (N * next false true)) + (sign c true * sign d false * (N * next true false) + sign c true * sign d true * (N * next true true)) := by
@@ -62,7 +62,7 @@ theorem hand_turns {N s u u' before now next : K} (undo : u * u' = 1) (size : N 
     show N * (u * (now - u' * before)) = N * (u * now) - N * ((u * u') * before) by constructive_ring, undo]
   constructive_ring
 
-/-- The hands' turns for the four ways: none, one for each strand alone, one for both. -/
+/-- The hands' turns for the four ways: none, one for each path alone, one for both. -/
 def turnOf (u v w : K) : Bool → Bool → K
   | false, false => 1
   | false, true => v
@@ -70,7 +70,7 @@ def turnOf (u v w : K) : Bool → Bool → K
   | true, true => w
 
 /-- **One shared tick turns the four arrows among themselves.**
-Plain words: each way of swinging is a hand turning at its own pace. The arrow of a cell adds the four hands up, with plus and minus. So one tick turns the arrows into each other, and how much goes from one cell to another hangs only on which strands moved.
+Plain words: each way of swinging is a hand turning at its own pace. The arrow of a cell adds the four hands up, with plus and minus. So one tick turns the arrows into each other, and how much goes from one cell to another hangs only on which of the two things moved.
 Formal: with arrows ψ = wave (hands), 4·ψ'(p, q) = Σ T(p, q; r, s)·ψ(r, s), where T is `wave turnOf` read at the places that differ. -/
 theorem shared_tick_turns (u v w : K) (hands : Bool → Bool → K) (p q : Bool) :
     4 * wave (fun c d => turnOf u v w c d * hands c d) p q =
@@ -80,19 +80,19 @@ theorem shared_tick_turns (u v w : K) (hands : Bool → Bool → K) (p q : Bool)
 
 /-! ## B. When the pair is tied -/
 
-/-- How far four arrows are from one strand's arrows times the other's. -/
+/-- How far four arrows are from one path's arrows times the other's. -/
 def tie (M : Bool → Bool → K) : K := M false false * M true true - M false true * M true false
 
-/-- Two births apart, one on each strand, never tie: each arrow is one strand's times the other's. -/
+/-- Two births apart, one on each path, never tie: each arrow is one path's times the other's. -/
 theorem apart_never_ties (f g : Bool → K) : tie (fun p q => f p * g q) = 0 := by
   show f false * g false * (f true * g true) - f false * g true * (f true * g false) = 0; constructive_ring
 
-/-- **The size of the tie.** Two strands that stood here, after one shared tick: the tie is the turn of both together, less the two turns one after the other. -/
+/-- **The size of the tie.** Two things that stood here, after one shared tick: the tie is the turn of both together, less the two turns one after the other. -/
 theorem tie_size (u v w : K) : tie (wave (turnOf u v w)) = 4 * (w - u * v) := by
   simp only [tie, wave, sign, turnOf]; constructive_ring
 
 /-- **No tie only at the edges.**
-Plain words: suppose the shared tick leaves no tie. Then one of the strands isn't pulled, or the two strengths together are exactly 1, the edge of the floor.
+Plain words: suppose the shared tick leaves no tie. Then one of the paths isn't pulled, or the two strengths together are exactly 1, the edge of the floor.
 Formal: if w = u·v, with u, v, w turning by the strengths a/N, a'/N and their sum, then 64·a·a'·(N − a − a') = 0. -/
 theorem no_tie_only_at_the_edges {N a a' u u' v v' w w' : K} (hu : u * u' = 1) (hv : v * v' = 1) (hw : w * w' = 1)
     (su : N * (u + u') = 2 * N - 4 * a) (sv : N * (v + v') = 2 * N - 4 * a') (sw : N * (w + w') = 2 * N - 4 * (a + a')) (none : w = u * v) :
@@ -115,7 +115,7 @@ section Whole
 attribute [local instance] Lean.Grind.Ring.intCast
 
 /-- **In space of two directions or more, every shared tick ties.**
-Plain words: both strands are pulled, and the pulls of every direction share the floor of axiom 3c. So along any one direction the two strengths together stay under the edge, and there is always a tie.
+Plain words: both paths are pulled, and the pulls of every direction share the floor of axiom 3c. So along any one direction the two strengths together stay under the edge, and there is always a tie.
 Formal: for whole a, a' > 0 and d ≥ 2 under the floor, and arrows with values where only the whole number 0 is 0: the tie is not zero. -/
 theorem every_shared_tick_ties (faithful : ∀ z : Int, (z : K) = 0 → z = 0) {N a a' d : Int} (more : 2 ≤ d) (ha : 0 < a) (ha' : 0 < a')
     (floor : ∀ x y, 0 ≤ OwnZeroTick.scaledKept N (2 * N - 4 * (d * (a + a'))) x y) {u u' v v' w w' : K} (hu : u * u' = 1) (hv : v * v' = 1) (hw : w * w' = 1)
@@ -199,8 +199,8 @@ theorem across_times {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE 
   · rw [show (z.re * z.re + z.im * z.im) * t.im = z.re * (z.re * t.im + z.im * t.re) - z.im * (z.re * t.re - z.im * t.im) by constructive_ring, r, i]; constructive_ring
 
 /-- **Every shared tick beats every list.**
-Plain words: two strands stood here, both are pulled, and the two strengths together stay under the floor's edge. Let the pair tick once. Then turned questions exist at which no answers fixed beforehand fit.
-Shape: the three hands all turn the same way round, the one for both strands furthest. That keeps the rows of the record from standing square to each other.
+Plain words: two things stood here, both are pulled, and the two strengths together stay under the floor's edge. Let the pair tick once. Then turned questions exist at which no answers fixed beforehand fit.
+Shape: the three hands all turn the same way round, the one for both paths furthest. That keeps the rows of the record from standing square to each other.
 Formal: hands (c, s) on the circle with s > 0; both strengths' hand sits at c₁ + c₂ − 1, since each c is 1 − 2·strength; under the edge means c₁ + c₂ > 0. -/
 theorem every_shared_tick_beats_every_list {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {u v w : ComplexNumber R}
     (hu : u.re * u.re + u.im * u.im = 1) (hv : v.re * v.re + v.im * v.im = 1) (hw : w.re * w.re + w.im * w.im = 1)
@@ -253,7 +253,7 @@ end List
 section Whole
 open CircleOp (ComplexNumber)
 
-/-- Two strands, with one arrow in two parts for each way they can stand. -/
+/-- Two paths, with one arrow in two parts for each way the things on them can stand. -/
 abbrev Pair : World := ⟨(Bool × Bool) × Bool⟩
 
 /-- Plus and minus, written as a table: the four ways of swinging against the four cells. -/
@@ -295,14 +295,14 @@ theorem spun_turns {A : Type} [Entries A] [DecidableEq A] {hand : A → Int × I
   have := half (hand := fun c => ((hand c).1, -(hand c).2)) fun c => by rw [← long c]; show _ + -(hand c).2 * -(hand c).2 = _; constructive_ring
   rw [← flip] at this; exact this
 
-/-- The hands of one shared tick at equal strengths m²/(k² + m²) for both strands, all of length m² + r². -/
+/-- The hands of one shared tick at equal strengths m²/(k² + m²) for both paths, all of length m² + r². -/
 def meetingHands (k m r : Int) : Bool × Bool → Int × Int
   | (false, false) => (m * m + r * r, 0)
   | (false, true) => (r * r, k * m)
   | (true, false) => (r * r, k * m)
   | (true, true) => (r * r - m * m, 2 * (m * r))
 
-/-- **The meeting: one shared tick, as a step of the log.** For whole numbers with k² = m² + 2r², such as 3, 1, 2, it is a turn; and nobody said what one strand does to the other. -/
+/-- **The meeting: one shared tick, as a step of the log.** For whole numbers with k² = m² + 2r², such as 3, 1, 2, it is a turn; and nobody said what the thing on one path does to the thing on the other. -/
 theorem meeting_turns {k m r : Int} (size : k * k = m * m + 2 * (r * r)) (some : 0 < m * m + r * r) :
     Turn (times signs (times (spun (meetingHands k m r)) signs)) (4 * ((m * m + r * r) * (m * m + r * r)) * 4) := by
   refine signs_turn.times ((spun_turns (Int.mul_pos some some) fun c => ?_).times signs_turn)
@@ -318,7 +318,7 @@ theorem meeting_hands_fit {k m r : Int} (size : k * k = m * m + 2 * (r * r)) (c 
     (m * m + k * k) * (2 * (meetingHands k m r (c, d)).1) = (2 * (m * m + k * k) - 4 * pull (m * m) (m * m) c d) * (m * m + r * r) := by
   rw [size]; cases c <;> cases d <;> simp only [meetingHands, pull] <;> constructive_ring
 
-/-- Two strands that stood here, after their meeting. -/
+/-- Two things that stood here, after their meeting. -/
 def met {k m r : Int} (size : k * k = m * m + 2 * (r * r)) (some : 0 < m * m + r * r) : Log Pair := .turn (.rest ((false, false), false)) _ _ (meeting_turns size some)
 
 /-- Eight entries, added up. -/

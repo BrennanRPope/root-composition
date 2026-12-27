@@ -3,7 +3,7 @@
 # Shared records: does what two places share act like a distance?
 
 > **Names:** "log" is the append-only record of [4.4.19](../4_4__time-study/4_4_19__append-only-log/), not a logarithm. An
-> "entry" is one event in it. A "strand" is one cell followed through time. A "tie" is entanglement, counted in strands: the
+> "entry" is one event in it. A "path" is a path through time: one cell followed from tick to tick. A "tie" is entanglement, counted in paths: the
 > entropy of a stretch of cells. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 **Dec 25, 2026.** The order of events and a count of them give a spacetime ([4.4.32](../4_4__time-study/4_4_32__fair-grid/README.md)).
@@ -14,7 +14,7 @@ This page looks for the same spacetime from the quantum side, from what places s
   touch. Its triangle rule is a known entropy inequality, and the time reading is checked by computer, not proved.
 - **On one history of meetings the two agree,** exactly in flat space and closely in a growing one, where both read back the
   expansion that was put in, and so the curvature.
-- **The miss:** the agreement needs strands that move at light speed, and on the grid that is fair to every observer they
+- **The miss:** the agreement needs paths that move at light speed, and on the grid that is fair to every observer they
   can't.
 
 Most parts are known; putting the two readings on one history, births included, is ours as far as we found.
@@ -68,12 +68,12 @@ Take a row of cells. In each layer neighbouring pairs meet. Two places in the la
 
 - **by counting:** how many meetings lie in the past of both. This is order and counting, with copied entries.
 - **by ties:** the entropy of the stretch of cells between them, that is, how strongly the stretch is tied to everything else.
-  When meetings tie as fully as they can, it equals the cheapest cut through the history, in strands (known for random
+  When meetings tie as fully as they can, it equals the cheapest cut through the history, in paths (known for random
   meetings; here checked exactly, by ranks of whole-number tables mod a prime, H1).
 
 Ties read this way obey the triangle rule, since the entropy of two stretches together is at most the sum (known). And
 the cheapest cut has a plain meaning. It runs down from both places and closes where their pasts first touch, crossing one
-strand a layer on each side:
+path a layer on each side:
 
   **half the tie = the number of layers back to the first shared past.**
 
@@ -98,16 +98,16 @@ as light. So the stretch between is the clean reading, and the whole sides are c
 
 ### 4. The fair grid: a miss that matters
 
-The agreement above has strands moving one cell a layer, at light speed. A grid like that isn't fair: a fast observer sees
+The agreement above has paths moving one cell a layer, at light speed. A grid like that isn't fair: a fast observer sees
 its count go ragged ([4.4.25](../4_4__time-study/4_4_25__cell-unit/README.md)). On the grid that *is* fair to every observer
-([4.4.32](../4_4__time-study/4_4_32__fair-grid/README.md)), no step lies on a light ray. Counting still gives the gap there. But strands along its steps move at 1/√5
+([4.4.32](../4_4__time-study/4_4_32__fair-grid/README.md)), no step lies on a light ray. Counting still gives the gap there. But paths along its steps move at 1/√5
 of light speed, 45%, seen from the frame halfway between them. The tie stops growing at 45% of the distance that light and
-counting reach (G1), so a second number, the strands' speed, has to be put in, and it singles out one of the grid's rest frames.
+counting reach (G1), so a second number, the paths' speed, has to be put in, and it singles out one of the grid's rest frames.
 
-![The fair grid's events with one place at the top; a wide blue cone, light's reach, and inside it a narrow red dashed cone, the strands' reach.](figures/sh4_fair_grid.png)
+![The fair grid's events with one place at the top; a wide blue cone, light's reach, and inside it a narrow red dashed cone, the paths' reach.](figures/sh4_fair_grid.png)
 
 This is the sharpest thing the page teaches. **Fair counting wants no light-like steps, and faithful ties want nothing but light-like
-strands.** Each side fails exactly where the other passes.
+paths.** Each side fails exactly where the other passes.
 
 ## The two targets
 
@@ -116,10 +116,10 @@ By the rule of [3.3.3.4](../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-
 | Step | Relativity | Quantum |
 |---|---|---|
 | Distance from shared entries | passes: it uses only the order and the count, which every observer reads the same | fails alone: copied entries are a shared start, which stops at Bell's 2 (C71) |
-| Distance from ties, strands at light speed | fails so far: the grid they run on isn't fair to a fast observer (C53) | passes: a fully tied pair reaches 2√2 and sends nothing (C72) |
-| Distance from ties on the fair grid | fails: the strands pick a rest frame | passes, for the same reason |
+| Distance from ties, paths at light speed | fails so far: the grid they run on isn't fair to a fast observer (C53) | passes: a fully tied pair reaches 2√2 and sends nothing (C72) |
+| Distance from ties on the fair grid | fails: the paths pick a rest frame | passes, for the same reason |
 
-No row passes both yet. What would: a set of events that is fair to every observer *and* has two strands in and two out at each
+No row passes both yet. What would: a set of events that is fair to every observer *and* has two paths in and two out at each
 event, running arbitrarily near light speed. 4.4.32 finds rules that come as near light as you like (75%, 89%, 96%, …), each
 in one rest frame. Whether many of them together make a history with no frame is open, and it is the next thing to try.
 
@@ -142,7 +142,7 @@ counting doesn't follow ([4.5.6.2](4_5_6_2__part-ties/README.md)).
 ## Put in by hand
 
 The row, its layers and its age; that meetings tie as fully as they can; that births are random, in pairs, and untied; the
-expansion itself; and the unit (one strand, one layer). Coming out: the distance, its triangle rule, the time back to the first shared past, and
+expansion itself; and the unit (one path, one layer). Coming out: the distance, its triangle rule, the time back to the first shared past, and
 the agreement of the two readings.
 
 ## Assumptions

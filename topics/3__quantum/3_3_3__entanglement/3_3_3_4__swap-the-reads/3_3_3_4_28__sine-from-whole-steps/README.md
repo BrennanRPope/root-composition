@@ -2,7 +2,7 @@
 
 # Does the sine come out as an average of whole steps?
 
-**What this is.** On a dial a pull goes in whole marks for each mark of the gap ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)), and the clock net pulls by the sine of the gap. This page asks whether the sine is what many whole steps look like together. **Partly.** Take histories that agree on a clock before and now, and let it go on by turning as before. In some of them a neighbour pulls it by the whole gap, in the others not at all. Add up the hands: for that tick the sum stands sideways by exactly that share of the sine. That is a height. The clock net turns its hands by an angle, and the two agree only while the share is small. The price is length. The square of the sum falls short by twice both shares times what the clock net charges for the link, and in a trial the average fades tick after tick. A strand of quantum theory, with nothing across at first, makes the same mix and doesn't lose that square: it keeps it at right angles. One known identity, read on both sides, says how much is lost and how much is kept (Lean). Parent: [3.3.3.4](../README.md).
+**What this is.** On a dial a pull goes in whole marks for each mark of the gap ([3.3.3.4.27](../3_3_3_4_27__held-length/README.md)), and the clock net pulls by the sine of the gap. This page asks whether the sine is what many whole steps look like together. **Partly.** Take histories that agree on a clock before and now, and let it go on by turning as before. In some of them a neighbour pulls it by the whole gap, in the others not at all. Add up the hands: for that tick the sum stands sideways by exactly that share of the sine. That is a height. The clock net turns its hands by an angle, and the two agree only while the share is small. The price is length. The square of the sum falls short by twice both shares times what the clock net charges for the link, and in a trial the average fades tick after tick. A path of quantum theory, with nothing across at first, makes the same mix and doesn't lose that square: it keeps it at right angles. One known identity, read on both sides, says how much is lost and how much is kept (Lean). Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 ![A black hand, not pulled, and a blue hand, pulled the whole gap. A dashed straight line joins their tips. An orange hand ends a quarter of the way along that line, a quarter as high as the blue one, and short of the circle](figures/ws1_a_quarter_of_the_sine.png)
 
@@ -51,35 +51,35 @@ So the clock net, whose hands keep their length for good, is not such an average
 
 ## 4. Where the lost length goes in quantum theory
 
-![Two bars. A crowd of clocks: 4 kept and 16 lost. A strand: 4 along and 16 kept across](figures/ws3_a_strand_keeps_the_rest.png)
+![Two bars. A crowd of clocks: 4 kept and 16 lost. A path: 4 along and 16 kept across](figures/ws3_a_path_keeps_the_rest.png)
 
-The tick of a strand ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) with nothing in its across parts gives each cell, along, a mix of itself and the next cell. The shares are k·k and m·m. That is the crowd's mix, with the pull's share m·m of the whole.
+The tick of a path ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) with nothing in its across parts gives each cell, along, a mix of itself and the next cell. The shares are k·k and m·m. That is the crowd's mix, with the pull's share m·m of the whole.
 
 > **The square that this mix loses is the square of the across part next door,** to the last whole number.
 > (`square_lost_by_mix_of_two_cells_equal_square_across`)
 
-*In words:* a crowd knows only the point on the chord. A strand also knows how long the chord is, and writes that down at right angles. Nothing is lost, so it can go on.
+*In words:* a crowd knows only the point on the chord. A path also knows how long the chord is, and writes that down at right angles. Nothing is lost, so it can go on.
 
-A strand's parts here are single numbers. A cell that holds a hand has two, and the same goes for each of them on its own.
+A path's parts here are single numbers. A cell that holds a hand has two, and the same goes for each of them on its own.
 
 ## 5. Does it serve both sides?
 
 | Side | What the one identity does there |
 |---|---|
 | **Relativity** | it gives the price of the sine: clocks that go on and are pulled in a share of histories lose the link's cost. The pull reads only the gap, so turning every hand alike changes nothing (`gapArrow_turned`) |
-| **Quantum theory** | it says what the across part of a strand's tick is for: it holds just what a crowd with the same shares would lose |
+| **Quantum theory** | it says what the across part of a path's tick is for: it holds just what a crowd with the same shares would lose |
 
 So the identity is read on both sides, and it is **not offered as a [shared piece](../../../../../docs/BOTH-SIDES.md)**. It is plain algebra and known. In both proofs the lost square could also be worked out in place, and the sine itself doesn't rest on it. What is worth having is where it lands on each side. A piece would be a result that needs it.
 
 ## 6. What this could become
 
-**The lead: let histories add up as a strand's arrows do, not as shares.** Shares alone give the sine and lose the length. The strand has the same shares and an across part, and holds the total. So the clock net's pull may be the *along* half of a tick whose *across* half was left out. To try: give each clock's hand an across part of its own, tick it as a strand does, and see what the pull on the hands is after many ticks, and what the across part would be for a clock. One guess is the clock's motion, since on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) motions and gaps carry a strand's arrow on a line. (Tried on [3.3.3.4.29](../3_3_3_4_29__clocks-with-an-across-part/README.md): the sine stays and nothing fades, but no clock keeps its length.)
+**The lead: let histories add up as a path's arrows do, not as shares.** Shares alone give the sine and lose the length. The path has the same shares and an across part, and holds the total. So the clock net's pull may be the *along* half of a tick whose *across* half was left out. To try: give each clock's hand an across part of its own, tick it as a path does, and see what the pull on the hands is after many ticks, and what the across part would be for a clock. One guess is the clock's motion, since on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) motions and gaps carry a path's arrow on a line. (Tried on [3.3.3.4.29](../3_3_3_4_29__clocks-with-an-across-part/README.md): the sine stays and nothing fades, but no clock keeps its length.)
 
 ## How it was found
 
 **The spread was looked for in the wrong place first.** Many dials, all pulling by one whole number, seemed the natural crowd. Spread them as you like: if they all pull by the same whole number, the average turns in whole marks. Averaging the marks gave a straight line, which is the pull of core result 2.11 with a fraction for its strength, and no sine.
 
-Then came the plainest mix, pulled or not pulled, and the sine was there at once. The rest of the page is about its price. That price turned out to be a number the clock net already had, the cost of a link. And the strand's tick, written beside it, had the same two shares and one term more. That term is the price.
+Then came the plainest mix, pulled or not pulled, and the sine was there at once. The rest of the page is about its price. That price turned out to be a number the clock net already had, the cost of a link. And the path's tick, written beside it, had the same two shares and one term more. That term is the price.
 
 ## Set down before the test
 
@@ -98,7 +98,7 @@ Then came the plainest mix, pulled or not pulled, and the sine was there at once
 **Partly:** the sine comes out, but something the clock net needs is lost. Then the page has to say what is lost, how much, and where it could go.
 **A miss:** shares picked gap by gap to make the sine fit; a match read off a graph and not worked out; a result with a job on one side only.
 
-**Both sides.** *Relativity:* the average must be a pull between clocks with a zero of its own. *Quantum theory:* it has to say something about a strand's arrows, whose tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) also mixes a cell with the next.
+**Both sides.** *Relativity:* the average must be a pull between clocks with a zero of its own. *Quantum theory:* it has to say something about a path's arrows, whose tick ([3.3.3.4.19](../3_3_3_4_19__hands-on-a-line/README.md)) also mixes a cell with the next.
 
 **Said beforehand.** An average of arrows is a mix of turned hands, so by 3.3.3.4.27 its length can't be held if it mixes two. A sine for a single tick looks likely on paper for the third answer. What happens tick after tick is not known.
 
@@ -107,7 +107,7 @@ Then came the plainest mix, pulled or not pulled, and the sine was there at once
 - **Partly.** The third answer gives the sine at every gap as the *height* of the sum, for one tick, with no sine put in and every history hiding its order. The bar asked for a *turn* by a strength times the sine. That is met for small shares and missed for large ones.
 - *What is lost:* the length. By twice both shares times the link's cost, at one tick, and gentler pulls over more ticks don't avoid it in a trial.
 - *Tick after tick:* no. The average fades, and it doesn't say what comes next.
-- *Where the length could go:* into an across part, as in a strand. Proved for the strand's tick, and not tried for the clock net.
+- *Where the length could go:* into an across part, as in a path. Proved for the path's tick, and not tried for the clock net.
 - *Both sides:* the identity is read on each and needed by neither, so no shared piece is offered (section 5).
 - What was said beforehand held: a sine for one tick, and a length that can't be held.
 - *Put in by hand:* which histories pull; the share, a free number here, as the pull's strength was before; and that a history pulls by one whole gap or not at all. With other whole numbers in the mix other waves come in, unless they balance (W4).
@@ -130,9 +130,9 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_28__SineFromWholeSteps.
 - A clock goes on by *turning* as before, so each history's hand keeps its length. On 3.3.3.4.27 clocks go on *straight*, twice now less before as arrows, and lose their length even with no pull. That loss isn't in the price worked out here: all of the price is the mix's.
 - The order that every history hides is that of two such ticks, one here and one far away. It isn't hidden from a far step that adds up arrows, which is the order 3.3.3.4.27 asks about. The mix itself is straight on arrows, but it isn't what a history does.
 - For the sine and its price, all histories agree on the clock before, the clock now and its neighbour. After one tick they no longer do, and the result says nothing about the next.
-- Whether a history pulls is settled without reading the clocks or the far strand.
+- Whether a history pulls is settled without reading the clocks or the far path.
 - Proved for one neighbour. With more, the shares of the neighbours' pulls add up where each history is pulled by one neighbour at most; that is not in Lean.
-- The strand starts with nothing across. The tick is 3.3.3.4.19's.
+- The path starts with nothing across. The tick is 3.3.3.4.19's.
 - Checked and not proved: the four ways to average (W1 to W4), the sum's own turn and the loss for each bit sideways (W6), the fading (W7) and the gentler pulls over more ticks (W10). The last two are counts over 20000 random histories on one ring with one start.
 
 ## Known vs new
@@ -143,7 +143,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_28__SineFromWholeSteps.
 | An average of turned arrows is shorter, and fades under random turns | known: the characteristic function of a spread; dephasing in quantum theory |
 | Its sideways part is the share times the sine | known in substance: a random turn's average has the sine in it |
 | The sine of the clock net's pull and its link cost as height and dip of one mix of whole pulls | ours as a reading; not found stated, short search of what we know and no search in print |
-| A strand's across part holds just what a crowd with the same shares loses | ours as a reading; a short step from the tick keeping its total |
+| A path's across part holds just what a crowd with the same shares loses | ours as a reading; a short step from the tick keeping its total |
 | All the Lean, for finite numbers and without choice | ours |
 
 ## Sources

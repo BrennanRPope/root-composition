@@ -49,7 +49,7 @@ A turn and a start are both events at one place. If a place holds only so many e
 - **A place has a fixed number of starts a row, and turns use up some.** Then a clump that sits still takes the same number every row. The starts are fewer, but *steady*, and steady growth is flat (K8). It bends space only when it arrives and when it leaves.
   Gravity needs the loss to be remembered.
 - **Every event is as likely to split as any other, and turns use up some splits.** Now growth feeds on itself and there is a memory. *Equation:* change in starts = chance × starts (K7). Content does weaken the bend, by chance × cost for each turn. But empty space now bends by itself, outwards,
-  and as long as strands only start, the total never goes below zero. *Shape:* a brake that can slow the car but never put it in reverse. One thing about it is pretty: one number, the chance to split, would set both
+  and as long as paths (through time, as on 4.4.35) only start, the total never goes below zero. *Shape:* a brake that can slow the car but never put it in reverse. One thing about it is pretty: one number, the chance to split, would set both
   the push of empty space and the strength of the pull.
 
 So crowding out can't be the reason. What was missing is a memory.

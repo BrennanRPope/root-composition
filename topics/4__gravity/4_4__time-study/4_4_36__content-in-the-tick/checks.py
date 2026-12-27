@@ -82,7 +82,7 @@ for _ in range(200):
     starts.append(b_ * size_[-1] - cost * m_)
     size_.append(size_[-1] + starts[-1])
 same = all(starts[i + 1] - starts[i] == b_ * starts[i] for i in range(199))
-check("K7 (a miss, kept) crowding out: if every event is as likely to split and each turn costs starts once, the change in starts is the chance times the starts: never less than 0 while strands only start",
+check("K7 (a miss, kept) crowding out: if every event is as likely to split and each turn costs starts once, the change in starts is the chance times the starts: never less than 0 while paths only start",
       same and min(starts) > 0, "exact for 200 rows; content weakens empty space's own push and can't turn it into a pull")
 fixed = [F(9) - cost * m_ for _ in range(50)]
 check("K8 (a miss, kept) if a place has a fixed number of starts a row and turns take some of them once, resting content changes nothing after it arrives", len(set(fixed)) == 1, "starts per row stay equal, so the patch is flat by C3 of 4.4.35")
