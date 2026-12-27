@@ -1,0 +1,1 @@
+twice the area is at least the floor at all 1127 points: True

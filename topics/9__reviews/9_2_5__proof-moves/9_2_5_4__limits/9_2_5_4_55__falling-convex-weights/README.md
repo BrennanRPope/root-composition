@@ -26,7 +26,7 @@ says at first which sign wins. Added up another way, every piece is plainly not 
 - **Left.** Lay the arrows end to end. The orange line from the start to each stop has a squared length, never negative.
 - **Right.** The bend at j, h j − 2·h(j + 1) + h(j + 2), is not negative when each weight sits on or below the line joining its
   neighbors. The area pages count the bend the other way (page [9.2.5.9.1.7](../../9_2_5_9__core/9_2_5_9_1__area/9_2_5_9_1_7__steady-curves/README.md):
-  twice the middle less the two neighbors).
+  twice the middle less the two neighbours).
 
 ## How it is proved
 
@@ -64,7 +64,8 @@ bend down (144 − j²) keep the identity and break the bound, so the bend is ne
   9.2.5.4.5).
 - **Bends and ends.** A convex curve read at equal steps gives weights with no bend below 0, and the first shadow counts half,
   which is what makes the sum the area.
-- **Not negative in the limit.** The constructive reals keep it when the steps shrink; a bare notion of not negative doesn't promise it.
+- **Not negative in the limit.** A bare notion of not negative doesn't promise it when the steps shrink, so it has to be shown for the
+  constructive reals. That part is done: `nonneg_of_nonneg_add_ofQ` on page [9.2.5.4.59](../9_2_5_4_59__weighted-area/README.md).
 - **Out to infinity.** Rung 12 is used for a curve that never quite reaches 0. The end term then stays, with |S N|² growing as the
   steps shrink, so the curve's slope has to die out as well as its height.
 
@@ -75,10 +76,13 @@ bend down (144 − j²) keep the identity and break the bound, so the bend is ne
 
 ## Known vs new
 
-- **Known:** all of it. The squared length is the Fejér kernel (Fejér 1900), the sum's sign for convex coefficients is
-  classical, and the bound for curves is Pólya's (1918, 1949). The method is summation by parts twice. Sources:
-  Pólya, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2 (1918), and *Remarks on characteristic functions*, Proc.
-  Berkeley Symp. (1949).
+- **Known:** all of it. The squared length is the Fejér kernel, the sum's sign for convex coefficients is classical, and the
+  bound for curves is Pólya's. The method is summation by parts twice. Sources:
+  - L. Fejér, *Sur les fonctions bornées et intégrables*, C. R. Acad. Sci. Paris 131 (1900), 984–987.
+  - A. Zygmund, *Trigonometric Series*, vol. I, ch. V, Theorem 1.5: a cosine series with convex coefficients that go to 0. Known
+    here through arXiv 1105.5145, which cites it; the book was not opened.
+  - G. Pólya, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2 (1918), 352–383, and *Remarks on characteristic
+    functions*, Proc. Berkeley Symp. (1949), 115–123.
 - **Reframed:** the statement with an arrow in place of an angle, and one account in place of two summations, so it holds over
   any commutative ring with a notion of not negative, without choice.
 
