@@ -5086,7 +5086,6 @@ Moves.wpow_mul_copies name
 Moves.wpow_of_composition name
 Moves.wpow_on_dial_zero name
 Moves.yield_aggregate_equal_by_regrouped_composition variables
-Moves.yield_aggregate_relation_by_stepwise_relation variables
 Moves.yield_composition_with_absorbing_element_equal_absorbing_element variables
 Moves.yield_equal_numbers_by_equal_affine_maps variables
 MultiplicativePeriodCurve.a_four name
