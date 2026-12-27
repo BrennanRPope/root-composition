@@ -890,7 +890,7 @@ theorem even_crowd_starts_near_clock_at_rest {marks : Marks R} {each : Int} {eac
     constructive_ring
 
 /-- If the hands are near a clock's on the pages, the average hand is as near. Standard terms: the Cauchy–Schwarz inequality for complex numbers. -/
-theorem average_hand_is_near_when_crowd_is_near {marks : Marks R} {each : Int} {paths : Nat} {record : Record R paths} (stands : 0 < squareOf record) {clock : Clock R} {uneven inHand inPace : R} (near : Within marks each record clock uneven inHand inPace) :
+theorem average_hand_is_near_when_crowd_is_near {marks : Marks R} {each : Int} {paths : Nat} {record : Record R paths} (square_pos : 0 < squareOf record) {clock : Clock R} {uneven inHand inPace : R} (near : Within marks each record clock uneven inHand inPace) :
     ComplexNumber.squaredNorm (averageHand record - ⟨squareOf record * paths, 0⟩ * clock.hand) ≤ (squareOf record * inHand) * (squareOf record * inHand) := by
   have miss := (near.hand false).2
   let off : Record R paths := fun page => handInto false record page - ⟨(paths : R), 0⟩ * clock.hand * record page
@@ -921,10 +921,10 @@ theorem average_hand_is_near_when_crowd_is_near {marks : Marks R} {each : Int} {
   have scaled := OrderedFieldFacts.mul_le_mul_of_nonneg_left miss (Moves.Missing.sq_nonneg (squareOf record))
   change squareOf record * squareOf record * squareOf off ≤ _ at scaled
   have both : squareOf record * ComplexNumber.squaredNorm z ≤ squareOf record * (squareOf record * inHand * (squareOf record * inHand)) := by constructive_linarith
-  exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (squareOf record)]) stands
+  exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (squareOf record)]) square_pos
 
 /-- **A crowd near a clock keeps its direction.** Looked at along the clock's hand, the average hand is as long as the number of paths, less the miss. -/
-theorem average_hand_along_clock_at_least_time_paths_less_miss {marks : Marks R} {each : Int} {paths : Nat} {record : Record R paths} {clock : Clock R} {uneven inHand inPace : R} (near : Within marks each record clock uneven inHand inPace) :
+theorem average_hand_along_clock_at_least_number_of_paths_less_miss {marks : Marks R} {each : Int} {paths : Nat} {record : Record R paths} {clock : Clock R} {uneven inHand inPace : R} (near : Within marks each record clock uneven inHand inPace) :
     squareOf record * (paths - inHand) ≤ alongEachOther (fun page => clock.hand * record page) (handInto false record) := by
   let off : Record R paths := fun page => handInto false record page - ⟨(paths : R), 0⟩ * clock.hand * record page
   have turned_back : LengthAtMost (squareOf record) (fun page => -clock.hand * record page) 1 :=
