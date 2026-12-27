@@ -15,7 +15,7 @@ Gluing at the level of points, over a field `K`, as in `FusedAlgebra.Topics.Tori
   circle inverse of `u`, then a circle operation onto `w` (`trans01_circ`,
   `trans02_circ`): the gluing of `P²` is the circle division.
 * The charts are injective and cover (`chart_injective`, `chart_cover`), the transitions carry
-  one chart to the other on the overlap (`chart_trans`, `inChart_iff`) and satisfy the cocycle
+  one chart to the other on the overlap (`transition_keeps_chart_point`, `inChart_iff`) and satisfy the cocycle
   condition (`trans_cocycle`).
 * Windings `x ↦ x ^ n` commute with every chart change (`trans_wind`), so
   `[x : y : z] ↦ [x ^ n : y ^ n : z ^ n]` is one well-defined map `wind n` of the plane
@@ -110,7 +110,7 @@ def Dom : Cone → Cone → K × K → Prop
   | _, _, _ => True
 
 /-- Where two charts overlap, the transition carries one chart's coordinates to the other's. -/
-theorem chart_trans (c d : Cone) (v : K × K) (h : Dom c d v) :
+theorem transition_keeps_chart_point (c d : Cone) (v : K × K) (h : Dom c d v) :
     chart d (trans c d v) = chart c v := by
   rcases v with ⟨x, y⟩
   cases c <;> cases d <;> simp only [Dom, trans, chart] at h ⊢
@@ -124,7 +124,7 @@ theorem inChart_iff (c d : Cone) (v : K × K) : InChart d (chart c v) ↔ Dom c 
     rcases v with ⟨x, y⟩
     cases c <;> cases d <;> simp only [Dom, chart] at hw ⊢
     all_goals rintro rfl; split_ifs at hw <;> simp_all
-  · intro h; exact ⟨_, chart_trans c d v h⟩
+  · intro h; exact ⟨_, transition_keeps_chart_point c d v h⟩
 
 omit [DecidableEq K] in
 /-- The cocycle condition, from injectivity: `c → d → e` equals `c → e` on the triple overlap. -/
@@ -132,9 +132,9 @@ theorem trans_cocycle (c d e : Cone) (v : K × K) (hd : Dom c d v) (he : Dom c e
     trans d e (trans c d v) = trans c e v := by
   classical
   have hde : Dom d e (trans c d v) := by
-    rw [← inChart_iff, chart_trans c d v hd, inChart_iff]; exact he
+    rw [← inChart_iff, transition_keeps_chart_point c d v hd, inChart_iff]; exact he
   apply chart_injective e
-  rw [chart_trans d e _ hde, chart_trans c d v hd, chart_trans c e v he]
+  rw [transition_keeps_chart_point d e _ hde, transition_keeps_chart_point c d v hd, transition_keeps_chart_point c e v he]
 
 /-- Each chart's origin is one of the three fixed points `[0 : 0 : 1]`, `[1 : 0 : 0]`,
 `[0 : 1 : 0]`, and it lies in that chart only. -/

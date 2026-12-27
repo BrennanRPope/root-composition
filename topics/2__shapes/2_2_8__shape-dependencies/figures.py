@@ -256,7 +256,7 @@ o.append('<text x="572" y="372" font-size="12.5" class="fwdt">turn by i</text><t
 o.append('<path d="M1010,240 C1010,330 190,330 190,240" fill="none" class="bak" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="183,252 197,252 190,240" class="bakt"/>')
 o.append('<text x="760" y="334" font-size="12.5" class="bakt">pinch twice: cusp → addition</text><text x="760" y="350" font-size="11" class="mut" font-style="italic">cusp_collinear, cusp_is_addition</text>')
 o.append('<text x="20" y="30" font-size="18" font-weight="700" class="ink">Zoom: the composition shapes form one clean line, proved</text>')
-o.append('<text x="20" y="52" font-size="13.5" class="mut">Solid blue: what you need to build the next shape. Red dashed: the limit that takes it back. Lean theorem names in italics (21 theorems, no sorry).</text>')
+o.append('<text x="20" y="52" font-size="13.5" class="mut">Solid blue: what you need to build the next shape. Red dashed: the limit that takes it back. Lean theorem names in italics (no sorry).</text>')
 o.append('<text x="20" y="74" font-size="13.5" class="mut">Zooming never changes the shape (zoom_disc), and the border is fixed by the turn (turn_keeps_border).</text>')
 (OUT / "chain_exact.svg").write_text(svg(1130, 550, "".join(o), "Exact chain of composition shapes"))
 
