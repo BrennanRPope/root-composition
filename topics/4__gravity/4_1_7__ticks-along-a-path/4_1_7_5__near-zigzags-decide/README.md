@@ -6,7 +6,7 @@
 
 *Picture:* a clock that waits, as a crowd of zigzags at the speed of light. Put a gate around the straight path at four stops on the way. The orange zigzags miss a gate. **Added up, all that miss come to less and less, for a wider start and a longer wait.** What is left is made by the zigzags near the straight path.
 
-**What this is.** A trial, and the part that [the page before](../4_1_7_4__turns-make-the-tick/README.md) left open: do big things go straight? On the tiles they do, in Lean, by one argument for any number of steps and any weight of a turn. The physics is known: a broad wave packet follows the classical path. The main file is [`Lean_4_1_7_5__NearZigzagsDecide.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_5__NearZigzagsDecide.lean). Nothing here is adopted, and no axiom is added.
+**What this is.** A trial, and the part that [the page before](../4_1_7_4__turns-make-the-tick/README.md) left open: do big things go straight? For a clock that waits on the tiles they do, in Lean, by one argument for any number of steps and any weight of a turn but nought. The physics is known: a broad wave packet follows the classical path. The main file is [`Lean_4_1_7_5__NearZigzagsDecide.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_5__NearZigzagsDecide.lean). Nothing here is adopted, and no axiom is added.
 
 **Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from Feynman's checkerboard, because it lists every path once. **Nothing in the theory forces it.** [Section 5](#5-what-needs-the-tiles) says which lines of the proof need it.
 
@@ -66,20 +66,20 @@ The number of turns looks like the natural thing to group by, since the weight o
 
 ## 6. The same sum over scattered events
 
-Let events lie scattered at random, with no rows, and let a path hop from one event to any later one. This is what is known, and what it would take. None of it is tried here.
+Let events lie scattered at random, with no rows, and let a path hop from one event to any later one. This is what is known, and what it would take. A first test is on [the next page](../4_1_7_6__gates-on-scattered-events/README.md).
 
 - **What was lost before.** On [4.4.27](../../4_4__time-study/4_4_27__random-cells/README.md) the log's rule on random cells lost its waves. There each cell was written from one chosen diamond close by. A wave needs more than that: on scattered events its rule must reach over many events at once.
-- **A sum over paths does reach that far, and it is in print.** Johnston (2008) adds over all chains of events, with one weight for a hop and one for a stop. In one line of space the average over scatterings is the known wave of a particle with mass. In three it is too, once the events lie dense. Shuman (2023) finds a whole family of such sums.
+- **A sum over paths does reach that far, and it is in print.** Johnston (2008) adds over chains of events, with one weight for a hop and one for a stop. In one line of space the hops go to any later event, and the average over scatterings is the known wave of a particle with mass. In three the hops have no event between, and the average is that wave once the events lie dense. Shuman (2023) finds a whole family of such sums.
 - **It is close to the zigzags.** Johnston's weight for a stop is minus the mass squared, for each event's share of spacetime. On the tiles a turn back has the same kind of weight, the square of a quarter turn. And as the ticks squared count the places to turn back once, so they count the events between two events, on average.
 - **What would be missing.** Each single scattering strays from the average. And the length of the whole, which this proof leans on, isn't kept from step to step, because there are no steps. Johnston's paper doesn't take that up. The arrows there also have no two ways of going. A sum like the checkerboard's for scattered events didn't turn up in a first search.
-- **A first test:** put the gates of this page around the straight path among scattered events, use Johnston's weights, and see in numbers whether the strays still cancel.
+- **A first test,** on [4.1.7.6](../4_1_7_6__gates-on-scattered-events/README.md): the gates of this page among scattered events, with Johnston's weights, in numbers. On average the strays cancel as here. On a single scatter they do so only where events lie dense for the wait, because the whole isn't kept.
 
 ## Assumptions
 
 - Square tiles that stand still, one line of space, flat, and steps at one speed of light, all put in by hand.
 - **Put in by hand:** the arrows of different zigzags add, and a zigzag's arrow is the weights of its steps, multiplied. The weights are the same everywhere. That a turn stands at a right angle to going on is taken from [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md), where it follows from waits keeping their length.
 - The start is smooth. In `strays_add_up_to_little` it is one hill over 2W places. Its two ways of going may have any arrows.
-- The start lies at one time of the observer at rest. Another observer sees the same zigzags and the same sum, with the start at a slant.
+- The start lies at one time of the observer at rest. Another observer sees the same zigzags and the same sum, with the start at a slant. A crowd that moves across the tiles isn't covered: its arrows turn from place to place, which counts as uneven here.
 - The strays are compared with the whole, over all the places where zigzags end. That they also come to little at the middle place is checked and not proved.
 - In the result for relativity a clock shows a whole number of ticks on its way, as everywhere on [4.1.7](../README.md).
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).

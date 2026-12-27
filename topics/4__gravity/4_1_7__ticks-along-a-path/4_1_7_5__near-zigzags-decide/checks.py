@@ -69,14 +69,15 @@ check("Z3", holds and light, f"{many} zigzags one by one: those near at every st
 check("Z4", all(4 * a * (n - a) == n * n - astray(0, n, a) ** 2 for n in range(30) for a in range(n + 1)), "four times the two light readings are the steps squared less the square of how far astray")
 
 shares = []; holds = True
-for half in (8, 16):
-    stops = 4; stretch = half * half // stops; crowd = kept = tuple([(x * 1, 0) for x, _ in way] for way in hill(half)); whole = square(crowd)
+for half, stops in ((8, 4), (16, 4), (8, 1)):                                   # with one stop the bound is under the whole
+    stretch = half * half // stops; crowd = kept = tuple([(x * 1, 0) for x, _ in way] for way in hill(half)); whole = square(crowd)
     for n in range(1, half * half + 1):                                       # whole numbers: each step times five
         crowd, kept = step(crowd, 4, 3), step(kept, 4, 3)
         if n % stretch == 0: kept = keep(kept, half, n, stretch)
     rest = F(square(tuple([sub(a, b) for a, b in zip(x, y)] for x, y in zip(crowd, kept))), whole * 25 ** (half * half))
     holds &= (S * half) ** 2 * rest <= (4 * stops * stops) ** 2 and square(crowd) == whole * 25 ** (half * half); shares.append(float(rest) ** .5)
-check("Z5", holds, f"four stops: the strays together come to {shares[0]:.1%} of the whole after 64 steps and {shares[1]:.1%} after 256, under the bound, and the whole is kept")
+one_stop = shares.pop()
+check("Z5", holds, f"four stops: the strays together come to {shares[0]:.1%} of the whole after 64 steps and {shares[1]:.1%} after 256, and with one stop to {one_stop:.1%} after 64, where the bound is {4 / (S * 8):.0%}; the whole is kept")
 
 import numpy as np                                                            # from here on in floating point
 
