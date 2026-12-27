@@ -94,6 +94,7 @@ below
 bend
 bending
 bends
+bent
 beside
 beta
 between
@@ -131,6 +132,7 @@ bump
 but
 by
 calm
+came
 cancel
 cancels
 cap
@@ -672,6 +674,7 @@ leaves
 leaving
 left
 leftover
+leg
 legal
 legs
 length
@@ -1088,6 +1091,7 @@ shapes
 share
 shared
 shares
+sharpness
 shear
 shell
 shells
@@ -1351,6 +1355,8 @@ vertices
 view
 vortex
 vorticity
+wait
+waiting
 waits
 walk
 walks
@@ -1374,6 +1380,7 @@ what
 wheel
 when
 where
+while
 whole
 wider
 widest

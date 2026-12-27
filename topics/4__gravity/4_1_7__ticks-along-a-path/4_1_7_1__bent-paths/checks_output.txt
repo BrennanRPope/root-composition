@@ -1,0 +1,6 @@
+PASS  B1 the wavy line has fewer ticks: 14 legs of one tick each, 18 units of time for the clock at home, 14 ticks for the one that went
+PASS  B2 a clock that went and came back counts less: in all 1999 random paths that move and come back
+PASS  B3 each assumption about turns is needed: on 8777 turns, a tick for each corner and a cost by sharpness never take away but aren't undone; the area cut off is undone but takes away
+PASS  B4 a cost for corners lets wiggling win: 26 against 18 on the picture; at a hundredth of a tick a corner, cutting one zigzag of 2 ticks into 26 small ones is enough
+PASS  B5 the area is a rival for the arrow: 8 ticks each way round, and areas -15 and 15
+5 of 5 pass
