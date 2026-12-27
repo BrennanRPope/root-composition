@@ -424,6 +424,7 @@ physics	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_
 physics	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 physics	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
 math	CircleOp.Toric.P2.chart_trans	CircleOp.Toric.P2.transition_keeps_chart_point	Dec 26, 2026	moving from chart c to chart d names the same point
+math	Moves.InvariantDerivative.evaluate_polynomial	Moves.InvariantDerivative.evaluatePolynomial	Dec 27, 2026	a polynomial's value, from its list of coefficients
 mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
@@ -520,4 +521,3 @@ physics	StrandsAreMotion.clock_made_of_strands_that_are_not_motion	EachTimePathA
 physics	AnyNumberOfSteps.steps_on_two_strands_swap	AnyNumberOfSteps.steps_on_two_time_paths_swap	Dec 27, 2026	adding steps on two paths trade places
 physics	OneHiddenOrder.strandsMeet	OneHiddenOrder.timePathsMeet	Dec 27, 2026	do these two paths meet
 math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring
-math	Moves.InvariantDerivative.evaluate_polynomial	Moves.InvariantDerivative.evaluatePolynomial	Dec 27, 2026	a polynomial's value, from its list of coefficients
