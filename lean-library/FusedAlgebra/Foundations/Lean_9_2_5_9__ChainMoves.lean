@@ -198,12 +198,13 @@ theorem yield_aggregate_equal_by_regrouped_composition {l : List A} {blocks : Li
     (Chain.mk op e l).aggregate = (Chain.mk op e (blocks.map fun b => (Chain.mk op e b).aggregate)).aggregate := by
   have c := yield_aggregate_relation_by_stepwise_relation (aggregateOfList op e) (fun b => (Chain.mk op e b).aggregate)
     (fun b => b) blocks fun _ _ => rfl
-  have flat := List.foldr_append_eq_append (l := blocks) (f := fun b => b) (l' := [])
+  have flat : ∀ bs : List (List A), (Chain.mk (fun l l' : List A => l ++ l') [] (bs.map fun b => b)).aggregate = bs.flatten :=
+    fun bs => by induction bs with
+      | nil => rfl
+      | cons b bs ih => exact congrArg (b ++ ·) ih
   have order : (Chain.mk op e l).aggregate = (Chain.mk op e blocks.flatten).aggregate :=
     foldr_eq_of_perm op e Std.Associative.assoc Std.Commutative.comm h
-  rw [List.map_id', List.append_nil] at flat
-  rw [List.map_id'] at c
-  rw [order, ← flat]; exact c.symm
+  rw [order, ← flat blocks]; exact c.symm
 
 /-- Two values at every point, listed one after the other or in pairs: the same values. -/
 theorem map_append_map_perm_pairs {α β : Type} (f g : α → β) :
@@ -221,9 +222,13 @@ theorem LevelSets.aggregate_map_compose {α : Type} (xs : List α) (f g : α →
   have cut : (Chain.mk op e (xs.map f ++ xs.map g)).aggregate
       = op (Chain.mk op e (xs.map f)).aggregate (Chain.mk op e (xs.map g)).aggregate :=
     foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _
-  rw [← cut, yield_aggregate_equal_by_regrouped_composition (map_append_map_perm_pairs f g xs), List.map_map]
-  refine congrArg (fun l => (Chain.mk op e l).aggregate) (List.map_congr_left fun x _ => congrArg (op (f x)) ?_)
-  exact (Std.Commutative.comm _ _).trans (Std.LawfulLeftIdentity.left_id _)
+  have pairs : ∀ ys : List α, (ys.map fun x => [f x, g x]).map (fun b => (Chain.mk op e b).aggregate) = ys.map fun x => op (f x) (g x) :=
+    fun ys => by induction ys with
+      | nil => rfl
+      | cons y ys ih =>
+        have unit : op (g y) e = g y := (Std.Commutative.comm _ _).trans (Std.LawfulLeftIdentity.left_id _)
+        exact (congrArg (fun a => op (f y) a :: _) unit).trans (congrArg (op (f y) (g y) :: ·) ih)
+  rw [← cut, yield_aggregate_equal_by_regrouped_composition (map_append_map_perm_pairs f g xs), pairs]
 
 end AnyOperation
 
