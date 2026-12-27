@@ -51,7 +51,7 @@ if __name__ == "__main__":
         for home in (2, 3, 7, 20, 60):
             s, straight = total(home, w), powers(w, home)[home]; left = plus(times(twice, s), times((home - 1 - (home - 2) * w[0], -(home - 2) * w[1]), straight))
             exact &= left == times(w, w); short &= square(times(twice, s)) <= (2 * (home - 1)) ** 2
-    check("S3 all but one arrow's length is the straight path's own", exact and short, "4 sizes of tick, 5 lengths of wait")
+    check("S3 the exact line, and the total is short", exact and short, "4 sizes of tick, 5 lengths of wait")
     # S4: how short. Not in Lean: these numbers, and that paths far from the straight one can be faded out
     home, w = 200, TICKS["4, 3, 5"]; whole = total(home, w); many = (home - 1) * (home - 2) // 2
     fade = lambda lost: max(F(0), 1 - F(lost, 40)); faded = total(home, w, fade); apart = plus(whole, scale(-1, faded)); kept = sum((home - lost - 1) for lost in range(1, 40))
