@@ -224,6 +224,7 @@ composed
 composes
 composition
 compounding
+concave
 concurrent
 condensation
 condensed
@@ -547,6 +548,7 @@ group
 grouped
 groups
 grow
+growing
 grown
 grows
 growth
@@ -599,6 +601,7 @@ im
 imaginary
 in
 inclusion
+increment
 independent
 index
 inequality
@@ -712,11 +715,13 @@ logistic
 logs
 lone
 long
+longer
 look
 looks
 loop
 loops
 loses
+loss
 lost
 low
 lower
@@ -1031,6 +1036,7 @@ restriction
 rests
 returns
 reverse
+reversed
 reverses
 rewind
 right
