@@ -4,8 +4,8 @@
 
   Companion: topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`; its numbers are the repo's own fractions
-  (`Moves.Fraction`) with the choice-free provers, and besides those it imports only the shared `mul_self_nonneg` lemma (one
-  proof per fact, Dec 17, 2026).
+  (`Moves.Fraction`) with the choice-free provers, and facts the library already proves, like a square never being
+  negative, are cited from there (one proof per fact, Dec 17, 2026).
 
   A lean of a clock's time direction is a pair (a, b): the new time direction is a·(time) + b·(space), and its speed
   is b / a. Two ways to lean: circular (a² + b² = r², the way axiom 6's turns turn) or hyperbolic (a² − b² = 1).
@@ -130,6 +130,7 @@
      moving wave goes at light speed. Known: Feynman checkerboard, quantum walks. Rests on axiom 6's tick and axiom 7 (flagged).
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
