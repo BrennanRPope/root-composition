@@ -702,7 +702,7 @@ theorem crowdAtMost_unevenness_smoothStart {half : Nat} (positive_half : 0 < hal
 /-- A stop after each stretch of so many steps. -/
 def stopEvery (stretch time : Nat) : Bool := time % stretch == 0
 
-theorem stopsUpTo_stopEvery {stretch : Nat} (positive_stretch : 0 < stretch) (stops : Nat) : stopsUpTo (stopEvery stretch) (stretch * stops) = stops := by
+theorem stopsUpTo_stopEvery {stretch : Nat} (positive_length : 0 < stretch) (stops : Nat) : stopsUpTo (stopEvery stretch) (stretch * stops) = stops := by
   have within (stops more : Nat) (below : more < stretch) : stopsUpTo (stopEvery stretch) (stretch * stops + more) = stopsUpTo (stopEvery stretch) (stretch * stops) := by
     induction more with
     | zero => rfl
@@ -715,14 +715,14 @@ theorem stopsUpTo_stopEvery {stretch : Nat} (positive_stretch : 0 < stretch) (st
   induction stops with
   | zero => rfl
   | succ stops known =>
-    obtain ⟨most, rfl⟩ : ∃ most, stretch = most + 1 := ⟨stretch - 1, (Nat.succ_pred_eq_of_pos positive_stretch).symm⟩
+    obtain ⟨most, rfl⟩ : ∃ most, stretch = most + 1 := ⟨stretch - 1, (Nat.succ_pred_eq_of_pos positive_length).symm⟩
     have a_stop : stopEvery (most + 1) ((most + 1) * (stops + 1)) = true := by unfold stopEvery; rw [Nat.mul_mod_right]; rfl
     show stopsUpTo _ ((most + 1) * stops + most) + (if stopEvery (most + 1) ((most + 1) * (stops + 1)) then 1 else 0) = _
     rw [a_stop, within stops most (Nat.lt_succ_self _), known]; rfl
 
-theorem exists_stopEvery_add_eq_true {stretch : Nat} (positive_stretch : 0 < stretch) {stops time : Nat} (within : time ≤ stretch * stops) : ∃ more, more ≤ stretch ∧ time + more ≤ stretch * stops ∧ stopEvery stretch (time + more) = true := by
+theorem exists_stopEvery_add_eq_true {stretch : Nat} (positive_length : 0 < stretch) {stops time : Nat} (within : time ≤ stretch * stops) : ∃ more, more ≤ stretch ∧ time + more ≤ stretch * stops ∧ stopEvery stretch (time + more) = true := by
   have parts := Nat.div_add_mod time stretch
-  have part := Nat.mod_lt time positive_stretch
+  have part := Nat.mod_lt time positive_length
   by_cases now : time % stretch = 0
   · exact ⟨0, Nat.zero_le _, within, by unfold stopEvery; rw [Nat.add_zero, now]; rfl⟩
   · have fewer : time / stretch < stops := Nat.lt_of_not_le fun no_fewer => now (by have := Nat.mul_le_mul_left stretch no_fewer; constructive_linarith_cases)
@@ -732,19 +732,19 @@ theorem exists_stopEvery_add_eq_true {stretch : Nat} (positive_stretch : 0 < str
 /-- **The rest gets as small as you like.** For quantum theory. Plain words: start smooth, over twice `half` places, with any arrows for the two ways of going. Go on for `half` times `half` steps, in so many equal stretches. Keep the zigzags that are within one stretch of the straight path at the end of each stretch. The others together, however many they are, come to at most four times the square of the number of stretches, over `half` and the weight of a turn, as a share of the whole's length. That is for any weight of a turn but nought: with no turns everything leaves at light speed, and the statement says nothing. `more` is how far the places added up reach past the start; from `half` times `half` on, they hold the whole crowd (`squareUpTo_after`).
 
 So make the start wider and wait longer. Then the zigzags within any small share of the way decide the total as nearly as you like: big things go straight. A heavier turn helps too. -/
-theorem strays_add_up_to_little {c s : Fraction} (stay_nonneg : 0 ≤ c) (turn_nonneg : 0 ≤ s) (weights : c * c + s * s = 1) {half stretch stops : Nat} (positive_half : 0 < half) (steps_fill_stretches : stretch * stops = half * half) (more : Nat) (to_right to_left : ComplexNumber Fraction) :
+theorem strays_add_up_to_little {c s : Fraction} (stay_nonneg : 0 ≤ c) (turn_nonneg : 0 ≤ s) (weights : c * c + s * s = 1) {half stretch stops : Nat} (positive_half : 0 < half) (stops_share_the_steps : stretch * stops = half * half) (more : Nat) (to_right to_left : ComplexNumber Fraction) :
     CrowdAtMost (squareUpTo (2 * half + 1 + more) (smoothStart half to_right to_left)) (2 * half + 1 + more) (fun going place => ⟨s * half, 0⟩ * (after (stayOf c) (turnOf s) (smoothStart half to_right to_left) (half * half) going place -
       ((stepsWithOrWithoutTurn (half * half)).map fun earlier => if isNearAtStops (stopEvery stretch) half stretch going earlier place then broughtBy (stayOf c) (turnOf s) (smoothStart half to_right to_left) going earlier place else 0).sum)) (4 * (stops * stops)) := by
-  have both_some : 0 < stretch * stops := by rw [steps_fill_stretches]; exact Nat.mul_pos positive_half positive_half
+  have both_some : 0 < stretch * stops := by rw [stops_share_the_steps]; exact Nat.mul_pos positive_half positive_half
   have stretch_some : 0 < stretch := Nat.pos_of_mul_pos_right both_some
   have half_pos : (0 : Fraction) < half := OrderedFieldFacts.natCast_pos.2 positive_half
   have stretch_pos : (0 : Fraction) < stretch := OrderedFieldFacts.natCast_pos.2 stretch_some
   have stops_pos : (0 : Fraction) < stops := OrderedFieldFacts.natCast_pos.2 (Nat.pos_of_mul_pos_left both_some)
-  have steps_too : (stretch : Fraction) * stops = half * half := by rw [← OrderedFieldFacts.natCast_mul, steps_fill_stretches, OrderedFieldFacts.natCast_mul]
+  have steps_too : (stretch : Fraction) * stops = half * half := by rw [← OrderedFieldFacts.natCast_mul, stops_share_the_steps, OrderedFieldFacts.natCast_mul]
   have whole_nonneg := squareUpTo_nonneg (2 * half + 1 + more) (smoothStart half to_right to_left)
   have itself : CrowdAtMost (squareUpTo (2 * half + 1 + more) (smoothStart half to_right to_left)) (2 * half + 1 + more) (smoothStart half to_right to_left) 1 := ⟨OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one, OrderedFieldFacts.le_of_eq (by constructive_ring)⟩
   have rest := (zigzags_near_the_straight_path_decide_the_total stay_nonneg turn_nonneg weights whole_nonneg (OrderedFieldFacts.le_of_lt stretch_pos) itself (crowdAtMost_weighedAstray_smoothStart half _ to_right to_left) (crowdAtMost_unevenness_smoothStart positive_half more to_right to_left)
-    (stop := stopEvery stretch) (steps := half * half) (apart := stretch) fun time _ within => by rw [← steps_fill_stretches] at within ⊢; exact exists_stopEvery_add_eq_true stretch_some within).2
+    (stop := stopEvery stretch) (steps := half * half) (apart := stretch) fun time _ within => by rw [← stops_share_the_steps] at within ⊢; exact exists_stopEvery_add_eq_true stretch_some within).2
   have double_inv := OrderedFieldFacts.inv_pos_of_pos (show (0 : Fraction) < 2 * half by constructive_linarith)
   have unit := OrderedFieldFacts.mul_inv_cancel (2 * (half : Fraction)) (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   have unit_too := OrderedFieldFacts.mul_inv_cancel (half : Fraction) (OrderedFieldFacts.ne_of_gt half_pos)
@@ -753,7 +753,7 @@ theorem strays_add_up_to_little {c s : Fraction} (stay_nonneg : 0 ≤ c) (turn_n
   have stay_small := at_most_one stay_nonneg weights
   have turn_small := at_most_one turn_nonneg (show s * s + c * c = 1 by constructive_linarith)
   have one_le : (1 : Fraction) ≤ half := by have := OrderedFieldFacts.natCast_le_natCast_of_le (α := Fraction) positive_half; rwa [show ((0 + 1 : Nat) : Fraction) = 1 by rw [Lean.Grind.Semiring.natCast_succ, Lean.Grind.Semiring.natCast_zero]; constructive_ring] at this
-  have count : stopsUpTo (stopEvery stretch) (half * half) = stops := by rw [← steps_fill_stretches]; exact stopsUpTo_stopEvery stretch_some stops
+  have count : stopsUpTo (stopEvery stretch) (half * half) = stops := by rw [← stops_share_the_steps]; exact stopsUpTo_stopEvery stretch_some stops
   rw [count, OrderedFieldFacts.natCast_mul] at share
   generalize (half : Fraction)⁻¹ = t at unit_too share
   generalize (2 * (half : Fraction))⁻¹ = u at unit share double_inv
