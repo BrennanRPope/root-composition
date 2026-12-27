@@ -10,7 +10,7 @@
 
 *The picture:* two roads to one place. Look at the start, where both still stand at rest. It costs nothing, since they are always found there. But after that look there is only one place left to come from, so two roads that end alike are one road.
 
-Lean, 256 lines, with no real numbers and no choice: [`Lean_3_3_3_4_16__WhyOnlyTheRecord.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_16__WhyOnlyTheRecord.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_16__WhyOnlyTheRecord.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_16__WhyOnlyTheRecord.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
 ## The statement in full
 
