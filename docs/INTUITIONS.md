@@ -22,6 +22,15 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Known:* that a random scatter of events could leave traces in how things travel is an old question for causal sets. For light in three lines of space one model finds almost none (F. Dowker, J. Henson and R. D. Sorkin, "Discreteness and the transmission of light from distant sources",
   [arXiv:1009.3058](https://arxiv.org/abs/1009.3058), 2010). A trace that goes with the density from place to place was not searched for in print.
 
+### A particle might catch some of the events around it and carry them along
+
+- *The conjecture (not a result):* particles might catch part of the net of brief events that they move through, and carry it with them. Untested. (This net is the events and what joins them, not the kept *net* of arrows on 4.1.7.6.)
+- *Context:* it joins two entries on this page: [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) as what fills space, and [particles as knotted waves](#particles-as-knots-in-a-smooth-quantum-soup).
+- *Beside it, our notes and not part of the conjecture:* it could be what holds a knotted wave open. A trefoil on the clock net shrank away ([4.4.29.36.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/4_4_29_36_1__trefoil/README.md), C103). In the smooth soup a knot kept a size only with a twist cost that was added on top
+  and isn't forced by the axioms ([4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md), C110). Caught events might do that job in its place.
+- *The test it has to pass:* no drag. A particle in steady motion must not slow down by catching events, nor single out a state of rest.
+- *Tried:* nothing yet. *Known:* not searched for in print.
+
 ### Brief events that come and go are what a clock counts
 
 - *The conjecture (not a result):* space isn't still between things. It is full of brief events that come and go, with no grid that stands still under them. They are a candidate for what ticks along a path, the open step four of
@@ -35,6 +44,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Known:* a random scatter of points in flat spacetime has no preferred state of rest, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
   breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
   links of such a net.
+- *See also:* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along) (untested).
 
 ## Dec 26, 2026
 
@@ -1171,6 +1181,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   ended on the need for two values per cell and something that sets a size. *(guess)* The soup picture moves the knot off
   the grid so its size can come from the field's own tensions.
 - *Tried:* [4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md).
+- *See also (Dec 27):* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along), an untested idea for what could hold a knot open without the added twist cost.
 - *Came out:* **his "spring tensions" are there, two of them, if the operation's order gap is charged.** The stretch
   cost is sync; the twist cost is the order gap squared, the Skyrme term. With both a Hopf knot holds one size; without
   the twist cost it shrinks. The heat-and-pressure idea **misses**: pressure squeezes. The decay-as-hits idea **fits**,
