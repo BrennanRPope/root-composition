@@ -185,7 +185,7 @@ theorem circ_dial_null (c : Int) :
 
 /-! ## 4. The three 2-D Clifford algebras, and Clifford's ω -/
 
--- `sq_nonneg'` (Squares are nonnegative (core Int has no named lemma for this)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'` (Squares are nonnegative (core Int has no named lemma for this)): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- An integer whose square is zero is zero. -/
 theorem sq_eq_zero' (x : Int) (h : x * x = 0) : x = 0 := by
@@ -193,8 +193,8 @@ theorem sq_eq_zero' (x : Int) (h : x * x = 0) : x = 0 := by
 
 /-- κ = −1 (complex numbers): the norm vanishes only at 0, so the wall stays one point. -/
 theorem complex_no_zero_norm (x y : Int) (h : x * x + y * y = 0) : x = 0 ∧ y = 0 := by
-  have hx : 0 ≤ x * x := CircleOp.JetFields.sq_nonneg_int x
-  have hy : 0 ≤ y * y := CircleOp.JetFields.sq_nonneg_int y
+  have hx : 0 ≤ x * x := OrderedFieldFacts.mul_self_nonneg x
+  have hy : 0 ≤ y * y := OrderedFieldFacts.mul_self_nonneg y
   have hx0 : x * x = 0 := by constructive_linarith_cases
   have hy0 : y * y = 0 := by constructive_linarith_cases
   exact ⟨sq_eq_zero' x hx0, sq_eq_zero' y hy0⟩
@@ -218,10 +218,10 @@ theorem omega_split (u v : Int × Int) :
 /-- The quaternion case: the norm of x₀ + x₁i + x₂j + x₃k vanishes only at 0. -/
 theorem quaternion_no_zero_norm (a b c d : Int) (h : a * a + b * b + c * c + d * d = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
-  have ha : 0 ≤ a * a := CircleOp.JetFields.sq_nonneg_int a
-  have hb : 0 ≤ b * b := CircleOp.JetFields.sq_nonneg_int b
-  have hc : 0 ≤ c * c := CircleOp.JetFields.sq_nonneg_int c
-  have hd : 0 ≤ d * d := CircleOp.JetFields.sq_nonneg_int d
+  have ha : 0 ≤ a * a := OrderedFieldFacts.mul_self_nonneg a
+  have hb : 0 ≤ b * b := OrderedFieldFacts.mul_self_nonneg b
+  have hc : 0 ≤ c * c := OrderedFieldFacts.mul_self_nonneg c
+  have hd : 0 ≤ d * d := OrderedFieldFacts.mul_self_nonneg d
   refine ⟨sq_eq_zero' a (by constructive_linarith_cases), sq_eq_zero' b (by constructive_linarith_cases),
     sq_eq_zero' c (by constructive_linarith_cases), sq_eq_zero' d (by constructive_linarith_cases)⟩
 

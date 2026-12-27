@@ -309,7 +309,7 @@ CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.ks_clock	propext, Q
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_geodetic	propext, Quot.sound
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_orbit_eq_gyro	propext, Quot.sound
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.nordstrom_perihelion	propext, Quot.sound
-CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.norm_mul	propext
+CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.norm_of_product_equal_product_of_norms	propext
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.one_plus_three_is_square	propext, Quot.sound
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_fractions_fuse	propext, Quot.sound
 CausalComposition.Topics.Lean_2_1_3__Hypersphere	Hypersphere.orbit_minus_gyro	propext, Quot.sound
@@ -1190,14 +1190,12 @@ CausalComposition.Topics.Lean_3_4_2__QuantumAction	QuantumAction.triangle_loop	p
 CausalComposition.Topics.Lean_3_4_2__QuantumAction	QuantumAction.triangle_loop_reversed	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.call_rule_gap	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.circ_inverse	propext, Quot.sound
-CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.comp_lx	propext, Quot.sound
-CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.comp_ly	propext, Quot.sound
-CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.comp_lz	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.comp_total	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.depolarizing	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.f_fixed	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.f_helps	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.faces	propext, Quot.sound
+CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.gx_above	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.gx_below	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.gz_above	propext, Quot.sound
@@ -1205,7 +1203,9 @@ CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.gz_below	propext,
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.macwilliams_rep3	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.maj3_polar	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.odd3_polar	propext, Quot.sound
+CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.stacked_bit_flips	propext, Quot.sound
+CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_1__QuantumNoise	QuantumNoise.undetected_two_ways	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_2__EntropyNoise	EntropyNoise.alarm_one_coin	propext, Quot.sound
 CausalComposition.Topics.Lean_3_5_2__EntropyNoise	EntropyNoise.alarm_polar	propext, Quot.sound
@@ -1679,7 +1679,6 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_in
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_shift	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.propeller_commutes	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.rest_any_axis	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.sq_pos'	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turn_keeps	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turning_share_is_clock	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turns_stay_turns	propext, Quot.sound

@@ -177,10 +177,8 @@ theorem unit_twice {A : Type} [DecidableEq A] (a b : A) : unit a b * unit a b = 
   · rw [ite_eq_left h]; rfl
   · rw [ite_eq_right h]; rfl
 
-private theorem square_positive {n : Int} (live : n ≠ 0) : 0 < n * n := by
-  rcases Int.lt_or_lt_of_ne live with h | h
-  · exact Int.mul_pos_of_neg_of_neg h h
-  · exact Int.mul_pos h h
+-- `square_positive` (n ≠ 0 gives 0 < n·n): one direction of `OrderedFieldFacts.mul_self_pos`, kept there
+-- (one proof per fact, Dec 27, 2026).
 
 theorem cut_twice (n : S.Ways → Int) (x : X.Ways) (s : S.Ways) (p) : cut (X := X) n x s p * cut n x s p = cut n x s p := by
   obtain ⟨y, q | c⟩ := p
@@ -204,7 +202,7 @@ theorem cut_open (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.Ways} {s
   let f := k.fresh (room n) (.inl 0)
   have one : ∀ i j : Fin 1, unit i j = 1 := fun i j => ite_eq_left (Subsingleton.elim ..)
   have at_rest : ∀ p, f.record p = n s * unit (x, .inl 0) p := fun p => (fresh_record _ _ k p).trans (by rw [alone, Int.mul_assoc]; exact congrArg _ (unit_pair x (Sum.inl 0) p))
-  have pos := square_positive live
+  have pos := OrderedFieldFacts.mul_self_pos.2 live
   obtain ⟨F, turn, onto⟩ := turn_onto (S := Fin 1) (a := fun _ p => f.record p) (b := fun _ p => cut n x s p) (w := fun _ => n s * n s) (k := fun _ => 1) pos
     (fun i j => by
       show (total fun p => f.record p * f.record p) = n s * n s * unit j i
@@ -228,7 +226,7 @@ theorem worth_its_square (o : Shares K) (n : S.Ways → Int) {k : Log X} {x : X.
   by_cases live : n s = 0
   · rw [zero_never_happens o k fun y => by rw [alone, live, Int.zero_mul], live, Int.zero_mul, Lean.Grind.Ring.intCast_zero]; exact (Lean.Grind.Semiring.zero_mul _).symm
   · obtain ⟨t, same, arrows, scale⟩ := cut_open o n live alone
-    have pos' := square_positive live
+    have pos' := OrderedFieldFacts.mul_self_pos.2 live
     rw [← same, ← o.splits t (X.with (room n)) id, ← cut_total n x s, ← addUp_times]
     refine addUp_congr fun d => ?_
     have only : ∀ p, (t.read (X.with (room n)) id d).record p = (n s * n s) * (cut n x s d * unit d p) := fun p => by
@@ -317,7 +315,7 @@ theorem one_price (o : Shares K) (l : Log X) : ∃ u : K, (∀ x, o.share (l.rea
   obtain ⟨r, _, arrows, scale⟩ := cut_open o n (s := .inr x) live (alone l.unread x)
   let c : (X.with (room n)).Ways := (x, .inr ⟨.inr x, ⟨0, Nat.mul_pos (Int.natAbs_pos.2 live) (Int.natAbs_pos.2 live)⟩⟩)
   let u := r.read (X.with (room n)) id c
-  have pos : 0 < n (.inr x) * n (.inr x) := square_positive live
+  have pos : 0 < n (.inr x) * n (.inr x) := OrderedFieldFacts.mul_self_pos.2 live
   have hu : ∀ p, u.record p = (n (.inr x) * n (.inr x)) * unit c p := fun p => by
     refine (show u.record p = r.record c * unit c p from ?_).trans ?_
     · show (if p = c then r.record p else 0) = _

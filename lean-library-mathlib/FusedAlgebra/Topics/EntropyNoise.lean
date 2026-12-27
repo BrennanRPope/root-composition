@@ -144,7 +144,7 @@ theorem collision_series (p q : Pauli K) (hp : p.i + p.x + p.y + p.z = 1)
       (1 + (p.lx * q.lx) ^ 2 + (p.ly * q.ly) ^ 2 + (p.lz * q.lz) ^ 2) / 4 := by
   have ht : (p.comp q).i + (p.comp q).x + (p.comp q).y + (p.comp q).z = 1 := by
     rw [comp_total, hp, hq, one_mul]
-  rw [collision_parseval _ ht, len2, comp_lx, comp_ly, comp_lz]; ring
+  rw [collision_parseval _ ht, len2, first_coordinate_of_composition_equal_product_of_first_coordinates, second_coordinate_of_composition_equal_product_of_second_coordinates, third_coordinate_of_composition_equal_product_of_third_coordinates]; ring
 
 /-- The depolarizing diagonal: total fault chance `s` spread evenly over `X`, `Y`, `Z`. -/
 def depol (s : K) : Pauli K := ⟨1 - s, s / 3, s / 3, s / 3⟩
@@ -193,7 +193,7 @@ theorem octahedron_in_ball (x y z : R) (h : |x| + |y| + |z| ≤ 1) :
 theorem ball_in_cube (x y z : R) (h : x ^ 2 + y ^ 2 + z ^ 2 ≤ 1) : x ^ 2 ≤ 1 := by
   linarith [sq_nonneg y, sq_nonneg z]
 
-/-- Composition multiplies coordinates (`QuantumNoise.comp_lx` and its companions), and a
+/-- Composition multiplies coordinates (`QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates` and its companions), and a
 coordinate of a channel lies in `[-1, 1]`. So composing never leaves the ball. -/
 theorem compose_stays_in_ball (ax ay az bx b_y bz : R) (hx : bx ^ 2 ≤ 1) (hy : b_y ^ 2 ≤ 1)
     (hz : bz ^ 2 ≤ 1) :

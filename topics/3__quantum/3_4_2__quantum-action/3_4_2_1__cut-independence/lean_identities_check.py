@@ -1,4 +1,4 @@
-"""Python mirror of every statement in lean/Lean_3_4_2_1__CutIndependence.lean (the file is also compiled in the shared library since Nov 26)."""
+"""Python mirror of every statement in lean-causal-composition/CausalComposition/Topics/Lean_3_4_2_1__CutIndependence.lean."""
 import sympy as sp
 ok = []
 b, c, d, e, k, p, q = sp.symbols("b c d e k p q")

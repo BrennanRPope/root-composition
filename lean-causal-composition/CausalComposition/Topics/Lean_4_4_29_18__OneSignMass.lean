@@ -282,7 +282,7 @@ theorem sumSq_nonneg (s : List Int) : 0 ≤ sumSq s := by
   rw [sumSq_eq_aggregate]
   refine Moves.aggregate_property_of_any_operation (fun a : Int => 0 ≤ a) (Int.le_refl 0) (fun a b ha hb => ?_) _ fun x hx => ?_
   · rw [CircleOp.circK_weight_zero]; exact Int.add_nonneg ha hb
-  · obtain ⟨d, _, rfl⟩ := List.mem_map.mp hx; exact CircleOp.JetFields.sq_nonneg_int d
+  · obtain ⟨d, _, rfl⟩ := List.mem_map.mp hx; exact OrderedFieldFacts.mul_self_nonneg d
 
 /-- **One floor for every size of world, exactly when 0 ≤ n.** The field's energy at rest is at least 0 on a line of
 any length exactly when the pull's strength is at least zero; the bound 0 doesn't depend on the size. The pair [1, −1]

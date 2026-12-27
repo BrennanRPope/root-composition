@@ -1,4 +1,4 @@
-"""lean_mirror.py: every statement of lean/Lean_2_2_7__ShapeDirections.lean checked with sympy (exact) before compile."""
+"""lean_mirror.py: every statement of lean-library/FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean checked with sympy (exact), beside the Lean proofs."""
 import sympy as sp
 from fractions import Fraction as Fr
 k,l,a,b,q,p,c,s,x,m,qq,A,w1,w2,X_,Y_=sp.symbols('k l a b q p c s x m qq A w1 w2 X Y')

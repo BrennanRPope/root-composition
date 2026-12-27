@@ -9,9 +9,9 @@ Pauli.lx	ported	QuantumNoise.Pauli.lx	any commutative ring
 Pauli.ly	ported	QuantumNoise.Pauli.ly	any commutative ring
 Pauli.lz	ported	QuantumNoise.Pauli.lz	any commutative ring
 Pauli.comp	ported	QuantumNoise.Pauli.comp	any commutative ring; it is multiplication in the group algebra of the Klein four-group, not connected to MonoidAlgebra here
-comp_lx	ported	QuantumNoise.comp_lx	
-comp_ly	ported	QuantumNoise.comp_ly	
-comp_lz	ported	QuantumNoise.comp_lz	
+comp_lx	ported	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	
+comp_ly	ported	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	
+comp_lz	ported	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	
 comp_total	ported	QuantumNoise.comp_total	
 faces	ported	QuantumNoise.faces	any commutative ring
 maj3	ported	QuantumNoise.maj3	any commutative ring
