@@ -15,6 +15,7 @@ model that joins this file to the claims is docs/data-model/README.md (tools/dat
 
     python3 tools/proof_index.py          # check paths and Lean names, write docs/PROOF-INDEX.md
     python3 tools/proof_index.py --check  # change nothing; fail if a path or name is missing or the page is stale
+    python3 tools/proof_index.py --base origin/main   # either of these, and name the rows to read again since main
 
 The page also carries the rules versions (docs/moves-versions.tsv): the move set has its own version,
 separate from the repo's release version.
@@ -22,16 +23,24 @@ separate from the repo's release version.
 The check: every row written in moves names a rules version that exists, every candidate after " + " is
 in the move register, every file exists, and every Lean name appears as `theorem`/`lemma` (with or without a
 namespace prefix) in one of the row's .lean files.
+
+Rows to read again (--base, a warning and never a failure; tools/precheck.py asks for it): a row whose statement is word
+for word what it was where this branch left the base, though a fact has left its `lean` column and no rename in
+docs/naming/renames.tsv accounts for it. The statement may then claim more than the facts still named prove. Cut the
+statement to what they prove, or name the fact that proves the rest; if the statement still holds, leave it. What it can't
+catch: a row that claimed too much from the day it was written, since nothing left it. Only a reader catches that.
 """
 import collections
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, "docs", "proof-index.tsv")
 OUT = os.path.join(ROOT, "docs", "PROOF-INDEX.md")
 VERSIONS = os.path.join(ROOT, "docs", "moves-versions.tsv")
+RENAMES = os.path.join(ROOT, "docs", "naming", "renames.tsv")
 REGISTER = os.path.join(ROOT, "lean-library", "FusedAlgebra", "Foundations", "Lean_9_2_5__MoveExamples.lean")
 
 BRANCHES = {
@@ -43,7 +52,11 @@ BRANCHES = {
 
 def read_rows():
     with open(TSV, encoding="utf-8") as f:
-        lines = f.read().splitlines()
+        return parse(f.read())
+
+
+def parse(table):
+    lines = table.splitlines()
     cols = lines[0].split("\t")
     rows = []
     for n, line in enumerate(lines[1:], start=2):
@@ -134,6 +147,65 @@ def check(rows, versions=()):
             if not any(pat.search(text(p)) for p in leans):
                 errors.append(f"line {r['line']}: {name} not found as a theorem in {', '.join(leans) or '(no .lean file)'}")
     return errors
+
+
+def names(r):
+    """The facts a row names, without their namespaces."""
+    return [x.strip().split(".")[-1] for x in r["lean"].split(",") if x.strip()]
+
+
+def read_renames():
+    """Every new name an old one got, both without their namespaces."""
+    found = collections.defaultdict(set)
+    with open(RENAMES, encoding="utf-8") as f:
+        for line in f.read().splitlines()[1:]:
+            old, new = line.split("\t")[1:3]
+            found[old.split(".")[-1]].add(new.split(".")[-1])
+    return found
+
+
+def renamed_to(name, renames):
+    """What a fact is called now: its new names, and theirs."""
+    found, todo = set(), [name]
+    while todo:
+        fresh = renames.get(todo.pop(), set()) - found
+        found |= fresh
+        todo += fresh
+    return found
+
+
+def read_again(before, now, renames):
+    """The rows that keep their statement though a fact has left them: (row, the facts that left)."""
+    old = {r["id"]: r for r in before}
+    found = []
+    for r in now:
+        was = old.get(r["id"])
+        if was and was["statement"] == r["statement"]:
+            here = set(names(r))
+            left = [n for n in names(was) if n not in here and not renamed_to(n, renames) & here]
+            if left:
+                found.append((r, left))
+    return found
+
+
+def rows_where_the_branch_left(ref):
+    """The rows in the commit where this branch left ref, or None when git can't say."""
+    def git(*args):
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        return r.stdout if r.returncode == 0 else None
+    start = git("merge-base", ref, "HEAD")
+    table = start and git("show", f"{start.strip()}:{os.path.relpath(TSV, ROOT).replace(os.sep, '/')}")
+    return parse(table) if table else None
+
+
+def warn(rows, ref):
+    before = rows_where_the_branch_left(ref)
+    if before is None:
+        print(f"Rows to read again: not compared, since git can't tell where this branch left {ref or '(no commit given)'}.")
+        return
+    for r, left in read_again(before, rows, read_renames()):
+        print(f"Read {r['id']} again (line {r['line']}): {', '.join(left)} left the row, and it still says \"{r['statement']}\". "
+              "Do the facts it names now prove all of that?")
 
 
 def link(p):
@@ -262,6 +334,8 @@ def main():
         print("!!", e)
     page = render(rows, versions)
     print(totals(rows))
+    if "--base" in sys.argv:
+        warn(rows, "".join(sys.argv[sys.argv.index("--base") + 1:][:1]))
     if "--check" in sys.argv:
         with open(OUT, encoding="utf-8") as f:
             stale = f.read() != page

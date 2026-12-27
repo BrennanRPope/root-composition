@@ -34,7 +34,7 @@ One pair at a time, when its two settings are fixed: each equal pair of answers 
 
 ## How it was done
 
-**1. Build the log.** Each pair gets a coin and a number below n. The first end written takes the coin. The second looks at the first and at both settings, and agrees when the number is below k. *Shape:* the left picture, a box of 2n starts with k columns marked. One count does for every
+**1. Build the log.** Each pair gets a coin and a number below n. The end written first takes the coin, or the coin's opposite when it is the pair's second end. The end written after it looks at that answer and at both settings, and agrees when the number is below k. *Shape:* the left picture, a box of 2n starts with k columns marked. One count does for every
 share: k boxes in a row, or the n − k left over.
 
 **2. Fix the answers first.** With wires, a setting depends on earlier answers, so the pairs seem tangled. They come apart once the finished answers are held fixed: these settle every setting, and what is left asks each pair about its own coin and number only

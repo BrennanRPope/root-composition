@@ -20,12 +20,13 @@
 
   Most other facts about a chain's aggregate in the library are one of these with its settings filled in (a recipe). A few keep a
   walk along the list of their own: the bridges to the older sums, the layers of a walk (grow), and walks through corners.
-  Carry is stated for any two operations, and regroup for any operation that groups, ignores order and has a unit. Collapse is
-  stated for numbers on a dial. Stated for any operation that groups and has a unit, it would cover layer aggregates too.
+  Carry is stated for any two operations, regroup for any operation that groups, ignores order and has a unit, and collapse
+  for any operation that groups and has a unit, so it covers layer aggregates too, where order matters.
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
   logical relation, or a submonoid of a product), collapse is the telescoping sum (`Finset.sum_range_sub`). What is
-  ours is stating them once for the operation on any dial and building the rest of the language on them.
+  ours is stating each once, so that a chain on any dial, a product and a walk's layer aggregates are settings of it, and
+  building the rest of the language on them.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -181,8 +182,8 @@ variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] 
     Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
     aggregate.
     Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
-    so a goal written with `chain k` matches as it stands, and the three properties are found by Lean); products of a
-    list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
+    so a goal written with `chain k` matches as it stands, and the three properties are found by Lean; name the two by hand
+    in a rewrite); products of a list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
     9.2.5.9.1), can be cut but not reordered: that half is `CircleOp.foldr_append_of_assoc`.
     Settings of the blocks: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
     (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
@@ -232,6 +233,85 @@ theorem LevelSets.aggregate_map_compose {α : Type} (xs : List α) (f g : α →
 
 end AnyOperation
 
+/-! ## 3. Collapse -/
+
+section Collapse
+variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
+
+/-- **yield end equal start composed with aggregate of steps** (working name: collapse).
+    Plain words: if each step takes you from one place to the next, then all the steps together take you from the first
+    place to the last, and the places in between drop out.
+    Formal: let op be any operation that groups and has e as its unit. If op (g i) (d i) = g (i + 1) for
+    every i < m, then op (g 0) (the aggregate of d 0, …, d (m − 1)) = g m. Order is not asked for: each step is composed
+    on the right of the place it leaves, and the steps stay in the order they were taken.
+    No undo is needed: the steps are given, not worked out by taking places apart.
+    Shape: a staircase; the climb from bottom to top is the first height composed with every rise.
+    Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
+    so a goal written with `chain k` matches as it stands; name the two by hand in a rewrite, or where there is no goal to
+    read them from; there the start may be written on either side, by
+    `CircleOp.circK_comm`); a product along a list, op := (· * ·) and e := 1; the operation on layer aggregates, which sees
+    order, op := compose k and e := rest (page 9.2.5.9.1), where the places are the layer aggregates of the walk so far
+    (`Layers.Curve.sum_over_pieces_of_cut_eq_layerAggregates`).
+    Settings of the places: dial 0 in a ring with d i = g (i + 1) − g i, where it reads g 0 + Σ (g (i + 1) − g i) = g m
+    (`CircleOp.E.rsum_telescope`); dial 1, growth rates between readings, which compound to the whole growth; a walk
+    that starts at nothing, whose last place is the aggregate itself (`running_fold_eq_aggregate`); a walk that ends where
+    it began (`yield_aggregate_equal_by_closed_loop_of_corrections`).
+    Standard terms: a telescoping sum or product, the discrete fundamental theorem of calculus (analysis); the sum of
+    `x − LAG(x)` is last minus first (SQL); prefix sums, a left fold as a right fold (computer science); a
+    path-independent total (physics); a right action of a monoid, applied step by step (algebra).
+    Mathlib: `Finset.sum_range_sub`, `Finset.prod_range_div`.
+    Was: yield end equal start composed with chain of steps (renamed on review, Dec 24, 2026: the fact is about the
+    aggregate, not the links); stated for a chain on dial k until Dec 27, 2026, with the start written on the right. -/
+theorem yield_end_equal_start_composed_with_aggregate_of_steps [Std.LawfulIdentity op e] (d g : Nat → A) :
+    ∀ m, (∀ i, i < m → op (g i) (d i) = g (i + 1)) → op (g 0) (Chain.mk op e ((List.range m).map d)).aggregate = g m
+  | 0, _ => Std.LawfulRightIdentity.right_id (g 0)
+  | m + 1, h => by
+    have cut : (Chain.mk op e ((List.range (m + 1)).map d)).aggregate
+        = op (Chain.mk op e ((List.range m).map d)).aggregate (op (d m) e) := by
+      rw [List.range_succ, List.map_append]
+      exact foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _
+    rw [cut, Std.LawfulRightIdentity.right_id (op := op) (o := e), ← Std.Associative.assoc (op := op),
+      yield_end_equal_start_composed_with_aggregate_of_steps d g m fun i hi => h i (Nat.lt_succ_of_lt hi)]
+    exact h m (Nat.lt_succ_self m)
+
+/-- **A running fold is an aggregate**: a value that starts at the unit and composes one more link at the end is the
+    aggregate of the links so far. Collapse with the running value as the places and the links as the steps.
+    On dial k: op := circK k, e := 0; name the two by hand where nothing else in the proof says which operation it is. -/
+theorem running_fold_eq_aggregate [Std.LawfulIdentity op e] (f g : Nat → A) (start : f 0 = e) (link : ∀ n, f (n + 1) = op (f n) (g n))
+    (n : Nat) : f n = (Chain.mk op e ((List.range n).map g)).aggregate := by
+  have c := yield_end_equal_start_composed_with_aggregate_of_steps (e := e) g f n fun i _ => (link i).symm
+  rw [start, Std.LawfulLeftIdentity.left_id (op := op)] at c; exact c.symm
+
+/-- **A correction that comes back to its start adds nothing round a loop**: the closed-loop setting of yield end equal
+    start composed with aggregate of steps, for any operation that regroup covers.
+    Plain words: change every step of a walk by the change in some reading; if the reading ends where it began, the
+    whole walk comes to the same thing.
+    Formal: t i = op (s i) (d i) with op (r i) (d i) = r (i + 1) for i < m, r m = r 0, and r 0 has an undo u
+    (op (r 0) u = e); then the aggregate of t is the aggregate of s.
+    Regroup pairs the steps with the corrections (`LevelSets.aggregate_map_compose`), collapse closes the
+    corrections, and the undo reads their aggregate as the unit. Here order must not matter, since the corrections are
+    drawn out from between the steps.
+    On dial k: op := circK k, e := 0. Dial 0 on sums is `CircleOp.E.rsum_eq_of_closed_loop`, used for winding
+    numbers (pages 9.2.5.1 and 9.2.5.2).
+    Standard terms: an exact term integrates to zero round a closed loop (calculus, physics); a gauge change (physics);
+    a coboundary sums to zero over a cycle (topology).
+    Was: chain_eq_of_closed_loop (renamed on review, Dec 23, 2026).
+    Was: yield chain equal by closed loop of corrections (renamed on review, Dec 24, 2026: the fact is about the
+    aggregate, not the links); stated on dial k until Dec 27, 2026. -/
+theorem yield_aggregate_equal_by_closed_loop_of_corrections [Std.Commutative op] [Std.LawfulIdentity op e] (s t d r : Nat → A) (m : Nat)
+    (step : ∀ i, i < m → t i = op (s i) (d i)) (move : ∀ i, i < m → op (r i) (d i) = r (i + 1)) (closed : r m = r 0)
+    {u : A} (undo : op (r 0) u = e) :
+    (Chain.mk op e ((List.range m).map t)).aggregate = (Chain.mk op e ((List.range m).map s)).aggregate := by
+  have c := yield_end_equal_start_composed_with_aggregate_of_steps (e := e) d r m move
+  have undo' : op u (r 0) = e := (Std.Commutative.comm u (r 0)).trans undo
+  have z : (Chain.mk op e ((List.range m).map d)).aggregate = e := by
+    rw [← Std.LawfulLeftIdentity.left_id (op := op) (o := e) (Chain.mk op e ((List.range m).map d)).aggregate, ← undo',
+      Std.Associative.assoc (op := op), undo', c, closed, undo']
+  rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.aggregate_map_compose (op := op), z,
+    Std.LawfulRightIdentity.right_id (op := op)]
+
+end Collapse
+
 section Chain
 variable {R : Type} [CommSemiring R]
 
@@ -257,70 +337,16 @@ theorem LevelSets.aggregate_map_zero (k : R) {α : Type} (xs : List α) : (chain
     (CompositionCompatibleRelation.ofProperty (op := circK k) (fun r : R => r = 0) rfl fun a b ha hb => by rw [ha, hb, circK_zero])
     (fun _ => (0 : R)) (fun _ => ()) xs fun _ _ => rfl
 
-/-! ## 3. Collapse -/
-
-/-- **yield end equal start composed with aggregate of steps** (working name: collapse).
-    Plain words: if each step takes you from one place to the next, then all the steps together take you from the first
-    place to the last, and the places in between drop out.
-    Formal: if d i ∘ₖ g i = g (i + 1) for every i < m, then (the aggregate of d 0, …, d (m − 1)) ∘ₖ g 0 = g m, on any
-    dial k.
-    No undo is needed: the steps are given, not worked out by taking places apart.
-    Shape: a staircase; the climb from bottom to top is the first height composed with every rise.
-    Settings: dial 0 in a ring with d i = g (i + 1) − g i, where it reads g 0 + Σ (g (i + 1) − g i) = g m
-    (`CircleOp.E.rsum_telescope`); dial 1, growth rates between readings, which compound to the whole growth; a walk
-    that ends where it began (`yield_aggregate_equal_by_closed_loop_of_corrections`).
-    Standard terms: a telescoping sum or product, the discrete fundamental theorem of calculus (analysis); the sum of
-    `x − LAG(x)` is last minus first (SQL); prefix sums (computer science); a path-independent total (physics).
-    Mathlib: `Finset.sum_range_sub`, `Finset.prod_range_div`.
-    Was: yield end equal start composed with chain of steps (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links). -/
-theorem yield_end_equal_start_composed_with_aggregate_of_steps (k : R) (d g : Nat → R) :
-    ∀ m, (∀ i, i < m → circK k (d i) (g i) = g (i + 1)) → circK k (chain k ((List.range m).map d)).aggregate (g 0) = g m
-  | 0, _ => Borrowed.zero_compose k (g 0)
-  | m + 1, h => by
-    rw [List.range_succ, List.map_append, Borrowed.aggregate_append]
-    show circK k (circK k (chain k ((List.range m).map d)).aggregate (circK k (d m) 0)) (g 0) = g (m + 1)
-    rw [circK_zero, circK_comm k (chain k ((List.range m).map d)).aggregate, circK_assoc,
-      yield_end_equal_start_composed_with_aggregate_of_steps k d g m fun i hi => h i (Nat.lt_succ_of_lt hi)]
-    exact h m (Nat.lt_succ_self m)
-
-/-- **A correction that comes back to its start adds nothing round a loop**: the closed-loop setting of yield end equal
-    start composed with aggregate of steps, on any dial.
-    Plain words: change every step of a walk by the change in some reading; if the reading ends where it began, the
-    whole walk comes to the same thing.
-    Formal: t i = s i ∘ₖ d i with d i ∘ₖ r i = r (i + 1) for i < m, r m = r 0, and r 0 has an undo u (r 0 ∘ₖ u = 0);
-    then the aggregate of t is the aggregate of s.
-    Regroup pairs the steps with the corrections (`LevelSets.aggregate_map_compose`), collapse closes the
-    corrections, and the undo reads their aggregate as 0. Dial 0 on sums is `CircleOp.E.rsum_eq_of_closed_loop`, used for winding
-    numbers (pages 9.2.5.1 and 9.2.5.2).
-    Standard terms: an exact term integrates to zero round a closed loop (calculus, physics); a gauge change (physics);
-    a coboundary sums to zero over a cycle (topology).
-    Was: chain_eq_of_closed_loop (renamed on review, Dec 23, 2026).
-    Was: yield chain equal by closed loop of corrections (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links). -/
-theorem yield_aggregate_equal_by_closed_loop_of_corrections (k : R) (s t d r : Nat → R) (m : Nat) (step : ∀ i, i < m → t i = circK k (s i) (d i))
-    (move : ∀ i, i < m → circK k (d i) (r i) = r (i + 1)) (closed : r m = r 0) {u : R} (undo : circK k (r 0) u = 0) :
-    (chain k ((List.range m).map t)).aggregate = (chain k ((List.range m).map s)).aggregate := by
-  have c := yield_end_equal_start_composed_with_aggregate_of_steps k d r m move
-  have z : (chain k ((List.range m).map d)).aggregate = 0 := by
-    rw [← circK_zero k (chain k _).aggregate, ← undo, ← circK_assoc, c, closed, undo]
-  rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.aggregate_map_compose (op := circK k), z, circK_zero]
-
 /-! ### Private sums and folds, read as aggregates
 
 Two shapes cover the running totals and list totals that pages define for themselves: one more link at the end (counted by
 a whole number) and one more link in front (read off a list). A page ties its own total to the aggregate in one line with
 these, and every fact about aggregates then reads on it. -/
 
-/-- **A running fold is an aggregate**: a value that starts at 0 and composes one more link at the end is the aggregate of
-    the links so far. Collapse with the running value as the places and the links as the steps. -/
-theorem running_fold_eq_aggregate {k : R} (f g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = circK k (f n) (g n))
-    (n : Nat) : f n = (chain k ((List.range n).map g)).aggregate := by
-  have c := yield_end_equal_start_composed_with_aggregate_of_steps k g f n fun i _ => (circK_comm k _ _).trans (link i).symm
-  rw [start, circK_zero] at c; exact c.symm
-
 /-- A running sum is the aggregate of its terms on dial 0. -/
 theorem running_sum_eq_aggregate (f g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = f n + g n) :
     ∀ n, f n = (chain 0 ((List.range n).map g)).aggregate :=
-  running_fold_eq_aggregate f g start fun n => (link n).trans (circK_weight_zero _ _).symm
+  running_fold_eq_aggregate (op := circK 0) (e := 0) f g start fun n => (link n).trans (circK_weight_zero _ _).symm
 
 /-- **A fold along a list is an aggregate**: a function of lists that is 0 on the empty list and composes the front
     element's link onto the rest is the aggregate of the links. -/
@@ -437,13 +463,11 @@ theorem sumL_swap {α β : Type} (F : α → β → R) (xs : List α) (ys : List
   exact (list_sum_eq_aggregate (fun xs => sumL (ys.map fun y => sumL (xs.map fun x => F x y))) (fun x => sumL (ys.map fun y => F x y))
     (sumL_map_zero ys) (fun x xs => sumL_map_add (F x) (fun y => sumL (xs.map fun x => F x y)) ys) xs).symm
 
-/-- A product with one more factor at the end is a product over 0, …, n − 1: the reading of a page's own recursion. -/
+/-- A product with one more factor at the end is a product over 0, …, n − 1: the reading of a page's own recursion.
+    The multiplying setting of `running_fold_eq_aggregate`. -/
 theorem running_product_eq_prodL (f g : Nat → R) (start : f 0 = 1) (link : ∀ n, f (n + 1) = f n * g n) :
-    ∀ n, f n = prodL ((List.range n).map g)
-  | 0 => start
-  | n + 1 => by
-    rw [link, running_product_eq_prodL f g start link n, List.range_succ, List.map_append, prodL_append]
-    exact congrArg (_ * ·) (Semiring.mul_one _).symm
+    ∀ n, f n = prodL ((List.range n).map g) := fun n => by
+  rw [← aggregate_mul_eq_prodL]; exact running_fold_eq_aggregate f g start link n
 
 /-- What every factor has, and multiplying keeps, the product has: carry, for multiplying. -/
 theorem prodL_property (P : R → Prop) (one : P 1) (mul : ∀ a b, P a → P b → P (a * b)) (l : List R) (h : ∀ x ∈ l, P x) :
@@ -501,11 +525,10 @@ only the number of steps counts. The second walks with steps that are the rises 
     Standard terms: a geometric progression; compound interest. -/
 theorem slope_after_repeated_step {k h : R} (f : Nat → R) (link : ∀ n, f (n + 1) = circK k (f n) h) (n : Nat) :
     1 + k * f n = (1 + k * f 0) * (1 + k * h) ^ n := by
-  have c := yield_end_equal_start_composed_with_aggregate_of_steps k (fun _ => h) f n
-    fun i _ => (circK_comm k _ _).trans (link i).symm
+  have c := yield_end_equal_start_composed_with_aggregate_of_steps (op := circK k) (e := 0) (fun _ => h) f n fun i _ => (link i).symm
   rw [show (List.range n).map (fun _ => h) = List.replicate n h by rw [List.map_const', List.length_range],
     aggregate_replicate_eq_wpow] at c
-  rw [← c, slope_of_circK_equal_product_of_slopes, slope_of_circK_power_equal_power_of_slope, CommSemiring.mul_comm]
+  rw [← c, slope_of_circK_equal_product_of_slopes, slope_of_circK_power_equal_power_of_slope]
 
 /-- **A running sum telescopes** when its steps, scaled by c, are the rises of g: c·f n + g 0 = g n. Plain words: add up the
     rises and only the two ends are left. Collapse on dial 0, with the factor c taken through the chain.
@@ -513,10 +536,10 @@ theorem slope_after_repeated_step {k h : R} (f : Nat → R) (link : ∀ n, f (n 
     Standard terms: telescoping sum. No subtraction is used, so it holds for whole numbers. -/
 theorem running_sum_telescopes (c : R) (f d g : Nat → R) (start : f 0 = 0) (link : ∀ n, f (n + 1) = f n + d n)
     (rise : ∀ n, c * d n + g n = g (n + 1)) (n : Nat) : c * f n + g 0 = g n := by
-  have e := yield_end_equal_start_composed_with_aggregate_of_steps 0 (fun i => c * d i) g n
-    fun i _ => (circK_weight_zero _ _).trans (rise i)
+  have e := yield_end_equal_start_composed_with_aggregate_of_steps (op := circK 0) (e := 0) (fun i => c * d i) g n
+    fun i _ => (circK_weight_zero _ _).trans ((Semiring.add_comm _ _).trans (rise i))
   rw [← aggregate_map_rescale (Semiring.zero_mul c), ← running_sum_eq_aggregate f d start link, circK_weight_zero] at e
-  exact e
+  exact (Semiring.add_comm _ _).trans e
 
 end Chain
 
@@ -532,8 +555,13 @@ example : (Chain.mk (· * ·) (1 : Int) [2, 3, 4]).aggregate
   yield_aggregate_equal_by_regrouped_composition (blocks := [[4, 2], [3]]) (by decide)
 
 -- Collapse, dial 1 (growth): 1 → 3 → 7 by steps 1 and 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.
-example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)).aggregate 1 = 7 :=
-  yield_end_equal_start_composed_with_aggregate_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
+example : circK (1 : Int) 1 (chain 1 ((List.range 2).map fun _ => 1)).aggregate = 7 :=
+  yield_end_equal_start_composed_with_aggregate_of_steps (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
+
+-- Collapse where order matters, joining lists: from [7] to [7, 0] to [7, 0, 1] by adding [0], then [1].
+example : [7] ++ (Chain.mk (· ++ ·) [] ((List.range 2).map fun i => [i])).aggregate = [7, 0, 1] :=
+  yield_end_equal_start_composed_with_aggregate_of_steps (op := fun l l' : List Nat => l ++ l') (fun i => [i])
+    (fun i => [[7], [7, 0], [7, 0, 1]].getD i []) 2 (by decide)
 
 end Examples
 

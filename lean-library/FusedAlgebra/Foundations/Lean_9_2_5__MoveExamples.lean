@@ -110,8 +110,8 @@ example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).agg
 
 -- move: yield end equal start composed with aggregate of steps | query | candidate | Moves.yield_end_equal_start_composed_with_aggregate_of_steps, Moves.yield_aggregate_equal_by_closed_loop_of_corrections, CircleOp.E.rsum_telescope, CircleOp.E.rsum_eq_of_closed_loop
 -- Example (dial 1, growth): from 1 to 3 to 7 by steps of 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.
-example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)).aggregate 1 = 7 :=
-  yield_end_equal_start_composed_with_aggregate_of_steps (1 : Int) (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
+example : circK (1 : Int) 1 (chain 1 ((List.range 2).map fun _ => 1)).aggregate = 7 :=
+  yield_end_equal_start_composed_with_aggregate_of_steps (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
 
 -- The tactics, in the measured order (page 9.2.5, Try-list).
 

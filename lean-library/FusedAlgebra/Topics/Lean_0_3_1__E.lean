@@ -302,7 +302,7 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
     (page 9.2.5.9); `ftc_add` on page 7.2.1 reads it, and the winding counts on page 9.2.5.1 use it on whole numbers. Standard terms: telescoping sum; discrete fundamental
     theorem of calculus. -/
 theorem rsum_telescope (g : Nat → α) (m : Nat) : rsum (fun k => g (k + 1) - g k) m = g m - g 0 := by
-  have c := Moves.yield_end_equal_start_composed_with_aggregate_of_steps (0 : α) (fun k => g (k + 1) - g k) g m
+  have c := Moves.yield_end_equal_start_composed_with_aggregate_of_steps (op := circK (0 : α)) (e := 0) (fun k => g (k + 1) - g k) g m
     fun i _ => by rw [circK_weight_zero]; constructive_ring
   rw [aggregate_zero_range_eq_rsum, circK_weight_zero] at c; rw [← c]; constructive_ring
 
@@ -311,7 +311,7 @@ theorem rsum_telescope (g : Nat → α) (m : Nat) : rsum (fun k => g (k + 1) - g
     (page 9.2.5.9). Used for winding numbers (pages 9.2.5.1 and 9.2.5.2). -/
 theorem rsum_eq_of_closed_loop (s t r : Nat → α) (m : Nat) (step : ∀ i, i < m → t i = s i + (r (i + 1) - r i))
     (closed : r m = r 0) : rsum t m = rsum s m := by
-  have c := Moves.yield_aggregate_equal_by_closed_loop_of_corrections (0 : α) s t (fun i => r (i + 1) - r i) r m
+  have c := Moves.yield_aggregate_equal_by_closed_loop_of_corrections (op := circK (0 : α)) (e := 0) s t (fun i => r (i + 1) - r i) r m
     (fun i hi => by rw [circK_weight_zero]; exact step i hi) (fun i _ => by rw [circK_weight_zero]; constructive_ring)
     closed (u := -r 0) (by rw [circK_weight_zero]; constructive_ring)
   rwa [aggregate_zero_range_eq_rsum, aggregate_zero_range_eq_rsum] at c
@@ -454,7 +454,7 @@ theorem le_of_start_le_of_factors_le (x y a b : Nat → α) (m : Nat) (x0 : 0 �
   have link : ∀ k, 0 ≤ g k ∧ g k ≤ h k := fun | 0 => ⟨x0, start⟩ | k + 1 => ⟨a0 k, ab k⟩
   have read : ∀ (z f : Nat → α), f 0 = z 0 → (∀ k, z (k + 1) = z k * f (k + 1)) →
       z m = 1 + (chain 1 ((List.range (m + 1)).map fun k => f k - 1)).aggregate := fun z f f0 hz => by
-    have e := Moves.running_fold_eq_aggregate (k := (1 : α)) (fun | 0 => 0 | k + 1 => z k - 1) (fun k => f k - 1) rfl
+    have e := Moves.running_fold_eq_aggregate (op := circK (1 : α)) (e := 0) (fun | 0 => 0 | k + 1 => z k - 1) (fun k => f k - 1) rfl
       (fun | 0 => by show z 0 - 1 = circK 1 0 (f 0 - 1); rw [f0]; unfold circK; constructive_ring
            | k + 1 => by show z (k + 1) - 1 = circK 1 (z k - 1) (f (k + 1) - 1); rw [hz]; unfold circK; constructive_ring) (m + 1)
     have e : z m - 1 = _ := e
