@@ -23,7 +23,7 @@ private def tiltedBell : NumberCurve (0 : Fraction) (1 / 2) := fracCurve 1 1 (1 
 #guard ((fracArea 0 1 0).lo 0, (fracArea 0 1 0).hi 0) = ((-11 / 6, 23 / 6) : Fraction × Fraction)
 -- u·e^(−u³) from 0 to 1: no height at 0, half the slope bound 33/4 + 15/4, and the same gap.
 #guard ((fracArea 1 2 0).lo 0, (fracArea 1 2 0).hi 0) = ((-73 / 12, 73 / 12) : Fraction × Fraction)
-#guard ((fracOutward (α := Fraction) 1 2).area 0).lo 0 = -73 / 12
+#guard (((fracOutward (α := Fraction) 0 1).area 0).lo 0, ((fracOutward (α := Fraction) 1 2).area 0).lo 0) = (-11 / 6, -73 / 12)
 -- Twice 24, over 1, 2 and 3.
 #guard [0, 1, 2].map (fracOutward (α := Fraction) 2 1).tail = [48, 24, 16]
 -- Γ(1/2) is twice the area out to infinity, whose first cut leaves room for 4 more on either side.
