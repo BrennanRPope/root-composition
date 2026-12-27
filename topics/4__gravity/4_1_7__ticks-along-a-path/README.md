@@ -65,7 +65,7 @@ Both results use the one statement, and the build checks that they do ([both sid
 
 | | Here: a road | On [3.3.3.4.33](../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md): a contribution |
 |---|---|---|
-| What it is | one line through space and time, with a count of its own | one thing followed through time, called a strand on the older pages; it may have a hand in several cells at once |
+| What it is | one line through space and time, with a count of its own | one thing followed through time; it may have a hand in several cells at once |
 | What is done with it | its ticks are counted | its hands are added to others', and the odds are read off the sum |
 
 **Can they be the same thing? One road can be one contribution, but a path with a hand in several cells can't be one road.** At best its hand in a cell is a sum over all the roads that lead there. That is how quantum theory reads it, and section 3 does it for two roads. What isn't shown is that each road brings the turn that its own ticks give.

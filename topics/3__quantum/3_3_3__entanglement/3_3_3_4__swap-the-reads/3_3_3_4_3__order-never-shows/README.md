@@ -76,7 +76,7 @@ part of general relativity.
 |---|---|---|
 | One log, far-apart ends in either order | passes: one table for every legal order (Lean) | passes: exactly the squares of the amplitudes, for every whole-number menu (Lean) |
 
-**A lead worth following? Yes.** Order is the first thing the two theories share. The next is on [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md): a choice shows nowhere outside its future, though a far value must move with it. A later one is *count*: what two regions can share is limited by the number of strands between them.
+**A lead worth following? Yes.** Order is the first thing the two theories share. The next is on [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md): a choice shows nowhere outside its future, though a far value must move with it. A later one is *count*: what two regions can share is limited by the number of paths (through time) that run between them.
 
 ## Set down before the proof
 

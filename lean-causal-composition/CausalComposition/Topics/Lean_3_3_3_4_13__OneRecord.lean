@@ -5,19 +5,19 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  The log is 4.4.38's, grown birth by birth; every birth reads its parents only. The record is 3.3.3.4.10's: an arrow for each way the values can stand on all strands together. A birth acts on its own strands only.
+  The log is 4.4.38's, grown birth by birth; every birth reads its parents only. The record is 3.3.3.4.10's: an arrow for each way the values can stand on all paths together. A birth acts on its own paths only.
   A. `same_record_in_every_order`: two orders in which one finished log can grow leave the same events and the same record.
-  B. `both_read`: two strands read, in either order, leave the entries of one table.
-  C. `a_tie_nobody_put_in`: from strands at rest, one meeting; then what one end can write hangs on what the other wrote, and no answers fixed beforehand fit.
+  B. `both_read`: two paths read, in either order, leave the entries of one table.
+  C. `a_tie_nobody_put_in`: from paths at rest, one meeting; then what one end can write hangs on what the other wrote, and no answers fixed beforehand fit.
 
   Known: standard for quantum circuits; the example in C is Hardy's (1993). See the page's Known vs new.
 -/
-import CausalComposition.Topics.Lean_3_3_3_4_10__SharedStrand
+import CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath
 import CausalComposition.Topics.Lean_4_4_38__OneHiddenOrder
 
 namespace OneRecord
 
-open EvenHere SquaresHere SharedStrand OneHiddenOrder
+open EvenHere SquaresHere SharedTimePath OneHiddenOrder
 
 /-! ## A. The record doesn't know the order -/
 
@@ -29,7 +29,7 @@ abbrev Before (Parent : E → E → Prop) : E → E → Prop := Relation.TransGe
 /-- **The record of a log:** the births l, the latest first, act on the arrows v one after the other. `act e w` is what birth e does when it has written w. A birth that never happened does nothing. -/
 def record (act : E → W → Act I V) (h : History E W) (l : List E) (v : Arrows I V) : Arrows I V := l.foldr (fun e u => (h e).elim u fun w => (act e w).on u) v
 
-/-- **A strand is a line of births:** of two births of the log that act on one strand, one is an ancestor of the other. -/
+/-- **A path is a line of births:** of two births of the log that act on one path, one is an ancestor of the other. -/
 def Lines (Parent : E → E → Prop) (act : E → W → Act I V) (h : History E W) : Prop :=
   ∀ e e' w w' i, h e = some w → h e' = some w' → (act e w).uses i = true → (act e' w').uses i = true → e = e' ∨ Before Parent e e' ∨ Before Parent e' e
 
@@ -51,7 +51,7 @@ theorem ancestors_come_first (R : ReadsParentsOnly Parent write) {l : List E} {h
     exact (born_iff_written grown a).1 (all behind hy) new
 
 /-- **One record in every order.**
-Plain words: a log grows birth by birth. A birth reads its parents, and acts on its own strands; it is never told what a far one wrote. Grow the log in any other order it allows. The same events happen, they write the same words, and the record of all strands together is the same.
+Plain words: a log grows birth by birth. A birth reads its parents, and acts on its own paths; it is never told what a far one wrote. Grow the log in any other order it allows. The same events happen, they write the same words, and the record of all paths together is the same.
 Shape: many hands weaving one cloth, each at its own threads. The finished cloth doesn't say who went first.
 Formal: under `ReadsParentsOnly` and `Lines`, two finished logs of one rule have equal histories and equal records, from any start v. -/
 theorem same_record_in_every_order (R : ReadsParentsOnly Parent write) (act : E → W → Act I V) {l l' : List E} {h h' : History E W} (g : Grows write l h) (g' : Grows write l' h') (done : Finished write h) (done' : Finished write h')
@@ -66,7 +66,7 @@ theorem same_record_in_every_order (R : ReadsParentsOnly Parent write) (act : E 
     | none => cases h' y <;> rfl
     | some w => cases hy : h' y with
       | none => rfl
-      | some w' => exact acts_swap (fun i u u' => (line y x w' w i hy hx u u').elim (fun k => s k.symm) fun k => k.elim yx xy) u
+      | some w' => exact Act.on_comm (fun i u u' => (line y x w' w i hy hx u u').elim (fun k => s k.symm) fun k => k.elim yx xy) u
   have swap : WriteOrder.SwapChangesNothing (Before Parent) fun m : List E => m.foldl step v := fun m x y r xy yx => by
     show (m ++ x :: y :: r).foldl step v = (m ++ y :: x :: r).foldl step v
     rw [List.foldl_append, List.foldl_append]
@@ -84,7 +84,7 @@ theorem same_record_in_every_order (R : ReadsParentsOnly Parent write) (act : E 
 
 variable [DecidableEq I] [Entries V] [DecidableEq V]
 
-/-- **A reading of strand i,** at setting g, that writes the answer p: turn the strand by g, and keep the arrows that stand at p. It touches strand i and is handed nothing else. -/
+/-- **A reading of path i,** at setting g, that writes the answer p: turn the path by g, and keep the arrows that stand at p. It touches path i and is handed nothing else. -/
 def look (i : I) (g : Tab V V) (p : V) : Act I V where
   Way := V
   uses k := decide (k = i)
@@ -106,19 +106,19 @@ theorem look_on (i : I) (g : Tab V V) (p : V) (v : Arrows I V) (x : I → V) : (
 theorem both_read {i j : I} (apart : j ≠ i) (g f : Tab V V) (p q : V) (v : Arrows I V) (x : I → V) :
     (look i g p).on ((look j f q).on v) x = (AnyNumberOfSteps.unit p (x i) * AnyNumberOfSteps.unit q (x j)) * times (times g fun r s => v (put (put x i r) j s)) (transpose f) p q ∧
     (look j f q).on ((look i g p).on v) x = (look i g p).on ((look j f q).on v) x := by
-  refine ⟨?_, congrFun (acts_swap (fun k a b => apart ((of_decide_eq_true a).symm.trans (of_decide_eq_true b))) v) x⟩
+  refine ⟨?_, congrFun (Act.on_comm (fun k a b => apart ((of_decide_eq_true a).symm.trans (of_decide_eq_true b))) v) x⟩
   rw [look_on, times_assoc]
   show _ = _ * total fun r => g p r * total fun s => v (put (put x i r) j s) * f q s
   rw [Int.mul_assoc]
   refine congrArg _ (Eq.trans (total_congr fun r => ?_) (total_times ..))
-  rw [look_on, put_there _ _ apart, total_congr fun s => Int.mul_comm (f q s) _]; constructive_ring
+  rw [look_on, put_of_ne _ _ apart, total_congr fun s => Int.mul_comm (f q s) _]; constructive_ring
 
 /-! ## C. A tie nobody put in -/
 
 /-- Something can still be written: some arrow is live. A record of nothing but zeros belongs to no log. -/
 def Live (v : Arrows I V) : Prop := ∃ x, v x ≠ 0
 
-/-- Two strands at rest: one live arrow, each strand at its own zero. No tie. -/
+/-- Two paths at rest: one live arrow, each path at its own zero. No tie. -/
 def atRest : Arrows Bool Bool := fun x => AnyNumberOfSteps.unit false (x false) * AnyNumberOfSteps.unit false (x true)
 
 /-- The two settings an end may choose: read as it stands, or turned by an eighth of a circle. -/
@@ -133,7 +133,7 @@ def three : Tab Bool Bool := fun a b => if a && b then 0 else 1
 def after (m : Meeting Bool Bool) (s t p q : Bool) : Arrows Bool Bool := (look true (setting t) q).on ((look false (setting s) p).on (m.on atRest))
 
 /-- **A tie nobody put in.**
-Plain words: two strands at rest meet once and part. Each end is read on its own, and is handed nothing from the other. Still, once one end has written yes the other can't; had it written no, the other could. And no list of answers fixed beforehand, one for each end and setting, fits what the record allows and what it forbids.
+Plain words: two paths at rest meet once and part. Each end is read on its own, and is handed nothing from the other. Still, once one end has written yes the other can't; had it written no, the other could. And no list of answers fixed beforehand, one for each end and setting, fits what the record allows and what it forbids.
 Shape: one cloth cut by two people. Where the first cut goes decides what is left for the second.
 Formal: for some meeting (a turn), whichever end is read first: (1) at the plain settings, yes after yes is dead, yes after no is live; (2) if answers a s and b t are live together at all four pairs of settings, then a and b are not both yes at the turned settings, though that is live. -/
 theorem a_tie_nobody_put_in : ∃ m : Meeting Bool Bool,

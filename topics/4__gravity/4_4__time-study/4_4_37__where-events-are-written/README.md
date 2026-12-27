@@ -2,7 +2,7 @@
 
 **Tree [4.4.37-W](../../../../docs/TREE.md)** · working · 4 Gravity, spacetime, time › 4.4 The time study · follows [4.4.36](../4_4_36__content-in-the-tick/README.md) (one slot in the tick)
 
-> **Names:** An "account" is two whole numbers an event keeps: its "room", and its "gain", what the room grows by each row. A "place" is bookkeeping for reading the result; no rule about growth looks at it. "Strand", "start",
+> **Names:** An "account" is two whole numbers an event keeps: its "room", and its "gain", what the room grows by each row. A "place" is bookkeeping for reading the result; no rule about growth looks at it. "Path", "start",
 > "patch", "bend", "pull" and "turn" are as on [4.4.35](../4_4_35__content-sets-growth/README.md). See [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 
 ![Rows of dots shaded by how full they are. Blue lines zigzag upward from dot to dot; three times a deep blue dot is followed by a pair of pale ones ringed in orange](figures/we1_accounts.png)
@@ -16,7 +16,7 @@
 
 **Every event keeps an account, and splits when it has room for two.**
 
-1. Two strands meet: there is an event. That needs no rule.
+1. Two paths meet: there is an event. That needs no rule.
 2. The event takes over an account from one of its two parents, from the left and from the right by turns, and adds the gain to the room.
 3. When there is room for two events, it becomes two neighbours and shares the account between them.
 
@@ -31,20 +31,20 @@ Nothing else is needed for space to grow evenly and stay flat. Let content turns
 
 | Step | Relativity: every observer reads the same | Quantum: waves, and a pair read in either order |
 |---|---|---|
-| Accounts that split | **In part.** The bend is read from order and counts, the same for all. But the account stays at a place, so each place has its own rest frame ([axiom 2c](../../../../docs/AXIOMS.md) allows that), and the rows are shared | **Open.** Two strands in and out as before, so it is still a circuit that undoes; the accounts are definite numbers, never averages |
+| Accounts that split | **In part.** The bend is read from order and counts, the same for all. But the account stays at a place, so each place has its own rest frame ([axiom 2c](../../../../docs/AXIOMS.md) allows that), and the rows are shared | **Open.** Two paths in and out as before, so it is still a circuit that undoes; the accounts are definite numbers, never averages |
 
 **Is it a lead worth following? Yes.** The growth of space no longer needs anyone to look at the whole.
 
 ## The journey
 
-### 1. Passing leftovers along the strands: a miss
+### 1. Passing leftovers along the paths: a miss
 
-The first idea was to let each strand carry its leftover, and each event add up what arrives and pass on half to each side. Within a few hundred rows neighbours had averaged each other out. Then everybody was full at the same moment, and space grew in jumps.
+The first idea was to let each path carry its leftover, and each event add up what arrives and pass on half to each side. Within a few hundred rows neighbours had averaged each other out. Then everybody was full at the same moment, and space grew in jumps.
 *Shape:* people who keep splitting the bill evenly all run out of money on the same day. Differences are what keep the growth smooth, so an account must not be mixed.
 
 ### 2. Keep the account whole
 
-So hand the whole account to one later neighbour. To which? If always along the right-hand strand, the account leaves at light speed, and takes with it the memory of what content did here: a clump's pull is smeared (W8, 0.77 of what it should be). By turns, right then left, it
+So hand the whole account to one later neighbour. To which? If always along the right-hand path, the account leaves at light speed, and takes with it the memory of what content did here: a clump's pull is smeared (W8, 0.77 of what it should be). By turns, right then left, it
 zigzags and stays. **That is just how content at rest moves.** A place that lasts is an account at rest.
 
 ### 3. Splitting shares everything
@@ -65,7 +65,7 @@ Change the accounts far to the right, and nothing changes left of the light ray 
 ## What it could become
 
 1. **One account, not two rules.** The room is a count, and [4.4.36](../4_4_36__content-in-the-tick/README.md)'s size is its number of doublings. Show that an account at rest obeys the size tick, and the two pages are one.
-2. **Ties without a grain.** On [4.4.34](../4_4_34__joined-wedges/README.md) cuts ran down the wedge edges, where strands started in step. Here no place is special. Do ties follow the gap all the way now? That is the next run.
+2. **Ties without a grain.** On [4.4.34](../4_4_34__joined-wedges/README.md) cuts ran down the wedge edges, where paths started in step. Here no place is special. Do ties follow the gap all the way now? That is the next run.
 3. **Let the gain be the place's own motion.** Neighbouring places move apart by as much as the gain between them, so the gain is not a new thing but how places move, which axiom 2c already gives each of them.
 4. **A turn that pays.** Here a turn lowers the gain of all accounts at its place in step with their room, which is the one thing still shared out over a place. A mark that pays only from the account it sits on would empty it; what it needs is a way to draw on its neighbours.
 

@@ -1,4 +1,4 @@
-"""3.3.3.4.19 figure: the tick of a line as turn, step, turn back; and where a strand is found as the ticks go by."""
+"""3.3.3.4.19 figure: the tick of a line as turn, step, turn back; and where the thing that follows the path is found as the ticks go by."""
 import os, sys, pathlib, math
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -34,6 +34,6 @@ for i, (k, m, w) in enumerate(((3, 1, "1/10"), (1, 1, "1/2"), (1, 2, "4/5"))):
     p.set_title(f"strength {w}", loc="left", fontsize=15); p.set_xlim(-T, T); p.set_ylim(0, T); p.set_xticks([-40, 0, 40]); p.set_yticks([20, 40, 60] if i == 0 else [])
     if i == 0: p.set_ylabel("ticks", color=GREY)
     if i == 1: p.set_xlabel("cells from the start", color=GREY)
-fig.text(.1, .085, "Where a strand is found, if nobody looks before.\nDashed: one cell a tick, the fastest anything goes.\nOrange: the root of the strength.", va="top", linespacing=1.35)
+fig.text(.1, .085, "Where the thing that follows the path is found, if nobody looks before.\nDashed: one cell a tick, the fastest anything goes.\nOrange: the root of the strength.", va="top", linespacing=1.35)
 assert not (bad := overlapping_words(fig)), bad
 save_small(fig, os.path.join(here, "figures/hl1_turn_step_turn_back.png"), dpi=110)

@@ -1,4 +1,4 @@
-"""Checks for page 4.4.35: content sets how many strands start. Needs only numpy; about 15 seconds."""
+"""Checks for page 4.4.35: content sets how many paths start. Needs only numpy; about 15 seconds."""
 import json
 import random
 import numpy as np
@@ -27,7 +27,7 @@ def slope(pairs, pull):
 
 saved = {}
 
-# ---- the history itself, small enough to follow every strand
+# ---- the history itself, small enough to follow every path
 h = Growth(6, 5, [1.0] * 6, [0, 0, 1, 1, 0, 0], 0.02, 24)
 out = {}                                                     # event (row, index) -> its two later neighbours
 into = {}
@@ -65,8 +65,8 @@ for t, i in reversed(events):
     x, y = (wire[target.get((t, i, s), (t, i, s, "leaves"))] for s in "RL")
     wire[t, i, "R"], wire[t, i, "L"] = (22 * x - 7 * y) % p_, (y - 3 * x) % p_
 undone = all(wire[k] == v for k, v in start.items())
-check("C1 two strands in and two out at every event, at most one of them new on each side, and the values undo exactly", ok and undone,
-      f"{len(events)} events, {fresh} new strands after the first row, every starting value back")
+check("C1 two paths in and two out at every event, at most one of them new on each side, and the values undo exactly", ok and undone,
+      f"{len(events)} events, {fresh} new paths after the first row, every starting value back")
 
 e, g = (3, 14), (21, int(np.searchsorted(h.rows[21], h.rows[3][14])))
 after = {e}
@@ -147,7 +147,7 @@ check("C9 turns are what a moving clock counts: (p + q)² − (p − q)² = 4pq,
 
 # ---- where it stops
 hs = Growth(PLACES, PER, [0.05] * PLACES, [1] * PLACES, 1e-4, 700)
-check("C10 (a bound) the pull can only use up starts: at a place that starts with s a row it runs out after s ÷ (pull × content) rows, and then strands would have to end",
+check("C10 (a bound) the pull can only use up starts: at a place that starts with s a row it runs out after s ÷ (pull × content) rows, and then paths would have to end",
       hs.runs_out is not None and abs(hs.runs_out - 502) <= 2, f"runs out at row {hs.runs_out}, expected just after {0.05 / 1e-4:.0f}")
 
 R = 700

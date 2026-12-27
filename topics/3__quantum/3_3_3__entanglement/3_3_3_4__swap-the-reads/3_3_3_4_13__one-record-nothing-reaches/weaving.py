@@ -1,5 +1,5 @@
-"""A log grown birth by birth on strands, with one record for all strands together. Exact, whole numbers.
-A birth waits for the births before it on its own strands (its parents), reads their words, and acts on its own strands. It is handed nothing else."""
+"""A log grown birth by birth on paths, with one record for all paths together. Exact, whole numbers.
+A birth waits for the births before it on its own paths (its parents), reads their words, and acts on its own paths. It is handed nothing else."""
 import random
 from itertools import product
 def turn(a, b): return ((a, -b), (b, a))
@@ -7,24 +7,24 @@ def meeting(t):  # the rule of 3.3.3.4.10: its first column is the table t
     (a, b), (c, d) = t
     return ((a, -b, -c, -d), (b, a, -d, c), (c, d, a, -b), (d, -c, b, a))
 PLAIN, SLANT = ((1, 0), (0, 1)), ((1, 1), (1, -1))
-def act(v, strands, m):
-    """The matrix m on the given strands of the record v, a dict from values to arrows."""
+def act(v, paths, m):
+    """The matrix m on the given paths of the record v, a dict from values to arrows."""
     out = {}
     for x, n in v.items():
-        old = sum(x[s] << i for i, s in enumerate(reversed(strands)))
+        old = sum(x[s] << i for i, s in enumerate(reversed(paths)))
         for new in range(len(m)):
             if m[new][old]:
                 y = list(x)
-                for i, s in enumerate(reversed(strands)): y[s] = new >> i & 1
+                for i, s in enumerate(reversed(paths)): y[s] = new >> i & 1
                 y = tuple(y); out[y] = out.get(y, 0) + m[new][old] * n
     return {x: n for x, n in out.items() if n}
 def look(g, p): return tuple(tuple(g[r][c] if r == p else 0 for c in (0, 1)) for r in (0, 1))
 class Rule:
-    """Named births, each on one or two strands. What a birth does, and whether it happens, hangs on its parents' words and its own mark on the tape of answers."""
-    def __init__(self, rng, strands, births):
-        self.n = strands; self.seed = rng.random(); self.on = {}; self.parents = {}; last = {}
+    """Named births, each on one or two paths. What a birth does, and whether it happens, hangs on its parents' words and its own mark on the tape of answers."""
+    def __init__(self, rng, paths, births):
+        self.n = paths; self.seed = rng.random(); self.on = {}; self.parents = {}; last = {}
         for e in range(births):
-            s = tuple(rng.sample(range(strands), rng.choice((1, 1, 2)))); self.on[e] = s
+            s = tuple(rng.sample(range(paths), rng.choice((1, 1, 2)))); self.on[e] = s
             self.parents[e] = tuple(sorted({last[k] for k in s if k in last}))
             for k in s: last[k] = e
     def word(self, e, h, tape):

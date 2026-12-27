@@ -41,7 +41,7 @@ rng = np.random.default_rng(3); records = [[[tuple(int(x) for x in rng.integers(
 check("S3 the hand's own square shows the order, a count doesn't", first != second and all(by_count(far_counts(r)) == far_counts(by_count(r)) for r in records), f"two pages with hand 1, a quarter turn for each one that stands there: turned after the far step the sum is {first[0]}, before it {second[0]}. With counts nought to five written on the page, 200 records come out the same both ways")
 
 
-# One strand on a ring: each two neighbours exchange, then each cell's hand turns by its own amount
+# One path on a ring: each two neighbours exchange, then each cell's hand turns by its own amount
 def weights(pull, rate):
     """The exchange whose sine, times the turn that a full cell gives, is the clock net's pull: 2 · go · stay · rate = pull."""
     go = np.sin(.5 * np.arcsin(pull / rate)); return np.sqrt(1 - go ** 2), go
@@ -72,42 +72,42 @@ apart = [float(np.abs(level(ring_run(s, .1, 100, 60, -1)[0])).max()) for s in st
 check("S5 turned the other way the clocks push each other off", min(apart) > np.pi and max(together) < 1.2, f"the same runs over 60 ticks: no hand gets further than {max(together):.2f} from the middle one way round, and in every run some hand gets further than half a turn the other way")
 
 
-# Many strands in two cells. A page says how many stand in the second cell; every strand takes the same exchange, and each two strands in a cell add one fixed turn
-def many_run(strands, pull, rate, ticks, angle):
-    stay, go = weights(pull, rate); n = np.arange(strands + 1); each = 2 * rate / strands
-    share = np.exp(.5 * np.array([lgamma(strands + 1) - lgamma(k + 1) - lgamma(strands - k + 1) - strands * np.log(2) for k in n]))
-    hop = np.sqrt((n[:-1] + 1) * (strands - n[:-1])); values, vectors = np.linalg.eigh(np.diag(hop, 1) + np.diag(hop, -1)); step = (vectors * np.exp(1j * np.arcsin(go) * values)) @ vectors.T
-    turn = np.exp(-1j * each * (n * (n - 1) + (strands - n) * (strands - n - 1)) / 2); record = share * np.exp(1j * angle * n); run = []
+# Many paths in two cells. A page says how many run through the second cell; every path takes the same exchange, and each two paths in a cell add one fixed turn
+def many_run(paths, pull, rate, ticks, angle):
+    stay, go = weights(pull, rate); n = np.arange(paths + 1); each = 2 * rate / paths
+    share = np.exp(.5 * np.array([lgamma(paths + 1) - lgamma(k + 1) - lgamma(paths - k + 1) - paths * np.log(2) for k in n]))
+    hop = np.sqrt((n[:-1] + 1) * (paths - n[:-1])); values, vectors = np.linalg.eigh(np.diag(hop, 1) + np.diag(hop, -1)); step = (vectors * np.exp(1j * np.arcsin(go) * values)) @ vectors.T
+    turn = np.exp(-1j * each * (n * (n - 1) + (paths - n) * (paths - n - 1)) / 2); record = share * np.exp(1j * angle * n); run = []
     for tick in range(ticks + 1):
-        hand = (record[:-1].conj() * record[1:] * hop).sum() / (strands / 2); run.append((np.angle(hand), abs(hand), (np.abs(record) ** 2 * n).sum(), hand.imag, (np.abs(record) ** 2).sum())); record = turn * (step @ record)
+        hand = (record[:-1].conj() * record[1:] * hop).sum() / (paths / 2); run.append((np.angle(hand), abs(hand), (np.abs(record) ** 2 * n).sum(), hand.imag, (np.abs(record) ** 2).sum())); record = turn * (step @ record)
     return np.array(run), (stay, go)
 def pendulum(pull, ticks, angle):
     turn, run = 0, [angle]
     for _ in range(ticks): turn -= 2 * pull * np.sin(run[-1]); run.append(run[-1] + turn)
     return np.array(run)
 
-# S6: for many strands the average count moves by the same rule, exactly, however the record is spread. The count is the second cell's and the hand is the gap from the first to the second, so the sine has the other sign than in S2
+# S6: for many paths the average count moves by the same rule, exactly, however the record is spread. The count is the second cell's and the hand is the gap from the first to the second, so the sine has the other sign than in S2
 run, (stay, go) = many_run(40, .02, 1, 60, 1.); count = run[:, 2]; by_rule = 2 * stay * go * run[:-1, 3] * 20 + go ** 2 * (40 - 2 * count[:-1])
-check("S6 the average count moves by the sine too", np.allclose(np.diff(count), by_rule, atol=1e-9) and np.ptp(count) > .5 and np.allclose(run[:, 4], 1) and run[-1, 1] < .6, f"40 strands in two cells, 60 ticks: the average count changes by the strength times the sideways part of the average hand, and the spread, at every tick, though that hand has shrunk to {run[-1, 1]:.2f}")
+check("S6 the average count moves by the sine too", np.allclose(np.diff(count), by_rule, atol=1e-9) and np.ptp(count) > .5 and np.allclose(run[:, 4], 1) and run[-1, 1] < .6, f"40 paths in two cells, 60 ticks: the average count changes by the strength times the sideways part of the average hand, and the spread, at every tick, though that hand has shrunk to {run[-1, 1]:.2f}")
 
-# S7: the average hand follows the clock net only while it holds, and longer with more strands
+# S7: the average hand follows the clock net only while it holds, and longer with more paths
 sizes = [20, 80, 320, 800]; follow = {}
-for strands in sizes:
-    run, _ = many_run(strands, .02, 1, 60, 1.); off = np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))); follow[strands] = (float(off[:21].max()), float(off.max()), float(run[-1, 1]))
+for paths in sizes:
+    run, _ = many_run(paths, .02, 1, 60, 1.); off = np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))); follow[paths] = (float(off[:21].max()), float(off.max()), float(run[-1, 1]))
 column = lambda i: [follow[s][i] for s in sizes]
-check("S7 with more strands the average hand follows longer", column(0) == sorted(column(0), reverse=True) and column(1) == sorted(column(1), reverse=True) and column(2) == sorted(column(2)) and column(1)[-1] < .2 and column(1)[0] > 1,
-      "two cells, 60 ticks, with 20, 80, 320 and 800 strands: the average hand is off the clock net by at most " + ", ".join(f"{x:.2f}" for x in column(1)) + " of a radian, and its length ends at " + ", ".join(f"{x:.2f}" for x in column(2)))
+check("S7 with more paths the average hand follows longer", column(0) == sorted(column(0), reverse=True) and column(1) == sorted(column(1), reverse=True) and column(2) == sorted(column(2)) and column(1)[-1] < .2 and column(1)[0] > 1,
+      "two cells, 60 ticks, with 20, 80, 320 and 800 paths: the average hand is off the clock net by at most " + ", ".join(f"{x:.2f}" for x in column(1)) + " of a radian, and its length ends at " + ", ".join(f"{x:.2f}" for x in column(2)))
 
 # S8: a page with one sharp count has a rate and no direction
 sharp = np.zeros(41); sharp[20] = 1; hop = np.sqrt((np.arange(40) + 1) * (40 - np.arange(40)))
-check("S8 a sharp count has no direction", abs((sharp[:-1] * sharp[1:] * hop).sum()) == 0 and abs(many_run(40, .02, 1, 0, 1.)[0][0, 1] - 1) < 1e-9, "with exactly 20 of 40 strands in each cell the average hand between the cells is nought; it takes many counts side by side to point one way")
+check("S8 a sharp count has no direction", abs((sharp[:-1] * sharp[1:] * hop).sum()) == 0 and abs(many_run(40, .02, 1, 0, 1.)[0][0, 1] - 1) < 1e-9, "with exactly 20 of 40 paths in each cell the average hand between the cells is nought; it takes many counts side by side to point one way")
 
-# S9: at a fixed number of strands, a full cell that turns faster makes the average hand lose the clock net sooner
-def off_by(strands, rate): run, _ = many_run(strands, .02, rate, 60, 1.); return float(np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))).max()), float(run[-1, 1]), float(run[2, 1])
+# S9: at a fixed number of paths, a full cell that turns faster makes the average hand lose the clock net sooner
+def off_by(paths, rate): run, _ = many_run(paths, .02, rate, 60, 1.); return float(np.abs(np.angle(np.exp(1j * (run[:, 0] - pendulum(.02, 60, 1.))))).max()), float(run[-1, 1]), float(run[2, 1])
 faster = {rate: off_by(800, rate) for rate in (1, 3, 10)}; fewer = off_by(200, 10)
-check("S9 a faster full cell needs more strands", faster[1][0] < faster[3][0] < faster[10][0] and faster[1][1] > faster[3][1] > faster[10][1] and fewer[2] < .1 < faster[10][2], "800 strands, 60 ticks: when a full cell turns by 1, 3 or 10 radians a tick the average hand is off the clock net by " + ", ".join(f"{x[0]:.2f}" for x in faster.values()) + " of a radian, and its length ends at " + ", ".join(f"{x[1]:.2f}" for x in faster.values()) + f". At ten, the hand of 200 strands is down to {fewer[2]:.2f} of its length after two ticks, and that of 800 to {faster[10][2]:.2f}")
+check("S9 a faster full cell needs more paths", faster[1][0] < faster[3][0] < faster[10][0] and faster[1][1] > faster[3][1] > faster[10][1] and fewer[2] < .1 < faster[10][2], "800 paths, 60 ticks: when a full cell turns by 1, 3 or 10 radians a tick the average hand is off the clock net by " + ", ".join(f"{x[0]:.2f}" for x in faster.values()) + " of a radian, and its length ends at " + ", ".join(f"{x[1]:.2f}" for x in faster.values()) + f". At ten, the hand of 200 paths is down to {fewer[2]:.2f} of its length after two ticks, and that of 800 to {faster[10][2]:.2f}")
 
-data = {"passes": sum(results.values()), "checks": results, "S4 misses": {str(r): [round(x, 4) for x in v] for r, v in misses.items()}, "S7 many strands": {str(s): [round(x, 3) for x in v] for s, v in follow.items()}}
+data = {"passes": sum(results.values()), "checks": results, "S4 misses": {str(r): [round(x, 4) for x in v] for r, v in misses.items()}, "S7 many paths": {str(s): [round(x, 3) for x in v] for s, v in follow.items()}}
 if __name__ == "__main__":
     json.dump(data, open(os.path.join(here, "results.json"), "w"), indent=1)
     print(f"{sum(results.values())} of {len(results)} pass"); raise SystemExit(0 if all(results.values()) else 1)

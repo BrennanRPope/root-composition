@@ -42,7 +42,7 @@ steps = [tread(b, j, 0) for j in range(N)]
 for s in steps: clock(b, *s[2:], 0)
 top = [tread(b, j, .95) for j in (0, 1)]; riser(b, steps[-1][1], top[0][0], ORANGE, 6)
 turn = np.linspace(-np.pi / 2 + 2 * np.pi * 2 / N, -np.pi / 2 + 2 * np.pi * 2.9 / N, 20); b.plot(*at(turn, .95), color=BLUE, lw=3, ls=(0, (1, 1.6)), zorder=1)
-b.text(2.85, .45, "Only the strand's own step\nstays. Go once round, and\nyou are one floor up. No\nvalue for each clock does\nthat. But the step can\nstill be read.", va="center", linespacing=1.4)
+b.text(2.85, .45, "Only the path's own step\nstays. Go once round, and\nyou are one floor up. No\nvalue for each clock does\nthat. But the step can\nstill be read.", va="center", linespacing=1.4)
 for ax, low, high in ((a, -1.15, 1.45), (b, -.85, 1.75)): ax.set_xlim(-2.6, 5.9); ax.set_ylim(low, high); ax.set_aspect("equal"); ax.axis("off")
 assert not (bad := overlapping_words(fig)), bad
 save_small(fig, os.path.join(here, "figures", "gc1_stairs_and_a_look.png"), dpi=105); plt.close(fig)

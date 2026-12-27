@@ -29,14 +29,14 @@ the idea was already in print, so that nobody reads a match with the literature 
 ### The sine of the gap is why a clock turns
 
 - *The conjecture (not a result):* the pull that goes by the sine is what makes a clock turn at all.
-- *Context:* the clock net's one pull is the sine, and an across part, as a strand has, looked like the place where the lost length and the turn could stand.
-- *Tried:* [3.3.3.4.29](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_29__clocks-with-an-across-part/README.md), hands with an across part, ticked as a strand.
-- *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a strand
-  with no mass stands still (Lean). *Tried next:* an amount in the cell that the sine moves between neighbours and that sets how fast the clock turns, on
-  [3.3.3.4.30](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_30__what-sets-a-clocks-rate/README.md). It is how many strands stand there, and then the clock net comes out of their average in trials. The count and the turn for each two strands are put in by hand. That turn isn't given by
-  the axioms looked at (by hand). One candidate sentence would give it, own motion read on a clock made of strands: the same demand in other words, not adopted
-  ([3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-strands/README.md)). For a clock made of kept strands that shows its hand and not its count, the sentence follows from there being a pull at all;
-  the strands we have meet that nearly ([3.3.3.4.32](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_32__strands-are-motion/README.md)).
+- *Context:* the clock net's one pull is the sine, and an across part, as a path through time has, looked like the place where the lost length and the turn could stand.
+- *Tried:* [3.3.3.4.29](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_29__clocks-with-an-across-part/README.md), hands with an across part, ticked as a path.
+- *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a thing
+  with no mass that follows a path stands still (Lean). *Tried next:* an amount in the cell that the sine moves between neighbours and that sets how fast the clock turns, on
+  [3.3.3.4.30](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_30__what-sets-a-clocks-rate/README.md). It is how many paths (through time) run through it, and then the clock net comes out of their average in trials. The count and the turn for each two paths are put in by hand. That turn isn't given by
+  the axioms looked at (by hand). One candidate sentence would give it, own motion read on a clock made of paths: the same demand in other words, not adopted
+  ([3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-paths/README.md)). For a clock made of kept paths that shows its hand and not its count, the sentence follows from there being a pull at all;
+  the paths we have meet that nearly ([3.3.3.4.32](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_32__each-path-adds-its-motion/README.md)).
   For one gap the miss now has a proved limit, close for a clock that starts upright and very loose for one that swings ([3.3.3.4.33](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md)).
 - *Known:* the pair of superconductors with a thin gap has a count that moves by the sine and a voltage that sets the rate (Josephson 1962); a wave's rate at rest is its mass.
 
@@ -48,28 +48,28 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Tried:* [3.3.3.4.28](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_28__sine-from-whole-steps/README.md). *Miss:* many dials that all pull by one whole number give whole marks again. *Miss:* averaged marks give a straight line.
 - *How it came out:* partly. From histories that agree on a clock before and now and let it go on by turning, let one neighbour pull it by the whole gap in a share of them and not at
   all in the rest. The sum of the hands stands sideways by that share of the sine, for one tick, as a height and not as a turn. Its square falls short by twice both shares times the link's
-  cost, and in a trial it fades. A strand's tick with nothing across at first makes the same mix and keeps the loss in its across part (Lean).
+  cost, and in a trial it fades. A path's tick with nothing across at first makes the same mix and keeps the loss in its across part (Lean).
 - *Known:* averages of random turns fade (dephasing).
 
 ### A clock's value now and before is the arrow
 
-- *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. A strand's arrow is what neighbouring clocks show now
+- *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. The arrow of a path through time is what neighbouring clocks show now
   and before, so the clocks of core result 2.11 and quantum theory's arrows need no separate rules.
-- *Context:* the tick that syncs clocks turns a strand's arrows ([3.3.3.4.17](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md)),
+- *Context:* the tick that syncs clocks turns a path's arrows ([3.3.3.4.17](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_17__the-tick-mixes-arrows/README.md)),
   and one result has clocks and arrows as two cases ([3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md)).
 - *Tried:* [3.3.3.4.25](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_25__gaps-carry-arrows/README.md). On a line it holds tick after tick. *Miss:* the first look breaks
   it, and no recipe from the values that adds and keeps step mends it, where two steps don't lead back.
 - *How it came out:* partly. How each clock moves, and its gap to the next taken as a reading of its own, do carry the arrow through every look. That
-  puts in two readings, neither adopted: gaps needn't come from values, and a strand's clocks are its own and not the world's.
+  puts in two readings, neither adopted: gaps needn't come from values, and a path's clocks are its own and not the world's.
 - *Known:* a wave on a net as a quantum state needs parts for the links, not only for the points (Costa, Jordan and Ostrander 2017).
 
-### A clock of the world is the average of the strands' clocks
+### A clock of the world is the average of the clocks of many paths through time
 
-- *The conjecture (not a result):* what a clock of the world shows is the average of the strands' own clocks, and later: their total.
-- *Context:* the entry above leaves a strand with clocks of its own, so something has to join them to the world's.
-- *Tried:* [3.3.3.4.26](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_26__total-of-clocks/README.md). *Miss:* the odds of a strand can't be such a clock from three clocks up, since odds go by
-  squares. *Miss:* the gaps between strands can't be the arrows, since the total never feels them.
-- *How it came out:* open. The total of strands that the cells pull alike does tick as a clock, whatever they do to each other (Lean). That a world clock
+- *The conjecture (not a result):* what a clock of the world shows is the average of the paths' own clocks, and later: their total.
+- *Context:* the entry above leaves a path with clocks of its own, so something has to join them to the world's.
+- *Tried:* [3.3.3.4.26](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_26__total-of-clocks/README.md). *Miss:* the odds of a path can't be such a clock from three clocks up, since odds go by
+  squares. *Miss:* the gaps between paths can't be the arrows, since the total never feels them.
+- *How it came out:* open. The total of paths that the cells pull alike does tick as a clock, whatever they do to each other (Lean). That a world clock
   *is* such a total is a possible reading, not adopted, with nothing resting on it.
 - *Known:* equal and opposite pulls leave the total motion alone (since Newton).
 
