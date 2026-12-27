@@ -10,6 +10,9 @@ open Moves Moves.Limits Moves.Limits.Bracket Moves.Limits.CosHalfPi
 example : ¬ HasAngle (ofRat (0 : Fraction)) 0 0 := fun h => absurd (h.1.1 0) (by decide)
 example : ¬ HasAngle (ofRat (0 : Fraction)) 1 1 := fun h => absurd (h.2.2 0) (by decide)
 
+-- (5 + i)² is 24 + 10i, which points along (12/13, 5/13), and twice the angle of slope 1/5 does too.
+example : HasAngle (angleFifth (α := Fraction)) (12 / 13) (5 / 13) := angleFifth_angle
+
 -- Twice 1/5, and then twice 1/3 of 1/125 off, with twice 1/5 of 1/3125 on top.
 #guard [0, 1].map (fun n => ((angleFifth (α := Fraction)).lo n, (angleFifth (α := Fraction)).hi n)) =
   [(0, 2 / 5), (2 / 5 - 2 / 375, 2 / 5 - 2 / 375 + 2 / 15625)]
