@@ -1,0 +1,70 @@
+/-
+  Tests of Lean_9_2_5_4_28__GammaTForm: Γ's heights in u and in t = u^q. The second number given is one less than q. How tests work
+  here: docs/TESTS.md.
+-/
+import FusedAlgebraTest.SmallBrackets
+import FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm
+
+open Moves Moves.Limits Moves.Limits.NumberCurves Moves.Limits.BoxAreas Moves.Limits.GammaTForm SmallBrackets
+
+/-! ## In u -/
+
+/-- u²·e^(−u²) between 1/2 and 1, as u³ times e^(−u²)/u. -/
+private def squareInParts : RisingFalling (1 / 2 : Fraction) 1 := uSide 2 1 (by decide) (by decide)
+
+-- 1/8, and twice e^(−1/4), whose first six and seven terms add up to 95699/122880 and 2296777/2949120.
+#guard (firstThree (squareInParts.rising (1 / 2) (by decide))).take 1 = [(1 / 8, 1 / 8)]
+#guard (firstThree (squareInParts.falling (1 / 2) (by decide))).take 1 = [(95699 / 61440, 2296777 / 1474560)]
+
+/-- u·e^(−u²) between 1/2 and 1. -/
+private def tiltedBellFromHalf : NumberCurve (1 / 2 : Fraction) 1 := uCurve 1 1 (by decide) (by decide)
+
+-- At 1/2: 1/2 times 1 − 1/4 + 1/32 − 1/384. At 1: 1 − 1 + 1/2 − 1/6. The gap is twice 1/24.
+#guard (tiltedBellFromHalf.approx 0 (1 / 2), tiltedBellFromHalf.approx 0 1, tiltedBellFromHalf.gap 0) = (299 / 768, 1 / 3, 1 / 12)
+-- Twice 11/4 for the bell, and 15/4 for the factor u.
+#guard tiltedBellFromHalf.slope = 37 / 4
+
+/-! ## Cut points -/
+
+-- Cut at 0, 1, 4, 9 and so on, with heights 10, 11, 12: the pieces from 1 to 4 and from 4 to 9.
+#guard mapPieces (fun i => ((i * i : Nat) : Fraction)) (fun i => ((10 + i : Nat) : Fraction)) 1 2 = [(4, 1, 4, 11), (9, 4, 9, 12)]
+#guard mapPieces (fun i => ((i * i : Nat) : Fraction)) (fun i => ((10 + i : Nat) : Fraction)) 1 0 = []
+
+/-! ## A height read at u² -/
+
+/-- The height t·(5 − t) from 1² to 2². -/
+private def bumpToFour : RisingFalling ((1 : Fraction) ^ 2) (2 ^ 2) where
+  le := by decide
+  rising t _ := Bracket.ofRat t
+  falling t _ := Bracket.ofRat (5 - t)
+  rising_nonneg t inside := fun _ => (by have := inside.1; constructive_linarith : 0 ≤ t)
+  falling_nonneg t inside := fun _ => (by have := inside.2; constructive_linarith : 0 ≤ 5 - t)
+  rises x y _ _ inOrder := fun _ => inOrder
+  falls x y _ _ inOrder := fun _ => (by constructive_linarith : 5 - y ≤ 5 - x)
+
+/-- u times the height at u², from 1 to 2. -/
+private def pulledBack : RisingFalling (1 : Fraction) 2 := powerPullback 1 (by decide) (by decide) bumpToFour
+
+-- 3/2 times 9/4, and 5 − 9/4. At 2: 2 times 4, and 1.
+#guard (firstThree (pulledBack.rising (3 / 2) (by decide))).take 1 = [(27 / 8, 27 / 8)]
+#guard (firstThree (pulledBack.falling (3 / 2) (by decide))).take 1 = [(11 / 4, 11 / 4)]
+#guard (firstThree (pulledBack.rising 2 (by decide))).take 1 = [(8, 8)]
+#guard (firstThree (pulledBack.falling 2 (by decide))).take 1 = [(1, 1)]
+
+/-! ## In t -/
+
+/-- t·e^(−t) from 1² to 2², as t^(3/2) times e^(−t)/t^(1/2). -/
+private def lineTimesExp : RisingFalling ((1 : Fraction) ^ 2) (2 ^ 2) := tSide 3 1 (by decide) (by decide)
+
+-- At 4: the root is first between 0 and 5, then 5/2, then from 5/4, and each end is cubed.
+#guard firstThree (lineTimesExp.rising 4 (by decide)) = [(0, 125), (0, 125 / 8), (125 / 64, 125 / 8)]
+-- Half of e^(−4), which is between 91/10000 and 92/10000.
+#guard (lineTimesExp.falling 4 (by decide)).lo 12 < 92 / 10000 ∧ 91 / 10000 < (lineTimesExp.falling 4 (by decide)).hi 12
+#guard (lineTimesExp.falling 4 (by decide)).hi 12 - (lineTimesExp.falling 4 (by decide)).lo 12 < 1 / 1000
+
+/-- The area under t·e^(−t) from 1² to 2², which is 2·e^(−1) − 5·e^(−4). -/
+private def areaToFour : Bracket Fraction := tArea 3 1 (α := 1) (β := 2) (by decide) (by decide)
+
+-- That is between 6441/10000 and 6442/10000.
+#guard areaToFour.lo 14 < 6442 / 10000 ∧ 6441 / 10000 < areaToFour.hi 14
+#guard 0 < areaToFour.lo 14 ∧ areaToFour.hi 14 < 3
