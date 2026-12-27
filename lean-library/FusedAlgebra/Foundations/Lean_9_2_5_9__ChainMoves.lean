@@ -20,8 +20,8 @@
 
   Most other facts about a chain's aggregate in the library are one of these with its settings filled in (a recipe). A few keep a
   walk along the list of their own: the bridges to the older sums, the layers of a walk (grow), and walks through corners.
-  Carry is stated for any two operations. Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups, it would cover
-  layer aggregates too.
+  Carry is stated for any two operations, and regroup for any operation that groups, ignores order and has a unit. Collapse is
+  stated for numbers on a dial. Stated for any operation that groups and has a unit, it would cover layer aggregates too.
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
   logical relation, or a submonoid of a product), collapse is the telescoping sum (`Finset.sum_range_sub`). What is
@@ -152,10 +152,85 @@ theorem aggregate_property_of_any_operation (P : A → Prop) (identity : P e) (c
 
 end AnyOperation
 
+/-! ## 2. Regroup -/
+
+section AnyOperation
+variable {A : Type}
+
+/-- **aggregateOfList**: a value goes with a list when it is that list's aggregate, for any operation that groups and has a
+    unit on the left. Joining lists goes with composing their aggregates (`CircleOp.foldr_append_of_assoc`), so the
+    relation carries nested chains onto one flat chain. On dial k: op := circK k, e := 0.
+    Was: totalOfList (renamed on review, Dec 23, 2026: a total is a sum, and a sum is only the aggregate on dial 0);
+    stated on dial k until Dec 27, 2026. -/
+def aggregateOfList (op : A → A → A) (e : A) [Std.Associative op] [Std.LawfulLeftIdentity op e] :
+    CompositionCompatibleRelation op e (fun l l' : List A => l ++ l') [] where
+  rel r l := r = (Chain.mk op e l).aggregate
+  identity := rfl
+  composition h h' := by
+    rw [h, h']; exact (foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _).symm
+
+variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] [Std.LawfulLeftIdentity op e]
+
+/-- **yield aggregate equal by regrouped composition** (working name: regroup; a flow move).
+    Plain words: cut a chain into blocks any way you like, in any order, compose each block, then compose the results: the
+    aggregate is the same. The chain itself is not: its links are cut and moved.
+    Formal: let op be any operation that groups, ignores order and has e as its unit. If l is a reordering of the blocks
+    run together, the aggregate of l is the aggregate of the blocks' aggregates.
+    A flow move: freedom of order (`CircleOp.foldr_eq_of_perm`), then yield aggregate relation by stepwise relation along
+    the blocks with the relation "r is the aggregate of this list" (`aggregateOfList`).
+    Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
+    aggregate.
+    Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
+    so a goal written with `chain k` matches as it stands, and the three properties are found by Lean); products of a
+    list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
+    9.2.5.9.1), can be cut but not reordered: that half is `CircleOp.foldr_append_of_assoc`.
+    Settings of the blocks: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
+    (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
+    composition); blocks of two, one from each of two chains (`LevelSets.aggregate_map_compose`); one block per link,
+    which is plain reordering (`LevelSets.aggregate_perm`).
+    Standard terms: generalized associativity and commutativity, a product in a commutative monoid (algebra); `SUM` over
+    a `GROUP BY` subquery (SQL); map-reduce with a combiner (computer science); rearranging a finite sum, summing by
+    blocks (analysis).
+    Mathlib: `List.prod_flatten`, `List.Perm.prod_eq`.
+    Was: yield chain equal by regrouped composition (renamed on review, Dec 24, 2026: the fact is about the aggregate, not
+    the links); stated for a chain on dial k until Dec 27, 2026. -/
+theorem yield_aggregate_equal_by_regrouped_composition {l : List A} {blocks : List (List A)} (h : l.Perm blocks.flatten) :
+    (Chain.mk op e l).aggregate = (Chain.mk op e (blocks.map fun b => (Chain.mk op e b).aggregate)).aggregate := by
+  have c := yield_aggregate_relation_by_stepwise_relation (aggregateOfList op e) (fun b => (Chain.mk op e b).aggregate)
+    (fun b => b) blocks fun _ _ => rfl
+  have flat := List.foldr_append_eq_append (l := blocks) (f := fun b => b) (l' := [])
+  have order : (Chain.mk op e l).aggregate = (Chain.mk op e blocks.flatten).aggregate :=
+    foldr_eq_of_perm op e Std.Associative.assoc Std.Commutative.comm h
+  rw [List.map_id', List.append_nil] at flat
+  rw [List.map_id'] at c
+  rw [order, ← flat]; exact c.symm
+
+/-- Two values at every point, listed one after the other or in pairs: the same values. -/
+theorem map_append_map_perm_pairs {α β : Type} (f g : α → β) :
+    ∀ xs : List α, (xs.map f ++ xs.map g).Perm (xs.map fun x => [f x, g x]).flatten
+  | [] => .refl _
+  | _ :: xs => (List.perm_middle.trans ((map_append_map_perm_pairs f g xs).cons _)).cons _
+
+/-- Composing two aggregates over the same points is the aggregate of the pointwise composites, for any operation that
+    regroup covers: op (aggregate of f) (aggregate of g) = aggregate of x ↦ op (f x) (g x). The blocks-of-two setting of
+    yield aggregate equal by regrouped composition.
+    On dial k: op := circK k, e := 0; name the two by hand when rewriting from left to right. -/
+theorem LevelSets.aggregate_map_compose {α : Type} (xs : List α) (f g : α → A) :
+    op (Chain.mk op e (xs.map f)).aggregate (Chain.mk op e (xs.map g)).aggregate
+      = (Chain.mk op e (xs.map fun x => op (f x) (g x))).aggregate := by
+  have cut : (Chain.mk op e (xs.map f ++ xs.map g)).aggregate
+      = op (Chain.mk op e (xs.map f)).aggregate (Chain.mk op e (xs.map g)).aggregate :=
+    foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _
+  rw [← cut, yield_aggregate_equal_by_regrouped_composition (map_append_map_perm_pairs f g xs), List.map_map]
+  refine congrArg (fun l => (Chain.mk op e l).aggregate) (List.map_congr_left fun x _ => congrArg (op (f x)) ?_)
+  exact (Std.Commutative.comm _ _).trans (Std.LawfulLeftIdentity.left_id _)
+
+end AnyOperation
+
 section Chain
 variable {R : Type} [CommSemiring R]
 
-/-! ## 2. Regroup -/
+/-! ### Regroup on a dial -/
 
 /-- Composing with 0 on the left changes nothing, on any dial k: 0 ∘ a = a. -/
 theorem Borrowed.zero_compose (k a : R) : circK k 0 a = a := (circK_comm k 0 a).trans (circK_zero k a)
@@ -170,54 +245,6 @@ theorem Borrowed.aggregate_append (k : R) (l l' : List R) : (chain k (l ++ l')).
     `List.Perm.prod_eq`. -/
 theorem LevelSets.aggregate_perm (k : R) {l l' : List R} (h : l.Perm l') : (chain k l).aggregate = (chain k l').aggregate :=
   foldr_eq_of_perm (circK k) 0 (circK_assoc k) (circK_comm k) h
-
-/-- **aggregateOfList**: a number goes with a list when it is that list's aggregate on dial k. Joining lists goes with
-    composing their aggregates (`Borrowed.aggregate_append`), so the relation carries nested chains onto one flat chain.
-    Was: totalOfList (renamed on review, Dec 23, 2026: a total is a sum, and a sum is only the aggregate on dial 0). -/
-def aggregateOfList (k : R) : CompositionCompatibleRelation (circK k) 0 (fun l l' : List R => l ++ l') [] where
-  rel r l := r = (chain k l).aggregate
-  identity := rfl
-  composition h h' := by rw [h, h', Borrowed.aggregate_append]
-
-/-- **yield aggregate equal by regrouped composition** (working name: regroup; a flow move).
-    Plain words: cut a chain into blocks any way you like, in any order, compose each block, then compose the results: the
-    aggregate is the same. The chain itself is not: its links are cut and moved.
-    Formal: if l is a reordering of the blocks run together, the aggregate of l is the aggregate of the blocks'
-    aggregates, on any dial k.
-    A flow move: freedom of order (`LevelSets.aggregate_perm`), then yield aggregate relation by stepwise relation along the
-    blocks with the relation "r is the aggregate of this list" (`aggregateOfList`).
-    Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
-    aggregate.
-    Settings: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
-    (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
-    composition); blocks of two, one from each of two chains (`LevelSets.aggregate_map_compose`); one block per link,
-    which is plain reordering.
-    Standard terms: generalized associativity and commutativity (algebra); `SUM` over a `GROUP BY` subquery (SQL);
-    map-reduce with a combiner (computer science); rearranging a finite sum, summing by blocks (analysis).
-    Mathlib: `List.prod_flatten`, `List.Perm.prod_eq`.
-    Was: yield chain equal by regrouped composition (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links). -/
-theorem yield_aggregate_equal_by_regrouped_composition (k : R) {l : List R} {blocks : List (List R)}
-    (h : l.Perm blocks.flatten) : (chain k l).aggregate = (chain k (blocks.map fun b => (chain k b).aggregate)).aggregate := by
-  have c := yield_aggregate_relation_by_stepwise_relation (aggregateOfList k) (fun b => (chain k b).aggregate) (fun b => b) blocks fun _ _ => rfl
-  have flat := List.foldr_append_eq_append (l := blocks) (f := fun b => b) (l' := [])
-  rw [List.map_id', List.append_nil] at flat
-  rw [List.map_id'] at c
-  rw [LevelSets.aggregate_perm k h, ← flat]; exact c.symm
-
-/-- Two values at every point, listed one after the other or in pairs: the same values. -/
-theorem map_append_map_perm_pairs {α β : Type} (f g : α → β) :
-    ∀ xs : List α, (xs.map f ++ xs.map g).Perm (xs.map fun x => [f x, g x]).flatten
-  | [] => .refl _
-  | _ :: xs => (List.perm_middle.trans ((map_append_map_perm_pairs f g xs).cons _)).cons _
-
-/-- Composing two aggregates over the same points is the aggregate of the pointwise composites:
-    (aggregate of f) ∘ₖ (aggregate of g) = aggregate of (f ∘ₖ g). The blocks-of-two setting of yield aggregate equal by regrouped
-    composition. -/
-theorem LevelSets.aggregate_map_compose (k : R) {α : Type} (xs : List α) (f g : α → R) :
-    circK k (chain k (xs.map f)).aggregate (chain k (xs.map g)).aggregate = (chain k (xs.map fun x => circK k (f x) (g x))).aggregate := by
-  rw [← Borrowed.aggregate_append, yield_aggregate_equal_by_regrouped_composition k (map_append_map_perm_pairs f g xs),
-    List.map_map]
-  exact congrArg (fun l => (chain k l).aggregate) (List.map_congr_left fun _ _ => congrArg (circK k _) (circK_zero k _))
 
 /-- The aggregate of a list of zeros is zero: the property "is 0" carried along the chain. -/
 theorem LevelSets.aggregate_map_zero (k : R) {α : Type} (xs : List α) : (chain k (xs.map fun _ => (0 : R))).aggregate = 0 :=
@@ -270,7 +297,7 @@ theorem yield_aggregate_equal_by_closed_loop_of_corrections (k : R) (s t d r : N
   have c := yield_end_equal_start_composed_with_aggregate_of_steps k d r m move
   have z : (chain k ((List.range m).map d)).aggregate = 0 := by
     rw [← circK_zero k (chain k _).aggregate, ← undo, ← circK_assoc, c, closed, undo]
-  rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.aggregate_map_compose, z, circK_zero]
+  rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.aggregate_map_compose (op := circK k), z, circK_zero]
 
 /-! ### Private sums and folds, read as aggregates
 
@@ -319,7 +346,7 @@ theorem aggregate_zero_append (l l' : List R) :
 /-- **Two sums over the same points add point by point**: the regroup setting `LevelSets.aggregate_map_compose` on dial 0. -/
 theorem aggregate_zero_map_add {α : Type} (xs : List α) (f g : α → R) :
     (chain 0 (xs.map fun x => f x + g x)).aggregate = (chain 0 (xs.map f)).aggregate + (chain 0 (xs.map g)).aggregate := by
-  have c := LevelSets.aggregate_map_compose 0 xs f g
+  have c := LevelSets.aggregate_map_compose (op := circK 0) (e := 0) xs f g
   simp only [circK_weight_zero] at c; exact c.symm
 
 /-- **A common factor goes through a chain**, and moves the dial: s times the aggregate on dial k is the aggregate of s
@@ -360,10 +387,11 @@ theorem sumL_map_zero {α : Type} (l : List α) : sumL (l.map fun _ => (0 : R)) 
 theorem prodL_append (l l' : List R) : prodL (l ++ l') = prodL l * prodL l' := by
   simp only [← aggregate_mul_eq_prodL]; exact foldr_append_of_assoc (· * ·) 1 Semiring.mul_assoc Semiring.one_mul l l'
 
-/-- Two products over the same points multiply point by point. -/
-theorem prodL_map_mul {α : Type} (f g : α → R) : ∀ l : List α, prodL (l.map fun x => f x * g x) = prodL (l.map f) * prodL (l.map g)
-  | [] => (Semiring.one_mul 1).symm
-  | a :: l => by show _ * _ * prodL (l.map _) = _ * prodL (l.map f) * (_ * prodL (l.map g)); rw [prodL_map_mul f g l]; constructive_ring
+/-- Two products over the same points multiply point by point: the regroup setting `LevelSets.aggregate_map_compose` for
+    multiplying. -/
+theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
+    prodL (l.map fun x => f x * g x) = prodL (l.map f) * prodL (l.map g) := by
+  simp only [← aggregate_mul_eq_prodL]; exact (LevelSets.aggregate_map_compose l f g).symm
 
 /-- A product of n equal factors is a power. -/
 theorem prodL_replicate (a : R) : ∀ n : Nat, prodL (List.replicate n a) = a ^ n
@@ -443,7 +471,7 @@ theorem wpow_mul_copies (k a : R) (m n : Nat) : wpow k a (m * n) = wpow k (wpow 
 theorem wpow_of_composition (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) := by
   have copies (c : R) : wpow k c n = (chain k ((List.range n).map fun _ => c)).aggregate :=
     running_fold_eq_aggregate (wpow k c) _ rfl (fun _ => rfl) n
-  rw [copies, copies, copies, LevelSets.aggregate_map_compose]
+  rw [copies, copies, copies, LevelSets.aggregate_map_compose (op := circK k) (e := 0)]
 
 attribute [local instance] Semiring.natCast in
 /-- On dial 0, n copies of a add up to n·a. -/
@@ -491,7 +519,12 @@ section Examples
 
 -- Regroup, dial 2: compose [1, 2] and [3], then compose the results.
 example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate :=
-  yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
+  yield_aggregate_equal_by_regrouped_composition (blocks := [[1, 2], [3]]) (by decide)
+
+-- Regroup, multiplying: 2 · 3 · 4 is (4 · 2) · 3.
+example : (Chain.mk (· * ·) (1 : Int) [2, 3, 4]).aggregate
+    = (Chain.mk (· * ·) 1 [(Chain.mk (· * ·) 1 [4, 2]).aggregate, (Chain.mk (· * ·) 1 [3]).aggregate]).aggregate :=
+  yield_aggregate_equal_by_regrouped_composition (blocks := [[4, 2], [3]]) (by decide)
 
 -- Collapse, dial 1 (growth): 1 → 3 → 7 by steps 1 and 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.
 example : circK (1 : Int) (chain 1 ((List.range 2).map fun _ => 1)).aggregate 1 = 7 :=
