@@ -9,6 +9,21 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 27, 2026
+
+### Brief events that come and go are what a clock counts
+
+- *The conjecture (not a result):* space isn't still between things. It is full of brief events that come and go, with no grid that stands still under them. They are a candidate for what ticks along a path, the open step four of
+  [the ticks along a path](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md).
+- *Context:* on [bent paths](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_1__bent-paths/README.md) only lengths come in whole ticks, and no grid is used. A still grid would single out an observer at rest in it.
+- *The test it has to pass:* no drift on average for any observer. A crowd of streaming particles has an average motion, so it makes a wind, as the old ether did. Events scattered at random through space and time together don't.
+- *Beside it, our notes and not part of the conjecture:* an event is over at once and its record stays, which fits an append-only record. And events scattered by plain chance aren't quantum yet. Quantum theory needs the ways that something could happen
+  to add up and cancel, as paths do. How brief events could do that is the open question for step four.
+- *Tried:* nothing yet.
+- *Known:* a random scatter of points in flat spacetime has no preferred direction in time, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
+  breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
+  links of such a net.
+
 ## Dec 26, 2026
 
 ### The sine of the gap is why a clock turns
