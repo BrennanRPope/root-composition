@@ -161,7 +161,7 @@ theorem logistic_T2 (x : R) : 1 - 2 * (4 * x * (1 - x)) = cheb (1 - 2 * x) 2 := 
   show _ = 2 * (1 - 2 * x) * (1 - 2 * x) - 1; constructive_ring
 
 /-- Chebyshev maps commute like powers: T₂ ∘ T₃ = T₃ ∘ T₂ = T₆. -/
-theorem cheb_comp (u : R) :
+theorem double_and_triple_angle_polynomials_compose_in_either_order (u : R) :
     cheb (cheb u 3) 2 = cheb u 6 ∧ cheb (cheb u 2) 3 = cheb u 6 := by
   simp only [cheb]; constructor <;> constructive_ring
 

@@ -60,7 +60,7 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:14px}
 <div class="eq">x(S + T) = x(S) + x(T) + d·x(S)·x(T)</div>
 <p>That is the circle operation ∘ₖ (called mult-add before 1.0) with dial k = d. Its lift is 1 + d·x = ⟨D(T)⟩/f, where D closes the tangle by joining the two left ends and the two right ends. Closing a sum gives a connected sum, and brackets multiply:</p>
 <div class="eq">⟨D(S + T)⟩ = ⟨D(S)⟩ · ⟨D(T)⟩</div>
-<p class="small">Checked against the full state sum over the cube for 40 random tangles up to 8 crossings, both closures. Proved for any ring in Lean (<code>ratio_dial</code>, <code>closeD_tsum</code>).</p>
+<p class="small">Checked against the full state sum over the cube for 40 random tangles up to 8 crossings, both closures. Proved for any ring in Lean (<code>ratio_dial</code>, <code>closure_of_tangle_sum_equal_product_of_closures</code>).</p>
 </div>
 </div>
 </div>
@@ -150,7 +150,7 @@ footer{padding:18px max(5vw,16px);color:var(--soft);font-size:14px}
 </div>
 </div>
 </section>
-<footer>63 of 63 checks pass (checks.py). 45 Lean theorems, core Lean 4.37, no sorry, standard axioms only (lean/Lean_7_3_2__KnotTheory.lean).</footer>
+<footer>63 of 63 checks pass (checks.py). The Lean theorems are in core Lean 4.37, no sorry, standard axioms only (lean-library/FusedAlgebra/Topics/Lean_7_3_2__KnotTheory.lean).</footer>
 
 <script>
 {

@@ -11,7 +11,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 (numpy, sympy, matplotlib only). Numbers: [`substitution.py`](substitution.py) → `substitution.json`,
 [`lattice_primes.py`](lattice_primes.py) → `lattice_primes.json`, [`spectra.py`](spectra.py) → `spectra.json`.
 Hat generator: [`hatgen.py`](hatgen.py). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
-Lean: [`lean/Lean_7_4_3__HatPrimes.lean`](lean/Lean_7_4_3__HatPrimes.lean), 7 statements in core Lean; a copy has since joined the library, whose build compiles it.
+Lean: [Lean_7_4_3__HatPrimes.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_4_3__HatPrimes.lean), core Lean, in the library.
 Colour key in every picture: **green = built and measured here, blue = our earlier pieces, orange = known, red = closed.**
 
 ## The answer first
@@ -193,7 +193,7 @@ The maintainer asked for the hidden space the zeros would need. It is in [`hidde
 ## Files
 
 `hatgen.py` (generator) · `substitution.py` (matrix, periods) · `lattice_primes.py` (+ `lattice_primes_helpers.py`;
-Eisenstein tests) · `spectra.py` (diffraction, sieve, zeros) · `figures.py` · `checks.py` · `lean/Lean_7_4_3__HatPrimes.lean` ·
+Eisenstein tests) · `spectra.py` (diffraction, sieve, zeros) · `figures.py` · `checks.py` · [Lean_7_4_3__HatPrimes.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_4_3__HatPrimes.lean) ·
 saved outputs `*.json`, `*_output.txt`, `spectra_curves.npz`. Uses `../7_4_1__primes/zeta_zeros_1000.npy`. Run order `lattice_primes.py`, `spectra.py`, `figures.py`; the first two also write two large caches (`patch_level4.npz`, `hat_diffraction_L4.npy`, 7 MB together) that `figures.py` reads and that are not kept in the repo. `checks.py` needs neither.
 
 ## Sources

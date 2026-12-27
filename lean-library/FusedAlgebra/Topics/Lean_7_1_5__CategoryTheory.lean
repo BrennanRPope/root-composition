@@ -366,7 +366,7 @@ theorem ev_smul (t c : Int) (ys : List Int) : ev t (ys.map (c * ·)) = c * ev t 
   | cons y ys ih => simp only [List.map, ev, ih]; constructive_ring
 
 /-- Counting cells is multiplicative: P(X × Y) = P(X)·P(Y) at every t. -/
-theorem ev_pmul (t : Int) (xs ys : List Int) : ev t (pmul xs ys) = ev t xs * ev t ys := by
+theorem cell_count_of_product_equal_product_of_cell_counts (t : Int) (xs ys : List Int) : ev t (pmul xs ys) = ev t xs * ev t ys := by
   induction xs with
   | nil => simp [pmul, ev]
   | cons x xs ih => simp only [pmul, ev_padd, ev_smul, ev, ih]; constructive_ring
@@ -375,7 +375,7 @@ theorem ev_pmul (t : Int) (xs ys : List Int) : ev t (pmul xs ys) = ev t xs * ev 
     At t = 1: non-base cells of a pointed product = wedge + smash. At t = −1: χ̃(X×Y) = χ̃X ◯ χ̃Y. -/
 theorem reduced_product (t : Int) (xs ys : List Int) :
     ev t (pmul xs ys) - 1 = (ev t xs - 1) ◯ (ev t ys - 1) := by
-  rw [ev_pmul]; unfold circ; constructive_ring
+  rw [cell_count_of_product_equal_product_of_cell_counts]; unfold circ; constructive_ring
 
 /-- The sphere Sⁿ: a base point and one n-cell (S⁰ is two points). -/
 def sphere : Nat → List Int

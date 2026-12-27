@@ -8,7 +8,7 @@ Files
 - checks.py -> checks_output.txt: 53/53 pass (about 2 minutes; the horn-map section runs
   mpmath at 34 digits). Writes series.json (rung-flow vector field and Abel-ruler coefficients,
   horn-map data, c₁) used by the page.
-- lean/Lean_7_2_6__Dynamics.lean: 31 theorems, compiles clean (see lean/README.md).
+- [Lean_7_2_6__Dynamics.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_6__Dynamics.lean): compiles clean (see lean/README.md).
 - index.html: the page (inline SVG drawn by script; the Abel ruler is computed live in JS).
 
 Findings

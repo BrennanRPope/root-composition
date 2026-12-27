@@ -57,7 +57,7 @@ pre,.scroll{overflow-x:auto}
     <h1>Probability is the circle-operation square read through one dial</h1>
     <p class="lede">The weight k in a ∘ₖ b = a + b + k·ab is the generating-function variable t minus one. Set t and you get a probability law: t = 0 is "none of them happen" (the union rule), t = −1 is parity, t = 1 is the mean. Dependence between events is the weight too, and the normal curve is the circle operation's own exponential.</p>
     <ul class="stats">
-      <li><b>98</b>Lean theorems, compiled, no sorry</li>
+      <li><b>Lean</b>theorems in the library, no sorry</li>
       <li><b>81 / 81</b>numeric and symbolic checks</li>
       <li><b>1</b>new placement worth a look</li>
     </ul>
@@ -184,17 +184,18 @@ pre,.scroll{overflow-x:auto}
 
 <section class="band" id="lean" style="background:var(--panel)"><div class="wrap">
   <h2>What Lean proves, and what it doesn't</h2>
-  <p><code>lean/Lean_7_2_8__Statistics.lean</code>: 98 theorems, core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>. A check run confirms every theorem uses only Lean's three standard axioms (list in <code>lean/theorems.tsv</code>). It imports the shared library's <code>Base</code>, <code>Cube</code> and <code>Topics/Lean_0_3_1__E</code>, so it can be added as <code>FusedAlgebra/Topics/Lean_7_2_8__Statistics.lean</code> as is.</p>
+  <p><code>lean-library/FusedAlgebra/Topics/Lean_7_2_8__Statistics.lean</code>: core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>. The library's build compiles it and confirms that every theorem uses only Lean's standard axioms.</p>
   <ol>
-    <li><b>Indicators:</b> truth tables, XOR = squared difference, De Morgan, inclusion–exclusion as signed cube corners.</li>
+    <li><b>Indicators:</b> truth tables, XOR = squared difference, inclusion–exclusion as signed cube corners.</li>
     <li><b>Finite probability spaces:</b> expectation and its linearity, dependent union with k = −lift, disjoint = addition, dependent XOR, inclusion–exclusion for n events with any dependence.</li>
     <li><b>The dial:</b> generating functions multiply, the k-moment law, coins, unequal-coin union and parity, P(even) − P(odd), lit corners, binomial = Pascal layers.</li>
     <li><b>Moments:</b> Pascal rows to the fourth moment, κ₂ to κ₄ additive, n copies, scaling, the exact 1/n shape decay, coin and binomial statistics.</li>
     <li><b>Bayes:</b> odds form, evidence as the circle operation, repeated evidence as the climb, complement as inverse, pooling as velocity addition.</li>
     <li><b>The dependence line:</b> AMH union as a lens law, its walls, the absorbing-certainty condition k + d = −1, the three landmarks.</li>
   </ol>
+  <p>De Morgan's rule in the dial is <code>InfoFused.survival</code>, in another library file.</p>
   <p class="muted">Not in Lean, because core Lean has no real numbers or limits: logs, e<sup>x</sup>, the normal density, the CLT limit, Poisson, maximum entropy, and that AMH is a valid copula. Those are in <code>checks.py</code> (81 checks, output in <code>checks_output.txt</code>).</p>
-  <p class="muted">Files in this page's folder: index.html, lean/Lean_7_2_8__Statistics.lean, lean/Lean_7_2_8__CheckStatistics.lean, lean/theorems.tsv, checks.py, checks_output.txt, figures.py, figures/. Builds on the <a href="../7_5_4__information-theory/index.html">information-theory page</a> and the landscape page.</p>
+  <p class="muted">Files in this page's folder: index.html, lean/Lean_7_2_8__CheckStatistics.lean, lean/theorems.tsv, checks.py, checks_output.txt, figures.py, figures/. Builds on the <a href="../7_5_4__information-theory/index.html">information-theory page</a> and the landscape page.</p>
 </div></section>
 
 </body>

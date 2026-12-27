@@ -19,7 +19,7 @@ instead of writing its own.
 - checks.py -> checks_output.txt: 50 of 50 checks pass (numpy, sympy, mpmath). results.json: the ripple coefficient a1,
   Abel-ruler coefficients, the five ripple estimates.
 - figures.py -> figures/phase.png, phase.jpg, phase_b64.txt (domain colouring of 1 + z, hue = angle seen from the wall).
-- lean/Lean_7_2_2__ComplexAnalysis.lean: 39 theorems, compiles clean, no sorry, standard axioms. See lean/README.md.
+- [Lean_7_2_2__ComplexAnalysis.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_2__ComplexAnalysis.lean): compiles clean, no sorry, standard axioms. See lean/README.md.
 
 ## Findings
 1. z ∘₁ w + 1 = (1 + w)(z + 1): the circle operation ∘₁ (called mult-add before 1.0) by w is the similarity about −1 (turn arg(1+w), stretch |1+w|); triangles

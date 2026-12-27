@@ -9,7 +9,7 @@
 - checks.py -> checks_output.txt: 41 checks on real float64 (math.fma, log1p, expm1) against exact
   Fractions and 60-digit mpmath. All pass. Also writes page_data.json.
 - page_data.json: data behind the page's four charts.
-- lean/Lean_7_2_5__Numerical.lean: 32 theorems, compiles clean (see lean/README.md).
+- [Lean_7_2_5__Numerical.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean): compiles clean (see lean/README.md).
 
 ## Findings
 1. The lift (1+a)(1+b) − 1 loses about log10(1/|a|) digits in float64 (4 of 16 left at |a| = 1e-12);

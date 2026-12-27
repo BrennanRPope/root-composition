@@ -452,6 +452,22 @@ math	CircleOp.ComplexNumber.squaredNorm_mul	CircleOp.ComplexNumber.squared_norm_
 mathlib	TwistedBoosts.sdet_mul	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	Dec 26, 2026	|α|² + q·|β|² multiplies, for each q
 math	CounterexampleMap.znorm_mul	CounterexampleMap.norm_of_product_equal_product_of_norms	Dec 26, 2026	a² + 5b² multiplies on Z[√−5]
 physics	CircleOp.TwistCost.four_mul_le	CircleOp.TwistCost.four_times_product_at_most_square_of_sum	Dec 26, 2026	4ab ≤ (a + b)²
+math	CategoryTheory.ev_pmul	CategoryTheory.cell_count_of_product_equal_product_of_cell_counts	Dec 27, 2026	P(X × Y) = P(X)·P(Y) at every t
+math	DiffGeometry.rmul_form	DiffGeometry.conic_form_of_product_equal_product_of_conic_forms	Dec 27, 2026	form(u·v) = form(u)·form(v)
+math	Numerical.mpow_horner	Numerical.composition_power_equal_nested_polynomial_evaluation	Dec 27, 2026	n copies of b under the operation, as the nested evaluation of b(1 + y + … + yⁿ⁻¹)
+math	Dynamics.cheb_comp	Dynamics.double_and_triple_angle_polynomials_compose_in_either_order	Dec 27, 2026	T₂ ∘ T₃ = T₃ ∘ T₂ = T₆
+math	MeasureProbability.Ex_prod	MeasureProbability.expectation_of_independent_product_equal_product_of_expectations	Dec 27, 2026	E[f(X)·g(Y)] = E f(X)·E g(Y)
+math	StatFused.convPow_k2	StatFused.variance_of_repeated_sum_equal_count_times_variance	Dec 27, 2026	the variance of n independent copies is n times one
+math	KnotTheory.twist_closeD	KnotTheory.closure_of_twist_equal_power_of_kink_factor	Dec 27, 2026	closing n half-turns gives (−A⁻³)ⁿ
+math	KnotTheory.qnum_mul	KnotTheory.quantum_integer_of_product_equal_product_with_second_base_raised_to_first_factor	Dec 27, 2026	[p·q]_t = [p]_t·[q]_(t^p)
+math	KnotTheory.closeD_tsum	KnotTheory.closure_of_tangle_sum_equal_product_of_closures	Dec 27, 2026	closing a sum of tangles gives the product of the closures
+math	Combinatorics.ffold_fact	Combinatorics.slope_of_factorial_composition_equal_factorial	Dec 27, 2026	1 + (1 ◯ 2 ◯ ⋯ ◯ m) = (m + 1)!
+math	GameTheory.shapley3_eq	GameTheory.fair_share_of_three_players_equal_shared_corner_sum	Dec 27, 2026	x·(1 + k·e₁/2 + k²·e₂/3) over the other two
+math	InformationFull.kraft_one	InformationFull.full_binary_tree_code_sum_equal_one	Dec 27, 2026	weight one half per level sums to 1 over a full binary tree
+math	InformationFull.qlogN_mul	InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms	Dec 27, 2026	the q-logarithm turns products into the operation
+math	QDial.qnum_add	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	Dec 27, 2026	[m + n] = [m] ∘ [n] on dial q − 1
+mathlib	StatFused.convPow_k2	StatFused.variance_of_repeated_sum_equal_count_times_variance	Dec 27, 2026	the variance of n independent copies is n times one
+mathlib	QDial.qnum_add	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	Dec 27, 2026	[m + n] = [m] ∘ [n] on dial q − 1
 physics	SharedStrand.Arrows	SharedTimePath.Arrows	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put	SharedTimePath.put	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put_here	SharedTimePath.put_self	Dec 27, 2026	the value set on a path is the value there

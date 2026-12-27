@@ -42,7 +42,7 @@ def rmul (K : Int) (u v : Int × Int) : Int × Int := (u.1 * v.1 - K * u.2 * v.2
 def form (K : Int) (u : Int × Int) : Int := u.1 * u.1 + K * u.2 * u.2
 
 /-- Turns keep the conic: form(uv) = form(u)·form(v). -/
-theorem rmul_form (K : Int) (u v : Int × Int) : form K (rmul K u v) = form K u * form K v := by
+theorem conic_form_of_product_equal_product_of_conic_forms (K : Int) (u v : Int × Int) : form K (rmul K u v) = form K u * form K v := by
   simp only [form, rmul]; constructive_ring
 
 theorem rmul_comm (K : Int) (u v : Int × Int) : rmul K u v = rmul K v u := by
@@ -71,12 +71,12 @@ theorem flat_adds (s1 s2 : Int) : rmul 0 (1, s1) (1, s2) = (1, s1 + s2) := by
 /-- Sphere K = 1: the unit circle is closed under turns (complex multiplication). -/
 theorem sphere_closed (c1 s1 c2 s2 : Int) (h1 : c1 * c1 + s1 * s1 = 1) (h2 : c2 * c2 + s2 * s2 = 1) :
     form 1 (rmul 1 (c1, s1) (c2, s2)) = 1 := by
-  rw [rmul_form]; simp only [form]; constructive_arith
+  rw [conic_form_of_product_equal_product_of_conic_forms]; simp only [form]; constructive_arith
 
 /-- Hyperbola K = −1: t² − x² = 1 is closed under boosts. -/
 theorem hyperbola_closed (c1 s1 c2 s2 : Int) (h1 : c1 * c1 - s1 * s1 = 1) (h2 : c2 * c2 - s2 * s2 = 1) :
     form (-1) (rmul (-1) (c1, s1) (c2, s2)) = 1 := by
-  rw [rmul_form]; simp only [form]; constructive_arith
+  rw [conic_form_of_product_equal_product_of_conic_forms]; simp only [form]; constructive_arith
 
 /-! ## 2. Doubling: from angle-true charts to straight-line charts -/
 

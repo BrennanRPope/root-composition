@@ -233,7 +233,7 @@ theorem Ex_row {α β : Type} (a : α) (w : Moves.Fraction) (vs : List (β × Mo
   exact Moves.aggregate_map_congr 0 fun p _ => Lean.Grind.Semiring.mul_assoc w p.2 _
 
 /-- Independent product: E[f(X)·g(Y)] = E f(X) · E g(Y). -/
-theorem Ex_prod {α β : Type} (ws : List (α × Moves.Fraction)) (vs : List (β × Moves.Fraction)) (f : α → Moves.Fraction) (g : β → Moves.Fraction) :
+theorem expectation_of_independent_product_equal_product_of_expectations {α β : Type} (ws : List (α × Moves.Fraction)) (vs : List (β × Moves.Fraction)) (f : α → Moves.Fraction) (g : β → Moves.Fraction) :
     Ex (prodD ws vs) (fun ab => f ab.1 * g ab.2) = Ex ws f * Ex vs g := by
   rw [Moves.list_sum_eq_aggregate (fun ws => Ex (prodD ws vs) fun ab => f ab.1 * g ab.2) (fun p => p.2 * (Ex vs g * f p.1)) rfl
     (fun p ws => by rw [show prodD (p :: ws) vs = _ ++ prodD ws vs from rfl, Ex_append, Ex_row]
@@ -248,9 +248,9 @@ theorem Ex_one {α : Type} (ws : List (α × Moves.Fraction)) : Ex ws (fun _ => 
 theorem indep_dial {α β : Type} (k : Moves.Fraction) (ws : List (α × Moves.Fraction)) (vs : List (β × Moves.Fraction))
     (hw : mass ws = 1) (hv : mass vs = 1) (X : α → Moves.Fraction) (Y : β → Moves.Fraction) :
     Ex (prodD ws vs) (fun ab => circK k (X ab.1) (Y ab.2)) = circK k (Ex ws X) (Ex vs Y) := by
-  have e1 := Ex_prod ws vs X (fun _ => 1)
-  have e2 := Ex_prod ws vs (fun _ => 1) Y
-  have e3 := Ex_prod ws vs X Y
+  have e1 := expectation_of_independent_product_equal_product_of_expectations ws vs X (fun _ => 1)
+  have e2 := expectation_of_independent_product_equal_product_of_expectations ws vs (fun _ => 1) Y
+  have e3 := expectation_of_independent_product_equal_product_of_expectations ws vs X Y
   rw [Ex_one, hv] at e1; rw [Ex_one, hw] at e2
   have split : Ex (prodD ws vs) (fun ab => circK k (X ab.1) (Y ab.2))
       = Ex (prodD ws vs) (fun ab => X ab.1 * 1) + Ex (prodD ws vs) (fun ab => 1 * Y ab.2)

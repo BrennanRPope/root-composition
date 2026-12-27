@@ -9,7 +9,7 @@ Files
   cube, writhe by walking each component, and the (f, g) tangle algebra.
 - checks.py -> checks_output.txt: 63/63 pass. Also writes jones.json (Jones polynomials of the
   seven rational knots, used by the page).
-- lean/Lean_7_3_2__KnotTheory.lean: 45 theorems, compiles clean (see lean/README.md).
+- [Lean_7_3_2__KnotTheory.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_3_2__KnotTheory.lean): compiles clean (see lean/README.md).
 - index.html: the page (inline SVG drawn by script).
 
 Findings

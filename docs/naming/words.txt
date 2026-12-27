@@ -188,6 +188,7 @@ closeness
 closes
 closing
 closure
+closures
 clusters
 coasting
 cocycle
@@ -298,6 +299,7 @@ deep
 defect
 deficits
 definable
+deformed
 denominator
 dense
 depends
@@ -390,6 +392,7 @@ equipartition
 error
 eta
 evaluate
+evaluation
 even
 evenly
 event
@@ -410,6 +413,8 @@ exists
 exp
 expansion
 expect
+expectation
+expectations
 expected
 expert
 exponent
@@ -721,6 +726,8 @@ little
 live
 local
 log
+logarithm
+logarithms
 logged
 logistic
 logs
@@ -945,6 +952,7 @@ placement
 places
 plain
 plane
+players
 plus
 point
 points
@@ -1036,6 +1044,7 @@ remainder
 remove
 renamed
 repeat
+repeated
 repeats
 rescale
 residual
@@ -1252,6 +1261,7 @@ takes
 tally
 tan
 tangent
+tangle
 tanh
 tau
 tear

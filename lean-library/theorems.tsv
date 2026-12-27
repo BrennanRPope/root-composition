@@ -5957,12 +5957,12 @@ FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.allThese_complete	
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.allThese_length	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.bothL_complete	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.bothL_length	propext
+FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.cell_count_of_product_equal_product_of_cell_counts	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.circle_wall	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.empty_initial	Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.empty_pair	Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.empty_terminal	Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.ev_padd	propext
-FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.ev_pmul	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.ev_smul	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.ev_top	propext
 FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory	CategoryTheory.fm_fst_this	
@@ -6183,6 +6183,7 @@ FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.zero_op	pr
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.central_chart	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.central_chart_unit	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.circ_curv	
+FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.conic_form_of_product_equal_product_of_conic_forms	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.cr_base	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.cr_den	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.cr_num	propext
@@ -6205,7 +6206,6 @@ FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.parity_curv
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.poincare_klein	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_assoc	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_comm	propext
-FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_form	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_one	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.sphere_closed	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.stereo_gnomonic	propext
@@ -6214,6 +6214,7 @@ FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.walls_curv	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.bernoulli	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.chain_eq	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.circ_sensitivity	propext
+FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.composition_power_equal_nested_polynomial_evaluation	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.fma_shape_corner	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.fma_shape_left	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.fma_shape_right	propext
@@ -6227,7 +6228,6 @@ FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.inverse_lift	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.inverse_sensitivity	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.lift_amplifier	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.mpow_double	propext
-FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.mpow_horner	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.mpow_nonneg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.newton_fixed	propext
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.newton_iter_residual	propext
@@ -6240,11 +6240,11 @@ FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.sterbenz_window_neg	propext,
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.sterbenz_window_pos	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.theta_bound	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_5__Numerical	Numerical.theta_is_fold	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.cheb_comp	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.cheb_joukowski	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.dial_power_units	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.dial_square_units	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.dial_wall_superattracting	propext
+FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.double_and_triple_angle_polynomials_compose_in_either_order	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.failure_square	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.flow_time_law	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.fold_eq	propext
@@ -6271,13 +6271,13 @@ FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.sum_is_neg_product	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.wall_fixed_mpow	propext
 FusedAlgebra.Topics.Lean_7_2_6__Dynamics	Dynamics.wall_superattracting	propext
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_one	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_prod	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.Ex_row	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.against_and	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dial_gap_cov	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_involution	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_q	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.dual_weight	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.expectation_of_independent_product_equal_product_of_expectations	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.indep_dial	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_comm_two	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability	MeasureProbability.lam_corners	propext, Quot.sound
@@ -6338,7 +6338,6 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.clt_kurt	propext, Quot.soun
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.clt_skew	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.complement_cancels	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.complement_is_inverse	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.convPow_k2	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.convPow_k3	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.convPow_k4	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.convPow_mass	propext, Quot.sound
@@ -6418,6 +6417,7 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_lift	propext, Quot.so
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_neg_foldCirc	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.union_pieces	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.var_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.variance_of_repeated_sum_equal_count_times_variance	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_complement	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_ind	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_lift	propext, Quot.sound
@@ -6438,9 +6438,10 @@ FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.stable_iff	propext, Quot.sou
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.symmetric_reversed	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.alexander_T2	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closeD_circ	propext
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closeD_tsum	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closeD_wall	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closeN_vsum	propext
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closure_of_tangle_sum_equal_product_of_closures	propext
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.closure_of_twist_equal_power_of_kink_factor	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.conway_add	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.conway_stack	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.conway_twist	propext
@@ -6453,7 +6454,7 @@ FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.mirror_q	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.poly_circ	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.potts_Q	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.q_one	propext
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.qnum_mul	propext
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.quantum_integer_of_product_equal_product_with_second_base_raised_to_first_factor	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.ratio_dial	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.rational_fractions	
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.stack_dial	propext
@@ -6469,7 +6470,6 @@ FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_comm	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_infT	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_lift	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_zeroT	propext
-FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twist_closeD	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twist_formula	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twist_step_y	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twists_close	propext
@@ -6652,7 +6652,6 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.derangements_incl_ex
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.derangements_values	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.dial_blocks_minus_one	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.ffold_eq_aggregate	propext
-FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.ffold_fact	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.ffold_small	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.flow_at_minus_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.flow_at_one	propext, Quot.sound
@@ -6675,6 +6674,7 @@ FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.prodL_eq_zero_of_mem
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.quarter_rung_negative	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.rung_three	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.sign_balance	propext
+FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.slope_of_factorial_composition_equal_factorial	propext
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.stirling_row4	
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.wall_entry_absorbs	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_2__GraphTheory	GraphTheory.add_div'	propext, Quot.sound
@@ -6720,6 +6720,7 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.corners3	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.dial_game_union	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.edge_compose	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.edge_prob	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.fair_share_of_three_players_equal_shared_corner_sum	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.hedge_step	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_compose	propext
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.kelly_foc	propext, Quot.sound
@@ -6744,7 +6745,6 @@ FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.shapley2_eq	propext, Quot.
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.shapley2_union	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.shapley3_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.shapley3_efficient	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_3__GameTheory	GameTheory.shapley3_eq	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.bec_dpi	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.bsc_cascade	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.bsc_cascade_diag	propext, Quot.sound
@@ -6797,19 +6797,19 @@ FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.channel_det	prop
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.dary_full	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.dary_graft	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.dary_leaves	propext
+FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.flip_weight	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.full_binary_tree_code_sum_equal_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.full_inner	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.graft_circ	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.graft_inner	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.graft_leaves	propext
-FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.kraft_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.leaves_lift	propext
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.outer_shan_w	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qexpN_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qexpN_zero	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qexp_climb	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qlogN_lift	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qlogN_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qlogN_one	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qlogN_one_weight	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.qlogNeg_mul	propext, Quot.sound
@@ -6982,7 +6982,6 @@ FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting	QCounting.sl2_classical	propex
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting	QCounting.uq_sl2_commutator	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting	QCounting.uq_sl2_weight	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.failure_or	propext
-FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_add	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_add_std	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_at_neg_one	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_at_one	propext, Quot.sound
@@ -6994,6 +6993,7 @@ FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_mpow	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_succ	
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_three_at_dial	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.qnum_zero	
+FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.tate_glue_n	propext
 FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial	QDial.tate_glue_step	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs	CircleOp.Cube.MEq.add	propext

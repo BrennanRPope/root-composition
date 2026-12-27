@@ -125,7 +125,7 @@ def kraft(tr):
     if tr is None: return Fr(1)
     return (kraft(tr[0]) + kraft(tr[1]))/2
 trees = [rand_tree(9) for _ in range(40)]
-check("K1 every full binary tree has Kraft sum exactly 1 (InformationFull.kraft_one), 40 random trees, exact fractions",
+check("K1 every full binary tree has Kraft sum exactly 1 (InformationFull.full_binary_tree_code_sum_equal_one), 40 random trees, exact fractions",
       all(kraft(tr) == 1 for tr in trees))
 ok, off = True, True
 for r1, r2 in ((.5, .5), (.2, .6), (.3, .3), (.05, .9), (.7, .45)):
@@ -133,7 +133,7 @@ for r1, r2 in ((.5, .5), (.2, .6), (.3, .3), (.05, .9), (.7, .45)):
     ok &= all(abs(tree_sum(tr, r1, r2, D) - 1) < 1e-10 for tr in trees)
     off &= any(abs(tree_sum(tr, r1, r2, D + 0.1) - 1) > 1e-3 for tr in trees)
 check("K2 with branch ratios (r1, r2) at every node, every full tree weighs 1 at the Moran D (and not at D + 0.1): Kraft slides to Moran",
-      ok and off, "5 ratio pairs x 40 trees; the induction is kraft_one's with 1/2 replaced by r_i^D")
+      ok and off, "5 ratio pairs x 40 trees; the induction is full_binary_tree_code_sum_equal_one's with 1/2 replaced by r_i^D")
 check("K3 c+1 branches at ratio 1/(c+1) give D = 1 for every c (dary_full's tree); at ratio r they give log(c+1)/log(1/r)",
       all(abs(moran([1/(c+1)]*(c+1)) - 1) < 1e-10 for c in range(1, 7)) and abs(moran([0.2]*3) - lg(3)/lg(5)) < 1e-10)
 p = np.array([0.5, 0.3, 0.2]); r = 0.25
