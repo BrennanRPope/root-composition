@@ -274,7 +274,7 @@ theorem sumOfSizes_join (S T : List (Piece A)) : X.sumOfSizes f (join S T) = X.c
     part of them.
     Formal: for any operation a + b + cross(a, b) and any reading f of the steps, the sum over the pieces of l of their
     sizes is the aggregate of f x₁, …, f xₙ.
-    A flow move: yield aggregate relation by stepwise relation (`CompositionCompatibleRelation.fold`), with the relation
+    A flow move: yield aggregate relation by stepwise relation, with the relation
     "this is the sum of that structure's sizes", which `sumOfSizes_join` says composing keeps.
     Shape: a block that has grown by one slab per step is its starting cube and all the pieces the cuts leave.
     Settings: numbers on dial k (`aggregate_on_dial_eq_sum_of_pieces`); layer aggregates (`layerAggregatesOfSteps_eq_sum_of_pieces`); a curve's
@@ -285,7 +285,8 @@ theorem sumOfSizes_join (S T : List (Piece A)) : X.sumOfSizes f (join S T) = X.c
     Mathlib: `Finset.prod_one_add`, for a commutative product with a 1. -/
 theorem yield_aggregate_equal_sum_of_sizes_of_pieces (l : List A) :
     X.sumOfSizes f (fullStructure l) = (Chain.mk X.compose 0 (l.map f)).aggregate :=
-  (CompositionCompatibleRelation.ofMap (op := join) (e := []) (op' := X.compose) (e' := 0) (X.sumOfSizes f) rfl (X.sumOfSizes_join f)).fold
+  yield_aggregate_relation_by_stepwise_relation
+    (.ofMap (op := join) (e := []) (op' := X.compose) (e' := 0) (X.sumOfSizes f) rfl (X.sumOfSizes_join f))
     (fun a => [Piece.ofStep a]) f l fun a _ => AddCommMonoid.add_zero (f a)
 
 /-- One step builds one piece, itself. -/

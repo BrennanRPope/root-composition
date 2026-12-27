@@ -72,8 +72,8 @@ product: a corner rectangle a·b.  For many pieces the extra only grows. -/
 theorem circ_ge_add (a b : Nat) : a + b ≤ circ a b := by unfold circ; constructive_linarith
 theorem foldCirc_ge_sum : ∀ l : List Nat, l.sum ≤ foldCirc l := by
   intro l
-  have c := (⟨fun s t => s ≤ t, Nat.le_refl 0, fun h h' => by rw [circK_one]; unfold circ; exact Nat.le_add_right_of_le (Nat.add_le_add h h')⟩ :
-    Moves.CompositionCompatibleRelation (· + ·) (0 : Nat) (circK 1) 0).fold (fun x => x) (fun x => x) l fun _ _ => Nat.le_refl _
+  have c := Moves.yield_aggregate_relation_by_stepwise_relation (⟨fun s t => s ≤ t, Nat.le_refl 0, fun h h' => by rw [circK_one]; unfold circ; exact Nat.le_add_right_of_le (Nat.add_le_add h h')⟩ :
+    Moves.CompositionCompatibleRelation (· + ·) (0 : Nat) (circK 1) 0) (fun x => x) (fun x => x) l fun _ _ => Nat.le_refl _
   rw [List.map_id', aggregate_one_eq_foldCirc] at c; exact c
 /-- The corner is at most a quarter of the square on the sum:  4ab ≤ (a+b)².
 In units of the scale s, the extra pull relative to the plain sum is at most (a+b)/4 of it, so it fades as

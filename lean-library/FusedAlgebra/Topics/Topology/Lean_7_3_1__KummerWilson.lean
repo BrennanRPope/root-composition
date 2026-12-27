@@ -388,9 +388,9 @@ theorem S_pow : ∀ n m, m ≤ n → ∀ c : Int,
 
 theorem bsum_meq {p : Nat} (f g : Nat → Int) : ∀ m, (∀ k, k < m → MEq p (f k) (g k)) →
     MEq p (bsum f m) (bsum g m) := fun m h => by
-  have c := (⟨fun a b => MEq p a b, MEq.refl _ _, fun h h' => by
+  have c := Moves.yield_aggregate_relation_by_stepwise_relation (⟨fun a b => MEq p a b, MEq.refl _ _, fun h h' => by
       rw [CircleOp.circK_weight_zero, CircleOp.circK_weight_zero]; exact MEq.add h h'⟩ :
-    Moves.CompositionCompatibleRelation (CircleOp.circK (0 : Int)) 0 (CircleOp.circK (0 : Int)) 0).fold f g (List.range m)
+    Moves.CompositionCompatibleRelation (CircleOp.circK (0 : Int)) 0 (CircleOp.circK (0 : Int)) 0) f g (List.range m)
       fun k hk => h k (List.mem_range.mp hk)
   rw [bsum_eq_aggregate, bsum_eq_aggregate]; exact c
 

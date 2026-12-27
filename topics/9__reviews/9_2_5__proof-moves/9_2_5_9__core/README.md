@@ -112,8 +112,8 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 | **carry** | yield aggregate relation by stepwise relation | true of every link and kept by one composition: true of the aggregate | push a function or a test through an aggregate |
 | **collapse** | yield end equal start composed with aggregate of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
 
-All three hold on every dial. Carry is the walk along the list, and it uses no property of the operation at all, not even
-that brackets don't matter. Regroup is a flow: it reorders, then calls carry with the relation "is the aggregate of
+All three hold on every dial. Carry is the walk along the list. It uses no property of the operation at all, not even
+that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is a flow: it reorders, then calls carry with the relation "is the aggregate of
 this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
 reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
 
@@ -308,10 +308,8 @@ reach two or all three chain moves and add an estimate.
 
 - **Regroup for any operation.** Regroup is stated on a dial. Products need the same facts, so `prodL_append` and `prodL_map_mul` are proved beside
   it. Stated for any operation that groups and reorders, regroup would give both, and the matching facts for brackets and matrices that commute.
-- **Two walks that could be one.** `CompositionCompatibleRelation.fold` walks any two chains, and carry is the same walk with a
-  chain on dial k on one side. Now that both sides are chains, carry could be stated for any two and the other retired.
 - **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
-  as the walk behind carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
+  as carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
   It would tie the last two private totals, over numbers that need not commute, to the aggregate as well.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
