@@ -9,15 +9,14 @@ Page: [index.html](index.html) (source index.html)
 *Names (Nov 26, see `affine-names/` section 6): the per-element dial t is the **odds**; the twist is the **holonomy** ω, a reading of the determinant dial and two directions. The two base numbers this survey found, k and t, are the homothety and the odds.*
 
 - checks.py -> checks_output.txt: 40 of 40 pass (sympy, mpmath). results.json holds Z_k(2), the C_k curve, direct counts.
-- lean/Lean_1_1_4__DialSurvey.lean: 18 theorems, core Lean 4.37, no sorry. Merged and compiled in the shared library as
-  Topics/Lean_1_1_4__DialSurvey (clean build: 111 modules, 2,801 theorems).
+- [Lean_1_1_4__DialSurvey.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_1_4__DialSurvey.lean): core Lean 4.37, no sorry. In the library.
 
 ## Findings
 1. Only two independent numeric dials: k and the per-element dial t (the odds). Prime dial = per-element dial on primes
    with t_p = p^-s. Twist (the holonomy ω) = d x area (twisted boosts), a reading fixed by the dials and directions. Choice = a setting (partial order), not a number.
 2. k: only sign survives rescaling (units_change_weight). Also Tsallis q-algebra with k = 1 - q_T. No lead by itself.
 3. Per-element t is odds: union of independent random subsets has odds t ∘₁ s; complement t -> 1/t. Uniform t = 2^a - 1
-   is the fractional exponent through the circle-operation ruler (exponent_ruler).
+   is the fractional exponent through the circle-operation ruler (`SimpleLaws.nonempty_subsets` in the library).
 4. New: k acting on per-element dials = how many copies allowed. Per-element factor (1 - kz)^(-1/k), coefficient
    prod_{j<e}(1+jk)/e!. k=-1 subsets, k=-1/m at most m copies (proved), k=0 Poisson, k=1 multisets.
 5. On primes: Z_k(s) = prod_p (1 - k p^-s)^(-1/k) = prod_N zeta(Ns)^(M(k,N)/k), M = aperiodic necklaces (cyclotomic

@@ -415,12 +415,12 @@ theorem csum_eq_aggregate (a : Nat → α) (n : Nat) : csum a n = (CircleOp.chai
   Moves.running_sum_eq_aggregate (csum a) _ rfl (fun _ => rfl) n
 
 /-- **Upper squeeze.** a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ). -/
-theorem dsum_le_csum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n := fun n =>
+theorem dyadic_sum_at_most_condensed_sum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n := fun n =>
   E.le_of_start_le_of_steps_le (dsum a) (csum a) n OrderedFieldFacts.le_refl fun k _ => by
     have := blk_le a ha k; rw [dsum_succ]; simp only [csum]; constructive_linarith
 
 /-- **Lower squeeze.** Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1)). -/
-theorem csum_le_dsum (a : Nat → α) (ha : Antitone1 a) :
+theorem condensed_sum_at_most_first_term_plus_twice_dyadic_sum (a : Nat → α) (ha : Antitone1 a) :
     ∀ n, csum a (n + 1) ≤ a 1 + 2 * dsum a n := fun n =>
   E.le_of_start_le_of_steps_le (fun n => csum a (n + 1)) (fun n => a 1 + 2 * dsum a n) n
     (by show 0 + (2 : α) ^ 0 * a 1 ≤ a 1 + 2 * 0; rw [OrderedFieldFacts.pow_zero]; constructive_linarith) fun k _ => by
@@ -433,7 +433,7 @@ theorem condensation (a : Nat → α) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a 
     (∃ B, ∀ n, csum a n ≤ B) ↔ (∃ B, ∀ n, dsum a n ≤ B) := by
   constructor
   · intro ⟨B, hB⟩
-    exact ⟨B, fun n => OrderedFieldFacts.le_trans (dsum_le_csum a ha n) (hB n)⟩
+    exact ⟨B, fun n => OrderedFieldFacts.le_trans (dyadic_sum_at_most_condensed_sum a ha n) (hB n)⟩
   · intro ⟨B, hB⟩
     refine ⟨a 1 + 2 * B, fun n => ?_⟩
     have hB0 : 0 ≤ B := by
@@ -444,7 +444,7 @@ theorem condensation (a : Nat → α) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a 
     cases n with
     | zero => show (0 : α) ≤ a 1 + 2 * B; constructive_linarith
     | succ n =>
-      have := csum_le_dsum a ha n
+      have := condensed_sum_at_most_first_term_plus_twice_dyadic_sum a ha n
       have := hB n
       constructive_linarith
 
@@ -463,7 +463,7 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-- Every partial sum a(1) + … + a(N) sits under a dyadic one, so the dyadic
     sums decide boundedness of all partial sums. -/
-theorem fsum_le_dsum (a : Nat → α) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
+theorem partial_sum_at_most_dyadic_sum (a : Nat → α) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
     fsum a 1 N ≤ dsum a N := by
   unfold dsum
   have h := lt_pow2 N
@@ -531,7 +531,7 @@ theorem csum_harm : ∀ n, csum (harm (α := α)) n = nr n := by
 
 /-- **Rung 0 passes.** 1 + 1/2 + … + 1/(2ⁿ − 1) ≥ n/2: the clock never stops. -/
 theorem harmonic_grows (n : Nat) : (nr n : α) ≤ 2 * dsum harm n := by
-  have h := csum_le_dsum (harm (α := α)) harm_anti n
+  have h := condensed_sum_at_most_first_term_plus_twice_dyadic_sum (harm (α := α)) harm_anti n
   rw [csum_harm] at h
   have h1 : harm 1 = (1 : α) := by
     show 1 / ((0 : α) + 1) = 1
@@ -554,14 +554,14 @@ theorem isq_anti : Antitone1 (isq (α := α)) := by
 
 /-- One rung down, the inverse squares become a geometric series:
     Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ. -/
-theorem csum_isq : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
+theorem condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
   | 0 => by
     show (0 : α) = 2 - 2 * (1 / (2 : α) ^ 0)
     rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_one]
     constructive_ring
   | n + 1 => by
     show csum isq n + (2 : α) ^ n * (1 / (nr (2 ^ n) * nr (2 ^ n))) = 2 - 2 * (1 / (2 : α) ^ (n + 1))
-    rw [csum_isq n, nr_pow2, OrderedFieldFacts.pow_succ]
+    rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two n, nr_pow2, OrderedFieldFacts.pow_succ]
     have hP : (2 : α) ^ n ≠ 0 := OrderedFieldFacts.ne_of_gt (pow2_pos n)
     have h2 : (2 : α) ≠ 0 := OrderedFieldFacts.ofNat_ne_zero 1
     have hw := OrderedFieldFacts.mul_one_div_cancel hP
@@ -578,8 +578,8 @@ theorem csum_isq : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
 /-- **One power past rung 0 fails the test (the sum converges).**
     1 + 1/4 + 1/9 + … + 1/(2ⁿ − 1)² ≤ 2 for every n. -/
 theorem inverse_squares_bounded (n : Nat) : dsum (isq (α := α)) n ≤ 2 := by
-  have h := dsum_le_csum (isq (α := α)) isq_anti n
-  rw [csum_isq] at h
+  have h := dyadic_sum_at_most_condensed_sum (isq (α := α)) isq_anti n
+  rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two] at h
   have := OrderedFieldFacts.one_div_pos (pow2_pos (α := α) n)
   constructive_linarith
 

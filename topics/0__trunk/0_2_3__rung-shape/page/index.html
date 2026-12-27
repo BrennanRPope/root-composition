@@ -75,7 +75,7 @@ li{margin-bottom:6px}
 <div><b>29/29</b><span>numeric checks pass</span></div>
 <div><b>20/20</b><span>exact identities pass</span></div>
 </div>
-<p class="note" style="margin-top:14px">Drag to turn the sheet. Orange lines are the whole rungs −2 to 3. The library has a compiled copy of the Lean file.</p>
+<p class="note" style="margin-top:14px">Drag to turn the sheet. Orange lines are the whole rungs −2 to 3. The Lean proofs are in the library.</p>
 </div>
 <div class="fig"><div id="sheet3d"></div></div>
 </div></header>
@@ -177,12 +177,12 @@ li{margin-bottom:6px}
 <ul>
 <li><b>Known:</b> the smooth in-between rungs are the regular iteration of eˣ − 1 (Szekeres 1958, Écalle); the in-between ladder of "commutative hyperoperations" goes back to Bennett (1915); the tropical floor is Maslov's limit.</li>
 <li><b>Possibly new, small:</b> drawing every rung as one sheet with an exact area gauge (½ at addition, 2 ln 2 − 1 at the circle operation), and the two-dial surface joining the cube count to the rung height. I found no lead as promising as the solitons.</li>
-<li><b>Proofs:</b> <code>Lean_0_2_3__RungShape.lean</code> has 17 core-Lean theorems (twist = corner area, double ruling, exact unit curves at rungs 0 and 1, the near-identity flow's heights adding, the cube count 2ᵈ, and the sheet as the flow's pull-back of a straight line for any lens). A copy has since joined the library, whose build compiles it; the algebraic ones are also checked as exact sympy identities (20 of 20 pass).</li>
+<li><b>Proofs:</b> <code>Lean_0_2_3__RungShape.lean</code> has the core-Lean theorems (twist = corner area, double ruling, exact unit curves at rungs 0 and 1, the near-identity flow's heights adding, the cube count 2ᵈ, and the sheet as the flow's pull-back of a straight line for any lens). It is in the library, whose build compiles it; the algebraic ones are also checked as exact sympy identities (20 of 20 pass).</li>
 </ul>
 </div>
 <div>
 <h2>Files</h2>
-<p class="note">In this page's folder: <code>rung_shape.py</code> (29 numeric checks, output in checks_output.txt), <code>symbolic_checks.py</code> (20 exact checks), <code>sheet_vs_flow.py</code> (6 checks: sheet versus flow), <code>lean/Lean_0_2_3__RungShape.lean</code>, <code>export_data.py</code> (this page's grids). The in-between rungs come from <code>regular_iteration.py</code> on page 0.2.2, in its folder 0_2_2__fractional-rungs.</p>
+<p class="note">In this page's folder: <code>rung_shape.py</code> (29 numeric checks, output in checks_output.txt), <code>symbolic_checks.py</code> (20 exact checks), <code>sheet_vs_flow.py</code> (6 checks: sheet versus flow), <code>export_data.py</code> (this page's grids). The Lean file is in the library: <code>lean-library/FusedAlgebra/Topics/Lean_0_2_3__RungShape.lean</code>. The in-between rungs come from <code>regular_iteration.py</code> on page 0.2.2, in its folder 0_2_2__fractional-rungs.</p>
 <p class="note">Rungs here are the s-ladder of the fractional-rungs page. The other ladder (fused tetration and up) is the count dial; its in-between values above rung 3 depend on the chosen extension, which is why the rung-constant surface ranks last.</p>
 </div>
 </div></section>

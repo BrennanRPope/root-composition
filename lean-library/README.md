@@ -311,7 +311,7 @@ in the code, `κ` keeps its existing local meanings (the k dial in `Behaviour`, 
 | growth degree (size dial), a setting | β | `SizeDialResidual` works with the weight w = 2^(−β) |
 | holonomy (twist), a reading | ω | `TwistedBoosts`; the order gap a·e − b·c is `order_gap` in `OrderDial` |
 
-Some Lean names say "twist" where the prose now says trace dial (`weight_is_twist`, `zoom_is_twist`, `twisted_half`):
+Some Lean names say "twist" where the prose now says trace dial (`zoom_is_twist`, `twisted_half`):
 there a weight w acts as the trace dial k = w. They stay as they are.
 
 ## What was merged

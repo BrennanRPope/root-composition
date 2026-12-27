@@ -67,6 +67,10 @@ example : SteadySteps [0, 1] (walkOf [(1 / 8, 0), (1 / 8, 1 / 256)]) 2 (1 / 8) 1
 example : SteadySteps [0, 1] (walkOf [(1 / 8, 0), (1 / 8, 1 / 256)]) 2 (1 / 16) 3 5 1 (4 / 3) :=
   ⟨by decide, by decide, by decide, by decide, by decide,
     fun s h => by rw [Nat.lt_one_iff.mp (Nat.lt_of_succ_lt_succ h)]; decide, by decide, by decide, by decide⟩
+-- A walk may go up as well, with a second step that turns to the right.
+example : SteadySteps [0, 1] (walkOf [(0, 1 / 8), (1 / 256, 1 / 8)]) 2 (1 / 8) 1 2 (1 / 4) 1 :=
+  ⟨by decide, by decide, by decide, by decide, by decide,
+    fun s h => by rw [Nat.lt_one_iff.mp (Nat.lt_of_succ_lt_succ h)]; decide, by decide, by decide, by decide⟩
 -- The slowest and the top speed may be the speed itself.
 example : SteadySteps [0, 1] straightWalk 2 (1 / 8) 1 1 (1 / 4) 1 :=
   ⟨by decide, by decide, by decide, fun _ _ => by change _ ≤ dot _ (straightWalk 0) (straightWalk 0); decide,
@@ -89,13 +93,20 @@ example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 0), (1 / 8, 1 / 255)]) 2 (1 / 8
   fun h => absurd (h.turns_gently 0) (by decide)
 example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 0), (1 / 8, 0), (1 / 8, 1 / 255)]) 3 (1 / 8) 1 2 (1 / 4) 1 :=
   fun h => absurd (h.turns_gently 1) (by decide)
--- Steps slower than the slowest speed, and a last step a little too short.
+-- A turn to the right that is too sharp, and a square corner, which keeps the length and is still a turn.
+example : ¬ SteadySteps [0, 1] (walkOf [(0, 1 / 8), (1 / 255, 1 / 8)]) 2 (1 / 8) 1 2 (1 / 4) 1 :=
+  fun h => absurd (h.turns_gently 0) (by decide)
+example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 0), (0, 1 / 8)]) 2 (1 / 8) 1 2 (1 / 4) 1 := fun h => absurd (h.turns_gently 0) (by decide)
+-- Steps slower than the slowest speed, a last step a little too short, and a first one.
 example : ¬ SteadySteps [0, 1] straightWalk 2 (1 / 8) 2 2 (1 / 2) 1 := fun h => absurd (h.never_stops 0) (by decide)
 example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 0), (31 / 256, 0)]) 2 (1 / 8) 1 2 (1 / 4) 1 := fun h => absurd (h.never_stops 1) (by decide)
--- Steps faster than the top speed, and a last step a little too long.
+example : ¬ SteadySteps [0, 1] (walkOf [(31 / 256, 0), (1 / 8, 0)]) 2 (1 / 8) 1 2 (1 / 4) 1 := fun h => absurd (h.never_stops 0) (by decide)
+-- Steps faster than the top speed, a last step a little too long, and a first one.
 example : ¬ SteadySteps [0, 1] straightWalk 2 (1 / 16) 3 3 1 (4 / 3) := fun h => absurd (h.top_speed 0) (by decide)
 example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 0), (1 / 8, 1 / 256)]) 2 (1 / 8) 1 1 (1 / 4) 1 :=
   fun h => absurd (h.top_speed 1) (by decide)
+example : ¬ SteadySteps [0, 1] (walkOf [(1 / 8, 1 / 256), (1 / 8, 0)]) 2 (1 / 8) 1 1 (1 / 4) 1 :=
+  fun h => absurd (h.top_speed 0) (by decide)
 -- A strength too small for the turning, and one too large.
 example : ¬ SteadySteps [0, 1] straightWalk 2 (1 / 8) 1 2 (1 / 4) (1 / 2) := fun h => absurd h.strong_enough (by decide)
 example : ¬ SteadySteps [0, 1] straightWalk 2 (1 / 8) 1 2 (1 / 8) 1 := fun h => absurd h.strong_enough (by decide)
@@ -120,6 +131,9 @@ example : ¬ RoomToGrow [0, 1] (walkOf [(0, 0), (0, 1 / 4)]) 2 2 (1 / 8) 3 :=
   fun h => absurd (h.steps 1 (by decide) 1) (by unfold Within; decide)
 example : ¬ RoomToGrow [0, 1] (walkOf [(0, 0), (0, -1 / 4)]) 2 2 (1 / 8) 3 :=
   fun h => absurd (h.steps 1 (by decide) 1) (by unfold Within; decide)
+-- A first step too far to the right.
+example : ¬ RoomToGrow [0, 1] (walkOf [(1 / 4, 0), (0, 0)]) 2 2 (1 / 8) 3 :=
+  fun h => absurd (h.steps 0 (by decide) 0) (by unfold Within; decide)
 -- Strength, step and room may all be 0, and neither of the first two may be less.
 example : RoomToGrow [0, 1] (walkOf []) 2 0 0 0 := ⟨by decide, by decide, by unfold Within; decide, by decide⟩
 example : ¬ RoomToGrow [0, 1] (walkOf []) 2 (-1) 0 (1 / 2) := fun h => absurd h.strength (by decide)
