@@ -50,7 +50,10 @@ doesn't apply. The zeros need not leave the line there; page 2.2.5 has a hand pr
 
 ## Known vs new
 
-- **Known:** the zeros of this family are real for a ≤ 1 by Pólya's theorem of 1918; Bernoulli's inequality for real powers.
+- **Known:** the zeros of this family are real for a ≤ 1 by Pólya's theorem of 1918 (page
+  [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md) says which form); applied to this very family, with one zero in
+  each stretch from kπ to (k + 1)π, in Proposition 7.1 of [arXiv 2110.01885](https://arxiv.org/abs/2110.01885); Bernoulli's
+  inequality for real powers.
 - **Reframed:** proved from the library's own pieces, for constructive reals p and a, with no cited theorem and no choice.
 - **Unsure:** the shared floor, as on page [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md).
 

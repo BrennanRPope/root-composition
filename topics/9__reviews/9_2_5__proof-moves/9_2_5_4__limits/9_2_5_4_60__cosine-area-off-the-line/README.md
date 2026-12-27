@@ -50,10 +50,19 @@ area has v = 0. The weight that is 0 everywhere falls to 0 and bends down too, a
 
 ## Known vs new
 
-- **Known:** that the zeros are real is Pólya's (1918, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2; quoted as
-  Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)).
+- **Known:** the theorem is Pólya's (1918, *Über die Nullstellen gewisser ganzer Funktionen*, Math. Z. 2), read here in three later
+  papers that report it, not in the paper itself. They give it in two forms.
+  - *Where the positive zeros lie.* A positive, falling, concave curve has one simple zero in each stretch from kπ to (k + 1)π,
+    k = 1, 2, …, and no other positive zero (Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)).
+  - *All zeros are real.* A positive weight that never falls has a sine transform with only real zeros (Theorem 1.1 in
+    [arXiv 2312.00426](https://arxiv.org/abs/2312.00426)). For a weight with a slope and F(1) = 0, one integration by parts,
+    z·∫F(x)·cos(zx) dx = ∫(−F′(x))·sin(zx) dx, turns that into the statement for a falling, concave curve. Dimitrov and Rusev's
+    survey (*Zeros of entire Fourier transforms*, East J. Approx. 17, 2011, section 6) lists that statement too.
+
+  This page proves the second form, by another road: no slope and no integration by parts, only 2F(x + d) ≥ F(x) + F(x + 2d). It
+  doesn't say where the zeros lie on the line.
 - **Reframed:** a direct proof with no cited theorem, no slope and no choice.
-- **Unsure:** the explicit floor. A short search didn't turn it up; Pólya's paper itself was not read.
+- **Unsure:** the explicit floor. A short search didn't turn it up.
 
 ## Files
 

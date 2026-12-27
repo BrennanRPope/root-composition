@@ -95,7 +95,7 @@ for part of that range.
 ## Known vs new
 
 - **Known:** that a falling, concave curve has a cosine transform with only real zeros is Pólya's (1918, *Über die
-  Nullstellen gewisser ganzer Funktionen*, Math. Z. 2; quoted as Theorem B in [arXiv 2110.01885](https://arxiv.org/abs/2110.01885)). That rising coefficients keep a polynomial's zeros in the
+  Nullstellen gewisser ganzer Funktionen*, Math. Z. 2; page [9.2.5.4.60](../9_2_5_4_60__cosine-area-off-the-line/README.md) says which form each later paper gives). That rising coefficients keep a polynomial's zeros in the
   unit disk is Eneström's (1893) and Kakeya's (1912), and taking a polynomial down one degree at a time against its reverse is Schur's
   and Cohn's.
 - **Reframed:** the same road with each cited theorem replaced by an identity, so nothing is divided and equal falls need no separate case.
