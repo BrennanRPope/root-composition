@@ -62,4 +62,7 @@ def parity (s : Nat) : Fin 2 := Fin.ofNat 2 s
 /-- The same for half the run, rounded down: runs 0 to 4 give 0, 0, 1, 1, 0. -/
 def halfParity (s : Nat) : Fin 2 := Fin.ofNat 2 (s / 2)
 
+/-- Three answers with arrows 1, −2 and 0, so with 1 cell, 4 cells and none. -/
+def arrows (s : Fin 3) : Int := [1, -2, 0].getD s.val 0
+
 end SmallTables

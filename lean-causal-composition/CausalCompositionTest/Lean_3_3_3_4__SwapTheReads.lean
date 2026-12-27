@@ -32,12 +32,14 @@ private def ownSetting : Writer Bool := fun _ _ _ setting => setting
 example : OrderFree ownSetting true := by unfold OrderFree; decide
 example : ¬ OrderFree turning false := by unfold OrderFree; decide
 
-/-- Only a B that comes second, both settings yes, turns its value over. -/
-private def once : Writer Bool := fun _ log place setting =>
-  setting ^^ (log.any fun earlier => decide (place = .B) && setting && earlier.setting)
+/-- Each reading writes its own setting. Only the reading at `mover` turns it over, when it comes second and both settings are yes. -/
+private def secondTurns (mover : Place) : Writer Bool := fun _ log place setting =>
+  setting ^^ (log.any fun earlier => decide (place = mover) && setting && earlier.setting)
 
--- One value at one setting pair is enough to show the order.
-example : ¬ OrderFree once true := by unfold OrderFree; decide
+-- One value at one setting pair is enough to show the order. At (yes, yes), A first and then B first: with B moving, (yes, no) and
+-- (yes, yes); with A moving, (yes, yes) and (no, yes).
+example : ¬ OrderFree (secondTurns .B) true := by unfold OrderFree; decide
+example : ¬ OrderFree (secondTurns .A) true := by unfold OrderFree; decide
 -- So is a pair whose settings differ, when equal settings show nothing.
 example : ¬ OrderFree (fun _ log _ setting => setting ^^ log.any fun earlier => setting && !earlier.setting : Writer Bool) true := by
   unfold OrderFree; decide
@@ -57,24 +59,27 @@ example : ¬ OrderFree (fun _ log _ setting => setting ^^ log.any fun earlier =>
 -- B writes yes, yes, no, yes after A and yes, no, yes, no before it. A writes no, no, yes, yes and yes, no, yes, yes.
 #guard changesAtB turning false = 3
 #guard changesAtA turning false = 1
--- Only B's value at (yes, yes) moves.
-#guard (changesAtB once true, changesAtA once true) = (1, 0)
+-- Only one value at (yes, yes) moves: B's, or A's.
+#guard (changesAtB (secondTurns .B) true, changesAtA (secondTurns .B) true) = (1, 0)
+#guard (changesAtB (secondTurns .A) true, changesAtA (secondTurns .A) true) = (0, 1)
 #guard (changesAtB ownSetting true, changesAtA ownSetting true) = (0, 0)
 
 /-- With no start, each its own setting: 1 − 1 − 1 − 1. With one, as above. -/
-private def either : Writer (Option Bool) := fun start log place setting => match start with
+private def ownOrTurning : Writer (Option Bool) := fun start log place setting => match start with
   | none => ownSetting true log place setting
   | some turned => turning turned log place setting
 
 -- −2 − 4 − 2, and 0 + 3 + 0.
-#guard (totalSum either [none, some false, none], totalChanges either [none, some false, none]) = (-8, 3)
-#guard (totalSum either [], totalChanges either []) = (0, 0)
+#guard (totalSum ownOrTurning [none, some false, none], totalChanges ownOrTurning [none, some false, none]) = (-8, 3)
+#guard (totalSum ownOrTurning [], totalChanges ownOrTurning []) = (0, 0)
 
 /-! ## The forty runs -/
 
 -- Half the runs have a yes as A's special setting, and here B's value is yes only when A's setting is yes and B's no.
 #guard tally (fun start a b => (start.a₀, a && !b)) true false true true = 20
 #guard tally (fun start a b => (start.a₀, a && !b)) false true true true = 0
+-- The first value asked for is A's: at (no, yes) B writes no, and A writes yes in half the runs.
+#guard tally (fun start a b => (start.a₀, a && !b)) false true true false = 20
 
 -- The special pair is (yes, no): A then writes no, yes and B no, no, so the pairs agree, agree, differ, differ, and only (yes, no) is lost.
 #guard [false, true].map (alone ⟨true, false, false, false⟩ .A) = [false, true]
@@ -85,7 +90,8 @@ private def either : Writer (Option Bool) := fun start log place setting => matc
 -- A asks with its own setting first, and so does B.
 #guard pairs.map (fun pair => special ⟨true, false, false, false⟩ .A pair.1 pair.2) = [false, false, true, false]
 #guard pairs.map (fun pair => special ⟨true, false, false, false⟩ .B pair.1 pair.2) = [false, true, false, false]
--- A run that makes up for the pair wins all four, and one that doesn't loses it. Only B's value at that pair moves with the order.
+-- A run that makes up for the pair wins all four, and one that doesn't loses it. Only the values at that pair move with the order:
+-- there A first writes (yes, yes) and B first (no, no), since whoever is second turns its own value over.
 #guard chshOf (writeAThenB fortyWriter ⟨true, false, false, true⟩) = 4
 #guard chshOf (writeAThenB fortyWriter ⟨true, false, false, false⟩) = 2
 #guard pairs.map (fun pair => writeBThenA fortyWriter ⟨true, false, false, true⟩ pair.1 pair.2) =
