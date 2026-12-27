@@ -193,6 +193,7 @@ coasting
 cocycle
 code
 coefficient
+coefficients
 coin
 collapse
 collinear

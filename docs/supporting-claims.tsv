@@ -467,6 +467,7 @@ K465	Euler's formula e^(it) = cos t + i sin t	1
 K466	cos and sin of a number (continuity of cos and sin)	1		
 K467	Gregory's sum is the angle of 1 + ix (arctan and the tangent half-angle formulas)	1		
 K468	cos (π/2) = 0 (π is the turning point of cos)	1		
+K771	The cosine falls steadily from 0 to π	1		
 K469	Fundamental theorem of calculus (area under a curve)	1		
 K470	Integral is linear, keeps order and adds over adjacent intervals	1		
 K471	Area under e^(−t) from 0 to X is 1 − e^(−X)	1		

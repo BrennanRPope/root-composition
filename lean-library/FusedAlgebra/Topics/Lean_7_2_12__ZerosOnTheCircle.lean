@@ -10,8 +10,8 @@
   each angle (2j + 1)·(quarter turn)/n gives a zero of Tₙ (`cheb_zero_of_quarter_turns`): the zeros are the shadows of evenly
   spaced points on the circle.
 
-  This lists the zeros; that the first n of them are n different numbers is not proved here. It needs the cosine to fall
-  steadily from 0 to π on the constructive reals. That every zero is real is `ChebyshevCircle.zeros_real_inside`.
+  This lists the zeros. That the first n of them are n different numbers, and that there are no others, is counted in
+  Lean_7_2_12__ZerosCounted. That every zero is real is `ChebyshevCircle.zeros_real_inside`.
 
   Known: Tₙ(cos θ) = cos nθ (the usual definition) and the zeros cos((2j + 1)π/(2n)).
 -/
@@ -119,30 +119,34 @@ theorem cheb_zero_of_quarter_turns {X : Bracket α} {n j : Nat} (h : times X n �
   rw [cheb_cos]
   exact (BracketConstructiveReal.sound (cosOfNumber_congr h)).trans (cos_odd_quarter_turns j)
 
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] [OrderedFieldFacts.WholeCeiling α] in
+/-- An angle taken m times, as a number: m·X. -/
+theorem mk_times (X : Bracket α) : ∀ m : Nat, BracketConstructiveReal.mk (times X m) =
+    BracketConstructiveReal.ofQ (m : α) * BracketConstructiveReal.mk X
+  | 0 => by
+    show BracketConstructiveReal.ofQ 0 = BracketConstructiveReal.ofQ ((0 : Nat) : α) * _
+    rw [Semiring.natCast_zero]
+    show (0 : BracketConstructiveReal α) = 0 * _
+    constructive_ring
+  | m + 1 => by
+    show BracketConstructiveReal.mk (times X m) + BracketConstructiveReal.mk X = _
+    rw [mk_times X m, Semiring.natCast_succ, BracketConstructiveReal.ofQ_add]
+    show _ = (_ + 1) * _
+    constructive_ring
+
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] [OrderedFieldFacts.WholeCeiling α] in
+/-- A share c of an angle, as a number: c·X. -/
+theorem mk_scale (c : α) (X : Bracket α) : BracketConstructiveReal.mk (scale c X) = BracketConstructiveReal.ofQ c * BracketConstructiveReal.mk X :=
+  BracketConstructiveReal.sound (equal_of_points fun k =>
+    ⟨_, _, scale_holds _ (holds_lo X k), mul_holds (ofRat_holds _ k) (holds_lo X k), rfl⟩)
+
 /-- A share 1/n of an angle, taken n times, is the angle; so every j has such an X, namely (2j + 1)·(quarter turn)/n. -/
 theorem times_scale (Y : Bracket α) {n : Nat} (hn : 0 < n) : times (scale (1 / (n : α)) Y) n ≈ Y := by
-  have ht : ∀ (X : Bracket α) (m : Nat), BracketConstructiveReal.mk (times X m) =
-      BracketConstructiveReal.ofQ (m : α) * BracketConstructiveReal.mk X := by
-    intro X m; induction m with
-    | zero =>
-      show BracketConstructiveReal.ofQ 0 = BracketConstructiveReal.ofQ ((0 : Nat) : α) * _
-      rw [Semiring.natCast_zero]
-      show (0 : BracketConstructiveReal α) = 0 * _
-      constructive_ring
-    | succ m ih =>
-      show BracketConstructiveReal.mk (times X m) + BracketConstructiveReal.mk X = _
-      have e : BracketConstructiveReal.ofQ ((m + 1 : Nat) : α) = BracketConstructiveReal.ofQ (m : α) + 1 := by
-        rw [Semiring.natCast_succ]
-        exact BracketConstructiveReal.sound (equal_of_points fun k => ⟨_, _, ofRat_holds _ k, add_holds (ofRat_holds _ k) (ofRat_holds _ k), rfl⟩)
-      rw [ih, e]; constructive_ring
-  have hs : BracketConstructiveReal.mk (scale (1 / (n : α)) Y) = BracketConstructiveReal.ofQ (1 / (n : α)) * BracketConstructiveReal.mk Y :=
-    BracketConstructiveReal.sound (equal_of_points fun k =>
-      ⟨_, _, scale_holds _ (holds_lo Y k), mul_holds (ofRat_holds _ k) (holds_lo Y k), rfl⟩)
   have hone : BracketConstructiveReal.ofQ (n : α) * BracketConstructiveReal.ofQ (1 / (n : α)) = 1 :=
     BracketConstructiveReal.sound (equal_trans (mul_ofRat_equal _ _) (equal_of_points fun k => ⟨_, _, ofRat_holds _ k, ofRat_holds _ k,
       OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_pos.mpr hn))⟩))
   refine BracketConstructiveReal.exact ?_
-  rw [ht, hs]
+  rw [mk_times, mk_scale]
   calc BracketConstructiveReal.ofQ (n : α) * (BracketConstructiveReal.ofQ (1 / (n : α)) * BracketConstructiveReal.mk Y)
       = (BracketConstructiveReal.ofQ (n : α) * BracketConstructiveReal.ofQ (1 / (n : α))) * BracketConstructiveReal.mk Y := by constructive_ring
     _ = BracketConstructiveReal.mk Y := by rw [hone]; constructive_ring
