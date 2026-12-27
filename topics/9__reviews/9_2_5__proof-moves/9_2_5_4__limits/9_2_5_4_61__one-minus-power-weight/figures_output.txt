@@ -1,0 +1,3 @@
+every weight shown bends down: True
+(1 - x^2)^2 bends down: False
+twice the area over floor at least 1 everywhere tried: True
