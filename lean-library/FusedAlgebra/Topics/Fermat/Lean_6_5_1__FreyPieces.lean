@@ -476,14 +476,12 @@ theorem exists_root_iff_exists_square {R : Type} [Lean.Grind.CommRing R] {half :
       _ = (half * 2) * (half * 2) * a := by constructive_ring
       _ = a := by rw [h]; constructive_ring
 
-/-- 3e. **When the Frey node splits, read in whole numbers**: for an odd q, T² + T − a2 has a root mod q exactly when B − A
-    is a square mod q. At a prime dividing A that square is B, and at one dividing B it is −A.
-    Plain words: the two tangent directions at the crossing are whole numbers mod q exactly when B − A is a square there.
-    Formal: for 4·a2 = B − A − 1 and q odd (prime or not), (∃ t, q ∣ t² + t − a2) ↔ (∃ s, q ∣ s² − (B − A)). Standard terms:
-    split multiplicative reduction of the Frey curve, away from 2.
+/-- 3e. The quadratic behind the node's two directions: for an odd q, T² + T − a2 has a root mod q exactly when B − A is a square
+    mod q. This is about the quadratic alone; `node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`
+    says where it speaks of the curve.
     Shape: the same completed square as `exists_root_iff_exists_square`, 4(t² + t − a2) = (2t + 1)² − (B − A), counted mod q,
     where (q + 1)/2 is the half. -/
-theorem node_splits_exactly_when_difference_is_square_modulo_odd_number {A B a2 q : Int} (second_coefficient : 4 * a2 = B - A - 1) (odd : q % 2 = 1) :
+theorem exists_dvd_mul_self_add_sub_iff_exists_dvd_mul_self_sub {A B a2 q : Int} (second_coefficient : 4 * a2 = B - A - 1) (odd : q % 2 = 1) :
     (∃ t, q ∣ t * t + t - a2) ↔ ∃ s, q ∣ s * s - (B - A) := by
   obtain ⟨n, hn⟩ : ∃ n, q = 2 * n + 1 := ⟨q / 2, by constructive_linarith_cases⟩
   constructor
@@ -504,6 +502,36 @@ theorem node_splits_exactly_when_difference_is_square_modulo_odd_number {A B a2 
     refine ⟨(n + 1) * (n + 1) * D - (q + 2) * X, ?_⟩
     calc X = (n + 1) * (n + 1) * (4 * X) - (2 * n + 1) * (2 * n + 1 + 2) * X := by constructive_ring
       _ = q * ((n + 1) * (n + 1) * D - (q + 2) * X) := by rw [four, ← hn]; constructive_ring
+
+/-- 3e. **When the Frey node splits, read in whole numbers.** Where an odd q divides a4 (every odd prime dividing A·B does), the curve
+    Y² + XY = X³ + a2X² + a4X crosses itself at the origin mod q. Leave out X³, which is flat there, and what is left is two lines
+    Y = mX and Y = nX, with whole-number slopes mod q, exactly when B − A is a square mod q. At a prime dividing A that square is B,
+    and at one dividing B it is −A.
+    Plain words: the two branches at the crossing point in whole-number directions exactly when B − A is a square there.
+    Formal: for 4·a2 = B − A − 1, q odd (prime or not) and q ∣ a4, there are m, n with Y² + XY − (X³ + a2X² + a4X) ≡
+    (Y − mX)(Y − nX) − X³ mod q for all X, Y exactly when q ∣ s² − (B − A) for some s. At an odd prime dividing A + B the crossing is
+    elsewhere, and this says nothing about it. Standard terms: split multiplicative reduction of the Frey curve, away from 2
+    (Silverman, The Arithmetic of Elliptic Curves, VII.5), with ℤ/q as the residue ring. -/
+theorem node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number {A B a2 a4 q : Int}
+    (second_coefficient : 4 * a2 = B - A - 1) (odd : q % 2 = 1) (crossing_at_origin : q ∣ a4) :
+    (∃ m n, ∀ X Y : Int, q ∣ Y * Y + X * Y - (X * X * X + a2 * (X * X) + a4 * X) - ((Y - m * X) * (Y - n * X) - X * X * X)) ↔
+      ∃ s, q ∣ s * s - (B - A) := by
+  rw [← exists_dvd_mul_self_add_sub_iff_exists_dvd_mul_self_sub second_coefficient odd]
+  obtain ⟨d, hd⟩ := crossing_at_origin
+  constructor
+  · rintro ⟨m, n, lines⟩
+    -- read the two sides at (1, 0) and (1, 1): m·n ≡ −a2 and m + n ≡ −1
+    obtain ⟨b, hb⟩ := lines 1 0
+    obtain ⟨c, hc⟩ := lines 1 1
+    refine ⟨m, b - m * b + m * c + d, ?_⟩
+    calc m * m + m - a2
+        = (1 - m) * (0 * 0 + 1 * 0 - (1 * 1 * 1 + a2 * (1 * 1) + a4 * 1) - ((0 - m * 1) * (0 - n * 1) - 1 * 1 * 1)) +
+            m * (1 * 1 + 1 * 1 - (1 * 1 * 1 + a2 * (1 * 1) + a4 * 1) - ((1 - m * 1) * (1 - n * 1) - 1 * 1 * 1)) + a4 := by constructive_ring
+      _ = q * (b - m * b + m * c + d) := by rw [hb, hc, hd]; constructive_ring
+  · rintro ⟨t, c, hc⟩
+    refine ⟨t, -1 - t, fun X Y => ⟨c * (X * X) - d * X, ?_⟩⟩
+    calc _ = (t * t + t - a2) * (X * X) - a4 * X := by constructive_ring
+      _ = _ := by rw [hc, hd]; constructive_ring
 
 /-- 3e. At 2: A odd and 32 ∣ B make c4 odd and 4 ∣ Δ, so 2 is a bad prime with a node. -/
 theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 32 ∣ B)

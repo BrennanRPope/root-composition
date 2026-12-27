@@ -205,6 +205,10 @@ theorem nilpotent_element_has_inverse_on_every_dial {a : R} {m : Nat} (power_zer
     circK k a (-a * geom (-(k * a)) m) = 0 :=
   circK_neg_mul_geom_eq_zero (by rw [OrderedFieldFacts.mul_pow, power_zero]; constructive_ring)
 
+/-- The same in the library's own words (page 0.1.8): a nilpotent element is undoable on every dial. -/
+theorem undoableOnEveryDial_of_pow_eq_zero {a : R} {m : Nat} (power_zero : a ^ m = 0) : UndoableOnEveryDial a :=
+  fun k => ⟨_, nilpotent_element_has_inverse_on_every_dial power_zero k⟩
+
 /-- So with a nilpotent weight, (R, ◯[k]) is a commutative group. -/
 theorem nilpotent_weight_group (k : R) (m : Nat) (hk : k ^ m = 0) : CommGroupLaws (circK k) 0 :=
   { toCommMonoidLaws := circK_commMonoid k

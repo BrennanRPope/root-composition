@@ -118,9 +118,12 @@ Contribution culture: upstream accepts AI-assisted code (there is an `FLT/Slop/`
 **Status, Nov 27, 2026:** items 1 to 3 are done and build with mathlib; see [`lean/`](lean/). The
 Frey model is proved minimal with good or multiplicative reduction over every DVR, and mathlib's
 split condition is shown to match the circle-operation node law (away from 2: split exactly when
-B − A is a square mod the prime). Since Dec 27, 2026 the core library has that last test in whole numbers, for every odd
-number in place of the prime and without Mathlib or choice (`node_splits_exactly_when_difference_is_square_modulo_odd_number`,
-page 6.5.1). The torsion `group_theory_lemma` and the Galois action laws were
+B − A is a square mod the prime). Since Dec 27, 2026 the core library has the
+whole-number form of that condition, without Mathlib or choice
+(`node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`, page 6.5.1): for an odd number q dividing a₄, prime
+or not, the curve mod q crosses itself at the origin in two lines with whole-number slopes exactly when B − A is a square mod q. It
+covers residue rings ℤ/q only. That these two lines are mathlib's split multiplicative reduction, over any discrete valuation ring,
+is proved only here, in `frey_hasSplit_iff`. The torsion `group_theory_lemma` and the Galois action laws were
 carried over from the fork. Nothing was sent upstream.
 
 **Update, Nov 27, 2026 (later):** item 4 is started. The Tate curve is written as a Mathlib
