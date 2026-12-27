@@ -1,0 +1,7 @@
+PASS  P1 one turn for all, pair picks and own motion are one demand: of the 3125 rules on a dial of five marks for nought to four strands, 125 give each two strands one turn, and they are the ones that add it for each pair pick, and the ones where strands standing by only run the zero
+PASS  P2 a meeting adds no turn: one, two and three strands on dials 1 to 3: turn each strand, and every corner of the record turns by its own strands' turns multiplied, exactly
+PASS  P3 a turn for each item grows: on dial 1 the turn for two is 1, 2, 4, 8 and so on with who stands by; on dial 0 there is none; one turn for each pair gives 1 throughout
+PASS  P4 of the three, only a turn for each pair gives the clock net: 320 strands in two cells, 60 ticks: with a turn for each pair the average hand is off the clock net by at most 0.20 of a radian and is 0.88 long over the last twenty. With a turn for each strand alone it is off by 1.98. With a turn for each item of the record it is off by 1.81, and only 0.36 long
+PASS  P5 strands standing by in both cells don't show: 60 strands that move, and 1, 5 or 30 more in each cell that only stand by: with a turn for each pair the average hand is the same at every tick, to 2e-14; with a turn for each item it differs by 0.99
+PASS  P6 strands standing by in one cell set its clock going: nothing moves between the cells, and 0, 10, 20 or 40 strands stand by in one: with a turn for each pair the gap runs by that many turns a tick; without one it doesn't run at all
+6 of 6 pass

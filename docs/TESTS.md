@@ -137,8 +137,8 @@ Not tested yet, most fundamental first:
   `python3 tools/untested_definitions.py --all` counts them by file.
 - **The other files of the proof moves:** on page 9.2.5.1 `Animate`, `Curves`, `InvariantDerivative`, `LevelSets` and
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
-- **Walks and curves:** `FillEveryLayer` and `WhatTheLayersPinDown` (page 9.2.5.9.1.4), `UndoneSteps` (9.2.5.9.1.6), and
-  `SameCurve` and `SteadyCurves` (9.2.5.9.1.7).
+- **Conditions inside one proof** (page 9.2.5.9.1.7, `SameCurve`): `Paced`, `Fits`, `Ready`, `FineFor`, `Choices` and `Written`, which
+  gather what its steps need of each other.
 - **Numbers as shrinking brackets** (areas, angles, Γ): that a bracket holds the number its name says.
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.

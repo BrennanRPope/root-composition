@@ -19,9 +19,6 @@ is up. -/
 #guard [[], [0], [1, 0], [0, 1]].map (walkSum walkCorner · 2) = [1, 1, 6, -1]
 #guard [[], [0], [1, 0]].map (walkSum walkCorner · 0) = [1, 0, 0]
 
-/-- The word's letters read as the digits of a number. -/
-private def digits (word : List Nat) : Nat := word.foldl (10 * · + ·) 0
-
 -- 3 before, between and after 1 and 2: 312 + 132 + 123.
 #guard insertedSum (fun word => (digits word : Int)) 3 [1, 2] = 567
 #guard insertedSum (fun word => (digits word : Int)) 3 [1] = 44
@@ -82,9 +79,6 @@ example : IsCut (fun | 0 => 0 | 1 => 0 | 2 => 2 | _ => -9 : Nat → Fraction) 2 
 #guard [0, 1 / 2, 2].map (squareCurve.place false) = [0, 1 / 2, 2]
 #guard squareCurve.speed = 5
 #guard squareCurve.reach = 10
-
-/-- From time 1/2 to time 1. -/
-private def middlePart : Curve Bool (1 / 2 : Fraction) 1 := squareCurve.part (by decide) (by decide) (by decide)
 
 #guard ([1 / 2, 1].map (middlePart.place true), middlePart.speed, middlePart.reach) = ([1 / 4, 1], 5, 5 / 2)
 
