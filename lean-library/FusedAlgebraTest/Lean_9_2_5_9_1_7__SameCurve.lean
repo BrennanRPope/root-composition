@@ -36,6 +36,7 @@ private def walkStep : Nat → Nat → Fraction := stepOf fun t direction => wal
 
 -- From size 3 and needle 1, 4: 3 + 2·(4·1 − 2·4), 1 + 3·4 and 4 − 3·2.
 #guard readingPair (pull [0, 1] 2 (walkStep 2) (3, fun i => if i = 0 then 1 else 4)) = (-5, 13, -2)
+#guard readingPair (pull [0] 2 (walkStep 2) (3, fun i => if i = 0 then 1 else 4)) = (11, 13, -2)
 #guard readingPair still = (1, 0, 0)
 #guard [0, 1, 2, 3].map (fun s => readingPair (carry [0, 1] 2 walkStep still s)) = [(1, 0, 0), (1, 2, 1), (3, 1, 4), (-5, 13, -2)]
 -- One step from size 3 and needle 1, 4: 3 + 2·(2·1 + 1·4), 1 + 3·2 and 4 + 3·1.
@@ -53,8 +54,9 @@ example : EveryFineEnough fun n => 3 ≤ n := ⟨3, fun _ h => h⟩
 example : ¬ EveryFineEnough fun n => n = 3 := fun ⟨start, always⟩ =>
   Nat.succ_ne_self start ((always (start + 1) (Nat.le_succ start)).trans (always start (Nat.le_refl start)).symm)
 -- True again and again isn't enough: after every even stage comes an odd one.
-example : ¬ EveryFineEnough fun n => n % 2 = 0 := fun ⟨start, always⟩ => by
-  have := always start (Nat.le_refl start); have := always (start + 1) (Nat.le_succ start); omega
+example : ¬ EveryFineEnough fun n => n % 2 = 0 := fun ⟨start, always⟩ =>
+  have even : start % 2 = 0 := always start (Nat.le_refl start);
+  absurd (always (start + 1) (Nat.le_succ start)) (by show ¬ (start + 1) % 2 = 0; rw [Nat.add_mod, even]; decide)
 
 -- t² from 0 to 2 in two steps: 1 across each time, and up 1, then 3.
 #guard [0, 1].map (fun t => (squareCurve.stepsAt 1 t false, squareCurve.stepsAt 1 t true)) = [(1, 1), (1, 3)]
