@@ -58,7 +58,7 @@ theorem gaps_of_one_table_total_zero (o : Row C) (value : C → Int) : total (ga
 theorem total_gap_unchanged_by_own_zeros (o : Row C) (gap zero : C → Int) : (total fun j => gap j + gapOf o zero j) = total gap := by
   rw [total_add, gaps_of_one_table_total_zero, Int.add_zero]
 
-/-- **A look leaves an arrow of no table.** Plain words: someone looks, and the path is here. Its arrow stays in this one cell. If it points across at all, no value for each clock gives it, whatever the values and however big the ring.
+/-- **A look leaves an arrow of no table.** Plain words: someone looks, and the thing that follows the path is here. Its arrow stays in this one cell. If it points across at all, no value for each clock gives it, whatever the values and however big the ring.
 Shape: a staircase that closes on itself can't have just one step. -/
 theorem look_leaves_arrow_of_no_table (o : Row C) {across : Int} (points : across ≠ 0) (here : C) : ¬ ∃ (scale : Int) (value : C → Int), ∀ j, off scale (value j) (value (o.back j)) = across * unit here j := fun ⟨scale, value, made⟩ => points <| by
   have left : (total fun j => scale * gapOf o value j) = 0 := by rw [total_times, gaps_of_one_table_total_zero, Int.mul_zero]

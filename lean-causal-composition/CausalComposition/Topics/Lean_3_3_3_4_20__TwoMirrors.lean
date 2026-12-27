@@ -335,7 +335,7 @@ theorem inside_all (c : Int) (s : Nat → Int) (n : Nat) (some : 0 < whole c s n
   · rw [show unit j i = 1 from ite_eq_left e, Int.mul_one]
   · rw [inside_only c s n p j q i e, Int.zero_mul, Int.zero_mul]
 
-/-- **Reading off where a path is.** For any set of cells: if the squares there add up to w times N, it is found there in w out of N runs. -/
+/-- **Reading off where a thing is.** For any set of cells: if the squares there add up to w times N, it is found there in w out of N runs. -/
 theorem odds_among (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C) (look : C → Bool) (w : Int)
     (counts : (total fun q => total fun i => if look i = true then mirror c s o n (inside c s n p j) q i * mirror c s o n (inside c s n p j) q i else 0) = w * whole c s n) :
     ((whole c s n : Int) : Moves.Fraction) * sh.share ((ticked c s o n h some p j).read ⟨Bool⟩ (fun x => look x.2) true) = (w : Moves.Fraction) := by

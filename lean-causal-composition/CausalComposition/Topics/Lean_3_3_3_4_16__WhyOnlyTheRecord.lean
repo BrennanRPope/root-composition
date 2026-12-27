@@ -194,7 +194,7 @@ theorem steps_from_rest : ∀ l : Log X, ∃ (z : X.Ways) (s : List (Step X)), l
 
 /-- **Only the record counts.**
 Plain words: two logs that leave the same record come equally often, whatever else was done or written along the way. Nothing that was given compares two pasts: only that what comes next reads the record, that a step is what it does, that idle paths change nothing, and that runs are counted.
-Shape: two paths to one place. Look at the start, where both stand at rest: from there on the look has wiped out all but the place they reach.
+Shape: two roads to one place. Look at the start, where both stand at rest: from there on the look has wiped out all but the place they reach.
 Formal: for local shares in a commutative ring where only 0 has square 0, logs with m·record = n·record' and m²·scale = n²·scale' (m, n positive) have equal shares. -/
 theorem only_the_record_counts (o : LocalShares K) (reduced : ∀ u : K, u * u = 0 → u = 0) (l l' : Log X) (m n : Int) (hm : 0 < m) (hn : 0 < n) (same : ∀ x, m * l.record x = n * l'.record x) (fit : m * m * l.scale = n * n * l'.scale) : o.share l = o.share l' := by
   obtain ⟨z, s, rfl⟩ := steps_from_rest l

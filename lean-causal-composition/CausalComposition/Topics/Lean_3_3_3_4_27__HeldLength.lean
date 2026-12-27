@@ -341,7 +341,7 @@ end Clocks
 
 /-! ## 4. The tick of a path -/
 
-section Path
+section TimePath
 variable [Entries C] [DecidableEq C]
 
 /-- **A path's tick holds the total.** Plain words: the tick of 3.3.3.4.19 keeps the total of the squares over all the cells, whatever hands the cells show. Its two numbers may be any but both nought. (`line_turns` says it for arrows of any length.)
@@ -383,7 +383,7 @@ theorem tick_of_time_path_holds_length_of_no_cell (o : Row C) {k m : Int} (stays
     rw [← entry, beside, blank] at gone
     exact Int.mul_ne_zero goes goes gone
 
-end Path
+end TimePath
 
 /-! ## 5. The way round: a hand as a turn -/
 

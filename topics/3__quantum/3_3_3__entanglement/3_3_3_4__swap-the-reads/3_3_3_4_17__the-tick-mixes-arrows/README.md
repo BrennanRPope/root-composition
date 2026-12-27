@@ -25,7 +25,7 @@ Lean, 187 lines, with no real numbers and no choice: [`Lean_3_3_3_4_17__TheTickM
 2. `arrows_square_to_what_is_kept`: the squares of both arrows add up to (a + b)² × (motion² + strength × stretch), the kept quantity of axiom 3c;
 3. `mixing_turns`, `mixing_is_the_tick`: for a = m², b = k² the same step is a turn of the log's record, in whole numbers;
 4. `odds_of_crossing`: under the local rules of 3.3.3.4.16, a thing that stood at x is found at y one tick later in m² out of m² + k² runs: the strength of the pull;
-5. `every_turn_is_a_tick`: read y from a zero turned by a quarter, and the tick is the plain turn by k to m, times a turn that both cells share. A shared turn never shows in where the path is (`shared_turn_never_shows`). So every whole-number turn of two arrows comes from a tick;
+5. `every_turn_is_a_tick`: read y from a zero turned by a quarter, and the tick is the plain turn by k to m, times a turn that both cells share. A shared turn never shows in where the thing is (`shared_turn_never_shows`). So every whole-number turn of two arrows comes from a tick;
 6. `floor_leaves_a_true_mix`: if space has two directions or more, axioms 3b and 3c together leave both a and b above zero. Some stays, some crosses.
 
 ## How it was done

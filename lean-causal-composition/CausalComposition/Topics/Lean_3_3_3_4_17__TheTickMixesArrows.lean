@@ -177,7 +177,7 @@ theorem every_turn_is_a_tick (k m : Int) : times ownQuarter (times (mixing k m) 
   obtain ⟨p, q⟩ := x; obtain ⟨r, s⟩ := z
   cases p <;> cases q <;> cases r <;> cases s <;> entries [transpose, mixing, ownQuarter, together, plain, byHand, unit]
 
-/-- **A turn that both cells share never shows in where the path is.** It scales the squares at each place alike. -/
+/-- **A turn that both cells share never shows in where the thing is.** It scales the squares at each place alike. -/
 theorem shared_turn_never_shows (k m : Int) (v : Place.Ways → Int) (place : Bool) :
     let w := fun x => total fun y => together k m x y * v y
     w (place, false) * w (place, false) + w (place, true) * w (place, true) = (m * m + k * k) * (v (place, false) * v (place, false) + v (place, true) * v (place, true)) := by

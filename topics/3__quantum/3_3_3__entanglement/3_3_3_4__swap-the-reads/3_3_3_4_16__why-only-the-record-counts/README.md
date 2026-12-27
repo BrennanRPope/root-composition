@@ -8,7 +8,7 @@
 
 ![Above, two pasts of different steps lead from one start at rest to one and the same record, and the question is whether they come equally often. Below, a look is put right after the start, asking whether the paths are still at rest. The answer is always yes, so the look costs no runs. After it both pasts do the same to any record, so they are the same steps](figures/wr1_look_at_the_start.png)
 
-*The picture:* two paths to one place. Look at the start, where both still stand at rest. It costs nothing, since they are always found there. But after that look there is only one place left to come from, so two paths that end alike are one path.
+*The picture:* two roads to one place. Look at the start, where both still stand at rest. It costs nothing, since they are always found there. But after that look there is only one place left to come from, so two roads that end alike are one road.
 
 Lean, 256 lines, with no real numbers and no choice: [`Lean_3_3_3_4_16__WhyOnlyTheRecord.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_16__WhyOnlyTheRecord.lean). Checked besides: 4 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), about a second).
 
