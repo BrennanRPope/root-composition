@@ -291,7 +291,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_8__LogFunctions` | 35 | 8 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates` | 38 | 5 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors` | 7 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 49 | 11 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 48 | 10 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery` | 11 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing` | 87 | 46 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples` | 3 | 0 |

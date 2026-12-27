@@ -260,7 +260,7 @@ theorem step_interleaves {k h : R} {m : ι → ι → ι} {v : ι → R} (hv : �
 /-- **A chain of steps obeys the filling rule**: carry, with `composeKeepsInterleaving`. -/
 theorem layerAggregatesOfSteps_interleaves {k h : R} {m : ι → ι → ι} (l : List (ι → R))
     (hl : ∀ v ∈ l, ∀ i j, k * (v i * v j) = h * v (m i j)) : Interleaves h m ((layerAggregatesOfSteps k l).slope k) :=
-  (composeKeepsInterleaving k h m).fold step (fun _ => ()) l fun v hv => step_interleaves (hl v hv)
+  yield_aggregate_relation_by_stepwise_relation (composeKeepsInterleaving k h m) step (fun _ => ()) l fun v hv => step_interleaves (hl v hv)
 
 /-- The slope of a chain is k to the number of letters, times the iterated sum (grow, with the leading 1). -/
 theorem slope_layerAggregatesOfSteps (k : R) (l : List (ι → R)) : ∀ w, (layerAggregatesOfSteps k l).slope k w = k ^ w.length * iteratedSum l w
@@ -466,7 +466,7 @@ theorem interleaveSum_near_weight_zero (m : κ → κ → κ) (b : κ → α) (h
 theorem productOfDirections_within {f b : κ → α} (h : ∀ i, -(b i) ≤ f i ∧ f i ≤ b i) : ∀ w : List κ,
     -(productOfDirections b w) ≤ productOfDirections f w ∧ productOfDirections f w ≤ productOfDirections b w := fun w => by
   have one := OrderedFieldFacts.zero_lt_one (α := α)
-  have c := (⟨fun a b => -b ≤ a ∧ a ≤ b, ⟨by constructive_linarith, OrderedFieldFacts.le_refl⟩, fun h h' => Limits.SeriesProduct.mul_within h h'⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1).fold f b w
+  have c := yield_aggregate_relation_by_stepwise_relation (⟨fun a b => -b ≤ a ∧ a ≤ b, ⟨by constructive_linarith, OrderedFieldFacts.le_refl⟩, fun h h' => Limits.SeriesProduct.mul_within h h'⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1) f b w
     fun i _ => h i
   rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL] at c
   rw [productOfDirections_eq_prodL, productOfDirections_eq_prodL]; exact c
@@ -474,9 +474,9 @@ theorem productOfDirections_within {f b : κ → α} (h : ∀ i, -(b i) ≤ f i 
 /-- Wider bounds give a wider product. -/
 theorem productOfDirections_mono {b b' : κ → α} (h0 : ∀ i, 0 ≤ b i) (h : ∀ i, b i ≤ b' i) : ∀ w : List κ,
     0 ≤ productOfDirections b w ∧ productOfDirections b w ≤ productOfDirections b' w := fun w => by
-  have c := (⟨fun a b => 0 ≤ a ∧ a ≤ b, ⟨OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one, OrderedFieldFacts.le_refl⟩, fun {a b a' b'} h h' => ⟨OrderedFieldFacts.mul_nonneg h.1 h'.1,
+  have c := yield_aggregate_relation_by_stepwise_relation (⟨fun a b => 0 ≤ a ∧ a ≤ b, ⟨OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one, OrderedFieldFacts.le_refl⟩, fun {a b a' b'} h h' => ⟨OrderedFieldFacts.mul_nonneg h.1 h'.1,
       OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left h'.2 h.1)
-        (OrderedFieldFacts.mul_le_mul_of_nonneg_right h.2 (OrderedFieldFacts.le_trans h'.1 h'.2))⟩⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1).fold b b' w
+        (OrderedFieldFacts.mul_le_mul_of_nonneg_right h.2 (OrderedFieldFacts.le_trans h'.1 h'.2))⟩⟩ : CompositionCompatibleRelation (fun a b : α => a * b) 1 (fun a b : α => a * b) 1) b b' w
     fun i _ => ⟨h0 i, h i⟩
   rw [aggregate_mul_eq_prodL, aggregate_mul_eq_prodL] at c
   rw [productOfDirections_eq_prodL, productOfDirections_eq_prodL]; exact c

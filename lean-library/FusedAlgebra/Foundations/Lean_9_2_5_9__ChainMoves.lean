@@ -20,7 +20,7 @@
 
   Most other facts about a chain's aggregate in the library are one of these with its settings filled in (a recipe). A few keep a
   walk along the list of their own: the bridges to the older sums, the layers of a walk (grow), and walks through corners.
-  Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups, it would cover
+  Carry is stated for any two operations. Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups, it would cover
   layer aggregates too.
 
   Known mathematics, all of it: regroup is `List.prod_flatten` with `List.Perm.prod_eq`, carry is `List.rel_foldr` (a
@@ -84,16 +84,38 @@ def ofTest (P : A → Prop) (identity : ¬ P e) (composition : ∀ a a', P (op a
   identity := iff_false_intro identity
   composition h h' := by rw [composition, h, h']
 
-/-- **The walk along a list, for any two operations**: a relation that composing keeps, true of every pair of links, is
-    true of the two aggregates. Carry, below, is this on a chain on dial k; the layer aggregates of a walk (page 9.2.5.9.1)
-    composes by an operation that sees order, so it reads this form. Known: Mathlib `List.rel_foldr`. -/
-theorem fold (C : CompositionCompatibleRelation op e op' e') {α : Type} (f : α → A) (g : α → B) :
+end CompositionCompatibleRelation
+
+/-- **yield aggregate relation by stepwise relation** (working name: carry; a flow move, the one walk along a chain).
+    Plain words: if something is true of every link, and composing two things keeps it true, then it is true of what
+    they compose to.
+    Formal: for a relation C kept by any operation op on one side and any operation op' on the other
+    (`CompositionCompatibleRelation`), if C.rel (f x) (g x) for every x in xs, then C.rel holds between the aggregate of
+    f over xs under op and the aggregate of g over xs under op'. No property of either operation is used, not even that
+    brackets don't matter.
+    Shape: two chains drawn side by side, link under link; a rung joins each pair, so a rung joins the two
+    aggregates.
+    Settings of the operation: ∘ₖ with 0, a chain on dial k; the operation on layer aggregates, which sees order (page
+    9.2.5.9.1); joining lists (`aggregateOfList`).
+    Settings of the relation:
+    - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
+      (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
+      (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
+    - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
+    - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
+      of aggregate);
+    - a bound (yield aggregate bound by stepwise bound; a size bound, `Moves.Shortcuts.aggregate_bound_by_links`).
+    Standard terms: induction along a list, the fundamental lemma of logical relations (computer science); comparison
+    of sums and products term by term (analysis); pushing a function or a filter through an aggregate (SQL).
+    Mathlib: `List.rel_foldr`; with a map, `map_list_prod`; with a property, `Submonoid.list_prod_mem`.
+    Was: yield chain relation by stepwise relation (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the
+    links); stated for a chain on dial k until Dec 27, 2026, with the walk for any operation kept beside it. -/
+theorem yield_aggregate_relation_by_stepwise_relation {A B : Type} {op : A → A → A} {e : A} {op' : B → B → B} {e' : B}
+    (C : CompositionCompatibleRelation op e op' e') {α : Type} (f : α → A) (g : α → B) :
     ∀ xs : List α, (∀ x ∈ xs, C.rel (f x) (g x)) → C.rel (Chain.mk op e (xs.map f)).aggregate (Chain.mk op' e' (xs.map g)).aggregate
   | [], _ => C.identity
   | x :: xs, h => C.composition (h x (List.mem_cons_self ..))
-      (fold C f g xs fun y hy => h y (List.mem_cons_of_mem x hy))
-
-end CompositionCompatibleRelation
+      (yield_aggregate_relation_by_stepwise_relation C f g xs fun y hy => h y (List.mem_cons_of_mem x hy))
 
 /-! ### Any operation: the two readings every list needs
 
@@ -114,45 +136,19 @@ theorem list_fold_eq_aggregate_of_any_operation (f : List α → A) (g : α → 
 theorem map_aggregate_of_any_operation {op' : B → B → B} {e' : B} (f : A → B) (identity : f e = e')
     (composition : ∀ a b, f (op a b) = op' (f a) (f b)) (l : List A) :
     f (Chain.mk op e l).aggregate = (Chain.mk op' e' (l.map f)).aggregate := by
-  have c := (CompositionCompatibleRelation.ofMap f identity composition).fold (fun x => x) f l fun _ _ => rfl
+  have c := yield_aggregate_relation_by_stepwise_relation (.ofMap f identity composition) (fun x => x) f l fun _ _ => rfl
   rw [List.map_id'] at c; exact c
 
 /-- **What every link has, and the operation keeps, the aggregate has**, for any operation. -/
 theorem aggregate_property_of_any_operation (P : A → Prop) (identity : P e) (composition : ∀ a b, P a → P b → P (op a b))
     (l : List A) (h : ∀ x ∈ l, P x) : P (Chain.mk op e l).aggregate := by
-  have c := (CompositionCompatibleRelation.ofProperty P identity composition).fold (fun x => x) (fun _ => ()) l h
+  have c := yield_aggregate_relation_by_stepwise_relation (.ofProperty P identity composition) (fun x => x) (fun _ => ()) l h
   rw [List.map_id'] at c; exact c
 
 end AnyOperation
 
 section Chain
 variable {R : Type} [CommSemiring R]
-
-/-- **yield aggregate relation by stepwise relation** (working name: carry; a flow move, the one walk along a chain).
-    Plain words: if something is true of every link, and composing two things keeps it true, then it is true of what
-    they compose to.
-    Formal: for a relation C kept by ∘ₖ on one side and any operation op' on the other (`CompositionCompatibleRelation`), if
-    C.rel (f x) (g x) for every x in xs, then C.rel holds between the aggregate of f over xs on dial k and the
-    aggregate of g over xs under op'. No property of either operation is used, not even that brackets don't matter.
-    A flow move: `CompositionCompatibleRelation.fold`, the walk along a list for any two operations, read on a chain.
-    Shape: two chains drawn side by side, link under link; a rung joins each pair, so a rung joins the two
-    aggregates.
-    Settings of the relation:
-    - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
-      (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
-      (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
-    - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
-    - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
-      of aggregate);
-    - a bound (yield aggregate bound by stepwise bound; a size bound, `Moves.Shortcuts.aggregate_bound_by_links`).
-    Standard terms: induction along a list, the fundamental lemma of logical relations (computer science); comparison
-    of sums and products term by term (analysis); pushing a function or a filter through an aggregate (SQL).
-    Mathlib: `List.rel_foldr`; with a map, `map_list_prod`; with a property, `Submonoid.list_prod_mem`.
-    Was: yield chain relation by stepwise relation (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the links). -/
-theorem yield_aggregate_relation_by_stepwise_relation {k : R} {S : Type} {op' : S → S → S} {e' : S}
-    (C : CompositionCompatibleRelation (circK k) 0 op' e') {α : Type} (f : α → R) (g : α → S) (xs : List α)
-    (h : ∀ x ∈ xs, C.rel (f x) (g x)) : C.rel (chain k (xs.map f)).aggregate (Chain.mk op' e' (xs.map g)).aggregate :=
-  C.fold f g xs h
 
 /-- **A map goes through a chain**: the map setting of yield aggregate relation by stepwise relation. If f turns ∘ₖ into
     op' and 0 into e', the image of the aggregate is the aggregate of the images. -/

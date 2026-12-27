@@ -328,7 +328,7 @@ theorem NoTwoWithout.back {x : ι} {u v w : List ι} (h : NoTwoWithout x w) (e :
 /-- **Agreeing wherever x moves is kept by composing**, so carry (page 9.2.5.9) takes it along a chain with any number of jumps.
     Plain words: change the crossing at every jump at once. The area under the curve, and every entry where the clock moves
     between any two heights, stays as it was.
-    Formal: a compatible relation of the operation on layer aggregates; `CompositionCompatibleRelation.fold` reads it on whole chains. -/
+    Formal: a compatible relation of the operation on layer aggregates; carry reads it on whole chains. -/
 def agreeWhereMoves (k : R) (x : ι) : CompositionCompatibleRelation (compose (ι := ι) k) rest (compose (ι := ι) k) rest where
   rel := AgreeWhereMoves x
   identity _ _ := rfl
@@ -341,7 +341,7 @@ def agreeWhereMoves (k : R) (x : ι) : CompositionCompatibleRelation (compose (�
     moves, so do the two composed ones. Formal: carry with the relation `agreeWhereMoves`. -/
 theorem agreeWhereMoves_of_links (k : R) (x : ι) (l : List (LayerAggregates R ι × LayerAggregates R ι)) (h : ∀ p ∈ l, AgreeWhereMoves x p.1 p.2) :
     AgreeWhereMoves x (Chain.mk (compose k) rest (l.map Prod.fst)).aggregate (Chain.mk (compose k) rest (l.map Prod.snd)).aggregate :=
-  (agreeWhereMoves k x).fold Prod.fst Prod.snd l h
+  yield_aggregate_relation_by_stepwise_relation (agreeWhereMoves k x) Prod.fst Prod.snd l h
 
 /-- **Two crossings of one jump agree wherever the clock moves.** Each has nothing in an entry that names the clock, and both
     go the same way in all. Formal: a and b are 0 at every word with x in it and have equal lengths. The two hypotheses are
