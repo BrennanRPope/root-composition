@@ -1,4 +1,4 @@
-"""3.3.3.4.25: can clock readings still give a strand's arrow after someone looks? Exact fractions, and whole numbers counting by five."""
+"""3.3.3.4.25: can clock readings still give a path's arrow after someone looks? Exact fractions, and whole numbers counting by five."""
 import itertools, json, os, random
 from fractions import Fraction as F
 
@@ -67,7 +67,7 @@ check("W2 the look opens the stairs", closed and open_, f"ring of 6, four streng
 
 # W3: were these the world's own clocks, a look here would show next door
 M, G = tick([F(1)] + [F(0)] * 5, [F(0)] * 6, F(1), F(1))
-check("W3 whose clocks they are", (M[1], G[1]) != (0, 0), f"strength one half: unread, the clock next door has motion {M[1]} and gap {G[1]}; found at cell 0, both are nought. So these are the strand's own clocks, not the world's")
+check("W3 whose clocks they are", (M[1], G[1]) != (0, 0), f"strength one half: unread, the clock next door has motion {M[1]} and gap {G[1]}; found at cell 0, both are nought. So these are the path's own clocks, not the world's")
 
 # W4: readings against arrows through random ticks and looks
 same = True

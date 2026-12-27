@@ -109,20 +109,20 @@ shapes = [Log(pots, D, o, pots=P) for o in ["least behind", "longest chain", "de
 check("H7 (a miss, as expected) if a place keeps one pot that its events draw on in turn, the history depends on the birth order", len({tuple(v.history()) for v in shapes}) == len(shapes),
       f"{len(shapes)} orders, {len(shapes)} histories, from {min(v.number for v in shapes)} to {max(v.number for v in shapes)} events")
 
-# ---- 8: strands against light cones
-behind_strands, at = {}, 0
+# ---- 8: paths against light cones
+behind_paths, at = {}, 0
 for b in big["empty"].births:
     for i, e in enumerate(b.events):
         mask = 1 << at
         at += 1
         if b.left:
-            mask |= behind_strands[id(b.left)] if i == 0 else 0
-            mask |= behind_strands[id(b.right)] if i == len(b.events) - 1 else 0
-        behind_strands[id(e)] = mask
+            mask |= behind_paths[id(b.left)] if i == 0 else 0
+            mask |= behind_paths[id(b.right)] if i == len(b.events) - 1 else 0
+        behind_paths[id(e)] = mask
 
 
 def edge(chain):
-    full = [(b.count - len(b.events) + 1, behind_strands[id(e)].bit_count()) for b in big["empty"].births if b.chain == chain for e in b.events]
+    full = [(b.count - len(b.events) + 1, behind_paths[id(e)].bit_count()) for b in big["empty"].births if b.chain == chain for e in b.events]
     return [1 - s / c for c, s in full]
 
 
@@ -134,8 +134,8 @@ while n < 40000:
     if p.birth is q.birth or not far_apart(p.birth, q.birth):
         continue
     n += 1
-    other += (p.birth.count - q.birth.count) * (behind_strands[id(p)].bit_count() - behind_strands[id(q)].bit_count()) < 0
-check("H8 counted along its own strands an event has slightly less behind it than its light cone holds, by a thin edge that shrinks with age", max(thin[120]) < max(thin[60]) < max(thin[10]) and other / n < 0.02,
+    other += (p.birth.count - q.birth.count) * (behind_paths[id(p)].bit_count() - behind_paths[id(q)].bit_count()) < 0
+check("H8 counted along its own paths an event has slightly less behind it than its light cone holds, by a thin edge that shrinks with age", max(thin[120]) < max(thin[60]) < max(thin[10]) and other / n < 0.02,
       "missing at depth 10, 60, 120: " + ", ".join(f"{100 * np.mean(v):.1f}% (at most {100 * max(v):.0f}%)" for v in thin.values()) + f"; the two orders disagree on {100 * other / n:.1f}% of far-apart pairs")
 
 # ---- 9: a reading that decides content

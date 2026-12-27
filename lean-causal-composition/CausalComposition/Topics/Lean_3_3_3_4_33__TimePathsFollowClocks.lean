@@ -1,8 +1,8 @@
 /-
   3.3.3.4.33: a limit on how far a crowd of paths gets from the clocks.
 
-  A path is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through. (Older pages say
-  "strand".) Many paths run through two cells. At each tick every path takes the same exchange at a right angle, and then each two paths in a
+  A path is a path through time: one thing followed from tick to tick, with a hand in each cell it may run through.
+  Many paths run through two cells. At each tick every path takes the same exchange at a right angle, and then each two paths in a
   cell add one fixed turn (3.3.3.4.30). A clock beside them ticks by the clock net's rule for one gap. Two lengths are followed at once:
   how far the crowd is from having the clock's hand, and from having its pace. Each can grow only by a share of the other, so weighed and
   added they grow by one share of themselves at each tick, and that is a composition power on the dial of that share. One argument
@@ -10,7 +10,7 @@
 
   No square roots: a length is said by a bound on its square. No angles: a turn is a whole number of marks, as fine as you like.
 -/
-import CausalComposition.Topics.Lean_3_3_3_4_32__StrandsAreMotion
+import CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion
 
 namespace TimePathsFollowClocks
 

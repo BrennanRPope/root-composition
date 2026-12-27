@@ -20,8 +20,8 @@ open Moves SwapTheReads WriteOrder
 
 /-! ## A. The tie and its log -/
 
-/-- **A log of one lopsided tie, asked k tilts away.** Reading A is far away: setting false asks "along" and leaves the strand here up (share `up`) or down; setting true asks "across" and leaves it one tilt to the right (share `right`) or one to the left.
-Reading B is here, k tilts from up. The share of yes is f of the tilt between question and strand; a strand turned upside down swaps yes and no. -/
+/-- **A log of one lopsided tie, asked k tilts away.** Reading A is far away: setting false asks "along" and leaves the path here up (share `up`) or down; setting true asks "across" and leaves it one tilt to the right (share `right`) or one to the left.
+Reading B is here, k tilts from up. The share of yes is f of the tilt between question and path; a path turned upside down swaps yes and no. -/
 structure LopsidedLog (f : Int → Fraction) (up right : Fraction) (k : Int) where
   Start : Type
   writer : Writer Start

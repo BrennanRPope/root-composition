@@ -48,7 +48,7 @@ def rules(f):
     return bad
 R = {f.__name__: rules(f) for f in (squares, blind, places, frozen)}
 check("W1 the squares obey every local rule", not R["squares"], "400 random logs on four places")
-check("W2 without \"the next step reads the record\" something else fits: shares that are blind to where the strands started", R["blind"] == {"the next step reads the record"})
+check("W2 without \"the next step reads the record\" something else fits: shares that are blind to where the paths started", R["blind"] == {"the next step reads the record"})
 check("W3 without \"a step is what it does\" something else fits: every place alike at each reading", R["places"] == {"a step is what it does"})
 check("W4 without \"a reading splits\" something else fits: every log has the share of the whole", R["frozen"] == {"splits"})
 print(f"\n{n_pass}/{total} pass")
