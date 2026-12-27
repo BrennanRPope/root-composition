@@ -407,3 +407,15 @@ math	CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one	Circl
 math	GroupsLie.gen_sq	GroupsLie.square_of_generator_equal_combination_of_generator_and_one	Dec 26, 2026	X² = p·X − q·I for the generator X
 mathlib	Relativity.dop_vel	Relativity.velocity_addition_equal_composition_through_squared_light_shift	Dec 26, 2026	d(u ⊕ v) = d(u) ◯ d(v), with d the squared light shift less 1
 mathlib	Relativity.boost_mul	Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum	Dec 26, 2026	B(u)·B(v) written out as a matrix: 1 + uv on the diagonal, u + v off it
+math	CircleOp.OsgoodInverse.dsum_le_csum	CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum	Dec 26, 2026	a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ)
+math	CircleOp.OsgoodInverse.csum_le_dsum	CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum	Dec 26, 2026	Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1))
+math	CircleOp.OsgoodInverse.fsum_le_dsum	CircleOp.OsgoodInverse.partial_sum_at_most_dyadic_sum	Dec 26, 2026	a(1) + … + a(N) sits under a dyadic sum
+math	CircleOp.OsgoodInverse.csum_isq	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two	Dec 26, 2026	Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ
+math	SimpleLaws.norm_mul	SimpleLaws.norm_of_product_equal_product_of_norms	Dec 26, 2026	the norm of a + bu with u² = ku − q multiplies
+math	SimpleLaws.ladder_fib	SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two	Dec 26, 2026	n sections of the ladder give F(2n + 2)/F(2n + 1)
+math	CircleOp.DialAudit.qint_pow	CircleOp.DialAudit.slope_of_quantum_integer_equal_power	Dec 26, 2026	1 + (q − 1)·[n]_q = qⁿ
+mathlib	CircleOp.OsgoodInverse.dsum_le_csum	CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum	Dec 26, 2026	a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ)
+mathlib	CircleOp.OsgoodInverse.csum_le_dsum	CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum	Dec 26, 2026	Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1))
+mathlib	CircleOp.OsgoodInverse.csum_isq	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two	Dec 26, 2026	Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ
+mathlib	SimpleLaws.norm_mul	SimpleLaws.norm_of_product_equal_product_of_norms	Dec 26, 2026	the norm of a + bu with u² = ku − q multiplies
+mathlib	SimpleLaws.ladder_fib	SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two	Dec 26, 2026	n sections of the ladder give F(2n + 2)/F(2n + 1)
