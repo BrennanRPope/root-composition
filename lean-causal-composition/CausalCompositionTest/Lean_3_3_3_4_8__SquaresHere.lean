@@ -27,9 +27,6 @@ example : ¬ Square (ofRows [[1, 1], [1, 0]] : Tab (Fin 2) (Fin 2)) fun s => [2,
 
 /-! ## An answer and its cells -/
 
-/-- Three answers with arrows 1, −2 and 0, so with 1 cell, 4 cells and none. -/
-private def arrows (s : Fin 3) : Int := [1, -2, 0].getD s.val 0
-
 /-- A far place, to read: the answer, or the answer and the number of the cell. -/
 private def readPlace : Place arrows → Nat × Option Nat
   | .inl answer => (answer.val, none)
@@ -110,7 +107,8 @@ example : Enough (home Every Every) (away Every Every) :=
   ⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩,
     (a_split_exists (x := arrowOfTwo) fun _ => (by decide : (2 : Int) ≠ 0)).elim fun F onto => ⟨F, trivial, onto⟩,
     fun _ _ => ⟨trivial, trivial⟩⟩
--- Every setting but the one at rest, on one menu of the first cut: that one is asked for, and the other parts still hold.
+-- Every setting but the one at rest, on one menu of the first cut: that one is asked for, and the other parts still hold, since the turn
+-- that splits the arrow isn't the setting at rest.
 example : ¬ Enough (home (· ≠ rest) Every) (away Every Every) := fun enough => enough.homeRests.1 rfl
 example : ¬ Enough (home Every (· ≠ rest)) (away Every Every) := fun enough => enough.homeRests.2 rfl
 -- The same on the other cut. Here the exchanges break too: a cell exchanged with itself is the setting at rest.
