@@ -169,8 +169,14 @@ the facts about e are stated about the number itself.
   notion of not negative.
 - **Falling, concave weights on a turning arrow, done Dec 27, 2026** on
   [9.2.5.4.56](9_2_5_4_56__falling-concave-weights/README.md): with weights that fall to 0 and bend down, the weighted total
-  is zero only when the arrow has length 1. This is Pólya's theorem (1918) behind the Lee–Yang curves with a up to 1: the
-  whole-step form is in Lean, the curve form is on paper.
+  is zero only when the arrow has length 1. This is Pólya's theorem (1918) behind the Lee–Yang curves with a up to 1, in
+  whole steps; the next item is the curve form.
+- **The same for curves, done Dec 27, 2026**: e to a complex number and the bend of eˣ
+  ([9.2.5.4.57](9_2_5_4_57__exp-of-complex/README.md)), the log of any positive number
+  ([9.2.5.4.58](9_2_5_4_58__log-of-number/README.md)), the area under a falling weight times a wave
+  ([9.2.5.4.59](9_2_5_4_59__weighted-area/README.md)), a falling, concave weight that starts above 0 and its cosine area with zeros only on the line
+  ([9.2.5.4.60](9_2_5_4_60__cosine-area-off-the-line/README.md)), and (1 − xᵖ)ᵃ as such a weight for every p ≥ 1 and a from 0 to 1
+  ([9.2.5.4.61](9_2_5_4_61__one-minus-power-weight/README.md)).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
