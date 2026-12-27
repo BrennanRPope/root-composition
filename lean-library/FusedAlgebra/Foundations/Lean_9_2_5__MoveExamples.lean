@@ -106,7 +106,7 @@ example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 
 -- move: yield aggregate equal by regrouped composition | query | candidate | Moves.yield_aggregate_equal_by_regrouped_composition, Moves.LevelSets.aggregate_perm, Moves.Borrowed.aggregate_append, Moves.LevelSets.aggregate_map_compose
 -- Example (dial 2): compose [1, 2] and [3], then compose the two aggregates; the order inside the list does not matter.
 example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).aggregate, (chain 2 [3]).aggregate]).aggregate :=
-  yield_aggregate_equal_by_regrouped_composition 2 (blocks := [[1, 2], [3]]) (by decide)
+  yield_aggregate_equal_by_regrouped_composition (blocks := [[1, 2], [3]]) (by decide)
 
 -- move: yield end equal start composed with aggregate of steps | query | candidate | Moves.yield_end_equal_start_composed_with_aggregate_of_steps, Moves.yield_aggregate_equal_by_closed_loop_of_corrections, CircleOp.E.rsum_telescope, CircleOp.E.rsum_eq_of_closed_loop
 -- Example (dial 1, growth): from 1 to 3 to 7 by steps of 1, since 1 ∘₁ 1 = 3 and 1 ∘₁ 3 = 7.

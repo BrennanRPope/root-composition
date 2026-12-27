@@ -4,8 +4,6 @@
 
 Page: [page/index.html](page/index.html)
 
-- lean/Lean_7_4_4__QDial.lean, lean/Lean_7_4_4__Knots.lean, lean/Lean_7_4_4__Partitions.lean, lean/Lean_7_4_4__QCounting.lean ([theorem list](../../../lean-library/THEOREMS.md)).
-  The library has compiled copies: the files of the same names in FusedAlgebra/Topics/QAcross
-  (Knots imports QDial; Partitions and QCounting import Knots).
+- [Lean_7_4_4__QDial.lean](../../../lean-library/FusedAlgebra/Topics/QAcross/Lean_7_4_4__QDial.lean), [Lean_7_4_4__Knots.lean](../../../lean-library/FusedAlgebra/Topics/QAcross/Lean_7_4_4__Knots.lean), [Lean_7_4_4__Partitions.lean](../../../lean-library/FusedAlgebra/Topics/QAcross/Lean_7_4_4__Partitions.lean), [Lean_7_4_4__QCounting.lean](../../../lean-library/FusedAlgebra/Topics/QAcross/Lean_7_4_4__QCounting.lean). In the library.
 - Python checks (all pass): series_check.py, knots_mirror.py, partitions_mirror.py, qcounting_mirror.py, flow_check.py.
 - page/figures.py -> page/figures.json -> page/template.html -> page/index.html.

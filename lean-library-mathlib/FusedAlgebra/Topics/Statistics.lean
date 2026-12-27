@@ -561,7 +561,7 @@ theorem convPow_mean (d : Dist R) (hd : moment 0 d = 1) (n : ℕ) :
   | zero => simp [convPow]
   | succ n ih => rw [convPow, mean_add _ _ (convPow_mass d hd n) hd, ih]; push_cast; ring
 
-theorem convPow_k2 (d : Dist R) (hd : moment 0 d = 1) (n : ℕ) :
+theorem variance_of_repeated_sum_equal_count_times_variance (d : Dist R) (hd : moment 0 d = 1) (n : ℕ) :
     k2 (convPow d n) = n * k2 d := by
   induction n with
   | zero => simp [convPow, k2]
@@ -624,7 +624,7 @@ theorem k4_bern (p : R) : k4 (bern p) = p * (1 - p) * (1 - 6 * p + 6 * p * p) :=
 /-- Binomial mean `n * p` and variance `n * (p * (1 - p))`, from additivity alone. -/
 theorem binom_mean_var (p : R) (n : ℕ) :
     moment 1 (convPow (bern p) n) = n * p ∧ k2 (convPow (bern p) n) = n * (p * (1 - p)) := by
-  rw [convPow_mean _ (moment_zero_bern p), convPow_k2 _ (moment_zero_bern p), moment_one_bern,
+  rw [convPow_mean _ (moment_zero_bern p), variance_of_repeated_sum_equal_count_times_variance _ (moment_zero_bern p), moment_one_bern,
     k2_bern]
   exact ⟨rfl, rfl⟩
 
@@ -659,7 +659,7 @@ copies, `skewSq` falls as `1 / n`. -/
 theorem clt_skew [CharZero K] (d : Dist K) (hd : moment 0 d = 1) (n : ℕ) (hn : n ≠ 0)
     (hk : k2 d ≠ 0) : skewSq (convPow d n) * n = skewSq d := by
   have hn' : (n : K) ≠ 0 := Nat.cast_ne_zero.2 hn
-  rw [skewSq, skewSq, convPow_k2 d hd n, convPow_k3 d hd n]
+  rw [skewSq, skewSq, variance_of_repeated_sum_equal_count_times_variance d hd n, convPow_k3 d hd n]
   field_simp
 
 /-- The exact part of the central limit theorem, for kurtosis: for a sum of `n` independent
@@ -669,7 +669,7 @@ copies, `kurt` falls as `1 / n`. Only the mean and variance survive. These are e
 theorem clt_kurt [CharZero K] (d : Dist K) (hd : moment 0 d = 1) (n : ℕ) (hn : n ≠ 0)
     (hk : k2 d ≠ 0) : kurt (convPow d n) * n = kurt d := by
   have hn' : (n : K) ≠ 0 := Nat.cast_ne_zero.2 hn
-  rw [kurt, kurt, convPow_k2 d hd n, convPow_k4 d hd n]
+  rw [kurt, kurt, variance_of_repeated_sum_equal_count_times_variance d hd n, convPow_k4 d hd n]
   field_simp
 
 /-- Fair coins: kurtosis `-2 / n`, falling to the normal's `0`. -/

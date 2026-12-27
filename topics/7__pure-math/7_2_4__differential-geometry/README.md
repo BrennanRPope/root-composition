@@ -8,7 +8,7 @@ Files
 - index.html: the page (conic-and-chart figure, equal-distance ticks, the circle operation ∘₁ (called mult-add before 1.0) in the upper half plane,
   landscape shaded by curvature, Klein and Poincaré disks).
 - checks.py → checks_output.txt: 34 of 34 checks pass (sympy, mpmath, scipy, numpy).
-- lean/Lean_7_2_4__DiffGeometry.lean: 32 theorems, compiled clean (see lean/README.md).
+- [Lean_7_2_4__DiffGeometry.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_4__DiffGeometry.lean): compiles clean (see lean/README.md).
 
 Findings
 - Turning the conic t² + Kx² = 1 and reading the central chart r = x/t gives (r1 + r2)/(1 - K r1 r2): the landscape

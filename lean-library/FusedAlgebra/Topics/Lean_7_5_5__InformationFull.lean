@@ -38,7 +38,7 @@ open scoped CircleOp
 def qlogN (m : Nat) (x : Moves.Fraction) : Moves.Fraction := (x ^ m - 1) / m
 
 /-- The q-logarithm turns products into the dial with k = m. -/
-theorem qlogN_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) :
+theorem deformed_logarithm_of_product_equal_composition_of_deformed_logarithms (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) :
     qlogN m (x * y) = circK (m : Moves.Fraction) (qlogN m x) (qlogN m y) := by
   have h : (m : Moves.Fraction) ≠ 0 := by
     intro e; exact hm (OrderedFieldFacts.natCast_inj.mp (e.trans Lean.Grind.Semiring.natCast_zero.symm))
@@ -94,7 +94,7 @@ theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Moves.Fraction) (hx : x ≠ 
     qlogNeg m (x * y) = circK (-(m : Moves.Fraction)) (qlogNeg m x) (qlogNeg m y) := by
   rw [qlog_dual, qlog_dual, qlog_dual]
   have e : (x * y)⁻¹ = x⁻¹ * y⁻¹ := by constructive_arith
-  rw [e, qlogN_mul m hm, circK_flip, show - -(m : Moves.Fraction) = m by constructive_ring]
+  rw [e, deformed_logarithm_of_product_equal_composition_of_deformed_logarithms m hm, circK_flip, show - -(m : Moves.Fraction) = m by constructive_ring]
 
 /-- The q-exponential at weight 1/n: (1 + x/n)^n. -/
 def qexpN (n : Nat) (x : Moves.Fraction) : Moves.Fraction := (1 + x / n) ^ n
@@ -223,7 +223,7 @@ def kraft : BT → Moves.Fraction
   | .leaf => 1
   | .node l r => (kraft l + kraft r) / 2
 
-theorem kraft_one (t : BT) : kraft t = 1 := by
+theorem full_binary_tree_code_sum_equal_one (t : BT) : kraft t = 1 := by
   induction t with
   | leaf => rfl
   | node l r ihl ihr => simp only [kraft]; rw [ihl, ihr]; constructive_linarith

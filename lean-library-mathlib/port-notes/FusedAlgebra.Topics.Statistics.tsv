@@ -99,7 +99,7 @@ point0	dropped	[(0, 1)]	used once, inlined in convPow
 convPow	ported	StatFused.convPow	
 convPow_mass	ported	StatFused.convPow_mass	
 convPow_mean	ported	StatFused.convPow_mean	
-convPow_k2	ported	StatFused.convPow_k2	
+convPow_k2	ported	StatFused.variance_of_repeated_sum_equal_count_times_variance	
 convPow_k3	ported	StatFused.convPow_k3	
 convPow_k4	ported	StatFused.convPow_k4	
 scale	ported	StatFused.scale	

@@ -13,7 +13,7 @@ and no real numbers. Parent: [Elliptic curves lead](../README.md). Lean:
 The series are the library's one series object ([9.2.5.8](../../../9__reviews/9_2_5__proof-moves/9_2_5_8__formal-power-series/README.md)).
 The Mathlib draft of the same curve stays in
 [`MathlibCandidates/TateCurve.lean`](../../../../lean-library-mathlib/MathlibCandidates/TateCurve.lean); this page
-proves its 23 statements that do not need Mathlib. Where the curve goes next, the uniformisation, is
+proves its statements that do not need Mathlib. Where the curve goes next, the uniformisation, is
 [7.4.2.1](../7_4_2_1__tate-uniformisation/README.md).
 
 ## The picture

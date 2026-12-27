@@ -1,13 +1,10 @@
-# Lean_7_1_6__LogicSets.lean
+# Lean for this page
 
 > **Names:** some words or symbols on this page (mult-add, fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-- 35 theorems, namespace `LogicSets`, core Lean 4.37.0-rc1, no mathlib, no `sorry`.
-- Imports `FusedAlgebra.Lean_0_1__Base` and `FusedAlgebra.Lean_0_2_1__Rungs` (for `fexp`, `sadd`, `fexp_tower`, `fexp_sadd`).
-- Compiles clean: `LEAN_PATH=/tmp/lib/build lean lean/LogicSets.lean` (Nov 25, 2026). A `#print axioms`
-  run on idem_defect, hamS_odds, hamT_mirror, circ_definable, fold_xor_trues, one_time_pad,
-  bits_closed_iff, zero_definable showed only propext, Classical.choice, Quot.sound.
-- Intended module path: `FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean` (add to build.sh and FusedAlgebra.lean).
+**What this is:** a guide to [Lean_7_1_6__LogicSets.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean), which holds the theorems of
+[the page above](../README.md). The file is in the library (namespace `LogicSets`), so the library build compiles
+it: core Lean only, no `sorry`, standard axioms.
 
 Contents: dial table; idempotent defect (k+1)(k+2)ab; OR/XOR/AND keep idempotents; distributivity and
 absorption defects and their vanishing on idempotents; OR from XOR+AND and back; lattice order; OR wall;

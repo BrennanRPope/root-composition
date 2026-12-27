@@ -133,7 +133,7 @@ theorem cheb_sq_add (u : R) (n : Nat) :
     Plain words: turn n times, look from the side, then turn that n-fold turn m times: it is n·m turns.
     Formal: cheb (cheb u n) m = cheb u (n·m) for the values of the polynomials at any u.
     Shape: zⁿ and then ()ᵐ is zⁿᵐ, seen in shadow. (Mathlib `Polynomial.Chebyshev.T_mul`; before this, core had
-    T₂ ∘ T₃ = T₆, `Dynamics.cheb_comp`.) -/
+    T₂ ∘ T₃ = T₆, `Dynamics.double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order`.) -/
 theorem cheb_cheb (u : R) (m n : Nat) : cheb (cheb u n) m = cheb u (n * m) := by
   have h := powOnDials_mul 0 (1 - u * u) ⟨u, 1⟩ n m
   rw [powOnDials_unit _ _ (normOnDials_shadow u) (n * m), powOnDials_unit _ _ ?_ m] at h

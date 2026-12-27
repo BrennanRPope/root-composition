@@ -40,7 +40,7 @@ The point of the picture: the theory is not a new foundation. It is a well-place
   another field: velocity addition, "A or B" for independent events, Sugeno measures, fermion and boson point
   processes, Hirzebruch genera, prime products. Each map is known; holding them in one family is the placement.
 - **Universal property.** ∘₁ is the categorical product in the category of sets and partial functions
-  ([`category-theory/`](../../7__pure-math/7_1_5__category-theory/), 36 Lean theorems). The Jacobson radical is exactly the elements that never
+  ([`category-theory/`](../../7__pure-math/7_1_5__category-theory/), with Lean proofs). The Jacobson radical is exactly the elements that never
   meet a wall at any dial ([`mathlib-map/`](../../9__reviews/9_1_4__mathlib-map/)).
 - **Families.** The (k, d) plane is a space of composition laws, and the sign of Δ = k² − 4d is the invariant that sorts
   them into three kinds (Coleman–McGuinness 1991). The design rule "base dials in, readings out"

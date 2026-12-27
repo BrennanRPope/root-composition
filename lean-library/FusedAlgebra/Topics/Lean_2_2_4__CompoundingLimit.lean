@@ -124,10 +124,6 @@ theorem exp_natCast_mul (s : α) : ∀ n : Nat, (exp ((n : α) * s) : BracketCon
     rw [Semiring.natCast_succ, show ((n : α) + 1) * s = n * s + s by constructive_ring, SeriesProduct.exp_add_equal_mul,
       exp_natCast_mul s n, Semiring.pow_succ]
 
-theorem ofQ_pow (a : α) : ∀ n : Nat, BracketConstructiveReal.ofQ (a ^ n) = (BracketConstructiveReal.ofQ a) ^ n := by
-  intro n
-  exact Moves.map_pow BracketConstructiveReal.ofQ rfl (fun a b => (BracketConstructiveReal.sound (mul_ofRat_equal a b)).symm) a n
-
 /-- **Compounding n times is within a factor 1 − n·s² of the exponential**: for −1 ≤ s ≤ 1,
     (1 + s)ⁿ ≤ e^(n·s) and e^(n·s)·(1 − n·s²) ≤ (1 + s)ⁿ.
     Plain words: interest added n times a year falls short of interest added all the time, by a share that shrinks like 1/n.
@@ -161,8 +157,8 @@ theorem compounding_between {s : α} (h1 : -1 ≤ s) (h2 : s ≤ 1) (n : Nat) :
     (by rw [p1]; exact (nonneg_sub_iff _ _).2 (one_add_le_exp_both_sides s))
     (by rw [p2]; exact (nonneg_sub_iff _ _).2 (one_add_le_exp_both_sides (-s)))
     (by rw [p1]; exact qn _ (by constructive_linarith)) (by rw [p2]; exact qn _ (by constructive_linarith)) n
-  rw [p1, ← ofQ_pow, ← exp_natCast_mul] at u l
-  rw [p3, ← ofQ_pow] at l
+  rw [p1, ← BracketConstructiveReal.ofQ_pow, ← exp_natCast_mul] at u l
+  rw [p3, ← BracketConstructiveReal.ofQ_pow] at l
   refine ⟨(nonneg_sub_iff _ _).1 u, (nonneg_sub_iff _ _).1 ?_⟩
   -- Bernoulli: 1 − n·s² ≤ (1 − s²)ⁿ
   have b := FractionCore.bernoulli (-(s * s)) (by

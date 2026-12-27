@@ -1,13 +1,13 @@
 """The hand proof's edge a = p, 1 < p <= 4/3, and the strip 1 <= a <= p, 1 < p <= 6/5: every closing number (Dec 27, 2026).
 
-Notation as in corner_floor.py: d = p - 1, c = sin(pi d/2), a = (c/d)(1 - d/2), kappa = p^2/2 + d/(2 pi).
+Notation as in corner_floor.py: d = p - 1, c = sin(pi d/2), alpha = (c/d)(1 - d/2) (called a in those scripts), kappa = p^2/2 + d/(2 pi).
 FC1  the margin Phi, read against A = t^(2/3) with B = (1 + t^2)^(1/3), bends one way at d = 1/3 (paper; the two bends printed).
 FC2  one touching line at A = 1.34 stays above 0 for every A >= 0, so Phi > 0 for every t (paper; its two ends printed).
 FC3  the proof's other steps at p = 1.2, 1.3 and 4/3: fact (i), the averaging, Step 5 (arc) and Step 6 (deep, as a log).
 FC4  the strip's hand bound on dM_a/da (base, near, far, total) and where the total first turns positive (kept miss).
 FC5  sampled checks: H/(d^2 sin^2 beta sec^d beta) - Phi and the fall of Phi in d on a grid; the size bounds of Step 5 at
      points on rays; M on a grid; the first four zeros of F at p = 4/3 (all above the line).
-Paper steps are on the page; the numbers are 25-digit floating point, not interval arithmetic. mpmath, about a minute; run by hand.
+Paper steps are on the page; the numbers are 25-digit floating point, not interval arithmetic. mpmath, under a minute; run by hand.
 """
 import mpmath as mp
 
@@ -20,10 +20,10 @@ def cons(d): return mp.sin(pi*d/2), (mp.sin(pi*d/2)/d)*(1 - d/2), (1 + d)**2/2 +
 
 def mom(p, k, r=pi): return mp.gamma(p + k)/(mp.gamma(p)*r**k)      # E[T^k], T ~ Gamma(p, rate r)
 
-d = third; c, a, kap = cons(d); C = (1 - d*d*kap*pi**2/4)/6
+d = third; c, alpha, kap = cons(d); C = (1 - d*d*kap*pi**2/4)/6
 B = lambda A: (1 + A**3)**third
-Phi = lambda A: a*A*A/mp.sqrt(B(A)) + (1 - A)/(2*d) + C - kap*B(A)
-slope = lambda A: a*(2*A*B(A)**-0.5 - A**4*B(A)**-3.5/2) - 1/(2*d) - kap*A*A/B(A)**2
+Phi = lambda A: alpha*A*A/mp.sqrt(B(A)) + (1 - A)/(2*d) + C - kap*B(A)
+slope = lambda A: alpha*(2*A*B(A)**-0.5 - A**4*B(A)**-3.5/2) - 1/(2*d) - kap*A*A/B(A)**2
 
 def edge(p):
     """Every step of the a = p proof other than (ii), at p; each entry says what it needs."""
@@ -48,8 +48,8 @@ def strip(p):
 
 def phi_t(t, d):
     """The one formula Phi(t) for any d <= 1/3 (its piece in (1 - t^(2d))/(2d) falls as d grows, like the rest)."""
-    c, a, kap = cons(d)
-    return a*t*(t*t/(1 + t*t))**(d/2) + (1 - t**(2*d))/(2*d) + (1 - d*d*kap*pi**2/4)/6 - kap*(1 + t*t)**third
+    c, alpha, kap = cons(d)
+    return alpha*t*(t*t/(1 + t*t))**(d/2) + (1 - t**(2*d))/(2*d) + (1 - d*d*kap*pi**2/4)/6 - kap*(1 + t*t)**third
 
 
 def M(p, r, eta):
@@ -60,7 +60,7 @@ def M(p, r, eta):
 
 if __name__ == "__main__":
     f = lambda x: mp.nstr(x, 5)
-    print("FC1  upward bend at least 5a/7 = %s, downward bend at most %s (at y = 2/9)" % (f(5*a/7), f(2*kap*(mp.mpf(2)/9)**third*(mp.mpf(7)/9)**(mp.mpf(7)/6))))
+    print("FC1  upward bend at least 5 alpha/7 = %s, downward bend at most %s (at y = 2/9)" % (f(5*alpha/7), f(2*kap*(mp.mpf(2)/9)**third*(mp.mpf(7)/9)**(mp.mpf(7)/6))))
     A0 = mp.mpf('1.34')
     print("FC2  touching line at A = 1.34: height %s, slope %s, height at A = 0: %s" % (f(Phi(A0)), f(slope(A0)), f(Phi(A0) - A0*slope(A0))))
     print("     slope formula against numerical differentiation: %s" % ("same" if abs(slope(A0) - mp.diff(Phi, A0)) < 1e-15 else "DIFFERENT"))

@@ -233,12 +233,7 @@ theorem slope_of_iterated_affine_map (k a : R) (n : Nat) : (Aff.iter (view_as_af
 theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_affine_map k a).slope * (view_as_affine_map k a').slope = 1 := by
   rw [slope_view_as_affine_map, slope_view_as_affine_map, ← CircleOp.slope_of_circK_equal_product_of_slopes, h, Semiring.mul_zero, Semiring.add_zero]
 
-instance (k : R) : Std.Associative (circK k) := ⟨CircleOp.circK_assoc k⟩
-instance (k : R) : Std.Commutative (circK k) := ⟨CircleOp.circK_comm k⟩
-/-- 0 is the unit of every dial, so `constructive_ac` drops it (the job `circ_ac` did until Dec 18, 2026). -/
-instance (k : R) : Std.LawfulIdentity (circK k) 0 where
-  left_id a := (CircleOp.circK_comm k 0 a).trans (CircleOp.circK_zero k a)
-  right_id a := CircleOp.circK_zero k a
+-- The instances that say a dial groups, ignores order and has 0 as its unit are in the base file, beside `circK_zero`.
 
 end Semiring
 
