@@ -1694,7 +1694,6 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_in
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.moller_shift	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.propeller_commutes	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.rest_any_axis	propext, Quot.sound
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.sq_pos'	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turn_keeps	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turning_share_is_clock	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Spin.turns_stay_turns	propext, Quot.sound

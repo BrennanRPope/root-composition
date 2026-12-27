@@ -39,7 +39,7 @@ instance (path : List Leg) : Decidable (GoesStraight path) := inferInstanceAs (D
 
 /-- What the square of the speed of light is multiplied by to give one is more than nought. -/
 theorem pos_of_mul_mul_self_eq_one {q c : Fraction} (light : q * (c * c) = 1) : 0 < q := by
-  have square : 0 < c * c := LeaningHelix.Spin.sq_pos' c fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
+  have square : 0 < c * c := OrderedFieldFacts.mul_self_pos.mpr fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
   exact OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff square).2 down))
 
 /-- **The loss of two legs goes by the square of the area that they span.** Plain words: the loss, times the loss and four times the product of the ticks, is four times the square of the area (in units where light goes one place in a tick). So a small bend loses very little: half the bend, a quarter of the loss.
@@ -76,7 +76,7 @@ theorem lossOfTwoLegs_nonneg_and_pos {q c : Fraction} (light : q * (c * c) = 1) 
     exact OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_le_of_lt square (by constructive_linarith))
   · intro apart
     refine OrderedFieldFacts.lt_of_not_le fun low => ?_
-    have square := OrderedFieldFacts.mul_pos scale (LeaningHelix.Spin.sq_pos' _ apart)
+    have square := OrderedFieldFacts.mul_pos scale (OrderedFieldFacts.mul_self_pos.mpr apart)
     have below := OrderedFieldFacts.mul_le_mul_of_nonneg_right low (OrderedFieldFacts.le_of_lt with_ticks_pos)
     rw [product, Fraction.zero_mul] at below
     exact OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_lt_of_le square (by constructive_linarith))

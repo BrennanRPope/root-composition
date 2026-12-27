@@ -7,6 +7,9 @@ repo root, one ledger for the mathematics and the physics. Also scans every .lea
 `opaque` declarations. Exits non-zero if any theorem uses an axiom outside Lean's three
 standard ones, or if any such declaration is found.
 
+The ledger holds no running totals: they would change with nearly every new theorem, so any two changes would clash
+on the same lines. The totals are counted from the rows and printed on every run.
+
 Usage: python3 tools/assumptions.py [--check]   (--check: fail if the ledger on disk is stale)
 """
 import csv, io, re, sys
@@ -40,18 +43,31 @@ def scan_sources():
     return found
 
 
-def build():
+def read_rows():
+    """Every theorem of both packages as (module, theorem, its axioms), from the lists the builds wrote."""
     rows = []
     for folder in lp.FOLDERS:
         if not (ROOT / folder / "build" / "theorems.tsv").exists():
             sys.exit(f"{folder}/build/theorems.tsv is missing: run bash {folder}/build.sh first (it needs Lean; see docs/SETUP.md)")
     for mod, name, used in lp.theorem_rows(built=True):
         rows.append((mod, name, [a.strip() for a in used.split(",") if a.strip()]))
-    rows.sort()
+    return sorted(rows)
+
+
+def totals(rows):
+    """The running totals, for the terminal only: how many theorems there are and which axioms they use."""
+    combos = Counter(", ".join(SHORT[a] for a in STANDARD if a in axs) or "no axiom" for _, _, axs in rows)
+    lines = [f"{len(rows)} theorems, {sum(not axs for _, _, axs in rows)} with no axiom at all"]
+    lines += [f"{sum(a in axs for _, _, axs in rows)} use {a}" for a in STANDARD]
+    lines.append("by combination: " + "; ".join(f"{combo} {n}" for combo, n in sorted(combos.items(), key=lambda kv: (-kv[1], kv[0]))))
+    return "\n".join(lines)
+
+
+def ledger(rows):
+    """The two ledger texts (ASSUMPTIONS.md, assumptions.csv) and the theorems that use a non-standard axiom."""
     bad = [(m, n, [a for a in axs if a not in STANDARD]) for m, n, axs in rows if any(a not in STANDARD for a in axs)]
-    combos = Counter(", ".join(SHORT[a] for a in STANDARD if a in axs) or "none" for _, _, axs in rows)
-    per_axiom = {a: sum(a in axs for _, _, axs in rows) for a in STANDARD}
-    total = len(rows)
+    in_use = [a for a in STANDARD if any(a in axs for _, _, axs in rows)]
+    not_in_use = [a for a in STANDARD if a not in in_use]
 
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
@@ -69,17 +85,16 @@ def build():
         "(`lean-library/`, the mathematics, and `lean-causal-composition/`, the physics built on it). "
         "CI regenerates this file and fails if it is out of date, if any theorem depends on an axiom other than "
         "Lean's three standard ones, or if any `axiom`, `opaque`, `sorry` or `admit` appears in either package's source. "
-        "The per-theorem list is in [assumptions.csv](assumptions.csv).",
+        "The per-theorem list is in [assumptions.csv](assumptions.csv); the script prints the totals when it runs.",
         "",
         "## Summary",
         "",
-        f"- **{total} theorems.** {'None' if not bad else len(bad)} use an axiom outside the standard three; "
+        f"- **{'No theorem uses' if not bad else 'Some theorems use'} an axiom outside the standard three**; "
         "no `sorry`, no `axiom` or `opaque` declarations.",
-        f"- **{combos.get('none', 0)} use no axiom at all** (they hold by computation and definitions alone).",
-    ]
-    for a in STANDARD:
-        md.append(f"- **{per_axiom[a]} use `{a}`.**")
-    md += [
+        "- **Standard axioms in use:** " + (", ".join(f"`{a}`" for a in in_use) or "none") + ".",
+        "- **Standard axioms no theorem uses:** " + (", ".join(f"`{a}`" for a in not_in_use) or "none") + ".",
+        "- Theorems that use no axiom at all hold by computation and definitions alone; the last column below counts "
+        "them for each module.",
         "",
         "Lean's three standard axioms are the usual foundations of mathematics in Lean: `propext` (propositions that "
         "imply each other are equal), `Quot.sound` (quotients behave as expected; it also gives function "
@@ -91,14 +106,10 @@ def build():
         "and modeling assumptions (that a physical system is described by a given equation, that data are "
         "representative) live in each topic's write-up. Numeric checks in `topics/**/checks.py` are evidence, not proofs.",
         "",
-        "## Axiom combinations",
+        "## By module",
         "",
-        "| Axioms used | Theorems |",
-        "|---|---|",
     ]
-    for combo, n in sorted(combos.items(), key=lambda kv: (-kv[1], kv[0])):
-        md.append(f"| {combo} | {n} |")
-    md += ["", "## By module", "", "| Module | Theorems | Use no axiom |", "|---|---|---|"]
+    md += [ "| Module | Theorems | Use no axiom |", "|---|---|---|"]
     for m in sorted(mods):
         md.append(f"| `{m}` | {mods[m]} | {none_by_mod.get(m, 0)} |")
     if bad:
@@ -108,7 +119,8 @@ def build():
 
 def main():
     check = "--check" in sys.argv
-    md, csv_text, bad = build()
+    rows = read_rows()
+    md, csv_text, bad = ledger(rows)
     holes = scan_sources()
     targets = {ROOT / "ASSUMPTIONS.md": md, ROOT / "assumptions.csv": csv_text}
     stale = [p.name for p, t in targets.items() if not p.exists() or p.read_text() != t]
@@ -129,7 +141,7 @@ def main():
     if check and stale:
         ok = False
         print(f"ERROR: {', '.join(stale)} out of date; run python3 tools/assumptions.py and commit.")
-    print(md.split("## Axiom combinations")[0].split("## Summary")[1].strip().split("\n\nLean's")[0])
+    print(totals(rows))
     sys.exit(0 if ok else 1)
 
 

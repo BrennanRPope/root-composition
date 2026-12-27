@@ -10,7 +10,7 @@ which side, and why, is in [docs/MATH-AND-PHYSICS.md](../docs/MATH-AND-PHYSICS.m
 
 **Status:** every module compiles with core Lean 4.37.0-rc1, no theorem uses `sorry` or the axiom of choice, and every one
 uses only Lean's standard axioms. `Check.lean` verifies this on every build. The list of theorems is
-[THEOREMS.md](THEOREMS.md); the live count is at the top of [ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates.
+[THEOREMS.md](THEOREMS.md); [ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates, counts them module by module.
 
 The module root is `FusedAlgebra`, the library's first name.
 
@@ -218,7 +218,7 @@ ring-general `circK_units` is kept beside the Int-only Landscape.units_num.
 GravityProbeB (16) had never been compiled; it compiled unchanged after
 TwistedBoosts, every `grind` step closing, with no exact twins.
 LeeYangSpill (10) compiled unchanged after LeeYangCluster; its Int helper
-`sq_nonneg'` is now `CircleOp.JetFields.sq_nonneg_int`.
+`sq_nonneg'` is now `OrderedFieldFacts.mul_self_nonneg`.
 The first three chemistry subjects go under Topics/Chemistry. All compiled as
 sent. ChemPeriodic (12) is unchanged. Five theorems were exact twins of Base
 and were removed with a comment naming the Base theorem: in ChemQuantum,

@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026), the same kind the claims carry.** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 1049 rows: 944 places in core Lean or on pages, 105 Mathlib ports; 142 rows written in moves; 100 results proved in more than one place. By route: 579 known, 425 reframing, 10 new, 35 unsure. By scope: 812 general, 186 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Coverage.** Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it. The script prints how many rows there are, by route and by scope.
 
 ## Rules versions
 

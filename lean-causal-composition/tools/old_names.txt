@@ -1089,7 +1089,6 @@ LeaningHelix.Spin.moller_inside name+variables
 LeaningHelix.Spin.moller_shift name+variables
 LeaningHelix.Spin.propeller_commutes name
 LeaningHelix.Spin.rest_any_axis name
-LeaningHelix.Spin.sq_pos' name+variables
 LeaningHelix.Spin.turn_keeps name+variables
 LeaningHelix.Spin.turning_share_is_clock name+variables
 LeaningHelix.Spin.turns_stay_turns name+variables
@@ -1439,7 +1438,6 @@ OnlyTheRecordCounts.one_arrow_alone variables
 OnlyTheRecordCounts.ratio name+variables
 OnlyTheRecordCounts.scale_positive name
 OnlyTheRecordCounts.some_live name+variables
-OnlyTheRecordCounts.square_positive name
 OnlyTheRecordCounts.squares_are_shares name
 OnlyTheRecordCounts.turn_squares variables
 OnlyTheRecordCounts.unit_twice name

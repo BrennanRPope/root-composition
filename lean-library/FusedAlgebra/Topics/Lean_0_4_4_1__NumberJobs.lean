@@ -109,7 +109,7 @@ theorem psize_four (p q : R) (a : Pl R) :
 
 end Plane
 
--- `sq_nonneg'` (a square is never negative): same statement as `CircleOp.JetFields.sq_nonneg_int`,
+-- `sq_nonneg'` (a square is never negative): same statement as `OrderedFieldFacts.mul_self_nonneg`,
 -- kept there (one proof per fact, Dec 26, 2026).
 
 /-- **Δ < 0: the complex plane.** With a negative discriminant only the zero value has size zero, so no
@@ -128,7 +128,7 @@ theorem move_complex (p q : Int) (hΔ : p * p + 4 * q < 0) (a b : Pl Int)
           rw [Int.neg_mul_neg] at this; exact this
         · exact Int.mul_pos h1 h1
       have hpos : 0 < -(p * p + 4 * q) * (c.y * c.y) := Int.mul_pos (by constructive_linarith) hyy
-      have hs := CircleOp.JetFields.sq_nonneg_int (2 * c.x + p * c.y)
+      have hs := OrderedFieldFacts.mul_self_nonneg (2 * c.x + p * c.y)
       have : -(p * p + 4 * q) * (c.y * c.y) = -((p * p + 4 * q) * (c.y * c.y)) := Int.neg_mul _ _
       constructive_linarith
     have hx : c.x * c.x = 0 := by

@@ -376,14 +376,8 @@ theorem moller_shift (a b M S : Moves.Fraction) (ha : a ≠ 0) (hM : M ≠ 0) :
   have : a * M ≠ 0 := by intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> contradiction
   constructive_arith
 
-/-- A nonzero square is positive. -/
-theorem sq_pos' {α : Type} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
-    [Lean.Grind.OrderedRing α] [DecidableLE α] (x : α) (h : x ≠ 0) : 0 < x * x := by
-  rcases OrderedFieldFacts.le_total (a := 0) (b := x) with h' | h'
-  · have hx : 0 < x := by constructive_arith
-    exact OrderedFieldFacts.mul_pos hx hx
-  · have hx : 0 < -x := by constructive_arith
-    have := OrderedFieldFacts.mul_pos hx hx; constructive_arith
+-- `sq_pos'` (x ≠ 0 gives 0 < x·x): one direction of `OrderedFieldFacts.mul_self_pos`, kept there
+-- (one proof per fact, Dec 27, 2026).
 
 /-- The shift stays inside the disc of radius S / M (Møller's radius, S/(Mc)): at speeds below light it is smaller. -/
 theorem moller_inside (a b M S : Moves.Fraction) (h : b * b < a * a) (ha : a ≠ 0) :
@@ -393,13 +387,13 @@ theorem moller_inside (a b M S : Moves.Fraction) (h : b * b < a * a) (ha : a ≠
   · left
     have hq : (b / a) * (b / a) < 1 := by
       have e : (b / a) * (b / a) = (b * b) / (a * a) := by constructive_arith
-      have ha2 : 0 < a * a := sq_pos' a ha
+      have ha2 : 0 < a * a := OrderedFieldFacts.mul_self_pos.2 ha
       rw [e]
       have hm : b * b / (a * a) * (a * a) = b * b := OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ne_of_gt ha2)
       apply OrderedFieldFacts.lt_of_le_imp_false; intro h1
       have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt ha2)
       constructive_arith
-    have hs2 : 0 < (S / M) * (S / M) := sq_pos' _ hS
+    have hs2 : 0 < (S / M) * (S / M) := OrderedFieldFacts.mul_self_pos.2 hS
     have := OrderedFieldFacts.mul_lt_mul_of_pos_right hq hs2
     constructive_arith
 
