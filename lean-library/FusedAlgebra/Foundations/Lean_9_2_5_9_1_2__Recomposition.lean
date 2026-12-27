@@ -64,8 +64,8 @@ theorem recomposeFrom_isRecomposition (k : R) (d : Nat → R) (C : R) (m : Nat) 
     Standard terms: the general antiderivative and its constant of integration; the general solution of a first-order
     linear recurrence. -/
 theorem isRecomposition_iff : IsRecomposition k d g m ↔ ∀ i, i ≤ m → g i = recomposeFrom k d (g 0) i :=
-  ⟨fun r i hi => ((circK_comm k _ _).trans
-      (yield_end_equal_start_composed_with_aggregate_of_steps k d g i fun j hj => r j (Nat.lt_of_lt_of_le hj hi))).symm,
+  ⟨fun r i hi => (yield_end_equal_start_composed_with_aggregate_of_steps (op := circK k) (e := 0) d g i fun j hj =>
+      (circK_comm k _ _).trans (r j (Nat.lt_of_lt_of_le hj hi))).symm,
     fun e i hi => by rw [e i (Nat.le_of_lt hi), e (i + 1) hi]; exact recomposeFrom_isRecomposition k d (g 0) m i hi⟩
 
 /-- Same steps, same start, same walk. -/

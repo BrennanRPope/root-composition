@@ -88,7 +88,7 @@ yield aggregate zero by undoing permutation	known	1		recipe	chain	yield aggregat
 yield aggregate bound by stepwise bound	known	1	Base 1 (restates the comparison of sums and of products as one bound on every dial)	recipe	chain	yield aggregate relation by stepwise relation
 yield aggregate equal by regrouped composition	reframing	2	Base 2 (reordering, nesting, cutting and grouping of any chain, on any dial or for multiplying, are one fact)	core	chain	
 yield aggregate relation by stepwise relation	reframing	2	Base 2 (every property, map, test and bound that passes along a chain is one fact)	core	chain	
-yield end equal start composed with aggregate of steps	reframing	2	Base 2 (telescoping sums and products and closed loops are one fact on any dial)	core	chain	
+yield end equal start composed with aggregate of steps	reframing	2	Base 2 (telescoping sums and products, closed loops and the layers of a walk are one fact)	core	chain	
 yield layer aggregate of steps equal dial power times iterated sum	reframing	2	Base 2 (area, volume and every higher box are one layer formula of the operation, joining left sums and elementary symmetric polynomials)	core	layers	
 yield opposite faces and step corners equal product of lengths	reframing	1		core	layers	
 yield commutator of layer aggregates equal cross product of lengths	reframing	2	Base 2 (the order gap of any two walks' layer aggregates is signed area, joining the affine commutator and the shoelace formula)	core	layers	

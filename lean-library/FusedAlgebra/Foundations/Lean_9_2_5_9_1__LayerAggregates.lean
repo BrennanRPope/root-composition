@@ -153,6 +153,21 @@ theorem rest_compose (k : R) (a : LayerAggregates R ι) : compose k rest a = a :
   show 0 + a.entry w + k * cutSum (fun _ => 0) a.entry w = a.entry w
   rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring
 
+/-- Composing with nothing on the right changes nothing. -/
+theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a := by
+  apply LayerAggregates.ext; funext w
+  show a.entry w + 0 + k * cutSum a.entry (fun _ => 0) w = a.entry w
+  rw [cutSum_zero_right]; constructive_ring
+
+/-- The operation on layer aggregates groups, in the form that the moves for any operation ask for. It sees order, so it has
+    no instance for commuting. -/
+instance (k : R) : Std.Associative (compose (R := R) (ι := ι) k) := ⟨compose_assoc k⟩
+
+/-- Not moving is the unit of the operation on layer aggregates, in the same form. -/
+instance (k : R) : Std.LawfulIdentity (compose (R := R) (ι := ι) k) rest where
+  left_id := rest_compose k
+  right_id := compose_rest k
+
 /-- Lengths add. -/
 theorem length_compose (k : R) (a b : LayerAggregates R ι) (i : ι) :
     (compose k a b).length i = a.length i + b.length i := by
@@ -482,10 +497,7 @@ def layerAggregatesThroughCorners (k : R) (P : Nat → ι → R) (m : Nat) : Lay
 theorem layerAggregatesThroughCorners_succ (k : R) (P : Nat → ι → R) (m : Nat) :
     layerAggregatesThroughCorners k P (m + 1) = compose k (layerAggregatesThroughCorners k P m) (step fun i => P (m + 1) i - P m i) := by
   unfold layerAggregatesThroughCorners; rw [List.range_succ, List.map_append, layerAggregatesOfSteps_append]
-  congr 1
-  apply LayerAggregates.ext; funext w
-  show (step _).entry w + 0 + k * cutSum _ (fun _ => 0) w = _
-  rw [cutSum_zero_right]; constructive_ring
+  exact congrArg _ (compose_rest k _)
 
 /-- **How far a walk goes is its last place less its first.** Carry takes the lengths of the steps to a plain sum, and collapse
     adds that sum up. -/

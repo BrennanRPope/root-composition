@@ -547,3 +547,4 @@ math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 �
 physics	StraightPathHasMostTicks.pos_of_mul_mul_self_eq_one	TicksAlongAPath.pos_of_mul_mul_self_eq_one	Dec 27, 2026	q > 0 when q·c² = 1
 math	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
 mathlib	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
+math	Moves.Layers.compose_rest	Moves.Layers.LayerAggregates.compose_rest	Dec 27, 2026	composing with nothing on the right changes nothing

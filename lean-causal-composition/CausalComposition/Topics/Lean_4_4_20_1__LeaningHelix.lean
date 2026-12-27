@@ -859,8 +859,8 @@ def selfPow (k : Moves.Fraction) : Nat → Moves.Fraction → Moves.Fraction
 
 /-- n copies composed: the power on dial k of page 0.1. -/
 theorem selfPow_eq_wpow (k a : Moves.Fraction) (n : Nat) : selfPow k n a = CircleOp.wpow k a n :=
-  (Moves.running_fold_eq_aggregate (fun n => selfPow k n a) _ rfl (fun _ => rfl) n).trans
-    (Moves.running_fold_eq_aggregate (CircleOp.wpow k a) _ rfl (fun _ => rfl) n).symm
+  (Moves.running_fold_eq_aggregate (op := CircleOp.circK k) (e := 0) (fun n => selfPow k n a) _ rfl (fun _ => rfl) n).trans
+    (Moves.running_fold_eq_aggregate (op := CircleOp.circK k) (e := 0) (CircleOp.wpow k a) _ rfl (fun _ => rfl) n).symm
 
 theorem selfPow_hom (k a b : Moves.Fraction) : ∀ n : Nat,
     selfPow k n (compK k a b) = compK k (selfPow k n a) (selfPow k n b) := by
