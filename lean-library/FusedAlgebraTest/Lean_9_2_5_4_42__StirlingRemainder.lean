@@ -12,7 +12,7 @@ private def isInside (low high : Fraction) (step : Nat) (bracket : Bracket Fract
   low < bracket.lo step ∧ bracket.hi step < high
 
 -- log 5 − (3 + 1/2)·log 3 + 3, about 0.7643, with 5 in place of 3! so that the two can't stand for each other.
-#guard isInside (7 / 10) (8 / 10) 9 (gapAt (3 : Fraction) 5 (by decide) (by decide))
+#guard isInside (76 / 100) (77 / 100) 9 (gapAt (3 : Fraction) 5 (by decide) (by decide))
 
 -- For 1 it is 1. For 2 and 3 it is about 0.9603 and 0.9466.
 #guard firstThree (gap 0) = [(1, 1), (1, 1), (1, 1)]
@@ -23,9 +23,11 @@ private def isInside (low high : Fraction) (step : Nat) (bracket : Bracket Fract
 #guard isInside (39 / 1000) (40 / 1000) 12 (fall 0)
 #guard isInside (13 / 1000) (14 / 1000) 12 (fall 1)
 
+-- For n = 1, 2 and 3: 1 over 12n, and 1 over 12n + 1.
 #guard [0, 1, 2].map (ceilStair (α := Fraction)) = [1 / 12, 1 / 24, 1 / 36]
 #guard [0, 1, 2].map (floorStair (α := Fraction)) = [1 / 13, 1 / 25, 1 / 37]
 
+-- The settling run: its values are the gaps above, and the first stair says how much can still be missing.
 #guard [0, 1, 2].map (gaps (α := Fraction)).tail = [1 / 12, 1 / 24, 1 / 36]
 #guard ((gaps (α := Fraction)).area 1).hi 2 = (gap (α := Fraction) 1).hi 2
 -- It starts at 1 with 1/12 to each side, and settles to about 0.9189.

@@ -39,7 +39,7 @@ private def columnsToTwo : RisingFalling (0 : Fraction) 1 := wedgeColumns 2 (by 
 /-- 2, given by its bracket, times the rate 1/(1 + s²). -/
 private def twiceAngleRate : RisingFalling (0 : Fraction) 1 :=
   angleBox two
-    (fun | 0 => (by decide : (0 : Fraction) ≤ 4) | 1 => (by decide : (0 : Fraction) ≤ 3) | _ + 2 => (by decide : (0 : Fraction) ≤ 2))
+    ofRat_zero_le_two
 
 #guard firstThree (twiceAngleRate.rising (1 / 2) (by decide)) = [(1, 4), (3 / 2, 3), (2, 2)]
 #guard (twiceAngleRate.falling (1 / 2) (by decide)).lo 0 = 4 / 5
