@@ -452,7 +452,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions` | 13 | 12 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting` | 13 | 3 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial` | 15 | 2 |
-| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 24 | 1 |
+| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 23 | 1 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne` | 17 | 0 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson` | 28 | 1 |
 | `FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts` | 7 | 0 |
