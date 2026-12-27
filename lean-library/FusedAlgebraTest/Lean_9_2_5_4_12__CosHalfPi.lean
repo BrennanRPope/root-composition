@@ -14,6 +14,7 @@ example : ¬ HasAngle (ofRat (0 : Fraction)) 1 1 := fun h => absurd (h.2.2 0) (b
 #guard [0, 1].map (fun n => ((angleFifth (α := Fraction)).lo n, (angleFifth (α := Fraction)).hi n)) =
   [(0, 2 / 5), (2 / 5 - 2 / 375, 2 / 5 - 2 / 375 + 2 / 15625)]
 #guard ((angleSmall (α := Fraction)).lo 0, (angleSmall (α := Fraction)).hi 0) = (0, 2 / 239)
+#guard (angleSmall (α := Fraction)).lo 1 = 2 / 239 - 2 / (3 * 239 ^ 3)
 
 -- Four of the first less one of the second. Half of π is given another way, and starts between 8/5 and −2/239 too.
 #guard ((machinAngle (α := Fraction)).lo 0, (machinAngle (α := Fraction)).hi 0) = (-2 / 239, 8 / 5)

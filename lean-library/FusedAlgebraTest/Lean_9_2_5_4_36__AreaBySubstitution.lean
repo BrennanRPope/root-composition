@@ -32,4 +32,5 @@ Slope 1/3 turned by the angle of slope 1/2 is slope 1, since 1/2 + 1/3 = 5/6 and
 private def areaToTwo : Bracket Fraction := angleArea 2 (by decide)
 
 -- One box of height 1 is 2, with half of 2·2 of room on either side. Two of heights 1 and 1/2 are 3/2, with half the room.
-#guard [0, 1].map (fun n => (areaToTwo.lo n, areaToTwo.hi n)) = [(0, 4), (1 / 2, 5 / 2)]
+-- Four, half as wide again, are half of 1 + 4/5 + 1/2 + 4/13: 339/260, give or take 1/2.
+#guard [0, 1, 2].map (fun n => (areaToTwo.lo n, areaToTwo.hi n)) = [(0, 4), (1 / 2, 5 / 2), (209 / 260, 469 / 260)]
