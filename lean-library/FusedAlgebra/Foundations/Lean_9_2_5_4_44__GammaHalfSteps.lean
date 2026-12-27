@@ -49,7 +49,7 @@ set_option linter.unusedSectionVars false
 
 /-- Scaling keeps equal numbers equal, for a scale of either sign: c·x ≈ c·y once x ≈ y. -/
 theorem scale_congr (c : α) {x y : Bracket α} (h : x ≈ y) : scale c x ≈ scale c y :=
-  equal_trans (equal_symm (mul_ofRat_equal_scale c x)) (equal_trans (mul_congr (equal_refl _) h) (mul_ofRat_equal_scale c y))
+  equal_trans (equal_symm (mul_ofRat_eq_scale c x)) (equal_trans (mul_congr (equal_refl _) h) (mul_ofRat_eq_scale c y))
 
 /-- **yield cross moment bound by completed square** (candidate move, query level; a flow move).
 

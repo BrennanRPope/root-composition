@@ -14,114 +14,27 @@
      Over the constructive reals a product can be 0 without telling which factor is, so this last step needs the gap: x can be
      near at most one zⱼ, the other factors are apart from 0, and dividing them out leaves x = zⱼ.
 
+  Both general steps have their own files: dividing out a zero (page 9.2.5.1) and a product of factors that stand apart (page
+  9.2.5.4.54).
+
   Known: the zeros cos((2j + 1)π/(2n)) and the factor theorem. Mathlib: `Polynomial.Chebyshev.roots_T_real`. Ours: the proof over
   the constructive reals, which finds which zero x is.
 -/
 import FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle
 import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosineFalls
-import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
-import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
+import FusedAlgebra.Foundations.Lean_9_2_5_1__DividingOutAPoint
+import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ApartFromZero
 
 namespace ChebyshevCircle
 
 open CircleOp Dynamics Lean.Grind Moves
 
-/-! ## 1. A polynomial with enough zeros is a product -/
+/-! ## 1. The coefficients of Tₙ -/
 
 section Polynomials
 variable {R : Type} [CommRing R]
 
-open Moves.InvariantDerivative (evaluatePolynomial)
-
-/-- The coefficient of the highest power in a list of coefficients [c₀, c₁, …]: its last entry, and 0 for the empty list. -/
-def leadingCoefficient : List R → R
-  | [] => 0
-  | [c] => c
-  | _ :: c :: p => leadingCoefficient (c :: p)
-
-/-- **Dividing out a point**: the coefficients of (p(x) − p(z))/(x − z). Standard terms: synthetic division, Horner's rule kept
-    line by line. -/
-def divideOutPoint (z : R) : List R → List R
-  | [] => []
-  | [_] => []
-  | _ :: c :: p => evaluatePolynomial (c :: p) z :: divideOutPoint z (c :: p)
-
-/-- p(x) = p(z) + (x − z)·(what is left after dividing z out). -/
-theorem evaluatePolynomial_eq_add_sub_mul (x z : R) : ∀ p : List R,
-    evaluatePolynomial p x = evaluatePolynomial p z + (x - z) * evaluatePolynomial (divideOutPoint z p) x
-  | [] => by show (0 : R) = 0 + (x - z) * 0; constructive_ring
-  | [c] => by show c + x * 0 = c + z * 0 + (x - z) * 0; constructive_ring
-  | b :: c :: p => by
-    show b + x * evaluatePolynomial (c :: p) x = b + z * evaluatePolynomial (c :: p) z +
-      (x - z) * (evaluatePolynomial (c :: p) z + x * evaluatePolynomial (divideOutPoint z (c :: p)) x)
-    rw [evaluatePolynomial_eq_add_sub_mul x z (c :: p)]; constructive_ring
-
-theorem length_divideOutPoint (z c : R) : ∀ p : List R, (divideOutPoint z (c :: p)).length = p.length
-  | [] => rfl
-  | b :: p => congrArg (· + 1) (length_divideOutPoint z b p)
-
-theorem leadingCoefficient_divideOutPoint (z : R) : ∀ (p : List R) (b c : R),
-    leadingCoefficient (divideOutPoint z (b :: c :: p)) = leadingCoefficient (b :: c :: p)
-  | [], b, c => by show c + z * 0 = c; constructive_ring
-  | d :: p, b, c => leadingCoefficient_divideOutPoint z p c d
-
-/-- **A polynomial of degree n with n zeros, none of whose differences kills anything, is its leading coefficient times the
-    product of the x − z.**
-    Plain words: divide out one zero at a time; the others stay zeros of what is left.
-    Formal: over a commutative ring, for a list of n zeros whose differences are not zero divisors. Standard terms: the factor
-    theorem, used once per zero. -/
-theorem evaluatePolynomial_eq_leadingCoefficient_mul_prodL (x : R) : ∀ (zeros p : List R),
-    p.length = zeros.length + 1 → (∀ z ∈ zeros, evaluatePolynomial p z = 0) →
-    zeros.Pairwise (fun z w => ∀ y, (w - z) * y = 0 → y = 0) →
-    evaluatePolynomial p x = leadingCoefficient p * prodL (zeros.map fun z => x - z)
-  | [], [c], _, _, _ => by show c + x * 0 = c * 1; constructive_ring
-  | z :: zeros, b :: c :: p, size, vanish, apart => by
-    obtain ⟨others, rest⟩ := List.pairwise_cons.mp apart
-    have at_z := vanish z List.mem_cons_self
-    have left : ∀ y, evaluatePolynomial (b :: c :: p) y = (y - z) * evaluatePolynomial (divideOutPoint z (b :: c :: p)) y := fun y => by
-      rw [evaluatePolynomial_eq_add_sub_mul y z, at_z]; constructive_ring
-    have ih := evaluatePolynomial_eq_leadingCoefficient_mul_prodL x zeros (divideOutPoint z (b :: c :: p))
-      ((length_divideOutPoint z b (c :: p)).trans (Nat.succ.inj size))
-      (fun w hw => others w hw _ ((left w).symm.trans (vanish w (List.mem_cons_of_mem _ hw)))) rest
-    rw [left, ih, leadingCoefficient_divideOutPoint]
-    show _ = _ * ((x - z) * prodL (zeros.map fun z => x - z)); constructive_ring
-
-/-- p − q, coefficient by coefficient. -/
-def coefficientDifference : List R → List R → List R
-  | p, [] => p
-  | [], c :: q => -c :: coefficientDifference [] q
-  | b :: p, c :: q => (b - c) :: coefficientDifference p q
-
-theorem evaluatePolynomial_coefficientDifference (x : R) : ∀ p q : List R,
-    evaluatePolynomial (coefficientDifference p q) x = evaluatePolynomial p x - evaluatePolynomial q x
-  | [], [] => by show (0 : R) = 0 - 0; constructive_ring
-  | b :: p, [] => by show _ = _ - (0 : R); unfold coefficientDifference; constructive_ring
-  | [], c :: q => by
-    show -c + x * evaluatePolynomial (coefficientDifference [] q) x = 0 - (c + x * evaluatePolynomial q x)
-    rw [evaluatePolynomial_coefficientDifference x [] q]; show -c + x * (0 - _) = _; constructive_ring
-  | b :: p, c :: q => by
-    show b - c + x * evaluatePolynomial (coefficientDifference p q) x = b + x * evaluatePolynomial p x - (c + x * evaluatePolynomial q x)
-    rw [evaluatePolynomial_coefficientDifference x p q]; constructive_ring
-
-/-- Taking away a shorter polynomial doesn't change the length. -/
-theorem length_coefficientDifference : ∀ {p q : List R}, q.length < p.length → (coefficientDifference p q).length = p.length
-  | _ :: _, [], _ => rfl
-  | _ :: d :: p, _ :: q, shorter => congrArg (· + 1) (length_coefficientDifference (p := d :: p) (q := q) (Nat.lt_of_succ_lt_succ shorter))
-  | [_], _ :: _, shorter => absurd (Nat.lt_of_succ_lt_succ shorter) (Nat.not_lt_zero _)
-  | [], _, shorter => absurd shorter (Nat.not_lt_zero _)
-
-/-- Taking away a shorter polynomial doesn't change the leading coefficient. -/
-theorem leadingCoefficient_coefficientDifference : ∀ {p q : List R}, q.length < p.length →
-    leadingCoefficient (coefficientDifference p q) = leadingCoefficient p
-  | _ :: _, [], _ => rfl
-  | b :: d :: p, c :: q, shorter => by
-    have shorter := Nat.lt_of_succ_lt_succ shorter
-    show leadingCoefficient ((b - c) :: coefficientDifference (d :: p) q) = leadingCoefficient (d :: p)
-    rw [← leadingCoefficient_coefficientDifference shorter]
-    match coefficientDifference (d :: p) q, length_coefficientDifference shorter with
-    | _ :: _, _ => rfl
-  | [_], _ :: _, shorter => absurd (Nat.lt_of_succ_lt_succ shorter) (Nat.not_lt_zero _)
-  | [], _, shorter => absurd shorter (Nat.not_lt_zero _)
+open Moves.InvariantDerivative
 
 /-- The coefficients of Tₙ: T₀ = 1, T₁ = x and Tₙ₊₂ = 2x·Tₙ₊₁ − Tₙ. -/
 def multipleAngleCoefficients : Nat → List R
@@ -176,98 +89,11 @@ theorem leadingCoefficient_multipleAngleCoefficients : ∀ n, leadingCoefficient
 
 end Polynomials
 
-/-! ## 2. When a product of numbers is 0, one of them is -/
-
-section Numbers
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals Moves.Limits.ComplexFromConstructiveReals
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-/-- A number at least a fraction c > 0 is apart from 0. -/
-theorem apart_of_nonneg_sub {y : BracketConstructiveReal α} {c : α} (positive : 0 < c)
-    (above : (NonnegPart.ofConstructiveReals (α := α)).nonneg (y - BracketConstructiveReal.ofQ c)) : Apart y := by
-  induction y using BracketConstructiveReal.ind with
-  | h Y =>
-    have low : ofRat c ≤ Y := (NonnegPart.le_iff_nonneg _ _).2 above
-    obtain ⟨n, hn⟩ := Y.narrows (c / 2) (by constructive_linarith)
-    have : c ≤ Y.hi n := low n
-    exact ⟨Y, n, rfl, .inl (by constructive_linarith)⟩
-
-/-- A product of numbers that are all apart from 0 can be undone. -/
-theorem exists_prodL_mul_eq_one : ∀ l : List (BracketConstructiveReal α), (∀ y ∈ l, Apart y) → ∃ w, prodL l * w = 1
-  | [], _ => ⟨1, by show (1 : BracketConstructiveReal α) * 1 = 1; constructive_ring⟩
-  | y :: l, h => by
-    obtain ⟨v, hv⟩ := exists_mul_eq_one_of_apart (h y List.mem_cons_self)
-    obtain ⟨w, hw⟩ := exists_prodL_mul_eq_one l fun z hz => h z (List.mem_cons_of_mem _ hz)
-    exact ⟨v * w, by
-      calc y * prodL l * (v * w) = (y * v) * (prodL l * w) := by constructive_ring
-        _ = 1 := by rw [hv, hw]; constructive_ring⟩
-
-theorem eq_zero_of_mul_eq_zero_of_apart {y z : BracketConstructiveReal α} (apart : Apart y) (product : y * z = 0) : z = 0 := by
-  obtain ⟨v, hv⟩ := exists_mul_eq_one_of_apart apart
-  calc z = (y * v) * z := by rw [hv]; constructive_ring
-    _ = (y * z) * v := by constructive_ring
-    _ = 0 := by rw [product]; constructive_ring
-
-/-- **When (x − z₁)(x − z₂)⋯ is 0 and the z's stand apart, x is one of them, and the proof says which.**
-    Plain words: look at x closely enough and it can be near at most one of the z's; the other factors aren't 0, so that one is.
-    Formal: for a list falling by at least a fraction δ > 0 between any two of its entries. Over the constructive reals a product
-    can be 0 without telling which factor is, so the gap is needed. Standard terms: a product of factors, all but at most one of
-    them apart from zero (Bishop). -/
-theorem mem_of_prodL_sub_eq_zero {δ : α} (positive : 0 < δ) (x : BracketConstructiveReal α) : ∀ zeros : List (BracketConstructiveReal α),
-    zeros.Pairwise (fun z w => (NonnegPart.ofConstructiveReals (α := α)).nonneg (z - w - BracketConstructiveReal.ofQ δ)) →
-    prodL (zeros.map fun z => x - z) = 0 → x ∈ zeros
-  | [], _, h => by
-    have one_zero : ofRat (1 : α) ≈ ofRat 0 := BracketConstructiveReal.exact h
-    have : (1 : α) ≤ 0 := one_zero.1 0
-    exact absurd this (by constructive_linarith)
-  | z :: zeros, falls, h => by
-    obtain ⟨below, rest⟩ := List.pairwise_cons.mp falls
-    have h : (x - z) * prodL (zeros.map fun w => x - w) = 0 := h
-    have onwards : Apart (x - z) → x ∈ z :: zeros := fun apart =>
-      List.mem_cons_of_mem _ (mem_of_prodL_sub_eq_zero positive x zeros rest (eq_zero_of_mul_eq_zero_of_apart apart h))
-    obtain ⟨W, hW⟩ : ∃ W, BracketConstructiveReal.mk W = x - z := by
-      generalize x - z = y; induction y using BracketConstructiveReal.ind with | h Y => exact ⟨Y, rfl⟩
-    obtain ⟨n, hn⟩ := W.narrows (δ / 2) (by constructive_linarith)
-    letI := OrderedFieldFacts.decLtOfDecLE (α := α)
-    by_cases right : 0 < W.lo n
-    · exact onwards ⟨W, n, hW, .inl right⟩
-    by_cases left : W.hi n < 0
-    · exact onwards ⟨W, n, hW, .inr left⟩
-    -- x is within δ/2 of z, so it is at least δ/2 above every other zero
-    have near : (NonnegPart.ofConstructiveReals (α := α)).nonneg (x - z - BracketConstructiveReal.ofQ (-(δ / 2))) := by
-      rw [← hW]
-      refine (NonnegPart.le_iff_nonneg (ofRat (-(δ / 2))) W).1 (yield_lower_bound_of_limit_by_every_upper_bracket_end _ _ fun m => ?_)
-      have := W.lo_le_hi_any n m
-      have := OrderedFieldFacts.not_lt.mp left
-      constructive_linarith
-    have others : ∀ y ∈ zeros.map (fun w => x - w), Apart y := by
-      intro y hy
-      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hy
-      refine apart_of_nonneg_sub (c := δ / 2) (by constructive_linarith) ?_
-      have sum := (NonnegPart.ofConstructiveReals (α := α)).add near (below w hw)
-      have halves : BracketConstructiveReal.ofQ (δ / 2) = BracketConstructiveReal.ofQ (-(δ / 2)) + BracketConstructiveReal.ofQ δ := by
-        rw [← BracketConstructiveReal.ofQ_add]; exact congrArg _ (by constructive_field)
-      rw [halves]
-      rwa [show x - w - (BracketConstructiveReal.ofQ (-(δ / 2)) + BracketConstructiveReal.ofQ δ) =
-        x - z - BracketConstructiveReal.ofQ (-(δ / 2)) + (z - w - BracketConstructiveReal.ofQ δ) by constructive_ring]
-    obtain ⟨v, hv⟩ := exists_prodL_mul_eq_one _ others
-    have : x = z := by
-      calc x = (x - z) * (prodL (zeros.map fun w => x - w) * v) + z := by rw [hv]; constructive_ring
-        _ = ((x - z) * prodL (zeros.map fun w => x - w)) * v + z := by constructive_ring
-        _ = z := by rw [h]; constructive_ring
-    exact this ▸ List.mem_cons_self
-
-end Numbers
-
-/-! ## 3. The zeros of Tₙ, counted -/
-
-private theorem three_div_eq_three_mul_one_div {K : Type} [Field K] (c : K) : 3 / c = 3 * (1 / c) := by
-  rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv 1]; constructive_ring
+/-! ## 2. The zeros of Tₙ, counted -/
 
 section Count
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals Moves.Limits.CosOfNumber Moves.Limits.CosHalfPi
-open Moves.Limits.CosineFalls Moves.Limits.ComplexFromConstructiveReals
+open Moves.Limits.CosineFalls Moves.Limits.ComplexFromConstructiveReals Moves.InvariantDerivative
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α] [OrderedFieldFacts.WholeCeiling α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
@@ -295,17 +121,17 @@ theorem zeros_on_circle_fall_in_order {n i j : Nat} (before : i < j) (within : j
   have n_pos : 0 < (n : α) := OrderedFieldFacts.natCast_pos.mpr (hn ▸ Nat.succ_pos _)
   obtain ⟨h, hh⟩ : ∃ h, h = BracketConstructiveReal.mk (halfPi (α := α)) := ⟨_, rfl⟩
   obtain ⟨u, hu⟩ : ∃ u, u = BracketConstructiveReal.ofQ (1 / (n : α)) := ⟨_, rfl⟩
-  obtain ⟨c, hc⟩ : ∃ c : Nat → BracketConstructiveReal α, ∀ k, c k = BracketConstructiveReal.ofQ (k : α) := ⟨_, fun _ => rfl⟩
-  have succ : ∀ k, c (k + 1) = c k + 1 := fun k => by rw [hc, hc, Semiring.natCast_succ, BracketConstructiveReal.ofQ_add]; rfl
-  have plus : ∀ k m, c (k + m) = c k + c m := fun k m => by rw [hc, hc, hc, OrderedFieldFacts.natCast_add, BracketConstructiveReal.ofQ_add]
-  have Pc : ∀ k, P.nonneg (c k) := fun k => hc k ▸ ⟨ofRat _, rfl, fun _ => OrderedFieldFacts.natCast_nonneg⟩
+  obtain ⟨c, hc⟩ : ∃ c : Nat → BracketConstructiveReal α, ∀ j, c j = BracketConstructiveReal.ofQ (j : α) := ⟨_, fun _ => rfl⟩
+  have succ : ∀ j, c (j + 1) = c j + 1 := fun j => by rw [hc, hc, Semiring.natCast_succ, BracketConstructiveReal.ofQ_add]; rfl
+  have plus : ∀ j m, c (j + m) = c j + c m := fun j m => by rw [hc, hc, hc, OrderedFieldFacts.natCast_add, BracketConstructiveReal.ofQ_add]
+  have Pc : ∀ j, P.nonneg (c j) := fun j => hc j ▸ ⟨ofRat _, rfl, fun _ => OrderedFieldFacts.natCast_nonneg⟩
   have Pu : P.nonneg u := hu ▸ ⟨ofRat _, rfl, fun _ => OrderedFieldFacts.le_of_lt (OrderedFieldFacts.one_div_pos n_pos)⟩
   have whole : u * c n = 1 := by
     rw [hu, hc, ← BracketConstructiveReal.ofQ_mul]
     exact congrArg BracketConstructiveReal.ofQ ((OrderedFieldFacts.mul_comm _ _).trans (OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt n_pos)))
-  have angle : ∀ k, BracketConstructiveReal.mk (zeroAngle (α := α) n k) = u * ((c k + c k + 1) * h) := fun k => by
+  have angle : ∀ j, BracketConstructiveReal.mk (zeroAngle (α := α) n j) = u * ((c j + c j + 1) * h) := fun j => by
     unfold zeroAngle
-    rw [mk_scale, mk_times, ← hu, ← hh, ← hc, succ, show 2 * k = k + k from Nat.two_mul k, plus]
+    rw [CosineAreaOffTheLine.mk_scale, mk_times, ← hu, ← hh, ← hc, succ, show 2 * j = j + j from Nat.two_mul j, plus]
   -- a quarter turn is at least 3/2
   have half_turn : BracketConstructiveReal.mk (pi (α := α)) = h + h := hh ▸ BracketConstructiveReal.sound pi_equal_halfPi_add_halfPi
   have three : BracketConstructiveReal.ofQ (3 : α) = 3 := rfl
@@ -318,9 +144,9 @@ theorem zeros_on_circle_fall_in_order {n i j : Nat} (before : i < j) (within : j
   have Pt : P.nonneg t := ht ▸ ⟨ofRat _, rfl, fun _ => (by constructive_linarith : (0 : α) ≤ 3 / 2)⟩
   have Ph : P.nonneg h := by have := P.add Ph' Pt; rwa [show h - t + t = h by constructive_ring] at this
   have share : BracketConstructiveReal.ofQ (3 / (n : α)) = u * (t + t) := by
-    rw [tt, hu, ← three, ← BracketConstructiveReal.ofQ_mul]; exact congrArg _ ((three_div_eq_three_mul_one_div _).trans (OrderedFieldFacts.mul_comm _ _))
+    rw [tt, hu, ← three, ← BracketConstructiveReal.ofQ_mul]; exact congrArg _ ((OrderedFieldFacts.div_eq_mul_one_div _ _).trans (OrderedFieldFacts.mul_comm _ _))
   have falls := (NonnegPart.le_iff_nonneg _ _).1 (cosine_falls_from_zero_to_half_turn (A := zeroAngle n i) (B := zeroAngle n (i + d + 1)) (q := 3 / (n : α))
-    (by have := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.one_div_pos n_pos); rw [three_div_eq_three_mul_one_div]; constructive_linarith)
+    (by have := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.one_div_pos n_pos); rw [OrderedFieldFacts.div_eq_mul_one_div]; constructive_linarith)
     ((NonnegPart.le_iff_nonneg _ _).2 (by
       show P.nonneg (_ - 0)
       rw [angle, show u * ((c i + c i + 1) * h) - 0 = u * ((c i + c i + 1) * h) by constructive_ring]
@@ -358,7 +184,7 @@ theorem every_zero_is_listed_on_circle {n : Nat} (positive : 0 < n) {x : Bracket
     have n_pos : 0 < ((m + 1 : Nat) : α) := OrderedFieldFacts.natCast_pos.mpr positive
     have a : 0 < 3 / ((m + 1 : Nat) : α) := by
       have := OrderedFieldFacts.one_div_pos n_pos
-      rw [three_div_eq_three_mul_one_div]; constructive_linarith
+      rw [OrderedFieldFacts.div_eq_mul_one_div]; constructive_linarith
     have := OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos a a) a
     show 0 < _ / 64
     constructive_linarith
@@ -375,10 +201,10 @@ theorem every_zero_is_listed_on_circle {n : Nat} (positive : 0 < n) {x : Bracket
         _ = 0 := by rw [product]; constructive_ring))
   rw [evaluatePolynomial_multipleAngleCoefficients, zero, leadingCoefficient_multipleAngleCoefficients] at product
   have two_apart : Apart (2 : BracketConstructiveReal α) := ⟨ofRat 2, 0, rfl, .inl (by show (0 : α) < 2; constructive_linarith)⟩
-  have halve : ∀ (k : Nat) (y : BracketConstructiveReal α), 2 ^ k * y = 0 → y = 0 := by
-    intro k; induction k with
+  have halve : ∀ (i : Nat) (y : BracketConstructiveReal α), 2 ^ i * y = 0 → y = 0 := by
+    intro i; induction i with
     | zero => intro y h; rwa [Semiring.pow_zero, Semiring.one_mul] at h
-    | succ k ih =>
+    | succ i ih =>
       intro y h
       refine eq_zero_of_mul_eq_zero_of_apart two_apart (ih _ ?_)
       rw [← h, Semiring.pow_succ]; constructive_ring

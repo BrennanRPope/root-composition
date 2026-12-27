@@ -434,7 +434,7 @@ theorem scale_le_of_nonpos {S : Bracket 𝕜} {c σ : 𝕜} (hc : c ≤ 0) (hσ 
 theorem mul_le_of_le_nonpos {S L : Bracket 𝕜} {c σ : 𝕜} (hS : ofRat (0 : 𝕜) ≤ S) (hσ : ofRat σ ≤ S) (hc : c ≤ 0)
     (hL : L ≤ ofRat c) : mul S L ≤ ofRat (c * σ) :=
   le_trans (mul_le_mul_left_of_nonneg hS hL)
-    (le_of_equal_le (equal_symm (equal_trans (mul_comm _ _) (mul_ofRat_equal_scale c S))) (equal_refl _)
+    (le_of_equal_le (equal_symm (equal_trans (mul_comm _ _) (mul_ofRat_eq_scale c S))) (equal_refl _)
       (scale_le_of_nonpos hc hσ))
 
 theorem log_inv_two_pow_le (k : Nat) :

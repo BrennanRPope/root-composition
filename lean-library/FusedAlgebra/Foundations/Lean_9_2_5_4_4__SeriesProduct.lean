@@ -419,9 +419,14 @@ theorem mul_within {u U v V : α} (hu : -U ≤ u ∧ u ≤ U) (hv : -V ≤ v ∧
       yield_product_monotone_in_one_input .weak .first (show -u ≤ U by constructive_linarith) hV
     constructor <;> constructive_linarith
 
-theorem sign_within {c : α} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : α} (hu : -U ≤ u ∧ u ≤ U) :
+theorem neg_one_le_and_le_one_of_eq {c : α} (is_sign : c = 1 ∨ c = 0 ∨ c = -1) : -1 ≤ c ∧ c ≤ 1 := by
+  rcases is_sign with h | h | h <;> subst h <;> constructor <;> constructive_linarith
+
+/-- A factor within 1 of 0 keeps a window. -/
+theorem sign_within {c : α} (hc : -1 ≤ c ∧ c ≤ 1) {u U : α} (hu : -U ≤ u ∧ u ≤ U) :
     -U ≤ c * u ∧ c * u ≤ U := by
-  rcases hc with h | h | h <;> subst h <;> constructor <;> (first | constructive_ring | constructive_linarith)
+  have := mul_within hc hu
+  constructor <;> constructive_linarith
 
 /-! ## Terms of the series: bounded, and moving slowly -/
 

@@ -730,7 +730,7 @@ theorem bell_area_square_between :
     exact le_trans (scale_two_half _).2 (scale_le_scale_of_nonneg h2 (mul_scale_left _ _ _).2)
   · refine le_trans (scale_two_half _).2 (le_trans (scale_le_scale_of_nonneg h2 (le_trans fub.1 (le_trans up
       (angle_box_area _ _).1))) ?_)
-    refine le_trans (scale_le_scale_of_nonneg h2 (mul_ofRat_equal_scale _ _).1) (le_trans (scale_two_half _).1 q.1)
+    refine le_trans (scale_le_scale_of_nonneg h2 (mul_ofRat_eq_scale _ _).1) (le_trans (scale_two_half _).1 q.1)
 
 end Bounds
 

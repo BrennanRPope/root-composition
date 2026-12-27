@@ -172,6 +172,12 @@ theorem mul_holds {x y : Bracket α} {n : Nat} {p q : α} (hp : x.Holds n p) (hq
 
 /-! ## Identities of numbers from identities of fractions -/
 
+/-- Multiplying by a fraction is stretching by it: c·x with c read as a number is `scale c x`. -/
+theorem mul_ofRat_eq_scale (c : α) (x : Bracket α) : mul (ofRat c) x ≈ scale c x :=
+  yield_equal_by_shared_point_at_every_step _ _ fun n =>
+    ⟨c * x.lo n, mul_holds (ofRat_holds c n) ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩,
+      scale_holds c ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩⟩
+
 /-- Two numbers that hold the same fraction at every step are equal (the shared-point move,
     with the two fractions named separately so a fraction identity can join them). -/
 theorem equal_of_points {x y : Bracket α} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p = q) : x ≈ y :=

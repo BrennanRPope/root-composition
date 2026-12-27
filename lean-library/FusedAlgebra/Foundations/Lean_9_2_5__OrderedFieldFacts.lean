@@ -441,6 +441,10 @@ theorem natCast_inj {a b : Nat} : (Nat.cast a : α) = Nat.cast b ↔ a = b :=
 theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
   rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
 
+/-- A whole number plus one is above 0. -/
+theorem natCast_add_one_pos (n : Nat) : (0 : α) < (n : α) + 1 := by
+  rw [← Semiring.natCast_succ]; exact natCast_pos.mpr (Nat.succ_pos n)
+
 /-- **Casting whole numbers keeps order**: m ≤ n gives (m : α) ≤ (n : α). -/
 theorem intCast_le_intCast_of_le {m n : Int} (h : m ≤ n) : (Int.cast m : α) ≤ Int.cast n := by
   obtain ⟨k, hk⟩ := Int.le.dest h
@@ -586,6 +590,10 @@ theorem mul_inv_of_ne_zero {a b : α} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b)⁻
 /-- A nonzero number times its reciprocal is one: a·(1/a) = 1. -/
 theorem mul_one_div_cancel {a : α} (h : a ≠ 0) : a * (1 / a) = 1 := by
   rw [div_def, one_mul, mul_inv_cancel a h]
+
+/-- Dividing is multiplying by the reciprocal: a / b = a·(1/b). -/
+theorem div_eq_mul_one_div (a b : α) : a / b = a * (1 / b) := by
+  rw [div_def, div_def 1, one_mul]
 
 variable [DecidableEq α]
 
