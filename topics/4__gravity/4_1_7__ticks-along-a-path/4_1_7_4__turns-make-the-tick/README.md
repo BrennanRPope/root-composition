@@ -78,7 +78,7 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 ## 6. What is still missing
 
 - **Step four, what ticks?** A candidate now: *the turns do.* It says how a tick can come from parts that have none. It doesn't say why there are turns, or why a turn weighs what it does.
-- **Do big things go straight?** The crowd's total to a place goes by the straight path's ticks. That the zigzags near the straight path decide it isn't shown.
+- **Do big things go straight?** On the tiles they do, from a smooth start: on [the next page](../4_1_7_5__near-zigzags-decide/README.md) the zigzags near the straight path decide the total. Without the tiles it is open.
 - **The size of a turn's weight.** Can it be derived, for instance from what else takes part in a turn? Weights in whole numbers alone give no mass between none and standing still ([4.4.20.1](../../4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md)).
 - **More directions of space.** With one line there are two directions and one way to turn. How the checkerboard goes on to three is debated in print.
 

@@ -430,21 +430,21 @@ theorem eq_zero_of_squareOf_le_zero : {paths : Nat} → {record : Record R paths
     · exact eq_zero_of_squareOf_le_zero (record := fun others => record (true, others)) (by constructive_linarith) rest
 
 /-- **What two lengths leave for the product between them.** Plain words: let every mix of two things have a square that isn't below nought. If the first is at most `a` long and the second at most `b`, they point along each other by no more than `a` times `b`. *Standard terms:* the Cauchy–Schwarz inequality, from a quadratic form that is nowhere negative. It is the one place where it is proved for lengths said by squares. -/
-theorem le_mul_mul_of_square_nonneg {first second along a b whole : R} (a_nonneg : 0 ≤ a) (b_nonneg : 0 ≤ b) (first_short : first ≤ a * a * whole) (second_short : second ≤ b * b * whole) (square : ∀ p q : R, 0 ≤ p * p * first + 2 * (p * q) * along + q * q * second) : along ≤ a * b * whole := by
+theorem le_mul_mul_of_square_nonneg {first second along a b whole : R} (first_nonneg : 0 ≤ a) (second_nonneg : 0 ≤ b) (first_short : first ≤ a * a * whole) (second_short : second ≤ b * b * whole) (square : ∀ p q : R, 0 ≤ p * p * first + 2 * (p * q) * along + q * q * second) : along ≤ a * b * whole := by
   letI : DecidableEq R := fun a b => decidable_of_iff (a ≤ b ∧ b ≤ a) ⟨fun h => Std.IsPartialOrder.le_antisymm _ _ h.1 h.2, fun h => h ▸ ⟨OrderedFieldFacts.le_refl, OrderedFieldFacts.le_refl⟩⟩
   have nought : ∀ {first second : R}, first ≤ 0 → (∀ p q : R, 0 ≤ p * p * first + 2 * (p * q) * along + q * q * second) → along = 0 := fun {first second} small square => by
-    have second_nonneg : 0 ≤ second := by have := square 0 1; constructive_linarith
+    have second_square_nonneg : 0 ≤ second := by have := square 0 1; constructive_linarith
     have mixed := square (second + 1) (-along)
     have shrunk := OrderedFieldFacts.mul_le_mul_of_nonneg_left small (OrderedFieldFacts.mul_self_nonneg (second + 1))
-    have more := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg along) second_nonneg
+    have more := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg along) second_square_nonneg
     have none : along * along = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg along)
     exact (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero none).elim id id
   if a_small : a ≤ 0 then
-    have a_zero := Std.IsPartialOrder.le_antisymm _ _ a_small a_nonneg
+    have a_zero := Std.IsPartialOrder.le_antisymm _ _ a_small first_nonneg
     rw [a_zero] at first_short ⊢
     rw [nought (by constructive_linarith) square]; constructive_linarith
   else if b_small : b ≤ 0 then
-    have b_zero := Std.IsPartialOrder.le_antisymm _ _ b_small b_nonneg
+    have b_zero := Std.IsPartialOrder.le_antisymm _ _ b_small second_nonneg
     rw [b_zero] at second_short ⊢
     rw [nought (first := second) (second := first) (by constructive_linarith) fun p q => by have := square q p; constructive_linarith]; constructive_linarith
   else
