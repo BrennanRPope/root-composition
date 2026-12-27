@@ -1,4 +1,3 @@
 # Theorems that say what an earlier one already says, kept from before the check for them (Dec 25, 2026; docs/LINTERS.md).
 # One name a line. This list only shrinks: drop the theorem, cite the earlier fact in its place, and take its line out here.
 # What each one repeats is in build/repeated-facts.tsv after a build.
-_private.CausalComposition.Topics.Lean_3_3_3_4_14__OnlyTheRecordCounts.0.OnlyTheRecordCounts.square_positive

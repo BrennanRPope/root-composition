@@ -214,8 +214,8 @@ theorem eq_zero_of_dot_eq_zero {v p q : Bool → Int} (first : dot v p = 0) (sec
     have h : area * area = (p false * p false + p true * p true) * (q false * q false + q true * q true) - (p false * q false + p true * q true) * (p false * q false + p true * q true) := by show (p false * q true - p true * q false) * (p false * q true - p true * q false) = _; constructive_ring
     rw [h, square, ← even]; constructive_ring
   have long : p false * p false + p true * p true ≠ 0 := fun none => by
-    have a := CircleOp.JetFields.sq_nonneg_int (p false)
-    have c := CircleOp.JetFields.sq_nonneg_int (p true)
+    have a := OrderedFieldFacts.mul_self_nonneg (p false)
+    have c := OrderedFieldFacts.mul_self_nonneg (p true)
     cases b
     · exact live ((Int.mul_eq_zero.1 (show p false * p false = 0 from Int.le_antisymm (by constructive_linarith) a)).elim id id)
     · exact live ((Int.mul_eq_zero.1 (show p true * p true = 0 from Int.le_antisymm (by constructive_linarith) c)).elim id id)

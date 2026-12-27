@@ -218,7 +218,7 @@ ring-general `circK_units` is kept beside the Int-only Landscape.units_num.
 GravityProbeB (16) had never been compiled; it compiled unchanged after
 TwistedBoosts, every `grind` step closing, with no exact twins.
 LeeYangSpill (10) compiled unchanged after LeeYangCluster; its Int helper
-`sq_nonneg'` is now `CircleOp.JetFields.sq_nonneg_int`.
+`sq_nonneg'` is now `OrderedFieldFacts.mul_self_nonneg`.
 The first three chemistry subjects go under Topics/Chemistry. All compiled as
 sent. ChemPeriodic (12) is unchanged. Five theorems were exact twins of Base
 and were removed with a comment naming the Base theorem: in ChemQuantum,

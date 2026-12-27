@@ -215,13 +215,13 @@ theorem wall_absorbs (p q : Moves.Fraction) (z w : V) (h : psize p q z = 0) : ps
 
 -- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
--- `sq_pos`: same statement as `LeaningHelix.Spin.sq_pos'`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_pos`: one direction of `OrderedFieldFacts.mul_self_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- With p = 0 and q·c² = 1, a ray moves at speed c exactly when its size is zero. -/
 theorem light_iff_wall (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z = c * c ↔ psize 0 q z = 0 := by
   rw [size_speed 0 q z hz]
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   constructor
   · intro e; rw [e, hq]; constructive_arith
   · intro e
@@ -237,10 +237,10 @@ theorem light_iff_wall (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz
 theorem below_light_iff (q c : Moves.Fraction) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z < c * c ↔ 0 < psize 0 q z := by
   rw [size_speed 0 q z hz]
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   have hc : 0 < c * c := by
     have : c ≠ 0 := by intro h0; subst h0; constructive_arith
-    exact LeaningHelix.Spin.sq_pos' c this
+    exact OrderedFieldFacts.mul_self_pos.2 this
   have hq0 : 0 < q := by
     rcases (OrderedFieldFacts.le_total (a := q) (b := 0)) with h1 | h1
     · have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt hc); constructive_arith
@@ -415,7 +415,7 @@ r² = 1 − q·v². With q = 1/c² that is r²·c² = c² − v². -/
 theorem clock_rate (q : Moves.Fraction) (z : V) (hz : z.x ≠ 0) (h : psize 0 q z = 1) :
     (1 / z.x) * (1 / z.x) = 1 - q * (speed z * speed z) := by
   rw [size_speed 0 q z hz] at h
-  have hx := LeaningHelix.Spin.sq_pos' z.x hz
+  have hx := OrderedFieldFacts.mul_self_pos.2 hz
   generalize speed z * speed z = s at *
   have e : (1 / z.x) * (1 / z.x) * (z.x * z.x) = 1 := by
     have : 1 / z.x * z.x = 1 := OrderedFieldFacts.div_mul_cancel hz
@@ -515,7 +515,7 @@ theorem ray_speed_sq_lt (D : Moves.Fraction) : speed (clockRay D) * speed (clock
   rw [below_light_iff 1 1 (by constructive_arith) (clockRay D) (ray_clock D), ray_size]
   constructor
   · intro h h0; subst h0; constructive_arith
-  · intro h; have := LeaningHelix.Spin.sq_pos' D h; constructive_arith
+  · intro h; have := OrderedFieldFacts.mul_self_pos.2 h; constructive_arith
 
 /-- It is light exactly at D = 0, the wall. -/
 theorem ray_speed_sq_eq (D : Moves.Fraction) : speed (clockRay D) * speed (clockRay D) = 1 * 1 ↔ D = 0 := by

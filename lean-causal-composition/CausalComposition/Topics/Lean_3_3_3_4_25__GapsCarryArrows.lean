@@ -152,7 +152,7 @@ theorem strengthAlong_nonneg (s : Nat → Int) (o : Nat → Row C) (j i : C) : �
   | 0 => Int.le_refl 0
   | n + 1 => by
     have one : ∀ k : C, 0 ≤ unit k i := fun k => by unfold unit; by_cases e : i = k <;> simp only [e, ite_true, ite_false] <;> decide
-    exact Int.add_nonneg (strengthAlong_nonneg s o j i n) (Int.mul_nonneg (CircleOp.JetFields.sq_nonneg_int _) (Int.add_nonneg (one _) (one _)))
+    exact Int.add_nonneg (strengthAlong_nonneg s o j i n) (Int.mul_nonneg (OrderedFieldFacts.mul_self_nonneg _) (Int.add_nonneg (one _) (one _)))
 
 omit [Entries C] in
 /-- A link pulls both its ends alike: next door this way is next door back. -/
@@ -175,10 +175,10 @@ theorem strengthAlong_next_pos (s : Nat → Int) (o : Nat → Row C) (j : C) : �
     have one : ∀ k l : C, 0 ≤ unit k l := fun k l => by unfold unit; by_cases e : l = k <;> simp only [e, ite_true, ite_false] <;> decide
     by_cases e : i = n
     · subst e
-      have square : 0 < s i * s i := Int.lt_iff_le_and_ne.2 ⟨CircleOp.JetFields.sq_nonneg_int _, fun h => pulling ((Int.mul_eq_zero.1 h.symm).elim id id)⟩
+      have square : 0 < s i * s i := Int.lt_iff_le_and_ne.2 ⟨OrderedFieldFacts.mul_self_nonneg _, fun h => pulling ((Int.mul_eq_zero.1 h.symm).elim id id)⟩
       refine Int.add_pos_of_nonneg_of_pos (strengthAlong_nonneg s o j _ i) (Int.mul_pos square (Int.add_pos_of_nonneg_of_pos (one _ _) ?_))
       rw [show unit ((o i).next j) ((o i).next j) = 1 from ite_eq_left rfl]; decide
-    · exact Int.add_pos_of_pos_of_nonneg (strengthAlong_next_pos s o j n i (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ small) e) pulling) (Int.mul_nonneg (CircleOp.JetFields.sq_nonneg_int _) (Int.add_nonneg (one _ _) (one _ _)))
+    · exact Int.add_pos_of_pos_of_nonneg (strengthAlong_next_pos s o j n i (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ small) e) pulling) (Int.mul_nonneg (OrderedFieldFacts.mul_self_nonneg _) (Int.add_nonneg (one _ _) (one _ _)))
 
 /-- A mirror passes over to the totals. -/
 theorem total_mirror (c : Int) (s : Nat → Int) (o : Nat → Row C) : ∀ n (ψ : Corner n → C → Int) p, total (mirror c s o n ψ p) = mirror c s (stay Unit) n (fun q _ => total (ψ q)) p ()

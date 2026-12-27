@@ -1137,7 +1137,7 @@ deprecated_alias MultAdd.JetFields.re_dQ := CircleOp.JetFields.re_dQ
 deprecated_alias MultAdd.JetFields.re_dR := CircleOp.JetFields.re_dR
 deprecated_alias MultAdd.JetFields.re_traceless := CircleOp.JetFields.re_traceless
 deprecated_alias MultAdd.JetFields.shift_is_corner := CircleOp.JetFields.shift_is_corner
-deprecated_alias MultAdd.JetFields.sq_nonneg_int := CircleOp.JetFields.sq_nonneg_int
+deprecated_alias MultAdd.JetFields.sq_nonneg_int := OrderedFieldFacts.mul_self_nonneg
 deprecated_alias MultAdd.JetFields.sumTo := CircleOp.E.rsum
 deprecated_alias MultAdd.JetFields.sumTo_congr := CircleOp.E.rsum_congr
 deprecated_alias MultAdd.JetFields.sumTo_sub := CircleOp.E.rsum_sub
@@ -1501,7 +1501,7 @@ deprecated_alias MultAdd.Rulecraft.fused_price_expand := CircleOp.Rulecraft.fuse
 deprecated_alias MultAdd.Rulecraft.fused_price_step := CircleOp.Rulecraft.fused_price_step
 deprecated_alias MultAdd.Rulecraft.panel_grid := CircleOp.Rulecraft.panel_grid
 deprecated_alias MultAdd.Rulecraft.recovery := CircleOp.Rulecraft.recovery
-deprecated_alias MultAdd.Rulecraft.sq_nonneg' := CircleOp.JetFields.sq_nonneg_int
+deprecated_alias MultAdd.Rulecraft.sq_nonneg' := OrderedFieldFacts.mul_self_nonneg
 deprecated_alias MultAdd.Rulecraft.thermostat_residue := CircleOp.Rulecraft.thermostat_residue
 
 -- FusedAlgebra.Topics.Lean_5_4_1__SolitonsRungs
