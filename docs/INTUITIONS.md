@@ -24,10 +24,11 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### A particle might catch some of the events around it and carry them along
 
-- *The conjecture (not a result):* particles might catch part of the net of brief events that they move through, and carry it with them. Untested. (This net is the events and what joins them, not the kept *net* of arrows on 4.1.7.6.)
+- *The conjecture (not a result):* particles might catch part of the net of brief events that they move through, and carry it with them. Space is pictured as a soup of brief particles, free until something knots them. In a knot they are steadier and stay with the particle. So the same events would do two jobs: carry waves when free, and hold a particle together when knotted. Untested. (This net is the events and what joins them, not the kept *net* of arrows on 4.1.7.6.)
 - *Context:* it joins two entries on this page: [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) as what fills space, and [particles as knotted waves](#particles-as-knots-in-a-smooth-quantum-soup).
 - *Beside it, our notes and not part of the conjecture:* it could be what holds a knotted wave open. A trefoil on the clock net shrank away ([4.4.29.36.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/4_4_29_36_1__trefoil/README.md), C103). In the smooth soup a knot kept a size only with a twist cost that was added on top
   and isn't forced by the axioms ([4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md), C110). Caught events might do that job in its place.
+- *A guess of ours, untested too:* a particle that brings its own dense patch might not smear where events lie thin. That would bear on the proton's time on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md), which comes out too short at an even density. Nothing shows this yet.
 - *The test it has to pass:* no drag. A particle in steady motion must not slow down by catching events, nor single out a state of rest.
 - *Tried:* nothing yet. *Known:* not searched for in print.
 
