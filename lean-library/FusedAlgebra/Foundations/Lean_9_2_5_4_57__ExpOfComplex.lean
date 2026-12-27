@@ -6,8 +6,9 @@
   topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_57__exp-of-complex/README.md.
 
   exp, cos and sin as functions on the constructive reals, and e^(x + iy) = eˣ·(cos y + i·sin y) as a pair of them. Adding
-  exponents multiplies, the length is e to the real part, and one bound: |e^z − 1| ≤ e^(re z)·|z| for re z ≥ 0, squared. The
-  bound rests on the chord being no longer than the arc, 2 − 2·cos x ≤ x², for every constructive real x.
+  exponents multiplies, the length is e to the real part, and three bounds: 1 + x ≤ eˣ for every x, a weighted mean of two
+  powers of e is at least the power at the mean exponent, and |e^z − 1| ≤ e^(re z)·|z| for re z ≥ 0, squared. The last rests on
+  the chord being no longer than the arc, 2 − 2·cos x ≤ x², for every constructive real x.
 
   Known: all of it (Euler 1748). Mathlib: `Complex.exp`, `Complex.exp_add`, `Real.one_sub_sq_div_two_le_cos`.
 -/
@@ -15,11 +16,12 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
+import FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit
 
 namespace Moves.Limits.ExpOfComplex
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.CosOfNumber Moves.Limits.Trig Moves.Limits.PowerOfNumber
-open Moves.Limits.BracketConstructiveReals
+open Moves.Limits.BracketConstructiveReals Moves.Limits.GammaStepOfNumber Moves.Limits.GammaOfNumber CompoundingLimit
 open CircleOp CircleOp.E Lean.Grind
 open ComplexNumber (squaredNorm)
 
@@ -223,19 +225,43 @@ theorem expOfConstructiveReal_nonneg (x : BracketConstructiveReal α) : (NonnegP
 theorem expOfConstructiveReal_mul_neg (x : BracketConstructiveReal α) : expOfConstructiveReal x * expOfConstructiveReal (-x) = 1 := by
   rw [← expOfConstructiveReal_add, show x + -x = 0 by constructive_ring, expOfConstructiveReal_zero]
 
-/-- 1 + x ≤ eˣ for x ≥ 0. -/
-theorem one_add_le_expOfConstructiveReal {x : BracketConstructiveReal α} (nonnegative : (NonnegPart.ofConstructiveReals (α := α)).nonneg x) :
+/-- **e is above its tangent line at 0**: 1 + x ≤ eˣ for every constructive real x, on either side of zero.
+    Plain words: the curve eˣ touches the line 1 + x at x = 0 and is never below it.
+    Formal: eˣ − (1 + x) is not negative. Standard terms: the tangent-line bound for exp; Mathlib `Real.add_one_le_exp`. -/
+theorem one_add_le_expOfConstructiveReal (x : BracketConstructiveReal α) :
     (NonnegPart.ofConstructiveReals (α := α)).nonneg (expOfConstructiveReal x - (1 + x)) := by
-  induction x using BracketConstructiveReal.ind with
-  | h X => exact (NonnegPart.le_iff_nonneg _ _).1 (GammaStepOfNumber.one_add_le_expOfNumber ((NonnegPart.le_iff_nonneg _ _).2
-      ((congrArg _ (show BracketConstructiveReal.mk X = BracketConstructiveReal.mk X - 0 by constructive_ring)).mp nonnegative)))
+  induction x using BracketConstructiveReal.ind with | h X =>
+  refine (NonnegPart.le_iff_nonneg (add (ofRat 1) X) (expOfNumber X)).1 (le_of_holds_below (fun m => 1 + X.lo m) (fun m => add_holds (ofRat_holds 1 m) ⟨OrderedFieldFacts.le_refl, X.lo_le_hi m⟩) fun m => ?_)
+  exact Bracket.le_trans (one_add_le_exp_both_sides (X.lo m)) (le_of_equal_le (expOfNumber_ofRat_equal _) (equal_refl _)
+    (expOfNumber_mono (show ofRat (X.lo m) ≤ X from fun n => X.lo_le_hi_any m n)))
 
-/-- 1 − x ≤ e⁻ˣ for x ≥ 0. -/
-theorem one_sub_le_expOfConstructiveReal_neg {x : BracketConstructiveReal α} (nonnegative : (NonnegPart.ofConstructiveReals (α := α)).nonneg x) :
-    (NonnegPart.ofConstructiveReals (α := α)).nonneg (expOfConstructiveReal (-x) - (1 - x)) := by
-  induction x using BracketConstructiveReal.ind with
-  | h X => exact (NonnegPart.le_iff_nonneg _ _).1 (GammaStepOfNumber.one_sub_le_expOfNumber_neg ((NonnegPart.le_iff_nonneg _ _).2
-      ((congrArg _ (show BracketConstructiveReal.mk X = BracketConstructiveReal.mk X - 0 by constructive_ring)).mp nonnegative)))
+/-- **e bends up**: a weighted mean of two powers of e is at least the power at the mean exponent.
+    Plain words: on the curve eˣ, any point of a chord is at or above the curve.
+    Formal: if l, m ≥ 0 and l·s + m·t = (l + m)·c, then l·eˢ + m·eᵗ ≥ (l + m)·e^c. The weights need not add up to 1.
+    Shape: the tangent line at c is under the curve at s and at t, and at c the weighted tangent heights meet.
+    Standard terms: convexity of exp; Jensen's inequality for two points; weighted AM–GM. Mathlib: `convexOn_exp`. -/
+theorem weighted_mean_of_exponentials_at_least_exponential_of_mean (l m s t c : BracketConstructiveReal α)
+    (first_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg l) (second_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg m)
+    (mean : l * s + m * t = (l + m) * c) :
+    (NonnegPart.ofConstructiveReals (α := α)).nonneg (l * expOfConstructiveReal s + m * expOfConstructiveReal t - (l + m) * expOfConstructiveReal c) := by
+  let P := NonnegPart.ofConstructiveReals (α := α)
+  have tangent : ∀ s, P.nonneg (expOfConstructiveReal s - expOfConstructiveReal c * (1 + (s - c))) := fun s => by
+    refine (congrArg P.nonneg ?_).mp (P.mul (expOfConstructiveReal_nonneg c) (one_add_le_expOfConstructiveReal (s - c)))
+    calc expOfConstructiveReal c * (expOfConstructiveReal (s - c) - (1 + (s - c)))
+        = expOfConstructiveReal c * expOfConstructiveReal (s - c) - expOfConstructiveReal c * (1 + (s - c)) := by constructive_ring
+      _ = _ := by rw [← expOfConstructiveReal_add, show c + (s - c) = s by constructive_ring]
+  refine (congrArg P.nonneg ?_).mp (P.add (P.mul first_nonneg (tangent s)) (P.mul second_nonneg (tangent t)))
+  calc _ = l * expOfConstructiveReal s + m * expOfConstructiveReal t - expOfConstructiveReal c * (l + m + (l * s + m * t) - (l + m) * c) := by constructive_ring
+    _ = _ := by rw [mean]; constructive_ring
+
+/-- A fraction that is not negative is a constructive real that is not negative. -/
+theorem ofQ_nonneg {q : α} (nonnegative : 0 ≤ q) : (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ q) := ⟨ofRat q, rfl, fun _ => nonnegative⟩
+
+/-- eˣ is at least 1 when x is not negative. -/
+theorem expOfConstructiveReal_sub_one_nonneg {x : BracketConstructiveReal α} (nonnegative : (NonnegPart.ofConstructiveReals (α := α)).nonneg x) :
+    (NonnegPart.ofConstructiveReals (α := α)).nonneg (expOfConstructiveReal x - 1) :=
+  (congrArg (NonnegPart.ofConstructiveReals (α := α)).nonneg (by constructive_ring)).mp
+    ((NonnegPart.ofConstructiveReals (α := α)).add (one_add_le_expOfConstructiveReal x) nonnegative)
 
 /-- **A small step is about as long as its exponent**: |e^z − 1|² ≤ (e^(re z))²·|z|² when re z ≥ 0.
     Plain words: turning and growing by a small z moves the tip of the arrow by about |z|, and never by more than |z| times the
@@ -250,10 +276,10 @@ theorem squaredNorm_expOfComplex_sub_one_le (z : BracketConstructiveComplex α) 
   have r0 := expOfConstructiveReal_nonneg x
   have back := expOfConstructiveReal_mul_neg x
   have circle := cosOfConstructiveReal_sq_add_sinOfConstructiveReal_sq y
-  have grown : P.nonneg (expOfConstructiveReal x - 1) := (congrArg P.nonneg (by constructive_ring)).mp (P.add (one_add_le_expOfConstructiveReal forward) forward)
+  have grown : P.nonneg (expOfConstructiveReal x - 1) := expOfConstructiveReal_sub_one_nonneg forward
   -- r - 1 ≤ r x
   have rise : P.nonneg (expOfConstructiveReal x * x - (expOfConstructiveReal x - 1)) := by
-    have step := P.mul r0 (one_sub_le_expOfConstructiveReal_neg forward)
+    have step := P.mul r0 (one_add_le_expOfConstructiveReal (-x))
     refine (congrArg P.nonneg ?_).mp step
     calc _ = expOfConstructiveReal x * expOfConstructiveReal (-x) - expOfConstructiveReal x + expOfConstructiveReal x * x := by constructive_ring
       _ = _ := by rw [back]; constructive_ring
