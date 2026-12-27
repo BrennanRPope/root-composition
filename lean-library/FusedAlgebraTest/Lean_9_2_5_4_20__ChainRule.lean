@@ -19,6 +19,8 @@ example : RisesOn risesToTwo (-1) 2 := fun x y _ inOrder below => by
   unfold risesToTwo; rw [ite_eq_left (OrderedFieldFacts.le_trans inOrder below), ite_eq_left below]; exact inOrder
 example : RisesOn (fun _ : Fraction => 7) 0 2 := fun _ _ _ _ _ => OrderedFieldFacts.le_refl
 example : ¬ RisesOn distance (-1) 2 := fun h => absurd (h (-1) 0 (by decide) (by decide) (by decide)) (by decide)
+-- Past 2 this one falls, and never below where it started.
+example : ¬ RisesOn risesToTwo (-1) 3 := fun h => absurd (h 2 3 (by decide) (by decide) (by decide)) (by decide)
 example : ¬ RisesOn (fun t => -distance t) 0 2 := fun h => absurd (h 1 2 (by decide) (by decide) (by decide)) (by decide)
 
 -- 2t − 1 sends 1 to 2 into 1 to 3, both ends reached, and not into anything shorter.
@@ -57,3 +59,7 @@ private def bellTimesDouble : NumberCurve (0 : Fraction) (1 / 2) := substCheckCu
 -- At 1/2 that is 1 times the bell. At 1/4 it is 1/2 times 1 − 1/16 + 1/512, which is 481/512.
 #guard (bellTimesDouble.approx 0 (1 / 2), bellTimesDouble.approx 0 (1 / 4)) = (25 / 32, 481 / 1024)
 #guard bellTimesDouble.gap 0 = 1 / 192
+-- 1 times the bell's 247/192, and 2 times 1 + (247/192)/4 for the factor 2u.
+#guard bellTimesDouble.slope = 503 / 128
+-- 3u²·e^(−u³) between 0 and 1/2: 3/4 times twice 1/3072.
+#guard (substCheckCurve 2 (1 / 2 : Fraction) (by decide)).gap 0 = 1 / 2048
