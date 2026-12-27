@@ -32,7 +32,7 @@ import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
 
 namespace FreyPieces
 open CircleOp
-open CircleOp.Cube (IsPrime exists_prime_factor MEq)
+open CircleOp.Cube (IsPrime MEq)
 
 /-! ## 1. Exponent reduction -/
 
@@ -61,7 +61,7 @@ theorem four_or_odd_prime (n : Nat) (hn : 3 ≤ n) :
     4 ∣ n ∨ ∃ p, IsPrime p ∧ p ≠ 2 ∧ p ∣ n := by
   have oddcase : ∀ m, 2 ≤ m → m % 2 = 1 → ∃ p, IsPrime p ∧ p ≠ 2 ∧ p ∣ m := by
     intro m hm hodd
-    obtain ⟨p, hp, hpm⟩ := exists_prime_factor m hm
+    obtain ⟨p, hp, hpm⟩ := Moves.ProofGolf.yield_prime_factor hm
     refine ⟨p, hp, ?_, hpm⟩
     rintro rfl
     have := Nat.mod_eq_zero_of_dvd hpm

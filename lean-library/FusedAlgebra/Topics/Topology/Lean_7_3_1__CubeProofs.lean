@@ -208,10 +208,6 @@ theorem lucas {p : Nat} (hp : IsPrime p) :
 
 /-! ## Primes are exactly where the middle vanishes (the AKS identity) -/
 
-/-- Every n ≥ 2 has a prime factor: the proof in moves, `Moves.ProofGolf.yield_prime_factor` (take the smallest factor
-    from 2 up), under the cube page's name (Dec 18, 2026, one proof per fact). -/
-theorem exists_prime_factor : ∀ n, 2 ≤ n → ∃ p, IsPrime p ∧ p ∣ n := fun _ hn => Moves.ProofGolf.yield_prime_factor hn
-
 /-- **The AKS identity on the cube.** For n ≥ 2: every middle layer of the
     n-cube has a multiple of n corners exactly when n is prime.
     (Equivalently (1 + x)ⁿ ≡ 1 + xⁿ mod n: the circle n-th power equals
@@ -220,7 +216,7 @@ theorem aks_middle (n : Nat) (hn : 2 ≤ n) :
     (∀ k, 0 < k → k < n → n ∣ layer n k) ↔ IsPrime n := by
   constructor
   · intro hall
-    obtain ⟨p, hp, hpn⟩ := exists_prime_factor n hn
+    obtain ⟨p, hp, hpn⟩ := Moves.ProofGolf.yield_prime_factor hn
     refine if hpe : p = n then hpe ▸ hp else False.elim ?_
     have hp2 := hp.1
     have hp0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp2
