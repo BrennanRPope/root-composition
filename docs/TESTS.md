@@ -71,6 +71,8 @@ so don't write a second one here.
 - For a number given by shrinking brackets, `SmallBrackets.lean` has a few that are exact by the third step, with the ends above 0,
   below 0, on both sides of it, and starting at 0, and one that closes in evenly on any fraction you give it.
   `SmallNumberCurves.lean` has a line whose heights are such numbers.
+- For an area by boxes, `SmallHeights.lean` has a height t·(top − t) between any two ends, and `SmallShells.lean` a flat height whose
+  areas grow toward both ends and close in on 3.
 - For a walk or a curve, `SmallCurves.lean` has one of each, whose places, lengths and faces can be worked out by hand, with a step of any
   size and a word read as a number.
 - For a number that can't be printed, such as a constructive real, write an `example` that proves two particular numbers
@@ -141,7 +143,7 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Conditions inside one proof** (page 9.2.5.9.1.7, `SameCurve`): `Paced`, `Fits`, `Ready`, `FineFor`, `Choices` and `Written`. Each only
   gathers what one step of that proof hands to the next, and nothing else builds on them, so they can wait.
-- **Numbers as shrinking brackets** (the pages from 9.2.5.4.47 on).
+- **Numbers as shrinking brackets** (page 9.2.5.4.51, a sum's error far out).
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
 - **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
