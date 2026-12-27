@@ -46,8 +46,8 @@ The assumptions of step one stay. These are added, and each is in the statement.
 - **The first two together say exactly the same as "a turn is free".** A free turn meets both, and both make it free. Each one alone says less. So nothing is saved in what is assumed. The gain is two halves that can be judged, and broken, one at a time.
 - **The second half carries the weight.** To judge it, ask whether anyone could tell that a turn undone on the spot had happened.
 - **What a cost for corners would do.** At a tick a corner the wavy line of the picture has 26, more than the 18 of the clock that stayed. Any cost at all does this with corners enough: at a hundredth of a tick, cutting one zigzag into 26 small ones is enough ([check B4](checks_output.txt)).
-- **What is measured.** Muons in a storage ring, turning at about 10¹⁸ times the pull of the Earth, live as long as their speed alone says, to a tenth of a percent (Bailey and others 1977, as given by H. R. Brown, [arXiv:0911.4440](https://arxiv.org/abs/0911.4440)). That is a limit and not a proof. A cost of less than about 3·10⁻¹⁴ seconds for a turn of one unit of sharpness (rapidity) would not have shown.
-- **The third is false in a field.** A charge in an electric field has an arrow turned by the area between its paths. With more than one direction of space there are two exceptions more: a magnetic field, which turns the arrow by an area too, and spin, whose own turn goes by how the path bends. So this page is about paths with no field, and about an arrow without spin.
+- **What is measured.** Muons in a storage ring, turning at about 10¹⁸ times the pull of the Earth, live as long as their speed alone says, to a tenth of a percent (Bailey and others 1977, as given by H. R. Brown, [arXiv:0911.4440](https://arxiv.org/abs/0911.4440)). That is a limit and not a proof. From this we estimate that a cost of less than about 3·10⁻¹⁴ seconds for a turn of one unit of sharpness (rapidity) would not have shown. That pull over the speed of light is about 3·10¹⁰ units of sharpness in each second of the muon's own time, and a thousandth of a second shared among them is that much.
+- **The third is false in a field.** A charge in an electric field has an arrow turned by the area between its paths. With more than one direction of space there are two exceptions more: a magnetic field, which turns the arrow by an area too, and spin, which is itself turned by the bending of the path, so its arrow doesn't go by the count alone. So this page is about paths with no field, and about an arrow without spin.
 
 ## 3. What it does for each side
 
@@ -63,7 +63,7 @@ The assumptions of step one stay. These are added, and each is in the statement.
 
 ## 4. Next steps
 
-- **Step three, the straight path has the most ticks.** Here it is shown when the straight path is a clock that stays. Any straight run of whole ticks is a wait, seen by someone else, so the rest should be a short step.
+- **Step three, the straight path has the most ticks,** for any two events: done on [4.1.7.2](../4_1_7_2__straight-path-has-most-ticks/README.md). Here it is shown when the straight path is a clock that stays.
 - **Curves without corners.** A smooth curve is what many short legs come close to. Only paths made of legs are treated here.
 - **Step four, what ticks?** Still open. One candidate to test is in [the intuitions](../../../../docs/INTUITIONS.md#brief-events-that-come-and-go-are-what-a-clock-counts).
 
@@ -71,6 +71,7 @@ The assumptions of step one stay. These are added, and each is in the statement.
 
 - Those of [4.1.7](../README.md#assumptions), and the three of section 2. The first two of the three amount to "a turn is free".
 - What a path puts on its clock is what its legs put on and what its turns put on, one after another. A mark that belongs to a path only as a whole isn't covered, except for the arrow, where it is ruled out by the third assumption.
+- What a turn costs goes by where it is and by the two legs it joins, and by nothing else. "Undone on the spot" means that the cost of the turn back is added with no leg between.
 - Legs go slower than light, by times and places that are fractions, and each is a whole number of ticks long. Such directions come as close as one likes to any direction.
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).
 
