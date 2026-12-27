@@ -31,7 +31,7 @@
    "modules": "Base",
    "verdict": "slides",
    "candidate": "C2",
-   "reason": "1 + k a^(n) = (1 + k a)^n becomes V(a^(n)) A_n^2 = V(a)^n, the norm of the number plane (NumberPlane norm_mul; check B5)"
+   "reason": "1 + k a^(n) = (1 + k a)^n becomes V(a^(n)) A_n^2 = V(a)^n, the norm of the number plane (SimpleLaws.norm_of_product_equal_product_of_norms; check B5)"
   },
   {
    "n": 4,

@@ -2027,9 +2027,8 @@ SimpleLaws.cooling name
 SimpleLaws.field_lens name+variables
 SimpleLaws.inverse_square name+variables
 SimpleLaws.kepler_third name
-SimpleLaws.lenses_apart name
 SimpleLaws.lenses_in_contact name
-SimpleLaws.parallel_is_inverted_addition name+variables
+SimpleLaws.parallel_is_inverted_addition variables
 SimpleLaws.product_error name
 SimpleLaws.product_error_corner name
 SimpleLaws.squeeze_multiplies name

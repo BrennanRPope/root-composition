@@ -18,7 +18,6 @@
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
-import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 
 namespace Moves.Limits.FallingConvexWeights
 
@@ -32,8 +31,8 @@ variable {R : Type} [CommRing R]
 def arrowSum (z : ComplexNumber R) (n : Nat) : ComplexNumber R := rsum (fun j => z ^ j) n
 
 /-- **The bend of the weights at j**: how much the fall from j to j + 1 exceeds the next one, above 0 where they bend up.
-    (`Moves.Layers.bend` is the same thing for a curve, at any stride, counted downward.) Standard term: the second
-    difference. -/
+    (`Moves.Layers.bend` is its opposite for a curve at any stride, read at the middle point: twice the middle less the two
+    neighbors.) Standard term: the second forward difference. -/
 def secondDifference (h : Nat → R) (j : Nat) : R := h j - 2 * h (j + 1) + h (j + 2)
 
 /-- One more arrow at the front: turn the ones laid so far and start with 1. -/
@@ -93,7 +92,8 @@ theorem weighted_shadow_total_equal_bends_times_squared_lengths (z : ComplexNumb
     total is not negative.
     Formal: for z on the unit circle, weights with h N = 0, h (N+1) not above h N, and no bend below 0 before N,
     h 0 + 2·Σ_{j<N} h (j+1)·Re(zʲ⁺¹) is not negative, for any notion of not negative on a commutative ring.
-    Standard terms: the discrete Pólya criterion; positivity of a cosine sum with convex coefficients (Fejér). -/
+    The arrow is a pair with squared size 1 as a hypothesis, not a member of `UnitCircle R`, so a pair that is already at hand
+    needs no wrapping. Standard terms: the discrete Pólya criterion; positivity of a cosine sum with convex coefficients. -/
 theorem falling_convex_weights_give_nonnegative_shadow_total (P : NonnegPart R) (z : ComplexNumber R)
     (on_circle : ComplexNumber.squaredNorm z = 1) (h : Nat → R) (N : Nat) (ends_at_zero : h N = 0)
     (still_falling : P.nonneg (h N - h (N + 1))) (weights_convex : ∀ j, j < N → P.nonneg (secondDifference h j)) :

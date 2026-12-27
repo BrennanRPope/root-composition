@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 310 pages with a named gap
+## 3. Open pages: 312 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -131,7 +131,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 3: 61 open pages</summary>
+<details><summary>Branch 3: 62 open pages</summary>
 
 - [3.1.10](../topics/3__quantum/3_1__why-i/3_1_10__bridge-paper/README.md) Why quantum needs i, and a small bridge toward gravity (Nov 28, 2026)
 - [3.1.11](../topics/3__quantum/3_1__why-i/3_1_11__unimodular/README.md) Unimodular gravity and why quantum needs i (Nov 28, 2026)
@@ -190,6 +190,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.3.3.4.30](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_30__what-sets-a-clocks-rate/README.md) What sets how fast a clock turns: how many strands stand in the cell; if no gap moves nothing, what comes over from the next cell is turned by a quarter turn, and then the sine of the gap moves what stands there; a hand's own square can't set the rate without showing the order, a count written on the page can (Lean), and in trials the clock net is what many strands' average hand does; the count and one turn for each two strands are put in by hand
 - [3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-strands/README.md) Do the axioms give two strands in one cell a turn: not the ones looked at (by hand): a meeting only multiplies and gives none, and they don't forbid one; each two strands get one and the same turn exactly when strands standing by show only as the cell's own zero running, and exactly when two crowds add it for each pick of one from either (Lean); so one candidate sentence would give it, own motion read on a clock made of strands, not adopted
 - [3.3.3.4.32](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_32__strands-are-motion/README.md) Does each strand add the same bit of motion to its clock: for a clock made of strands that are kept, whose neighbours see its hand and not how many strands it has, yes, from own zero, own motion and a pull that isn't always nought, if some gaps bring one strand to an empty cell, by any rule for how motion goes by the count (Lean); that there is a pull at all gives some two strands a turn (Lean); in general exactly when a crowd draws no more; the strands of 3.3.3.4.30 meet it only nearly, by a quarter circle; nothing is added to the axioms
+- [3.3.3.4.33](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md) How far can a crowd of paths through time get from the clocks: for one gap between two cells the average hand of many paths follows the clock net's rule within a proved limit, one line for every number of paths, turn, strength and number of ticks (Lean); it goes to nought when paths are added fast enough while each cell turns faster; close for a clock that starts upright, very loose for one that swings; that a crowd follows its average rule within a bound is known mathematics, and the count, the turn for each two and that a clock is made of paths are still put in by hand
 - [3.4.1](../topics/3__quantum/3_4_1__quantum-to-classical/README.md) How quantum paths add up to everyday laws, and path sums as database aggregates
 - [3.4.2](../topics/3__quantum/3_4_2__quantum-action/README.md) Quantum action: what action really is, seen through our shapes, dials and swap rule
 - [3.4.2.1](../topics/3__quantum/3_4_2__quantum-action/3_4_2_1__cut-independence/README.md) Cut-independence from the swap rule's q weights (Nov 26 2026)
@@ -197,8 +198,9 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 139 open pages</summary>
+<details><summary>Branch 4: 140 open pages</summary>
 
+- [4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md) The ticks along a path: with one line of space and one speed of light, along a straight run of n own ticks, a mark that looks the same to every observer and adds at rest is one fixed mark, n times over, for a clock's numbers and for quantum theory's turns alike (Lean); known physics, derived; bent paths and what ticks are open
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
 - [4.2.4.1](../topics/4__gravity/4_2_4__gravity-from-theory/4_2_4_1__dimension-dial/README.md) How the dimension dial sets the power of gravity (Nov 26, 2026)

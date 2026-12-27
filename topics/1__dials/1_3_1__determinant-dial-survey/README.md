@@ -127,7 +127,7 @@ spreads them; each U_N first vanishes at a finite-clock setting (red dots, secti
   Lean `Base`, `Cube`). At k = 0 the odd corners go to the numerator and the even ones to the denominator:
   (e₁ − d e₃)/(1 − d e₂ + d² e₄), the tangent-sum formula (B3).
 - **Powers and the lift.** The lift 1 + kx becomes the norm V(x) = 1 + kx + dx², which multiplies up to the square of the
-  denominator: V(a ∘ b)(1 − dab)² = V(a)V(b) (B4, Lean `NumberPlane.norm_mul`). So 1 + k a⁽ⁿ⁾ = (1 + ka)ⁿ becomes
+  denominator: V(a ∘ b)(1 − dab)² = V(a)V(b) (B4, Lean `SimpleLaws.norm_of_product_equal_product_of_norms`). So 1 + k a⁽ⁿ⁾ = (1 + ka)ⁿ becomes
   V(a⁽ⁿ⁾)·(den)² = V(a)ⁿ (B5).
 - **q-counting is the same weight.** U_n = αⁿ⁻¹·[n]_q with α + β = k, αβ = d, q = β/α (B6). So the corner weight is a
   q-integer, and d sets q.

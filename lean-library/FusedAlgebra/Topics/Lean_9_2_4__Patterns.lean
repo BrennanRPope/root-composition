@@ -61,7 +61,7 @@ def fib : Nat → Int
   | n + 2 => fib (n + 1) + fib n
 
 /-- n sections ending in a short circuit give F(2n)/F(2n − 1): 1, 3/2, 8/5, 21/13, ... -/
-theorem ladder_fib (n : Nat) : ladder (n + 1) = (fib (2 * n + 2), fib (2 * n + 1)) := by
+theorem ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two (n : Nat) : ladder (n + 1) = (fib (2 * n + 2), fib (2 * n + 1)) := by
   induction n with
   | zero => decide
   | succ n ih =>
