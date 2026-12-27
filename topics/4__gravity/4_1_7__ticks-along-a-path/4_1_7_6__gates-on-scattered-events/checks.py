@@ -56,7 +56,8 @@ def in_fractions(seed, side, events=40, begun=10):
 
 
 plain, turned = [in_fractions(k, Fr(0)) for k in range(20)], [in_fractions(k, Fr(1, 5)) for k in range(20)]
-check("S10", all(a == b for a, b in plain + turned) and all(len(set(a)) == 1 for a, _ in plain) and all(len(set(a)) > 1 for a, _ in turned), f"in exact fractions, on {len(plain)} small scatters: the area swept across each moment is twice the net of the pairs, and no stop changes it. With a sideways part in the stops it changes on each of them")
+lone = [in_fractions(k, Fr(0), begun=1) for k in range(10)]
+check("S10", all(set(a) == {0} for a, _ in lone) and all(a == b for a, b in plain + turned) and all(len(set(a)) == 1 for a, _ in plain) and all(len(set(a)) > 1 for a, _ in turned), f"in exact fractions, on {len(plain)} small scatters: the area swept across each moment is twice the net of the pairs, and no stop changes it. With a sideways part in the stops it changes on each of them. From a start at one event it is nought throughout")
 kept = got("net_kept"); still = max(v["worst"] for k, v in kept.items() if k != "16,2"); seen = max(v["moving"] for k, v in kept.items() if v["moving"] is not None and k != "16,2")
 check("S11", still < 1e-12 and seen < 1e-12 and kept["16,2"]["worst"] < 1e-5 and min(v["sideways_least"] for v in kept.values()) > .1, f"real sizes, {sum(v['scatters'] for v in kept.values())} scatters: at rest the net changes by at most {still:.0e} of itself and for a moving observer by {seen:.0e} ({kept['16,2']['worst']:.0e} where the whole grew millions of times: rounding). Turned stops change it by at least {min(v['sideways_least'] for v in kept.values()):.0%}")
 kind = {k: np.array(v) for k, v in got("net_kinds").items()}; gain = {k: v[2] - v[0] for k, v in kind.items()}
@@ -68,4 +69,9 @@ check("S14", all(near(k, "4,2000") for k in ("4,2", "4,8")) and all(near(k, "8,1
 g = np.random.default_rng(3); place, step, areas = [Fr(5), Fr(0)], [Fr(1), Fr(2)], set()
 for _ in range(60): areas.add(place[0] * step[1] - step[0] * place[1]); place = [a + b for a, b in zip(place, step)]; pull = Fr(int(g.integers(-9, 4)), 10); step = [b + pull * a for a, b in zip(place, step)]
 check("S15", areas == {Fr(10)}, "a body pulled toward a center by any strength, in or out, sweeps the same area at each of 60 steps, in exact fractions")
+again = np.array(got("gates_again")["observers"]); more = again[:, 1] - again[:, 0]; tile = got("gates_smooth"); arrows = lambda k: float(np.load(RUNS / f"arrows_gates_{k}.npz")["stray"]); four = lambda name, k: got(name)[k][0]["wide"]["passed"][3]; drawn = np.array(got("net_picture")["rows"])
+said = {"se1": [100 * arrows("loose"), 100 * arrows("dense")], "se2, tiles": [100 * tile["tiles"][k] for k in ("4", "8", "16")], "tiles cut in eight": [100 * tile["finer"]["8"]], "se3": [100 * four("table_loose", "8,8"), 100 * four("table_dense", "8,32"), 100 * got("table_smooth")["8"]["wide"]["passed"][3]],
+        "se4, in tenths": [10 * y for y in (drawn[0, 0], drawn[-1, 0], drawn[0, 1], drawn[-1, 1])], "growth at 41, 2 to a square": [grown["8,2"][0]], "strays seen by a moving observer at 41, more or less": [100 * abs(more.mean())]}
+read = {k: [round(y) for y in v] for k, v in said.items()}
+check("S16", read == {"se1": [74, 40], "se2, tiles": [59, 30, 10], "tiles cut in eight": [36], "se3": [7, 32, 88], "se4, in tenths": [11, 41, 1, 30], "growth at 41, 2 to a square": [44], "strays seen by a moving observer at 41, more or less": [1]}, f"the numbers under the pictures, in percent where nothing else is said: {read}")
 print("all pass" if all(out) else f"{out.count(False)} failed"); print(f"{sum(out)}/{len(out)}")

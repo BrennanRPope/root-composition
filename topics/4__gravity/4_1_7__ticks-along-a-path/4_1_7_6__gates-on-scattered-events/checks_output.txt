@@ -7,11 +7,12 @@ PASS  S6: second test: on 4 scatters of about a thousand events the quick way to
 PASS  S7: leave out the last fifth of the events: the hop sums between earlier ones don't change, the second test's table does, by up to 18% of its largest entry
 PASS  S8: with one event to each Planck length and Planck time the rule makes the whole, squared, grow by e in 9.3e+16 years for an electron and 1.5e+07 for a proton, in one line of space
 PASS  S9: the page's other shares, in percent: {'average at 8, 32 and 128 to a square': [37, 37, 36], 'average at 2': [87], 'one scatter at 128': [41], 'a clock found, first and last row': [82, 67], 'a larger or other box': [3], 'a moving clock, and one at rest': [48, 53]}
-PASS  S10: in exact fractions, on 20 small scatters: the area swept across each moment is twice the net of the pairs, and no stop changes it. With a sideways part in the stops it changes on each of them
+PASS  S10: in exact fractions, on 20 small scatters: the area swept across each moment is twice the net of the pairs, and no stop changes it. With a sideways part in the stops it changes on each of them. From a start at one event it is nought throughout
 PASS  S11: real sizes, 114 scatters: at rest the net changes by at most 3e-13 of itself and for a moving observer by 2e-13 (5e-07 where the whole grew millions of times: rounding). Turned stops change it by at least 19%
 PASS  S12: forward and backward arrows grow by the same amount, in shares of the net and down to waves 2, 1/2 and 1/8 long: 4,2: 2.07 and 2.18, 3.52 and 3.54, 5.02 and 5.03; 4,32: 0.05 and 0.05, 0.09 and 0.09, 0.13 and 0.13; 8,8: 1.85 and 1.83, 3.12 and 3.06, 4.40 and 4.38
 PASS  S13: share of the net in the straight region at the end, on single scatters, least and most in percent: {'4,2': (68, 126), '4,8': (81, 103), '4,32': (93, 96), '8,2': (-981, 560), '8,8': (75, 133), '8,32': (95, 104), '8,128': (98, 100)}
 PASS  S14: the same share for the net averaged over scatters, in percent, and beside it for the arrows' squares: 4,2 94.8 +- 0.3 (81), 4,8 95.1 +- 0.1 (88), 4,2000 95.0 +- 0.1 (94), 8,8 98.8 +- 0.5 (78), 8,32 98.6 +- 0.4 (90), 8,1000 98.6 +- 0.1 (98), 8,2 100.2 +- 4.6 (80)
 PASS  S15: a body pulled toward a center by any strength, in or out, sweeps the same area at each of 60 steps, in exact fractions
+PASS  S16: the numbers under the pictures, in percent where nothing else is said: {'se1': [74, 40], 'se2, tiles': [59, 30, 10], 'tiles cut in eight': [36], 'se3': [7, 32, 88], 'se4, in tenths': [11, 41, 1, 30], 'growth at 41, 2 to a square': [44], 'strays seen by a moving observer at 41, more or less': [1]}
 all pass
-15/15
+16/16

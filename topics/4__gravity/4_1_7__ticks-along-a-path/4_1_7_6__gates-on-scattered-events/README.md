@@ -86,9 +86,11 @@ The observer's mark was missed by a little on the first 12 scatters, at the midd
 
 **In numbers,** with the first test's arrows and the net alone:
 
-- **Both kinds grow alike.** On loose scatters forward and backward arrows both grow several times over, by the same amount to a few hundredths. How many of each there are depends on how fine a wave one counts to. The net doesn't.
-- **On average the net goes straight, however loose the events.** At the middle wait 98.8 ± 0.5% of it ends in the straight region with 8 events to a square, against 98.6% on a nearly smooth scatter. With 2 to a square it is 100 ± 5% on 9,000 scatters. The arrows' squares put 78 to 80% there.
+- **Both kinds grow alike.** On loose scatters forward and backward arrows both grow several times over, by the same amount to within about a twentieth. How many of each there are depends on how fine a wave one counts to. The net doesn't.
+- **On average the net goes straight, at every density tried.** At the middle wait 98.8 ± 0.5% of it ends in the straight region with 8 events to a square, against 98.6% on a nearly smooth scatter. With 2 to a square it is 100 ± 5% on 9,000 scatters. The arrows' squares put 78 to 80% there.
 - **On a single loose scatter it doesn't.** The total holds, but it lands in patches. With 8 to a square 75 to 133% of the net ends in the straight region, so some of what lies outside is below nought. With 32 it is 95 to 104%.
+
+**When it is nought.** The net at any moment is the area between what comes in at each event of the start and what the start gives there (`net_at_moment_is_what_the_start_put_in`). So a start at a single event has no net at all: nothing comes in there, and from then on every arrow lies along one line. Forward and backward are then exactly equal, and that the net is kept says nothing more. The same holds for any start whose arrows all lie along one line. A clock's start turns as it goes, and that is what gives it a net.
 
 **What it isn't.** The net can be less than nought in places, so it gives no odds. That is the same trouble that the wave of a fast particle has in the textbooks. "Straight" here says where the net lies at the end. No gates were tried on it. The marks were set before the runs, but for the one on averages, which was added after the first of them.
 
@@ -134,7 +136,7 @@ The observer's mark was missed by a little on the first 12 scatters, at the midd
 | The net of a complex wave is kept (its charge), and a changing push makes both kinds in pairs | Known, textbook |
 | A pull toward a center sweeps equal areas | Known (Newton 1687, Book I, Proposition 1) |
 | The kept net on every scatter, for any plain weights and any order of the log, and its reading as the area of two walks | Known in kind; this form is ours, short, and in Lean. Two web searches for a kept charge or current on causal sets found no mention, nor did the two closest papers (hop-and-stop sums in curved space, arXiv:2504.12919; defects on causal sets, arXiv:2310.04319) |
-| That the averaged net goes straight at any density | Ours, in numbers, with a reason by hand: a stop sends on a plain multiple of one arrow, which sweeps no area by itself |
+| That the averaged net goes straight at every density tried (2, 8 and 32 to a square) | Ours, in numbers, with a reason by hand: a stop sends on a plain multiple of one arrow, which sweeps no area by itself |
 | The growth of the whole's square on a single scatter, and its rate | Our estimate, borne out by the runs. Not searched for in print beyond the papers here |
 | How little a clock strays at the Planck density | A guess from that rule, in one line of space |
 
