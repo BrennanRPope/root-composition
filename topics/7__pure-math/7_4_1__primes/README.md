@@ -206,4 +206,4 @@ The two most promising next steps for the framework are drawing the zero-helices
 - [Cramér's conjecture](https://en.wikipedia.org/wiki/Cram%C3%A9r%27s_conjecture): Cramér's model (1936), Maier's theorem, Granville's correction.
 - [First Hardy–Littlewood conjecture](https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture) (1923): k-tuple densities as products over primes.
 - [Parity problem](https://en.wikipedia.org/wiki/Parity_problem): Selberg (1949), Tao's formulation.
-- All counts, zeros and figures computed for this doc; scripts are in the project folder under math-theory/primes.
+- All counts, zeros and figures computed for this doc; scripts are in this page's folder.

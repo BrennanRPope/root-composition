@@ -6,7 +6,7 @@
   alone (order, grouping, zero, the wall, the lift) are cited from the base file
   (page 0.1), where each is proved once; the shifted add, and every law that ties
   the two together, is proved here from the definitions. (Nov 25, 2026, after the
-  semiring audit, math-theory/semiring-audit/.)
+  semiring audit, topics/0__trunk/0_4_3__semiring-audit/.)
 
   The pair. On any commutative semiring R:
     "or"   sadd a b = a + b + 1          (rung 1, the shifted add)

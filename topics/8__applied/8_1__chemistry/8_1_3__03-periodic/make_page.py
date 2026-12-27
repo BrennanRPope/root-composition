@@ -66,7 +66,7 @@ n = build("index.html", title="The periodic law", tile=("3","Pt","Periodic law")
  verdict_h="Lead check: not a lead",
  verdict="The square shells are SO(4), known since 1935, and the doubled-square periods are Janet's 1928 table. The exception pattern (always a neighbour on the diagonal, never more than two electrons) is a clean regularity I found no single statement of, but it is what the standard near-degeneracy explanation predicts, so it opens nothing new.",
  sections=sections, claims=claims, lean_file="chemistry/03-periodic/lean/ChemPeriodic.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/03-periodic/: <code>checks.py</code> (12 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_3__ChemPeriodic.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (12 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_3__ChemPeriodic.lean</code>, <code>make_page.py</code>.",
  sources='Sources: <a href="https://en.wikipedia.org/wiki/Aufbau_principle">Aufbau principle (Wikipedia)</a> for the 20 exceptions; Fock, Z. Phys. 98, 145 (1935) on SO(4); Janet’s left-step table (1928); Negadi and Kibler on the q-deformed periodic table (1990s).',
  series_nav="Chemistry pass, part 3 of 13: the periodic law. Before: conservation of mass and charge. Next: bonding and valence.")
 print("page bytes", n)

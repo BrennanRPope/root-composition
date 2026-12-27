@@ -259,7 +259,7 @@ theorem le_of_close_fraction_bounds {x y : Bracket K}
 
 /-! ## The two box sums, term by term -/
 
--- `nonneg_pow`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `nonneg_pow`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The t-cuts u_k^q of a u-grid run from α^q to β^q, in order. -/
 theorem tCuts_ok (Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β) (N : Nat) (h : Nat → K)

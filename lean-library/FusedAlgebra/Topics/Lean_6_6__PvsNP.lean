@@ -10,7 +10,7 @@
   of witnesses.
 
   Nothing here proves or refutes P ≠ NP. These are the elementary facts behind the
-  honest map in math-theory/p-vs-np/README.md:
+  honest map in topics/6__big-problems/6_6__p-vs-np/README.md:
 
   1. The shifted ruler changes nothing about computation. With shifted add
      sAdd a b = a + b + 1 and the circle operation a ◯ b = a + b + ab, the map x ↦ 1 + x carries
