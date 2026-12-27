@@ -42,7 +42,7 @@ So **the smooth start matters.** From one single place no straight path is picke
 
 **For quantum theory:** `zigzags_near_the_straight_path_decide_the_total`, for any smooth start, any weight of a turn and any stops. The arrows of all the zigzags are added, and those near the straight path decide what comes out.
 
-**For relativity: going astray costs a clock its square.** Take the places reached in n steps of light, and send a clock straight to one of them that is d astray. Twice what it shows, squared, is n² − d² (`clock_astray_shows_less_by_square`). That holds for every clock that looks the same to all observers and adds at rest, and for an observer moving at any speed. So the path that the arrows pick out is the one on which a clock shows the most, as on [4.1.7.2](../4_1_7_2__straight-path-has-most-ticks/README.md), and near it a clock loses very little.
+**For relativity: going astray costs a clock its square.** Take the places reached in n steps of light, and send a clock straight to one of them that is d astray. Twice what it shows, squared, is n² − d² (`clock_astray_shows_less_by_square`). That holds when the clock shows a whole number of ticks on the way, for every clock that looks the same to all observers and adds at rest, and for an observer moving at any speed. So the path that the arrows pick out is the one on which a clock shows the most, as on [4.1.7.2](../4_1_7_2__straight-path-has-most-ticks/README.md), and near it a clock loses very little.
 
 Both rest on one line: four times the two light readings are the steps squared, less the square of how far astray (`four_light_readings_are_square_of_steps_less_square_of_astray`). In the quantum result it says where the kept zigzags are: at places to which a clock shows nearly the most. The build checks that both use it ([both sides](../../../../docs/BOTH-SIDES.md)).
 
@@ -81,6 +81,7 @@ Let events lie scattered at random, with no rows, and let a path hop from one ev
 - The start is smooth. In `strays_add_up_to_little` it is one hill over 2W places. Its two ways of going may have any arrows.
 - The start lies at one time of the observer at rest. Another observer sees the same zigzags and the same sum, with the start at a slant.
 - The strays are compared with the whole, over all the places where zigzags end. That they also come to little at the middle place is checked and not proved.
+- In the result for relativity a clock shows a whole number of ticks on its way, as everywhere on [4.1.7](../README.md).
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).
 
 ## Known vs new
