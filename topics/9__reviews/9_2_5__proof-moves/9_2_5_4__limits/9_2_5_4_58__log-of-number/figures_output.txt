@@ -1,0 +1,2 @@
+log X between the logs of the cuts: True
+strip at most (distance)/(floor): True
