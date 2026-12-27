@@ -3,7 +3,7 @@
   =======================================
 
   Part of Fused Hyperoperation Algebra. Companion page and checks:
-  math-theory/fractional-powerset-dials/ (index.html, checks.py).
+  topics/1__dials/1_4_6__fractional-powerset-dials/ (index.html, checks.py).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports Base only.
 
   Every element x of a finite set gets a dial t_x. A subset A is weighed by

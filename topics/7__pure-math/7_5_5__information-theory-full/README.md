@@ -6,7 +6,7 @@
 
 Page: [index.html](index.html) (self-contained). Checks: checks.py → checks_output.txt (28/28 pass). Lean: lean/Lean_7_5_5__InformationFull.lean (31 theorems, compiles clean), lean/README.md.
 
-Builds on math-theory/information-theory/ ([page copy](../7_5_4__information-theory/index.html), InfoFused.lean), entropy-noise ([page copy](../../3__quantum/3_5_2__entropy-noise/index.html)), quantum-noise ([page copy](../../3__quantum/3_5_1__quantum-noise/index.html)), thermodynamics ([page copy](../../5__fields/5_2_1__thermodynamics/index.html)), q ([page copy](../7_4_4__q-across/page/index.html)), and the measure-probability page of this pass (its E[X ∘ₖ Y] = EX ∘ₖ EY engine).
+Builds on information-theory ([page copy](../7_5_4__information-theory/index.html), InfoFused.lean), entropy-noise ([page copy](../../3__quantum/3_5_2__entropy-noise/index.html)), quantum-noise ([page copy](../../3__quantum/3_5_1__quantum-noise/index.html)), thermodynamics ([page copy](../../5__fields/5_2_1__thermodynamics/index.html)), q ([page copy](../7_4_4__q-across/page/index.html)), and the measure-probability page of this pass (its E[X ∘ₖ Y] = EX ∘ₖ EY engine).
 
 ## Findings
 - Grafting a D-ary decision tree onto every leaf of another composes question counts by the dial with k = D − 1; leaves are the lift; the depth-n complete tree asks [n]_D questions (q = D). Counts classical; reading ours. Binary case proved on real trees in Lean.

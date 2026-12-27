@@ -2,7 +2,7 @@
   Is the circle operation a "path" construction? (1.0 checklist, naming check)
   ===========================================================================
 
-  Part of Fused Hyperoperation Algebra. Companion: math-theory/names-review/
+  Part of Fused Hyperoperation Algebra. Companion: topics/9__reviews/9_4_1__names-review/README.md and
   docs/NAMING-COLLISIONS.md ("path theory" section). Core Lean 4.37 only, no `sorry`.
 
   Over a NON-commutative ring (for example, the free algebra on the steps of a

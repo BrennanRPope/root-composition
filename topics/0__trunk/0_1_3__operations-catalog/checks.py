@@ -1,4 +1,4 @@
-"""Numerical checks for the operations catalog (math-theory/operations-catalog).
+"""Numerical checks for the operations catalog (topics/0__trunk/0_1_3__operations-catalog).
 Each check prints PASS/FAIL. Plain Python + mpmath only."""
 import random, math, itertools
 from mpmath import mp, mpf, log, exp, quad, matrix, det, eye

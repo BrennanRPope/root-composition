@@ -3,7 +3,7 @@
   ==============================================================================
 
   Part of Fused Hyperoperation Algebra. Companion page and checks:
-  math-theory/fractal-boxes/ (README.md, checks.py, index.html).
+  topics/1__dials/1_5_3__fractal-boxes/ (README.md, checks.py, index.html).
 
   Core Lean 4 only (no mathlib, no imports), no `sorry`. Compiled in the shared
   library as Topics/Lean_1_5_3__FractalBoxes (Lean 4.37.0-rc1).
