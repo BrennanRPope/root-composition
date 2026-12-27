@@ -24,7 +24,7 @@
     and the way back is a finite sum (`nilpotent_inverse`).
   * The Lagrangian step x ↦ x + h·u(x) has volume change det(I + h∇u). Its
     expansion in h is the circle-operation cube of the gradient's eigen-rates:
-    1 + hP + h²Q + h³R (`det_one_add_smul`, `det_diag_cube`), where
+    1 + hP + h²Q + h³R (`determinant_of_step_equal_cubic_in_step_size`, `det_diag_cube`), where
     P = trace (divergence), Q = sum of principal 2×2 minors, R = det.
     These are the P, Q, R invariants that turbulence research plots.
   * For an incompressible gradient (P = 0), with T = ∇u + ∇uᵀ (twice the
@@ -267,7 +267,7 @@ def M3.det (X : M3 R) : R :=
 
 /-- **The volume change of a step is the circle-operation cube.**
     det(I + h∇u) = 1 + h·P + h²·Q + h³·R. -/
-theorem det_one_add_smul (h : R) (X : M3 R) :
+theorem determinant_of_step_equal_cubic_in_step_size (h : R) (X : M3 R) :
     (X.step h).det = 1 + h * X.tr + h^2 * X.e2 + h^3 * X.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.step, M3.det, det9, M3.tr, M3.e2]; constructive_ring

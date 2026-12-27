@@ -56,7 +56,7 @@ theorem dop_lift (u : Moves.Fraction) (h : 1 - u ≠ 0) : 1 + dop u = (1 + u) / 
    (was lift_den). -/
 
 /-- **Velocity addition is the circle operation in disguise**: d(u ⊕ v) = d(u) ◯ d(v). -/
-theorem dop_vel (u v : Moves.Fraction) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
+theorem velocity_addition_equal_composition_through_squared_light_shift (u v : Moves.Fraction) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
     dop (vel u v) = circ (dop u) (dop v) := by
   have e : 1 - vel u v = (1 - u) * (1 - v) / (1 + u * v) := by unfold vel; constructive_arith
   have e' : 1 + vel u v = (1 + u) * (1 + v) / (1 + u * v) := by unfold vel; constructive_arith
@@ -151,8 +151,9 @@ theorem kicks_lift (n : Nat) (u : Moves.Fraction) :
 /-- Unnormalized boost [[1, u], [u, 1]]. -/
 def boost (u : Moves.Fraction) : TwoByTwoMatrix Moves.Fraction := ⟨1, u, u, 1⟩
 
-/-- Boosts multiply as speeds velocity-add: B(u)B(v) = (1 + uv)·B(u ⊕ v). -/
-theorem boost_mul (u v : Moves.Fraction) :
+/-- The product of two boosts, entry by entry: 1 + uv on the diagonal and u + v off it. Where 1 + uv ≠ 0 this is
+    (1 + uv)·B(u ⊕ v), so boosts multiply as speeds velocity-add. -/
+theorem product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum (u v : Moves.Fraction) :
     TwoByTwoMatrix.mul (boost u) (boost v) = ⟨1 + u * v, u + v, u + v, 1 + u * v⟩ := by
   simp only [TwoByTwoMatrix.mul, boost, TwoByTwoMatrix.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 

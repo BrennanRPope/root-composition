@@ -1177,14 +1177,12 @@ CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rewind_identity	prope
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rung_two_barrier	propext
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rung_two_mixer	propext
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.sphere_paths	propext
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.boost_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.boost_mul_vel	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.cone_fixed	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.cone_fixed'	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.corner_tax	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_back	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_lift	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_vel	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.gap_to_light	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.hyperbola	propext, Quot.sound
@@ -1195,6 +1193,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_minus	propext, 
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_plus	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_point	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_walls	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_k	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_q	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_one_is_multadd	propext, Quot.sound
@@ -1207,6 +1206,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_plus	propext,
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_ratio	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.under_light	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velC_units	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velocity_addition_equal_composition_through_squared_light_shift	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.corner_tiny	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.double_pulsar_within_error	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.drag_needed	propext, Quot.sound

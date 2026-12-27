@@ -1,7 +1,7 @@
 /-
   Root Composition Theory · closed-leads-fresh-look (DRAFT, Nov 26 2026).
   First compiled in the shared library on Nov 26 2026, as FusedAlgebra.Topics.Lean_9_3_3__FreshLook.
-  Core Lean 4 (no mathlib), same style as order-dial/lean/OrderDial.lean.
+  Core Lean 4 (no mathlib), same style as Lean_1_6_1__OrderDial.lean.
   Polynomial identities only, over Int:
   1. Tunnelling: the key step of the phase average, A² − B² = (1 + t₁ + t₂)², with
      A = 1 + t₁ ∘₂ t₂ and B² = 4 t₁ t₂ (1 + t₁)(1 + t₂).

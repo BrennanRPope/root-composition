@@ -9,7 +9,7 @@ if [ ! -f "$LIB/build/Check.olean" ] && [ ! -f "$LIB/build/FusedAlgebra.olean" ]
 fi
 export LEAN_PATH="$LIB/build:$PWD/build"
 mkdir -p build/Axioms
-for m in MultAddRing Independence FusedPeano Rederive; do
+for m in MultAddRing FusedPeano Rederive; do
   echo "== Axioms.$m"
   lean -o "build/Axioms/Lean_0_1_1__$m.olean" "Axioms/Lean_0_1_1__$m.lean"
 done

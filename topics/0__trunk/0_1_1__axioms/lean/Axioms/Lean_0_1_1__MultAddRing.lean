@@ -20,7 +20,7 @@
                                            the shared strip is counted once
 
   "0 is the identity of ◯" is NOT an axiom: it follows from M4 (`circ_zero`).
-  `Axioms.Independence` shows M1, M2, M3 and M4 are each independent.
+  `Foundations.Lean_0_1_1__Independence` in the library shows M1, M2, M3 and M4 are each independent.
 
   Main results (all proved here, core Lean, no `sorry`):
   * every circle-operation ring is a commutative ring (`instCommRing`), with 1 = −w,

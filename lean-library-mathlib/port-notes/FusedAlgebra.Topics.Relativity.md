@@ -14,5 +14,5 @@
 - Hypotheses the proofs never needed were removed (recorded in the table): `velC_units` and
   `landscape_walls` (`c ≠ 0`), `kick_step` (`kD n u + u * kN n u ≠ 0`).
 - Velocity addition is not packaged as a group: `vel` is a group law only on the open interval
-  `(-1, 1)` of an ordered field, and building that subtype was not cheap. `dop_vel` and
+  `(-1, 1)` of an ordered field, and building that subtype was not cheap. `velocity_addition_equal_composition_through_squared_light_shift` and
   `ThermoFused.lens_vel` are the two homomorphism statements.
