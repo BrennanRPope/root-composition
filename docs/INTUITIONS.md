@@ -11,6 +11,16 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 27, 2026
 
+### Are the points what space is made of, or only markers on it?
+
+- *The question (open):* are the scattered points the stuff of space, or only markers, like buoys on the sea, that show where it is packed?
+- *Context:* it goes with the entries here on [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) and on [less dense space](#where-events-lie-less-dense-things-should-behave-differently).
+- *Beside it, our notes:* the trial on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) takes them as real, since there the density changes what a wave does on one scatter. Nothing in the axioms settles it.
+- *The test it has to pass:* if they are only markers, adding more of them must change nothing.
+- *With it, a hunch:* if the points started out even, they would be packed closer where space has become compact, and light would take longer to cross there.
+- *What to compare that with:* the known late radar echo past the Sun (I. I. Shapiro, "Fourth test of general relativity", Physical Review Letters 13, 789, 1964). It also has to leave the speed of light alone in empty space, where that is checked very tightly.
+- *Tried:* nothing yet; untested. *Known:* in the study of causal sets the points are taken as real, and their number gives the volume. Whether the hunch is in print was not searched for.
+
 ### Where events lie less dense, things should behave differently
 
 - *The conjecture (not a result):* if waves keep going only where events lie dense, then behavior should change in a definite way where space is less dense. Seen or not seen, that would be a prediction to test.
