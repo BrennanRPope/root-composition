@@ -674,6 +674,7 @@ lengths
 lens
 lenses
 lepton
+less
 letter
 level
 levels
@@ -1226,6 +1227,7 @@ test
 tetrahedra
 tetrahedral
 tetrahedron
+than
 that
 the
 then
