@@ -48,4 +48,19 @@ def shares():
     ax.set_xlabel("How long the clock waits, in radians of its arrow (the start widens with it)"); ax.set_title("Share of the whole from paths that miss a gate. Each dot is one scatter", loc="left", fontsize=13); fig.tight_layout(); save_small(fig, HERE / "se2_shares.png", dpi=110)
 
 
-carried(); shares(); compared()
+def net_whole():
+    """Left: forward and backward arrows and their net over time, on one loose scatter. Right: where the net lies at the end."""
+    p, one = got("net_picture"), got("net_mean"); T, rows = p["times"], np.array(p["rows"]); L, S = one["8,8"], one["8,1000"]; box = np.array(L["box"]); at = (box[1:] + box[:-1]) / 2; near = 16 * np.arctan2(3, 4) + 16 * np.arctan2(3, 4)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.9))
+    a.plot(T, rows[:, 0], color="#257de0", lw=2); a.plot(T, rows[:, 1], color=RUST, lw=2); a.plot(T, rows[:, 2], color=INK, lw=2.5); a.set_ylim(0, 4.8); a.set_xlim(0, 42)
+    a.text(T[7], rows[7, 0] + .12, "turning forward", ha="right"); a.text(T[10], rows[10, 1] - .28, "turning backward"); a.text(41, .72, "forward less backward: the net", ha="right")
+    a.set_title("One loose scatter: both kinds grow, the net stays", loc="left", fontsize=12.5); a.set_xlabel("Time, one unit is one radian of the clock's arrow"); a.set_ylabel("Share of the net at the start")
+    b.bar(at, p["one"], (box[1] - box[0]) * .82, color="#c9c9c9", label="one scatter"); b.errorbar(at, np.array(L["mean"]) / L["net"], 2 * np.array(L["err"]) / L["net"], fmt="o", ms=6, color=INK, lw=1.2, label=f"average of {L['scatters']}"); b.plot(at, np.array(S["mean"]) / S["net"], color="#257de0", lw=2.5, label="nearly smooth")
+    b.axhline(0, color="#999999", lw=.8); [b.axvline(z, color=RUST, lw=1.2, ls=(0, (4, 3))) for z in (-near, near)]; b.set_xlim(-46, 46); b.legend(framealpha=1, edgecolor="white", fontsize=11, loc="upper right")
+    b.set_title("Where the net lies at the end: on average, straight", loc="left", fontsize=12.5); b.set_xlabel("Place (dashed: edges of the straight region)"); b.set_ylabel("Share of the net")
+    for ax in (a, b): [ax.spines[k].set_visible(False) for k in ("top", "right")]
+    fig.text(.01, .005, "Eight events to each square. Both kinds are counted down to waves half a unit long; the net needs no such limit. Bars on dots: two standard errors.", fontsize=10.5, color=GREY)
+    fig.tight_layout(rect=(0, .035, 1, 1)); save_small(fig, HERE / "se4_net_is_kept.png", dpi=110)
+
+
+carried(); shares(); compared(); net_whole()
