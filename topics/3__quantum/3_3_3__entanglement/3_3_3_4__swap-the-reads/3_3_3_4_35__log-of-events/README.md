@@ -36,7 +36,7 @@ For each event this is the operation itself on dial minus one, a + b − a·b: e
 
 **1. For clocks it is the missing step.** Let two clocks take part in two events together, with one step of action each and opposite signs. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). Nobody put a step into the table. It comes from counting a shared event once.
 
-**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
+**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them, as long as none of their own arrows is nought. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
 
 **3. For the pull it is the same demand again.** The step is there. To make it bind, both clocks have to tick page by page on the joint action, with the order hidden, and on a pull that is ensemble additivity, both ways round (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`). So the action supplies the step and doesn't replace the assumption.
 
@@ -165,5 +165,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 - [*Relational Quantum Mechanics*](https://plato.stanford.edu/entries/qm-relational/), Stanford Encyclopedia of Philosophy. Looked at for this page.
 - L. Bombelli, J. Lee, D. Meyer and R. Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521–524.
 - A. Mazurkiewicz, *Concurrent program schemes and their interpretations*, Aarhus University, 1977.
+- L. de Broglie, *Recherches sur la théorie des quanta*, thesis, Paris, 1924.
+- R. P. Feynman, "Space-time approach to non-relativistic quantum mechanics", Rev. Mod. Phys. 20 (1948) 367–387.
 
-Lamport, Bombelli and others, and Mazurkiewicz are cited from general knowledge, not reread.
+Lamport, Bombelli and others, Mazurkiewicz, de Broglie and Feynman are cited from general knowledge, not reread.
