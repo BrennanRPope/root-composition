@@ -83,11 +83,10 @@ It is still listed as a link and not offered as a shared piece ([BOTH-SIDES](../
 
 ## 5. Beside what is known
 
-This page walks on known ground, and it helps to see where.
+**This kind of result is known.** The page walks on known ground, and it helps to see where.
 
 - **Two linked cells of many particles sharing one hand** are two linked superconductors (Josephson 1962). Their standard model has many particles on two sites and a cost for each pair on one site (Milburn and others 1997), and its average rule is a pendulum (Smerzi and others 1997). A path here is one of those particles, followed from tick to tick.
-- **A proof that such a crowd follows its average rule** goes back to Hepp (1974) and Spohn (1980). Rodnianski and Schlein put a bound on the miss, for any stretch of time: for N particles that start alike, each one's state is off by at most C·e^(Kt)/√N at time t, and by one over N if the start is a mix of counts. For pulls that stay bounded and die off, one over N holds for a sharp count too (Erdős and Schlein). Pickl gets there by counting the share of particles that have left the common state, and that share feeds itself, as our two misses do.
-
+- **A proof that such a crowd follows its average rule** goes back to Hepp (1974), for starts that are a mix of counts, and to Spohn (1980), for a sharp count and pulls that stay bounded. Spohn's gives no bound on the miss. Rodnianski and Schlein (2009) do, for any stretch of time: for N particles that start alike, each one's state is off by at most C·e^(Kt)/√N at time t, and by one over N if the start is a mix of counts. For pulls that stay bounded, one over N holds for a sharp count too, with every constant written out (Erdős and Schlein 2009). Pickl (2011) gets there by counting the share of particles that have left the common state, and that share feeds itself, as our two misses do.
 - **The word.** In Feynman's sum over paths (1948) a path is one route, and a particle's hand adds up over all of them. A path here can have a hand in both cells at once, so it is such a sum already, and not one of his routes.
 
 So the shape of the limit is theirs: a small start that goes down with the number, times a factor for each stretch of time. Side by side:
@@ -96,11 +95,11 @@ So the shape of the limit is theirs: a small start that goes down with the numbe
 |---|---|---|
 | Time | flows | goes in whole ticks |
 | Start | down to one over N, for the state of one particle | one over the root of N, for the average hand |
-| Growth | a constant that goes with the size of the pull between two particles; read across, with R (by hand) | goes with the clock's own strength only, and stays put when R grows |
-| Numbers | constants C and K, that go by the particles' space and pull | written out, for every N, R, strength and number of ticks |
+| Growth | goes with the size of the pull between two particles: Erdős and Schlein have e^(8Vt) for a pull of size V. Read across, V is 2R (by hand) | goes with the clock's own strength only, and stays put when R grows |
+| Numbers | constants C and K in the one, written out in the other | written out, for every N, R, strength and number of ticks |
 | Proof | on paper, in calculus | in Lean, in whole steps, no real numbers and no choice |
 
-The third row matters here. The clock net's rule is only near when R is large, so a growth that goes with R would lose the clock. It stays put because the pace is followed as a miss of its own. That is a reading of the bounds as they are stated. It isn't shown that their proofs couldn't be made to do the same.
+The third row matters here. The clock net's rule is only near when R is large, so a growth that goes with R would lose the clock: at R = 1 and strength 0.04 theirs, read across, is a factor of millions at each tick, and ours is 1.22. It stays put because the pace is followed as a miss of its own. That is a reading of the bounds as they are stated. It isn't shown that their proofs couldn't be made to do the same.
 
 **What theirs says about tightening ours.**
 
@@ -121,6 +120,7 @@ By the measure that was set down it is loose, and by far: for one swing it asks 
 
 **What it could become**
 
+- **A tighter start, the next step on this page.** The average hand's own miss halves each time the crowd doubles (F6), and the line here only gives it a root of two. To prove the better rate, follow the average by itself, and the spread of the pages only as what bends it (section 5).
 - **A limit for clocks that swing.** The clock keeps an energy, nearly, and a small miss about a swinging clock is itself a small swing. A measure of the miss made from that would grow by a little at each swing and not by a fifth at each tick. What makes it more than a rewrite: a page far from the average feels the bend of the sine, so the spread of the pages has to be followed too. That was the second shape of argument set down below, and it hasn't been tried. The known way to follow the spread is in section 5.
 - **A net and not a gap.** With more cells each page has a count for each of them, and the pairs of neighbours take the exchange one after another. The two misses would be followed for each gap.
 - **Is a clock made of paths?** Still the open sentence under all of this ([3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md)).
@@ -168,7 +168,7 @@ The setting is that of 3.3.3.4.30: N paths in two cells. At each tick every path
 | Piece | Status |
 |---|---|
 | Two linked cells of many particles share one hand each, swing like a pendulum, and their average hand follows it for a while and fades | known: Josephson 1962; Milburn, Corney, Wright and Walls 1997; Smerzi, Fantoni, Giovanazzi and Shenoy 1997. In steps, a kicked top (Haake, Kuś and Scharf 1987) beside a kicked pendulum, the standard map (Chirikov 1979) |
-| Many alike parts follow a mean rule, with a limit that grows by a factor in time and shrinks as parts are added | known: Hepp 1974; Spohn 1980; Rodnianski and Schlein ([0711.3087](https://arxiv.org/abs/0711.3087)); Erdős and Schlein; Pickl ([0907.4464](https://arxiv.org/abs/0907.4464)); a review by Napiórkowski ([2101.04594](https://arxiv.org/abs/2101.04594)). For particles in space and going on without steps. Hepp, Spohn, and Erdős and Schlein are cited here from the other three |
+| Many alike parts follow a mean rule, with a limit that grows by a factor in time and shrinks as parts are added | known: Hepp 1974; Spohn 1980; Rodnianski and Schlein ([0711.3087](https://arxiv.org/abs/0711.3087)); Erdős and Schlein ([0804.3774](https://arxiv.org/abs/0804.3774)); Pickl ([0907.4464](https://arxiv.org/abs/0907.4464)); a review by Napiórkowski ([2101.04594](https://arxiv.org/abs/2101.04594)). For particles in space and going on without steps. What Hepp and Spohn proved is cited here from the later papers |
 | About the average the spread moves by a linear rule of its own | known: Hepp 1974; Lewin, Nam and Schlein 2015 (from the review) |
 | Following a miss that feeds itself at each step | known, textbook: the discrete Grönwall inequality |
 | Near an upright start small gaps grow by a factor at each tick | known, textbook |

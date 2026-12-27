@@ -48,7 +48,7 @@ Still, the clock net's rule is made of a pull, and *that there is one* goes in h
 
 **Can the keeping be spared? No.** The clock of the right-hand picture has its own zero and motion, is made of strands, and is pulled. Its neighbours see only its hand. But its crowd doubles out of nothing, and the sentence fails for it: some strands add a bit of motion, and most add none (`clock_made_of_strands_that_are_not_motion`). In general, if a crowd draws k more for each that stands there, the motion counts the steps of dial k that built the crowd: the count itself on dial 0, and its logarithm in kind on any other (`motion_counts_steps_when_more_come_to_a_crowd`).
 
-**And there is a clock that meets every condition** (`clock_made_of_kept_strands_meets_all_conditions`): one strand comes over for each mark of gap, and each adds one mark a tick. On a ring of six, in whole numbers, M2 runs one for 60 ticks: each clock's motion is its strands' at every tick, and none is made or lost. Let 25 more stand by in every cell, and every clock runs 25 marks a tick faster, with every gap as before.
+**And there is a clock that meets every condition** (`clock_made_of_kept_strands_meets_all_conditions`): one strand comes over for each mark of gap, and each adds one mark a tick. On a ring of six, in whole numbers, M2 runs one of the same kind for 60 ticks: each clock's motion is its strands' at every tick, and none is made or lost. Let 25 more stand by in every cell, and every clock runs 25 marks a tick faster, with every gap as before.
 
 ## 3. What axioms 3b and 3c say about the turn of two strands
 
@@ -110,7 +110,7 @@ So the candidate sentence is no longer needed as an assumption of its own. What 
 
 **What it could become**
 
-- **The clock net as a theorem.** The sine that moves strands is proved for the strands of 3.3.3.4.30, and one step of motion for each strand is proved for the clock of section 2. They aren't the same clock: the strands with the sine show their count a little. What is missing is a bound over many ticks, on the quarter circle and on how fast the average hand fades. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them. ([3.3.3.4.33](../3_3_3_4_33__paths-follow-clocks/README.md) has such a bound for one gap; it is loose for a clock that swings.)
+- **The clock net as a theorem.** The sine that moves strands is proved for the strands of 3.3.3.4.30, and one step of motion for each strand is proved for the clock of section 2. They aren't the same clock: the strands with the sine show their count a little. What is missing is a bound over many ticks, on the quarter circle and on how fast the average hand fades. Bounds of that kind are known for many particles that pull on each other weakly; what is open is one for these strands, in whole numbers. With it, the clock net's rule would follow from the strands, and relativity would have a result of its own that rests on them. ([3.3.3.4.33](../3_3_3_4_33__paths-follow-clocks/README.md) has such a bound for one gap, and names the known ones; it is loose for a clock that swings.)
 - **Is a clock made of strands?** The setting says so. A reason for it would be the next thing to look for.
 
 ## How it was found
