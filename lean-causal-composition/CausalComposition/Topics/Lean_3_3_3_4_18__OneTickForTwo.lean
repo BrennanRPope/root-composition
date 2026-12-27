@@ -189,7 +189,7 @@ theorem no_list_fits (M : Bool → Bool → ComplexNumber R) (real : overlap M *
 /-- A number that points across, times one that isn't zero, isn't zero. -/
 theorem across_times {R : Type} [Lean.Grind.Field R] [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {z t : ComplexNumber R} (up : 0 < z.im) (live : t ≠ 0) : z * t ≠ 0 := fun h => by
   have e : ∀ x : R, (z.re * z.re + z.im * z.im) * x = 0 → x = 0 := fun x hx => by
-    have a := Moves.Missing.sq_nonneg z.re; have b := OrderedFieldFacts.mul_pos up up
+    have a := OrderedFieldFacts.mul_self_nonneg z.re; have b := OrderedFieldFacts.mul_pos up up
     have : 0 < z.re * z.re + z.im * z.im := by constructive_linarith
     exact OrderedFieldFacts.mul_left_cancel_of_ne_zero (a := z.re * z.re + z.im * z.im) (fun n => by rw [n] at this; constructive_linarith) (hx.trans (Lean.Grind.Semiring.mul_zero _).symm)
   have r : z.re * t.re - z.im * t.im = 0 := congrArg ComplexNumber.re h
@@ -208,14 +208,14 @@ theorem every_shared_tick_beats_every_list {R : Type} [Lean.Grind.Field R] [LE R
     ∃ A B : Bool → ComplexNumber R × ComplexNumber R, found (wave (turnOf u v w)) (A true) (B true) ≠ 0 ∧
       ∀ a b : Bool → Bool, (∀ s t, found (wave (turnOf u v w)) (answer (A s) (a s)) (answer (B t) (b t)) ≠ 0) → ¬ (a true = true ∧ b true = true) := by
   have short : ∀ {c s : R}, c * c + s * s = 1 → 0 < s → c < 1 := fun {c s} h hs => by
-    have p := OrderedFieldFacts.mul_pos hs hs; have q := Moves.Missing.sq_nonneg (c - 1)
+    have p := OrderedFieldFacts.mul_pos hs hs; have q := OrderedFieldFacts.mul_self_nonneg (c - 1)
     rw [show (c - 1) * (c - 1) = c * c - 2 * c + 1 by constructive_ring] at q
     constructive_linarith
   have u1 := short hu su; have v1 := short hv sv; have w1 := short hw sw
   refine no_list_fits _ (across_times ?_ ?_)
   · have pos : 0 < v.re * w.im - w.re * v.im := by
       have turned : 0 < (v.re * w.im - w.re * v.im) * (w.im + v.im) := by
-        have p := Moves.Missing.sq_nonneg (v.re + w.re); have q := OrderedFieldFacts.mul_pos sv sw; have r := OrderedFieldFacts.mul_pos sv sv; have t := OrderedFieldFacts.mul_pos sw sw
+        have p := OrderedFieldFacts.mul_self_nonneg (v.re + w.re); have q := OrderedFieldFacts.mul_pos sv sw; have r := OrderedFieldFacts.mul_pos sv sv; have t := OrderedFieldFacts.mul_pos sw sw
         rw [show (v.re + w.re) * (v.re + w.re) = v.re * v.re + w.re * w.re + 2 * (v.re * w.re) by constructive_ring] at p
         have := OrderedFieldFacts.mul_pos (show 0 < v.re - w.re by constructive_linarith) (show 0 < 1 + v.re * w.re + v.im * w.im by constructive_linarith)
         rw [show (v.re * w.im - w.re * v.im) * (w.im + v.im) = v.re * (w.im * w.im) - w.re * (v.im * v.im) + (v.re - w.re) * (v.im * w.im) by constructive_ring,

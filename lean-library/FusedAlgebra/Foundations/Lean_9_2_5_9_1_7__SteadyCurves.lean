@@ -29,7 +29,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_9_1_6__UndoneSteps
 import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace Moves.Layers
 
@@ -241,15 +241,15 @@ theorem overDirections_nonneg {f : ι → α} (h : ∀ i, 0 ≤ f i) : ∀ dirs,
   | [] => OrderedFieldFacts.le_refl
   | i :: dirs => OrderedFieldFacts.add_nonneg (h i) (overDirections_nonneg h dirs)
 
-theorem dot_self_nonneg (dirs : List ι) (v : ι → α) : 0 ≤ dot dirs v v := overDirections_nonneg (fun i => Moves.Missing.sq_nonneg (v i)) dirs
+theorem dot_self_nonneg (dirs : List ι) (v : ι → α) : 0 ≤ dot dirs v v := overDirections_nonneg (fun i => OrderedFieldFacts.mul_self_nonneg (v i)) dirs
 
 /-- **A gentle turn costs little**: if the needle is at most twice the size y, a change of step at most κ long takes at most 2·κ·y off the pull. -/
 theorem turn_costs_little (dirs : List ι) {D Y : ι → α} {κ y : α} (hκ : 0 < κ) (hy : 0 < y) (hD : dot dirs D D ≤ κ * κ)
     (hY : dot dirs Y Y ≤ 4 * (y * y)) : -(2 * (κ * y)) ≤ dot dirs D Y := by
   have sq := dot_self_nonneg dirs fun i => 2 * y * D i + κ * Y i
   rw [dot_square] at sq
-  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hD (Moves.Missing.sq_nonneg (2 * y))
-  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hY (Moves.Missing.sq_nonneg κ)
+  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hD (OrderedFieldFacts.mul_self_nonneg (2 * y))
+  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hY (OrderedFieldFacts.mul_self_nonneg κ)
   have := OrderedFieldFacts.le_of_mul_le_mul_right (a := 0) (b := dot dirs D Y + 2 * (κ * y)) (c := y * κ)
     (by constructive_linarith) (OrderedFieldFacts.mul_pos hy hκ)
   constructive_linarith
@@ -259,8 +259,8 @@ theorem short_step_pulls_little (dirs : List ι) {v Y : ι → α} {δ V y : α}
     (hY : dot dirs Y Y ≤ 4 * (y * y)) : 2 * dot dirs v Y ≤ y * (δ * (V + 4)) := by
   have sq := dot_self_nonneg dirs fun i => y * v i + -δ * Y i
   rw [dot_square] at sq
-  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hv (Moves.Missing.sq_nonneg y)
-  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hY (Moves.Missing.sq_nonneg δ)
+  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hv (OrderedFieldFacts.mul_self_nonneg y)
+  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hY (OrderedFieldFacts.mul_self_nonneg δ)
   have := OrderedFieldFacts.le_of_mul_le_mul_right (a := 0) (b := y * (δ * (V + 4)) - 2 * dot dirs v Y) (c := y * δ)
     (by constructive_linarith) (OrderedFieldFacts.mul_pos hy hδ)
   constructive_linarith
@@ -340,8 +340,8 @@ theorem SteadySteps.invariant {dirs : List ι} {v : Nat → ι → α} {M : Nat}
         ≤ (1 + ((s : α) + 1) * (L * L * V * (δ * δ))) * ((y + L * dot dirs (v s) Y) * (y + L * dot dirs (v s) Y)) := by
       rw [eN]
       generalize dot dirs (v s) Y = q at pull q0 Lq ⊢
-      have p1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left top (Moves.Missing.sq_nonneg (L * y))
-      have p2 : y * y + 2 * (y * (L * q)) ≤ (y + L * q) * (y + L * q) := by have := Moves.Missing.sq_nonneg (L * q); constructive_linarith
+      have p1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left top (OrderedFieldFacts.mul_self_nonneg (L * y))
+      have p2 : y * y + 2 * (y * (L * q)) ≤ (y + L * q) * (y + L * q) := by have := OrderedFieldFacts.mul_self_nonneg (L * q); constructive_linarith
       have t0 : 0 ≤ ((s : α) + 1) * (L * L * V * (δ * δ)) := OrderedFieldFacts.mul_nonneg (by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith) η0
       have p3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left p2 t0
       have p4 := OrderedFieldFacts.mul_nonneg t0 (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt y0) Lq)
@@ -962,7 +962,7 @@ def graphSteady {f : α → α} {a b B : α} (hab : a ≤ b) (hB : 0 ≤ B) (hf 
   turning_nonneg := hK
   never_stops s t _ _ _ _ := by
     show 1 * ((t - s) * (t - s)) ≤ (t - s) * (t - s) + ((f t - f s) * (f t - f s) + 0)
-    have := Moves.Missing.sq_nonneg (f t - f s); constructive_linarith
+    have := OrderedFieldFacts.mul_self_nonneg (f t - f s); constructive_linarith
   turns_gently s h h1 h2 h3 := by
     show (s + h + h - (s + h) - (s + h - s)) * (s + h + h - (s + h) - (s + h - s))
       + ((f (s + h + h) - f (s + h) - (f (s + h) - f s)) * (f (s + h + h) - f (s + h) - (f (s + h) - f s)) + 0) ≤ _
