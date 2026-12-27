@@ -85,6 +85,8 @@ private def lineTimesExp : RisingFalling ((1 : Fraction) ^ 2) (2 ^ 2) := tSide 3
 
 -- At 4: the root is first between 0 and 5, then 5/2, then from 5/4, and each end is cubed.
 #guard firstThree (lineTimesExp.rising 4 (by decide)) = [(0, 125), (0, 125 / 8), (125 / 64, 125 / 8)]
+-- One halving more: 15/8, whose square 225/64 is under 4, so the lower end moves up to its cube.
+#guard (lineTimesExp.rising 4 (by decide)).lo 3 = 3375 / 512
 -- At 9/4 the root is first between 0 and 13/4.
 #guard (firstThree (lineTimesExp.rising (9 / 4) (by decide))).take 1 = [(0, 2197 / 64)]
 -- Half of e^(−4), which is between 91/10000 and 92/10000.
@@ -103,6 +105,9 @@ private def cubeRootParts : RisingFalling ((1 : Fraction) ^ 3) (2 ^ 3) := tSide 
 /-- The area under t·e^(−t) from 1² to 2², which is 2·e^(−1) − 5·e^(−4). -/
 private def areaToFour : Bracket Fraction := tArea 3 1 (α := 1) (β := 2) (by decide) (by decide)
 
--- That is between 6441/10000 and 6442/10000.
+-- One box 3 wide: 5³ for the rising part at 4, and at 1 four times 14833/40320, the first upper end of e^(−1). The four is one over
+-- the root of 1, which starts between 0 and 2 and is held up to 1/4.
+#guard areaToFour.hi 0 = 52975 / 96
+-- The area is between 6441/10000 and 6442/10000.
 #guard areaToFour.lo 14 < 6442 / 10000 ∧ 6441 / 10000 < areaToFour.hi 14
 #guard 0 < areaToFour.lo 14 ∧ areaToFour.hi 14 < 3

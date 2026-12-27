@@ -20,7 +20,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Beside it, our notes and not part of the conjecture:* an event is over at once and its record stays, which fits an append-only record. And events scattered by plain chance aren't quantum yet. Quantum theory needs the ways that something could happen
   to add up and cancel, as paths do. How brief events could do that is the open question for step four.
 - *Tried:* nothing yet.
-- *Known:* a random scatter of points in flat spacetime has no preferred direction in time, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
+- *Known:* a random scatter of points in flat spacetime has no preferred state of rest, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
   breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
   links of such a net.
 

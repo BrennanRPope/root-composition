@@ -42,3 +42,4 @@ page	kind	why
 4.4.38	piece	one history, whatever the order of births
 4.1.7	piece	one fixed mark for each own tick of a straight run, numbers for a clock and turns for an arrow
 4.1.7.1	piece	a bent path counts the ticks of its legs and nothing for its turns, for a clock and for an arrow that goes by the clock
+4.1.7.2	piece	the straight path's square is the ticks' square and a loss for each two legs, for a clock's count and for an arrow that goes by it
