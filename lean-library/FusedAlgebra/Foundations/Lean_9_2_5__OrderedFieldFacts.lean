@@ -465,6 +465,31 @@ theorem mul_nonneg {a b : α} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
     · rw [← hb, mul_zero]; exact le_refl
   · rw [← ha, zero_mul]; exact le_refl
 
+/-- A number times itself is never negative: 0 ≤ a·a. In any commutative ring with an order that can be decided. -/
+theorem mul_self_nonneg (a : α) : 0 ≤ a * a := by
+  rcases (le_total : 0 ≤ a ∨ a ≤ 0) with h | h
+  · exact mul_nonneg h h
+  · have hn : 0 ≤ -a := by
+      have := sub_nonneg_of_le h
+      rwa [Ring.sub_eq_add_neg, zero_add] at this
+    have := mul_nonneg hn hn
+    rwa [neg_mul, mul_neg, neg_neg] at this
+
+/-- A number times itself is above zero exactly when the number isn't zero: 0 < a·a ↔ a ≠ 0. -/
+theorem mul_self_pos {a : α} : 0 < a * a ↔ a ≠ 0 := by
+  constructor
+  · intro h h0
+    rw [h0, mul_zero] at h
+    exact lt_irrefl _ h
+  · intro h
+    rcases lt_or_gt_of_ne h with h | h
+    · have hn : 0 < -a := by
+        have := sub_pos_of_lt h
+        rwa [Ring.sub_eq_add_neg, zero_add] at this
+      have := mul_pos hn hn
+      rwa [neg_mul, mul_neg, neg_neg] at this
+    · exact mul_pos h h
+
 theorem mul_le_mul_of_nonneg_left {a b c : α} (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
   rcases lt_or_eq_of_le hc with hc | hc
   · rcases lt_or_eq_of_le h with h | h

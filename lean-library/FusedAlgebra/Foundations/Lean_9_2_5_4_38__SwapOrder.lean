@@ -162,7 +162,7 @@ theorem sub_le_of_le_add {A B C : Bracket α} (h : C ≤ add A B) : sub C A ≤ 
 theorem col_q (t s : α) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by constructive_linarith
 
 /-- 1 + s² is above zero for every s. -/
-theorem col_c_pos (s : α) : 0 < 1 + s * s := by have := Moves.Missing.sq_nonneg s; constructive_linarith
+theorem col_c_pos (s : α) : 0 < 1 + s * s := by have := OrderedFieldFacts.mul_self_nonneg s; constructive_linarith
 
 theorem col_q_mono {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (s : α) :
     x * x + (x * s) * (x * s) ≤ y * y + (y * s) * (y * s) := by
@@ -244,7 +244,7 @@ theorem col_strip (s : α) {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) :
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := OrderedFieldFacts.inv_pos_of_pos h2c; constructive_linarith
   have hq := col_q_mono hx hxy s
   have hqx := row_nonneg x s
-  have hsq := Moves.Missing.sq_nonneg (y - x)
+  have hsq := OrderedFieldFacts.mul_self_nonneg (y - x)
   have kd : 2 * ((2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s)))) = y * y - x * x := by
     rw [col_q, col_q]
     have h : (y * y - x * x) * (2 * (1 + s * s) * (2 * (1 + s * s))⁻¹) = (y * y - x * x) * 1 := by rw [hk]
@@ -370,7 +370,7 @@ theorem col_height_anti {t s s' : α} (ht : 0 ≤ t) (hs : 0 ≤ s) (hss : s ≤
   refine mul_le_mul_left_of_nonneg (fun _ => ht) (exp_neg_antitone (row_nonneg t s) ?_)
   rw [col_q, col_q]
   have h1 := sq_le_sq_of hs hss
-  have h2 := Moves.Missing.sq_nonneg t
+  have h2 := OrderedFieldFacts.mul_self_nonneg t
   exact OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) h2
 
 theorem cell_floor (m : Nat) {x0 x1 s s1 t : α} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) (hs : 0 ≤ s)
@@ -515,7 +515,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 
 theorem angleRate_anti {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
   unfold angleRate
-  exact OrderedFieldFacts.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
+  exact OrderedFieldFacts.inv_le_inv_of_le (by have := OrderedFieldFacts.mul_self_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
 
 end Generic
 
@@ -660,7 +660,7 @@ variable (R : α) (hR : 0 ≤ R)
 
 
 theorem lowConst_nonneg : ofRat (0 : α) ≤ lowConst R :=
-  zero_le_scale (by (first | decide +kernel | constructive_ring | constructive_linarith)) (zero_le_sub_of_le (exp_neg_le_one (Moves.Missing.sq_nonneg R)))
+  zero_le_scale (by (first | decide +kernel | constructive_ring | constructive_linarith)) (zero_le_sub_of_le (exp_neg_le_one (OrderedFieldFacts.mul_self_nonneg R)))
 
 section Generic
 open Lean.Grind
@@ -696,7 +696,7 @@ theorem wedge_col_ge (s : α) (hs : 0 ≤ s ∧ s ≤ 1) :
           (2 * (1 + s * s))⁻¹ * (1 - (exp (-(R * R))).lo n) by rw [col_factor]; constructive_linarith]
         exact scale_holds _ (sub_holds (ofRat_holds 1 n) (holds_lo _ n))⟩
   have Es : exp (-(R * R + (R * s) * (R * s))) ≤ exp (-(R * R)) :=
-    exp_neg_antitone (Moves.Missing.sq_nonneg R) (by have := Moves.Missing.sq_nonneg (R * s); constructive_linarith)
+    exp_neg_antitone (OrderedFieldFacts.mul_self_nonneg R) (by have := OrderedFieldFacts.mul_self_nonneg (R * s); constructive_linarith)
   exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_sub_left Es))
     (le_trans (col_area_equal_rule R hR s).2 (one_mul_equal _).2))
 
