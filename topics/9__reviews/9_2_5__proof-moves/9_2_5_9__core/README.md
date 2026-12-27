@@ -308,8 +308,8 @@ reach two or all three chain moves and add an estimate.
 
 - **Regroup for any operation.** Regroup is stated on a dial. Products need the same facts, so `prodL_append` and `prodL_map_mul` are proved beside
   it. Stated for any operation that groups and reorders, regroup would give both, and the matching facts for brackets and matrices that commute.
-- **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups,
-  as carry already is, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
+- **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups
+  (carry is already stated for any operation at all), it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
   It would tie the last two private totals, over numbers that need not commute, to the aggregate as well.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same

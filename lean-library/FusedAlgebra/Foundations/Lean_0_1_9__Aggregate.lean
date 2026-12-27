@@ -226,7 +226,7 @@ theorem aggregateState_pair (k d a b : R) :
     Standard terms: a distributive aggregate (SQL, data-cube literature: SUM, COUNT, MIN, MAX), against an algebraic
     one with a fixed-size state and a final step (AVG). -/
 theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, (chain k l).aggregate⟩ :=
-  (Moves.map_aggregate (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
+  (Moves.map_aggregate_of_any_operation (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
     rw [mulOnDials_ofValue]; exact QuadraticPair.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/

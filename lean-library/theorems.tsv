@@ -2973,7 +2973,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_fold_eq_aggregate
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_fold_eq_aggregate_of_any_operation	
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_product_eq_prodL	
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.list_sum_eq_aggregate	propext
-FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.map_aggregate	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.map_aggregate_of_any_operation	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.map_append_map_perm_pairs	
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.map_pow	propext, Quot.sound
