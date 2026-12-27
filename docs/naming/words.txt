@@ -224,6 +224,7 @@ compounding
 concurrent
 condensation
 condition
+conditions
 cone
 conformal
 congruence
@@ -661,6 +662,7 @@ lean
 least
 leave
 leaves
+leaving
 left
 leftover
 legal

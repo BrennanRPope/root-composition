@@ -157,7 +157,7 @@ The setting is a cell whose clock is made of strands: how the clock moves goes b
 - Counts are whole and clocks show values that can be counted in whole steps (dial 0, or any dial through its own steps). For a page with a sharp count, a hand has no direction (3.3.3.4.30), so for quantum strands this is a statement about averages, and it holds nearly.
 - "The pulls cancel" is proved for a ring of three.
 - By hand and not in Lean: that no other rule for the rate mends section 4, the comparison with relativity, and what axiom 3c says about the turn.
-- Checked and not proved: M2, M4 and M5. M1 goes through every rule of a small kind.
+- Checked and not proved: M4, M5, and the 60 ticks of M2 on a ring of six (that such a clock meets every condition is in Lean). M1 goes through every rule of a small kind.
 - The sentence that each strand adds the same bit of motion isn't adopted, and AXIOMS.md is not changed.
 
 ## Files
