@@ -49,9 +49,10 @@ private def areasClosingOnSix : OutwardAreas Fraction where
 #guard [0, 1, 2, 3, 4, 5].map areasClosingOnSix.cutLo = [-3, 2, -2, 4, 3, -1]
 -- The upper end and what is missing: 5 + 4, 7 + 1, 4 + 4, 8 + 0, 6 + 1 and 3 + 4.
 #guard [0, 1, 2, 3, 4, 5].map areasClosingOnSix.cutHi = [9, 8, 8, 8, 7, 7]
--- The best so far. Step 12 of the walk reaches area 2 at step 2, which is 6 with nothing missing.
-#guard [0, 1, 2, 3, 4, 5, 12].map areasClosingOnSix.toInfinity.lo = [-3, 2, 2, 4, 4, 4, 6]
-#guard [0, 1, 2, 3, 4, 5, 12].map areasClosingOnSix.toInfinity.hi = [9, 8, 8, 8, 7, 7, 6]
+-- The best so far. Step 6 reads area 3 at step 0, up to 8 + 0, which doesn't undo 7. Step 12 of
+-- the walk reaches area 2 at step 2, which is 6 with nothing missing.
+#guard [0, 1, 2, 3, 4, 5, 6, 12].map areasClosingOnSix.toInfinity.lo = [-3, 2, 2, 4, 4, 4, 4, 6]
+#guard [0, 1, 2, 3, 4, 5, 6, 12].map areasClosingOnSix.toInfinity.hi = [9, 8, 8, 8, 7, 7, 7, 6]
 
 /-! ## e^(−t) -/
 
