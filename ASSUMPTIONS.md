@@ -213,7 +213,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor` | 4 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf` | 9 | 3 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber` | 20 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber` | 22 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle` | 42 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi` | 20 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosineFalls` | 5 | 0 |
@@ -236,7 +236,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm` | 28 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity` | 12 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic` | 12 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber` | 11 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp` | 6 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber` | 12 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog` | 33 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber` | 86 | 5 |
@@ -258,7 +259,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate` | 24 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber` | 14 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_49__SwapRisingFalling` | 25 | 2 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct` | 29 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct` | 30 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError` | 60 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail` | 5 | 0 |
@@ -318,6 +319,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk` | 6 | 6 |
 | `FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs` | 8 | 0 |
 | `FusedAlgebra.Topics.Lean_0_2_3__RungShape` | 18 | 3 |
+| `FusedAlgebra.Topics.Lean_0_2_6__ConstantForceCurves` | 41 | 5 |
 | `FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths` | 31 | 16 |
 | `FusedAlgebra.Topics.Lean_0_3_1__E` | 58 | 3 |
 | `FusedAlgebra.Topics.Lean_0_3_2__Pi` | 35 | 4 |
