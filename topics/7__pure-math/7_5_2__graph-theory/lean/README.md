@@ -9,4 +9,4 @@ the landscape law F_{Q−2,1−Q}), `LogicSets.hamacher_line`, parallel_lift, q_
 q_zero_cusp, potts_is_amh (θ = 1 − Q), perfect_bond_absorbs, colouring_bond, colouring_wall_absorbs,
 `InfoFused.gini_simpson` (series bonds fail together), series_odds, wheatstone, diamond_poly, golden_fixed, golden_slope, diamondQ_one,
 ising_fixed, three_state_fixed, strong_entry, strong_count, p3_strong_p3, c4_strong_c4, c5_strong_p2,
-`SolitonsRungs.glue_is_circ` (disjoint unions), join_adds, c4_indep, two_k2_indep, c5_indep. Names with a prefix are facts from other library files.
+`KnotTheory.poly_circ` (disjoint unions), join_adds, c4_indep, two_k2_indep, c5_indep. Names with a prefix are facts from other library files.

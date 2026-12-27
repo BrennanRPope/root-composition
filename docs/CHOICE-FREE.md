@@ -790,7 +790,10 @@ number on this page.
   (`fold_eq`, `logistic_fold`, `logistic_iter_fold`) and the two new-force ratios `vector_over_tensor` and
   `every_rung_four_thirds` assume a field of characteristic zero, as their pages' sections and the original
   statements over the reals already did. In characteristic 2 these identities hold only by a case split on whether
-  2 = 0, which needs excluded middle; no use of them is in characteristic 2.
+  2 = 0, which needs excluded middle; no use of them is in characteristic 2. (Dec 27, 2026: the three facts on the
+  logistic fold now cover every field again, characteristic 2 included. They ask only that `2 = 0` can be decided,
+  `[Decidable ((2 : K) = 0)]`, as it can in every field with decidable equality and, with excluded middle, in any field;
+  where 2 = 0 both sides are 0.)
 - **Whole numbers that wrap round n, and thirty-nine more (153 → 114).** `WholeNumberFacts.FinRing.commRing` gives
   `Fin n` its commutative ring with no step reaching choice: the same adding, multiplying and casts as core's ring,
   with a negative times a number and the cast of a negative integer proved from the ring rules themselves, and powers

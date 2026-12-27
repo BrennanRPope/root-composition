@@ -15,6 +15,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Topics.Lean_1_2_5__GrowthDial
 
 namespace Dynamics
@@ -161,7 +162,7 @@ theorem logistic_T2 (x : R) : 1 - 2 * (4 * x * (1 - x)) = cheb (1 - 2 * x) 2 := 
   show _ = 2 * (1 - 2 * x) * (1 - 2 * x) - 1; constructive_ring
 
 /-- Chebyshev maps commute like powers: T₂ ∘ T₃ = T₃ ∘ T₂ = T₆. -/
-theorem double_and_triple_angle_polynomials_compose_in_either_order (u : R) :
+theorem double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order (u : R) :
     cheb (cheb u 3) 2 = cheb u 6 ∧ cheb (cheb u 2) 3 = cheb u 6 := by
   simp only [cheb]; constructor <;> constructive_ring
 
@@ -175,8 +176,19 @@ variable {K : Type} [Field K]
 /-- The fold X(w) = w·ι(w)/4, ι the circle inverse. -/
 def fold (w : K) : K := w * circInv w / 4
 
-theorem fold_eq [IsCharP K 0] (w : K) (h : 1 + w ≠ 0) : fold w = -(w * w) / (4 * (1 + w)) := by
-  unfold fold circInv; constructive_field
+/-- The fold in one fraction: X(w) = −w²/(4(1 + w)), in every field where it can be decided whether 2 = 0. Where 2 = 0
+    both sides are 0, since the fold divides by 4 and dividing by 0 gives 0. -/
+theorem fold_eq [is_two_zero : Decidable ((2 : K) = 0)] (w : K) (h : 1 + w ≠ 0) :
+    fold w = -(w * w) / (4 * (1 + w)) := by
+  have four : (4 : K) = 2 * 2 := by constructive_ring
+  cases is_two_zero with
+  | isTrue two =>
+    have e : (4 : K) = 0 := by rw [four, two]; constructive_ring
+    unfold fold
+    rw [e, Semiring.zero_mul, Field.div_eq_mul_inv, Field.div_eq_mul_inv, Field.inv_zero, Semiring.mul_zero, Semiring.mul_zero]
+  | isFalse two =>
+    have e : (4 : K) ≠ 0 := four ▸ OrderedFieldFacts.mul_ne_zero two two
+    unfold fold circInv; constructive_arith
 
 /-- Since w ◯ ι(w) = 0, the sum and product of w and its inverse are negatives. -/
 theorem sum_is_neg_product (w : K) (h : 1 + w ≠ 0) : w + circInv w = -(w * circInv w) := by
@@ -196,14 +208,20 @@ theorem fold_inv (w : K) (h : 1 + w ≠ 0) : fold (circInv w) = fold w := by
 theorem msq_inv (w : K) (h : 1 + w ≠ 0) : msq (circInv w) = circInv (msq w) := by
   unfold msq circ circInv; constructive_arith
 
-/-- The logistic map at r = 4 is circle-operation squaring folded: 4X(1 − X) = X(w ◯ w). -/
-theorem logistic_fold [IsCharP K 0] (w : K) (h : 1 + w ≠ 0) : 4 * fold w * (1 - fold w) = fold (msq w) := by
-  have h2 : 1 + msq w ≠ 0 := by
-    rw [msq_lift]; intro e
-    have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; constructive_ring
-    constructive_arith
+/-- The logistic map at r = 4 is circle-operation squaring folded: 4X(1 − X) = X(w ◯ w), in every field where it can be
+    decided whether 2 = 0. Where 2 = 0 both sides are 0. -/
+theorem logistic_fold [is_two_zero : Decidable ((2 : K) = 0)] (w : K) (h : 1 + w ≠ 0) :
+    4 * fold w * (1 - fold w) = fold (msq w) := by
+  have h2 : 1 + msq w ≠ 0 := msq_lift w ▸ OrderedFieldFacts.mul_ne_zero h h
+  have four : (4 : K) = 2 * 2 := by constructive_ring
   rw [fold_eq w h, fold_eq (msq w) h2]
-  unfold msq circ; constructive_field
+  cases is_two_zero with
+  | isTrue two =>
+    have e : (4 : K) = 0 := by rw [four, two]; constructive_ring
+    rw [e, Semiring.zero_mul, Semiring.zero_mul, Semiring.zero_mul, Field.div_eq_mul_inv, Field.inv_zero, Semiring.mul_zero]
+  | isFalse two =>
+    have e : (4 : K) ≠ 0 := four ▸ OrderedFieldFacts.mul_ne_zero two two
+    unfold msq circ at h2 ⊢; constructive_arith
 
 /-- Joukowski in circle-operation terms: z + 1/z = 2 + (w + ι(w)) for z = 1 + w. -/
 theorem joukowski_circ (w : K) (h : 1 + w ≠ 0) :

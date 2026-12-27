@@ -393,6 +393,7 @@ error
 eta
 evaluate
 evaluation
+evaluations
 even
 evenly
 event
@@ -1116,6 +1117,7 @@ settle
 settled
 settles
 seven
+sextuple
 shadow
 shape
 shapes
