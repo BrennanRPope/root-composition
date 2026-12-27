@@ -30,12 +30,12 @@ It is the operation of this repo at work on an error: a + b + k·ab, with the gr
 > (1 + 2R/g)/√N · (1 + g)ᵀ + c · ((1 + g)ᵀ − 1)/g,
 > where c = 2b² + s·u + 2R/N + 4Rb²·u·(1 + g)/g and u = 1/√N + s·T.
 
-This is the line that Lean proves, written out for an even start and a clock with no rounding: Lean counts turns in whole marks, and the line is what its limit comes to as the marks get finer (F3 holds the two against each other). The pictures show the limit taken tick by tick, which is a little smaller. It has two parts:
+This is the line that Lean proves, written out for an even start and a clock with no rounding: Lean counts turns in whole marks, and the line is what its limit comes to as the marks get finer (F3 holds the two against each other). The ring in the first picture is the limit taken tick by tick, which is smaller: about a sixth of the line at the start, and half of it after six ticks. The second picture shows both, and the third uses the line. It has two parts:
 
 - **The start:** about R over the root of N. A crowd's hand is only so sharp, and so is its pace.
 - **The floor:** what the ticks add. With no end of paths it is still there, and it goes down as one over the square of R.
 
-**Both grow by the factor 1 + g at each tick.** So it takes a fast cell for the floor and more than R² paths for the start. And the longer the run, the more of both: to stay under one fixed miss for T ticks, R² has to grow like T·(1 + g)ᵀ and the number of paths like T·(1 + g)³ᵀ (by hand, read off the line). At strength 0.04 each further tick asks for nearly twice the paths. At strength 0.04 after ten ticks:
+**Both grow by the factor 1 + g at each tick.** So it takes a fast cell for the floor and more than R² paths for the start. And the longer the run, the more of both: to stay under one fixed miss for T ticks, R² has to grow like T·(1 + g)ᵀ and the number of paths like T·(1 + g)³ᵀ (by hand, read off the line). At strength 0.04, for the line to stay under it, each further tick asks for about twice the paths: more than twice over the first ten ticks or so, 1.9 times at twenty, and 1.82 times, the cube of 1 + g, in the long run. That is the limit's price and not the crowd's (section 3). At the same strength after ten ticks:
 
 | Paths | R = 0.5 | R = 2 | R = 10 |
 |---|---|---|---|
