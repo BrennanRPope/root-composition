@@ -7,8 +7,10 @@ import CausalComposition.Topics.Lean_3_3_3_4_14__OnlyTheRecordCounts
 
 open EvenHere SquaresHere OnlyTheRecordCounts SmallTables
 
-/-- Paths whose values can stand in two ways, and in three. -/
+/-- A path whose value can stand in two ways. -/
 private abbrev twoWays : World := ⟨Fin 2⟩
+
+/-- A path whose value can stand in three ways. -/
 private abbrev threeWays : World := ⟨Fin 3⟩
 
 #guard (Entries.list : List (twoWays.with threeWays).Ways) = ([(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)] : List (Fin 2 × Fin 3))
@@ -22,11 +24,19 @@ private def besideIdle : List (List Int) :=
 
 /-! ## A log and its record -/
 
-/-- At rest at 1, turned, asked "are you at 0?" with the answer no, and turned again. -/
+/-- One path, at rest at 1. -/
 private def atRest : Log threeWays := .rest 1
+
+/-- Then turned by the setting with rows (1, 2, 2), (2, 1, −2) and (−2, 2, −1). -/
 private def turnedOnce : Log threeWays := .turn atRest threeTurn 9 turn_threeTurn
+
+/-- Is the value at 0? The answer 1 is yes. -/
 private def isZero (x : Fin 3) : Fin 2 := if x = 0 then 1 else 0
+
+/-- Then read, with the answer no. -/
 private def readNo : Log threeWays := .read turnedOnce twoWays isZero 0
+
+/-- Then turned once more, the same way. -/
 private def turnedTwice : Log threeWays := .turn readNo threeTurn 9 turn_threeTurn
 
 /-- The arrows of a record, in order. -/
@@ -35,7 +45,7 @@ private def arrowsOf (log : Log threeWays) : List Int := (List.finRange 3).map l
 -- The middle column of the turn. The answer no leaves out the first arrow, and the answer yes the other two.
 #guard [atRest, turnedOnce, readNo].map arrowsOf = [[0, 1, 0], [2, 1, 2], [0, 1, 2]]
 #guard arrowsOf (.read turnedOnce twoWays isZero 1) = [2, 0, 0]
--- Rows (1, 2, 2), (2, 1, −2) and (−2, 2, −1) against (0, 1, 2): 2 + 4, 1 − 4, 2 − 2.
+-- The three rows against (0, 1, 2): 2 + 4, 1 − 4, 2 − 2.
 #guard arrowsOf turnedTwice = [6, -3, 0]
 -- A reading keeps the scale, and each turn brings its 9.
 #guard [atRest, turnedOnce, readNo, turnedTwice].map Log.scale = [1, 9, 9, 81]
