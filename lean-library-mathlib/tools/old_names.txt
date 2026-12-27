@@ -321,10 +321,7 @@ CircleOp.OsgoodInverse.block_start name
 CircleOp.OsgoodInverse.condensation name+variables
 CircleOp.OsgoodInverse.const_block name
 CircleOp.OsgoodInverse.csum name
-CircleOp.OsgoodInverse.csum_isq name
-CircleOp.OsgoodInverse.csum_le_dsum name
 CircleOp.OsgoodInverse.dsum name
-CircleOp.OsgoodInverse.dsum_le_csum name
 CircleOp.OsgoodInverse.fan_distinct variables
 CircleOp.OsgoodInverse.harm name+variables
 CircleOp.OsgoodInverse.harm_nonneg variables
@@ -1256,7 +1253,6 @@ SimpleLaws.norm_circ_tilted name
 SimpleLaws.norm_complex name
 SimpleLaws.norm_conj name+variables
 SimpleLaws.norm_dual name
-SimpleLaws.norm_mul name
 SimpleLaws.norm_nonneg_turning name+variables
 SimpleLaws.norm_split name
 SimpleLaws.parallel_is_inverted_addition variables
