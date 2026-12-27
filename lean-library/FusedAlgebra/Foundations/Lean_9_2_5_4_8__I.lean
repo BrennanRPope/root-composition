@@ -43,7 +43,7 @@ set_option linter.unusedSectionVars false
     1 + (q + q + q·q) = (1 + q)² ≥ 0 > −1. -/
 theorem no_fraction_halves_the_half_turn (q : α) : q + q + q * q ≠ -2 := by
   intro h
-  have := Moves.Missing.sq_nonneg (1 + q)
+  have := OrderedFieldFacts.mul_self_nonneg (1 + q)
   have := OrderedFieldFacts.zero_lt_one (α := α)
   constructive_linarith
 

@@ -22,7 +22,7 @@
   Klein bottle, and the statements over any ring.
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_4__Monopole
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 
@@ -105,7 +105,7 @@ theorem lone_vortex {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [St
     [DecidableEq K] [DecidableLE K] (A B : K) : 4 * (A ^ 2 * B ^ 2) ≤ (A ^ 2 + B ^ 2) ^ 2 ∧
       (4 * (A ^ 2 * B ^ 2) = (A ^ 2 + B ^ 2) ^ 2 ↔ A ^ 2 = B ^ 2) := by
   have pic : (A ^ 2 + B ^ 2) ^ 2 = 4 * (A ^ 2 * B ^ 2) + (A ^ 2 - B ^ 2) * (A ^ 2 - B ^ 2) := by constructive_ring
-  have sq := Moves.Missing.sq_nonneg (A ^ 2 - B ^ 2)
+  have sq := OrderedFieldFacts.mul_self_nonneg (A ^ 2 - B ^ 2)
   refine ⟨by rw [pic]; constructive_linarith, fun h => ?_, fun h => by rw [h]; constructive_ring⟩
   rw [pic] at h
   have z : (A ^ 2 - B ^ 2) * (A ^ 2 - B ^ 2) = 0 := by

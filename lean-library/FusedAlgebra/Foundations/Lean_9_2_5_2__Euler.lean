@@ -105,7 +105,7 @@ theorem euler_walk (θ t a : α) (n : Nat) (ht : (n : α) * t = θ) (hy : t * t 
     (1 ≤ size2 (climbC t n) ∧ size2 (climbC t n) * (1 - (n : α) * (t * t)) ≤ 1) ∧
     (θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ) := by
   rw [euler_size, slope_of_iterated_affine_map, Semiring.one_mul]
-  exact ⟨euler_stretch_dies (t * t) n (Moves.Missing.sq_nonneg t) hy, euler_turn θ t a n ht ha⟩
+  exact ⟨euler_stretch_dies (t * t) n (OrderedFieldFacts.mul_self_nonneg t) hy, euler_turn θ t a n ht ha⟩
 
 end Walk
 

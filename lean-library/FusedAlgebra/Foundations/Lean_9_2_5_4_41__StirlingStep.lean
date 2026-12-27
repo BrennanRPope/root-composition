@@ -67,7 +67,7 @@ set_option linter.unusedSectionVars false
 
 theorem atTerm_nonneg {z : α} (hz : 0 ≤ z) (k : Nat) : 0 ≤ atTerm z k := by
   unfold atTerm
-  exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))) (odd_inv_le_one k).1
+  exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z))) (odd_inv_le_one k).1
 
 theorem atSum_two (z : α) : atSum z 2 = 2 * z + 2 * z * (z * z) * 3⁻¹ := by
   show 0 + atTerm z 0 + atTerm z 1 = _
@@ -84,7 +84,7 @@ theorem atSum_mono {z : α} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 2
 theorem atTerm_succ_le {z : α} (hz : 0 ≤ z) (k : Nat) :
     atTerm z (k + 1) ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ k := by
   unfold atTerm
-  have hp : 0 ≤ 2 * z * (z * z) ^ (k + 1) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))
+  have hp : 0 ≤ 2 * z * (z * z) ^ (k + 1) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z))
   have hk : (2 * ((k + 1 : Nat) : α) + 1)⁻¹ ≤ 3⁻¹ := by
     have h3 : (3 : α) ≤ 2 * ((k + 1 : Nat) : α) + 1 := by
       have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
@@ -103,7 +103,7 @@ theorem atTerm_succ_le {z : α} (hz : 0 ≤ z) (k : Nat) :
 theorem atSum_le_cap {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
     atSum z m ≤ 2 * z + 2 * z * (z * z) * 3⁻¹ * (1 - z * z)⁻¹ := by
   have hw : 0 ≤ (1 - z * z)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr (by constructive_linarith))
-  have hc : 0 ≤ 2 * z * (z * z) * 3⁻¹ := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg z)) (by constructive_linarith)
+  have hc : 0 ≤ 2 * z * (z * z) * 3⁻¹ := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg z)) (by constructive_linarith)
   cases m with
   | zero => show (0 : α) ≤ _; exact OrderedFieldFacts.add_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_nonneg hc hw)
   | succ m =>
@@ -126,7 +126,7 @@ theorem atSum_le_cap {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
         constructive_ring
       constructive_linarith
     have hrest : 0 ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ m * (1 - z * z)⁻¹ :=
-      OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))) hw
+      OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z))) hw
     have shift : ∀ m, atSum z (m + 1) = atTerm z 0 + rsum (fun k => atTerm z (k + 1)) m := fun m => by
       rw [atSum_eq_rsum, rsum_shift]
     have h0 : atTerm z 0 = 2 * z := by
@@ -141,11 +141,11 @@ theorem tail_ge_two_terms {z : α} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
   unfold tail
   have hs : size z = z := by unfold size; split <;> constructive_linarith
   rw [hs]
-  have hp : 0 ≤ 2 * z * (z * z) ^ m := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg z))
+  have hp : 0 ≤ 2 * z * (z * z) ^ m := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg z))
   have hw : (1 - z * z) * (1 - z * z)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   have hle : 1 + z * z ≤ (1 - z * z)⁻¹ := by
     have hpos : 0 < (1 - z * z)⁻¹ := OrderedFieldFacts.inv_pos.mpr (by constructive_linarith)
-    have h4 : 0 ≤ (z * z) * (z * z) := Moves.Missing.sq_nonneg _
+    have h4 : 0 ≤ (z * z) * (z * z) := OrderedFieldFacts.mul_self_nonneg _
     have : (1 + z * z) * (1 - z * z) ≤ 1 := by constructive_linarith
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right this (OrderedFieldFacts.le_of_lt hpos)
     have e : (1 + z * z) * (1 - z * z) * (1 - z * z)⁻¹ = 1 + z * z :=
@@ -171,12 +171,12 @@ theorem log_between_two_terms_and_geometric_cap (y : α) (hy : 1 ≤ y) :
     have step : atSum (zOf y) (m + 2) = atSum (zOf y) m + atTerm (zOf y) m + atTerm (zOf y) (m + 1) := rfl
     have t1 : atTerm (zOf y) m ≤ 2 * zOf y * (zOf y * zOf y) ^ m := by
       unfold atTerm
-      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ m := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg _))
+      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ m := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg _))
       have := OrderedFieldFacts.mul_le_mul_of_nonneg_left (odd_inv_le_one m).2 hp
       constructive_linarith
     have t2 : atTerm (zOf y) (m + 1) ≤ 2 * zOf y * (zOf y * zOf y) ^ m * (zOf y * zOf y) := by
       unfold atTerm
-      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ (m + 1) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg _))
+      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ (m + 1) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg _))
       have := OrderedFieldFacts.mul_le_mul_of_nonneg_left (odd_inv_le_one (m + 1)).2 hp
       rw [OrderedFieldFacts.pow_succ] at this ⊢; constructive_linarith
     constructive_linarith

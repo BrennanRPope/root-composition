@@ -1,5 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
@@ -128,7 +128,7 @@ theorem complex_dual_reading (c : α × α × α × α) :
   constructor
   · intro h
     rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-    · have := Moves.Missing.sq_nonneg c2; exfalso; constructive_linarith
+    · have := OrderedFieldFacts.mul_self_nonneg c2; exfalso; constructive_linarith
     · have : c4 * c4 = 0 := by constructive_linarith
       exact ⟨h1, h2, h3, sqz this⟩
   · intro ⟨h1, h2, h3, h4⟩; right; subst h1; subst h2; subst h3; subst h4
@@ -173,15 +173,15 @@ theorem transport_mul (p q p' q' : α) (r : α × α) (h : umul p' q' r r = (q +
 theorem no_complex_to_dual : ¬ ∃ r : α × α, umul 0 0 r r = (-1, 0) := by
   intro ⟨⟨r1, r2⟩, h⟩
   simp only [umul, Prod.mk.injEq] at h
-  have := Moves.Missing.sq_nonneg r1; constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg r1; constructive_linarith
 
 /-- Dual to complex: the ghost must go to a value of the complex grain squaring to 0, and only 0 does. -/
 theorem dual_to_complex_drops (r : α × α) (h : umul 0 (-1) r r = (0, 0)) : r = (0, 0) := by
   obtain ⟨r1, r2⟩ := r
   simp only [umul, Prod.mk.injEq] at h ⊢
   obtain ⟨h1, h2⟩ := h
-  have e1 := Moves.Missing.sq_nonneg r1
-  have e2 := Moves.Missing.sq_nonneg r2
+  have e1 := OrderedFieldFacts.mul_self_nonneg r1
+  have e2 := OrderedFieldFacts.mul_self_nonneg r2
   have hab : r1 * r2 = 0 := by constructive_linarith
   rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hab with h | h
   · subst h; exact ⟨rfl, sqz (by constructive_linarith)⟩
@@ -198,7 +198,7 @@ theorem transport_pulls (w w' : α) (hw : 0 < w) :
     have hxy : x * y = 0 := by constructive_linarith
     rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hxy with hx | hy
     · subst hx; exact ⟨y, by constructive_linarith⟩
-    · subst hy; have := Moves.Missing.sq_nonneg x; exfalso; constructive_linarith
+    · subst hy; have := OrderedFieldFacts.mul_self_nonneg x; exfalso; constructive_linarith
   · intro ⟨y, hy⟩
     refine ⟨(0, y), ?_⟩
     simp only [umul, Prod.mk.injEq]
@@ -252,10 +252,10 @@ theorem connected_only_common (n x : α × α × α × α)
     calc _ = -(x0 * (n0 * (x1 - x0) + n3 * (x3 - x0)) + x1 * (n1 * (x2 - x1) + n0 * (x0 - x1))
           + x2 * (n2 * (x3 - x2) + n1 * (x1 - x2)) + x3 * (n3 * (x0 - x3) + n2 * (x2 - x3))) := by constructive_ring
       _ = 0 := by rw [e0, e1, e2, e3]; constructive_ring
-  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
-  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
-  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
-  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
+  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg _)
+  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg _)
+  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg _)
+  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg _)
   have z0 : n0 * ((x1 - x0) * (x1 - x0)) = 0 := by constructive_linarith
   have z1 : n1 * ((x2 - x1) * (x2 - x1)) = 0 := by constructive_linarith
   have z2 : n2 * ((x3 - x2) * (x3 - x2)) = 0 := by constructive_linarith

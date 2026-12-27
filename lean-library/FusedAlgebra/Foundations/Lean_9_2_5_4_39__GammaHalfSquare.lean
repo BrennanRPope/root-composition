@@ -202,7 +202,7 @@ theorem pi_le_four : (pi (α := α)) ≤ ofRat (4 : α) := le_trans (pi_four_pla
 /-- π/4 · e^(−R²) ≤ 2/(1 + R²). -/
 theorem quarter_exp_pi_le (R : α) :
     scale (1 / 4) (mul (exp (-(R * R))) (pi (α := α))) ≤ ofRat (1 / 4 * (2 * (1 + R * R)⁻¹ * 4)) := by
-  have e := exp_neg_between_zero_and_two_over (R * R) (Moves.Missing.sq_nonneg R)
+  have e := exp_neg_between_zero_and_two_over (R * R) (OrderedFieldFacts.mul_self_nonneg R)
   refine scale_le_ofRat (by (first | decide +kernel | constructive_ring | constructive_linarith)) (le_trans (bracket_mul_le_mul_of_nonneg e.1 pi_nonneg e.2 pi_le_four) ?_)
   exact (mul_ofRat _ _).1
 
