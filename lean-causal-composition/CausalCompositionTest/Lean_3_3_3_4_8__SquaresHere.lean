@@ -57,12 +57,12 @@ example (one other : Place arrows) : recut 1 (one, other) = (one, (1, other)) :=
 
 -- The still tie holds zeros off the diagonal. Two answers that agree in every run stay on it, and run 1 leaves it when one answer
 -- reads the parity and the other the parity of the half.
-example : NoZeroHappens (alone still rest rest parity parity) [0, 1, 2, 5] := fun _ _ a b here far => by
+example : NoZeroHappens (runOnlyLog still rest rest parity parity) [0, 1, 2, 5] := fun _ _ a b here far => by
   rw [here, far]; revert a b; decide
-example : ¬ NoZeroHappens (alone still rest rest parity halfParity) [0, 1, 3] := fun never =>
+example : ¬ NoZeroHappens (runOnlyLog still rest rest parity halfParity) [0, 1, 3] := fun never =>
   absurd (never rest rest 1 0 rfl rfl (by decide)) (by decide)
 -- Without that run both answers agree again, and a pair that isn't zero may or may not happen.
-example : NoZeroHappens (alone still rest rest parity halfParity) [0, 3, 4] := fun _ _ a b here far => by
+example : NoZeroHappens (runOnlyLog still rest rest parity halfParity) [0, 3, 4] := fun _ _ a b here far => by
   rw [here, far]; revert a b; decide
 
 /-! ## Menus that hold enough -/
