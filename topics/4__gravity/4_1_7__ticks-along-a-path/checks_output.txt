@@ -1,0 +1,5 @@
+PASS  T1 every run of whole ticks is a wait, seen by someone else: 308 straight runs that take up to 100 units of time, each told to 35 observers
+PASS  T2 a clock that moved counts less: in all 208 runs that move; the first is 3 ticks in 5 units of time
+PASS  T3 each assumption is needed: an observer's own time adds, and one tick of mine takes 5/4 for someone at three fifths of light speed; the square of the ticks looks the same to all, and two ticks give 4; for turns, a quarter turn left or right for half a tick agree on every whole tick
+PASS  T4 only the difference in ticks shows: one tick turns the arrow by (4 + 3i)/5; for differences 0 to 5 the square of the sum is 4.00, 3.60, 2.56, 1.30, 0.31, 0.01, whatever they share up to 29 ticks
+4 of 4 pass
