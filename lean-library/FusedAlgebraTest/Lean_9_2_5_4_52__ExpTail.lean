@@ -20,6 +20,9 @@ private def fromHalf (j : Nat) : Bracket Fraction := tailArea (1 / 2) (by decide
 #guard ((fromHalf 1).lo 0, (fromHalf 1).hi 0) = (233 / 384 - 181 / 80 - 81 / 640, 233 / 384 + 181 / 80 + 81 / 640)
 -- Out to 5/2 it is e^(−1/2) − e^(−5/2), about 0.5244.
 #guard 1 / 4 < (fromHalf 2).lo 7 ∧ (fromHalf 2).hi 7 < 3 / 4
+-- One box of width 2 out to 5/2: seven terms at 1/2, the ceiling at 5/2 for the slope, and twice the next term for the gap.
+#guard ((fromHalf 2).lo 0, (fromHalf 2).hi 0) =
+  (27949 / 23040 - 32933 / 1344 - 15625 / 32256, 27949 / 23040 + 32933 / 1344 + 15625 / 32256)
 
 -- 4 over 1, 2 and 3.
 #guard [0, 1, 2].map (tailOutward (1 / 2 : Fraction) (by decide)).tail = [4, 2, 4 / 3]
