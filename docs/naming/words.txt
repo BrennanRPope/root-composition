@@ -1156,6 +1156,7 @@ slot
 slowest
 small
 smaller
+smallest
 smooth
 soliton
 solve
@@ -1330,6 +1331,7 @@ turn
 turned
 turning
 turns
+twelfth
 twelve
 twice
 twist

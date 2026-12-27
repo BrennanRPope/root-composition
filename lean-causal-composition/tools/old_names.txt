@@ -1560,7 +1560,6 @@ OwnZeroTick.gapRec_flip name+variables
 OwnZeroTick.gapSeq name
 OwnZeroTick.gap_at_least name+variables
 OwnZeroTick.gap_doubles variables
-OwnZeroTick.gear_clicks_differ_by_a_twelfth name
 OwnZeroTick.half_of variables
 OwnZeroTick.halveQuat name
 OwnZeroTick.helix_turn_adds_and_wraps_to_centre name
