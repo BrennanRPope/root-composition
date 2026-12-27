@@ -61,7 +61,7 @@ n = build("index.html", title="Organic chemistry", tile=("12","C","Organic"),
  verdict_h="Lead check: not a lead",
  verdict="The ee law is exact and neat, and it puts selectivity in the two-walls country beside the relativistic velocities, but it follows directly from ee being a tanh and ratios multiplying, which chemists already use. The rings and Hammett parts are textbook. Nothing here predicts something new, so I didn't follow it further.",
  sections=sections, claims=claims, lean_file="chemistry/12-organic/lean/ChemOrganic.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/12-organic/: <code>checks.py</code> (16 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_12__ChemOrganic.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (16 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_12__ChemOrganic.lean</code>, <code>make_page.py</code>.",
  sources='Sources: Hückel (1931); Heilbronner, Tetrahedron Lett. 5, 1923 (1964) for Möbius rings; Hammett, J. Am. Chem. Soc. 59, 96 (1937); Masamune et al. (1985) on double asymmetric induction; Horeau, Tetrahedron 31, 1307 (1975) on duplication.',
  series_nav="Chemistry pass, part 12 of 13: organic. Before: acids and bases. Next: biochemistry, with photosynthesis and nitrogenase.")
 print("page bytes", n)

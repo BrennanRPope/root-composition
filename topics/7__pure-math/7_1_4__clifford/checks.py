@@ -2,7 +2,7 @@
 
 Run: python3 checks.py   (writes checks_output.txt and results.json)
 Exact algebra with sympy; numbers with numpy.  Uses the small Clifford-algebra class from the
-gr-bridges thread (math-theory/gr-bridges/ga.py), which that thread wrote; nothing here repeats
+gr-bridges page (topics/4__gravity/4_2_2__gr-bridges/ga.py); nothing here repeats
 its section S6 (the sandwich law a + b + a k b), which is cited, not re-run.
 
 Notation.  The circle operation a * b = a + b + ab (written ∘₁ on the pages).  Landscape law

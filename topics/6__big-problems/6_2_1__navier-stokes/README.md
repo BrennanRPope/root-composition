@@ -143,7 +143,7 @@ That intuition is right in a precise way: a moving fluid acts as a curved spacet
 
 **Light (Gordon 1923).** Light in a moving dielectric follows straight lines of an effective curved metric built from the refractive index and the medium's velocity. The index plays the role of curvature, and Fermat's least time becomes "follow a geodesic".
 
-**Fizeau's moving water, checked.** Light in still water travels at 224,900,568.6 m/s. In water moving at 7.06 m/s (Fizeau's 1851 speed), relativistic addition gives 224,900,571.7289 m/s. The water drags the light by a fraction 0.43722, which equals Fresnel's 1 − 1/n² for n = 1.333. Computing the same thing as mult-add of (Doppler factor − 1) gives the identical number. Known since Laue (1907); the mult-add form is from this project's notes on physical laws.
+**Fizeau's moving water, checked.** Light in still water travels at 224,900,568.6 m/s. In water moving at 7.06 m/s (Fizeau's 1851 speed), relativistic addition gives 224,900,571.7289 m/s. The water drags the light by a fraction 0.43722, which equals Fresnel's 1 − 1/n² for n = 1.333. Computing the same thing as mult-add of (Doppler factor − 1) gives the identical number. Known since Laue (1907); the mult-add form is from [page 5.5.1, Physical laws](../../5__fields/5_5_1__physical-laws/README.md).
 
 **Sound (Unruh 1981, Visser).** Sound riding on a flowing fluid follows an acoustic metric built from the flow velocity and the sound speed. In a draining, swirling bathtub, the place where inflow beats the sound speed is a horizon at r = A/c, an acoustic black hole. The swirl adds an ergosphere out to r = √(A² + B²)/c, where the spin of the medium alone outruns sound, just like the region around a rotating black hole.
 
@@ -183,7 +183,7 @@ Every known criterion is a statement about the cube's faces or the helix's twist
 
 **What could make it new.** The most promising thread is the dial on the ab corner. Known: Sahoo, Alexakis and Biferale found a sudden flip in the cascade as the dial turns. Not found in my search: what happens to smoothness, not just cascade direction, as the dial moves from 0 (proved smooth) to 1 (full Navier–Stokes). That is a precise question, mult-add shaped, and checkable numerically.
 
-**Files.** The scripts behind every check are in the project folder under math-theory/navier-stokes: exact\_flows.py, quaternion\_corner.py, medium\_checks.py, taylor\_green\_helical.py and homochiral.py.
+**Files.** The scripts behind every check are in this page's folder: exact\_flows.py, quaternion\_corner.py, medium\_checks.py, taylor\_green\_helical.py and homochiral.py.
 
 ## Sources
 

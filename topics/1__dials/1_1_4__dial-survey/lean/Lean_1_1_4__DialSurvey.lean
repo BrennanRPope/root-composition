@@ -3,7 +3,7 @@
   ===================================================================
 
   Part of Fused Hyperoperation Algebra. Companion page and checks:
-  math-theory/dial-survey/ (index.html, checks.py). Core Lean 4.37 only
+  topics/1__dials/1_1_4__dial-survey/ (index.html, checks.py). Core Lean 4.37 only
   (no mathlib), no `sorry`. Imports Base only.
 
   1. The k dial. In units λ times bigger, weight k reads as weight k·λ

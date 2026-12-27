@@ -33,7 +33,7 @@ Colour key in the pictures: **blue = ours / not found in print**, **orange = alr
 
 ## 1. The levers (every result in the repo marked "not found in print", plus two more named by the maintainer)
 
-Grepped Nov 26 across `README.md`, `topics/*/README.md`, the survey drafts and `/mnt/project-files/math-theory`.
+Grepped Nov 26 across `README.md`, `topics/*/README.md`, the survey drafts and the working files.
 
 | # | Lever | Where it's written | Literature check done | Holds up as new? |
 |---|---|---|---|---|

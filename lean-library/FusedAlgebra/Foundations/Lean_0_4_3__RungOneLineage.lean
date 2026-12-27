@@ -28,7 +28,7 @@
   (Mathlib `PreQuasiregular`); for a dial k, a generated semiring with generator
   g(x) = 1 + kx in E. Pap's pseudo-analysis; and, read on the height ruler a = eˢ − 1,
   the log semiring (log-sum-exp, +) whose cold limit is the tropical semiring.
-  Sources and pictures: math-theory/semiring-audit/README.md.
+  Sources and pictures: topics/0__trunk/0_4_3__semiring-audit/README.md.
 -/
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
 import FusedAlgebra.Lean_0_2_1__Rungs

@@ -75,7 +75,7 @@ th{font-weight:600}
 <div class="wrap">
 <h1>Every fused proof is one box, cut different ways</h1>
 <p class="lede">A working geometric proof engine for Fused Hyperoperation Algebra. Lift each number by x ↦ 1+x and every circle-operation expression becomes a box whose pieces are the corners of a cube. Each proof step is one shape move, a real Lean tactic that rewrites with a library lemma, and the kernel checks every step.</p>
-<p class="mute">Status: compiled. <code>FusedPictures.lean</code> builds in core Lean 4.37 against the shared library (1,485 theorems), with no <code>sorry</code>. Eight library theorems are re-proved below by moves alone, and every frame of those films is drawn from a shape the engine read off a live goal while the proof ran. The infoview widget compiles, but it hasn't been tried in an editor yet.</p>
+<p class="mute">Status: compiled. <code>Lean_9_2_1__FusedPictures.lean</code> builds in core Lean 4.37 against the shared library (1,485 theorems), with no <code>sorry</code>. Eight library theorems are re-proved below by moves alone, and every frame of those films is drawn from a shape the engine read off a live goal while the proof ran. The infoview widget compiles, but it hasn't been tried in an editor yet.</p>
 <a class="plate hero" href="figures/hero.svg"><img src="figures/hero.svg" alt="Left: the circle-operation rectangle (1+a)(1+b) with the unit square dashed, pieces a, b and ab. Right: the box (1+a)(1+b)(1+c) pulled apart into its eight pieces."></a>
 </div>
 </header>
@@ -306,14 +306,14 @@ th{font-weight:600}
   let t ← if args.isEmpty then `(Semiring.mul_assoc) else `(Semiring.mul_assoc $args*)
   tryRewrites [← `(tactic| rw [$t:term]), ← `(tactic| rw [← $t:term])]   -- the kernel checks this
   showGoal stx "regroup"                                                 -- reads the goal, logs and draws it</pre>
-<p class="mute">Source: <code>proof-engine/lean/FusedPictures.lean</code>, with <code>Demo.lean</code> (the eight proofs) and <code>Extract.lean</code> (reads every theorem for the gallery). The old design sketch stays as <code>FusedPictures.sketch.lean</code> for history.</p>
+<p class="mute">Source: <code>proof-engine/lean/FusedPictures.lean</code>, with <code>Lean_9_2_1__Demo.lean</code> (the eight proofs) and <code>Lean_9_2_1__Extract.lean</code> (reads every theorem for the gallery). The old design sketch stays as <code>Lean_9_2_1__FusedPictures.sketch.lean</code> for history.</p>
 </div>
 </section>
 
 <section class="band" id="library" style="background:var(--panel)">
 <div class="wrap">
 <h2>The engine sits on the shared library, never inside it</h2>
-<p>The shared library (<code>math-theory/lean-library/</code>) now exists, with one <code>circ</code> and one lift lemma per operation, such as <code>circ_lift : 1 + circ a b = (1 + a) * (1 + b)</code>. The engine imports it and changes nothing in it.</p>
+<p>The shared library (<code>lean-library/</code>) has one <code>circ</code> and one lift lemma per operation, such as <code>circ_lift : 1 + circ a b = (1 + a) * (1 + b)</code>. The engine imports it and changes nothing in it.</p>
 <div class="scroll">
 <table class="stack">
 <thead><tr><th>Layer</th><th>Holds</th><th>Depends on</th></tr></thead>
@@ -367,7 +367,7 @@ th{font-weight:600}
 </tbody>
 </table>
 </div>
-<p style="margin-top:14px">Files are in <code>math-theory/proof-engine/</code>: <code>lean/Lean_9_2_1__FusedPictures.lean</code> (the engine), <code>lean/Lean_9_2_1__Demo.lean</code> (the eight proofs), <code>lean/Lean_9_2_1__Extract.lean</code> (reads every theorem), <code>film.py</code> (draws the films from the trace), <code>shapes.py</code> and <code>figures.py</code> (the hand-drawn plates). To rebuild: <code>bash lean/build.sh</code>, then <code>python3 -I film.py</code>.</p>
+<p style="margin-top:14px">Files are in this page's folder: <code>lean/Lean_9_2_1__FusedPictures.lean</code> (the engine), <code>lean/Lean_9_2_1__Demo.lean</code> (the eight proofs), <code>lean/Lean_9_2_1__Extract.lean</code> (reads every theorem), <code>film.py</code> (draws the films from the trace), <code>shapes.py</code> and <code>figures.py</code> (the hand-drawn plates). To rebuild: <code>bash lean/build.sh</code>, then <code>python3 -I film.py</code>.</p>
 </div>
 </section>
 <div class="stripe"><i></i><i></i><i></i></div>

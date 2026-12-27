@@ -57,7 +57,7 @@ n = build("index.html", title="Rates and Arrhenius", tile=("9","k","Rates"),
  verdict_h="Lead check: not a lead",
  verdict="Second-order kinetics composing by an exact border law is a clean reading I haven't seen stated, but it is the familiar fact that 1/[A] grows linearly, so it predicts nothing new. The osculating curve for order n is a curiosity that describes nothing away from zero conversion. Neither is worth following.",
  sections=sections, claims=claims, lean_file="chemistry/09-rates/lean/ChemRates.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/09-rates/: <code>checks.py</code> (19 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_9__ChemRates.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (19 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_9__ChemRates.lean</code>, <code>make_page.py</code>.",
  sources='Sources: Tsallis, J. Stat. Phys. 52, 479 (1988) and later work on q-exponentials; Arrhenius (1889); standard kinetics texts for integrated rate laws.',
  series_nav="Chemistry pass, part 9 of 13: rates. Before: equilibrium. Next: electrochemistry, with photosynthesis.")
 print("page bytes", n)

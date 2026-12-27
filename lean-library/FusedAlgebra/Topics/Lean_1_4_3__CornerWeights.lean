@@ -8,7 +8,7 @@
       (three-body terms);
     * the dial you evaluate at: a number k (our size weight k^(m−1)) or a 2×2 matrix with
       trace k and determinant d (the Lucas weights U_m(k, d)).
-  Companion: math-theory/corner-weights/README.md, checks.py (54 checks).
+  Companion: topics/1__dials/1_4_3__corner-weights/README.md, checks.py (54 checks).
   Every statement here is also checked by identities_sympy_check.py (16 of 16 hold).
   STATUS: compiled Nov 25, 2026 with core Lean 4.37.0-rc1 (no mathlib, no `sorry`); all 12
   theorems check. In the shared library as FusedAlgebra.Topics.Lean_1_4_3__CornerWeights.

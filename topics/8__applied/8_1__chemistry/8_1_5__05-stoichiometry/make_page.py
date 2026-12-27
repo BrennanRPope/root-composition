@@ -64,7 +64,7 @@ n = build("index.html", title="Stoichiometry and proportions", tile=("5","NH₃"
  verdict_h="Lead check: not a lead",
  verdict="The k = −1 law is exactly right for yields and for heavy-isotope odds, but chemists already work with products of yields and with isotope generating functions, so writing them as the circle operation changes no calculation. Proportions and balancing are counting and linear algebra with no the circle operation in them.",
  sections=sections, claims=claims, lean_file="chemistry/05-stoichiometry/lean/ChemStoichiometry.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/05-stoichiometry/: <code>checks.py</code> (14 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>patterns.json</code>, <code>lean/Lean_8_1_5__ChemStoichiometry.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (14 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>patterns.json</code>, <code>lean/Lean_8_1_5__ChemStoichiometry.lean</code>, <code>make_page.py</code>.",
  sources='Sources: IUPAC representative isotopic abundances; Dalton (1808) on multiple proportions; Velluz, Valls and Mathieu (1967) and Hendrickson (1977) on convergent synthesis; Seefeldt et al. on nitrogenase stoichiometry.',
  series_nav="Chemistry pass, part 5 of 13: stoichiometry. Before: bonding and valence. Next: gas laws.")
 print("page bytes", n)
