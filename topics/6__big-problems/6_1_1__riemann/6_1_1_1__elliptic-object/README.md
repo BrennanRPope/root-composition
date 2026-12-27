@@ -260,7 +260,7 @@ library on Nov 26 as
 - the wording rule (backward heat flow; "rewind" only as a picture);
 - the answer first;
 - quoted numbers match the data;
-- Lean marked uncompiled.
+- the Lean file's status stated.
 
 ## Files
 

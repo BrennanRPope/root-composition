@@ -129,7 +129,7 @@ b = (t(14, 24, "Its trace and norm are (p, d)", "tt")
      + dot(150, 100, 6, "mf") + t(160, 112, "The circle operation's k", "sm mt")
      + dot(250, 150, 5) + t(234, 140, "d > 0 off it", "sm", "end")
      + t(14, 222, "p = tr K,   d = N K,   e² = +1", "sm"))
-add("03", "k as a multivector (your question)", "Clifford", a, "The circle operation", b)
+add("03", "k as a multivector", "Clifford", a, "The circle operation", b)
 
 # ------------------------------------------------------------------ 04 grades / blades
 def cube(cx, cy, s, cls, labels, hl=None):

@@ -251,7 +251,7 @@ The weight comes from the same kind of rule as steps 3 and 4. Writing KdV's rule
 A_{12} = -\frac{P(k_1 - k_2,\ \omega_1 - \omega_2)}{P(k_1 + k_2,\ \omega_1 + \omega_2)}
 ```
 
-which works out to ((k₁ − k₂)/(k₁ + k₂))². This is Hirota's method (1971), so it is known. What makes it worth testing in your framework: a weighted mult-add, a ⊕\_A b = a + b + A·ab placed on the cube's corners, may give one geometric language for whole soliton families, with the equation's own rule P supplying the weights. A first test: write sine-Gordon's or KP's multi-soliton solutions as weighted cubes and see whether the pairwise rule still holds.
+which works out to ((k₁ − k₂)/(k₁ + k₂))². This is Hirota's method (1971), so it is known. What makes it worth testing in this framework: a weighted mult-add, a ⊕\_A b = a + b + A·ab placed on the cube's corners, may give one geometric language for whole soliton families, with the equation's own rule P supplying the weights. A first test: write sine-Gordon's or KP's multi-soliton solutions as weighted cubes and see whether the pairwise rule still holds.
 
 ## 9. What is textbook and what may be fresh
 

@@ -49,7 +49,7 @@ svg text{font-family:Literata,Georgia,serif}
 <div class="band"><div class="wrap">
 <p class="mute">Fused Hyperoperation Algebra · Nov 25, 2026</p>
 <h1>Linear algebra is the circle-operation cube, one dimension up</h1>
-<p class="lede">The determinant of I + A is the circle-operation cube: 1 + (λ₁ ∘₁ λ₂ ∘₁ … ∘₁ λₙ), with the principal minors as its corners, counted 1, 3, 3, 1 in three dimensions. Almost everything here is known mathematics seen through the shift x ↦ 1 + x. The strongest find is that your soliton cube is exactly a determinant det(I + M).</p>
+<p class="lede">The determinant of I + A is the circle-operation cube: 1 + (λ₁ ∘₁ λ₂ ∘₁ … ∘₁ λₙ), with the principal minors as its corners, counted 1, 3, 3, 1 in three dimensions. Almost everything here is known mathematics seen through the shift x ↦ 1 + x. The strongest find is that the soliton cube is exactly a determinant det(I + M).</p>
 <div class="fig hero"><svg id="box" role="img" aria-label="A box stretched from the unit cube split into 1 unit cube, 3 slabs, 3 beams and 1 corner block"></svg></div>
 <p class="mute">The unit cube stretched by 1 + a, 1 + b, 1 + c along three eigen-directions. Its volume det(I + A) is the unit cube, 3 slabs (the trace), 3 beams (the 2×2 minors) and 1 corner block (the determinant).</p>
 <nav class="scroll" aria-label="Sections"><a href="#cube">Determinant</a><a href="#dial">One formula</a><a href="#vectors">Vectors and maps</a><a href="#matrices">Matrices</a><a href="#rotations">Rotations</a><a href="#coupling">Coupling</a><a href="#tensors">Tensors</a><a href="#solitons">Solitons</a><a href="#turn">Turning the dial</a><a href="#matdial">Matrix dial</a><a href="#ledger">What's known</a><a href="#lean">Lean</a></nav>
@@ -72,8 +72,8 @@ svg text{font-family:Literata,Georgia,serif}
 <h2>One formula covers the whole dial <span class="tag r">reframing</span></h2>
 <p>Write D_k(A) = e₁ + k·e₂ + k²·e₃, so that det(I + kA) = 1 + k·D_k(A). Then for every weight k:</p>
 <div class="eq">D_k(A ∘ₖ B) = D_k(A) ∘ₖ D_k(B)</div>
-<p>At k = 0 this says the trace is additive. At k = 1 it says det(I + A) is multiplicative. They are one law at two settings of your dial, and Lean proves it for 2×2 matrices over any ring and 3×3 over any field.</p>
-<p>Your linearizer L(x) = log(1 + x) carries one end to the other: log det(I + A) = tr log(I + A), and det(e^Y) = e^(tr Y).</p>
+<p>At k = 0 this says the trace is additive. At k = 1 it says det(I + A) is multiplicative. They are one law at two settings of the dial, and Lean proves it for 2×2 matrices over any ring and 3×3 over any field.</p>
+<p>The linearizer L(x) = log(1 + x) carries one end to the other: log det(I + A) = tr log(I + A), and det(e^Y) = e^(tr Y).</p>
 </div>
 <div><p class="mute">The content is textbook (Jacobi's formula, log-det). Writing trace and determinant as two dial settings of a single homomorphism is the reframing.</p></div>
 </div></section>
@@ -119,21 +119,21 @@ svg text{font-family:Literata,Georgia,serif}
 
 <section class="band" id="tensors"><div class="wrap">
 <h2>Tensor and exterior powers on the dial <span class="tag s">known</span></h2>
-<p>The cube's corners are the exterior powers: det(I + A) = Σ tr Λʲ(A), the trace of A acting on the whole exterior algebra. The symmetric powers give the inverse of the mirror image, Σ tr Sʲ(A) = 1 / det(I − A). Put both on your dial as det(I + kA)^(1/k):</p>
+<p>The cube's corners are the exterior powers: det(I + A) = Σ tr Λʲ(A), the trace of A acting on the whole exterior algebra. The symmetric powers give the inverse of the mirror image, Σ tr Sʲ(A) = 1 / det(I − A). Put both on the dial as det(I + kA)^(1/k):</p>
 <div class="dial">
 <div class="hot"><b>k = 1</b>det(I + A): exterior powers, fermions, volume</div>
 <div><b>k = 0</b>e^(tr A): the classical limit, plain addition</div>
 <div><b>k = −1</b>1 / det(I − A): symmetric powers, bosons</div>
 <div><b>k = −2</b>det(I − 2A)^(−½): the real Gaussian integral</div>
 </div>
-<p>This is Vere-Jones's α-permanent family (1988) with α = −k: the determinant and the permanent are two settings of one dial. Each eigenvalue contributes (1 + kλ)^(1/k), which is the Tsallis q-exponential with Tsallis index q_T = 1 − k, the same link the thermodynamics page found. The k = −2 setting matching your parity rung is a pattern I noticed, not an established connection.</p>
+<p>This is Vere-Jones's α-permanent family (1988) with α = −k: the determinant and the permanent are two settings of one dial. Each eigenvalue contributes (1 + kλ)^(1/k), which is the Tsallis q-exponential with Tsallis index q_T = 1 − k, the same link the thermodynamics page found. The k = −2 setting matching the parity rung is a pattern I noticed, not an established connection.</p>
 </div></section>
 
 <section class="band" id="solitons"><div class="wrap grid">
 <div class="fig"><svg id="sol" role="img" aria-label="Three KdV solitons at three times, computed from det(I + M)"></svg></div>
 <div>
 <h2>Lead: the soliton cube is a determinant <span class="tag l">lead</span></h2>
-<p class="lead">Hirota's three-soliton τ, your circle-operation cube with dial k, is det(I + M) for the Cauchy-type matrix Mᵢⱼ = 2√(kᵢkⱼ)/(kᵢ + kⱼ)·e^((ηᵢ+ηⱼ)/2).</p>
+<p class="lead">Hirota's three-soliton τ, the circle-operation cube with dial k, is det(I + M) for the Cauchy-type matrix Mᵢⱼ = 2√(kᵢkⱼ)/(kᵢ + kⱼ)·e^((ηᵢ+ηⱼ)/2).</p>
 <p>Each principal minor of a Cauchy matrix factors into pair weights ((kᵢ − kⱼ)/(kᵢ + kⱼ))², so the corner expansion of the determinant is the pairwise weighted cube. A generic matrix does not factor that way: its triple corner is not the product of its pair weights. So the Cauchy matrix is what makes the soliton cube pairwise.</p>
 <p>Known since the 1980s (Sato's τ functions; Pöppe 1984). What it gives you is the reason the cube appears. A next step would be to test whether other equations with determinant τ functions (KP, sine-Gordon, Toda) have their weights on one k-dial.</p>
 </div>
@@ -142,7 +142,7 @@ svg text{font-family:Literata,Georgia,serif}
 
 <section class="band" id="turn"><div class="wrap">
 <h2>Turning the dial</h2>
-<p class="lede">Every nonzero real k is the same law in other units, so the real dial has only three different places: 0 (trace), anywhere else (det(I + A), rescaled), and ∞ (the bare determinant). The new ground opens when the dial weight stops being a real number. Put a 2×2 matrix on the dial and your whole landscape plane appears, with its parabola, its walls and its three countries.</p>
+<p class="lede">Every nonzero real k is the same law in other units, so the real dial has only three different places: 0 (trace), anywhere else (det(I + A), rescaled), and ∞ (the bare determinant). The new ground opens when the dial weight stops being a real number. Put a 2×2 matrix on the dial and the whole landscape plane appears, with its parabola, its walls and its three countries.</p>
 <table class="stack"><thead><tr><th>Dial</th><th>Matrix law</th><th>Wall</th><th>Rotations</th><th>Known as</th></tr></thead><tbody>
 <tr><td>k = 0</td><td>trace, additive</td><td>at infinity</td><td>skew matrices</td><td>Lie algebra</td></tr>
 <tr><td>k = 1</td><td>det(I + A)</td><td>eigenvalue −1</td><td>circle on the wall −1</td><td>Fredholm determinant</td></tr>
@@ -186,8 +186,8 @@ svg text{font-family:Literata,Georgia,serif}
 <section class="band" id="matdial"><div class="wrap grid">
 <div class="fig"><svg id="plane" role="img" aria-label="The landscape plane with the parabola k squared equals 4d and the or line"></svg></div>
 <div>
-<h2>A matrix on the dial draws your landscape <span class="tag l">biggest find</span></h2>
-<p class="lead">Put the 2×2 matrix U = [[0, −d], [1, k]] on the dial. Then (I + aU)(I + bU) = (1 − d·ab)I + (a + b + k·ab)U, and the ratio of the two parts is your landscape lens law (a + b + k·ab)/(1 − d·ab).</p>
+<h2>A matrix on the dial draws the landscape <span class="tag l">biggest find</span></h2>
+<p class="lead">Put the 2×2 matrix U = [[0, −d], [1, k]] on the dial. Then (I + aU)(I + bU) = (1 − d·ab)I + (a + b + k·ab)U, and the ratio of the two parts is the landscape's lens law (a + b + k·ab)/(1 − d·ab).</p>
 <p>Everything on the landscape page reads off U. Its wall polynomial 1 + k·a + d·a² is det(I + aU). The walls sit at −1/eigenvalue, just as the plain dial's wall sits at −1/k. The three countries are the three kinds of 2×2 matrix: two real eigenvalues, one repeated, or a complex pair. The parabola k² = 4d is where the eigenvalues meet, since k² − 4d = (λ₁ − λ₂)². The "or" line k + d = −1 is where U has eigenvalue −1, one direction sitting exactly on the circle operation's wall.</p>
 </div>
 </div></section>

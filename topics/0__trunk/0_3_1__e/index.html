@@ -72,7 +72,7 @@ footer{border-top:1px solid var(--rule)}
 <h2>The build: one unit, in n slices, combined by the circle operation</h2>
 <p>The circle operation is <span class="b">a ∘₁ b = a + b + ab = (1 + a)(1 + b) − 1</span>. Combining x with itself n times by the circle operation gives</p>
 <div class="eq">x ∘₁ x ∘₁ … ∘₁ x  (n times)  =  (1 + x)ⁿ − 1</div>
-<p>Geometrically that's a box of side 1 + x in n dimensions, cut at 1 on every axis. It falls into the 2ⁿ corner pieces of the n-cube. A corner with k switches on is a block of size xᵏ, and there are C(n,k) of them. Those layers are your Pascal rows 1, 3, 3, 1 and so on.</p>
+<p>Geometrically that's a box of side 1 + x in n dimensions, cut at 1 on every axis. It falls into the 2ⁿ corner pieces of the n-cube. A corner with k switches on is a block of size xᵏ, and there are C(n,k) of them. Those layers are the Pascal rows 1, 3, 3, 1 and so on.</p>
 <p>Now spend exactly one whole unit, cut into n equal slices: <span class="b">x = 1/n</span>. Put the unit corner back and you get the staircase</p>
 <div class="eq">1 + (1/n ∘₁ 1/n ∘₁ … ∘₁ 1/n)  =  (1 + 1/n)ⁿ  =  Σₖ C(n,k) / nᵏ</div>
 <p>So layer k of the n-cube carries total weight <span class="b">C(n,k)/nᵏ</span>. The whole question of e is what each layer does as n grows.</p>
@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--rule)}
 <div class="plate"><img src="figures/e3_collisions.png" alt="Grids of n by n ordered pairs with the diagonal in red, for n = 4, 8, 16, and a 6 by 6 by 6 cube of ordered triples with collisions in red."><p class="cap">k = 2: the red diagonal is the collisions, a share of 1/n. k = 3: the collisions are the three diagonal planes, a share at most C(3,2)/n.</p></div>
 <p>Every collision has a pair of picks that agree, and there are only C(k,2) pairs to check, each agreeing with chance 1/n. So at most C(k,2)/n of the ordered picks collide, and</p>
 <div class="eq">1/k! − C(k,2)/(n·k!)  ≤  C(n,k)/nᵏ  ≤  1/k!</div>
-<p>Both sides are proved in Lean (<code>wt_ge</code>, <code>wt_le</code>). This is the geometric underpinning you asked for: e is the cube's corner count once the collisions, a thin diagonal set, have shrunk to nothing.</p>
+<p>Both sides are proved in Lean (<code>wt_ge</code>, <code>wt_le</code>). This is the geometric underpinning: e is the cube's corner count once the collisions, a thin diagonal set, have shrunk to nothing.</p>
 </div></section>
 
 <section class="band" id="climb"><div class="wrap">
@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--rule)}
 <h2>Known vs new</h2>
 <div class="box">
 <p><strong>Known:</strong> all of the mathematics. (1 + 1/n)ⁿ → e is Jacob Bernoulli's compound interest (1683); e = Σ 1/k! is Euler (1748); the layer-by-layer limit is the standard textbook proof (Tannery's theorem); the collision count is the usual birthday-problem bound.</p>
-<p><strong>New here:</strong> the reading on your circle-operation cube, where e is the corner count of the infinitely sliced unit cube and its gap at finite n is exactly the diagonal collision set, plus a complete check in core Lean with no library. No new theorem.</p>
+<p><strong>New here:</strong> the reading on the circle-operation cube, where e is the corner count of the infinitely sliced unit cube and its gap at finite n is exactly the diagonal collision set, plus a complete check in core Lean with no library. No new theorem.</p>
 </div>
 <p class="mute">Files: Lean_0_3_1__EFromMultAdd.lean, figures.py and figures/ in math-theory/e.</p>
 </div></section>

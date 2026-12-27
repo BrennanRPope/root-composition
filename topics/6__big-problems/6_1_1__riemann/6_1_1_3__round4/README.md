@@ -15,7 +15,7 @@
 - **The rate needs the next rung.** It depends on Ξ″, so keeping D positive along the rewind needs the next rung of the Laguerre ladder, which needs the one after it. The ladder never closes, and that is the positivity we are missing.
 - **Polymath's quantity doesn't survive the rewind.** Polymath 15's positive quantity is a dominance margin that the forward flow builds. In our toy it falls from positive at t = 0.2 to −212 at t = 0, so the rewind takes it away.
 
-**The barrier chain (your questions).**
+**The barrier chain.**
 
 - **Composed functions?** Yes. Its letters z ↦ p^(−s)·z + c are composed maps.
 - **Shift dial c.** At c = 0 all the maps share one centre and commute. That case is the Euler product, and it is why order drops out. At c = 1 each centre is that prime's Euler factor, and order counts by a wedge.

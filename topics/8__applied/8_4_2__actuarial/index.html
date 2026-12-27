@@ -59,8 +59,8 @@ footer{border-top:1px solid var(--rule)}
 <div class="wrap two">
 <div>
 <h1>The circle operation as an actuary's toolkit, and infinities that measure dimension</h1>
-<p class="lede">How I read your idea: in a risk model, find the place where something goes infinite (a moment, a generating function, a force of mortality), and read the <b>order</b> of that infinity as a dimension. That is a real principle in mathematics, and actuarial models obey it.</p>
-<p>The cleanest result: every standard claim-count model is one circle power, <span class="b">P(z) = (1 + c(z − 1))ⁿ</span>. Its dimension n can be any negative number, but above 1 only whole numbers exist. Between them the model would need negative probabilities. Like your 1, 3, 7 spheres, only certain dimensions survive.</p>
+<p class="lede">The idea: in a risk model, find the place where something goes infinite (a moment, a generating function, a force of mortality), and read the <b>order</b> of that infinity as a dimension. That is a real principle in mathematics, and actuarial models obey it.</p>
+<p>The cleanest result: every standard claim-count model is one circle power, <span class="b">P(z) = (1 + c(z − 1))ⁿ</span>. Its dimension n can be any negative number, but above 1 only whole numbers exist. Between them the model would need negative probabilities. Like the 1, 3, 7 spheres, only certain dimensions survive.</p>
 <p class="mute">Every number below was checked in Python on real data: 2,167 Danish fire insurance losses (1980 to 1990), the US Social Security life table for 2007, and the Society of Actuaries' illustrative life table.</p>
 </div>
 <figure style="margin:0">
@@ -99,10 +99,10 @@ footer{border-top:1px solid var(--rule)}
 <div class="wrap two">
 <div>
 <h2>The infinity test: the order of a blow-up is a dimension</h2>
-<p>Mathematics already has three versions of your idea, and each one shows up in insurance.</p>
+<p>Mathematics already has three versions of this idea, and each one shows up in insurance.</p>
 <ul>
 <li><b>Integrals near a point.</b> The integral of 1/rᵏ around a point in d-dimensional space is finite only when k is less than d. So the power where it first blows up tells you the dimension.</li>
-<li><b>Generating functions.</b> The function that counts lattice points layer by layer in a d-dimensional corner has a pole of order d. In algebra this is the Hilbert–Serre theorem: dimension = order of the pole. Your cube has no pole (it ends); an orthant does (it doesn't).</li>
+<li><b>Generating functions.</b> The function that counts lattice points layer by layer in a d-dimensional corner has a pole of order d. In algebra this is the Hilbert–Serre theorem: dimension = order of the pole. The cube has no pole (it ends); an orthant does (it doesn't).</li>
 <li><b>Moments.</b> A loss X has finite moments E[Xᵏ] only up to a cutoff. That cutoff behaves like a dimension.</li>
 </ul>
 <p>The right plate makes the third one literal. Drop a point at random in a d-dimensional ball and take X = 1 / (distance to the centre). Its tail index, measured from 300,000 samples with the standard Hill estimator, comes out as d: 1.01, 2.05, 3.02, 3.96, 4.94. A loss with tail index α behaves like one over a distance in α dimensions, and fractional α is a fractional dimension.</p>
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--rule)}
 <p>An insurer models the number of claims N with a probability generating function P(z) = Σ P(N = k) zᵏ. The three standard models are all one circle power:</p>
 <div class="eq">P(z) − 1 = n-th circle power of c(z − 1)</div>
 <ul>
-<li><b>Binomial</b> (m policies, each claims at most once with chance q): n = m, c = q. This is your cube: each corner is a set of policies that claim, and layer k is P(N = k).</li>
+<li><b>Binomial</b> (m policies, each claims at most once with chance q): n = m, c = q. This is the cube: each corner is a set of policies that claim, and layer k is P(N = k).</li>
 <li><b>Negative binomial</b>: n = −r, c = −β. Integer r counts lattice points in an r-dimensional orthant, where each source can claim any number of times. The orthant never ends, so P(z) has a pole at z = 1 + 1/β of order r: the infinity measures the dimension.</li>
 <li><b>Poisson</b>: the limit n → ±∞. It sits at infinity on both ends, so the line closes into a circle.</li>
 </ul>
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--rule)}
 </div>
 <div>
 <p>Checked with three different risks (an exponential, a gamma and a compound Poisson) at s = 0.3: the product gives 1.0902179827, the circle operation gives 1.0902179827, and the sum over cube corners gives 1.0902179827. Two million simulated portfolios give 1.0893.</p>
-<p class="mute">This is the formal group law of your operation doing actuarial work: a "number" here is the whole curve M(s) − 1, and its log coordinate is the cumulant.</p>
+<p class="mute">This is the formal group law of the operation doing actuarial work: a "number" here is the whole curve M(s) − 1, and its log coordinate is the cumulant.</p>
 </div>
 </div>
 </div>
@@ -325,12 +325,12 @@ footer{border-top:1px solid var(--rule)}
 </div>
 <div>
 <div class="box">
-<b>Why it fits your rule.</b> Each claim rests on geometry: corners of a cube (binomial, decrements, interest), lattice points of an orthant (negative binomial), integrability near a point in a ball (tail dimension), a convex curve meeting a line before a wall (ruin), and surface over volume (mortality).
+<b>Why it fits the rule that an outcome must be geometric.</b> Each claim rests on geometry: corners of a cube (binomial, decrements, interest), lattice points of an orthant (negative binomial), integrability near a point in a ball (tail dimension), a convex curve meeting a line before a wall (ruin), and surface over volume (mortality).
 </div>
 <h3>Lean</h3>
 <p>No Lean file this time. The clean pieces are either one-line ring identities or need real analysis, and the library that has both (mathlib) is blocked here. The decrement-path identity is the best candidate once it's reachable.</p>
 <h3>Sources and checks</h3>
-<p>checks.py, checks_output.txt, figures.py and the data files (with data/SOURCES.md) are in your project folder under math-theory/actuarial. Data: Danish fire losses (McNeil 1997), US Social Security period life tables and the SOA illustrative life table, each read from the R packages evir, fitdistrplus and lifecontingencies.</p>
+<p>checks.py, checks_output.txt, figures.py and the data files (with data/SOURCES.md) are in this page's folder. Data: Danish fire losses (McNeil 1997), US Social Security period life tables and the SOA illustrative life table, each read from the R packages evir, fitdistrplus and lifecontingencies.</p>
 </div>
 </div>
 </section>
