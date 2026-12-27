@@ -147,7 +147,7 @@ theorem dial_det_eigen (l₁ l₂ a : R) :
   rw [dial_det]; ring
 
 /-- The three countries are the sign of the discriminant, the squared eigenvalue gap. -/
-theorem dial_discriminant (l₁ l₂ : R) : (l₁ + l₂) ^ 2 - 4 * (l₁ * l₂) = (l₁ - l₂) ^ 2 := by
+theorem discriminant_of_two_roots_equal_square_of_difference (l₁ l₂ : R) : (l₁ + l₂) ^ 2 - 4 * (l₁ * l₂) = (l₁ - l₂) ^ 2 := by
   ring
 
 /-- The "or" line: a wall at certainty `a = 1` exactly when `1 + k + q = 0`. -/

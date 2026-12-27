@@ -74,6 +74,6 @@ st_ = P['string_theory']
 check('each p-adic place matters (dropping p=2 hurts more than p=97)', st_['drop_place']['2']['test']['rms'] > st_['drop_place']['97']['test']['rms'] > P['cutoff_grid']['gauss|200']['test']['rms'])
 check('Bose beats Fermi and Boltzmann', st_['statistics']['Bose (k=1)'] < st_['statistics']['Boltzmann (k=0)'] < st_['statistics']['Fermi (k=-1)'])
 check('sign flip and time reversal both hurt', st_['sign_flip'] > 5 * P['cutoff_grid']['gauss|200']['test']['rms'] and st_['time_reversal'] > 2 * P['cutoff_grid']['gauss|200']['test']['rms'])
-lean = open('lean/Lean_6_1_1_8__RiemannRound9.lean').read()
-check('Lean: 12 theorems, no sorry', len(re.findall(r'^theorem ', lean, re.M)) == 12 and 'sorry' not in lean)
+lean = open('../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_8__RiemannRound9.lean').read()
+check('Lean: the theorems are in the library, no sorry', len(re.findall(r'^theorem ', lean, re.M)) >= 12 and 'sorry' not in lean)
 print(f"\n{sum(o for _, o in R)} of {len(R)} pass")

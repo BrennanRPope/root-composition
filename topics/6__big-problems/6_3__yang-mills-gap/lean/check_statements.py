@@ -1,4 +1,4 @@
-"""Sympy/numpy check that every Lean statement in Lean_6_3__YangMillsGap.lean is true (the file is also compiled in the shared library since Nov 26)."""
+"""Sympy/numpy check that every Lean statement in Lean_6_3__YangMillsGap.lean is true."""
 import sympy as sp, numpy as np
 k,d,x,n,t,a,b,c,e=sp.symbols('k d x n t a b c e')
 w=lambda p,q: p+q+k*p*q

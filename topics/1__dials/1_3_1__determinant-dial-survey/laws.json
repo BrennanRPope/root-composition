@@ -495,7 +495,7 @@
    "modules": "Riemann, RiemannElliptic, RiemannRound3, RiemannRound4",
    "verdict": "slides",
    "candidate": "C14",
-   "reason": "the heat flow on a pair of zeros keeps their sum (k) and moves their product (d) by 2t; crossing the parabola is a collision (RiemannRound3 heat_pair_disc, fused_disc, conj_disc)"
+   "reason": "the heat flow on a pair of zeros keeps their sum (k) and moves their product (d) by 2t; crossing the parabola is a collision (RiemannRound3 heat_pair_disc, conj_disc)"
   },
   {
    "n": 62,

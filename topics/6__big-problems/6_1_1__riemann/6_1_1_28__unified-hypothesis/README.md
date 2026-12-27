@@ -196,7 +196,7 @@ What would change this: a parent kernel whose moment ratio to Φ is log-concave 
 - `landscape.py`, `landscape.json`: the 5D pictures and the bath.
 - `parents_figs.py`, `lambda_map.py`: the remaining figures.
 - `checks.py`, `checks_output.txt`: 18 of 18 checks pass.
-- `lean/Lean_6_1_1_28__RiemannUnified.lean`: small exact facts (Rolle gaps, the zero count behind the Rolle parent, the 1/(k+1) control, the two-spin sign rule, half filling, the three-level threshold). It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_28__RiemannUnified` (namespace `CircleOp.RiemannUnified`): all 7 theorems, no sorry, statements unchanged. Two proofs changed: `two_spin_ferro` and `two_spin_antiferro` are closed with `Int.mul_pos` (plus `omega`) instead of `grind`, which could not do the nonlinear sign step.
+- [Lean_6_1_1_28__RiemannUnified.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_28__RiemannUnified.lean): small exact facts (Rolle gaps, the zero count behind the Rolle parent, the 1/(k+1) control, the two-spin sign rule, half filling, the three-level threshold). It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_28__RiemannUnified` (namespace `CircleOp.RiemannUnified`): no sorry.
 - `figures/`: 10 figures.
 
 ## References

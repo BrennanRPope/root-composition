@@ -8,7 +8,7 @@
 
 *Nov 26, 2026. Method: a first pass from a fresh perspective, without looking at existing work, then a second pass with the existing work. The hunch being tested: a mass gap sounds like rungs, gaps or phase changes.*
 
-Checks: `checks.py` → `checks_output.txt`, **46 / 46 pass** (numpy, scipy, mpmath, sympy; 14 s). The first run had 10 failures, all from my own thresholds or claims, each fixed by correcting the claim, never by loosening a real test (list in section 4). Pictures: `figures.py` → `figures/`. Lean: `lean/Lean_6_3__YangMillsGap.lean`, 10 statements, **not compiled** when this page was written (no Lean toolchain was available then), with every statement checked true by `lean/check_statements.py`; the library copy has since been added to the library's import list (`lean-library/FusedAlgebra.lean`).
+Checks: `checks.py` → `checks_output.txt`, **46 / 46 pass** (numpy, scipy, mpmath, sympy; 14 s). The first run had 10 failures, all from my own thresholds or claims, each fixed by correcting the claim, never by loosening a real test (list in section 4). Pictures: `figures.py` → `figures/`. Lean: [Lean_6_3__YangMillsGap.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_3__YangMillsGap.lean), in the library; `lean/check_statements.py` also checks each one numerically.
 
 ## The result in two sentences
 
@@ -40,7 +40,7 @@ Our tools show where a gap comes from and the four ways one can close, and the "
 *f2. A: the holonomy of one square is the four link values composed in order (two forwards, two backwards). B: shrinking the square gives the field strength; the error falls in step with the spacing a.*
 
 - With one shared dial (abelian, links all fixing the same centre) the order of the four links does not matter (B1); only the total ruler round the loop counts.
-- With matrix links (lift I + kA) the holonomy over a² tends to F = ∂ₓA_y − ∂_yAₓ + [Aₓ, A_y] (B2). The [A, A] piece is our order-dial reading (the holonomy ω of `order-dial/`): it is half of F in the test field (B3). That piece is what makes the non-abelian theory interact with itself. In the lift, the order gap is exactly k²(AB − BA) (Lean `lift_order_gap`).
+- With matrix links (lift I + kA) the holonomy over a² tends to F = ∂ₓA_y − ∂_yAₓ + [Aₓ, A_y] (B2). The [A, A] piece is our order-dial reading (the holonomy ω of `order-dial/`): it is half of F in the test field (B3). That piece is what makes the non-abelian theory interact with itself. In the lift, the order gap is exactly k²(AB − BA) (Lean `CircleOp.TwistCost.lift_order_gap_sq`).
 
 ### 3. One plaquette, quantum: from rungs to an oscillator, never closing
 
@@ -142,7 +142,7 @@ Our tools show where a gap comes from and the four ways one can close, and the "
 
 - No estimate that survives the continuum limit, which is the whole difficulty. Nothing here is a step toward a proof.
 - The 3D/4D statements (strong-coupling glueball, phases of U(1) and SU(2)) are from the literature or counting, not computed here.
-- Lean statements are algebra only (completing the square, the twist ladder, XOR, the lift order gap); compiled in the shared library on Nov 26 as `FusedAlgebra.Topics.Lean_6_3__YangMillsGap` (the lift order gap needed the products expanded by hand).
+- Lean statements are algebra only (completing the square, the twist ladder, XOR), in the library as `FusedAlgebra.Topics.Lean_6_3__YangMillsGap`; the lift order gap is `CircleOp.TwistCost.lift_order_gap_sq`.
 
 ## First-run failures, fixed by correcting the claim
 
@@ -160,7 +160,7 @@ Our tools show where a gap comes from and the four ways one can close, and the "
 
 - `checks.py`, `checks_output.txt`, `results.json`
 - `figures.py`, `figures/f1` to `f8`
-- `lean/Lean_6_3__YangMillsGap.lean` (compiled in the library Nov 26), `lean/check_statements.py`
+- [Lean_6_3__YangMillsGap.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_3__YangMillsGap.lean), in the library; `lean/check_statements.py`
 
 ## Sources (pass 2)
 

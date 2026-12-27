@@ -214,13 +214,13 @@ Products: ln_s(XY) = (ln_s X) +⁽¹⁻ˢ⁾ (ln_s Y) (proved in the e-every-hei
 
 ## Lean
 
-`lean/Lean_6_1_1_3__RiemannRound4.lean`: **12 theorems**, core Lean 4 with `grind`, importing FusedAlgebra.Lean_0_1__Base. compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_3__RiemannRound4` (namespace `CircleOp.RiemannRound4`; no proof changed). Each statement is a ring identity:
+[Lean_6_1_1_3__RiemannRound4.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_3__RiemannRound4.lean): core Lean 4. Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_3__RiemannRound4` (namespace `CircleOp.RiemannRound4`). Each statement is a ring identity, and `CircleOp.RiemannElliptic.pair_product` is in another library file:
 
 - **Lone pair:** `pair_local_disc`, `pair_laguerre`, `pair_flow_disc`.
 - **Ladder:** `laguerre_ladder`, `pair_ladder_rates`.
 - **Rate:** `local_disc_rate`, `sin_steady`.
 - **Letters:** `letter_order_gap`, `letter_centre`.
-- **Link dial:** `link_split`.
+- **Link dial:** `CircleOp.RiemannElliptic.pair_product`.
 - **Hypernatural log:** `height_free_at_extremum`, `height_is_degree`.
 
 ## Checks
@@ -238,7 +238,7 @@ Products: ln_s(XY) = (ln_s X) +⁽¹⁻ˢ⁾ (ln_s Y) (proved in the e-every-hei
 - `braid.py`, `braid_deep.py` → `braid.json`, `braid_deep.json`: the topological word.
 - `figures.py` → `figures/` (9 pictures).
 - `checks.py`.
-- `lean/Lean_6_1_1_3__RiemannRound4.lean`.
+- [Lean_6_1_1_3__RiemannRound4.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_3__RiemannRound4.lean).
 
 ## Conventions
 
