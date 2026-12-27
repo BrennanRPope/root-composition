@@ -20,7 +20,7 @@ Now give its arrow a weight at each step: one for going on, and one for turning.
 
 > **The total is one fixed mark, once for each step. The mark is the weight of going on and the weight of a turn, added** (`arrows_added_over_all_zigzags_make_one_mark_for_each_step`).
 
-One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none. Going on and turning make it together. If a turn weighed nothing and going on kept the arrow's length, there would still be a mark for each step, and going on alone would have to turn the arrow. That the turns make the tick is the reading in which going on doesn't turn it.
+One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none. Going on and turning make it together. If a turn weighed nothing and going on kept the arrow's length, there would still be a mark for each step, and for it to be a tick, going on alone would have to turn the arrow. That the turns make the tick is the reading in which going on doesn't turn it.
 
 *Shape:* each step doubles the zigzags. Each half is the whole before it, once for going on and once for a turn.
 
@@ -72,7 +72,7 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 | A turn weighs a quarter turn, if waits keep their length | The line itself speaks only of two weights and holds as it stands. To read it as two kinds of wait takes steps that can be counted and just two directions |
 | One zigzag's arrow doesn't go by its clock | Holds as it stands, for paths that come in with a direction: two legs at the speed of light are enough |
 | All zigzags together make one mark for each step | Needs steps that can be counted one after the other, but no places in rows |
-| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets: Bombelli, Lee, Meyer and Sorkin 1987) |
+| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets: Bombelli, Lee, Meyer and Sorkin, Physical Review Letters 59, 521, 1987) |
 | The total to a place spreads as a wave | Needs the tiles. This is the part that a sum over scattered events would have to do anew |
 
 ## 6. What is still missing
