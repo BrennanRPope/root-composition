@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 313 pages with a named gap
+## 3. Open pages: 314 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -198,10 +198,11 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 141 open pages</summary>
+<details><summary>Branch 4: 142 open pages</summary>
 
 - [4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md) The ticks along a path: with one line of space and one speed of light, along a straight run of n own ticks, a mark that looks the same to every observer and adds at rest is one fixed mark, n times over, for a clock's numbers and for quantum theory's turns alike (Lean); known physics, derived; bent paths and what ticks are open
 - [4.1.7.1](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_1__bent-paths/README.md) The ticks along a bent path: a path of straight legs counts the ticks of its legs, and a turn adds nothing, from two smaller assumptions (no turn takes ticks away, a turn undone on the spot leaves nothing); an arrow that goes only by the count shows how many ticks differ and not how paths bend (Lean); known physics, derived; what ticks is open
+- [4.1.7.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md) The straight path has the most ticks: with one line of space and one speed of light, the square of the straight path is the square of a bent path's ticks and a loss for each two legs, which goes by the square of the bend; so clocks that go straight count the most and arrows near the straight path agree (Lean); known physics, derived; the sum over many paths and what ticks are open
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
 - [4.2.4.1](../topics/4__gravity/4_2_4__gravity-from-theory/4_2_4_1__dimension-dial/README.md) How the dimension dial sets the power of gravity (Nov 26, 2026)
