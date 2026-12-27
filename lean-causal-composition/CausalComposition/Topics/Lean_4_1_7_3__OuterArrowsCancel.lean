@@ -172,7 +172,7 @@ theorem total_of_arrows_at_most_twice_ticks {one_tick : UnitCircle Fraction} (mo
     ComplexNumber.squaredNorm ((1 - one_tick.1) * (1 - one_tick.1) * overTurns (more + 2) (fun ticks => one_tick.1 ^ ticks)) ≤ (2 * ((more + 1 : Nat) : Fraction)) * (2 * ((more + 1 : Nat) : Fraction)) := by
   have stretched (times n : Nat) : ComplexNumber.squaredNorm ((times : ComplexNumber Fraction) * one_tick.1 ^ n) = (times : Fraction) * times := by
     show ComplexNumber.squaredNorm (ComplexNumber.mul _ _) = _
-    rw [ComplexNumber.squaredNorm_mul, WhatSetsAClocksRate.squaredNorm_pow_of_one one_tick.2, Fraction.mul_one]
+    rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, WhatSetsAClocksRate.squaredNorm_pow_of_one one_tick.2, Fraction.mul_one]
     have real : (times : ComplexNumber Fraction) = ⟨times, 0⟩ := by
       induction times with
       | zero => rfl
@@ -185,7 +185,7 @@ theorem total_of_arrows_at_most_twice_ticks {one_tick : UnitCircle Fraction} (mo
   have inner := TimePathsFollowClocks.squaredNorm_add_le (nonneg more) (nonneg (more + 1)) (OrderedFieldFacts.le_of_eq (stretched more (more + 2 + 1)))
     (y := -1 * (((more + 1 : Nat) : ComplexNumber Fraction) * one_tick.1 ^ (more + 2))) (OrderedFieldFacts.le_of_eq (by
       show ComplexNumber.squaredNorm (ComplexNumber.mul _ _) = _
-      rw [ComplexNumber.squaredNorm_mul, stretched, show ComplexNumber.squaredNorm (-1 : ComplexNumber Fraction) = 1 by decide +kernel, Fraction.one_mul]))
+      rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, stretched, show ComplexNumber.squaredNorm (-1 : ComplexNumber Fraction) = 1 by decide +kernel, Fraction.one_mul]))
   have whole := TimePathsFollowClocks.squaredNorm_add_le (x := one_tick.1 ^ 2) (a := 1) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (OrderedFieldFacts.add_nonneg (nonneg more) (nonneg (more + 1))) (OrderedFieldFacts.le_of_eq (((WhatSetsAClocksRate.squaredNorm_pow_of_one one_tick.2 2)).trans (Fraction.one_mul 1).symm)) inner
   refine OrderedFieldFacts.le_trans whole (OrderedFieldFacts.le_of_eq ?_)
   rw [Fraction.natCast_succ]; constructive_ring
@@ -227,7 +227,7 @@ theorem sum_of_arrows_with_many_turns_does_not_cancel (one_tick : UnitCircle Fra
     rw [← List.map_map, with_many_turns_more_paths_bend_than_go_straight.1]
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
     rw [Lean.Grind.Semiring.pow_succ _ 4]; constructive_ring
-  rw [total, ComplexNumber.squaredNorm_mul, WhatSetsAClocksRate.squaredNorm_pow_of_one one_tick.2, Fraction.one_mul]
+  rw [total, ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, WhatSetsAClocksRate.squaredNorm_pow_of_one one_tick.2, Fraction.one_mul]
   obtain ⟨⟨along, across⟩, unit⟩ := one_tick
   replace unit : along * along + across * across = 1 := unit
   show (5 * 5 : Fraction) ≤ (6 + along) * (6 + along) + (0 + across) * (0 + across)

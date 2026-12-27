@@ -18,7 +18,7 @@ Page: [index.html](index.html)
 - `search.py`: the guesses, rounds, scoring, chance and held-out checks. Writes `results.json`, `search_output.txt`, `running.npz`.
 - `sm_rge.py`: Standard Model running (2-loop gauge, leading 2-loop top Yukawa and Higgs quartic, Buttazzo et al. 2013 matching), checked against their NNLO λ(M_Pl).
 - `quintessence.py`: rolling-field cosmology (exponential, hilltop, cosine) fitted to Pantheon+ and DESI DR2 BAO from `../5_5_3__dark-sector/data`.
-- `lean/Lean_5_5_2__DialPotential.lean`: 24 theorems, no sorry, merged into the shared library as `Topics/Lean_5_5_2__DialPotential`.
+- [Lean_5_5_2__DialPotential.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_5_5_2__DialPotential.lean): no sorry, in the physics library.
 - `build_page.py`, `page_template.html`, `index.html`: the page.
 
 Rerun: `python3 -I search.py` (several minutes), then `python3 -I build_page.py`.

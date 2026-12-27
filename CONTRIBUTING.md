@@ -403,7 +403,9 @@ the figures.
 - Each row of the proof index is a proof of one claim. A new row takes the next free id (P...), the claim it proves (an existing K row of
   `docs/supporting-claims.tsv`, or a new one with the next free K id), its route (`proof novelty`: known, reframing,
   unsure; new only after a literature search) and its scope (general, special case, value). A new move needs a row
-  in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Run `python3 tools/data_model.py --check`
+  in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Put new rows of `docs/proof-index.tsv` and
+  `docs/supporting-claims.tsv` beside their page's other rows, not at the end, so that two changes don't add at the same place;
+  no script needs the ids in order. Run `python3 tools/data_model.py --check`
   (CI does); every word is defined in `docs/terms.tsv` and the model is described in
   [docs/data-model](docs/data-model/README.md).
 - The library is two packages, both core Lean 4 only (no Mathlib), at the version pinned in `lean-library/lean-toolchain`:

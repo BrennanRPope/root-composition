@@ -131,7 +131,7 @@ theorem everyoneExchanges_add_add_add (stay go : R) (w x y z : ComplexNumber R) 
 /-! ### What an exchange does to the unevenness and to the hands -/
 
 theorem squareOf_mul (c : ComplexNumber R) {paths : Nat} (record : Record R paths) : squareOf (fun page => c * record page) = ComplexNumber.squaredNorm c * squareOf record :=
-  (overPages_congr fun page => ComplexNumber.squaredNorm_mul c (record page)).trans (overPages_mul _ _ _)
+  (overPages_congr fun page => ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms c (record page)).trans (overPages_mul _ _ _)
 
 /-- What two records do together: the along parts of their hands, over all pages. -/
 def alongEachOther {paths : Nat} (f g : Record R paths) : R := overPages paths fun page => (f page).re * (g page).re + (f page).im * (g page).im
@@ -567,7 +567,7 @@ def marksOfTurn (z : ComplexNumber R) (whole : ComplexNumber.squaredNorm z = 1) 
       have both : ((m + n).toNat : Int) - (-(m + n)).toNat = (m.toNat - (-m).toNat) + (n.toNat - (-n).toNat) := by rw [hm, hn, hs]
       constructive_linarith)
     rw [pow_mul_conjugate_pow_eq_of_add_eq whole same, Lean.Grind.Semiring.pow_add, Lean.Grind.Semiring.pow_add]; constructive_ring
-  turn_whole m := (ComplexNumber.squaredNorm_mul _ _).trans (by rw [squaredNorm_pow_of_one whole, squaredNorm_pow_of_one ((ComplexNumber.squaredNorm_conjugate z).trans whole)]; constructive_ring)
+  turn_whole m := (ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _).trans (by rw [squaredNorm_pow_of_one whole, squaredNorm_pow_of_one ((ComplexNumber.squaredNorm_conjugate z).trans whole)]; constructive_ring)
   size := size
   size_nonneg := size_nonneg
   one_mark_small := by
@@ -588,7 +588,7 @@ theorem Marks.squaredNorm_turn_sub_one_le (marks : Marks R) (n : Nat) : ComplexN
     have split : marks.turn ((n + 1 : Nat) : Int) - 1 = (marks.turn n - 1) + marks.turn n * (marks.turn 1 - 1) := by
       rw [show ((n + 1 : Nat) : Int) = (n : Int) + 1 from Int.natCast_succ n, marks.turn_add]; constructive_ring
     have turned : ComplexNumber.squaredNorm (marks.turn n * (marks.turn 1 - 1)) ≤ marks.size * marks.size := by
-      rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn 1 - 1)) = _ from ComplexNumber.squaredNorm_mul _ _, marks.turn_whole]
+      rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn 1 - 1)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, marks.turn_whole]
       have h := marks.one_mark_small; constructive_linarith
     have h := squaredNorm_add_le (OrderedFieldFacts.mul_nonneg OrderedFieldFacts.natCast_nonneg marks.size_nonneg) marks.size_nonneg known turned
     rw [split, Lean.Grind.Semiring.natCast_succ]
@@ -598,7 +598,7 @@ theorem Marks.squaredNorm_turn_sub_one_le (marks : Marks R) (n : Nat) : ComplexN
 theorem Marks.squaredNorm_turn_sub_turn_le (marks : Marks R) (m n : Int) : ComplexNumber.squaredNorm (marks.turn m - marks.turn n) ≤ (((m - n : Int) : R) * marks.size) * (((m - n : Int) : R) * marks.size) := by
   have apart : ∀ (n : Int) (j : Nat), ComplexNumber.squaredNorm (marks.turn (n + j) - marks.turn n) ≤ (j * marks.size) * (j * marks.size) := fun n j => by
     rw [show marks.turn (n + j) - marks.turn n = marks.turn n * (marks.turn j - 1) by rw [marks.turn_add]; constructive_ring]
-    rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn j - 1)) = _ from ComplexNumber.squaredNorm_mul _ _, marks.turn_whole]
+    rw [show ComplexNumber.squaredNorm (marks.turn n * (marks.turn j - 1)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, marks.turn_whole]
     have h := marks.squaredNorm_turn_sub_one_le j; constructive_linarith
   rcases Int.le_total n m with up | down
   · have h := apart n (m - n).toNat
@@ -669,7 +669,7 @@ theorem squareOf_crowdTick {stay go : R} (weights : stay * stay + go * go = 1) (
   rw [← squareOf_everyoneExchanges weights record]
   refine overPages_congr fun page => ?_
   show ComplexNumber.squaredNorm (ComplexNumber.mul (ComplexNumber.mul (pairTurn (marks.turn each) (timePathsThrough false page)) (pairTurn (marks.turn each) (timePathsThrough true page))) (everyoneExchanges stay go record page)) = _
-  rw [ComplexNumber.squaredNorm_mul, ComplexNumber.squaredNorm_mul, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
+  rw [ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
 
 omit [LE R] [LT R] [DecidableLE R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] in
 theorem mk_mul_add (x y z : R) : ComplexNumber.mk (x * y + z) 0 = ComplexNumber.mk x 0 * ComplexNumber.mk y 0 + ComplexNumber.mk z 0 :=
@@ -677,7 +677,7 @@ theorem mk_mul_add (x y z : R) : ComplexNumber.mk (x * y + z) 0 = ComplexNumber.
 
 /-- Turning each page changes no length. -/
 theorem LengthAtMost.mul_of_squaredNorm_eq_one {whole : R} {paths : Nat} {record : Record R paths} {times : R} (short : LengthAtMost whole record times) {turnOf : Page paths → ComplexNumber R} (unit : ∀ page, ComplexNumber.squaredNorm (turnOf page) = 1) : LengthAtMost whole (fun page => turnOf page * record page) times :=
-  short.of_squaredNorm_le fun page => by rw [show ComplexNumber.squaredNorm (turnOf page * record page) = _ from ComplexNumber.squaredNorm_mul _ _, unit]; constructive_linarith
+  short.of_squaredNorm_le fun page => by rw [show ComplexNumber.squaredNorm (turnOf page * record page) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, unit]; constructive_linarith
 
 /-- **The miss after one tick.** Plain words: the crowd ticks, and so does the clock, by a pull worked out from the exchange, the count and the turn for each two. Then the miss in the pace grows by a share of the miss in the hand, and the miss in the hand by the new miss in the pace. The rest are small shares: what the exchange evens out, one turn for two, and the slip. -/
 theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay go eachSize : R} (weights : stay * stay + go * go = 1) (stay_nonneg : 0 ≤ stay) (go_nonneg : 0 ≤ go) (eachSize_nonneg : 0 ≤ eachSize) (each_small : (each : R) * marks.size * ((each : R) * marks.size) ≤ eachSize * eachSize)
@@ -756,9 +756,9 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
   have hand_after (cell : Bool) : LengthAtMost (squareOf record) (fun page => handInto cell crossed page - N * now.handInto cell * crossed page) (inHand + 2 * (go * go) * paths + 2 * (stay * go) * uneven) := by
     let way : ComplexNumber R := if cell then -1 else 1
     have signed (c : ComplexNumber R) : ComplexNumber.squaredNorm (way * c) = ComplexNumber.squaredNorm c := by
-      rw [show ComplexNumber.squaredNorm (way * c) = _ from ComplexNumber.squaredNorm_mul _ _, show ComplexNumber.squaredNorm way = 1 by cases cell; (show (1 : R) * 1 + 0 * 0 = 1; constructive_ring); (show (-1 : R) * -1 + -0 * -0 = 1; constructive_ring)]; constructive_ring
+      rw [show ComplexNumber.squaredNorm (way * c) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, show ComplexNumber.squaredNorm way = 1 by cases cell; (show (1 : R) * 1 + 0 * 0 = 1; constructive_ring); (show (-1 : R) * -1 + -0 * -0 = 1; constructive_ring)]; constructive_ring
     have twice : ComplexNumber.squaredNorm (way * (2 * (A * G))) ≤ (2 * (stay * go)) * (2 * (stay * go)) := by
-      rw [signed, show ComplexNumber.squaredNorm (2 * (A * G)) = _ from ComplexNumber.squaredNorm_mul _ _, show ComplexNumber.squaredNorm (2 : ComplexNumber R) = 4 by show (2 : R) * 2 + 0 * 0 = 4; constructive_ring]; constructive_linarith
+      rw [signed, show ComplexNumber.squaredNorm (2 * (A * G)) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, show ComplexNumber.squaredNorm (2 : ComplexNumber R) = 4 by show (2 : R) * 2 + 0 * 0 = 4; constructive_ring]; constructive_linarith
     have sum := ((near.hand cell).add ((apart.mul go_go (by rw [signed]; exact evened : ComplexNumber.squaredNorm (way * (G * G)) ≤ _)).add (near.uneven.mul (by constructive_linarith) twice))).everyoneExchanges weights
     refine (sum.mono whole_nonneg (by constructive_linarith)).of_eq fun page => ?_
     calc handInto cell crossed page - N * now.handInto cell * crossed page
@@ -777,7 +777,7 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
     have bigger : LengthAtMost (squareOf record) (fun page => E * crossed page + (if cell then 1 else -1) * (⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page)) (eachSize * 1 + 1 * (inPace + 2 * (go * go) * eachSize * uneven + 2 * (stay * go) * eachSize * inHand + slip)) :=
       (one_turn.mul eachSize_nonneg (by show (each : R) * marks.size * ((each : R) * marks.size) + 0 * 0 ≤ _; constructive_linarith)).add (pace_after.mul (by constructive_linarith) (by cases cell; (show (-1 : R) * -1 + -0 * -0 ≤ 1 * 1; constructive_linarith); (show (1 : R) * 1 + 0 * 0 ≤ 1 * 1; constructive_linarith)))
     have near_enough := (bigger.of_squaredNorm_le (record := fun page => (marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page) fun page => by
-      rw [show ComplexNumber.squaredNorm ((marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page) = _ from ComplexNumber.squaredNorm_mul _ _]
+      rw [show ComplexNumber.squaredNorm ((marks.turn (each * (1 + if cell then unevenness page else -unevenness page)) - marks.turn (if cell then -next.pace else next.pace)) * crossed page) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _]
       have value : E * crossed page + (if cell then 1 else -1) * (⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ * crossed page) = ⟨((each * (1 + if cell then unevenness page else -unevenness page) - (if cell then -next.pace else next.pace) : Int) : R) * marks.size, 0⟩ * crossed page := by
         have joined : (⟨((each * (1 + if cell then unevenness page else -unevenness page) - (if cell then -next.pace else next.pace) : Int) : R) * marks.size, 0⟩ : ComplexNumber R) = E + (if cell then 1 else -1) * ⟨((each * unevenness page + next.pace : Int) : R) * marks.size, 0⟩ := by
           cases cell
@@ -790,16 +790,16 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
             · show ((each : R) + ((each * unevenness page + next.pace : Int) : R)) * marks.size = (each : R) * marks.size + (1 * (((each * unevenness page + next.pace : Int) : R) * marks.size) - 0 * 0); constructive_ring
             · show (0 : R) = 0 + (1 * 0 + 0 * (((each * unevenness page + next.pace : Int) : R) * marks.size)); constructive_ring
         rw [joined]; constructive_ring
-      rw [value, show ∀ c : ComplexNumber R, ComplexNumber.squaredNorm (c * crossed page) = _ from fun c => ComplexNumber.squaredNorm_mul c (crossed page)]
+      rw [value, show ∀ c : ComplexNumber R, ComplexNumber.squaredNorm (c * crossed page) = _ from fun c => ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms c (crossed page)]
       refine OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.le_trans (marks.squaredNorm_turn_sub_turn_le _ _) (OrderedFieldFacts.le_of_eq ?_)) (squaredNorm_nonneg _)
       have flat : ∀ m : R, m * m = ComplexNumber.squaredNorm (⟨m, 0⟩ : ComplexNumber R) := fun m => by show m * m = m * m + 0 * 0; constructive_ring
       exact flat _).mul paths_nonneg (c := N * now.handInto cell) (by
-        rw [show ComplexNumber.squaredNorm (N * now.handInto cell) = _ from ComplexNumber.squaredNorm_mul _ _, hand_unit]
+        rw [show ComplexNumber.squaredNorm (N * now.handInto cell) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, hand_unit]
         show ((paths : R) * paths + 0 * 0) * 1 ≤ _; constructive_linarith)
     exact near_enough.mono whole_nonneg (OrderedFieldFacts.le_of_eq (by constructive_ring))
   let turns : Page paths → ComplexNumber R := fun page => pairTurn (marks.turn each) (timePathsThrough false page) * pairTurn (marks.turn each) (timePathsThrough true page)
   have turns_unit (page : Page paths) : ComplexNumber.squaredNorm (turns page) = 1 := by
-    rw [show ComplexNumber.squaredNorm (turns page) = _ from ComplexNumber.squaredNorm_mul _ _, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
+    rw [show ComplexNumber.squaredNorm (turns page) = _ from ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _, squaredNorm_pairTurn (marks.turn_whole each), squaredNorm_pairTurn (marks.turn_whole each)]; constructive_ring
   have next_into : ∀ cell, next.handInto cell = now.handInto cell * marks.turn (if cell then -next.pace else next.pace)
     | false => next_hand
     | true => by show ComplexNumber.conjugate next.hand = ComplexNumber.conjugate now.hand * marks.turn (-next.pace); rw [next_hand, ComplexNumber.conjugate_mul, marks.turn_neg]
@@ -820,7 +820,7 @@ theorem crowd_near_clock_is_near_after_tick {marks : Marks R} {each : Int} {stay
   · rw [squareOf_crowdTick weights]
     refine (pace_after.mul_of_squaredNorm_eq_one turns_unit).of_eq fun page => ?_
     show _ * (turns page * crossed page) = turns page * (_ * crossed page); constructive_ring
-  · rw [next_hand]; exact (ComplexNumber.squaredNorm_mul _ _).trans (by rw [near.hand_whole, marks.turn_whole]; constructive_ring)
+  · rw [next_hand]; exact (ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms _ _).trans (by rw [near.hand_whole, marks.turn_whole]; constructive_ring)
 
 /-! ## 5. Any number of ticks -/
 

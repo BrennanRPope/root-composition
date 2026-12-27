@@ -3209,12 +3209,12 @@ any cutoff that counts points only.
 - `grtools.py`: symbolic helper shared with the earlier pages.
 - `figures.py`: the forty-six figures in `figures/` (Figs 19–21 need `orbits.json`, Fig 22 `next_order.json`,
   Fig 23 `fourth_rule.json`, Fig 24 `kerr_split.json`, Fig 25 `tower.json`, Fig 26 `tilt.json`, Fig 27 `polar.json`, Fig 28 `polar_split.json` and `polar.json`, Fig 29 `jet_boost.json`, Fig 30 `wobble_law.json`, Fig 31 `polar_coupling.json`, Fig 33 `river_term.json`, Fig 34 `equator_split.json`, Fig 35 `kn_split.json`, Fig 36 `shadow_split.json`, Fig 37 `echo_prediction.json` and `echo_compare.json`, Fig 38 `third_level_prediction.json` and `third_level_compare.json`, Fig 39 `fifth_rule.json`, Fig 40 `lagged_field_energy.json`, Fig 41 `pi2_channels.json`, Fig 42 `rules_fix_strength.json`, Fig 43 `own_energy_falls.json`, Fig 44 `horizon_patches.json`, Fig 45 `moving_horizons.json` and `moving_horizons_rise.json`, Fig 46 `horizons_2plus1.json` and `horizons_2plus1_cutoffs.json`).
-- `lean/Lean_4_2_4_4__SpinningRiver.lean`: `shear_sq`, `cellMap_mul`, `shear_layers`, `kerr_period`; round 7 adds `area_law`,
+- [Lean_4_2_4_4__SpinningRiver.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_2_4_4__SpinningRiver.lean): `shear_sq`, `cellMap_mul`, `shear_layers`, `kerr_period`; round 7 adds `area_law`,
   `rim_at_light`, `tphi_block`, `horizon_rate`; round 8 adds `complex_distance`, `conj_product`; round 9 adds `ray_norm`; round 11 adds `velocity_addition`, `strut_push`; round 12 adds `clock_multiply`; round 13 adds `two_pn_miss`; round 14 adds `fourth_rule_residual`, `fourth_rule_point_term`; round 15 adds `own_field_squared`; round 16 adds `kerr_factor_pieces`, `boost_push`, `ring_speed`; round 17 adds `shifted_orbit_factor`; round 18 adds `shifted_laplace`, `kerr_laplace_sum`; round 19 adds `kerr_polar_prefactor_newton`, `kerr_polar_prefactor_schwarzschild`; round 20 adds `ee_alone_polar_prefactor`, `ee_alone_polar_modulus`, `equator_push_twist_cancel`, `polar_push_total`; round 21 adds `jet_minus_two_velocities`, `jet_push_on_orbit`, `two_velocity_spin_factor`, `polar_turning_ratio`; round 22 adds `kerr_radial_wobble`, `kerr_vertical_wobble`, `circular_binding`, `mino_radial_stiffness`, `mino_vertical_stiffness` (these two now take
-  `(2 : K) ≠ 0`, as in the library's copy: in characteristic 2 both orbit conditions lose their M terms); round 23 adds
+  `(2 : K) ≠ 0`: in characteristic 2 both orbit conditions lose their M terms); round 23 adds
   `kerr_radial_newton_plus_one`, `kerr_polar_is_newton`, `kerr_clock_newton_plus_one`, `kerr_turning_newton_plus_one`,
-  `kerr_radial_mino_form`, `spherical_radial_stiffness`, `spherical_vertical_stiffness`, `polar_k2_law`. Written
-  without a Lean toolchain here. Round 25 adds `time_part_is_heavier_newton`, `one_term_split`,
+  `kerr_radial_mino_form`, `spherical_radial_stiffness`, `spherical_vertical_stiffness`, `polar_k2_law`.
+  Round 25 adds `time_part_is_heavier_newton`, `one_term_split`,
   `river_square_cancels`, `clock_split`, `kerr_per_unit_energy`; round 26 adds `equator_split_per_unit_energy`,
   `square_from_three_sources`, `generic_radial_stiffness`, `generic_vertical_stiffness`,
   `equator_ratio_three_sources`; round 27 adds `kn_ring_plus_one_term`, `kn_equator_split`,
@@ -3222,8 +3222,7 @@ any cutoff that counts points only.
   `push_shadow_radius`; round 29 adds `push_null_term`, `one_dial_beta_gamma`, `square_dial_perihelion`; round 30 adds `third_level_phase_weight`, `pi_floor_phase`;
   round 31 adds `boost_safe_shape`, `time_part_circle`; round 32 adds `lag_cancels_shape`,
   `lagged_sum_is_time_derivative`; round 33 adds `pi_forms_differ_by_time_derivative`, `adm_pi_circle`; round 34
-  adds `boost_drops_out`; round 35 adds `nordtvedt_weight`; round 36 adds `square_symmetric_form`; round 37 adds `boost_keeps_interval`. Rounds 27–28's were checked in sympy; rounds 29–37's have compiled in the library (round 32's
-  ported there in grind style, so the library's copy differs from this file's).
+  adds `boost_drops_out`; round 35 adds `nordtvedt_weight`; round 36 adds `square_symmetric_form`; round 37 adds `boost_keeps_interval`. Rounds 27–28's were checked in sympy; rounds 29–37's have compiled in the library.
   Rounds 18–26's theorems have compiled in the library (as `Topics.Lean_4_2_4_4__SpinningRiver`). It builds on `FusedAlgebra.Topics.Lean_0_1_7__JetFields`.
 
 ## Already known vs new here

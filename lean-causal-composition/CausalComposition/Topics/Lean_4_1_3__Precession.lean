@@ -122,12 +122,12 @@ theorem cross_perp_right (u v : Q) : dot3 v (cross3 u v) = 0 := by
 /-! ## 3. Swapping keeps the size -/
 
 /-- Euler's four-square identity: the quaternion norm multiplies. -/
-theorem nsq_mul (a b : Q) : Q.nsq (Q.mul a b) = Q.nsq a * Q.nsq b := by
+theorem squared_norm_of_product_equal_product_of_squared_norms (a b : Q) : Q.nsq (Q.mul a b) = Q.nsq a * Q.nsq b := by
   simp [Q.nsq, Q.mul]; constructive_ring
 
 theorem swap_keeps_size (k : Moves.Fraction) (a b : Q) :
     Q.nsq (lift k (circ k a b)) = Q.nsq (lift k (circ k b a)) := by
-  rw [lift_circ, lift_circ, nsq_mul, nsq_mul]; constructive_ring
+  rw [lift_circ, lift_circ, squared_norm_of_product_equal_product_of_squared_norms, squared_norm_of_product_equal_product_of_squared_norms]; constructive_ring
 
 /-! ## 4. One line, no turn -/
 

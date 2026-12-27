@@ -27,7 +27,7 @@ relativity (`c = 1`), `q = 0` is Galilean, `q = 1` is rotations (tangent additio
 * `boost_mul`: the product of two boosts.
 * `twist_trivial_iff`: there is no twist exactly when `q * cross u v = 0`.
 * `order_swap`: order matters only through the twist, `oplus q u v = twist q u v * oplus q v u`.
-* `shape_mul`, `det_shape`, `sdet_mul`: one shape per dial, with a determinant that multiplies.
+* `shape_mul`, `det_shape`, `determinant_of_shape_product_equal_product_of_determinants`: one shape per dial, with a determinant that multiplies.
 * `light_wall_2d`, `under_light_2d`: at `q = -1`, below light stays below light in every
   direction.
 
@@ -279,7 +279,7 @@ theorem det_shape (q : ℝ) (α β : ℂ) : (shape q α β).det = sdet q α β :
 
 /-- **The determinant multiplies** (a two-square identity for each `q`). This is `Matrix.det_mul`
 for the shape. -/
-theorem sdet_mul (q : ℝ) (α β γ δ : ℂ) :
+theorem determinant_of_shape_product_equal_product_of_determinants (q : ℝ) (α β γ δ : ℂ) :
     sdet q (α * γ - q * (β * conj δ)) (α * δ + β * conj γ) = sdet q α β * sdet q γ δ := by
   apply ofReal_injective
   rw [ofReal_mul, ← det_shape, ← det_shape, ← det_shape, ← det_mul, shape_mul]

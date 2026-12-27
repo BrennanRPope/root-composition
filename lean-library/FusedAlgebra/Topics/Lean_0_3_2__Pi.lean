@@ -61,7 +61,7 @@ The Gaussian integers are the library's complex number with whole parts, `Comple
 (`Foundations/Lean_7_2_2__ComplexNumber`), a commutative ring, so the operation on them is the library's own `◯` and its
 facts are the ring's: `slope_of_circ_equal_product_of_slopes` (1 + (a ◯ b) = (1 + a)(1 + b)), `circ_comm`, `circ_assoc`,
 `circ_zero`, and `slope_of_circ_power_equal_power_of_slope` for n copies, 1 + a^(◯n) = (1 + a)ⁿ. Lengths multiply by
-`ComplexNumber.squaredNorm_mul`, and `ComplexNumber.squaredNorm_conjugate` says that the mirror keeps them. -/
+`ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms`, and `ComplexNumber.squaredNorm_conjugate` says that the mirror keeps them. -/
 
 -- `mul_assoc'` (grouping does not matter in a product): same statement as `OrderedFieldFacts.mul_assoc`, kept there
 -- (one proof per fact, Dec 26, 2026).

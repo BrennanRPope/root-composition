@@ -1321,6 +1321,7 @@ CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.cross_anti	prop
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.cross_collinear	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.cross_is_area	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.den_swap	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.diag_conj	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.dot_symm	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.entry_br	propext, Quot.sound
@@ -1330,7 +1331,6 @@ CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.half_kick	prope
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.half_kick_ruler	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.light_wall_2d	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.order_swap	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.sdet_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.shape_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.sphere_no_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__TwistedBoosts	TwistedBoosts.star_def	propext, Quot.sound
@@ -1353,11 +1353,11 @@ CausalComposition.Topics.Lean_4_1_3__Precession	Precession.drag_coordinate	prope
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.drag_stack	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.gyroscope_steady	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.lift_circ	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_3__Precession	Precession.nsq_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.pure_commutator	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.rodrigues	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.rodrigues_same_axis	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.spinning_bath_drag	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_3__Precession	Precession.squared_norm_of_product_equal_product_of_squared_norms	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.swap_diff	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.swap_is_turn	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_3__Precession	Precession.swap_keeps_size	propext, Quot.sound
@@ -2638,6 +2638,8 @@ CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.bi_cap	pr
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.bi_den_pos	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.bi_inverse	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.boost_closed	propext, Quot.sound
+CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.boost_keeps_difference_of_squared_fields	propext, Quot.sound
+CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.boost_keeps_dot_product_of_fields	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.charge_conserved	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.dop_compose	propext, Quot.sound
@@ -2648,8 +2650,6 @@ CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.gam_add_g
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.gam_sq	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.gam_sub_gv	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.half_charts	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.inv1_boost	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.inv2_boost	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_minus	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_pair2	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.lc_plus	propext, Quot.sound
@@ -2660,9 +2660,9 @@ CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.null_stay
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.phase_closed	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.plaquette	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.purcell	propext, Quot.sound
+CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.speed_of_composed_boosts_equal_velocity_addition	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.stokes	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.stokes_circ	propext, Quot.sound
-CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.vD_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.wall_not_phase	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.wave_boost	propext, Quot.sound
 CausalComposition.Topics.Lean_5_1_1__Electromagnetism	Electromagnetism.wave_cross_zero_iff	propext, Quot.sound
