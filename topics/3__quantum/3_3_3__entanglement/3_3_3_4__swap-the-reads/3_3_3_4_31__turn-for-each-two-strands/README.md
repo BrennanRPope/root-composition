@@ -26,7 +26,7 @@ A zero can lift the line and tilt it. It can't bend it.
 > The turn for two is k with nobody standing by, and it grows 1 + k times with each strand that does. On dial 0 there is none.
 > (`turn_for_two_of_items_of_record`)
 
-That is a turn for two out of the operation's own cross term, and on dial 1 it is no good for clocks. The rate runs away with the count, and the clock net is lost (P4, last picture). On a smaller dial it would run away more slowly: the turn for two is k(1 + k)ⁿ, nearly the same for each two while k times the count is small. Whether a dial may be that small here is open.
+That is a turn for two out of the operation's own cross term, and on dial 1 it is no good for clocks. The rate runs away with the count, and the clock net is lost (P4, last picture). On a dial between nought and 1 it would run away more slowly: the turn for two is k(1 + k)ⁿ, nearly the same for each two while k times the count is small. Whether a dial may be that small here is open.
 
 **Own motion is the place.** Axiom 2c says that a frame's zero covers how it moves, so moving can't be told from resting. Read it on a clock made of strands. The cell holds strands and nothing else, so how the clock moves has to be in how many there are. Let some strands *stand by*. If they are motion, they show in nothing but a zero that runs.
 
