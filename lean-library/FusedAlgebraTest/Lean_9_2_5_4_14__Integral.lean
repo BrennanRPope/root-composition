@@ -46,6 +46,9 @@ example : SlopeBound slopeFiveOutside 1 2 1 := fun x y first inOrder last => by
   constructor <;> constructive_linarith
 example : ¬ SlopeBound slopeFiveOutside 0 2 1 := fun h => absurd (h 0 1 (by decide) (by decide) (by decide)).1 (by decide)
 example : ¬ SlopeBound slopeFiveOutside 1 3 1 := fun h => absurd (h 2 3 (by decide) (by decide) (by decide)).1 (by decide)
+-- From 1 to 3 and from 0 to 2 the whole change, 6, is within 3 times the distance, and still the steep part inside is asked.
+example : ¬ SlopeBound slopeFiveOutside 1 3 3 := fun h => absurd (h 2 3 (by decide) (by decide) (by decide)).1 (by decide)
+example : ¬ SlopeBound slopeFiveOutside 0 2 3 := fun h => absurd (h 0 1 (by decide) (by decide) (by decide)).1 (by decide)
 
 /-! ## The area as a bracket -/
 
