@@ -2,7 +2,7 @@ PASS  Z1: a step moves a crowd astray only by its unevenness, and keeps its squa
 PASS  Z2: 60 steps: the crowd is astray by no more than the bound, and at most 40% of it
 PASS  Z3: 640 zigzags one by one: those near at every stop make up the kept crowd, and none of them is ever further astray than twice a stretch (368 stray)
 PASS  Z4: four times the two light readings are the steps squared less the square of how far astray
-PASS  Z5: four stops: the strays together come to 30.0% of the whole after 64 steps and 9.6% after 256, under the bound, and the whole is kept
+PASS  Z5: four stops: the strays together come to 30.0% of the whole after 64 steps and 9.6% after 256, and with one stop to 1.2% after 64, where the bound is 83%; the whole is kept
 PASS  Z6: in floating point: the share falls on, to 2.5% after 1,024 steps and 0.8% after 4,096. At the middle place after 256 steps the strays' arrows, end to end, are 1e+28 times as long as the total there, and they add up to 0.6% of it
 PASS  Z7: the way that fails: 40 steps to the place straight on, grouped by turns back. The largest group (8 turns back) is 131,434 times the total, and the 9 groups about it add up to 2,625 times the total
 all pass
