@@ -105,6 +105,8 @@ The observer's mark was missed by a little on the first 12 scatters, at the midd
 
 **Three lines of space are untested.** There the printed sum runs over direct links only, with another weight for a hop, and it is right on average only as events get dense. The count itself changes too: events are counted to a block with three sides in space and one in time, so neither the numbers above nor the rule carry over. Light, which has no stops, crosses a single scatter there almost as if it were smooth (Dowker, Henson and Sorkin 2010). With stops, whether a single scatter behaves, and by which rule the whole grows, isn't known here.
 
+**A later test.** If the rule holds, behavior would change where events lie less dense, and that would be something to look for ([docs/INTUITIONS.md](../../../../docs/INTUITIONS.md#where-events-lie-less-dense-things-should-behave-differently)). Nothing here says yet where that would be, since the scatter is even.
+
 **What it would take:**
 
 1. The first test again in three lines of space, with the growth rule written down first.

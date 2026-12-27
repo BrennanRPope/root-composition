@@ -11,6 +11,17 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 27, 2026
 
+### Where events lie less dense, things should behave differently
+
+- *The conjecture (not a result):* if waves keep going only where events lie dense, then behavior should change in a definite way where space is less dense. Seen or not seen, that would be a prediction to test.
+- *Context:* it goes with the entry below, on brief events. On [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) a clock on a single random scatter keeps to its straight path where events lie dense, and smears where they lie loose.
+- *Beside it, our notes and not part of the conjecture:* the page has a rule for it. The square of the whole wave grows by e to the power of the wait over four times the events in a square, a square being one radian of the clock's arrow in time and in space. So fewer events would mean strays sooner, and in a heavy clock before a light one.
+  It is an estimate that the runs bear out, in one line of space, with weights that are borrowed.
+- *What stands in the way:* nothing in the picture says yet where events would be sparser, since the scatter is even everywhere. And the rule counts against itself for heavy things: with one event to each Planck length and Planck time, a proton taken as one clock would last only some fifteen million years, unless three lines of space change the rule.
+- *Tried:* nothing yet. *What it would take:* the rule in three lines of space, then a reason for the density to differ from place to place, and only then a number to hold against an observation.
+- *Known:* that a random scatter of events could leave traces in how things travel is an old question for causal sets. For light in three lines of space one model finds almost none (F. Dowker, J. Henson and R. D. Sorkin, "Discreteness and the transmission of light from distant sources",
+  [arXiv:1009.3058](https://arxiv.org/abs/1009.3058), 2010). A trace that goes with the density from place to place was not searched for in print.
+
 ### Brief events that come and go are what a clock counts
 
 - *The conjecture (not a result):* space isn't still between things. It is full of brief events that come and go, with no grid that stands still under them. They are a candidate for what ticks along a path, the open step four of
