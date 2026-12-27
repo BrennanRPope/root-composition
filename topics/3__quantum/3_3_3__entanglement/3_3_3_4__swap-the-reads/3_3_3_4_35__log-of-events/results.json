@@ -1,0 +1,9 @@
+{
+ "E1 one history, any parties": true,
+ "E2 everyone's view": true,
+ "E3 clocks that meet share a step": true,
+ "E4 if both tick page by page": true,
+ "E5 a tick is one number": true,
+ "E6 a shared event's action": true,
+ "E7 shared actions of one sign": true
+}

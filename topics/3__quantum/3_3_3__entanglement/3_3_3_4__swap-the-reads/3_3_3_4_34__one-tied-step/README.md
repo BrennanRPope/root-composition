@@ -96,8 +96,9 @@ The first result needs nothing of a value but that two of them can be put togeth
 **A lead worth following? Yes, and a more definite one than before.** The question was "why is the order hidden?". It has become "**where would two clocks get a shared step?**" That is a question with places to look.
 
 **What it could become**
+- *The tie from meeting.* [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) finds a tied step between two clocks that met and disagreed, and what is then still missing.
 - *The tie from the paths.* If a clock is made of paths ([3.3.3.4.32](../3_3_3_4_32__each-path-adds-its-motion/README.md)), two clocks could inherit a tied step from paths that have met. It would take a proof that a tie between arrows shows in the clocks' readings as a step in one entry. Then the straight pull would come from the quantum side. Not every road is open: a shared tick of the readings themselves doesn't do it, as said above.
-- *Open question: is the shared step the entanglement itself, and does it belong to the place where the two met?* On the quantum side a tie needs a shared meeting in both pasts (3.3.3.4.10). Nothing here shows that for clocks.
+- *Open question: is the shared step the entanglement itself, and does it belong to the place where the two met?* On the quantum side a tie needs a shared meeting in both pasts (3.3.3.4.10). Nothing here shows that for clocks. [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) takes it up.
 - *The proposal's wording.* 3.3.3.4.24 could name a tied step in place of every table. That would say more plainly what is assumed, and assume no less of the pull. It is for the maintainer to decide.
 - *Other ties.* Whether a tie of another shape is enough, say two entries at once, isn't looked at here.
 

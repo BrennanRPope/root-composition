@@ -1,8 +1,112 @@
-**Tree [3.3.3.4.35-W](../../../../../docs/TREE.md)** · working · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
+**Tree [3.3.3.4.35-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
 
-# A log of events: a proposal, under review
+# A log of events, and of their actions: a proposal, under review
 
-**What this is.** A proposal for how to read the growing log: it is made of events, and particles, places and times are properties of an event. Status: under review, not adopted, and nothing rests on it. Parent: [3.3.3.4](../README.md).
+**What this is.** A proposal for how to read the theory's growing log: it is made of events, the particles, places and times are properties of an event, and what each event adds is its *action*, in the physics sense. **It is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** The page also asks what such events give two clocks and two arrows, and proves how far that goes. Parent: [3.3.3.4](../README.md).
+
+![Left, a net of dots joined by three coloured lines; some dots lie on two or three lines. Right, two clocks' roads that part and meet three times, with ticks marked. They show 0 and 0, then 10 and 8, then 18 and 18](figures/le1_log_of_events.png)
+
+## The proposal
+
+> **1. The log is made of events.** An event says what happened. Who took part, where and when are properties of it, and of those who took part none comes first.
+>
+> **2. It is a log of actions.** Each event has an action, an amount. The action behind a reading is the total over all the events that lie behind it, each counted once.
+
+One participant's record is then a **view**: the events it took part in, in order. It isn't a log of its own.
+
+*Picture:* a shop's log says "an order was placed". The order, the customer and the goods are named in that entry. The entry isn't kept in the customer's file and copied to the order's. Ask for one customer, and you get a view. So a collision of two particles is one entry with two names in it. And when the takings are added up, the order counts once, not once for the customer and once for the goods.
+
+**Which action?** The one in physics: the quantity that a path adds up, and that turns its arrow. For a particle left alone it is its mass times its own clock's time, up to a sign (known). So a tick is an event with one participant, and its action is one mark. That is what [4.1.7](../../../../4__gravity/4_1_7__ticks-along-a-path/README.md) already has: along a straight run a clock's count and an arrow's turn are the same mark, once for each tick.
+
+The parts can be taken one without the other.
+
+## The first test: does a shared event's action belong to both?
+
+[3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) found that a straight pull between clocks needs one step of reading that two far-apart clocks share. Take the action behind a reading here and a reading there together.
+
+**Yes, it belongs to both, because it is counted once.** Add up what lies behind the one and what lies behind the other, and the events behind both are counted twice. Take them away once:
+
+joint(i, j) = own(i) + own(j) − the action of the events behind both
+
+(`jointAction_equal_own_add_own_minus_action_behind_both`). *Shape:* two circles that overlap.
+
+![Two overlapping circles hold the events behind a reading here and a reading there, with an action on each; the event in the overlap counts once](figures/le2_counted_once.png)
+
+For each event this is the operation itself on dial minus one, a + b − a·b: either, or both, is one.
+
+**1. For clocks it is the missing step.** Let two clocks take part in two events together, with one step of action each and opposite signs. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). Nobody put a step into the table. It comes from counting a shared event once.
+
+**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
+
+**3. For the pull it is the same demand again.** The step is there. To make it bind, both clocks have to tick page by page on the joint action, with the order hidden, and on a pull that is ensemble additivity, both ways round (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`). So the action supplies the step and doesn't replace the assumption.
+
+**What is put in.** The size and the sign of a shared event's action. Two events of opposite sign are what the proof uses. Shared events that all have one step of one sign seem to be enough too: counting by threes, through every pull, only the straight ones are left (check E7). That isn't proved for whole numbers.
+
+**What about light?** Light has no ticks, and still it has a phase. So ticks alone aren't the whole action. In a log of events that needn't be a contradiction:
+- a light ray keeps its phase all the way (known), so along the ray nothing is added. The phase was given by the event that sent the light;
+- on [4.1.7.4](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) every leg runs at light speed and has no ticks, and all the turning sits at the corners, that is, at events.
+
+*The gap:* what action such an event has isn't derived anywhere here. A theory of light needs it.
+
+## How much of the theory already reads this way? Most of it
+
+| Where | What it has |
+|---|---|
+| The growing log, [4.4.38](../../../../4__gravity/4_4__time-study/4_4_38__one-hidden-order/README.md) | Births with parents. **Already events.** It doesn't say who took part |
+| One record, [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md) | Each birth names the paths it acts on, one, two or more, and a path is a line of births. **Already the proposal,** in its Lean too (`Act.uses`, `Lines`) |
+| Shared records, [4.5.6](../../../../4__gravity/4_5_6__shared-records/README.md) | Entries that two places both hold. Close: places come first there |
+| The log of one helix, core result 2.7 | One participant only, so there is nothing to choose |
+| Two clocks, [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) | Starts from each clock's own readings, with no event that both share. **This is what would change** |
+
+So the change is smaller than it sounds. It gives one name to what most pages do, and it asks the clocks' pages to do it too.
+
+## The same step without any action put in
+
+The test above gives shared events an action by hand. Can the step come from ticks alone, from events that two clocks merely share?
+
+**The step, yes. What makes it count, no.**
+
+**1. Try the log as it stands.** A log of events has one history in every order, whoever takes part and whatever the rule (`events_leave_same_history_in_every_order`). So a bent pull still hides its order. Being made of events doesn't straighten anything by itself.
+
+**2. Ask what far-apart clocks can say of each other.** Nobody can hold them side by side. What can be said is how far each has gone on *since they last met*. With shared events in the log, that is something the log knows.
+
+**3. Let them meet three times.** One clock travels and comes back while the other stays. Then they show 10 and 8, as relativity has it: a clock that went and came back counts less ([4.1.7.1](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_1__bent-paths/README.md)). Then the other one travels, and they agree again at 18 and 18.
+
+Read them since they last met. Every entry of the table is a part for each clock, but for one. There the two counts differ by what the clocks disagreed on, **and that belongs to both and to neither alone**. It is exactly the tied step of 3.3.3.4.34 (`clocks_that_disagree_once_share_one_tied_step`, where one step stands for the ticks they are apart). If clocks agreed at every meeting there would be none (`own_readings_when_clocks_agree_at_every_meeting`).
+
+*Shape:* a loop of two roads whose counts don't close.
+
+**4. Does it bind the pull? Only with one more assumption.** Suppose both clocks tick *on that table, page by page*: here once for each reading there, and there once for each reading here. Suppose the same is written whichever ticks first. Then the pull is straight, and not otherwise. But that is ensemble additivity again, both ways round (`page_ticks_hide_order_if_and_only_if_pair_tick_local`).
+
+**5. And the log doesn't do that by itself.** In the log a tick writes one number. A tick on every page would have to go up by one whenever a reading does, for the reading now, the left one and the right one alike. No pull does that (`no_pull_ticks_as_one_number_on_every_page`). *Shape:* three slopes that would each have to be one, while for a straight pull they add up to two. A bent one does no better.
+
+| | |
+|---|---|
+| **Given by events with two parties** | a step that belongs to both clocks, as soon as they have met and disagreed |
+| **Still assumed** | that a clock ticks once for each reading of the other, and that the order of the two doesn't show. On a pull that is worth exactly as much as ensemble additivity |
+
+So the open question has moved one step on. It was *where would two clocks get a shared step?* It is now *why would a clock tick on every page of what it shares, and not once?* Paths do just that: their record has a page for each way the others can stand.
+
+## What it gives each side
+
+| | |
+|---|---|
+| **Quantum theory** | A tie is one event with two parties, and its size goes by the event's action (`tie_of_shared_action`). Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`). *Gap:* which action a meeting has |
+| **Relativity** | No shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And clocks that met and disagree share a step (`clocks_that_disagree_once_share_one_tied_step`). *Gap:* that clocks tick on every page of what they share |
+
+`same_view_in_every_order` asks for one thing: of two events with the same participant, one lies behind the other. Take that away and views come in many orders (check E2).
+
+## What would settle it
+
+- *For adopting it:* a result that can be had from events with parties and not from records kept one by one. The shared step of clocks that met is a first small one. A proof that clocks made of paths tick page by page would be a strong one: then the straight pull would follow.
+- *Against:* something in the theory that needs a participant's record to hold what no event says.
+- *If adopted,* by the maintainer, in one part or both: the reading joins the named readings of [AXIOMS](../../../../../docs/AXIOMS.md); 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them; pages about clocks start from shared events. No proof changes. *If withdrawn:* the theorems here stay, since none of them rests on it.
+
+**What it leaves open in the axioms.** Axiom 2a starts from points and their neighbours. To read places as properties of events would have to be squared with that, and isn't done here. Until then the proposal is about who took part and in what order.
+
+**Open questions, not answered here**
+- Is the step that two clocks share the entanglement itself, and does it belong to the event where they met? For paths a tie comes only from a shared meeting ([3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For clocks a shared step comes from meetings as well, and needs them to have disagreed. Whether the two are one thing isn't known.
+- What about something with no shared history at all? Nothing found so far keeps its pull from being bent. In a crowded space it would meet a neighbour almost at once, and stop being different. That is a thought, not tested.
 
 ## Set down before the proof
 
@@ -16,4 +120,50 @@
 
 **Circles to keep out:** 2.11, ensemble additivity or no signalling as a given; an event that is *said* to look the same to both parties, unless that is named as the assumption.
 
+**Added when the actions came in:** a shared event's action only counts as an answer if the step comes from the events. If a joint action for the pair is simply put in, it is compared with ensemble additivity, and called the same demand if it is.
+
 **Said beforehand.** 4.4.38's one history holds for births with any number of parents and any rule. So a rule for a bent pull will still leave one history, whoever takes part in the events.
+
+## How the bars came out
+
+**In part.** The shared step comes from events with two parties, by counting a shared event's action once, or by reading clocks since they last met. That it binds the pull has to be assumed besides, and on a pull that assumption is ensemble additivity. The circles were kept out: the assumption, that clocks tick page by page and hide their order, is named each time and used nowhere else. In the test with actions, the sizes and signs of the shared events are put in by hand, and which event counts for whom comes from the log.
+
+## Files
+
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_35__LogOfEvents.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_35__LogOfEvents.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), under a second. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) le1, le2.
+
+## Assumptions
+
+- The theorems don't rest on the proposal. Events wait for their parents and read nothing else, as in 4.4.38.
+- `same_view_in_every_order`: any two events with one participant are one behind the other.
+- The shared step: three meetings; the second lies behind one reading here and the far clock's two own readings, the third behind that reading and the far clock's reading now. The clocks disagree by one step at the second and agree at the third as at the first.
+- Actions are whole numbers of steps here. The small log has eight events with one participant and two with both; the readings here and there can be any whole numbers.
+- That a clock that went and came back counts less is 4.1.7.1's, with its own assumptions. The numbers 10 and 8 are for travel at three fifths of the speed of light. In the picture the slopes are not to scale.
+- Wherever clocks tick page by page: both clocks have the same pull, with its own zero, and tick page by page. That is a hypothesis of the theorem, not a finding about clocks.
+- E4, E5 and E7 count by threes. The Lean doesn't rest on the script.
+
+## Known vs new
+
+| Piece | Status |
+|---|---|
+| One log of events, with views worked out from it | known: event sourcing in software |
+| One event that names many things, none of them the one it belongs to | known: object-centric event logs (Berti and others 2023), made because filing each event under a single case bends the data |
+| Order from what happened before what, with no shared clock | known: Lamport 1978 |
+| Each party's view is the same in every order of independent steps | known: the theory of traces (Mazurkiewicz 1977) |
+| Events as what the world is made of | known: causal sets (Bombelli, Lee, Meyer and Sorkin 1987); events that carry energy and momentum (Cortês and Smolin 2013); relational quantum theory, where events are interactions between systems (Rovelli 1996, and the Stanford Encyclopedia's entry) |
+| The action of a free particle is its mass times its own time; it turns the arrow; it adds along a path | known: textbook; de Broglie 1924, Feynman 1948 |
+| A turn that only the pair gets, where both went through one event, ties it | known: the controlled phase of quantum computing |
+| Counting what lies behind either of two, once | known: inclusion and exclusion |
+| A clock that went and came back counts less | known: relativity |
+| That a shared event's action, counted once, or two clocks' disagreement at a meeting, is exactly the one tied step, and what else is needed for it to make the pull straight | ours as statements and Lean proofs. A short search on Dec 27, 2026 was for the picture of events, not for this |
+
+## Sources
+
+- L. Lamport, "Time, clocks, and the ordering of events in a distributed system", Commun. ACM 21 (1978) 558–565.
+- A. Berti and others, [*OCEL (Object-Centric Event Log) 2.0 Specification*](https://arxiv.org/pdf/2403.01975), 2023. Looked at for this page.
+- M. Cortês and L. Smolin, [*Energetic causal sets*](https://arxiv.org/abs/1308.2206v1), 2013. Abstract read for this page.
+- [*Relational Quantum Mechanics*](https://plato.stanford.edu/entries/qm-relational/), Stanford Encyclopedia of Philosophy. Looked at for this page.
+- L. Bombelli, J. Lee, D. Meyer and R. Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521–524.
+- A. Mazurkiewicz, *Concurrent program schemes and their interpretations*, Aarhus University, 1977.
+
+Lamport, Bombelli and others, and Mazurkiewicz are cited from general knowledge, not reread.

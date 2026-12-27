@@ -15,6 +15,17 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 27, 2026: a proposed reading, the log is made of events and holds their actions, listed under review
+
+- **What changed:** AXIOMS.md's "Under review" section now holds a proposed reading: the growing log is made of events, those who took part are
+  properties of an event and none comes first, and one participant's record is a view. A second part, which can be taken or left by itself, says that each event has an action
+  in the physics sense, and that the action behind a reading counts every event behind it once. No axiom, core result or adopted reading changes.
+- **Why:** 3.3.3.4.34 found that a straight pull between clocks needs a step that two far-apart clocks share, and a log kept clock by clock has none.
+- **What it fixed:** nothing yet, being a proposal. Page 3.3.3.4.35 proves, without it, that a shared event's action, counted once, is such a step, and that clocks which meet and disagree share one.
+- **What it broke or put at risk:** none known yet. Reading places as properties of events isn't squared with axiom 2a's points.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review), page 3.3.3.4.35 (new). No row in docs/claims.csv, since none may rest on a proposal.
+- **Commit:** this push.
+
 ## Dec 26, 2026: a proposal for core result 2.11, one result with two halves, listed under review
 
 - **What changed:** AXIOMS.md's "Under review" section now holds a proposal that core result 2.11 become one result, that a

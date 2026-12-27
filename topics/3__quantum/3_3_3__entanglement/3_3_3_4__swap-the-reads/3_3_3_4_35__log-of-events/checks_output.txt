@@ -1,0 +1,8 @@
+PASS  E1 one history, any parties: 60 random logs with a bent rule, written in 527 different orders: the same history each time
+PASS  E2 everyone's view: what each went through comes in one order in all of them; take away some of the links from one step to the next, and one view comes in 34 orders
+PASS  E3 clocks that meet share a step: counts at the three meetings 0 and 0, 10 and 8, 18 and 18: read since they last met, one entry is 2 ticks off and no other; clocks that agree at each meeting share nothing
+PASS  E4 if both tick page by page: of all 19683 pulls, 27 hide their order on readings since the last meeting, and they are the 27 straight ones
+PASS  E5 a tick is one number: for one place of the tie 27, 27 and 27 pulls would do, for all three places none does
+PASS  E6 a shared event's action: ten events, two of them shared with one step of action each and opposite signs: added up once, one entry is a step more and no other; counted twice, there is no such entry
+PASS  E7 shared actions of one sign: of all 19683 pulls, 27 hide their order when both tick page by page, the straight ones again
+7/7 pass
