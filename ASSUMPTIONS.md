@@ -87,6 +87,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoTimePaths` | 7 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 67 | 9 |
+| `CausalComposition.Topics.Lean_3_3_3_4_34__OneTiedStep` | 19 | 2 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
@@ -146,7 +147,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_4_29_32_1_2__NoSharedZero` | 13 | 7 |
 | `CausalComposition.Topics.Lean_4_4_29_32_1_3__ManyCells` | 11 | 0 |
 | `CausalComposition.Topics.Lean_4_4_29_32_1_3__OneJointZero` | 74 | 22 |
-| `CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick` | 260 | 61 |
+| `CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick` | 261 | 61 |
 | `CausalComposition.Topics.Lean_4_4_29_32_1__ReadingsFromCore` | 30 | 3 |
 | `CausalComposition.Topics.Lean_4_4_29_32__WhyComplex` | 32 | 20 |
 | `CausalComposition.Topics.Lean_4_4_29_37__TwistCost` | 9 | 0 |

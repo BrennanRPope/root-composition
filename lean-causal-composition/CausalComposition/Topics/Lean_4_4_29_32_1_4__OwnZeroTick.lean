@@ -964,31 +964,29 @@ theorem ownZero_reads_differences (P : Int → Int → Int → Int) (h : KeepsOw
   rw [a, b, c] at e
   exact e.symm
 
-/-- **Midpoints make a straight line in both differences.** Plain words: if, about every point and in every
-whole-number direction, the pull's two ends add to twice its middle, the pull is a straight line in both differences
-at once. Formally: Q(c + v) + Q(c − v) = 2Q(c) for all c, v ∈ ℤ² gives Q affine. Rows and columns are lines
-(`secondDiff_line`), and the one diagonal midpoint at the origin kills the cross term. Shared by the plain and the
-steered routes (`pairNoSignal_affine`, `steeredPair_affine`). -/
-theorem midpoint_affine (Q : Int × Int → Int)
-    (hm : ∀ c1 c2 a b : Int, Q (c1 + a, c2 + b) + Q (c1 - a, c2 - b) = Q (c1, c2) + Q (c1, c2)) (d1 d2 : Int) :
+/-- **Midpoints one step away make a straight line in both differences.** Plain words: about every point, one step to either side in the first difference adds
+to twice the middle, and so does one step in the second. Then every row and every column is evenly spaced, and one diagonal midpoint, at the origin, rules out a
+twist. Shape: a sheet ruled both ways and level on one diagonal is flat. Formally: Q(c₁ + 1, c₂) + Q(c₁ − 1, c₂) = 2Q(c₁, c₂), the same in c₂, and
+Q(1, 1) + Q(−1, −1) = 2Q(0, 0) give Q affine. Rows and columns are lines (`secondDiff_line`), and the diagonal kills the cross term. -/
+theorem one_step_midpoints_affine (Q : Int × Int → Int) (across : ∀ c1 c2, Q (c1 + 1, c2) + Q (c1 - 1, c2) = Q (c1, c2) + Q (c1, c2))
+    (along : ∀ c1 c2, Q (c1, c2 + 1) + Q (c1, c2 - 1) = Q (c1, c2) + Q (c1, c2)) (diagonal : Q (1, 1) + Q (-1, -1) = Q (0, 0) + Q (0, 0)) (d1 d2 : Int) :
     Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) := by
-  have row : ∀ y d, Q (d, y) = Q (0, y) + d * (Q (1, y) - Q (0, y)) := fun y =>
-    secondDiff_line (fun d => Q (d, y)) fun c => by
-      have m := hm c y 1 0
-      rw [Int.add_zero, Int.sub_zero] at m
-      exact m
-  have col : ∀ x d, Q (x, d) = Q (x, 0) + d * (Q (x, 1) - Q (x, 0)) := fun x =>
-    secondDiff_line (fun d => Q (x, d)) fun c => by
-      have m := hm x c 0 1
-      rw [Int.add_zero, Int.sub_zero] at m
-      exact m
-  have diag := hm 0 0 1 1
-  have e1 : ((0 : Int) + 1, (0 : Int) + 1) = (1, 1) := rfl
-  have e2 : ((0 : Int) - 1, (0 : Int) - 1) = (-1, -1) := rfl
-  rw [e1, e2, row (-1) (-1), col 0 (-1), col 1 (-1)] at diag
+  have row : ∀ y d, Q (d, y) = Q (0, y) + d * (Q (1, y) - Q (0, y)) := fun y => secondDiff_line (fun d => Q (d, y)) fun c => across c y
+  have col : ∀ x d, Q (x, d) = Q (x, 0) + d * (Q (x, 1) - Q (x, 0)) := fun x => secondDiff_line (fun d => Q (x, d)) fun c => along x c
+  rw [row (-1) (-1), col 0 (-1), col 1 (-1)] at diagonal
   have cross : Q (1, 1) = Q (1, 0) + Q (0, 1) - Q (0, 0) := by constructive_linarith
   rw [row d2 d1, col 0 d2, col 1 d2, cross]
   constructive_ring
+
+/-- **Midpoints make a straight line in both differences.** Plain words: if, about every point and in every
+whole-number direction, the pull's two ends add to twice its middle, the pull is a straight line in both differences
+at once. Formally: Q(c + v) + Q(c − v) = 2Q(c) for all c, v ∈ ℤ² gives Q affine. Midpoints one step away are enough
+(`one_step_midpoints_affine`). Shared by the plain and the steered routes (`pairNoSignal_affine`, `steeredPair_affine`). -/
+theorem midpoint_affine (Q : Int × Int → Int)
+    (hm : ∀ c1 c2 a b : Int, Q (c1 + a, c2 + b) + Q (c1 - a, c2 - b) = Q (c1, c2) + Q (c1, c2)) (d1 d2 : Int) :
+    Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) :=
+  one_step_midpoints_affine Q (fun c1 c2 => by have m := hm c1 c2 1 0; rwa [Int.add_zero, Int.sub_zero] at m)
+    (fun c1 c2 => by have m := hm c1 c2 0 1; rwa [Int.add_zero, Int.sub_zero] at m) (hm 0 0 1 1) d1 d2
 
 /-- **No signal on a pair makes the pull a straight line in both differences at once.** The collections
 {c + v, c − v} and {c, c} share a count and both sums, so every midpoint holds (`midpoint_affine`). -/

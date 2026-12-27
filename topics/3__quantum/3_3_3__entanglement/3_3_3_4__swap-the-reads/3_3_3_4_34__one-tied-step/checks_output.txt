@@ -1,0 +1,8 @@
+PASS  O1 the log hides the order by itself: 5 bent pulls, grown with either clock ticking first: the two ticks put together are the table's last entry by both routes
+PASS  O2 bent pulls pass on own readings: on 169 tables of own readings all 5 bent and 8 straight pulls hide their order; on 60 other tables only the straight ones do
+PASS  O3 which tables these are: of 729 tables, 81 come from own readings, and they are the ones on which a gap here is the same on every far page
+PASS  O4 one tied step is enough: of all 19683 pulls, 27 hide their order with one tied step, and they are the 27 straight ones
+PASS  O5 arrows: 81 steps don't care how long the arrow is, and all of them hide their order on own arrows, 72 bent ones too; with one tied step 9 of all 19683 are left, the 9 that add
+PASS  O6 counting over runs: run by run the bent pull hides its order, matched clocks or not; but its pull on the average reading isn't the average of its pulls, and a straight one's is
+PASS  O7 the joint last entry: written along the rows it is 2, along the columns 4, for the bent pull; calling it one number is what was to be shown
+7/7 pass

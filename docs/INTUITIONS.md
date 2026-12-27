@@ -84,6 +84,17 @@ the idea was already in print, so that nobody reads a match with the literature 
   cost, and in a trial it fades. A path's tick with nothing across at first makes the same mix and keeps the loss in its across part (Lean).
 - *Known:* averages of random turns fade (dephasing).
 
+### The growing log is why far-apart clocks hide their order
+
+- *The conjecture (not a result):* nobody can tell which of two far-apart clocks ticked first because of how the log grows, and that alone makes the pull
+  between clocks straight. Then core result 2.11 would rest on axioms only.
+- *Context:* the growing log is the same in every order of births ([4.4.38](../topics/4__gravity/4_4__time-study/4_4_38__one-hidden-order/README.md)), and a hidden
+  order gives the straight pull ([3.3.3.4.21](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md)).
+- *Tried:* [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md), in Lean. The first half holds. *Miss:* the second doesn't. Clocks that each keep their own
+  readings hide the order whatever pull with its own zero they have, bent ones too.
+- *How it came out:* partly. One step shared by two far-apart clocks makes the pull straight again, and to assume it is worth as much as ensemble additivity. Where they would get it is open; the paths' ties are the place to look.
+- *Known math?* The log's half is confluence. That bent steps are harmless until things are tied is known from quantum theory (Weinberg, Gisin; Polchinski for what it costs to keep the signals out).
+
 ### A clock's value now and before is the arrow
 
 - *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. The arrow of a path through time is what neighbouring clocks show now
