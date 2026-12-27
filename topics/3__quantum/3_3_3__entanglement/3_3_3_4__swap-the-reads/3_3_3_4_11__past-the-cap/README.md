@@ -2,7 +2,7 @@
 
 # Past the cap, the order shows
 
-**What this is.** Why ties stop at 2√2, about 2.83, on the four-question test. A log with a hidden write order could score up to 4 ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md)). Quantum pairs never do.
+**What this is.** Why ties stop at 2√2, about 2.83, on the four-question test. A log with a hidden write order could score up to 4 ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md)). Quantum pairs never do. (A *path* is a path through time: one thing followed from event to event, with a value on it.)
 
 **Dec 25, 2026. Proved, in Lean, for arrows of any size.** Let one end be read the quantum way, and let the far end be anything at all. Score past 2√2, and the near end can tell, by asking twice in a row, which question was asked far away or whether one was asked yet. So an order that never shows stops the score at 2√2.
 
@@ -39,7 +39,7 @@ It is one identity for all arrows, lists and mirrors.
 | **From relativity** | the far event isn't before or after the near ones, so it can't show there: that joins the halves. Without it the score reaches 4 (P5) |
 | **Put in by hand** | mirrors, arrows, and odds as squares at the near end, which 3.3.3.4.8 draws from a hidden order |
 
-**How much the order really does.** For plain pairs with two-valued strands and balanced mirrors, as in the logs so far, the near table can't follow the far question at all (P6). There the cap is quantum theory's alone. The order has work to do when the far question could change *which kind* of arrow arrives. In the case that scores 4, no single near question notices anything; two in a row do (P5).
+**How much the order really does.** For plain pairs with two-valued paths and balanced mirrors, as in the logs so far, the near table can't follow the far question at all (P6). There the cap is quantum theory's alone. The order has work to do when the far question could change *which kind* of arrow arrives. In the case that scores 4, no single near question notices anything; two in a row do (P5).
 
 ## What came of it
 
@@ -69,7 +69,7 @@ A pair tied by quantum theory scores at most 2√2, about 2.83, on the four-ques
 
 **What each side supplies.** Quantum theory: the near arrows and mirrors, which bound each half by what the near end sees when it asks twice. Relativity: that what it sees can't depend on the far question, which joins the two halves.
 
-**Said beforehand.** Known: the cap (Tsirelson 1980); from one quantum end and no signalling (Barnum and others 2010); the sharper form by halves (Carmi and Cohen 2018). For a plain pair of two-valued strands with balanced mirrors, the near table can't depend on the far question anyway, and there the cap is quantum theory's alone. The hidden order has work to do only if the far question could change which kind of arrow arrives.
+**Said beforehand.** Known: the cap (Tsirelson 1980); from one quantum end and no signalling (Barnum and others 2010); the sharper form by halves (Carmi and Cohen 2018). For a plain pair of two-valued paths with balanced mirrors, the near table can't depend on the far question anyway, and there the cap is quantum theory's alone. The hidden order has work to do only if the far question could change which kind of arrow arrives.
 
 ## How the bars came out
 

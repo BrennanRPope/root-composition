@@ -1,15 +1,10 @@
 import CausalComposition.Topics.Lean_3_5_2__EntropyNoise
--- Six facts the page also uses are other library facts, named in the header of the imported file.
-#print axioms EntropyNoise.sq_nn
-#print axioms EntropyNoise.pow_nn
-#print axioms EntropyNoise.pow_le_one'
-#print axioms EntropyNoise.mul_ne_zero'
+-- The facts the page uses from other library files are named in the header of the imported file and on the page.
 #print axioms EntropyNoise.mul_bound
 #print axioms EntropyNoise.certainty_absorbs_iff
 #print axioms EntropyNoise.escort_powers
 #print axioms EntropyNoise.lsum_div
 #print axioms EntropyNoise.div_pow'
-#print axioms EntropyNoise.pow_ne_zero'
 #print axioms EntropyNoise.escort_escort
 #print axioms EntropyNoise.collision_parseval
 #print axioms EntropyNoise.linear_entropy_choi
@@ -21,7 +16,6 @@ import CausalComposition.Topics.Lean_3_5_2__EntropyNoise
 #print axioms EntropyNoise.ball_in_cube
 #print axioms EntropyNoise.compose_stays_in_ball
 #print axioms EntropyNoise.compose_stays_in_octahedron
-#print axioms EntropyNoise.compose_stays_in_cube
 #print axioms EntropyNoise.collision_series
 #print axioms EntropyNoise.map_sq_outer
 #print axioms EntropyNoise.collision_parallel

@@ -25,7 +25,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
@@ -471,7 +471,7 @@ theorem cosTerm_nonneg (t : α) : ∀ k, 0 ≤ cosTerm t k := fun k => by
   refine Moves.prodL_property (fun a : α => 0 ≤ a) (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) (fun _ _ => OrderedFieldFacts.mul_nonneg) _ fun y hy => ?_
   obtain ⟨k, _, rfl⟩ := List.mem_map.mp hy
   have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
-  exact yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg t) (inv_nonneg_of_pos
+  exact yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.mul_self_nonneg t) (inv_nonneg_of_pos
     (yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)))
 
 /-- Once 2k + 1 ≥ t², each size is at most half the one before. -/
@@ -479,7 +479,7 @@ theorem cosTerm_half (t : α) {k : Nat} (hk : t * t ≤ 2 * (k : α) + 1) :
     cosTerm t (k + 1) * 2 ≤ cosTerm t k := by
   have hn := OrderedFieldFacts.natCast_nonneg (α := α) (a := k)
   have hpos : (0 : α) < (2 * (k : α) + 1) * (2 * (k : α) + 2) := yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)
-  have hsq := Moves.Missing.sq_nonneg t
+  have hsq := OrderedFieldFacts.mul_self_nonneg t
   have h2 : 2 * (t * t) ≤ (2 * (k : α) + 1) * (2 * (k : α) + 2) := by
     have h3 : (2 * (k : α) + 1) * 2 ≤ (2 * (k : α) + 1) * (2 * (k : α) + 2) :=
       yield_product_monotone_in_one_input .weak .second (show (2 : α) ≤ 2 * (k : α) + 2 by constructive_linarith)

@@ -24,7 +24,7 @@ Euler's identity is the sentence that joins them. Euler is known; reading it thr
 Checks:
 - `checks.py` writes `checks_output.txt`: **42/42 pass** (numpy only).
 - `chain-resolves/checks.py`: **18/18 pass**.
-- Lean: [Lean_3_1_5__EIPi.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean), 17 small integer identities, **compiled** in the shared library as `FusedAlgebra.Topics.Lean_3_1_5__EIPi` (standard axioms only, no `sorry`).
+- Lean: [Lean_3_1_5__EIPi.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean), small integer identities, in the library as `FusedAlgebra.Topics.Lean_3_1_5__EIPi` (standard axioms only, no `sorry`).
 
 Method (Nov 25): build from published work. Anything beyond the sources is labeled *ours*.
 

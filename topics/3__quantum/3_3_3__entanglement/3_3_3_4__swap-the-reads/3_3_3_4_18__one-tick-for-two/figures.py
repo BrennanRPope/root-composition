@@ -15,7 +15,7 @@ P = {(0, 0): (0, 2), (1, 0): (2.6, 2), (0, 1): (0, 0), (1, 1): (2.6, 0)}; W = ("
 for p, q, c in (((0, 0), (1, 0), BLUE), ((0, 1), (1, 1), BLUE), ((0, 0), (0, 1), ORANGE), ((1, 0), (1, 1), ORANGE)): a.plot(*zip(P[p], P[q]), color=c, lw=4, zorder=0)
 for k, (x, y) in P.items():
     a.add_patch(Circle((x, y), .5, fc="white", ec=GREY, lw=1.6)); a.text(x, y + .16, W[k[0]], ha="center", va="center", color=BLUE, fontsize=11); a.text(x, y - .16, W[k[1]], ha="center", va="center", color=ORANGE, fontsize=11)
-a.text(1.3, 1.86, "first strand\nmoves", ha="center", va="top", color=BLUE); a.text(-.14, 1, "second strand\nmoves", ha="right", va="center", color=ORANGE)
+a.text(1.3, 1.86, "first path\nmoves", ha="center", va="top", color=BLUE); a.text(-.14, 1, "second path\nmoves", ha="right", va="center", color=ORANGE)
 a.set_xlim(-1.7, 3.3); a.set_ylim(-.7, 2.75); a.set_aspect("equal"); a.axis("off")
 t, s = math.degrees(math.acos(.8)), math.degrees(math.acos(.6))
 a = fig.add_subplot(g[0, 5:]); a.set_title("How far the hand for both of them turns, strength 1/10 each", loc="left", fontsize=13)

@@ -54,7 +54,7 @@ def ofConstructiveReals {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrde
       (mul_holds (x := x) (y := y) ⟨x.lo_le_hi n, OrderedFieldFacts.le_refl⟩ ⟨y.lo_le_hi n, OrderedFieldFacts.le_refl⟩).2
   mul_self a := by
     induction a using BracketConstructiveReal.ind with
-    | h x => exact ⟨Bracket.mul x x, rfl, fun n => OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg (x.lo n))
+    | h x => exact ⟨Bracket.mul x x, rfl, fun n => OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_self_nonneg (x.lo n))
         (mul_holds (holds_lo x n) (holds_lo x n)).2⟩
   eq_zero := by
     rintro _ ⟨x, rfl, hx⟩ ⟨y, hy, hy0⟩

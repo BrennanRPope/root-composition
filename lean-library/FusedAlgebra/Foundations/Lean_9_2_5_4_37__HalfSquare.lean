@@ -242,10 +242,10 @@ open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem bell_nonneg (t : α) : ofRat (0 : α) ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
+theorem bell_nonneg (t : α) : ofRat (0 : α) ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.mul_self_nonneg t)).1
 
 theorem bell_falls {u v : α} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ exp (-(u * u)) :=
-  exp_neg_antitone (Moves.Missing.sq_nonneg u) (sq_le_sq_of hu h)
+  exp_neg_antitone (OrderedFieldFacts.mul_self_nonneg u) (sq_le_sq_of hu h)
 
 end Generic
 section GenericNumber2
@@ -410,7 +410,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α]
 
 theorem row_nonneg (x s : α) : 0 ≤ x * x + (x * s) * (x * s) := by
-  have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg (x * s); constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg x; have := OrderedFieldFacts.mul_self_nonneg (x * s); constructive_linarith
 
 end Generic
 section GenericNumber5

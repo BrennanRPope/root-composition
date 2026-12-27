@@ -2,7 +2,7 @@
 --  nonzero fractions, and op_adds and opn_arrow take the slopes' exponent form as hypotheses. That the exponent map
 --  is one to one is not proved here.
 import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -280,7 +280,7 @@ theorem odd_two_blocks (w y : Moves.Fraction) (hw : 0 < w) (hy : y ≠ 0) :
   intro hr
   have hpos : 0 < 2 * w * (y * y) := by
     have : 0 < y * y := by
-      have h0 := Moves.Missing.sq_nonneg y
+      have h0 := OrderedFieldFacts.mul_self_nonneg y
       have h1 : y * y ≠ 0 := fun h0 => hy ((OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0).elim id id)
       exact OrderedFieldFacts.lt_of_le_imp_false fun h2 => h1 (Std.le_antisymm h2 h0)
     exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (by decide : (0 : Moves.Fraction) < 2) hw) this

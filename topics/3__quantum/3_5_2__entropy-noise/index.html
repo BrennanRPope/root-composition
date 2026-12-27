@@ -190,14 +190,15 @@ pre,.scroll{overflow-x:auto}
 
 <section class="band" id="lean"><div class="wrap">
   <h2>What Lean proves, and what it doesn't</h2>
-  <p><code>lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean</code>: core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, each using only Lean's standard axioms (list in <code>lean/theorems.tsv</code>). The library's build compiles it.</p>
+  <p><code>lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean</code>: core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, each using only Lean's standard axioms, without choice. The library's build compiles it and lists every theorem with its axioms in <code>lean-causal-composition/theorems.tsv</code>.</p>
   <ul>
-    <li>The weight: certainty absorbs exactly at k = −1; weights compose by the union rule; Carnot's 1 − T₀/T cascades; escorts of escorts multiply their orders.</li>
+    <li>The weight: certainty absorbs exactly at k = −1; escorts of escorts multiply their orders.</li>
     <li>The tetrahedron: Parseval Σp² = (1 + |λ|²)/4; linear entropy (3 − |λ|²)/4; Σp² ≤ ½ iff inside the midsphere; corner, centre and edge-midpoint values; octahedron inside the ball inside the cube; all three absorb under composition; collision sums in series and in parallel; the depolarizing diagonal.</li>
     <li>Stacking: the pattern's linear entropy climbs at weight −1; the net channel is purer for every n; the n = 2 gap is a square.</li>
     <li>The 3-bit code: syndromes are body diagonals; syndrome chances in λ; the vote's failure is the cube's top two layers; an alarm leaves one fresh coin; the chain rule for any log-like L.</li>
-    <li>Nishimori: tanh K = 1 − 2p; the Kramers–Wannier lens sends λ to p/(1 − p); decimation is the bit-flip law.</li>
+    <li>Nishimori: tanh K = 1 − 2p; the Kramers–Wannier lens sends λ to p/(1 − p).</li>
   </ul>
+  <p>Three facts this page uses are proved in other library files: weights compose by the union rule (<code>InfoFused.gini_simpson</code>), Carnot's 1 − T₀/T cascades (<code>ThermoFused.carnot_series</code>), and decimation is the bit-flip rule (<code>InfoFused.bsc_polarization</code>).</p>
   <p class="muted">Not in Lean, because core Lean has no real numbers or logarithms: Shannon and von Neumann entropy as numbers, the hashing bound and its 0.18929 point, the 0.8107 plane, King's formula, that the octahedron is exactly the entanglement-breaking set, Baez's identity, and h(p) = ½ at 0.1100. All of these are in <code>checks.py</code> (45 checks, output in <code>checks_output.txt</code>). The surface-code thresholds 0.103 and 0.1093 are from the literature and the noise page's simulation, not re-run here.</p>
   <p class="muted">Files in this page's folder: index.html, lean/Lean_3_5_2__CheckEntropyNoise.lean, lean/theorems.tsv, checks.py, checks_output.txt, figures.py, figures/. The Lean file is in the library: lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean. Builds on the quantum noise, information theory, thermodynamics and statistics pages.</p>
   <p class="muted">References: Tsallis, J. Stat. Phys. 1988; Bennett, DiVincenzo, Smolin and Wootters, Phys. Rev. A 1996; King, J. Math. Phys. 2002; Ruskai, Rev. Math. Phys. 2003; Horodecki, Shor and Ruskai, Rev. Math. Phys. 2003; Baez, "Rényi entropy and free energy", 2011; Beck and Schlögl, Thermodynamics of Chaotic Systems 1993 (escorts); Nishimori, Prog. Theor. Phys. 1981; Nishimori and Nemoto, J. Phys. Soc. Japan 2002; Dennis, Kitaev, Landahl and Preskill, J. Math. Phys. 2002; Landauer, IBM J. Res. Dev. 1961.</p>

@@ -16,7 +16,7 @@
 
 **Lead worth following:** Klauder's *affine quantization* is built on this very group, with [Q, D] = iħQ in place of [Q, P] = iħ. It is the closest existing bridge from our affine twist to quantum mechanics, and it is where the order dial's i would enter. Next step: see whether the dial k (and its centre −1/k) has a natural meaning there.
 
-Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: [Lean_3_1__WhyI.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1__WhyI.lean), 21 small integer identities, **compiled** in the shared library (`CausalComposition.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
+Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: [Lean_3_1__WhyI.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1__WhyI.lean), small integer identities, in the physics library (`CausalComposition.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
 
 Method (Nov 25): build from existing published work, not new inventions. Every claim below cites its source; anything beyond the sources is labeled *ours*.
 

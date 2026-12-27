@@ -1,5 +1,5 @@
 /-
-  Tests of Lean_3_3_3_4_30__WhatSetsAClocksRate: what moves between two cells, a turn by a hand's own square, and a turn for each two strands.
+  Tests of Lean_3_3_3_4_30__WhatSetsAClocksRate: what moves between two cells, a turn by a hand's own square, and a turn for each two paths.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_30__WhatSetsAClocksRate
@@ -23,8 +23,8 @@ open WhatSetsAClocksRate CircleOp
 -- On pages with a count the same hand (1, 0) is turned by the page's count: not at all with none there, by a quarter turn with one, by a half turn with two.
 #guard [0, 1, 2].map (fun n => [false, true].map fun part => turnByCount (fun n : Nat => (ComplexNumber.imaginaryUnit : ComplexNumber Int) ^ n) (fun x => if x.2 then 0 else 1) (n, part)) = [[1, 0], [0, 1], [-1, 0]]
 
--- Pairs among none, one, two, three and four strands: 0, 0, 1, 3 and 6. With a quarter turn for each pair: 1, 1, i, −i, −1.
+-- Pairs among none, one, two, three and four paths: 0, 0, 1, 3 and 6. With a quarter turn for each pair: 1, 1, i, −i, −1.
 #guard [0, 1, 2, 3, 4].map (pairTurn (ComplexNumber.imaginaryUnit : ComplexNumber Int)) = [⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨-1, 0⟩]
--- All pages with hand 1. After one tick the gap from two strands to three is 2 quarter turns: −1. After two ticks it is 4, so back to 1. From none to one it never moves.
+-- All pages with hand 1. After one tick the gap from two paths to three is 2 quarter turns: −1. After two ticks it is 4, so back to 1. From none to one it never moves.
 #guard [1, 2].map (fun ticks => SinePullOnArrows.gap (afterTicks (ComplexNumber.imaginaryUnit : ComplexNumber Int) (fun _ => 1) ticks 2) (afterTicks ComplexNumber.imaginaryUnit (fun _ => 1) ticks 3)) = [⟨-1, 0⟩, ⟨1, 0⟩]
 #guard SinePullOnArrows.gap (afterTicks (ComplexNumber.imaginaryUnit : ComplexNumber Int) (fun _ => 1) 5 0) (afterTicks ComplexNumber.imaginaryUnit (fun _ => 1) 5 1) = 1

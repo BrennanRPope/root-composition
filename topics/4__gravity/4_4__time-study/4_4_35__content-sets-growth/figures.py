@@ -30,7 +30,7 @@ for col, (content, lab) in enumerate(((None, "Nothing there: the marks drift apa
         on = content and 26 <= k <= 34
         pts = [(a, t) for a, t in zip(q, ts) if abs(a) < 1900]
         c.line([p.at(*z) for z in pts], RED if on else BLUE, 2.4 if k in (22, 38) else 1.4)
-c.text(30, 596, "Shaded: where the clump sits. It takes a little off the number of new strands that start there, every row, for good.", 14, INK)
+c.text(30, 596, "Shaded: where the clump sits. It takes a little off the number of new paths that start there, every row, for good.", 14, INK)
 save_small(c, "figures/cg1_fall_together.png")
 
 # ---- cg2: bend against content turns
@@ -59,7 +59,7 @@ save_small(c, "figures/cg2_bend.png")
 # ---- cg3: the local rule
 c = Canvas(1000, 320)
 c.text(30, 18, "How space grows: an event splits in two", 21, bold=True)
-c.text(30, 50, "Strands run up, half to the left and half to the right. Red strands are new.", 14, GREY)
+c.text(30, 50, "Paths run up, half to the left and half to the right. Red paths are new.", 14, GREY)
 
 
 def net(x0, title, split):

@@ -8,7 +8,7 @@ Nov 26, 2026. The maintainer asked to work on the tunnelling lead that `closed-l
 explore it freely: "just trying out the model and maybe seeing if there's anything that comes of it".
 Checks: `checks.py` → `checks_output.txt`, **37/37 pass**; rewinds: `rewind_checks.py` → `rewind_checks_output.txt`,
 **14/14 pass** (numpy, scipy, mpmath, sympy; key laws polished to 30
-digits). Pictures: `figures.py` → `figures/`. Lean: [Lean_3_5_3__Tunnelling.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_5_3__Tunnelling.lean), 10 polynomial identities (3 added with the rewind), compiled in the shared library as
+digits). Pictures: `figures.py` → `figures/`. Lean: [Lean_3_5_3__Tunnelling.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_3_5_3__Tunnelling.lean), polynomial identities, in the physics library as
 `CausalComposition.Topics.Lean_3_5_3__Tunnelling` (as written).
 
 ## What came out, in one paragraph

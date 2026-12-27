@@ -1,6 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
@@ -345,11 +345,11 @@ theorem shell_bounded (s : α) (hs : s < 0) (x : (α × α) × (α × α)) (h : 
     x.1.1 * x.1.1 ≤ 1 ∧ x.1.2 * x.1.2 ≤ 1 ∧ (-s) * (x.2.1 * x.2.1) ≤ 1 ∧ (-s) * (x.2.2 * x.2.2) ≤ 1 := by
   obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
   simp only [dnorm] at h ⊢
-  have e1 := Moves.Missing.sq_nonneg a1
-  have e2 := Moves.Missing.sq_nonneg a2
+  have e1 := OrderedFieldFacts.mul_self_nonneg a1
+  have e2 := OrderedFieldFacts.mul_self_nonneg a2
   have ns : (0 : α) ≤ -s := by constructive_linarith
-  have e3 : (0 : α) ≤ (-s) * (b1 * b1) := OrderedFieldFacts.mul_nonneg ns (Moves.Missing.sq_nonneg b1)
-  have e4 : (0 : α) ≤ (-s) * (b2 * b2) := OrderedFieldFacts.mul_nonneg ns (Moves.Missing.sq_nonneg b2)
+  have e3 : (0 : α) ≤ (-s) * (b1 * b1) := OrderedFieldFacts.mul_nonneg ns (OrderedFieldFacts.mul_self_nonneg b1)
+  have e4 : (0 : α) ≤ (-s) * (b2 * b2) := OrderedFieldFacts.mul_nonneg ns (OrderedFieldFacts.mul_self_nonneg b2)
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_linarith
 
 
@@ -357,7 +357,7 @@ theorem shell_bounded (s : α) (hs : s < 0) (x : (α × α) × (α × α)) (h : 
 
 /-- Complex (u² = −1): no reading down to fractions. -/
 theorem complex_no_channel (r : α) : ¬ (r * r = 0 * r + -1) := by
-  have := Moves.Missing.sq_nonneg r; constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg r; constructive_linarith
 
 /-- Dual (u² = 0): exactly one reading, u ↦ 0. -/
 theorem dual_one_channel (r : α) : r * r = 0 * r + 0 ↔ r = 0 := by
@@ -391,7 +391,7 @@ theorem pair_readings (r : α × α) (h : cmul r r = (-1, 0)) : r = (0, 1) ∨ r
     rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero this with h | h
     · left; congr 1; constructive_linarith
     · right; congr 1; constructive_linarith
-  · subst hv; have := Moves.Missing.sq_nonneg u; exfalso; constructive_linarith
+  · subst hv; have := OrderedFieldFacts.mul_self_nonneg u; exfalso; constructive_linarith
 
 /-! ## D. Picking a direction, and the quaternion pair -/
 
@@ -425,7 +425,7 @@ theorem quaternion_pair_no_reading :
   simp only at j4
   have hb : b = 0 := Std.le_antisymm (by constructive_linarith) (by constructive_linarith)
   subst hb; subst hc; subst hd
-  have := Moves.Missing.sq_nonneg a; constructive_linarith
+  have := OrderedFieldFacts.mul_self_nonneg a; constructive_linarith
 
 end OrderedField
 

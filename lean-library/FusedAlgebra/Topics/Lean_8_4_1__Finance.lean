@@ -31,7 +31,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
@@ -62,7 +62,7 @@ theorem gordon (q j : Moves.Fraction) (h : q * (1 + j) = 1) : ∀ N, j * gsum q 
   rw [OrderedFieldFacts.pow_zero] at t
   calc _ = j * gsum q N + -1 + 1 := by constructive_ring
     _ = _ := by rw [t]; constructive_ring
--- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_nonneg'`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -89,7 +89,7 @@ theorem power_mean {x y : Moves.Fraction} (hx : 0 ≤ x) (hy : 0 ≤ y) : ∀ n 
     constructive_linarith
 
 theorem drag_le (m s : Moves.Fraction) : (1 + m + s) * (1 + m - s) ≤ (1 + m) ^ 2 := by
-  rw [drag]; have h := Moves.Missing.sq_nonneg s
+  rw [drag]; have h := OrderedFieldFacts.mul_self_nonneg s
   rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, OrderedFieldFacts.one_mul, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, OrderedFieldFacts.one_mul]
   constructive_linarith
 
@@ -105,7 +105,7 @@ theorem am_hm {u v x y : Moves.Fraction} (hu : 0 < u) (hv : 0 < v) (hx : x * u =
     rcases (OrderedFieldFacts.le_total (a := 0) (b := y)) with h | h
     · exact h
     · have := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.le_of_lt hv) (by constructive_linarith : (0:Moves.Fraction) ≤ -y); constructive_linarith
-  have p := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hx0 hy0) (Moves.Missing.sq_nonneg (u - v))
+  have p := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hx0 hy0) (OrderedFieldFacts.mul_self_nonneg (u - v))
   -- (x + y)(u + v) = 2 + xv + yu >= 4, and c (u + v) = 2
   have e : (x + y) * (u + v) = x * u + y * v + (x * v + y * u) := by constructive_ring
   have p' : 0 ≤ x * v + y * u - 2 := by rw [key]; exact p

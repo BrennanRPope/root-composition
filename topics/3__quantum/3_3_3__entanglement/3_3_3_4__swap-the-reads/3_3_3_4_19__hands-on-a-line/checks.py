@@ -30,7 +30,7 @@ for k, m in PAIRS:
     for T in range(1, 9):
         A, S = turned(k, m, A, S); here = [A[j] ** 2 + S[j] ** 2 for j in range(L)]; reach &= sum(here) == 1 and all(here[j] == 0 for j in range(L) if abs(j - j0) > T)
         if T == 1: odds &= here[j0] == F(k * k, N) and here[j0 - 1] + here[j0 + 1] == F(m * m, N)
-check("L4 a strand leaves its cell with odds equal to the strength", odds, "one tick, seven strengths")
+check("L4 a path leaves its cell with odds equal to the strength", odds, "one tick, seven strengths")
 check("L5 after T ticks it is never found more than T cells away", reach, "T up to 8; the hands of 3.3.3.4.17 stretched to a line had 0.81 % two or more cells off after one")
 def run(k, m, T):
     L = 2 * T + 21; c = L // 2; A, S = [0.0] * L, [0.0] * L; A[c] = 1.0

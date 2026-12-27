@@ -1,4 +1,4 @@
-"""Helpers for page 4.4.38: the history of 4.4.37 born one event at a time, with no rows. A birth happens where two strands meet; it
+"""Helpers for page 4.4.38: the history of 4.4.37 born one event at a time, with no rows. A birth happens where two paths meet; it
 reads its two parents and writes one event, or two neighbours when there is room for two. Whole numbers only; plain Python."""
 import heapq
 import random
@@ -7,7 +7,7 @@ ONE = 2 ** 32
 
 
 class Birth:
-    __slots__ = ("left", "right", "events", "chain", "past", "count", "strands")
+    __slots__ = ("left", "right", "events", "chain", "past", "count", "paths")
 
 
 class Event:
@@ -39,7 +39,7 @@ class Log:
         for i, (room, gain, toll) in enumerate(first):
             b = Birth()
             b.left = b.right = None
-            b.chain, b.past, b.strands = 0, 0, 0
+            b.chain, b.past, b.paths = 0, 0, 0
             self.write(b, [(room, gain, toll)], 1, (i,))
             row.append(b.events[0])
         for a, b in zip(row, row[1:]):
@@ -64,7 +64,7 @@ class Log:
         self.births.append(b)
 
     def offer(self, a, b):
-        """Two neighbours exist, so the strands between them can meet: a birth is ready."""
+        """Two neighbours exist, so the paths between them can meet: a birth is ready."""
         chain = 1 + max(a.birth.chain, b.birth.chain)
         if chain > self.depth:
             return

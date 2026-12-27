@@ -11,7 +11,8 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace EllipticS3
@@ -48,10 +49,10 @@ theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (slope_of_
 
 /-! ### 2. The turning country has no real wall: no rational eigenvalue when k² < 4q -/
 
--- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg_rat`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem turning_no_wall (k q l : Moves.Fraction) (h : k * k < 4 * q) : l * l - k * l + q ≠ 0 := by
-  have hs := Moves.Missing.sq_nonneg (2 * l - k)
+  have hs := OrderedFieldFacts.mul_self_nonneg (2 * l - k)
   intro h0
   have : 4 * (l * l - k * l + q) = (2 * l - k) * (2 * l - k) + (4 * q - k * k) := by constructive_ring
   constructive_linarith

@@ -45,11 +45,11 @@ for marks, base in jw.BASES.items():
     for k in (0, 1, 2):
         h = jw.History(jw.Rule(base, k), 3, 30, 3.0)
         for_rule.append(max(h.into.values()))
-check("J1 every event sends one strand left and one right, and never receives more than one from each side, joined or not; where none arrives a new strand starts",
+check("J1 every event sends one path left and one right, and never receives more than one from each side, joined or not; where none arrives a new path starts",
       max(for_rule) == 1, "1, 2 or 4 marks a wedge, k = 0, 1, 2; about 3500 events each")
 r1 = jw.Rule(jw.BASES[1], 1)
 some = jw.events(3, 25, 2.5)
-check("J2 the golden boost carries the whole history onto itself, strands included",
+check("J2 the golden boost carries the whole history onto itself, paths included",
       all(jw.mul(f, (1, 1)) == g for m in jw.BASES for rule in [jw.Rule(jw.BASES[m], 1)] for e in some for f, g in zip(rule.outgoing(e), rule.outgoing(jw.mul(e, (1, 1))))),
       f"{len(some)} events, three rules")
 
@@ -69,7 +69,7 @@ for e in order:
 for e in reversed(order):
     x, y = (wire[f, side] for side, f in enumerate(r1.outgoing(e)))
     wire[e, 0], wire[e, 1] = (22 * x - 7 * y) % p_, (y - 3 * x) % p_
-check("J3 it still undoes exactly", all(wire[key] == v for key, v in fresh.items()), f"{len(order)} events, {len(fresh)} new strands' values back, none wrong")
+check("J3 it still undoes exactly", all(wire[key] == v for key, v in fresh.items()), f"{len(order)} events, {len(fresh)} new paths' values back, none wrong")
 
 # ---- signals cross
 ratios = {}
@@ -87,7 +87,7 @@ fibs = {k: jw.fib(2 * k + 2) / jw.fib(2 * k) for k in (1, 2, 3)}
 check("J4 signals now cross every wedge, each in the same ratio of ages: a ratio of Fibonacci numbers, where light takes φ²",
       all(abs(ratios[k] / fibs[k] - 1) < 0.03 for k in fibs), "; ".join(f"k = {k}: {ratios[k]:.3f} against {jw.fib(2*k+2)}/{jw.fib(2*k)} = {fibs[k]:.4f}" for k in fibs) + f"; light {jw.PHI**2:.4f}")
 off = max(abs(jw.rapidity(jw.add(rule.left(e), rule.right(e))) - jw.rapidity(e)) for rule in [r1] for e in some)
-check("J5 the joining brings back no shared frame: at each event the strands' arrow still points away from the beginning, to within half a wedge",
+check("J5 the joining brings back no shared frame: at each event the paths' arrow still points away from the beginning, to within half a wedge",
       off <= jw.W / 2 + 1e-9, f"largest lean {off:.3f} in rapidity, half a wedge {jw.W/2:.3f}")
 
 # ---- ties
@@ -100,8 +100,8 @@ near = [t / e for row in rows1 for (t, e), g in zip(row, GAPS) if g <= 1.5]
 check("J6 with one mark a wedge the tie follows the gap across wedge edges, at the value worked out from the rule with nothing fitted, up to a gap of 1.5",
       0.93 < min(near) and max(near) < 1.05, "tie over expected at gaps 0.5, 1, 1.5, two places: " + ", ".join(f"{x:.2f}" for x in near))
 far = [rows1[i][-1][0] / 57 for i in (0, 1)]
-check("J7 (a miss, kept) then it sticks: a cut can run back to the beginning along a wedge edge, where new strands start in step, at 4 strands per unit of age for both ends together",
-      all(3.6 < x < 4.6 for x in far), f"at gap 4: {far[0]:.2f} and {far[1]:.2f} per unit of age; the unjoined history never ties more than {top0} strands, at any gap")
+check("J7 (a miss, kept) then it sticks: a cut can run back to the beginning along a wedge edge, where new paths start in step, at 4 paths per unit of age for both ends together",
+      all(3.6 < x < 4.6 for x in far), f"at gap 4: {far[0]:.2f} and {far[1]:.2f} per unit of age; the unjoined history never ties more than {top0} paths, at any gap")
 at25 = [[row[4][0] / row[4][1] for row in rows] for rows in (rows1, rows2)]
 check("J8 two marks a wedge spread the starts more evenly, and the tie follows the gap further", min(at25[1]) > max(at25[0]),
       f"tie over expected at gap 2.5: one mark {at25[0][0]:.2f}, {at25[0][1]:.2f}; two marks {at25[1][0]:.2f}, {at25[1][1]:.2f}")

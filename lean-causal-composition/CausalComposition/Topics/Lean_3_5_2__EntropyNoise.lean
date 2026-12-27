@@ -49,7 +49,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import CausalComposition.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
@@ -63,7 +63,7 @@ open CircleOp
 
 /-! ## Small order facts on Moves.Fraction (core has no `nlinarith`) -/
 
--- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_nn`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -220,7 +220,7 @@ theorem octahedron_in_ball (x y z u v w : Moves.Fraction)
 
 /-- Ball inside the cube. -/
 theorem ball_in_cube (x y z : Moves.Fraction) (h : x * x + y * y + z * z ≤ 1) : x * x ≤ 1 := by
-  have := Moves.Missing.sq_nonneg y; have := Moves.Missing.sq_nonneg z; constructive_arith
+  have := OrderedFieldFacts.mul_self_nonneg y; have := OrderedFieldFacts.mul_self_nonneg z; constructive_arith
 
 /-- Composition multiplies coordinates (QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates …), and a coordinate
     of a real channel lies in [−1, 1].  So composing never leaves the ball … -/
@@ -228,9 +228,9 @@ theorem compose_stays_in_ball (ax ay az bx b_y bz : Moves.Fraction)
     (hx : bx * bx ≤ 1) (hy : b_y * b_y ≤ 1) (hz : bz * bz ≤ 1) :
     (ax * bx) * (ax * bx) + (ay * b_y) * (ay * b_y) + (az * bz) * (az * bz)
       ≤ ax * ax + ay * ay + az * az := by
-  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx (Moves.Missing.sq_nonneg ax)
-  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy (Moves.Missing.sq_nonneg ay)
-  have e3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hz (Moves.Missing.sq_nonneg az)
+  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx (OrderedFieldFacts.mul_self_nonneg ax)
+  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy (OrderedFieldFacts.mul_self_nonneg ay)
+  have e3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hz (OrderedFieldFacts.mul_self_nonneg az)
   constructive_arith
 
 /-- … nor the octahedron … -/

@@ -1,4 +1,4 @@
-"""Helpers for page 4.4.37: a history that decides for itself where its next events go. The net of strands, following a light ray and
+"""Helpers for page 4.4.37: a history that decides for itself where its next events go. The net of paths, following a light ray and
 the bend of a patch come from page 4.4.35. Every event keeps an account of two whole numbers: its room, and what the room gains
 each row. Needs only numpy."""
 import pathlib
