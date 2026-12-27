@@ -261,8 +261,9 @@ number on this page.
   core's reach choice) and `strong_induction` replaces core's `Nat.strongRecOn` (it reaches choice). One proof per
   fact: the cube's `exists_prime_factor` now follows from the proof-golf `yield_prime_factor` (made choice-free by
   deciding "1 or at least 2" in place of a contradiction), and the cube's `IsPrime` is a name for the proof-golf one,
-  so the two pages share one definition. (Since Dec 27, 2026 the cube page cites `yield_prime_factor` itself.) Cleanups found on the way: the deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg`
-  became `ite_eq_left`/`ite_eq_right`/`dite_eq_left`/`dite_eq_right` (four files), and ten proof-index rows that
+  so the two pages share one definition. (Since Dec 27, 2026 the cube page cites `yield_prime_factor` itself.)
+  Cleanups found on the way: the deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg` became
+  `ite_eq_left`/`ite_eq_right`/`dite_eq_left`/`dite_eq_right` (four files), and ten proof-index rows that
   pointed at stale Dec 11 copies under `topics/7__pure-math/7_3_1__topology/lean/` now point at the library files
   (the stale copies were left in place until the maintainer approved deleting them). Still on the list here: the proof-golf
   `yield_zero_crossing_witness`, which is stated on core's `Rat` (even writing `0 < a` on `Rat` reaches choice), so it
