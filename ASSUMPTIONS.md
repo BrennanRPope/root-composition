@@ -296,7 +296,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_8__LogFunctions` | 35 | 8 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates` | 38 | 5 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors` | 7 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 47 | 10 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 47 | 13 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery` | 11 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing` | 90 | 49 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples` | 3 | 0 |
@@ -361,7 +361,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_1_4_3__CornerWeights` | 12 | 0 |
 | `FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap` | 17 | 0 |
 | `FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset` | 10 | 4 |
-| `FusedAlgebra.Topics.Lean_1_4_6__PowersetDials` | 45 | 2 |
+| `FusedAlgebra.Topics.Lean_1_4_6__PowersetDials` | 45 | 3 |
 | `FusedAlgebra.Topics.Lean_1_5_2__ZoomDial` | 10 | 0 |
 | `FusedAlgebra.Topics.Lean_1_5_3__FractalBoxes` | 15 | 0 |
 | `FusedAlgebra.Topics.Lean_1_5_4__FractalDials` | 14 | 0 |
@@ -394,7 +394,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_6_1_1_6__RiemannRound7` | 17 | 2 |
 | `FusedAlgebra.Topics.Lean_6_1_1_7__RiemannRound8` | 12 | 1 |
 | `FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9` | 12 | 0 |
-| `FusedAlgebra.Topics.Lean_6_1_1__Riemann` | 7 | 1 |
+| `FusedAlgebra.Topics.Lean_6_1_1__Riemann` | 7 | 2 |
 | `FusedAlgebra.Topics.Lean_6_1_2__RiemannNeighbours` | 9 | 0 |
 | `FusedAlgebra.Topics.Lean_6_2_2__NavierStokes` | 6 | 1 |
 | `FusedAlgebra.Topics.Lean_6_2_3__NSContinuum` | 19 | 10 |
