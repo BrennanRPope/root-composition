@@ -17,6 +17,14 @@ example : ∃ m n, ∀ X Y : Int, (7 : Int) ∣ Y * Y + X * Y - (X * X * X + 6 *
 #guard ([(1, 2), (1, -3), (2, 4), (3, 5), (-2, 6)] : List (Int × Int)).all fun (X, Y) =>
   (Y * Y + X * Y - (X * X * X + 6 * (X * X) + -14 * X) - ((Y - 2 * X) * (Y + 3 * X) - X * X * X)) % 7 = 0
 
+-- The same on the clock with 7 hours, where 4 is half of 1 and a4 = −14 reads 0.
+example : ∃ m n, ∀ X Y : Fin 7, Y * Y + X * Y - (X * X * X + 6 * (X * X) + 0 * X) = (Y - m * X) * (Y - n * X) - X * X * X :=
+  (node_splits_into_two_lines_exactly_when_difference_is_square (half := 4) (A := 0) (B := 4) (by decide) (by decide) rfl).2 ⟨5, by decide⟩
+-- The number system decides: 2 is no square among 0, 1 and 2 on the clock with 3 hours, where 2 is its own half.
+example : ¬ ∃ m n, ∀ X Y : Fin 3, Y * Y + X * Y - (X * X * X + 1 * (X * X) + 0 * X) = (Y - m * X) * (Y - n * X) - X * X * X := fun lines =>
+  absurd ((node_splits_into_two_lines_exactly_when_difference_is_square (half := 2) (A := 0) (B := 2) (by decide) (by decide) rfl).1 lines)
+    (by decide)
+
 -- A = 3 and B = 32 give a2 = 7 and a4 = −6. 3 divides A, and 29 leaves 2, while squares leave 0 or 1, so the node at 3 doesn't
 -- split: t² + t − 7 leaves 2, 1 and 2.
 #guard a2of 3 32 = 7

@@ -209,7 +209,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces` | 14 | 1 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout` | 1 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor` | 4 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf` | 9 | 3 |
@@ -314,7 +314,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3` | 106 | 27 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4` | 9 | 0 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute` | 11 | 1 |
-| `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces` | 49 | 1 |
+| `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces` | 51 | 1 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap` | 28 | 10 |
 | `FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice` | 9 | 2 |
 | `FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse` | 56 | 1 |
@@ -431,6 +431,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_4_2_1__TateDifferential` | 9 | 0 |
 | `FusedAlgebra.Topics.Lean_7_4_2_1__TateFormalLogarithm` | 9 | 0 |
 | `FusedAlgebra.Topics.Lean_7_4_2_2__MultiplicativePeriodCurve` | 31 | 7 |
+| `FusedAlgebra.Topics.Lean_7_4_2__ChangeOfCoordinates` | 16 | 5 |
 | `FusedAlgebra.Topics.Lean_7_4_2__Elliptic` | 22 | 2 |
 | `FusedAlgebra.Topics.Lean_7_4_2__EllipticS3` | 16 | 3 |
 | `FusedAlgebra.Topics.Lean_7_4_2__LongFormCubicCurve` | 2 | 0 |
