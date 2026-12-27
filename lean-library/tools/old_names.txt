@@ -3062,7 +3062,6 @@ Moves.FractionPair.setoid name
 Moves.InvariantDerivative.DualNumber.const name
 Moves.InvariantDerivative.DualNumber.ext' name+variables
 Moves.InvariantDerivative.compose_tiny_step name
-Moves.InvariantDerivative.evaluate_polynomial name
 Moves.InvariantDerivative.evaluate_polynomial_at_dual_number name
 Moves.InvariantDerivative.evaluate_polynomial_at_dual_number_equal_value_and_tangent name
 Moves.InvariantDerivative.invariant_derivative_of_square_at_two name

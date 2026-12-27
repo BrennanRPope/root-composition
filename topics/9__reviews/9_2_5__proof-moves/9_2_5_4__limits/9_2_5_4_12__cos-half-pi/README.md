@@ -33,10 +33,14 @@ half turn, where cos is −1 and sin is 0.
 | Machin's angle | `machinAngle`, `machinAngle_angle` | four of the first less one of the second has angle (0, 1) |
 | π/2 | `halfPi`, `halfPi_equal_machinAngle` | half of π is Machin's angle: at every step both hold 8·G(1/5) − 2·G(1/239) |
 | the turning point | `cos_halfPi_equal_zero`, `sin_halfPi_equal_one`, `cos_pi_equal_neg_one` | cos (π/2) = 0, sin (π/2) = 1, cos π = −1, sin π = 0 |
+| falling all the way | `cosine_falls_from_zero_to_half_turn` | for 0 ≤ A, A + q ≤ B ≤ π, cos B is at least q³/64 below cos A |
+| the first zero | `cosine_stays_above_zero_before_quarter_turn` | q short of π/2, cos is still at least q³/64 |
 
 ## What is still open
 
-- **π/2 is the first zero of cos.** That cos has no zero between 0 and π/2 is not proved here.
+- ~~**π/2 is the first zero of cos.**~~ Done Dec 27, 2026: the cosine falls all the way from 0 to π, by an amount that is written
+  down. cos A − cos B = 4·sin M·sin Q·sin V with M = (A + B)/4, Q = π/2 − M and V = (B − A)/2, and each of those sines is at
+  least half its angle. One argument, no cases.
 - ~~**e^(iπ) = −1.**~~ Done Dec 13, 2026 on [9.2.5.4.13](../9_2_5_4_13__euler-identity/README.md).
 
 ## Assumptions
@@ -55,3 +59,4 @@ half turn, where cos is −1 and sin is 0.
 ## Files
 
 - [`Lean_9_2_5_4_12__CosHalfPi.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_12__CosHalfPi.lean): the theorems.
+- [`Lean_9_2_5_4_12__CosineFalls.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_12__CosineFalls.lean): the cosine falls from 0 to π.
