@@ -17,3 +17,6 @@ private def twoToFive : Bracket Fraction := areaUnderReciprocal 2 5 (by decide) 
 -- One box of height 1/2 is 3/2, give or take 9/8. Two of heights 1/2 and 2/7 are 33/28, give or take 9/16.
 -- Four are 3/4 of 1/2 + 4/11 + 2/7 + 4/17, give or take 9/32.
 #guard [0, 1, 2].map (fun n => (twoToFive.lo n, twoToFive.hi n)) = [(3 / 8, 21 / 8), (69 / 112, 195 / 112), (31719 / 41888, 55281 / 41888)]
+-- From 3 to 6, which is log 2: one box of height 1/3 is 1, give or take half of 1/9 · 3 · 3.
+#guard ((areaUnderReciprocal (3 : Fraction) 6 (by decide) (by decide)).lo 0,
+  (areaUnderReciprocal (3 : Fraction) 6 (by decide) (by decide)).hi 0) = (1 / 2, 3 / 2)
