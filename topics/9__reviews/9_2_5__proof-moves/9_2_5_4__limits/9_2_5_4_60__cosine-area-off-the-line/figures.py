@@ -1,7 +1,7 @@
-"""Figure for page 9.2.5.4.60: how large the cosine area of a falling, concave weight must be off the real line.
+"""Figure for page 9.2.5.4.60: how large twice the cosine area of a falling, concave weight must be off the real line.
 
-The weight is the square root of 1 - x^2. Left: the size of its area at z = u - iv along three lines v, with the floor the
-theorem gives. Right: the whole-step total closing in on the area as the steps shrink. The printout checks the floor on a grid.
+The weight is the square root of 1 - x^2. Left: twice the size of its area at z = u - iv along three lines v, with the floor the
+theorem gives. Right: the whole-step total closing in on twice the area as the steps shrink. The printout checks the floor on a grid.
 Run from this folder: python3 figures.py
 """
 from pathlib import Path
@@ -39,16 +39,16 @@ def steps(n, z):
 
 if __name__ == "__main__":
     grid = [(u, v) for u in np.linspace(0, 40, 161) for v in (.05, .2, .5, 1, 2, 4, 8)]
-    print("the area is at least the floor at all %d points: %s" % (len(grid), all(abs(area(2, .5, u, v)) >= floor(u, v) for u, v in grid)))
+    print("twice the area is at least the floor at all %d points: %s" % (len(grid), all(abs(area(2, .5, u, v)) >= floor(u, v) for u, v in grid)))
     plt = style(); from figure_save import save_small
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.9), facecolor="white"); u = np.linspace(1, 16, 600)
     for v, color, at in [(0, SOFT, 2.1e-3), (.5, BLUE, 6.5e-2), (1.5, ORANGE, 2.0e-1)]:
         y = np.array([abs(area(2, .5, x, v)) for x in u]); left.semilogy(u, np.maximum(y, 2e-4), color=color, lw=2, label="on the line, v = 0" if v == 0 else "v = %g" % v)
         if v: left.semilogy(u, floor(u, v), color=color, lw=1.3, ls="--", label="its floor")
-    left.set_ylim(5e-4, 3); left.set_xlabel("u, along the line"); left.set_ylabel("size of the area at z = u − iv"); left.legend(frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(.5, -.42), fontsize=9.5); left.minorticks_off()
-    plain(left, "On the line the area reaches zero.\nOff it, it stays above a stated floor")
+    left.set_ylim(5e-4, 3); left.set_xlabel("u, along the line"); left.set_ylabel("twice the size of the area at z = u − iv"); left.legend(frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(.5, -.42), fontsize=9.5); left.minorticks_off()
+    plain(left, "Weight √(1 − x²). On the line the area reaches\nzero. Off it, twice the area stays above a floor")
     ns = 2**np.arange(2, 12)
     for z, color, name in [(5, SOFT, "z = 5"), (5 - 1.5j, ORANGE, "z = 5 − 1.5i")]:
         exact = area(2, .5, np.real(z), -np.imag(z)); right.loglog(ns, [abs(steps(n, z) - exact) for n in ns], color=color, lw=2, marker="o", ms=6, mec="white", label=name)
-    right.set_xlabel("steps"); right.set_ylabel("distance from the area"); right.legend(frameon=False); plain(right, "The whole-step totals settle to the area")
+    right.set_xlabel("steps"); right.set_ylabel("distance from twice the area"); right.legend(frameon=False); plain(right, "The whole-step totals settle to twice the area")
     fig.tight_layout(w_pad=3); save_small(fig, "figures/cosine-area-off-the-line.png", dpi=130)

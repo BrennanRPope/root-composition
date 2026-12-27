@@ -174,7 +174,7 @@ the facts about e are stated about the number itself.
 - **The same for curves, done Dec 27, 2026**: e to a complex number and the bend of eˣ
   ([9.2.5.4.57](9_2_5_4_57__exp-of-complex/README.md)), the log of any positive number
   ([9.2.5.4.58](9_2_5_4_58__log-of-number/README.md)), the area under a falling weight times a wave
-  ([9.2.5.4.59](9_2_5_4_59__weighted-area/README.md)), a falling, concave weight's cosine area with zeros only on the line
+  ([9.2.5.4.59](9_2_5_4_59__weighted-area/README.md)), a falling, concave weight that starts above 0 and its cosine area with zeros only on the line
   ([9.2.5.4.60](9_2_5_4_60__cosine-area-off-the-line/README.md)), and (1 − xᵖ)ᵃ as such a weight for every p ≥ 1 and a from 0 to 1
   ([9.2.5.4.61](9_2_5_4_61__one-minus-power-weight/README.md)).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.

@@ -170,6 +170,10 @@ def conjugate (z : ComplexNumber R) : ComplexNumber R := ⟨z.re, -z.im⟩
 /-- A real number as a complex number, ⟨r, 0⟩. -/
 def ofReal (r : R) : ComplexNumber R := ⟨r, 0⟩
 
+/-- A number times a complex number scales both parts. -/
+theorem ofReal_mul_eq_mk (r : R) (z : ComplexNumber R) : ofReal r * z = ⟨r * z.re, r * z.im⟩ :=
+  ext (by show r * z.re - 0 * z.im = r * z.re; constructive_ring) (by show r * z.im + 0 * z.re = r * z.im; constructive_ring)
+
 /-- A number times its mirror is its squared size, a real number: z·z̄ = |z|². -/
 theorem mul_conjugate_eq_ofReal_squaredNorm (z : ComplexNumber R) : z * conjugate z = ofReal (squaredNorm z) := ComplexNumber.ext
   (by show z.re * z.re - z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring)

@@ -60,10 +60,10 @@ theorem nonneg_sub_of_sq (x y : BracketConstructiveReal α) (nonnegative : (Nonn
   constructive_linarith
 
 /-- **x is within the fraction q of zero**, on both sides. Standard term: |x| ≤ q. -/
-abbrev Bounded (x : BracketConstructiveReal α) (q : α) : Prop := (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost x (BracketConstructiveReal.ofQ q)
+abbrev SizeAtMostFraction (x : BracketConstructiveReal α) (q : α) : Prop := (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost x (BracketConstructiveReal.ofQ q)
 
 /-- Every constructive real is within some fraction of zero. -/
-theorem exists_bounded (x : BracketConstructiveReal α) : ∃ q : α, 0 ≤ q ∧ Bounded x q := by
+theorem exists_sizeAtMostFraction (x : BracketConstructiveReal α) : ∃ q : α, 0 ≤ q ∧ SizeAtMostFraction x q := by
   let P := NonnegPart.ofConstructiveReals (α := α)
   induction x using BracketConstructiveReal.ind with
   | h X =>
@@ -82,19 +82,19 @@ theorem exists_bounded (x : BracketConstructiveReal α) : ∃ q : α, 0 ≤ q �
       exact (congrArg P.nonneg (by show _ + BracketConstructiveReal.ofQ (X.lo 0) + (_ - BracketConstructiveReal.ofQ (X.lo 0)) = _; constructive_ring)).mp (P.add r down)
 
 /-- Bounds add. -/
-theorem bounded_add {x y : BracketConstructiveReal α} {p q : α} (first : Bounded x p) (second : Bounded y q) : Bounded (x + y) (p + q) :=
+theorem sizeAtMostFraction_add {x y : BracketConstructiveReal α} {p q : α} (first : SizeAtMostFraction x p) (second : SizeAtMostFraction y q) : SizeAtMostFraction (x + y) (p + q) :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_congr rfl (BracketConstructiveReal.ofQ_add _ _).symm ((NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_add first second)
 
 /-- Bounds multiply. -/
-theorem bounded_mul {x y : BracketConstructiveReal α} {p q : α} (first : Bounded x p) (second : Bounded y q) : Bounded (x * y) (p * q) :=
+theorem sizeAtMostFraction_mul {x y : BracketConstructiveReal α} {p q : α} (first : SizeAtMostFraction x p) (second : SizeAtMostFraction y q) : SizeAtMostFraction (x * y) (p * q) :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_congr rfl (BracketConstructiveReal.ofQ_mul _ _).symm ((NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_mul NonnegPart.half_add_half first second)
 
 /-- A bound can be widened. -/
-theorem bounded_mono {x : BracketConstructiveReal α} {p q : α} (bound : Bounded x p) (wider : p ≤ q) : Bounded x q :=
+theorem sizeAtMostFraction_mono {x : BracketConstructiveReal α} {p q : α} (bound : SizeAtMostFraction x p) (wider : p ≤ q) : SizeAtMostFraction x q :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_mono bound ((congrArg _ (BracketConstructiveReal.ofQ_sub _ _)).mp (ofQ_nonneg (show 0 ≤ q - p by constructive_linarith)))
 
 /-- Equal numbers have the same bounds. -/
-theorem bounded_congr {x y : BracketConstructiveReal α} {p : α} (same : x = y) (bound : Bounded x p) : Bounded y p := same ▸ bound
+theorem sizeAtMostFraction_congr {x y : BracketConstructiveReal α} {p : α} (same : x = y) (bound : SizeAtMostFraction x p) : SizeAtMostFraction y p := same ▸ bound
 
 /-! ## 2. Samples settle to a box area -/
 
@@ -145,16 +145,31 @@ structure FallingWeight (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrde
   nonneg : ∀ t ht, ofRat (0 : α) ≤ height t ht
   falls : ∀ x y hx hy, x ≤ y → height y hy ≤ height x hx
 
-/-- **A curve of bounded fall** on [0, 1]: it never falls faster than `speed`, and never goes below −`depth`.
+/-- **A curve of bounded fall** on [0, 1]: it never falls faster than `speed`.
     Standard term: a one-sided Lipschitz function. -/
 structure CurveOfBoundedFall (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α] where
   value : α → Bracket α
   speed : α
   speed_nonneg : 0 ≤ speed
-  depth : α
-  depth_nonneg : 0 ≤ depth
   falls_at_most : ∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → value x ≤ add (value y) (ofRat (speed * (y - x)))
-  at_least : ∀ x, 0 ≤ x → x ≤ 1 → ofRat (0 : α) ≤ add (value x) (ofRat depth)
+
+/-- How far below 0 such a curve can get: its start, by its first cut, less one unit at full speed. -/
+def CurveOfBoundedFall.depth (g : CurveOfBoundedFall α) : α := g.speed + max (-(g.value 0).lo 0) 0
+
+/-- The depth is not negative. -/
+theorem CurveOfBoundedFall.depth_nonneg (g : CurveOfBoundedFall α) : 0 ≤ g.depth := by
+  have := g.speed_nonneg; have := OrderedFieldFacts.le_max_right (-(g.value 0).lo 0) 0
+  show 0 ≤ g.speed + max (-(g.value 0).lo 0) 0; constructive_linarith
+
+/-- The curve stays at or above minus its depth. -/
+theorem CurveOfBoundedFall.zero_le_add_depth (g : CurveOfBoundedFall α) (x : α) (start : 0 ≤ x) (at_most_one : x ≤ 1) :
+    ofRat (0 : α) ≤ add (g.value x) (ofRat g.depth) := fun n => by
+  have near : (g.value 0).lo 0 ≤ (g.value x).hi n + g.speed * (x - 0) :=
+    Bracket.le_trans (x := ofRat ((g.value 0).lo 0)) (fun m => (g.value 0).lo_le_hi_any 0 m) (g.falls_at_most 0 x OrderedFieldFacts.le_refl start at_most_one) n
+  have room := OrderedFieldFacts.mul_nonneg g.speed_nonneg (show 0 ≤ 1 - x by constructive_linarith)
+  rw [show g.speed * (1 - x) = g.speed - g.speed * (x - 0) by constructive_ring] at room
+  have below := OrderedFieldFacts.le_max_left (-(g.value 0).lo 0) 0
+  show 0 ≤ (g.value x).hi n + (g.speed + max (-(g.value 0).lo 0) 0); constructive_linarith
 
 /-- The weight times the curve with its ramp added: rising times falling. -/
 def tiltedProduct (F : FallingWeight α) (g : CurveOfBoundedFall α) : RisingFalling (0 : α) 1 where
@@ -162,7 +177,7 @@ def tiltedProduct (F : FallingWeight α) (g : CurveOfBoundedFall α) : RisingFal
   rising t _ := add (g.value t) (ofRat (g.speed * t + g.depth))
   falling := F.height
   rising_nonneg t ht n := by
-    have low : (0 : α) ≤ (g.value t).hi n + g.depth := g.at_least t ht.1 ht.2 n
+    have low : (0 : α) ≤ (g.value t).hi n + g.depth := g.zero_le_add_depth t ht.1 ht.2 n
     have := OrderedFieldFacts.mul_nonneg g.speed_nonneg ht.1
     show (0 : α) ≤ (g.value t).hi n + (g.speed * t + g.depth); constructive_linarith
   falling_nonneg := F.nonneg

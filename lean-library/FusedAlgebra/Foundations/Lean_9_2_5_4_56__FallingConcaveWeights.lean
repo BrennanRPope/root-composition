@@ -431,8 +431,7 @@ theorem mul_sub_one_le_pow_mul_one_sub_re_pow (P : NonnegPart R) {half : R} (hal
 
 
 /-- A real factor comes out of the real part. -/
-theorem re_ofReal_mul (x : R) (z : ComplexNumber R) : (ComplexNumber.ofReal x * z).re = x * z.re := by
-  show x * z.re - 0 * z.im = _; constructive_ring
+theorem re_ofReal_mul (x : R) (z : ComplexNumber R) : (ComplexNumber.ofReal x * z).re = x * z.re := by rw [ComplexNumber.ofReal_mul_eq_mk]
 
 /-- The boxes' total area, counted by boxes or by turns: Σ d i·(N − i) = Σ_j (d 0 + … + d j). -/
 theorem rsum_mul_sub_eq_rsum_rsum (d : Nat → R) : ∀ N : Nat, rsum (fun i => d i * ((N - i : Nat) : R)) N = rsum (fun j => rsum d (j + 1)) N

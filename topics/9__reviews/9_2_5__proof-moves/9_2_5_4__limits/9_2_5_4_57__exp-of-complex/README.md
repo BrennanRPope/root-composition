@@ -41,5 +41,6 @@ three bounds the cosine area needs. Built for [9.2.5.4.60](../9_2_5_4_60__cosine
 
 ## Files
 
-- [`Lean_9_2_5_4_57__ExpOfComplex.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_57__ExpOfComplex.lean): the theorems.
+- [`Lean_9_2_5_4_57__ExpOfComplex.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_57__ExpOfComplex.lean): the theorems; worked values in
+  [`FusedAlgebraTest`](../../../../../lean-library/FusedAlgebraTest/Lean_9_2_5_4_57__ExpOfComplex.lean).
 - [`figures.py`](figures.py), [`figures_output.txt`](figures_output.txt): the picture and the checks on a grid.

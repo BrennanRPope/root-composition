@@ -386,7 +386,7 @@ Write G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx with p ≥ 1 and a = (n − 1)/p
    end is fully proved** (hold for a ≤ 1, break for a > 1).
    A proof that doesn't cite the theorem, for a ≤ 1 and every p, is on
    [9.2.5.4.61](../../9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_61__one-minus-power-weight/README.md), in Lean
-   without choice or a real-number type: |G(z)| ≥ v(1 − e^(−v))/(2|z|²) at z = u ± iv.
+   without choice or a real-number type: |G(z)| ≥ v(1 − e^(−v))/(2|z|²) at z = u − iv, and so at u + iv, since the cosine is even.
 2. **Holding for the round ball, every n. Known.** At p = 2, G is a Bessel function J_(a+1/2)(s)/s^(a+1/2) up to a
    constant, and those have only real zeros for every a.
 3. **Holding at p = 4 for whole a (n = 5, 9, 13, …). Proved.** Factor 1 − x⁴ = (1 − x²)(1 + x²). Multiplying the weight

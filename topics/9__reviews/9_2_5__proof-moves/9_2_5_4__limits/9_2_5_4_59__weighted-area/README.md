@@ -33,7 +33,7 @@ the area.
 ## Assumptions
 
 - The weight never rises and is never negative on [0, 1]. It may drop as steeply as it likes, so (1 − x)^(1/4) is allowed.
-- The curve has a one-sided speed limit on its fall, and a depth it never goes below.
+- The curve has a one-sided speed limit on its fall. How deep it can get (M above) follows from that and its start.
 
 ## Known vs new
 
@@ -42,5 +42,6 @@ the area.
 
 ## Files
 
-- [`Lean_9_2_5_4_59__WeightedArea.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_59__WeightedArea.lean): the theorems.
+- [`Lean_9_2_5_4_59__WeightedArea.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_59__WeightedArea.lean): the theorems; worked values in
+  [`FusedAlgebraTest`](../../../../../lean-library/FusedAlgebraTest/Lean_9_2_5_4_59__WeightedArea.lean).
 - [`figures.py`](figures.py), [`figures_output.txt`](figures_output.txt): the picture and the checks on a grid.

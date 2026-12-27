@@ -1,6 +1,6 @@
-"""Figure for page 9.2.5.4.61: the weights (1 - x^p)^a, and how close their cosine areas come to the floor.
+"""Figure for page 9.2.5.4.61: the weights (1 - x^p)^a, and how close twice their cosine areas come to the floor.
 
-Left: five weights with p at least 1 and a from 0 to 1; each falls to 0 and bends down. Right: the size of the area over the floor
+Left: five weights with p at least 1 and a from 0 to 1; each falls to 0 and bends down. Right: twice the size of the area over the floor
 v(1 - e^-v)/|z|^2, smallest over u from 0 to 60, against v. It never goes below 1. The printout checks this and one weight with a
 above 1 that bends up near its end.
 Run from this folder: python3 figures.py
@@ -45,13 +45,13 @@ if __name__ == "__main__":
     vs = np.array([.1, .2, .4, .8, 1.5, 3, 6]); us = np.linspace(0, 60, 1201)
     curves = {(p, a): np.array([min(abs(area(p, a, u, v))/floor(u, v) for u in us) for v in vs]) for p, a, _ in PAIRS}
     print("every weight shown bends down:", all(concave(p, a) for p, a, _ in PAIRS)); print("(1 - x^2)^2 bends down:", concave(2, 2))
-    print("area over floor at least 1 everywhere tried:", all((c >= 1).all() for c in curves.values()))
+    print("twice the area over floor at least 1 everywhere tried:", all((c >= 1).all() for c in curves.values()))
     plt = style(); from figure_save import save_small
     fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.7), facecolor="white"); x = np.linspace(0, 1, 500)
     for p, a, color in PAIRS:
         name = "p = %g, a = %s" % (p, {1: "1", .5: "1/2", .25: "1/4"}[a])
         left.plot(x, (1 - x**p)**a, color=color, lw=2, label=name); right.loglog(vs, curves[p, a], color=color, lw=2, marker="o", ms=5.5, mec="white", label=name)
     left.set_xlabel("x"); left.set_ylabel("weight"); left.legend(frameon=False, loc="lower left"); plain(left, "(1 − xᵖ)ᵃ for p ≥ 1 and a from 0 to 1:\nfalling, and bending down")
-    right.axhline(1, color=INK, lw=1); right.text(6, 1.06, "the floor", ha="right"); right.set_ylim(.8, None); right.set_xlabel("v, the distance from the line"); right.set_ylabel("smallest area ÷ floor"); right.minorticks_off()
+    right.axhline(1, color=INK, lw=1); right.text(6, 1.06, "the floor", ha="right"); right.set_ylim(.8, None); right.set_xlabel("v, the distance from the line"); right.set_ylabel("twice the area ÷ floor, at its smallest"); right.minorticks_off()
     plain(right, "None of them comes closer to zero\nthan the one floor they share")
     fig.tight_layout(w_pad=3); save_small(fig, "figures/one-minus-power-weight.png", dpi=130)

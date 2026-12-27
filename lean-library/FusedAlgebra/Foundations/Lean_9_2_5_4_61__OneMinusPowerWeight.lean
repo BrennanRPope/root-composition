@@ -6,12 +6,12 @@
   topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_61__one-minus-power-weight/README.md.
 
   For any constructive reals p ≥ 1 and 0 ≤ a ≤ 1, the weight (1 − x^p)^a on [0, 1] starts at 1, ends at 0, falls and bends down.
-  So its cosine area has zeros only on the line, with the margin of page 9.2.5.4.60. This is the weight of one coordinate of a
+  So its cosine area has zeros only on the line, and off it twice the area keeps the margin of page 9.2.5.4.60. This is the weight of one coordinate of a
   point spread evenly over the ball |x₁|^p + … + |xₙ|^p ≤ 1, where a = (n − 1)/p.
 
   One fact does the bending twice: a weighted mean of two powers of e is at least the power at the mean exponent (page
   9.2.5.4.57). Read on x^p, with p ≥ 1, it puts the curve above its tangent line; read on T^a, with a ≤ 1, below. No slope is
-  taken, and the two ends x = 0 and x = 1 come out of the same tangent bound.
+  taken. At the two ends x = 0 and x = 1, where a height is 0 and has no log, the tangent bound is checked directly.
 
   Known: Pólya (1918) for this family; here constructive, for every constructive real p and a in the range.
 -/
@@ -295,35 +295,13 @@ theorem cosine_area_of_one_minus_power_weight_off_the_line_at_least_a_margin (V 
 
 /-- **All zeros on the line, for every p ≥ 1 and every a from 0 to 1.**
     Plain words: the area under (1 − x^p)^a times the wave cos(zx) can be zero only when z is real.
-    Formal: if the cosine area at z = U − iV, V ≥ 0, is 0, then V = 0. The area is the same at z and −z, so V ≥ 0 covers both
-    half-planes. Standard terms: Pólya's theorem of 1918 for this family; the Lee–Yang property of one coordinate's
+    Formal: if the cosine area at z = U − iV, V ≥ 0, is 0, then V = 0. The cosine is even, so the area is the same at z and −z, and
+    V ≥ 0 covers both half-planes; that last step is not stated here. Standard terms: Pólya's theorem of 1918 for this family; the Lee–Yang property of one coordinate's
     distribution. -/
 theorem cosine_area_of_one_minus_power_weight_is_zero_only_on_the_line (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V)
-    (zero : cosineArea (oneMinusPowerWeight p one_le a a_nonneg a_le_one) V U nonnegative = 0) : BracketConstructiveReal.mk V = 0 := by
-  let P := NonnegPart.ofConstructiveReals (α := α)
-  have v0 : P.nonneg (BracketConstructiveReal.mk V) := (congrArg P.nonneg (show BracketConstructiveReal.mk V - 0 = BracketConstructiveReal.mk V by constructive_ring)).mp ((NonnegPart.le_iff_nonneg _ _).1 nonnegative)
-  have margin := cosine_area_of_one_minus_power_weight_off_the_line_at_least_a_margin p one_le a a_nonneg a_le_one V U nonnegative
-  rw [zero] at margin
-  generalize BracketConstructiveReal.mk V = v at *
-  generalize complexOfNumbers V U = z at *
-  let r := expOfConstructiveReal (-v)
-  have flat : v * (1 - r) = 0 := by
-    apply P.eq_zero_of_mul_self
-    refine P.eq_zero (P.mul_self _) ((congrArg P.nonneg ?_).mp margin)
-    show squaredNorm z * squaredNorm z * (0 * 0 + 0 * 0) - _ = _; constructive_ring
-  -- 1 − r ≥ v·r, so v²·r ≤ 0
-  have back := expOfConstructiveReal_mul_neg v
-  have steep := P.mul (expOfConstructiveReal_nonneg (-v)) (one_add_le_expOfConstructiveReal v)
-  have steep' : P.nonneg (1 - r - v * r) := (congrArg P.nonneg (by
-    calc r * (expOfConstructiveReal v - (1 + v)) = expOfConstructiveReal v * r - r - v * r := by constructive_ring
-      _ = _ := by rw [back])).mp steep
-  have small : P.nonneg (-(v * v * r)) := (congrArg P.nonneg (by
-    calc v * (1 - r - v * r) = v * (1 - r) - v * v * r := by constructive_ring
-      _ = _ := by rw [flat]; constructive_ring)).mp (P.mul v0 steep')
-  have square : v * v * r = 0 := P.eq_zero (P.mul (P.mul_self v) (expOfConstructiveReal_nonneg (-v))) small
-  apply P.eq_zero_of_mul_self
-  calc v * v = v * v * (expOfConstructiveReal v * r) := by rw [back]; constructive_ring
-    _ = v * v * r * expOfConstructiveReal v := by constructive_ring
-    _ = 0 := by rw [square]; constructive_ring
+    (zero : cosineArea (oneMinusPowerWeight p one_le a a_nonneg a_le_one) V U nonnegative = 0) : BracketConstructiveReal.mk V = 0 :=
+  cosine_area_of_falling_concave_weight_is_zero_only_on_the_line _ V U nonnegative (heightAt_oneMinusPowerWeight_one p one_le a a_nonneg a_le_one)
+    (one_minus_power_to_a_power_bends_down p one_le a a_nonneg a_le_one) (inverse := 1)
+    (by rw [heightAt_oneMinusPowerWeight_zero, Semiring.one_mul]) zero
 end Weight
 end Moves.Limits.OneMinusPowerWeight
