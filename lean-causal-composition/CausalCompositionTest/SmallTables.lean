@@ -37,7 +37,7 @@ theorem eq_or_eq_of_perm : ∀ {l : List Step}, l.Perm [.here, .there] → l = [
   | _ :: _ :: _ :: _, same => absurd same.length_eq (by simp)
 
 /-- The first of the two as a setting. -/
-def five : Setting (Fin 2) := ⟨fiveTurn, 25, turn_fiveTurn⟩
+def fiveSetting : Setting (Fin 2) := ⟨fiveTurn, 25, turn_fiveTurn⟩
 
 /-- Nothing is before anything. -/
 abbrev Unrelated (_ _ : Step) : Prop := False
@@ -46,7 +46,7 @@ theorem allowed_unrelated : Allowed Unrelated [.here, .there] ∧ Allowed Unrela
   ⟨⟨.refl _, by unfold WriteOrder.Legal; simp⟩, ⟨.swap .., by unfold WriteOrder.Legal; simp⟩⟩
 
 /-- A log on two answers each, whose answers read their run alone. One setting on each menu. -/
-def alone (tie : Tab (Fin 2) (Fin 2)) (here far : Setting (Fin 2)) (x y : Nat → Fin 2) : TiedLog Nat (Fin 2) (Fin 2) where
+def runOnlyLog (tie : Tab (Fin 2) (Fin 2)) (here far : Setting (Fin 2)) (x y : Nat → Fin 2) : TiedLog Nat (Fin 2) (Fin 2) where
   tie
   menu g := g = here
   farMenu f := f = far
@@ -56,8 +56,10 @@ def alone (tie : Tab (Fin 2) (Fin 2)) (here far : Setting (Fin 2)) (x y : Nat �
   answer s _ _ := x s
   farAnswer s _ _ := y s
 
-/-- The parity of a run, and of its half: runs 0, 1, 2 give (0, 0), (1, 0), (0, 1). -/
+/-- Is the run even or odd: runs 0 to 4 give 0, 1, 0, 1, 0. -/
 def parity (s : Nat) : Fin 2 := Fin.ofNat 2 s
+
+/-- The same for half the run, rounded down: runs 0 to 4 give 0, 0, 1, 1, 0. -/
 def halfParity (s : Nat) : Fin 2 := Fin.ofNat 2 (s / 2)
 
 end SmallTables
