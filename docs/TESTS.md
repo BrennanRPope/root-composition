@@ -69,7 +69,7 @@ so don't write a second one here.
 - If order matters, test both orders.
 - Count with whole numbers, integers and the project's own fractions (`Moves.Fraction`): no real numbers, no choice.
 - For a number given by shrinking brackets, `SmallBrackets.lean` has a few that are exact by the third step, with the ends above 0,
-  below 0, on both sides of it, and starting at 0.
+  below 0, on both sides of it, and starting at 0, and one that closes in evenly on any fraction you give it.
 - For a walk or a curve, `SmallCurves.lean` has one of each, whose places, lengths and faces can be worked out by hand, with a step of any
   size and a word read as a number.
 - For a number that can't be printed, such as a constructive real, write an `example` that proves two particular numbers

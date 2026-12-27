@@ -35,6 +35,11 @@ def closingOn (q low high closerLow closerHigh : Fraction)
     | _ + 2 => OrderedFieldFacts.le_refl
   narrows ε hε := ⟨2, by show q - q ≤ ε; constructive_linarith⟩
 
+/-- The number q, first within 2, then within 1, and then exactly. -/
+def closingEvenly (q : Fraction) : Bracket Fraction :=
+  closingOn q (q - 2) (q + 2) (q - 1) (q + 1)
+    ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+
 /-- 2, both ends above 0: from 1 to 4, then from 3/2 to 3. -/
 def two : Bracket Fraction := closingOn 2 1 4 (3 / 2) 3 (by decide)
 

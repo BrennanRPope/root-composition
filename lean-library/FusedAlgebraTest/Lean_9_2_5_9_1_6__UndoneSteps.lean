@@ -64,7 +64,7 @@ private def threeNumbers (lowest middle topmost : Int) : Coords Int 2 := ((lowes
 private def numbersOf (row : Coords Int 2) : List Int := [row.1.1, row.1.2, row.2]
 
 -- Counted from the top, and past the end the lowest again.
-#guard [0, 1, 2, 5].map (coord 2 (threeNumbers 7 8 9)) = [9, 8, 7, 7]
+#guard [0, 1, 2, 3, 5].map (coord 2 (threeNumbers 7 8 9)) = [9, 8, 7, 7, 7]
 #guard numbersOf (scaleAdd 3 2 (threeNumbers 7 8 9) (threeNumbers 4 0 (-2))) = [25, 24, 25]
 #guard numbersOf (zeros 2) = [0, 0, 0]
 #guard total 2 (threeNumbers 7 8 9) = (24 : Int)
@@ -100,6 +100,8 @@ example : ¬ Passes (Heights.floor (R := Int) (ι := Fin 2)) [(stepBy 2 1, stepB
 /-- One height over the floor: the reading of the one step right 2 and up 1. Its first letter takes it to 2 or 1 at the floor. -/
 private def oneStepHeight : Heights Int (Fin 2) 1 := Heights.floor.up (stepBy (R := Int) 2 1) (stepBy 0 0)
 
+-- A chain of no edges is at the start only: the step's own point reads 1 at the empty word as well, but 2 at right.
+example : ¬ Passes oneStepHeight [] (twoNumbers 0 1) := fun h => absurd (congrFun h [0]) (by decide)
 -- From 1 on the floor, taking the step and undoing nothing leads to that new point. Then undoing the step leads back: the latest edge is
 -- first on the list.
 example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) ∧
