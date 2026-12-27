@@ -110,7 +110,7 @@ theorem product_rule_step (f g d e : Nat → R)
 /-- The integral of d ◯ e is the integral of d ◯ the integral of e. -/
 theorem mint_circ (d e : Nat → R) (n : Nat) :
     mint (fun k => circ (d k) (e k)) n = circ (mint d n) (mint e n) := by
-  simp only [mint_eq_aggregate, ← circK_one]; exact (Moves.LevelSets.aggregate_map_compose 1 _ d e).symm
+  simp only [mint_eq_aggregate, ← circK_one]; exact (Moves.LevelSets.aggregate_map_compose (op := circK 1) (e := 0) _ d e).symm
 
 /-- Chain rule for blocks: n blocks of m equal steps is a power of a power. -/
 theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by

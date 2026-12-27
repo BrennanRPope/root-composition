@@ -290,7 +290,7 @@ theorem yield_aggregate_zero_by_undoing_permutation (k : R) {α : Type} (xs : Li
     rw [show (xs.map fun x => f (σ x)) = (xs.map σ).map f by rw [List.map_map]; rfl]
     exact (aggregate_perm k (hσ.map f)).symm
   conv => lhs; arg 3; rw [e]
-  rw [aggregate_map_compose, List.map_congr_left h, aggregate_map_zero]
+  rw [aggregate_map_compose (op := circK k) (e := 0), List.map_congr_left h, aggregate_map_zero]
 
 -- `aggregate_zero_eq_sumL` (a sum is the aggregate on dial 0) is `CircleOp.aggregate_zero_eq_sumL`, beside `chain` in the base file;
 -- its name here still works.
@@ -358,7 +358,7 @@ theorem aggregate_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : 
     (chain k ((sliceMembers key levels xs).map val)).aggregate
       = (chain k (levels.map (fun c => (chain k ((xs.filter (fun x => decide (key x = c))).map val)).aggregate))).aggregate := by
   rw [sliceMembers, List.map_flatMap, List.flatMap_def,
-    yield_aggregate_equal_by_regrouped_composition k (.refl _), List.map_map]
+    yield_aggregate_equal_by_regrouped_composition (op := circK k) (e := 0) (.refl _), List.map_map]
   rfl
 
 /-- The aggregate over slices for any listed values: if every point's key is one of the listed values, each listed once,

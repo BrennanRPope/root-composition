@@ -63,7 +63,7 @@ theorem fuse (k : R) (l : List R) : view_as_affine_map k (chain k l).aggregate =
     lists. -/
 theorem zip_aggregate (k : R) (l l' : List R) (h : l.length = l'.length) :
     (chain k (List.zipWith (circK k) l l')).aggregate = circK k (chain k l).aggregate (chain k l').aggregate := by
-  have c := (LevelSets.aggregate_map_compose k (l.zip l') Prod.fst Prod.snd).symm
+  have c := (LevelSets.aggregate_map_compose (op := circK k) (e := 0) (l.zip l') Prod.fst Prod.snd).symm
   rwa [List.map_fst_zip (Nat.le_of_eq h), List.map_snd_zip (Nat.le_of_eq h.symm), List.map_zip_eq_zipWith] at c
 
 /-! ## guard (scan is in the veneer below) -/
@@ -445,7 +445,7 @@ first turns every item into a list, as SQL's `UNNEST` opens a nested column into
 /-- The aggregate of a list of blocks run together is the aggregate of the blocks' aggregates. -/
 theorem aggregate_flatten (k : R) (ls : List (List R)) :
     (chain k ls.flatten).aggregate = (chain k (ls.map fun l => (chain k l).aggregate)).aggregate :=
-  yield_aggregate_equal_by_regrouped_composition k (.refl _)
+  yield_aggregate_equal_by_regrouped_composition (.refl _)
 
 /-- A chain of chains is one chain, with the same aggregate: turn every item into a block and compose them all, or
     compose each item's block and then the results; one statement for any number of blocks of any size.

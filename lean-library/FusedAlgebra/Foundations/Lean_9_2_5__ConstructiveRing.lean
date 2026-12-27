@@ -1221,6 +1221,19 @@ instance addCommMonoidAddAssociative {M : Type} [Lean.Grind.AddCommMonoid M] : S
 instance addCommMonoidAddCommutative {M : Type} [Lean.Grind.AddCommMonoid M] : Std.Commutative (α := M) (· + ·) :=
   ⟨Lean.Grind.AddCommMonoid.add_comm⟩
 
+/-- Multiplication in any `Lean.Grind` semiring groups freely, so a product along a list is an aggregate like any other. -/
+instance instAssociativeMultiplication {α : Type} [Lean.Grind.Semiring α] : Std.Associative (α := α) (· * ·) :=
+  ⟨Lean.Grind.Semiring.mul_assoc⟩
+
+/-- Multiplication in a commutative `Lean.Grind` semiring ignores order. -/
+instance instCommutativeMultiplication {α : Type} [Lean.Grind.CommSemiring α] : Std.Commutative (α := α) (· * ·) :=
+  ⟨Lean.Grind.CommSemiring.mul_comm⟩
+
+/-- 1 is the unit of multiplication in any `Lean.Grind` semiring. -/
+instance instIdentityMultiplication {α : Type} [Lean.Grind.Semiring α] : Std.LawfulIdentity (α := α) (· * ·) 1 where
+  left_id := Lean.Grind.Semiring.one_mul
+  right_id := Lean.Grind.Semiring.mul_one
+
 /-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
 that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), and, when the
 operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice. -/

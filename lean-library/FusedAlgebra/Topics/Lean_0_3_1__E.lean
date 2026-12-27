@@ -250,7 +250,7 @@ theorem _root_.Moves.Limits.NonnegPart.rsum_le (P : Moves.Limits.NonnegPart α) 
 
 /-- Two sums over the same places add up place by place: `Moves.LevelSets.aggregate_map_compose` on dial 0. -/
 theorem rsum_add (f g : Nat → α) (m : Nat) : rsum (fun k => f k + g k) m = rsum f m + rsum g m := by
-  have c := Moves.LevelSets.aggregate_map_compose (0 : α) (List.range m) f g
+  have c := Moves.LevelSets.aggregate_map_compose (op := circK (0 : α)) (e := 0) (List.range m) f g
   simp only [circK_weight_zero, aggregate_zero_range_eq_rsum] at c; exact c.symm
 
 /-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_aggregate_of_any_operation`). -/
