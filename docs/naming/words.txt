@@ -393,6 +393,7 @@ everyone
 everywhere
 evidence
 exact
+exactly
 example
 excess
 exchange
@@ -719,6 +720,7 @@ looks
 loop
 loops
 loses
+loss
 lost
 low
 lower
@@ -772,6 +774,7 @@ mixing
 mode
 model
 modular
+modulo
 moment
 momentum
 monic

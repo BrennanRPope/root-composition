@@ -159,6 +159,8 @@ within each group last. Changes to the axioms and core results have their own lo
 - **256-colour figures** (Dec 15 to 16, 2026). Every script saves its figures as 256-colour palette PNGs when it makes
   them, through the one shared saver. Reason: keep the repository small; every release is archived whole.
 - **No running counts that go stale** (Dec 14, 2026). Link to a list instead of writing how many items it holds.
+  Generated lists carry no running totals either (Dec 27, 2026): the script prints them. Reason: a total changes with nearly
+  every new row, so any two open changes would clash on that line.
 - **Refactor as soon as an inconsistency is noticed** (Dec 17, 2026). Take every chance to centralize or make things
   consistent, in code, proofs and prose, and say so in the change.
 - **Prefer the option that is better in the long run** (Dec 17, 2026), over the quicker one.
