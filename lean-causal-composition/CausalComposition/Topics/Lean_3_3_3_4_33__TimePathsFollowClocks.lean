@@ -429,29 +429,36 @@ theorem eq_zero_of_squareOf_le_zero : {paths : Nat} → {record : Record R paths
     · exact eq_zero_of_squareOf_le_zero (record := fun others => record (false, others)) (by constructive_linarith) rest
     · exact eq_zero_of_squareOf_le_zero (record := fun others => record (true, others)) (by constructive_linarith) rest
 
-/-- Two records point along each other by no more than their lengths allow. Standard terms: the Cauchy–Schwarz inequality. -/
-theorem alongEachOther_le {whole : R} {paths : Nat} {f g : Record R paths} {a b : R} (first_short : LengthAtMost whole f a) (second_short : LengthAtMost whole g b) : alongEachOther f g ≤ a * b * whole := by
-  have nought_left : ∀ {f g : Record R paths}, squareOf f ≤ 0 → alongEachOther f g = 0 := fun {f g} short => by
-    refine (overPages_congr fun page => ?_).trans (overPages_zero paths)
-    rw [eq_zero_of_squareOf_le_zero short page]; show (0 : R) * _ + 0 * _ = 0; constructive_ring
-  have turned : alongEachOther f g = alongEachOther g f := overPages_congr fun page => by constructive_ring
+/-- **What two lengths leave for the product between them.** Plain words: let every mix of two things have a square that isn't below nought. If the first is at most `a` long and the second at most `b`, they point along each other by no more than `a` times `b`. *Standard terms:* the Cauchy–Schwarz inequality, from a quadratic form that is nowhere negative. It is the one place where it is proved for lengths said by squares. -/
+theorem le_mul_mul_of_square_nonneg {first second along a b whole : R} (first_nonneg : 0 ≤ a) (second_nonneg : 0 ≤ b) (first_short : first ≤ a * a * whole) (second_short : second ≤ b * b * whole) (square : ∀ p q : R, 0 ≤ p * p * first + 2 * (p * q) * along + q * q * second) : along ≤ a * b * whole := by
+  letI : DecidableEq R := fun a b => decidable_of_iff (a ≤ b ∧ b ≤ a) ⟨fun h => Std.IsPartialOrder.le_antisymm _ _ h.1 h.2, fun h => h ▸ ⟨OrderedFieldFacts.le_refl, OrderedFieldFacts.le_refl⟩⟩
+  have nought : ∀ {first second : R}, first ≤ 0 → (∀ p q : R, 0 ≤ p * p * first + 2 * (p * q) * along + q * q * second) → along = 0 := fun {first second} small square => by
+    have second_square_nonneg : 0 ≤ second := by have := square 0 1; constructive_linarith
+    have mixed := square (second + 1) (-along)
+    have shrunk := OrderedFieldFacts.mul_le_mul_of_nonneg_left small (OrderedFieldFacts.mul_self_nonneg (second + 1))
+    have more := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg along) second_square_nonneg
+    have none : along * along = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg along)
+    exact (OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero none).elim id id
   if a_small : a ≤ 0 then
-    have a_zero := Std.IsPartialOrder.le_antisymm _ _ a_small first_short.1
-    have h := first_short.2; rw [a_zero] at h ⊢
-    rw [nought_left (by constructive_linarith)]; constructive_linarith
+    have a_zero := Std.IsPartialOrder.le_antisymm _ _ a_small first_nonneg
+    rw [a_zero] at first_short ⊢
+    rw [nought (by constructive_linarith) square]; constructive_linarith
   else if b_small : b ≤ 0 then
-    have b_zero := Std.IsPartialOrder.le_antisymm _ _ b_small second_short.1
-    have h := second_short.2; rw [b_zero] at h ⊢
-    rw [turned, nought_left (by constructive_linarith)]; constructive_linarith
+    have b_zero := Std.IsPartialOrder.le_antisymm _ _ b_small second_nonneg
+    rw [b_zero] at second_short ⊢
+    rw [nought (first := second) (second := first) (by constructive_linarith) fun p q => by have := square q p; constructive_linarith]; constructive_linarith
   else
-    have a_pos := OrderedFieldFacts.lt_of_not_le a_small
-    have b_pos := OrderedFieldFacts.lt_of_not_le b_small
-    have square := squareOf_nonneg fun page => ⟨b, 0⟩ * f page + ⟨-a, 0⟩ * g page
-    rw [squareOf_add] at square
-    have first := OrderedFieldFacts.mul_le_mul_of_nonneg_left first_short.2 (OrderedFieldFacts.mul_self_nonneg b)
-    have second := OrderedFieldFacts.mul_le_mul_of_nonneg_left second_short.2 (OrderedFieldFacts.mul_self_nonneg a)
-    have both : a * b * alongEachOther f g ≤ a * b * (a * b * whole) := by constructive_linarith
-    exact OrderedFieldFacts.le_of_mul_le_mul_right (by rwa [CommSemiring.mul_comm, CommSemiring.mul_comm _ (a * b)]) (OrderedFieldFacts.mul_pos a_pos b_pos)
+    have positive := OrderedFieldFacts.mul_pos (OrderedFieldFacts.lt_of_not_le a_small) (OrderedFieldFacts.lt_of_not_le b_small)
+    have mixed := square b (-a)
+    have left := OrderedFieldFacts.mul_le_mul_of_nonneg_left first_short (OrderedFieldFacts.mul_self_nonneg b)
+    have right := OrderedFieldFacts.mul_le_mul_of_nonneg_left second_short (OrderedFieldFacts.mul_self_nonneg a)
+    exact OrderedFieldFacts.le_of_mul_le_mul_right (by constructive_linarith) positive
+
+/-- Two records point along each other by no more than their lengths allow. Standard terms: the Cauchy–Schwarz inequality. -/
+theorem alongEachOther_le {whole : R} {paths : Nat} {f g : Record R paths} {a b : R} (first_short : LengthAtMost whole f a) (second_short : LengthAtMost whole g b) : alongEachOther f g ≤ a * b * whole :=
+  le_mul_mul_of_square_nonneg first_short.1 second_short.1 first_short.2 second_short.2 fun p q => by
+    have h := squareOf_nonneg fun page => ⟨p, 0⟩ * f page + ⟨q, 0⟩ * g page
+    rwa [squareOf_add, ← Lean.Grind.Semiring.add_assoc] at h
 
 /-- **Lengths add.** A sum of two records is at most as long as both together. Standard terms: the triangle inequality. -/
 theorem LengthAtMost.add {whole : R} {paths : Nat} {f g : Record R paths} {a b : R} (first_short : LengthAtMost whole f a) (second_short : LengthAtMost whole g b) : LengthAtMost whole (fun page => f page + g page) (a + b) := by

@@ -49,7 +49,7 @@ Both are said of squares. So the straight path needn't take a whole number of ti
 
 *Picture:* paths out and back, with the turn at different distances to the side. The picture uses fractions of a tick, to show the shape. The theorem is about whole ticks. The count is flat at its highest point. There the arrows nearly agree. Further out the count falls faster, and the arrows point every which way. That those cancel is known, and not shown here.
 
-**What isn't shown here:** that the arrows further out cancel, so that only the paths near the straight one are left. That is the known reason why big things go straight. It needs a sum over many paths, and here two are compared at a time. It also needs many ticks, beside what one tick turns an arrow by: in whole ticks a bent path is at least one tick short, so with few ticks near and far can't be told apart.
+**What isn't shown here:** that the arrows further out cancel, so that only the paths near the straight one are left. That is the known reason why big things go straight. It needs a sum over many paths, and here two are compared at a time. It also needs many more ticks than it takes to turn an arrow once round: in whole ticks a bent path is at least one tick short, so with few ticks near and far can't be told apart.
 
 Both results rest on the one line, and the build checks that they do ([both sides](../../../../docs/BOTH-SIDES.md)).
 

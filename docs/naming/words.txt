@@ -67,6 +67,7 @@ arrow
 arrows
 as
 aside
+astray
 at
 atom
 atoms
@@ -126,6 +127,7 @@ bracket
 branches
 break
 breaks
+brought
 budget
 build
 built
@@ -288,6 +290,7 @@ cycle
 cycles
 cyclotomic
 decidable
+decide
 decides
 decimation
 deep
@@ -580,6 +583,7 @@ hidden
 hide
 hides
 high
+hill
 histories
 history
 hold
@@ -674,6 +678,7 @@ lcm
 lead
 leading
 lean
+leaning
 least
 leave
 leaves
@@ -1204,6 +1209,7 @@ straight
 strain
 strand
 strands
+strays
 strength
 strict
 strictness

@@ -20,7 +20,7 @@ Now give its arrow a weight at each step: one for going on, and one for turning.
 
 > **The total is one fixed mark, once for each step. The mark is the weight of going on and the weight of a turn, added** (`arrows_added_over_all_zigzags_make_one_mark_for_each_step`).
 
-One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none. Going on and turning make it together. If a turn weighed nothing and going on kept the arrow's length, there would still be a mark for each step, and going on alone would have to turn the arrow. That the turns make the tick is the reading in which going on doesn't turn it.
+One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none. Going on and turning make it together. If a turn weighed nothing and going on kept the arrow's length, there would still be a mark for each step, and for it to be a tick, going on alone would have to turn the arrow. That the turns make the tick is the reading in which going on doesn't turn it.
 
 *Shape:* each step doubles the zigzags. Each half is the whole before it, once for going on and once for a turn.
 
@@ -72,13 +72,13 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 | A turn weighs a quarter turn, if waits keep their length | The line itself speaks only of two weights and holds as it stands. To read it as two kinds of wait takes steps that can be counted and just two directions |
 | One zigzag's arrow doesn't go by its clock | Holds as it stands, for paths that come in with a direction: two legs at the speed of light are enough |
 | All zigzags together make one mark for each step | Needs steps that can be counted one after the other, but no places in rows |
-| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets: Bombelli, Lee, Meyer and Sorkin 1987) |
+| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets: Bombelli, Lee, Meyer and Sorkin, Physical Review Letters 59, 521, 1987) |
 | The total to a place spreads as a wave | Needs the tiles. This is the part that a sum over scattered events would have to do anew |
 
 ## 6. What is still missing
 
 - **Step four, what ticks?** A candidate now: *the turns do.* It says how a tick can come from parts that have none. It doesn't say why there are turns, or why a turn weighs what it does.
-- **Do big things go straight?** The crowd's total to a place goes by the straight path's ticks. That the zigzags near the straight path decide it isn't shown.
+- **Do big things go straight?** On the tiles they do, from a smooth start: on [the next page](../4_1_7_5__near-zigzags-decide/README.md) the zigzags near the straight path decide the total. Without the tiles it is open.
 - **The size of a turn's weight.** Can it be derived, for instance from what else takes part in a turn? Weights in whole numbers alone give no mass between none and standing still ([4.4.20.1](../../4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md)).
 - **More directions of space.** With one line there are two directions and one way to turn. How the checkerboard goes on to three is debated in print.
 

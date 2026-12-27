@@ -86,7 +86,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_30__WhatSetsAClocksRate` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoTimePaths` | 7 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion` | 9 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 66 | 9 |
+| `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 67 | 9 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
@@ -113,6 +113,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_1_7_2__StraightPathHasMostTicks` | 14 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_3__OuterArrowsCancel` | 11 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_4__TurnsMakeTheTick` | 17 | 3 |
+| `CausalComposition.Topics.Lean_4_1_7_5__NearZigzagsDecide` | 45 | 2 |
 | `CausalComposition.Topics.Lean_4_1_7__TicksAlongAPath` | 21 | 0 |
 | `CausalComposition.Topics.Lean_4_2_1__GeneralRelativity` | 28 | 1 |
 | `CausalComposition.Topics.Lean_4_2_2__GRBridges` | 20 | 1 |
