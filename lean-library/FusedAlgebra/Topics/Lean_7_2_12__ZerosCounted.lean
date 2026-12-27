@@ -131,7 +131,7 @@ theorem zeros_on_circle_fall_in_order {n i j : Nat} (before : i < j) (within : j
     exact congrArg BracketConstructiveReal.ofQ ((OrderedFieldFacts.mul_comm _ _).trans (OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt n_pos)))
   have angle : ∀ j, BracketConstructiveReal.mk (zeroAngle (α := α) n j) = u * ((c j + c j + 1) * h) := fun j => by
     unfold zeroAngle
-    rw [BracketConstructiveReal.mk_scale, mk_times, ← hu, ← hh, ← hc, succ, show 2 * j = j + j from Nat.two_mul j, plus]
+    rw [CosineAreaOffTheLine.mk_scale, mk_times, ← hu, ← hh, ← hc, succ, show 2 * j = j + j from Nat.two_mul j, plus]
   -- a quarter turn is at least 3/2
   have half_turn : BracketConstructiveReal.mk (pi (α := α)) = h + h := hh ▸ BracketConstructiveReal.sound pi_equal_halfPi_add_halfPi
   have three : BracketConstructiveReal.ofQ (3 : α) = 3 := rfl

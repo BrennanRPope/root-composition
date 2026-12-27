@@ -17,6 +17,7 @@
 -/
 import FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle
 import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi
+import FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine
 
 namespace ChebyshevCircle
 
@@ -140,7 +141,7 @@ theorem times_scale (Y : Bracket α) {n : Nat} (hn : 0 < n) : times (scale (1 / 
     BracketConstructiveReal.sound (equal_trans (mul_ofRat_equal _ _) (equal_of_points fun k => ⟨_, _, ofRat_holds _ k, ofRat_holds _ k,
       OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_pos.mpr hn))⟩))
   refine BracketConstructiveReal.exact ?_
-  rw [mk_times, BracketConstructiveReal.mk_scale]
+  rw [mk_times, CosineAreaOffTheLine.mk_scale]
   calc BracketConstructiveReal.ofQ (n : α) * (BracketConstructiveReal.ofQ (1 / (n : α)) * BracketConstructiveReal.mk Y)
       = (BracketConstructiveReal.ofQ (n : α) * BracketConstructiveReal.ofQ (1 / (n : α))) * BracketConstructiveReal.mk Y := by constructive_ring
     _ = BracketConstructiveReal.mk Y := by rw [hone]; constructive_ring
