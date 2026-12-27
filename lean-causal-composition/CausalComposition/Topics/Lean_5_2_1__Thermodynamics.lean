@@ -28,7 +28,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 import FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies
@@ -40,7 +40,7 @@ open CircleOp
 
 /-! ## 0. Two small helpers -/
 
--- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- All products xᵢ·yⱼ: the states of two independent systems side by side. -/
 def outer : List Moves.Fraction → List Moves.Fraction → List Moves.Fraction
@@ -368,7 +368,7 @@ theorem bond_zero_T (x y : Moves.Fraction) : 1 + 0 * x + 0 * y + x * y = 1 + x *
 /-- Two spins, ferromagnetic (0 ≤ a < 1): Z = 1 + 2az + z² has no real zero. -/
 theorem two_spin_no_real_zero (a z : Moves.Fraction) (h0 : 0 ≤ a) (h1 : a < 1) :
     0 < 1 + 2 * a * z + z * z := by
-  have hs := Moves.Missing.sq_nonneg (z + a)
+  have hs := OrderedFieldFacts.mul_self_nonneg (z + a)
   have hp := OrderedFieldFacts.mul_pos (show (0 : Moves.Fraction) < 1 - a by constructive_linarith) (show (0 : Moves.Fraction) < 1 + a by constructive_linarith)
   constructive_linarith
 

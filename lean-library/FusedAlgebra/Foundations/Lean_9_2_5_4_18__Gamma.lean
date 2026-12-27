@@ -244,7 +244,7 @@ theorem close_reciprocal {A B : α} (hA : 1 ≤ A) :
       have r : p * p * q * ((y - x) * (y - x)) = p * p * y * (q * y) - 2 * p * (p * x) * (q * y) + q * (p * x) * (p * x) := by
         constructive_ring
       rw [l, r, px, py]; constructive_ring
-    have d := Moves.Missing.sq_nonneg (y - x)
+    have d := OrderedFieldFacts.mul_self_nonneg (y - x)
     have c0 : (0 : α) ≤ p * p * q :=
       yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ppos) (OrderedFieldFacts.le_of_lt ppos)) (OrderedFieldFacts.le_of_lt qpos)
     have c1 : p * p * q ≤ 1 := by

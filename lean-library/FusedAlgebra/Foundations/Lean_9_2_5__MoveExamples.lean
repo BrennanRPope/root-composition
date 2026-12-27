@@ -283,7 +283,7 @@ example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) :
 -- move: yield weighted average on same side of line | query | move | Moves.Curves.yield_weighted_average_on_same_side_of_line, Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Jensen.yield_bound_by_line, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, def:bez2, def:mapv, def:LineSide.holds
 example : 2 * Moves.Curves.wsum ([(1, 3), (1, 7)] : List (Moves.Fraction × Moves.Fraction)) + (-1) * Moves.Curves.wtot ([(1, 3), (1, 7)] : List (Moves.Fraction × Moves.Fraction)) ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x : Moves.Fraction => x * x) ([(1, 3), (1, 7)] : List (Moves.Fraction × Moves.Fraction))) :=
   Moves.Curves.yield_weighted_average_on_same_side_of_line .above (fun x => x * x) 2 (-1) _ (by decide)
-    (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; constructive_arith)
+    (fun q _ => by have := OrderedFieldFacts.mul_self_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; constructive_arith)
 
 -- move: yield winding number of loop raised to power equal power times winding number | camera | candidate | Moves.Curves.yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number
 example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
