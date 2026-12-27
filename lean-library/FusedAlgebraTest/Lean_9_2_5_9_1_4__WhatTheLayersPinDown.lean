@@ -41,7 +41,8 @@ example : ¬ TurnsAtEveryCorner [stepBy (1 : Fraction) 0, stepBy 0 1, stepBy 0 (
 example : TurnsAtEveryCorner [stepBy (1 : Fraction) 0] := by simp only [TurnsAtEveryCorner, List.head?, Parallel]; decide
 
 -- A step of nothing goes nowhere, and only the directions on the list are looked at.
-#guard [stepBy (0 : Fraction) 0, stepBy 3 0, stepBy 0 (-2), stepBy 1 2].map (goesSomewhere [0, 1]) = [false, true, true, true]
+#guard [stepBy (0 : Fraction) 0, stepBy 3 0, stepBy 0 (-2), stepBy 1 (-1)].map (goesSomewhere [0, 1]) = [false, true, true, true]
 #guard [stepBy (0 : Fraction) 0, stepBy 3 0, stepBy 0 (-2), stepBy 1 2].map (goesSomewhere [0]) = [false, true, false, true]
 -- What is left keeps its order.
-#guard (nonzeroSteps [0, 1] [stepBy (0 : Fraction) 0, stepBy 3 0, stepBy 0 0, stepBy 0 (-2)]).map (fun v => (v 0, v 1)) = [(3, 0), (0, -2)]
+#guard (nonzeroSteps [0, 1] [stepBy (0 : Fraction) 0, stepBy 3 0, stepBy 0 0, stepBy 3 0, stepBy 0 (-2)]).map (fun v => (v 0, v 1)) =
+  [(3, 0), (3, 0), (0, -2)]
