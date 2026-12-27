@@ -21,7 +21,7 @@ Question: is there another whole dimension underneath, like d was?
 - jets.py → jets.json (rung jets; rate valid through a⁶)
 - checks.py → checks_output.txt, results.json (29/29 pass)
 - lean_mirror.py (sympy mirror of every Lean statement, 39/39)
-- [Lean_2_2_7__ShapeDirections.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean) (core Lean 4, no sorry, ∘₁ notation; in the library)
+- [Lean_2_2_7__ShapeDirections.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean) (core Lean 4, no sorry, ◯ notation; in the library)
 - page/index.html (published page)
 
 ## Several waves, followed (second pass)

@@ -16,8 +16,9 @@ example : HasAngle (angleFifth (α := Fraction)) (12 / 13) (5 / 13) := angleFift
 -- Twice 1/5, and then twice 1/3 of 1/125 off, with twice 1/5 of 1/3125 on top.
 #guard [0, 1].map (fun n => ((angleFifth (α := Fraction)).lo n, (angleFifth (α := Fraction)).hi n)) =
   [(0, 2 / 5), (2 / 5 - 2 / 375, 2 / 5 - 2 / 375 + 2 / 15625)]
-#guard ((angleSmall (α := Fraction)).lo 0, (angleSmall (α := Fraction)).hi 0) = (0, 2 / 239)
-#guard (angleSmall (α := Fraction)).lo 1 = 2 / 239 - 2 / (3 * 239 ^ 3)
+-- The same for slope 1/239, with 239³ and 239⁵ for 125 and 3125.
+#guard [0, 1].map (fun n => ((angleSmall (α := Fraction)).lo n, (angleSmall (α := Fraction)).hi n)) =
+  ([(0, 2 / 239), (2 / 239 - 2 / (3 * 239 ^ 3), 2 / 239 - 2 / (3 * 239 ^ 3) + 2 / (5 * 239 ^ 5))] : List (Fraction × Fraction))
 
 -- Four of the first less one of the second. Half of π is given another way, and starts between 8/5 and −2/239 too.
 #guard ((machinAngle (α := Fraction)).lo 0, (machinAngle (α := Fraction)).hi 0) = (-2 / 239, 8 / 5)
