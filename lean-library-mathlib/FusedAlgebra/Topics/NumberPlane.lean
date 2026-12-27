@@ -22,7 +22,7 @@ coordinates of the product and the norm `QuadraticAlgebra.norm` of mathlib.
 
 * `mul_rule`: the multiplication really is "`u ^ 2 = k * u - q`".
 * `tilted_re`, `tilted_u`: the product of tilted ones is the landscape law.
-* `norm_mul`: the norm multiplies (the generalised Brahmagupta–Fibonacci identity). This is
+* `norm_of_product_equal_product_of_norms`: the norm multiplies (the generalised Brahmagupta–Fibonacci identity). This is
   `map_mul` for mathlib's `QuadraticAlgebra.norm`.
 * `four_norm`, `norm_nonneg_turning`, `norm_border`, `norm_walls`: the sign of `4 * q - k ^ 2`
   picks the geometry: Euclid (`k ^ 2 < 4 * q`), Galileo (`k ^ 2 = 4 * q`), Einstein
@@ -143,7 +143,7 @@ theorem norm_eq_norm (k q a b : R) :
 
 /-- The norm multiplies (the generalised Brahmagupta–Fibonacci identity). This is `map_mul` for
 `QuadraticAlgebra.norm`. -/
-theorem norm_mul (k q a b c d : R) :
+theorem norm_of_product_equal_product_of_norms (k q a b c d : R) :
     norm k q (mre q a b c d) (mu k a b c d) = norm k q a b * norm k q c d := by
   rw [norm_eq_norm, norm_eq_norm, norm_eq_norm, ← mk_mul_mk, map_mul]
 
@@ -200,7 +200,7 @@ theorem norm_circ_tilted (x : R) : norm 1 0 1 x = 1 + x := by
 
 /-- The product of two tilted ones has norm `(1 + x) * (1 + y) = 1 + (x ✳ y)`. -/
 theorem norm_circ_lift (x y : R) : norm 1 0 (mre 0 1 x 1 y) (mu 1 1 x 1 y) = 1 + (x ✳ y) := by
-  rw [norm_mul, norm_circ_tilted, norm_circ_tilted, slope_of_circ_equal_product_of_slopes]
+  rw [norm_of_product_equal_product_of_norms, norm_circ_tilted, norm_circ_tilted, slope_of_circ_equal_product_of_slopes]
 
 /-- The unit circle `N = 1` at the circle operation's point is the curve `x ✳ y = 0`, that is
 `(1 + x) * (1 + y) = 1`: a hyperbola whose asymptotes are the walls `x = -1` and `y = -1`. -/

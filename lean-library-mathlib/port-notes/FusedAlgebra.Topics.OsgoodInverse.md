@@ -8,7 +8,7 @@
 - Cauchy condensation is in mathlib (`Finset.le_sum_condensed'`, `Finset.sum_condensed_le`,
   `summable_condensed_iff_of_nonneg`). The port keeps the block-by-block derivation
   (`blk_le`, `le_blk`, `dsum_succ`) because the blocks are the point of the section; the lower
-  squeeze `csum_le_dsum` is normalised differently from mathlib's (`Ico 1 (2 ^ n)` instead of
+  squeeze `condensed_sum_at_most_first_term_plus_twice_dyadic_sum` is normalised differently from mathlib's (`Ico 1 (2 ^ n)` instead of
   `Ico 2 (2 ^ n + 1)`), so it is not literally a mathlib corollary.
 - `const_block` (any start `s`) is now `blk_const` (start `2 ^ j` only), its only use.
 - The instances `harm`, `isq` stay over `ℚ`; the general theory (`blk`, `dsum`, `csum`,

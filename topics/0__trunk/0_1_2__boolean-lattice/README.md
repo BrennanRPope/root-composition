@@ -11,7 +11,7 @@ Order does not change it either: the orderings are the paths from bottom to top,
 Almost all of this is known, mostly from Rota's 1964 theory of Möbius functions and its relatives. What looks new is
 one formula: on the plane's two dials (k, d), a corner of rank m is weighted by the Lucas number U_m(k, d).
 
-Checked: 92 exact checks (`checks.py`, output in `checks_output.txt`) and 9 Lean theorems (`lean/Lean_0_1_2__BooleanLattice.lean`,
+Checked: 92 exact checks (`checks.py`, output in `checks_output.txt`) and the Lean theorems ([Lean_0_1_2__BooleanLattice.lean](../../../lean-library/FusedAlgebra/Topics/Lean_0_1_2__BooleanLattice.lean),
 core Lean 4.37, standard axioms only).
 
 ![The shape at n = 2, 3 and 4](fig1-shape-n2-n3-n4.png)
