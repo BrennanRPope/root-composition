@@ -86,7 +86,8 @@ def ofTest (P : A → Prop) (identity : ¬ P e) (composition : ∀ a a', P (op a
 
 end CompositionCompatibleRelation
 
-/-- **yield aggregate relation by stepwise relation** (working name: carry; a flow move, the one walk along a chain).
+/-- **yield aggregate relation by stepwise relation** (working name: carry; a flow move, the one walk along a chain: the
+    work at each link is the relation's own, its `identity` and its `composition`).
     Plain words: if something is true of every link, and composing two things keeps it true, then it is true of what
     they compose to.
     Formal: for a relation C kept by any operation op on one side and any operation op' on the other
@@ -95,18 +96,21 @@ end CompositionCompatibleRelation
     brackets don't matter.
     Shape: two chains drawn side by side, link under link; a rung joins each pair, so a rung joins the two
     aggregates.
-    Settings of the operation: ∘ₖ with 0, a chain on dial k; the operation on layer aggregates, which sees order (page
-    9.2.5.9.1); joining lists (`aggregateOfList`).
+    Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
+    so a goal written with `chain k` matches as it stands; name the two by hand when the relation is built by a tactic);
+    the operation on layer aggregates, which sees order (page 9.2.5.9.1); joining lists (`aggregateOfList`).
     Settings of the relation:
-    - a map through a chain (`map_aggregate`): the affine map of an aggregate is the composition of the links' affine maps
+    - a map through a chain (`map_aggregate_of_any_operation`): the affine map of an aggregate is the composition of the links' affine maps
       (`Moves.Borrowed.fuse`), its slope is the product of the links' slopes
       (`CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`);
     - a kept property (`Moves.Borrowed.guard_aggregate`): a slope above zero, off the wall, a chance staying in [0, 1];
     - a test (`Moves.Veneer.probe`): the aggregate lands on the wall exactly when a link does (yield zero product property
       of aggregate);
     - a bound (yield aggregate bound by stepwise bound; a size bound, `Moves.Shortcuts.aggregate_bound_by_links`).
-    Standard terms: induction along a list, the fundamental lemma of logical relations (computer science); comparison
-    of sums and products term by term (analysis); pushing a function or a filter through an aggregate (SQL).
+    Standard terms: a homomorphism goes through a product (algebra; the relation `ofMap`); a submonoid is closed under
+    products (`ofProperty`); a congruence is kept by products (one operation on both sides); induction along a list, the
+    fundamental lemma of logical relations (computer science); comparison of sums and products term by term (analysis);
+    pushing a function or a filter through an aggregate (SQL).
     Mathlib: `List.rel_foldr`; with a map, `map_list_prod`; with a property, `Submonoid.list_prod_mem`.
     Was: yield chain relation by stepwise relation (renamed on review, Dec 24, 2026: the fact is about the aggregate, not the
     links); stated for a chain on dial k until Dec 27, 2026, with the walk for any operation kept beside it. -/
@@ -132,14 +136,15 @@ theorem list_fold_eq_aggregate_of_any_operation (f : List α → A) (g : α → 
   | a :: l => by rw [link, list_fold_eq_aggregate_of_any_operation f g empty link l]; rfl
 
 /-- **A map that keeps the operation goes through the chain**, for any two operations: f of the aggregate is the
-    aggregate of the images. -/
+    aggregate of the images. The map setting of carry. On dial k: op := circK k, e := 0. -/
 theorem map_aggregate_of_any_operation {op' : B → B → B} {e' : B} (f : A → B) (identity : f e = e')
     (composition : ∀ a b, f (op a b) = op' (f a) (f b)) (l : List A) :
     f (Chain.mk op e l).aggregate = (Chain.mk op' e' (l.map f)).aggregate := by
   have c := yield_aggregate_relation_by_stepwise_relation (.ofMap f identity composition) (fun x => x) f l fun _ _ => rfl
   rw [List.map_id'] at c; exact c
 
-/-- **What every link has, and the operation keeps, the aggregate has**, for any operation. -/
+/-- **What every link has, and the operation keeps, the aggregate has**, for any operation. The kept-property setting of
+    carry. On dial k: op := circK k, e := 0. -/
 theorem aggregate_property_of_any_operation (P : A → Prop) (identity : P e) (composition : ∀ a b, P a → P b → P (op a b))
     (l : List A) (h : ∀ x ∈ l, P x) : P (Chain.mk op e l).aggregate := by
   have c := yield_aggregate_relation_by_stepwise_relation (.ofProperty P identity composition) (fun x => x) (fun _ => ()) l h
@@ -149,13 +154,6 @@ end AnyOperation
 
 section Chain
 variable {R : Type} [CommSemiring R]
-
-/-- **A map goes through a chain**: the map setting of yield aggregate relation by stepwise relation. If f turns ∘ₖ into
-    op' and 0 into e', the image of the aggregate is the aggregate of the images. -/
-theorem map_aggregate {k : R} {S : Type} {op' : S → S → S} {e' : S} (f : R → S) (identity : f 0 = e')
-    (composition : ∀ a b, f (circK k a b) = op' (f a) (f b)) (l : List R) : f (chain k l).aggregate = (Chain.mk op' e' (l.map f)).aggregate := by
-  have c := yield_aggregate_relation_by_stepwise_relation (.ofMap f identity composition) (fun a => a) f l fun _ _ => rfl
-  rwa [List.map_id'] at c
 
 /-! ## 2. Regroup -/
 
@@ -330,7 +328,7 @@ theorem aggregate_zero_map_add {α : Type} (xs : List α) (f g : α → R) :
     as the operation on the negatives. -/
 theorem aggregate_map_rescale {k k' s : R} (h : k' * s = k) {α : Type} (xs : List α) (f : α → R) :
     s * (chain k (xs.map f)).aggregate = (chain k' (xs.map fun x => s * f x)).aggregate := by
-  have c := map_aggregate (k := k) (op' := circK k') (e' := 0) (fun a => s * a) (Semiring.mul_zero s)
+  have c := map_aggregate_of_any_operation (op := circK k) (e := 0) (op' := circK k') (e' := 0) (fun a => s * a) (Semiring.mul_zero s)
     (fun a b => circK_rescale k k' s a b h) (xs.map f)
   rw [List.map_map] at c; exact c
 
@@ -340,7 +338,7 @@ theorem aggregate_map_rescale {k k' s : R} (h : k' * s = k) {α : Type} (xs : Li
 theorem map_sumL {S : Type} [CommSemiring S] (f : R → S) (zero : f 0 = 0) (add : ∀ a b, f (a + b) = f a + f b) (l : List R) :
     f (sumL l) = sumL (l.map f) := by
   rw [← aggregate_zero_eq_sumL, ← aggregate_zero_eq_sumL]
-  exact map_aggregate f zero (fun a b => by rw [circK_weight_zero, circK_weight_zero, add]) l
+  exact map_aggregate_of_any_operation f zero (fun a b => by rw [circK_weight_zero, circK_weight_zero, add]) l
 
 /-- A map that keeps multiplying goes through a product. -/
 theorem map_prodL {S : Type} [CommSemiring S] (f : R → S) (one : f 1 = 1) (mul : ∀ a b, f (a * b) = f a * f b) (l : List R) :
