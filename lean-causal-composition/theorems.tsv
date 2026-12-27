@@ -1188,7 +1188,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_minus	propext, 
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_plus	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_point	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_walls	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.product_of_boosts_equal_boost_up_to_scale	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_k	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_q	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_one_is_multadd	propext, Quot.sound
@@ -1201,7 +1201,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_plus	propext,
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_ratio	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.under_light	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velC_units	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velocity_addition_equal_composition	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velocity_addition_equal_composition_through_squared_light_shift	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.corner_tiny	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.double_pulsar_within_error	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.drag_needed	propext, Quot.sound

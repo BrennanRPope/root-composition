@@ -109,7 +109,7 @@ theorem circK_zero_eq_add (x y : TwoByTwoMatrix R) : circK 0 x y = add x y := by
 /-! ## 2. Determinant and trace -/
 
 /-- determinant(I + kA) = 1 + k·trace A + k²·determinant A. -/
-theorem determinant_of_one_plus_multiple_equal_quadratic_in_scale (k : R) (x : TwoByTwoMatrix R) :
+theorem determinant_of_one_plus_multiple_equal_quadratic_in_dial (k : R) (x : TwoByTwoMatrix R) :
     determinant (add one (smul k x)) = 1 + k * trace x + k * k * determinant x := by
   simp only [determinant, trace, add, smul, one]; constructive_ring
 
@@ -243,12 +243,12 @@ theorem circ_zero (x : M3 R) : circ x zero = x := by
   apply M3.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 /-- The circle-operation cube of a matrix: det(I + kA) = 1 + k·e₁ + k²·e₂ + k³·e₃. -/
-theorem determinant_of_one_plus_multiple_equal_cubic_in_scale (k : R) (x : M3 R) :
+theorem determinant_of_one_plus_multiple_equal_cubic_in_dial (k : R) (x : M3 R) :
     det (add one (smul k x)) = 1 + k * tr x + k * k * e2 x + k * k * k * det x := by
   simp only [det, tr, e2, add, smul, one]; constructive_ring
 
 /-- k = 1: det(I + A) = 1 + e₁ + e₂ + e₃. -/
-theorem determinant_of_one_plus_matrix_equal_sum_of_invariants (x : M3 R) : det (add one x) = 1 + tr x + e2 x + det x := by
+theorem determinant_of_one_plus_matrix_equal_one_plus_sum_of_invariants (x : M3 R) : det (add one x) = 1 + tr x + e2 x + det x := by
   simp only [det, tr, e2, add, one]; constructive_ring
 
 set_option maxHeartbeats 2000000 in

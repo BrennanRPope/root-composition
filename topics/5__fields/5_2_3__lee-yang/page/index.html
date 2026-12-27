@@ -40,7 +40,7 @@ code{overflow-wrap:anywhere;font-size:14px}
 <section class="band">
 <h1>The dial's wall is where the zeros start, not where phases change</h1>
 <p class="lede">Build a partition function from the dial and its zeros always begin at the wall 1 + k·z = 0. A phase change needs the zeros to reach the opposite point, zero field. In the dial gas only k = 1 and k = 0 change the picture; real phase changes happen at k ≈ 5.83 and 0.17. Count colours instead (the Potts model with Q colours, where the dial is k = Q − 1) and k = −1, 0, 1 do act as walls, while the parity point k = −2 never does. That reading predicted more special dial values; the laws on the landscape do not sit at them, so the lead is closed. A second test asked whether phase changes fill like a cup and then spill, as the rungs might: the rungs never do, and the landscape's border does, but by a different mechanism from latent heat.</p>
-<p class="mute">Dial k; in the Potts reading k + 1 is the number of colours. 190 numerical checks pass, plus a cluster test over 85 placed laws and a fill-then-spill test; 59 Lean theorems compile in core Lean with no sorry. Nothing here is a new theorem of physics; the readings marked new are new to this project.</p>
+<p class="mute">Dial k; in the Potts reading k + 1 is the number of colours. 190 numerical checks pass, plus a cluster test over 85 placed laws and a fill-then-spill test; the Lean theorems compile in core Lean with no sorry. Nothing here is a new theorem of physics; the readings marked new are new to this project.</p>
 
 <div class="scope">
  <div class="card">
@@ -133,10 +133,10 @@ code{overflow-wrap:anywhere;font-size:14px}
 
 <section class="band">
 <h2>Proofs</h2>
-<p>Files <code>lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean</code> (39 theorems, merged into the shared library) , <code>LeeYangCluster.lean</code> (10 theorems, merged) and <code>LeeYangSpill.lean</code> (10 theorems, sent to the library), core Lean 4.37, no sorry, standard axioms only. The main ones:</p>
+<p>Files <code>lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean</code> (in the library, whose <a href="../../../../lean-library/THEOREMS.md">list</a> has every theorem), <code>LeeYangCluster.lean</code> (10 theorems, merged) and <code>LeeYangSpill.lean</code> (10 theorems, sent to the library), core Lean 4.37, no sorry, standard axioms only. The main ones:</p>
 <table class="stack"><thead><tr><th>Theorem</th><th>Says</th></tr></thead><tbody>
 <tr><td><code>edge_gas</code></td><td>one edge of the gas is 1 + (x ∘ₖ y)</td></tr>
-<tr><td><code>ringT_tr</code></td><td>the ring's transfer matrix has trace 1 + k·z</td></tr>
+<tr><td><code>trace_ringT</code></td><td>the ring's transfer matrix has trace 1 + k·z</td></tr>
 <tr><td><code>odd_ring_vanishes_on_wall</code></td><td>every odd ring is 0 on the wall, for every k</td></tr>
 <tr><td><code>even_ring_on_wall</code></td><td>an even ring on the wall is 2(z(1 − k))^m</td></tr>
 <tr><td><code>triangle_factor</code>, <code>triangle_disc_nonpos</code></td><td>the triangle is (1 + kz)·(quadratic), and for k ≥ 1 the quadratic's zeros are a conjugate pair on |z| = 1/k</td></tr>
@@ -159,7 +159,7 @@ code{overflow-wrap:anywhere;font-size:14px}
 </section>
 
 <section class="band">
-<p class="mute">Files in the project folder under <code>math-theory/lee-yang/</code>: <code>dialgas.py</code> (exact counts by transfer matrix), <code>potts_strips.py</code> (colour counts of strips), <code>checks.py</code> and <code>checks_output.txt</code> (190 checks), <code>figures.py</code>, <code>cluster_test.py</code> and <code>cluster/</code> (census and output), <code>cluster_figure.py</code>, the four <code>fillspill_*.py</code> scripts and <code>fillspill/</code>, <code>lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean</code>, <code>lean/LeeYangCluster.lean</code>, <code>lean/LeeYangSpill.lean</code>.</p>
+<p class="mute">Files in the project folder under <code>math-theory/lee-yang/</code>: <code>dialgas.py</code> (exact counts by transfer matrix), <code>potts_strips.py</code> (colour counts of strips), <code>checks.py</code> and <code>checks_output.txt</code> (190 checks), <code>figures.py</code>, <code>cluster_test.py</code> and <code>cluster/</code> (census and output), <code>cluster_figure.py</code>, the four <code>fillspill_*.py</code> scripts and <code>fillspill/</code>, <code>lean/LeeYangCluster.lean</code>, <code>lean/LeeYangSpill.lean</code>. In the library: <code>lean-library/FusedAlgebra/Topics/Lean_5_2_3__LeeYang.lean</code>.</p>
 </section>
 
 <script>

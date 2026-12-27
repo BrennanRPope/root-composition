@@ -1104,7 +1104,6 @@ Relativity.cone_fixed_neg name+variables
 Relativity.corner_tax name+variables
 Relativity.dop name
 Relativity.dop_back name+variables
-Relativity.dop_vel variables
 Relativity.dop_wall name
 Relativity.gap_to_light variables
 Relativity.hyperbola name
@@ -1130,6 +1129,7 @@ Relativity.squeeze_ratio name+variables
 Relativity.under_light variables
 Relativity.velC name
 Relativity.velC_units name
+Relativity.velocity_addition_equal_composition_through_squared_light_shift variables
 RungShape.axis_rung1 name
 RungShape.cube_count name
 RungShape.flow_closed name+variables

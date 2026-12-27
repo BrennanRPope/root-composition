@@ -27,4 +27,4 @@ theorem uses only Lean's three standard axioms. Last clean build: Nov 25, 2026,
 
 ## For the library thread
 
-`MultAddRing` and `FusedPeano` are standalone; the library has its own copies in `FusedAlgebra/Foundations/`, beside `Independence`. They declare global instances `[CircRing R] → Add R, Mul R, …` and `[FusedPeano N] → Add N, …`; harmless unless a type carries both its own ring and one of these classes. `Rederive` imports the whole library, so it belongs after it, like `Check`.
+`MultAddRing` and `FusedPeano` are standalone; the library has its own copies, [Lean_0_1_1__CircleRing.lean](../../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_1__CircleRing.lean) and [Lean_0_1_1__FusedPeano.lean](../../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_1__FusedPeano.lean), beside `Independence`. They declare global instances `[CircRing R] → Add R, Mul R, …` and `[FusedPeano N] → Add N, …`; harmless unless a type carries both its own ring and one of these classes. `Rederive` imports the whole library, so it belongs after it, like `Check`.

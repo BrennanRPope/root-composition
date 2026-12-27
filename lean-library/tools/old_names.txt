@@ -2625,8 +2625,8 @@ LinearAlgebraCirc.M3.circ_assoc variables
 LinearAlgebraCirc.M3.circ_zero variables
 LinearAlgebraCirc.M3.det name+variables
 LinearAlgebraCirc.M3.det_mul variables
-LinearAlgebraCirc.M3.determinant_of_one_plus_matrix_equal_sum_of_invariants variables
-LinearAlgebraCirc.M3.determinant_of_one_plus_multiple_equal_cubic_in_scale variables
+LinearAlgebraCirc.M3.determinant_of_one_plus_matrix_equal_one_plus_sum_of_invariants variables
+LinearAlgebraCirc.M3.determinant_of_one_plus_multiple_equal_cubic_in_dial variables
 LinearAlgebraCirc.M3.e2 name+variables
 LinearAlgebraCirc.M3.ext' name+variables
 LinearAlgebraCirc.M3.lift name+variables

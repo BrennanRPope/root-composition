@@ -24,7 +24,7 @@ Units: c = ħ = 1. Time and space steps are both ε. A particle moves one site p
 
 **The identity (ours, exact at every ε; check B1).** Let t_j be the turn element seen from tick j, that is, the turn moved back through the free moves. Then N ticks equal the free moves times 1 + k(t_N ∘ₖ ⋯ ∘ₖ t_1).
 
-That is a weighted-circle chain of the turn elements. The chain expands into every ordered sub-chain once (A1, A2, and Lean `circ_three`). An ordered sub-chain is a set of turn times, and a set of turn times is a checkerboard path. So the chain is exactly Feynman's sum over paths: each path with R turns gets the weight (−kεμ)^R (B2, brute force over all 2^12 paths).
+That is a weighted-circle chain of the turn elements. The chain expands into every ordered sub-chain once (A1, A2, and Lean `circK_circK_eq_add_add_smul_add_smul`). An ordered sub-chain is a set of turn times, and a set of turn times is a checkerboard path. So the chain is exactly Feynman's sum over paths: each path with R turns gets the weight (−kεμ)^R (B2, brute force over all 2^12 paths).
 
 ![a path is a sub-chain](figures/c1-a-path-is-a-sub-chain.png)
 

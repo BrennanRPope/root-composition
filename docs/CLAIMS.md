@@ -592,7 +592,7 @@ At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an eleme
 Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 
 - **Page:** [4.1.1-S](../topics/4__gravity/4_1_1__relativity/README.md) Special relativity's velocity addition through the circle operation (Nov 25, 2026) (write-up ready)
-- **Lean:** `Relativity.velocity_addition_equal_composition`, `Relativity.landscape_walls`
+- **Lean:** `Relativity.velocity_addition_equal_composition_through_squared_light_shift`, `Relativity.landscape_walls`
 - **Importance 2 (unifies):** Base 2: velocity addition, the light-speed limit (the walls) and the Doppler factor (the lift) in one move; known.
 - **Uses:** C02, C07
 - **Sources and notes:** Einstein 1905; the rapidity and Doppler readings are standard
@@ -977,7 +977,7 @@ Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pul
 Read the lift as the Doppler factor squared and the operation's wall is light speed: speed is light exactly at the wall and below it only on its near side, the moving clock stops there and nowhere before, the lean is hyperbolic and no real squeeze keeps a circle; the wall is light one way only (the other sits at infinity), past it speeds pass light, and c's value is units.
 
 - **Page:** [4.4.20.1-S](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) A leaning helix: is a particle's speed the tilt of its clock? (write-up ready)
-- **Lean:** `LeaningHelix.Wall.light_iff_wall`, `LeaningHelix.Wall.below_light_iff`, `LeaningHelix.Wall.past_wall`, `LeaningHelix.Wall.lean_hyperbola`, `LeaningHelix.Wall.clock_stops_near_wall`, `LeaningHelix.Wall.undo_flips`, `LeaningHelix.Wall.forced_hyperbola`, `Relativity.dop_lift`, `Relativity.velocity_addition_equal_composition`, `LeaningHelix.Doppler.below_iff`, `LeaningHelix.Doppler.light_iff_wall`, `LeaningHelix.Doppler.rate_sq`, `LeaningHelix.Doppler.compose_is_operation`
+- **Lean:** `LeaningHelix.Wall.light_iff_wall`, `LeaningHelix.Wall.below_light_iff`, `LeaningHelix.Wall.past_wall`, `LeaningHelix.Wall.lean_hyperbola`, `LeaningHelix.Wall.clock_stops_near_wall`, `LeaningHelix.Wall.undo_flips`, `LeaningHelix.Wall.forced_hyperbola`, `Relativity.dop_lift`, `Relativity.velocity_addition_equal_composition_through_squared_light_shift`, `LeaningHelix.Doppler.below_iff`, `LeaningHelix.Doppler.light_iff_wall`, `LeaningHelix.Doppler.rate_sq`, `LeaningHelix.Doppler.compose_is_operation`
 - **Importance 2 (unifies):** Base 2: the operation's wall, the light-speed limit and time dilation as one picture, the leaning clock; known physics, with a sharp edge (one-sided, faster than light past the wall). *Hinges on:* Rises if the operation says why a particle needs both circular turns (complex, axiom 7) and this hyperbolic lean (real).
 - **Uses:** C04, C10
 - **Sources and notes:** Minkowski 1908 (speed as hyperbolic tilt); Bondi's k-calculus 1964 (Doppler factors multiply); a real squeeze keeps only hyperbolas (linear algebra). Ours: the wall as the leaning clock's light speed, one-sided, read through the lift as Doppler factor squared.

@@ -1940,7 +1940,7 @@ Relativity.squeeze_ratio name+variables
 Relativity.under_light variables
 Relativity.velC name
 Relativity.velC_units name+variables
-Relativity.velocity_addition_equal_composition variables
+Relativity.velocity_addition_equal_composition_through_squared_light_shift variables
 RootCompositionCheck.LogRun.F name
 RootCompositionCheck.LogRun.r0 name
 RootCompositionCheck.LogRun.r1 name
