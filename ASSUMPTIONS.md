@@ -263,7 +263,12 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals` | 19 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_55__FallingConvexWeights` | 4 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights` | 30 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_57__ExpOfComplex` | 24 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_58__LogOfNumber` | 7 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_59__WeightedArea` | 16 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin` | 35 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine` | 17 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_61__OneMinusPowerWeight` | 23 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log` | 26 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi` | 7 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_8__I` | 14 | 2 |
