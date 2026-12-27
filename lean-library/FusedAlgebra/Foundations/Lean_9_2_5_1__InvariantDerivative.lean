@@ -81,9 +81,9 @@ theorem tiny_step_squared_equal_zero : DualNumber.mul (⟨0, 1⟩ : DualNumber R
   apply DualNumber.ext' <;> simp only [DualNumber.mul] <;> constructive_ring
 
 /-- A polynomial's value by Horner: the list [c₀, c₁, c₂, …] is c₀ + a·(c₁ + a·(c₂ + …)). -/
-def evaluate_polynomial : List R → R → R
+def evaluatePolynomial : List R → R → R
   | [], _ => 0
-  | c :: p, a => c + a * evaluate_polynomial p a
+  | c :: p, a => c + a * evaluatePolynomial p a
 
 /-- The same polynomial evaluated at a dual number, by the same Horner steps. -/
 def evaluate_polynomial_at_dual_number : List R → DualNumber R → DualNumber R
@@ -94,20 +94,20 @@ def evaluate_polynomial_at_dual_number : List R → DualNumber R → DualNumber 
     differentiate was dropped Dec 12, 2026, as a copy of Mathlib's `Polynomial.derivative`). -/
 def polynomial_derivative : List R → R → R
   | [], _ => 0
-  | _ :: p, a => evaluate_polynomial p a + a * polynomial_derivative p a
+  | _ :: p, a => evaluatePolynomial p a + a * polynomial_derivative p a
 
 /-- First-order Taylor: a polynomial at a + v·ε is its value plus v times its derivative, times ε.
     Standard terms: forward-mode automatic differentiation (computer science); the derivative as the ε-part
     (dual numbers). -/
 theorem evaluate_polynomial_at_dual_number_equal_value_and_tangent (p : List R) (a v : R) :
-    evaluate_polynomial_at_dual_number p ⟨a, v⟩ = ⟨evaluate_polynomial p a, v * polynomial_derivative p a⟩ := by
+    evaluate_polynomial_at_dual_number p ⟨a, v⟩ = ⟨evaluatePolynomial p a, v * polynomial_derivative p a⟩ := by
   induction p with
   | nil =>
     apply DualNumber.ext' <;>
-      simp only [evaluate_polynomial_at_dual_number, evaluate_polynomial, polynomial_derivative] <;> constructive_ring
+      simp only [evaluate_polynomial_at_dual_number, evaluatePolynomial, polynomial_derivative] <;> constructive_ring
   | cons c p ih =>
     apply DualNumber.ext' <;>
-      simp only [evaluate_polynomial_at_dual_number, evaluate_polynomial, polynomial_derivative, ih,
+      simp only [evaluate_polynomial_at_dual_number, evaluatePolynomial, polynomial_derivative, ih,
         DualNumber.add, DualNumber.mul, DualNumber.const] <;> constructive_ring
 
 /-- **A number composed with the tiny step** moves at its slope: a ∘ₖ ε = a + (1 + k·a)·ε. -/

@@ -1,0 +1,4 @@
+exact, 12 cases: two boxes True, one box off True, by parts True
+bend up    every zero on the circle: False, none on it: True
+straight   every zero on the circle: True, none on it: False
+bend down  every zero on the circle: True, none on it: False

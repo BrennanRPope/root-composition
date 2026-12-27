@@ -84,6 +84,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition
 import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle
 import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi
+import FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosineFalls
 import FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
 import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
@@ -130,6 +131,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart
 import FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative
 import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals
 import FusedAlgebra.Foundations.Lean_9_2_5_4_55__FallingConvexWeights
+import FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
@@ -199,6 +201,7 @@ import FusedAlgebra.Topics.Lean_1_3_3__TwoBaseLetters
 import FusedAlgebra.Topics.Lean_1_3_3__SlopeWords
 import FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle
 import FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle
+import FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted
 import FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths
 import FusedAlgebra.Topics.Lean_2_2_4__ShapeDials
 import FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit

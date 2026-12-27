@@ -303,8 +303,8 @@ can never break the monogamy rule, at any softness and on any network with posit
 geometry survives being blurred. Second, in the simplest curved space, gluing two neighbouring regions combines
 their cross-ratios by our union rule ∘₋₁ because the regions' "shadows" on a minimal surface simply add end to end.
 
-Files: `checks3.py` (24/24 pass, output in `checks3_output.txt`), `figures3.py` (Figs 13–17), `lean/` (three Lean
-files, **compiled into the shared library on Nov 26**: see part 3).
+Files: `checks3.py` (24/24 pass, output in `checks3_output.txt`), `figures3.py` (Figs 13–17). The three Lean
+files are in the physics library, linked in part 3.
 
 ## Part 1. The gluing law, proved by shadows (ours)
 

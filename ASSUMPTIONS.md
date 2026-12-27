@@ -86,7 +86,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_30__WhatSetsAClocksRate` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_31__TurnForEachTwoTimePaths` | 7 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_32__EachTimePathAddsItsMotion` | 9 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 66 | 9 |
+| `CausalComposition.Topics.Lean_3_3_3_4_33__TimePathsFollowClocks` | 67 | 9 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
@@ -110,7 +110,11 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_1_5__SpeedRuler` | 57 | 0 |
 | `CausalComposition.Topics.Lean_4_1_6__CausalOrder` | 47 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_1__BentPaths` | 14 | 0 |
-| `CausalComposition.Topics.Lean_4_1_7__TicksAlongAPath` | 20 | 0 |
+| `CausalComposition.Topics.Lean_4_1_7_2__StraightPathHasMostTicks` | 14 | 0 |
+| `CausalComposition.Topics.Lean_4_1_7_3__OuterArrowsCancel` | 11 | 0 |
+| `CausalComposition.Topics.Lean_4_1_7_4__TurnsMakeTheTick` | 17 | 3 |
+| `CausalComposition.Topics.Lean_4_1_7_5__NearZigzagsDecide` | 45 | 2 |
+| `CausalComposition.Topics.Lean_4_1_7__TicksAlongAPath` | 21 | 0 |
 | `CausalComposition.Topics.Lean_4_2_1__GeneralRelativity` | 28 | 1 |
 | `CausalComposition.Topics.Lean_4_2_2__GRBridges` | 20 | 1 |
 | `CausalComposition.Topics.Lean_4_2_4_2__JetRiver` | 6 | 0 |
@@ -176,8 +180,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring` | 32 | 12 |
 | `FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept` | 26 | 3 |
 | `FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix` | 14 | 14 |
-| `FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber` | 33 | 13 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_1__Animate` | 16 | 0 |
+| `FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber` | 34 | 13 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_1__Animate` | 15 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates` | 33 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Curves` | 13 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross` | 17 | 0 |
@@ -212,6 +216,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber` | 20 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle` | 42 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi` | 20 | 1 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosineFalls` | 5 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral` | 19 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules` | 27 | 2 |
@@ -262,6 +267,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals` | 19 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_55__FallingConvexWeights` | 4 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights` | 30 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin` | 35 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log` | 26 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi` | 7 | 0 |
@@ -295,7 +301,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__Reflect` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts` | 26 | 8 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__TryMoves` | 8 | 2 |
-| `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 81 | 2 |
+| `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 82 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField` | 4 | 0 |
 | `FusedAlgebra.Lean_0_1_2__Cube` | 7 | 2 |
 | `FusedAlgebra.Lean_0_1__Base` | 65 | 8 |
@@ -405,7 +411,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_1_6__LogicSets` | 35 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_11__FourierBridge` | 16 | 5 |
 | `FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle` | 20 | 1 |
-| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 11 | 0 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted` | 18 | 3 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 13 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_1__Calculus` | 29 | 3 |
 | `FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis` | 31 | 1 |
 | `FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis` | 33 | 2 |
@@ -444,7 +451,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions` | 13 | 12 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QCounting` | 13 | 3 |
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial` | 15 | 2 |
-| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 24 | 1 |
+| `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 23 | 1 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne` | 17 | 0 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson` | 28 | 1 |
 | `FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts` | 7 | 0 |

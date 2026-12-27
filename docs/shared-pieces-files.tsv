@@ -42,3 +42,7 @@ page	kind	why
 4.4.38	piece	one history, whatever the order of births
 4.1.7	piece	one fixed mark for each own tick of a straight run, numbers for a clock and turns for an arrow
 4.1.7.1	piece	a bent path counts the ticks of its legs and nothing for its turns, for a clock and for an arrow that goes by the clock
+4.1.7.2	piece	the straight path's square is the ticks' square and a loss for each two legs, for a clock's count and for an arrow that goes by it
+4.1.7.3	piece	how many paths out and back with one turn have each number of ticks, for how far a clock can fall short and for the sum of the arrows
+4.1.7.4	piece	how light-speed zigzags to neighbouring places are related by their turns back, for the ticks squared and for the wave of the arrows
+4.1.7.5	piece	the steps squared are four times the two light readings and the square of how far astray, for what a clock shows and for where the zigzags that decide the total go

@@ -189,13 +189,16 @@ theorem exists_coprime (m n : Nat) : ∃ m' n', Coprime m' n' ∧ m = m' * gcd m
 
 /-! ## 4. The first n whole numbers have no repeats -/
 
-/-- The list 0, 1, …, n − 1 has no repeats (core's `List.nodup_range` reaches choice). -/
-theorem nodup_range : ∀ n, (List.range n).Nodup
-  | 0 => by rw [List.range_zero]; exact List.nodup_nil
+/-- The list 0, 1, …, n − 1 goes up (core's `List.pairwise_lt_range` reaches choice). -/
+theorem pairwise_lt_range : ∀ n, (List.range n).Pairwise (· < ·)
+  | 0 => .nil
   | n + 1 => by
-    rw [List.range_succ]
-    exact List.nodup_append.2 ⟨nodup_range n, List.nodup_cons.2 ⟨List.not_mem_nil, List.nodup_nil⟩,
-      fun a ha b hb => by rw [List.mem_singleton.1 hb]; exact Nat.ne_of_lt (List.mem_range.1 ha)⟩
+    rw [List.range_succ, List.pairwise_append]
+    exact ⟨pairwise_lt_range n, List.pairwise_singleton _ _, fun a ha b hb => by
+      rw [List.mem_singleton.mp hb]; exact List.mem_range.mp ha⟩
+
+/-- The list 0, 1, …, n − 1 has no repeats (core's `List.nodup_range` reaches choice). -/
+theorem nodup_range (n : Nat) : (List.range n).Nodup := (pairwise_lt_range n).imp Nat.ne_of_lt
 
 
 /-! ## 5. Dividing a bound -/

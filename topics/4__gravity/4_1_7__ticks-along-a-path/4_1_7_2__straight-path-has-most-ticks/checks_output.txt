@@ -1,0 +1,6 @@
+PASS  S1 the straight path's square is the ticks' square and the losses: 2000 random paths of 1 to 9 legs; in the picture 100 = 64 + 36
+PASS  S2 a loss goes by the square of the area: 26130 pairs of legs
+PASS  S3 half the bend loses a quarter: the loss of a bend over that of half the bend: 3.429, 3.885, 3.992 for smaller and smaller bends
+PASS  S4 arrows near the straight path agree: 14 paths out and back, from 8 to 120 ticks
+PASS  S5 three directions of space: 1000 random paths
+5 of 5 pass

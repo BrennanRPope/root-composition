@@ -107,7 +107,7 @@ html{{scroll-padding-top:72px}}
 </ul>
 {fig("circle", "Left: gauge phases on the unit circle; a and its conjugate are circle inverses; the circle wraps around and never reaches the wall 1 + a = 0. Right: boosts on the unit hyperbola obey the same rule with j² = +1; its arms run up to the light walls.")}
 <p>Gauge invariance itself checks out exactly: shifting the potential by a gradient, A → A + ∇χ and φ → φ − ∂χ/∂t, leaves E and B unchanged.</p>
-<p class="small">The circle-and-hyperbola pairing is the project's landscape picture (q page, Clifford page item 02); the a ∘₁ ā = 0 statement for both is this page's. Checks C1 to C5; Lean <code>circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one</code>, <code>maC_lift</code>, <code>phase_closed</code>, <code>wall_not_phase</code>, <code>maS_conj</code>, <code>boost_closed</code>, <code>half_charts</code>.</p>
+<p class="small">The circle-and-hyperbola pairing is the project's landscape picture (q page, Clifford page item 02); the a ∘₁ ā = 0 statement for both is this page's. Checks C1 to C5; Lean <code>circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one</code>, <code>slope_of_circ_equal_product_of_slopes</code>, <code>phase_closed</code>, <code>wall_not_phase</code>, <code>maS_conj</code>, <code>boost_closed</code>, <code>half_charts</code>.</p>
 </div></section>
 
 <section class="band" id="loops"><div class="wrap">

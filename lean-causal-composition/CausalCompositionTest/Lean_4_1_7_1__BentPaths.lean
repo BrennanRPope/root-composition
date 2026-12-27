@@ -32,6 +32,8 @@ def plainClock (step : SpeedRuler.V) : Fraction := ruleOfOneMark 1 1 (· + ·) 0
 #guard countAlong plainClock costAtEachCorner ⟨0, 0⟩ wave = 26 ∧ countAlong plainClock costAtEachCorner ⟨0, 0⟩ (waitFor 18) = 18
 -- A turn may cost by where it is: here the time on the observer's clock, 5 at the turn.
 #guard countAlong plainClock (fun here _ _ => here.x) ⟨0, 0⟩ outAndBack = 13
+-- It is told the leg before and then the leg after: 3 and -3 to the side here, so 8 and 3, or 8 and -3.
+#guard countAlong plainClock (fun _ before _ => before.y) ⟨0, 0⟩ outAndBack = 11 ∧ countAlong plainClock (fun _ _ after => after.y) ⟨0, 0⟩ outAndBack = 5
 
 -- (5, 3) to (5, -3) spans 5·(-3) - 3·5 = -30. Straight on spans nothing.
 #guard signedArea ⟨5, 3⟩ ⟨5, -3⟩ = -30 ∧ signedArea ⟨5, 3⟩ ⟨10, 6⟩ = 0

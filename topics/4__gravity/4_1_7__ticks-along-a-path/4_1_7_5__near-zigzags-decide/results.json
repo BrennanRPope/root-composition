@@ -1,0 +1,19 @@
+{
+ "checks": {
+  "Z1": true,
+  "Z2": true,
+  "Z3": true,
+  "Z4": true,
+  "Z5": true,
+  "Z6": true,
+  "Z7": true
+ },
+ "shares": [
+  0.2996,
+  0.09551,
+  0.02493,
+  0.00784
+ ],
+ "strays_end_to_end": 1.2e+28,
+ "strays_added": 0.00608
+}
