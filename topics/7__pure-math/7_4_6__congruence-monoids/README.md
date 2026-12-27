@@ -39,7 +39,7 @@ So the slopes of dial k (page 7.4.5) are not one congruence monoid among many: e
 
 ## 2. Multiples raise the dial
 
-(m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y) (`composition_of_multiples_eq_multiple_on_product_dial`). This is the repo's move `view_as_scaled_one_number` (page 9.2.5.1) read on whole numbers, not a new proof. With m = k: the multiples of k on dial k compose on dial k² (`multiples_of_dial_compose_on_dial_squared`). Page 7.4.7 uses this once, to show that the Wieferich bases of a prime p are closed under multiplying.
+(m·x) ∘ₖ (m·y) = m·(x ∘ₖₘ y) (`composition_of_multiples_eq_multiple_on_product_dial`). This is the base fact `CircleOp.circK_rescale` read on whole numbers, not a new proof. With m = k: the multiples of k on dial k compose on dial k² (`multiples_of_dial_compose_on_dial_squared`). Page 7.4.7 uses this once, to show that the Wieferich bases of a prime p are closed under multiplying.
 
 ## 3. The change of dial runs one way on whole numbers
 
@@ -75,7 +75,7 @@ The known theorem says more: the elasticity (longest over shortest, over all slo
 
 ## Moves and fields
 
-Uses the move `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1) and zero doing nothing (`CircleOp.circK_zero`), and page 7.4.5's words (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields. `originMovedComposition` and `DialRelabelling` are local definitions in the page's namespace. None reaches real numbers.
+Uses the change of units (`CircleOp.circK_rescale`) and zero doing nothing (`CircleOp.circK_zero`), and page 7.4.5's words (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields. `originMovedComposition` and `DialRelabelling` are local definitions in the page's namespace. None reaches real numbers.
 
 ## Assumptions
 
@@ -90,7 +90,7 @@ Uses the move `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1) and zero 
 | Congruence monoid M(a, b): a·a ≡ a mod b makes a + bℕ ∪ {1} closed | known (Banister, Chaika, Chapman, Meyerson 2007; Baginski and Chapman 2014) |
 | Its product is dial b with the origin moved to (1 − a)/b | reframing; elementary, likely in print in other words (an affine change of variable) |
 | The origin is whole exactly when a = 1 (regular) | reframing of the regular/singular distinction |
-| Multiples of m on dial k are dial k·m | known (the move `view_as_scaled_one_number`, C03's scaling read on whole numbers) |
+| Multiples of m on dial k are dial k·m | known (`CircleOp.circK_rescale`, C03's scaling read on whole numbers) |
 | No relabelling between dials ≤ 2 and dials ≥ 3 | known in substance (factorial against non-factorial monoids); the statement on the dial is a reframing |
 | Krull with class group the units mod k; elasticity D/2; half-factorial exactly when the units mod k have at most two elements | known (Halter-Koch 1991; Geroldinger and Halter-Koch 2006; Banister et al. 2007) |
 | Davenport constant known for rank ≤ 2 and p-groups, open in general | known (Olson 1969; van Emde Boas and Kruyswijk 1969; Geroldinger and Halter-Koch 2006) |

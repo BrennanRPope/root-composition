@@ -264,8 +264,10 @@ example (a b d : Moves.Fraction) : Moves.Borrowed.view_as_reflected (Moves.Borro
     Moves.Borrowed.tripleParts a b (-d) :=
   Moves.Borrowed.view_as_reflected_floor a b d
 
--- move: view as scaled | camera | candidate | Moves.Animate.view_as_scaled, Moves.Animate.view_as_scaled_uniform, Moves.Animate.view_as_scaled_one_number
-example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled_one_number 6 3 2 a b (by decide)
+-- move: view as scaled | camera | candidate | Moves.Animate.view_as_scaled, Moves.Animate.view_as_scaled_uniform, CircleOp.circK_rescale
+example (a b : Fin 2 → Int) : (fun i => 2 * circK 6 (a i) (b i)) = fun i => circK 3 (2 * a i) (2 * b i) :=
+  view_as_scaled_uniform (fun _ => 6) (fun _ => 3) a b 2 (fun _ => by decide)
+example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := CircleOp.circK_rescale 6 3 2 a b (by decide)
 
 -- move: yield equal winding numbers by pointwise closeness within quarter turn | query | move | Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn, Moves.Animate.equal_winding_numbers_across_frames, def:turnSum
 example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
