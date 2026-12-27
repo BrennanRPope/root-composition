@@ -617,6 +617,7 @@ irreducible
 is
 isotropic
 it
+items
 iterated
 its
 itself
@@ -955,6 +956,7 @@ range
 rank
 rapidity
 rate
+rates
 ratio
 rational
 ray

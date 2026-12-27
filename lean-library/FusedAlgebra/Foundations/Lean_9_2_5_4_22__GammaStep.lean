@@ -98,7 +98,7 @@ def stepCurve (n Q : Nat) (X : α) (hX : 0 ≤ X) : NumberCurve 0 X :=
 theorem stepCurve_close (n Q : Nat) (X : α) (hX : 0 ≤ X) (k : Nat) :
     CloseAntiderivative (fun u => overQ Q * u ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k (u ^ (Q + 1)))
       ((stepCurve n Q X hX).approx k) 0 X := by
-  have hXq := X_pow_nonneg hX (Q + 1)
+  have hXq := OrderedFieldFacts.pow_nonneg (n := Q + 1) hX
   have hc := overQ_nonneg (α := α) Q
   have hn : (0 : α) ≤ (n : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := n); constructive_linarith
   have hE : CloseAntiderivative (expNegAntiderivative (X ^ (Q + 1)) k)
@@ -125,9 +125,9 @@ theorem stepCurve_close (n Q : Nat) (X : α) (hX : 0 ≤ X) (k : Nat) :
   have hL := slopeBound_comp hSE (slope_pow (Q + 1)) (pow_rises X (Q + 1)) (pow_mapsInto (Q + 1))
     (expSumCeiling_nonneg hXq)
   have prod := yield_close_antiderivative_of_product hF hG hBF hBf hBG hL
-    (yield_product_keeps_sign_above_zero .weak hc (X_pow_nonneg hX (n + 1)))
+    (yield_product_keeps_sign_above_zero .weak hc (OrderedFieldFacts.pow_nonneg hX))
     (yield_product_keeps_sign_above_zero .weak hc
-      (yield_product_keeps_sign_above_zero .weak hn (X_pow_nonneg hX n)))
+      (yield_product_keeps_sign_above_zero .weak hn (OrderedFieldFacts.pow_nonneg hX)))
     (negSumBound_nonneg hXq)
     (yield_product_keeps_sign_above_zero .weak (expSumCeiling_nonneg hXq) (powSlope_nonneg hX (Q + 1)))
   refine close_congr prod (fun u _ _ => ?_)
@@ -185,10 +185,10 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : α) (hX : 0 ≤ X) :
 def endTerm (n Q : Nat) (X : α) : Bracket α := scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1)))))
 
 theorem endTerm_le_zero (n Q : Nat) {X : α} (hX : 0 ≤ X) : endTerm n Q X ≤ ofRat (0 : α) := by
-  have he := yield_product_keeps_sign_above_zero .weak (overQ_nonneg (α := α) Q) (X_pow_nonneg hX (n + 1))
+  have he := yield_product_keeps_sign_above_zero .weak (overQ_nonneg (α := α) Q) (OrderedFieldFacts.pow_nonneg (n := n + 1) hX)
   simp only [Strictness.aboveZero] at he
   intro m
-  have z := (exp_neg_between_zero_and_two_over _ (X_pow_nonneg hX (Q + 1))).1 m
+  have z := (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.pow_nonneg (n := Q + 1) hX)).1 m
   have p := yield_product_keeps_sign_above_zero .weak he z
   simp only [Strictness.aboveZero] at p
   show (scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1)))))).lo m ≤ 0
@@ -203,9 +203,9 @@ theorem endTerm_ge (n Q j : Nat) :
   have hX := natEnd_nonneg (α := α) j
   have hX1 : (1 : α) ≤ 1 + (j : α) := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := j); constructive_linarith
   have hc := overQ_nonneg (α := α) Q
-  have he := yield_product_keeps_sign_above_zero .weak hc (X_pow_nonneg hX (n + 1))
+  have he := yield_product_keeps_sign_above_zero .weak hc (OrderedFieldFacts.pow_nonneg (n := n + 1) hX)
   simp only [Strictness.aboveZero] at he
-  have hXq := X_pow_nonneg hX (Q + 1)
+  have hXq := OrderedFieldFacts.pow_nonneg (n := Q + 1) hX
   intro m
   obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-((1 + (j : α)) ^ (Q + 1))) m
   obtain ⟨K, hK⟩ := expSum_neg_times_power_eventually ((1 + (j : α)) ^ (Q + 1)) hXq (n + 1)
@@ -219,7 +219,7 @@ theorem endTerm_ge (n Q j : Nat) :
   -- e · E.lo ≤ e · S ≤ X^(n+1) S ≤ 2 (n+2)!/X
   have m1 := yield_product_monotone_in_one_input .weak .second hold.1 he
   simp only [ProductInput.withFactor, Strictness.bound] at m1
-  have hP := yield_product_keeps_sign_above_zero .weak (X_pow_nonneg hX (n + 1)) sb.1
+  have hP := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.pow_nonneg (n := n + 1) hX) sb.1
   simp only [Strictness.aboveZero] at hP
   have m2 := yield_product_monotone_in_one_input .weak .first (overQ_le_one (α := α) Q) hP
   simp only [ProductInput.withFactor, Strictness.bound] at m2

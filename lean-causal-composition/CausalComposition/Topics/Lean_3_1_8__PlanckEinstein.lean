@@ -26,7 +26,7 @@ variable {R : Type} [Ring R]
 
 -- `dbl_sub`: same statement as `CircleOp.EnergyShift.dbl_sub`, kept there (one proof per fact, Dec 17, 2026).
 -- `eq_of_sub`: same statement as `CircleOp.EnergyShift.eq_of_sub`, kept there (one proof per fact, Dec 17, 2026).
--- `add_comm'`: same statement as `CircleOp.EnergyShift.add_comm'`, kept there (one proof per fact, Dec 17, 2026).
+-- `add_comm'`: same statement as `OrderedFieldFacts.add_comm`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- If a commutes with x and y, it commutes with x*y. -/
 theorem comm_mul (a x y : R) (hx : x * a = a * x) (hy : y * a = a * y) :
@@ -82,7 +82,7 @@ theorem B_comm_H (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have h : B * (B * J + J * B) = (B * J + J * B) * B := by
     have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by constructive_arith
     have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by constructive_arith
-    rw [e1, e2, hB, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, sq, CircleOp.EnergyShift.add_comm']
+    rw [e1, e2, hB, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, sq, OrderedFieldFacts.add_comm]
   rw [hBJ, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   have e1 : B * (s * H) = s * (B * H) := by rw [← Semiring.mul_assoc, ← sB, Semiring.mul_assoc]
   have e2 : s * H * B = s * (H * B) := Semiring.mul_assoc _ _ _

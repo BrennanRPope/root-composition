@@ -584,8 +584,8 @@ theorem cone_and_edge (μ d : Int) :
 termination_by n => n
 decreasing_by all_goals (simp_wf <;> constructive_linarith)
 
-theorem div_eq' (a b c : Moves.Fraction) (hb : b ≠ 0) (h : a = c * b) : a / b = c := by
-  exact OrderedFieldFacts.div_eq_of_eq_mul hb h
+-- `div_eq'` (a = c·b with b ≠ 0 gives a / b = c): same statement as `OrderedFieldFacts.div_eq_of_eq_mul`, kept there
+-- (one proof per fact, Dec 26, 2026).
 
 /-- A nonzero factor cancels on the right: x·d = y·d gives x = y. -/
 theorem cancel' (x y d : Moves.Fraction) (hd : d ≠ 0) (h : x * d = y * d) : x = y := by
@@ -604,7 +604,7 @@ theorem same_units (t i : Moves.Fraction) (ht : t ≠ 0) (hti : t - i ≠ 0) : W
     intro z
     have : ((t + i) / (t - i) + 1) * (t - i) = 2 * t := by constructive_arith
     rw [z, OrderedFieldFacts.zero_mul] at this; constructive_arith
-  apply div_eq' _ _ _ hp
+  apply OrderedFieldFacts.div_eq_of_eq_mul hp
   apply cancel' _ _ (t - i) hti
   apply cancel' _ _ t ht
   constructive_arith
@@ -638,7 +638,7 @@ theorem zigzag_speed (R L : Moves.Fraction) (hL : L ≠ 0) (hRL : R + L ≠ 0) :
   have := same_units (R + L) (R - L) hRL (by constructive_arith)
   have e1 : (R + L + (R - L)) / (R + L - (R - L)) = R / L := by
     have hL2 : R + L - (R - L) ≠ 0 := by constructive_arith
-    apply div_eq' _ _ _ hL2
+    apply OrderedFieldFacts.div_eq_of_eq_mul hL2
     have : R / L * L = R := OrderedFieldFacts.div_mul_cancel hL
     constructive_arith
   rw [e1] at this; exact this
