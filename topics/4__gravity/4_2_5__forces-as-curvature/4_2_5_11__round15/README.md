@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (⊕, fused, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Builds directly on round 14 (`../4_2_5_10__round14/`), whose slab machinery is reused unchanged, and on the twisted-boost law (`../../4_1_2__twisted-boosts/`) and the fused shift (`fused_shift` in `../../../6__big-problems/6_1_1__riemann/6_1_1_7__round8/lean/Lean_6_1_1_7__RiemannRound8.lean`). Checks: `checks.py` → `checks_output.txt` (**7 / 7 pass**, about 27 s; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f22`. Colour key: **blue = the operation or the shift, orange = Regge read-back, grey = reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. Builds directly on round 14 (`../4_2_5_10__round14/`), whose slab machinery is reused unchanged, and on the twisted-boost law (`../../4_1_2__twisted-boosts/`) and the fused shift (`fused_shift` in [Lean_6_1_1_7__RiemannRound8.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_7__RiemannRound8.lean)). Checks: `checks.py` → `checks_output.txt` (**7 / 7 pass**, about 27 s; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f22`. Colour key: **blue = the operation or the shift, orange = Regge read-back, grey = reference**.*
 
 ## Verdict first
 

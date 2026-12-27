@@ -573,7 +573,6 @@ CircleOp.LawNonComm.zero_circ name
 CircleOp.NSContinuum.annulus_cells name
 CircleOp.NSContinuum.annulus_graded name
 CircleOp.NSContinuum.box_doubles name
-CircleOp.NSContinuum.energy_telescopes name
 CircleOp.NSContinuum.fan_pivot name
 CircleOp.NSContinuum.gain_is_model name
 CircleOp.NSContinuum.k41Margin name
@@ -730,7 +729,6 @@ CircleOp.QuadraticPair.mulOnDials_ofValue name
 CircleOp.QuadraticPair.normOnDials_mulOnDials name
 CircleOp.QuadraticPair.one_mulOnDials name
 CircleOp.ReducedWord.tail name+variables
-CircleOp.Riemann.boson_times_fermion name
 CircleOp.Riemann.elliptic_no_int_root name+variables
 CircleOp.Riemann.genus1_p5_elliptic name
 CircleOp.Riemann.heat_step_factor name
@@ -764,7 +762,6 @@ CircleOp.RiemannRound10.wheel6 name
 CircleOp.RiemannRound3.barrier_sq name+variables
 CircleOp.RiemannRound3.conj_disc name
 CircleOp.RiemannRound3.conj_pair name
-CircleOp.RiemannRound3.fused_pair name
 CircleOp.RiemannRound3.heat_pair_disc name
 CircleOp.RiemannRound3.heat_pair_gap name
 CircleOp.RiemannRound3.pointwise_fixes_zeros name+variables
@@ -797,7 +794,6 @@ CircleOp.RiemannRound6.hex_p4 name
 CircleOp.RiemannRound6.hex_six_along_x name
 CircleOp.RiemannRound6.hex_six_along_y name+variables
 CircleOp.RiemannRound6.hstar name
-CircleOp.RiemannRound6.necklace_four name
 CircleOp.RiemannRound6.seventeen_is_sum name
 CircleOp.RiemannRound6.thirty_four_not_sum name
 CircleOp.RiemannRound6.two_is_sum name
@@ -807,7 +803,6 @@ CircleOp.RiemannRound7.bbm_im name
 CircleOp.RiemannRound7.bbm_re name
 CircleOp.RiemannRound7.bbm_real_on_line name+variables
 CircleOp.RiemannRound7.curvature_square name
-CircleOp.RiemannRound7.cyclotomic_six name
 CircleOp.RiemannRound7.gauss21_at_minus_one name+variables
 CircleOp.RiemannRound7.gauss31_at_minus_one name+variables
 CircleOp.RiemannRound7.gauss41_at_minus_one name+variables
@@ -820,7 +815,6 @@ CircleOp.RiemannRound7.rung_gap name
 CircleOp.RiemannRound7.witt_half name+variables
 CircleOp.RiemannRound7.witt_three name
 CircleOp.RiemannRound7.witt_two name
-CircleOp.RiemannRound8.area_genus name
 CircleOp.RiemannRound8.cm_two name
 CircleOp.RiemannRound8.cover_chi name
 CircleOp.RiemannRound8.fermi_residue name
@@ -1278,14 +1272,12 @@ CounterexampleMap.germain_residues name
 CounterexampleMap.irregular_37 name
 CounterexampleMap.mu name
 CounterexampleMap.near_misses name
-CounterexampleMap.no_norm_two_three name
 CounterexampleMap.nu2 name
 CounterexampleMap.nu3 name
 CounterexampleMap.nuInf name
 CounterexampleMap.odd_prime_coprime_256 name+variables
 CounterexampleMap.phi name
 CounterexampleMap.primPairs name
-CounterexampleMap.six_two_ways name
 CounterexampleMap.squeeze name
 CounterexampleMap.two_exponent_not_multiple name+variables
 CounterexampleMap.wieferich_1093_3511 name
@@ -1353,7 +1345,6 @@ DialSweep.det_top variables
 DialSweep.dialU name
 DialSweep.dial_det name
 DialSweep.dial_det_eigen name
-DialSweep.dial_discriminant name
 DialSweep.dial_lens name+variables
 DialSweep.dial_product name
 DialSweep.kcirc name
@@ -1723,8 +1714,8 @@ Fermat3.flt3 name+variables
 Fermat3.flt3_circ name+variables
 Fermat3.flt3_circ_iff name+variables
 Fermat3.flt3_nat name+variables
-Fermat3.gcd_factors name+variables
-Fermat3.key_cube name+variables
+Fermat3.gcd_factors variables
+Fermat3.key_cube variables
 Fermat3.measure_lt name+variables
 Fermat3.mpow_three_mod3 name
 Fermat3.no_sol name
@@ -1740,12 +1731,11 @@ Fermat3.sol_even name+variables
 Fermat3.sol_rot name+variables
 Fermat3.sol_swap name+variables
 Fermat3.step name+variables
-Fermat3.sum_cubes name
 Fermat3.sum_mod3 name+variables
 Fermat3.three_dvd_mul variables
 Fermat3.three_dvd_of_cube name+variables
 Fermat3.three_dvd_of_sq variables
-Fermat4.descent_step name+variables
+Fermat4.descent_step variables
 Fermat4.pyth_param name+variables
 Fermat4.sq_inj variables
 Fermat4.sq_of_coprime_mul variables
