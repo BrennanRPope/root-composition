@@ -13,8 +13,7 @@
   squared length is smaller by a sum of things that are not negative.
 
   This is the whole-step form of the fact that the Lee–Yang curves (1 − xᵖ)ᵃ with p ≥ 1 and 0 < a ≤ 1 have a cosine area with
-  only real zeros. The curve form, which takes the
-  place of the theorem that work cited for a ≤ 1, is on pages 9.2.5.4.60 and 9.2.5.4.61.
+  only real zeros. The curve form, the theorem itself, is on pages 9.2.5.4.60 and 9.2.5.4.61.
 
   Known: Pólya 1918 (the theorem for curves), Eneström 1893 and Kakeya 1912 (rising coefficients), Schur and Cohn (the
   reduction by one step).
