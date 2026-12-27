@@ -15,6 +15,7 @@ open Moves Moves.Limits Moves.Limits.GammaTFormToInfinity
 -- From 1 to 1 there is no area yet. From 1/2² to 2² there is, and t·e^(−t) stays under 1 all the way, so it is less than 4.
 #guard ((tOutArea (K := Fraction) 3 1 0).lo 0, (tOutArea (K := Fraction) 3 1 0).hi 0) = (0, 0)
 #guard 0 < (tOutArea (K := Fraction) 3 1 1).lo 20 ∧ (tOutArea (K := Fraction) 3 1 1).hi 20 < 4
--- One step out the ends are 1/2 and 2 in u, and the walk outward passes the same area.
+-- One step out the ends are 1/2 and 2 in u, and two steps out 1/3 and 3. The walk outward passes the same area.
 #guard (tOutArea (K := Fraction) 3 2 1).hi 0 = (GammaTForm.tArea (K := Fraction) 3 2 (α := 1 / 2) (β := 2) (by decide) (by decide)).hi 0
+#guard (tOutArea (K := Fraction) 3 2 2).hi 0 = (GammaTForm.tArea (K := Fraction) 3 2 (α := 1 / 3) (β := 3) (by decide) (by decide)).hi 0
 #guard ((tFormOutward (K := Fraction) 3 2).area 1).hi 0 = (tOutArea (K := Fraction) 3 2 1).hi 0

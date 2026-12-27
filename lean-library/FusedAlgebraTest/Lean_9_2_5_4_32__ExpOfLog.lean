@@ -18,6 +18,8 @@ private def closeTo (number : Fraction) (step : Nat) (bracket : Bracket Fraction
 #guard firstThree (expLogAt (show (1 : Fraction) ≤ 4 by decide) 3 0) = [(1, 1), (1, 1), (1, 1)]
 #guard closeTo 2 8 (expLogAt (show (1 : Fraction) ≤ 4 by decide) 3 1)
 #guard closeTo 3 8 (expLogAt (show (1 : Fraction) ≤ 4 by decide) 3 2)
+-- At the third of four cut points from 1 to 2, 7/4.
+#guard closeTo (7 / 4) 8 (expLogAt (show (1 : Fraction) ≤ 2 by decide) 4 3)
 -- From one cut point to the next it grows by 2/1, 3/2 and 4/3.
 #guard closeTo 2 8 (expRiseAt (show (1 : Fraction) ≤ 4 by decide) 3 0)
 #guard closeTo (3 / 2) 8 (expRiseAt (show (1 : Fraction) ≤ 4 by decide) 3 1)
