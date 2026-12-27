@@ -32,15 +32,15 @@ joint(i, j) = own(i) + own(j) − the action of the events behind both
 
 ![Two overlapping circles hold the events behind a reading here and a reading there, with an action on each; the event in the overlap counts once](figures/le2_counted_once.png)
 
-For each event this is the operation itself on dial minus one, a + b − a·b: either, or both, is one.
+This rule isn't new. For each event it is the operation on dial minus one, a + b − a·b, which already stands for "either or both" on [1.2.1](../../../../1__dials/1_2_1__trace-dial-survey/README.md) and in the [gallery](../../../../0__trunk/0_5__known-math-gallery/README.md) (at least one of two chances).
 
-**1. For clocks it is the missing step.** Let two clocks take part in two events together, with one step of action each and opposite signs. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). Nobody put a step into the table. It comes from counting a shared event once.
+**1. For clocks it is the missing step.** Let two clocks take part in two events together, with one step of action each and opposite signs. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). Given those two events, whose sizes and signs are put in by hand, nobody puts a step into the table: it comes from counting a shared event once.
 
-**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them, as long as none of their own arrows is nought. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
+**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. That turn is put in by hand, just as the clocks' actions are, and what follows from it is one line of algebra. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them, as long as none of their own arrows is nought. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
 
 **3. For the pull it is the same demand again.** The step is there. To make it bind, both clocks have to tick page by page on the joint action, with the order hidden, and on a pull that is ensemble additivity, both ways round (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`). So the action supplies the step and doesn't replace the assumption.
 
-**What is put in.** The size and the sign of a shared event's action. Two events of opposite sign are what the proof uses. Shared events that all have one step of one sign seem to be enough too: counting by threes, through every pull, only the straight ones are left (check E7). That isn't proved for whole numbers.
+**What is put in.** The size and the sign of a shared event's action, and with it the turn w. Two events of opposite sign are what the proof uses. Shared events that all have one step of one sign seem to be enough too: counting by threes, through every pull, only the straight ones are left (check E7). That isn't proved for whole numbers.
 
 **What about light?** Light has no ticks, and still it has a phase. So ticks alone aren't the whole action. In a log of events that needn't be a contradiction:
 - a light ray keeps its phase all the way (known), so along the ray nothing is added. The phase was given by the event that sent the light;
@@ -153,7 +153,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 | Events as what the world is made of | known: causal sets (Bombelli, Lee, Meyer and Sorkin 1987); events that carry energy and momentum (Cortês and Smolin 2013); relational quantum theory, where events are interactions between systems (Rovelli 1996, and the Stanford Encyclopedia's entry) |
 | The action of a free particle is its mass times its own time; it turns the arrow; it adds along a path | known: textbook; de Broglie 1924, Feynman 1948 |
 | A turn that only the pair gets, where both went through one event, ties it | known: the controlled phase of quantum computing |
-| Counting what lies behind either of two, once | known: inclusion and exclusion |
+| Counting what lies behind either of two, once | known: inclusion and exclusion; the operation on dial minus one, page 1.2.1 |
 | A clock that went and came back counts less | known: relativity |
 | That a shared event's action, counted once, or two clocks' disagreement at a meeting, is exactly the one tied step, and what else is needed for it to make the pull straight | ours as statements and Lean proofs. A short search on Dec 27, 2026 was for the picture of events, not for this |
 
