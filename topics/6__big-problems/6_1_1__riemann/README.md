@@ -213,7 +213,7 @@ nothing under "Promising leads".
 
 ## Lean
 
-[Lean_6_1_1__Riemann.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean), core Lean 4 against `FusedAlgebra.Lean_0_1__Base`, no `sorry`. It is in the library, as
+[Lean_6_1_1__Riemann.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean), core Lean 4, no `sorry`. It is in the library, as
 `FusedAlgebra.Topics.Lean_6_1_1__Riemann`. The page's statements:
 
 - `CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`, the lift of a composite to the Euler product, and `CircleOp.aggregate_one_eq_foldCirc`, dial 1 as the plain circle operation

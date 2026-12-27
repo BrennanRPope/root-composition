@@ -21,7 +21,7 @@ that the rate uses.
 * `log_two_lt`, `lt_log_two`, `two_mul_log_two_sq_lt_one`, `inv_log_four_bounds`: with mathlib's
   real numbers the facts themselves are available, from `Real.log_two_lt_d9` and
   `Real.log_two_gt_d9`. These are new in the port; since Dec 27, 2026 the core-Lean original has
-  the same bounds for the core library's own logarithm.
+  tighter bounds on the same two numbers, for the core library's own logarithm.
 
 The real-analysis steps of the rate itself (fixed points of `s`, the escape-time estimate, the
 two sandwich bounds) are not formalised here, as in the original.

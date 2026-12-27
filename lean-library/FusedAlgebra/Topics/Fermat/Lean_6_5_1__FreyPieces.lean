@@ -28,6 +28,7 @@
 
   LIBRARY NOTE: copied from fermat/lean/FreyPieces.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__FreyPieces.
 -/
+import FusedAlgebra.Topics.Lean_7_4_2__ChangeOfCoordinates
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -345,47 +346,22 @@ theorem frey_minimal_model {A B : Int} (hA : A % 4 = 3) (hB : 16 ∣ B) :
 
 /-! ### 3d. Invariants of the minimal model -/
 
-/-- Weierstrass coefficients a1, a2, a3, a4, a6. -/
-structure Weier where
-  a1 : Int
-  a2 : Int
-  a3 : Int
-  a4 : Int
-  a6 : Int
-
-namespace Weier
-/-- b2 = a1² + 4a2. -/
-def b2 (E : Weier) : Int := E.a1 ^ 2 + 4 * E.a2
-/-- b4 = 2a4 + a1a3. -/
-def b4 (E : Weier) : Int := 2 * E.a4 + E.a1 * E.a3
-/-- b6 = a3² + 4a6. -/
-def b6 (E : Weier) : Int := E.a3 ^ 2 + 4 * E.a6
-/-- b8 = a1²a6 + 4a2a6 − a1a3a4 + a2a3² − a4². -/
-def b8 (E : Weier) : Int :=
-  E.a1 ^ 2 * E.a6 + 4 * E.a2 * E.a6 - E.a1 * E.a3 * E.a4 + E.a2 * E.a3 ^ 2 - E.a4 ^ 2
-/-- c4 = b2² − 24b4. -/
-def c4 (E : Weier) : Int := E.b2 ^ 2 - 24 * E.b4
-/-- Δ = −b2²b8 − 8b4³ − 27b6² + 9b2b4b6. -/
-def disc (E : Weier) : Int :=
-  -(E.b2 ^ 2 * E.b8) - 8 * E.b4 ^ 3 - 27 * E.b6 ^ 2 + 9 * E.b2 * E.b4 * E.b6
-end Weier
-
 /-- The model Y² + XY = X³ + a2X² + a4X (a1 = 1, a3 = a6 = 0). -/
-def freyModel (a2 a4 : Int) : Weier := ⟨1, a2, 0, a4, 0⟩
+def freyModel (a2 a4 : Int) : LongFormCubicCurve Int := ⟨1, a2, 0, a4, 0⟩
 
 /-- 3d. c4 of the Frey model is A² + AB + B². -/
 theorem frey_c4 {A B a2 a4 : Int} (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
-    (freyModel a2 a4).c4 = A ^ 2 + A * B + B ^ 2 := by
-  simp only [Weier.c4, Weier.b2, Weier.b4, freyModel]
+    (freyModel a2 a4).c₄ = A ^ 2 + A * B + B ^ 2 := by
+  simp only [LongFormCubicCurve.c₄, LongFormCubicCurve.b₂, LongFormCubicCurve.b₄, freyModel]
   constructive_arith
 
 /-- 3d. 256·Δ of the Frey model is (ABC)². -/
 theorem frey_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - A - 1)
     (h4 : 16 * a4 = -(A * B)) :
-    256 * (freyModel a2 a4).disc = (A * B * C) ^ 2 := by
+    256 * (freyModel a2 a4).discriminant = (A * B * C) ^ 2 := by
   subst hC
-  simp only [Weier.disc, Weier.b2, Weier.b4, Weier.b6, Weier.b8, freyModel]
-  have hb2 : 1 ^ 2 + 4 * a2 = B - A := by constructive_arith
+  simp only [LongFormCubicCurve.discriminant, LongFormCubicCurve.b₂, LongFormCubicCurve.b₄, LongFormCubicCurve.b₆, LongFormCubicCurve.b₈, freyModel]
+  have hb2 : (1 : Int) * 1 + 4 * a2 = B - A := by constructive_arith
   rw [hb2]
   constructive_arith
 
@@ -428,7 +404,7 @@ theorem frey_c4_not_dvd {A B C : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1) 
 /-- 3e. Semistability: a prime dividing Δ never divides c4 (node, not cusp). -/
 theorem frey_semistable {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) {q : Nat} (hq : IsPrime q)
-    (hd : (q : Int) ∣ (freyModel a2 a4).disc) : ¬ (q : Int) ∣ (freyModel a2 a4).c4 := by
+    (hd : (q : Int) ∣ (freyModel a2 a4).discriminant) : ¬ (q : Int) ∣ (freyModel a2 a4).c₄ := by
   rw [frey_c4 h2 h4]
   apply frey_c4_not_dvd hC hcop hq
   have h256 : (q : Int) ∣ (A * B * C) * (A * B * C) := by
@@ -440,14 +416,14 @@ theorem frey_semistable {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B
     Shape: a cusp at a prime p would be p dividing both numbers, so one gcd says there is no cusp anywhere. -/
 theorem frey_coprime {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
-    Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 = 1 := by
+    Int.gcd (freyModel a2 a4).discriminant (freyModel a2 a4).c₄ = 1 := by
   -- a gcd of 0 or at least 2 has a prime factor, and no prime divides both
-  have none : ∀ q : Nat, IsPrime q → ¬ q ∣ Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 := fun q hq hqg =>
-    have hqg : (q : Int) ∣ (Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 : Int) := by
+  have none : ∀ q : Nat, IsPrime q → ¬ q ∣ Int.gcd (freyModel a2 a4).discriminant (freyModel a2 a4).c₄ := fun q hq hqg =>
+    have hqg : (q : Int) ∣ (Int.gcd (freyModel a2 a4).discriminant (freyModel a2 a4).c₄ : Int) := by
       obtain ⟨c, hc⟩ := hqg; exact ⟨(c : Int), by rw [hc]; exact Int.natCast_mul q c⟩
     frey_semistable hC hcop h2 h4 hq (Int.dvd_trans hqg (WholeNumberFacts.Int.gcd_dvd_left _ _))
       (Int.dvd_trans hqg (WholeNumberFacts.Int.gcd_dvd_right _ _))
-  match hg : Int.gcd (freyModel a2 a4).disc (freyModel a2 a4).c4 with
+  match hg : Int.gcd (freyModel a2 a4).discriminant (freyModel a2 a4).c₄ with
   | 0 => exact absurd (hg ▸ Nat.dvd_zero 2) (none 2 ⟨Nat.le_refl 2, fun d hd => by
       have hle := Nat.le_of_dvd (by constructive_linarith) hd
       match d with
@@ -459,6 +435,17 @@ theorem frey_coprime {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 
   | n + 2 =>
     obtain ⟨p, hp, hd⟩ := Moves.ProofGolf.yield_prime_factor (N := n + 2) (Nat.le_add_left 2 n)
     exact absurd (hg ▸ hd) (none p hp)
+
+/-- 3e. **The Frey model has the smallest discriminant of all the equations of its curve**, at every prime at once: any other
+    whole-number equation of the curve, reached by sliding, tilting and rescaling with fractions, has discriminant d¹²·Δ for a whole
+    number k. Since Δ and c4 share no factor, there is nothing left to divide out. -/
+theorem curve_of_coprime_sum_has_smallest_discriminant {A B C a2 a4 : Int} (sum : A + B = C) (coprime : Int.gcd A B = 1)
+    (second_coefficient : 4 * a2 = B - A - 1) (fourth_coefficient : 16 * a4 = -(A * B)) {W' : LongFormCubicCurve Int}
+    {u r s t : Moves.Fraction}
+    (same_curve : ((freyModel a2 a4).map Moves.Fraction.ofInt).ChangeOfCoordinates (W'.map Moves.Fraction.ofInt) u r s t) :
+    ∃ d : Int, u * Moves.Fraction.ofInt d = 1 ∧ W'.discriminant = d ^ 12 * (freyModel a2 a4).discriminant :=
+  LongFormCubicCurve.discriminant_is_smallest_for_curve_when_invariants_share_no_factor
+    (frey_coprime sum coprime second_coefficient fourth_coefficient) same_curve
 
 /-- 3e. **Completing the square**: where 2 has an undo, t² + t = a has a solution exactly when 1 + 4a is a square. For the
     Frey model's node, T² + T − a2 is the polynomial of the two tangent slopes, so this says when the node is split.
@@ -475,6 +462,36 @@ theorem exists_root_iff_exists_square {R : Type} [Lean.Grind.CommRing R] {half :
           rw [hs, h]; constructive_ring
       _ = (half * 2) * (half * 2) * a := by constructive_ring
       _ = a := by rw [h]; constructive_ring
+
+/-- 3e. **When the Frey node splits, over any ring where 2 has an inverse.** Where a4 is 0, the curve Y² + XY = X³ + a2X² + a4X crosses
+    itself at the origin. Leave out X³, which is flat there, and what is left is two lines Y = mX and Y = nX exactly when B − A is a
+    square.
+    Plain words: the two branches at the crossing point in directions the number system knows exactly when it knows a root of B − A.
+    Where B − A is 0 as well the two lines can be one and the point is a cusp: the statement still holds, with m = n. The lines point
+    in truly different directions when B − A has an inverse; over a ring that isn't a field there are cases between, such as
+    B − A = 3 mod 9. Asking a4 = 0 asks that A·B is 0 there, so at a prime dividing A + B alone the crossing is elsewhere.
+    Formal: for 4·a2 = B − A − 1 and a4 = 0 in a commutative ring with 2 invertible, there are m, n with
+    Y² + XY − (X³ + a2X² + a4X) = (Y − mX)(Y − nX) − X³ for all X, Y exactly when s² = B − A for some s. Standard terms: split
+    multiplicative reduction of the Frey curve, read in the residue field, away from 2 (Silverman, The Arithmetic of Elliptic Curves,
+    VII.5; Mathlib `WeierstrassCurve.HasSplitMultiplicativeReduction`). -/
+theorem node_splits_into_two_lines_exactly_when_difference_is_square {R : Type} [Lean.Grind.CommRing R] {half A B a2 a4 : R}
+    (half_of_two : half * 2 = 1) (second_coefficient : 4 * a2 = B - A - 1) (crossing_at_origin : a4 = 0) :
+    (∃ m n, ∀ X Y : R, Y * Y + X * Y - (X * X * X + a2 * (X * X) + a4 * X) = (Y - m * X) * (Y - n * X) - X * X * X) ↔
+      ∃ s, s * s = B - A := by
+  subst crossing_at_origin
+  rw [show B - A = 1 + 4 * a2 by rw [second_coefficient]; constructive_ring, ← exists_root_iff_exists_square half_of_two]
+  constructor
+  · rintro ⟨m, n, lines⟩
+    -- read the two sides at (1, 0) and (1, 1): m·n = −a2 and m + n = −1
+    have at_zero := lines 1 0
+    have at_one := lines 1 1
+    refine ⟨m, ?_⟩
+    calc m * m + m = (1 - m) * (0 * 0 + 1 * 0 - (1 * 1 * 1 + a2 * (1 * 1) + 0 * 1) - ((0 - m * 1) * (0 - n * 1) - 1 * 1 * 1)) +
+            m * (1 * 1 + 1 * 1 - (1 * 1 * 1 + a2 * (1 * 1) + 0 * 1) - ((1 - m * 1) * (1 - n * 1) - 1 * 1 * 1)) + a2 := by constructive_ring
+      _ = a2 := by rw [at_zero, at_one]; constructive_ring
+  · rintro ⟨t, root⟩
+    refine ⟨t, -1 - t, fun X Y => ?_⟩
+    rw [← root]; constructive_ring
 
 /-- 3e. The quadratic behind the node's two directions: for an odd q, T² + T − a2 has a root mod q exactly when B − A is a square
     mod q. This is about the quadratic alone; `node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number`
@@ -510,7 +527,8 @@ theorem exists_dvd_mul_self_add_sub_iff_exists_dvd_mul_self_sub {A B a2 q : Int}
     Plain words: the two branches at the crossing point in whole-number directions exactly when B − A is a square there.
     Formal: for 4·a2 = B − A − 1, q odd (prime or not) and q ∣ a4, there are m, n with Y² + XY − (X³ + a2X² + a4X) ≡
     (Y − mX)(Y − nX) − X³ mod q for all X, Y exactly when q ∣ s² − (B − A) for some s. At an odd prime dividing A + B the crossing is
-    elsewhere, and this says nothing about it. Standard terms: split multiplicative reduction of the Frey curve, away from 2
+    elsewhere, and this says nothing about it. Where q also divides B − A, which can't happen for coprime A and B, the two lines are
+    one and the point is a cusp; the statement still holds, with m = n. Standard terms: split multiplicative reduction of the Frey curve, away from 2
     (Silverman, The Arithmetic of Elliptic Curves, VII.5), with ℤ/q as the residue ring. -/
 theorem node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_number {A B a2 a4 q : Int}
     (second_coefficient : 4 * a2 = B - A - 1) (odd : q % 2 = 1) (crossing_at_origin : q ∣ a4) :
@@ -536,7 +554,7 @@ theorem node_splits_into_two_lines_exactly_when_difference_is_square_modulo_odd_
 /-- 3e. At 2: A odd and 32 ∣ B make c4 odd and 4 ∣ Δ, so 2 is a bad prime with a node. -/
 theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 32 ∣ B)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
-    (freyModel a2 a4).c4 % 2 = 1 ∧ 4 ∣ (freyModel a2 a4).disc := by
+    (freyModel a2 a4).c₄ % 2 = 1 ∧ 4 ∣ (freyModel a2 a4).discriminant := by
   obtain ⟨m, rfl⟩ := hB
   constructor
   · rw [frey_c4 h2 h4]

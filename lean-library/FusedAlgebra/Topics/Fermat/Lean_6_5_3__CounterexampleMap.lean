@@ -51,14 +51,11 @@ open FreyPieces
 
 /-! ## A. c6, the c4³ − c6² = 1728Δ identity, and the j-invariant's denominator -/
 
-/-- c6 = −b2³ + 36·b2·b4 − 216·b6. -/
-def c6 (E : Weier) : Int := -(E.b2 ^ 3) + 36 * E.b2 * E.b4 - 216 * E.b6
-
 /-- A1. 2·c6 of the Frey model is (A − B)(A + 2B)(2A + B). -/
 theorem frey_c6 {A B a2 a4 : Int} (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :
-    2 * c6 (freyModel a2 a4) = (A - B) * (A + 2 * B) * (2 * A + B) := by
-  simp only [c6, Weier.b2, Weier.b4, Weier.b6, freyModel]
-  have hb2 : (1 : Int) ^ 2 + 4 * a2 = B - A := by constructive_arith
+    2 * (freyModel a2 a4).c₆ = (A - B) * (A + 2 * B) * (2 * A + B) := by
+  simp only [LongFormCubicCurve.c₆, LongFormCubicCurve.b₂, LongFormCubicCurve.b₄, LongFormCubicCurve.b₆, freyModel]
+  have hb2 : (1 : Int) * 1 + 4 * a2 = B - A := by constructive_arith
   rw [hb2]
   constructive_arith
 
@@ -68,30 +65,18 @@ theorem frey_j_identity (A B : Int) :
       = 27 * (A * B * (A + B)) ^ 2 := by
   constructive_arith
 
-/-- A3. c4³ − c6² = 1728·Δ for the Frey model. -/
-theorem frey_c4_c6_disc {A B C a2 a4 : Int} (hC : A + B = C) (h2 : 4 * a2 = B - A - 1)
-    (h4 : 16 * a4 = -(A * B)) :
-    (freyModel a2 a4).c4 ^ 3 - c6 (freyModel a2 a4) ^ 2 = 1728 * (freyModel a2 a4).disc := by
-  have hc4 := frey_c4 h2 h4
-  have hc6 := frey_c6 h2 h4
-  have hD := frey_disc hC h2 h4
-  have hj := frey_j_identity A B
-  subst hC
-  generalize (freyModel a2 a4).c4 = K at *
-  generalize c6 (freyModel a2 a4) = c at *
-  generalize (freyModel a2 a4).disc = D at *
-  subst hc4
-  have hsq : 4 * c ^ 2 = ((A - B) * (A + 2 * B) * (2 * A + B)) ^ 2 := by
-    rw [← hc6]; constructive_arith
-  constructive_arith
+/-- A3. c4³ − c6² = 1728·Δ for the Frey model: `LongFormCubicCurve.c_relation`, true of every long-form cubic. -/
+theorem frey_c4_c6_disc (a2 a4 : Int) :
+    (freyModel a2 a4).c₄ ^ 3 - (freyModel a2 a4).c₆ ^ 2 = 1728 * (freyModel a2 a4).discriminant :=
+  ((freyModel a2 a4).c_relation).symm
 
 /-- A4. No prime dividing Δ divides c4³, so j = c4³/Δ is in lowest terms with denominator Δ:
     every bad prime is a pole of j (potentially multiplicative reduction, Tate's curve). -/
 theorem frey_j_denominator {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 1)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) {q : Nat} (hq : IsPrime q)
-    (hd : (q : Int) ∣ (freyModel a2 a4).disc) : ¬ (q : Int) ∣ (freyModel a2 a4).c4 ^ 3 := by
+    (hd : (q : Int) ∣ (freyModel a2 a4).discriminant) : ¬ (q : Int) ∣ (freyModel a2 a4).c₄ ^ 3 := by
   have hs := frey_semistable hC hcop h2 h4 hq hd
-  generalize (freyModel a2 a4).c4 = K at hs ⊢
+  generalize (freyModel a2 a4).c₄ = K at hs ⊢
   intro h
   have e : K ^ 3 = K * (K * K) := by constructive_arith
   rw [e] at h
@@ -110,7 +95,7 @@ theorem odd_prime_coprime_256 {q : Nat} (hq : IsPrime q) (h2 : q ≠ 2) : Nat.Co
     rad(ABC) = rad(abc). -/
 theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 32 ∣ B)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) {q : Nat} (hq : IsPrime q) :
-    (q : Int) ∣ (freyModel a2 a4).disc ↔ (q : Int) ∣ A * B * C := by
+    (q : Int) ∣ (freyModel a2 a4).discriminant ↔ (q : Int) ∣ A * B * C := by
   have hD := frey_disc hC h2 h4
   by_cases hq2 : q = 2
   · subst hq2
@@ -130,7 +115,7 @@ theorem frey_bad_primes {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (h
         exact Int.dvd_trans h ⟨256, by constructive_arith⟩
       rcases euclid_int hq h' with h1 | h1 <;> exact h1
     · intro h
-      have h' : (q : Int) ∣ 256 * (freyModel a2 a4).disc := by
+      have h' : (q : Int) ∣ 256 * (freyModel a2 a4).discriminant := by
         rw [hD]; exact Int.dvd_trans h ⟨A * B * C, by constructive_arith⟩
       rw [← Int.natAbs_dvd_natAbs, Int.natAbs_mul] at h'
       simp only [Int.natAbs_natCast] at h'

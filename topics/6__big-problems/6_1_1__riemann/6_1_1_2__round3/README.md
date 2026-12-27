@@ -189,9 +189,9 @@ is zeta's Euler product: the per-barrier Legendre K gives the mean size ∏ (2/�
 
 ## Lean ([Lean_6_1_1_2__RiemannRound3.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_2__RiemannRound3.lean), compiled)
 
-The theorems are in core Lean 4, with no `sorry`; `DialSweep.dial_discriminant` is in another library file:
+The theorems are in core Lean 4, with no `sorry`; `DialSweep.discriminant_of_two_roots_equal_square_of_difference` is in another library file:
 
-- `fused_pair`, `DialSweep.dial_discriminant`, `conj_pair`, `conj_disc`: the fused pair, and a conjugate pair as a real fused point.
+- `fused_pair`, `DialSweep.discriminant_of_two_roots_equal_square_of_difference`, `conj_pair`, `conj_disc`: the fused pair, and a conjugate pair as a real fused point.
 - `heat_pair_disc`, `heat_pair_gap`: on one pair, the flow moves the discriminant along a straight line, (gap)² + 8t.
 - `real_ring`, `turned_ring`: the ring average adds v², or with v turned by i, subtracts w².
 - `barrier_sq`: one barrier with a phase, |1 − r·e^(iφ)|² = 1 + r² − 2r·cos φ.
