@@ -15,6 +15,9 @@ private def squareInParts : RisingFalling (1 / 2 : Fraction) 1 := uSide 2 1 (by 
 -- 1/8, and twice e^(−1/4), whose first six and seven terms add up to 95699/122880 and 2296777/2949120.
 #guard (firstThree (squareInParts.rising (1 / 2) (by decide))).take 1 = [(1 / 8, 1 / 8)]
 #guard (firstThree (squareInParts.falling (1 / 2) (by decide))).take 1 = [(95699 / 61440, 2296777 / 1474560)]
+-- At 3/4, 27/64. At 1, once e^(−1).
+#guard (firstThree (squareInParts.rising (3 / 4) (by decide))).take 1 = [(27 / 64, 27 / 64)]
+#guard (firstThree (squareInParts.falling 1 (by decide))).take 1 = [(103 / 280, 14833 / 40320)]
 
 /-- u·e^(−u²) between 1/2 and 1. -/
 private def tiltedBellFromHalf : NumberCurve (1 / 2 : Fraction) 1 := uCurve 1 1 (by decide) (by decide)
@@ -58,6 +61,8 @@ private def lineTimesExp : RisingFalling ((1 : Fraction) ^ 2) (2 ^ 2) := tSide 3
 
 -- At 4: the root is first between 0 and 5, then 5/2, then from 5/4, and each end is cubed.
 #guard firstThree (lineTimesExp.rising 4 (by decide)) = [(0, 125), (0, 125 / 8), (125 / 64, 125 / 8)]
+-- At 9/4 the root is first between 0 and 13/4.
+#guard (firstThree (lineTimesExp.rising (9 / 4) (by decide))).take 1 = [(0, 2197 / 64)]
 -- Half of e^(−4), which is between 91/10000 and 92/10000.
 #guard (lineTimesExp.falling 4 (by decide)).lo 12 < 92 / 10000 ∧ 91 / 10000 < (lineTimesExp.falling 4 (by decide)).hi 12
 #guard (lineTimesExp.falling 4 (by decide)).hi 12 - (lineTimesExp.falling 4 (by decide)).lo 12 < 1 / 1000
