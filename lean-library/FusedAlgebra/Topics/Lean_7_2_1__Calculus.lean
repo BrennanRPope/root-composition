@@ -65,7 +65,7 @@ def liftProd (d : Nat → R) : Nat → R
 /-- Under the lift the circle-operation integral is a product integral. -/
 theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
   have s := slope_of_circK_aggregate_equal_product_of_slopes 1 ((List.range n).map d)
-  rw [← Moves.running_fold_eq_aggregate (mint d) d rfl (fun _ => (circK_one _ _).symm) n, List.map_map, Lean.Grind.Semiring.one_mul] at s
+  rw [← Moves.running_fold_eq_aggregate (e := 0) (mint d) d rfl (fun _ => (circK_one _ _).symm) n, List.map_map, Lean.Grind.Semiring.one_mul] at s
   rw [s, Moves.running_product_eq_prodL (liftProd d) (fun i => 1 + d i) rfl (fun _ => rfl) n]
   exact congrArg prodL (List.map_congr_left fun i _ => congrArg (1 + ·) (Lean.Grind.Semiring.one_mul (d i)))
 
@@ -80,9 +80,8 @@ theorem mint_eq_aggregate (d : Nat → R) : ∀ n, mint d n = (chain 1 ((List.ra
     its start ◯ the integral of d. Collapse (page 9.2.5.9) on dial 1. -/
 theorem ftc (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :
     f n = circ (f 0) (mint d n) := by
-  rw [mint_eq_aggregate, ← circK_one, circK_comm]
-  exact (Moves.yield_end_equal_start_composed_with_aggregate_of_steps 1 d f n fun i _ => by
-    rw [circK_comm, circK_one, ← h]).symm
+  rw [mint_eq_aggregate, ← circK_one]
+  exact (Moves.yield_end_equal_start_composed_with_aggregate_of_steps d f n fun i _ => by rw [circK_one, ← h]).symm
 
 /-- The same in box form: the end box is the start box times every step. -/
 theorem ftc_box (f d : Nat → R) (h : ∀ k, f (k + 1) = circ (f k) (d k)) (n : Nat) :
