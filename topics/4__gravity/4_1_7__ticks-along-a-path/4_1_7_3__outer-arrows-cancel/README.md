@@ -4,7 +4,7 @@
 
 ![Arrows laid end to end. They start with the paths that lose one tick, go round and round in rings that shrink, and end in the middle. One blue arrow goes from the start to the middle](figures/oc2_end_to_end.png)
 
-*Picture:* one arrow for each path that goes out, turns once and comes home, while a clock at home counts 70 ticks. The paths that lose one tick come first, all pointing one way, then those that lose two, and so on. There are 2,346 arrows, and **from start to end they come to only 139 arrow lengths**. The first ring already sets where the middle is. All the later rings close in on it.
+*Picture:* one arrow for each path that goes out, turns once and comes home, while a clock at home counts 70 ticks. One tick turns an arrow by a thirteenth of a turn. The paths that lose one tick come first, all pointing one way, then those that lose two, and so on. There are 2,346 arrows, and **from start to end they come to only 139 arrow lengths**. The first ring already sets where the middle is. All the later rings close in on it.
 
 **What this is.** The other half of [step three](../4_1_7_2__straight-path-has-most-ticks/README.md) of [the ticks along a path](../README.md). There, the straight path has the most ticks, and arrows near it nearly agree. Here, for paths with one turn, all the arrows are added, and the outer ones cancel. It is one exact line, however many ticks there are. **It fails when paths may turn as often as they like,** each counted once. Then the bent ones are too many. The physics is known. No axiom is added. The main file is [`Lean_4_1_7_3__OuterArrowsCancel.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_3__OuterArrowsCancel.lean).
 
@@ -32,8 +32,8 @@ Let one tick turn an arrow by w. A path of k ticks has the arrow wᵏ, as on [st
 
 *Why.* The counts 1, 2, 3, … rise evenly. Taking off what each row shares with the next, twice, leaves nothing of the whole middle. Only the two ends of the triangle are left.
 
-- **The near end** is the part with wᴺ. That is the straight path's own arrow, stretched about N times and turned by a fixed amount.
-- **The far end** is w², one arrow's length, and it stays one however large N is.
+- **The near end** is the part with wᴺ. That is the straight path's own arrow, stretched and turned. The stretch is about N times the difference that one tick makes, once N is large.
+- **The far end** is w², one arrow, and it stays one however large N is. In S itself it is w²/(1 − w)², so it is longer when one tick turns an arrow only a little. In the first picture it is about four arrows long, and it doesn't grow with N.
 
 So the size of (1 − w)²·S is at most 2·(N − 1) (`total_of_arrows_at_most_twice_ticks`), while there are (N − 1)(N − 2)/2 arrows. **The share that is left falls as one over N,** once N is large beside what one tick does to the arrow.
 
@@ -71,7 +71,8 @@ With 80 ticks at home, still more than four fifths of the arrows' whole length i
 - Those of [4.1.7.1](../4_1_7_1__bent-paths/README.md#assumptions), the third included: the arrow goes only by the clock's count, so there is no field.
 - **Put in by hand:** the arrows of different paths add, which is quantum theory's own rule. And which paths count: those with one turn and two legs of whole ticks, each once.
 - The straight path is a clock at rest for a whole number of ticks. Any straight path of whole ticks is one, to an observer who moves along with it.
-- The distance to the side is a square root, which may not be a fraction. The proofs use its square, and the arrows need only the ticks. So a path is counted by its ticks also where its turn isn't at a fraction.
+- The distance to the side is a square root, which may not be a fraction. The proofs use its square, and the arrows need only the ticks. So a path is counted by its ticks also where its turn isn't at a fraction, which is most of the time.
+- **Each pair of whole ticks counts once.** The usual sum counts each place of the turn once, and its places are spread evenly. Here they crowd at the far corners, as the second picture shows.
 - One line of space, flat. With more directions of space the ticks still fix the time of the turn and its distance. If each direction is one of a fixed number, the same sum is taken that many times.
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).
 
@@ -82,11 +83,11 @@ With 80 ticks at home, still more than four fifths of the arrows' whole length i
 | Two legs of known length fix the turn | Known (Heron's formula with one sign changed) |
 | The sum of k·wᵏ, by summing by parts twice | Known (textbook) |
 | Paths far from the classical one cancel | Known (Dirac 1933, Feynman 1948; the method of stationary phase) |
-| The exact line for whole ticks, with the far end left at one arrow's length | Ours, and short. Not searched for in print |
+| The exact line for whole ticks, with one arrow left at the far end | Ours, and short. Not searched for in print |
 | With turns free and every path counted once, bent paths win | Known in kind: sums over paths need a weight for each corner, as in Feynman's checkerboard. The example with seven paths is ours, and small |
 
 ## Files
 
-- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json): five checks in exact fractions, under a second. They test the statements on samples. The proofs are in Lean, except for S4 and the larger cases of S5.
+- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json): checks in exact fractions, under a second. They test the statements on samples. The proofs are in Lean, except for S4 and the larger cases of S5.
 - [`figures.py`](figures.py) → [`figures/`](figures/): oc1 to oc3.
 - Worked values of the definitions: [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_4_1_7_3__OuterArrowsCancel.lean).

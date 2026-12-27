@@ -179,7 +179,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring` | 32 | 12 |
 | `FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept` | 26 | 3 |
 | `FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix` | 14 | 14 |
-| `FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber` | 33 | 13 |
+| `FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber` | 34 | 13 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Animate` | 16 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates` | 33 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_1__Curves` | 13 | 0 |
@@ -265,6 +265,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ComplexFromConstructiveReals` | 19 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_55__FallingConvexWeights` | 4 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights` | 30 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin` | 35 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log` | 26 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi` | 7 | 0 |
@@ -306,7 +307,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3` | 106 | 27 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4` | 9 | 0 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute` | 11 | 1 |
-| `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces` | 47 | 1 |
+| `FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces` | 49 | 1 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap` | 28 | 10 |
 | `FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice` | 9 | 2 |
 | `FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse` | 56 | 1 |
@@ -318,7 +319,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths` | 31 | 16 |
 | `FusedAlgebra.Topics.Lean_0_3_1__E` | 58 | 3 |
 | `FusedAlgebra.Topics.Lean_0_3_2__Pi` | 35 | 4 |
-| `FusedAlgebra.Topics.Lean_0_3_3__ClosingRate` | 7 | 6 |
+| `FusedAlgebra.Topics.Lean_0_3_3__ClosingRate` | 13 | 6 |
 | `FusedAlgebra.Topics.Lean_0_3_3__FusedConstants` | 19 | 5 |
 | `FusedAlgebra.Topics.Lean_0_3_6__Infinities` | 15 | 2 |
 | `FusedAlgebra.Topics.Lean_0_4_1__Landscape` | 26 | 0 |
@@ -394,7 +395,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_6_2_9__GranularityDial` | 6 | 0 |
 | `FusedAlgebra.Topics.Lean_6_3__YangMillsGap` | 8 | 1 |
 | `FusedAlgebra.Topics.Lean_6_6__PvsNP` | 20 | 3 |
-| `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` | 60 | 13 |
+| `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` | 63 | 13 |
 | `FusedAlgebra.Topics.Lean_7_1_1__SquareRootOfMinusOne` | 3 | 0 |
 | `FusedAlgebra.Topics.Lean_7_1_2__DialSweep` | 27 | 0 |
 | `FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra` | 52 | 2 |

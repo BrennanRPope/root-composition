@@ -225,6 +225,7 @@ composed
 composes
 composition
 compounding
+concave
 concurrent
 condensation
 condensed
@@ -394,6 +395,7 @@ everyone
 everywhere
 evidence
 exact
+exactly
 example
 excess
 exchange
@@ -547,6 +549,7 @@ group
 grouped
 groups
 grow
+growing
 grown
 grows
 growth
@@ -599,6 +602,7 @@ im
 imaginary
 in
 inclusion
+increment
 independent
 index
 inequality
@@ -713,6 +717,7 @@ logistic
 logs
 lone
 long
+longer
 look
 looks
 loop
@@ -772,6 +777,7 @@ mixing
 mode
 model
 modular
+modulo
 moment
 momentum
 monic
@@ -1032,6 +1038,7 @@ restriction
 rests
 returns
 reverse
+reversed
 reverses
 rewind
 right

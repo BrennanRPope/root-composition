@@ -8,6 +8,8 @@
 
 **What this is.** A trial. [The page before](../4_1_7_3__outer-arrows-cancel/README.md) ended on a question: turns cost no ticks, so what do they weigh in an arrow? Here is one answer, the known one of Feynman's checkerboard ([3.1.2](../../../3__quantum/3_1__why-i/3_1_2__checkerboard/README.md)), brought to paths with ticks. Let every leg go at the speed of light, so that no leg has a tick. Give a turn a weight. Then the ticks come back, **made by going on and turning together**. That a turn weighs a quarter turn follows from waits keeping their length. How much it weighs stays open. The main file is [`Lean_4_1_7_4__TurnsMakeTheTick.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_4__TurnsMakeTheTick.lean). Nothing here is adopted, and no axiom is added.
 
+**Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from the checkerboard, because it lists every path once. **Nothing in the theory forces it.** [Section 5](#5-what-needs-the-tiles) says which parts need it.
+
 > **Names:** a *zigzag* is a path of steps of one size, each to the right or to the left at the speed of light. It *turns back* where a step to the right is followed by one to the left. The *light readings* are as on [4.1.7.2](../4_1_7_2__straight-path-has-most-ticks/README.md).
 
 ## 1. All zigzags together are a clock that waits
@@ -62,7 +64,18 @@ It comes back for many together: exactly for all the zigzags of a wait, and near
 
 That makes two pictures, and they shouldn't be mixed. In one the legs tick and the turns are free. In the other the turns count and no leg has a tick. A leg that ticks in the first is a crowd of zigzags in the second.
 
-## 5. What is still missing
+## 5. What needs the tiles
+
+| Part | Without the tiles |
+|---|---|
+| A leg at the speed of light has no ticks | Holds as it stands |
+| A turn weighs a quarter turn, if waits keep their length | Holds as it stands: it speaks only of the two weights |
+| One zigzag's arrow doesn't go by its clock | Holds as it stands: two legs at the speed of light are enough |
+| All zigzags together make one mark for each step | Needs steps that can be counted one after the other, but no places in rows |
+| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets) |
+| The total to a place spreads as a wave | Needs the tiles. This is the part that a sum over scattered events would have to do anew |
+
+## 6. What is still missing
 
 - **Step four, what ticks?** A candidate now: *the turns do.* It says how a tick can come from parts that have none. It doesn't say why there are turns, or why a turn weighs what it does.
 - **Do big things go straight?** The crowd's total to a place goes by the straight path's ticks. That the zigzags near the straight path decide it isn't shown.
@@ -71,7 +84,7 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 
 ## Assumptions
 
-- One line of space, flat, with one speed of light. Every step is of one size, so there is a grid of light. In section 3 two observers use steps of different sizes to the right and to the left.
+- One line of space, flat, with one speed of light. Every step is of one size, so there is a grid of light: square tiles that stand still, put in by hand. In section 3 two observers use steps of different sizes to the right and to the left.
 - **Put in by hand:** the arrows of different zigzags add. A zigzag's arrow is the weights of its steps, multiplied. The weights are the same everywhere and for both directions. Every zigzag counts once.
 - In section 2, that waiting changes no arrow's length, for a clock whose directions are alike and for one where they are opposed.
 - "A clock that waits" is the total over all ends. The arrow at one place alone gets shorter as the crowd spreads.
