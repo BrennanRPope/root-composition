@@ -114,6 +114,8 @@ import FusedAlgebra.Topics.Lean_9_4_1__Conventions
 import FusedAlgebra.Topics.Lean_1_6_1__OrderDial
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage
 import Lean
+import FusedAlgebra.Foundations.Lean_9_2_5_1__DividingOutAPoint
+import FusedAlgebra.Foundations.Lean_9_2_5_4_54__ApartFromZero
 
 open Lean Elab Command Meta
 
@@ -1717,6 +1719,22 @@ deprecated_alias SimpleLaws.norm_mul := SimpleLaws.norm_of_product_equal_product
 deprecated_alias SimpleLaws.ladder_fib := SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two since "2026-12-26"
 deprecated_alias CircleOp.DialAudit.qint_pow := CircleOp.DialAudit.slope_of_quantum_integer_equal_power since "2026-12-26"
 deprecated_alias Moves.InvariantDerivative.evaluate_polynomial := Moves.InvariantDerivative.evaluatePolynomial since "2026-12-27"
+deprecated_alias ChebyshevCircle.leadingCoefficient := Moves.InvariantDerivative.leadingCoefficient since "2026-12-27"
+deprecated_alias ChebyshevCircle.divideOutPoint := Moves.InvariantDerivative.divideOutPoint since "2026-12-27"
+deprecated_alias ChebyshevCircle.evaluatePolynomial_eq_add_sub_mul := Moves.InvariantDerivative.evaluatePolynomial_eq_add_sub_mul since "2026-12-27"
+deprecated_alias ChebyshevCircle.length_divideOutPoint := Moves.InvariantDerivative.length_divideOutPoint since "2026-12-27"
+deprecated_alias ChebyshevCircle.leadingCoefficient_divideOutPoint := Moves.InvariantDerivative.leadingCoefficient_divideOutPoint since "2026-12-27"
+deprecated_alias ChebyshevCircle.evaluatePolynomial_eq_leadingCoefficient_mul_prodL := Moves.InvariantDerivative.evaluatePolynomial_eq_leadingCoefficient_mul_prodL since "2026-12-27"
+deprecated_alias ChebyshevCircle.coefficientDifference := Moves.InvariantDerivative.coefficientDifference since "2026-12-27"
+deprecated_alias ChebyshevCircle.evaluatePolynomial_coefficientDifference := Moves.InvariantDerivative.evaluatePolynomial_coefficientDifference since "2026-12-27"
+deprecated_alias ChebyshevCircle.length_coefficientDifference := Moves.InvariantDerivative.length_coefficientDifference since "2026-12-27"
+deprecated_alias ChebyshevCircle.leadingCoefficient_coefficientDifference := Moves.InvariantDerivative.leadingCoefficient_coefficientDifference since "2026-12-27"
+deprecated_alias ChebyshevCircle.apart_of_nonneg_sub := Moves.Limits.ComplexFromConstructiveReals.apart_of_nonneg_sub since "2026-12-27"
+deprecated_alias ChebyshevCircle.exists_prodL_mul_eq_one := Moves.Limits.ComplexFromConstructiveReals.exists_prodL_mul_eq_one since "2026-12-27"
+deprecated_alias ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart := Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_mul_eq_zero_of_apart since "2026-12-27"
+deprecated_alias ChebyshevCircle.mem_of_prodL_sub_eq_zero := Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero since "2026-12-27"
+deprecated_alias Moves.Limits.GammaTForm.mul_ofRat_equal_scale := Moves.Limits.Bracket.mul_ofRat_eq_scale since "2026-12-27"
+deprecated_alias CompoundingLimit.ofQ_pow := Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_pow since "2026-12-27"
 deprecated_alias CircleOp.Toric.P2.chart_trans := CircleOp.Toric.P2.transition_keeps_chart_point since "2026-12-26"
 deprecated_alias FreyPieces.Weier := LongFormCubicCurve on Int since "2026-12-27"
 deprecated_alias FreyPieces.Weier.mk := LongFormCubicCurve.mk on Int since "2026-12-27"
@@ -1735,3 +1753,17 @@ deprecated_alias CounterexampleMap.c6 := LongFormCubicCurve.c₆ on Int since "2
 deprecated_alias CircleOp.ComplexNumber.squaredNorm_mul := CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms since "2026-12-26"
 deprecated_alias CounterexampleMap.znorm_mul := CounterexampleMap.norm_of_product_equal_product_of_norms since "2026-12-26"
 deprecated_alias DialSweep.dial_discriminant := DialSweep.discriminant_of_two_roots_equal_square_of_difference since "2026-12-27"
+deprecated_alias CategoryTheory.ev_pmul := CategoryTheory.evaluation_of_polynomial_product_equal_product_of_evaluations since "2026-12-27"
+deprecated_alias DiffGeometry.rmul_form := DiffGeometry.conic_form_of_product_equal_product_of_conic_forms since "2026-12-27"
+deprecated_alias Numerical.mpow_horner := Numerical.composition_power_equal_nested_polynomial_evaluation since "2026-12-27"
+deprecated_alias Dynamics.cheb_comp := Dynamics.double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order since "2026-12-27"
+deprecated_alias MeasureProbability.Ex_prod := MeasureProbability.expectation_of_independent_product_equal_product_of_expectations since "2026-12-27"
+deprecated_alias StatFused.convPow_k2 := StatFused.variance_of_repeated_sum_equal_count_times_variance since "2026-12-27"
+deprecated_alias KnotTheory.twist_closeD := KnotTheory.closure_of_twist_equal_power_of_kink_factor since "2026-12-27"
+deprecated_alias KnotTheory.qnum_mul := KnotTheory.quantum_integer_of_product_equal_product_with_second_base_raised_to_first_factor since "2026-12-27"
+deprecated_alias KnotTheory.closeD_tsum := KnotTheory.closure_of_tangle_sum_equal_product_of_closures since "2026-12-27"
+deprecated_alias Combinatorics.ffold_fact := Combinatorics.slope_of_factorial_composition_equal_factorial since "2026-12-27"
+deprecated_alias GameTheory.shapley3_eq := GameTheory.fair_share_of_three_players_equal_shared_corner_sum since "2026-12-27"
+deprecated_alias InformationFull.kraft_one := InformationFull.full_binary_tree_code_sum_equal_one since "2026-12-27"
+deprecated_alias InformationFull.qlogN_mul := InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms since "2026-12-27"
+deprecated_alias QDial.qnum_add := QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers since "2026-12-27"

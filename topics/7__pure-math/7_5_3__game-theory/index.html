@@ -128,7 +128,7 @@ footer{color:var(--soft);font-size:14px}
 <p>Give player i a stand-alone value xᵢ and let a coalition be worth the dial fold of its members, v(S) = (∏(1 + k·xᵢ) − 1)/k. Disjoint groups combine by v(S ∪ T) = v(S) + v(T) + k·v(S)·v(T) (<code>dial_game_union</code>): k &gt; 0 is synergy, k &lt; 0 overlap, and k = −1 is "at least one of us succeeds". Normalised to v(all) = 1 this is Sugeno's λ-measure (1974).</p>
 <p>Expanding the product lays the worth out on the cube: each coalition S is a corner carrying k^(|S|−1)·∏xᵢ, and these corners are exactly the game's Harsanyi dividends. Shapley's value gives every dividend to its members in equal shares (Harsanyi 1963), so it comes out in closed form:</p>
 <div class="eq">φᵢ = xᵢ · Σₘ kᵐ·eₘ(others)/(m + 1) = xᵢ ∫₀¹ ∏ⱼ≠ᵢ (1 + k·t·xⱼ) dt</div>
-<p>Checked exactly against all orderings for up to six players; proved in Lean for two and three (<code>shapley3_eq</code>, <code>shapley3_efficient</code>). The integral is Owen's diagonal formula, and Owen's multilinear extension, everyone showing up with chance t, is just the dial fold of t·xᵢ (<code>multilinear3</code>). At t = ½ it gives the Banzhaf value in one product: βᵢ = xᵢ·∏ⱼ≠ᵢ(1 + k·xⱼ/2) (<code>banzhaf3_eq</code>).</p>
+<p>Checked exactly against all orderings for up to six players; proved in Lean for two and three (<code>fair_share_of_three_players_equal_shared_corner_sum</code>, <code>shapley3_efficient</code>). The integral is Owen's diagonal formula, and Owen's multilinear extension, everyone showing up with chance t, is just the dial fold of t·xᵢ (<code>multilinear3</code>). At t = ½ it gives the Banzhaf value in one product: βᵢ = xᵢ·∏ⱼ≠ᵢ(1 + k·xⱼ/2) (<code>banzhaf3_eq</code>).</p>
 <p>One consequence reads straight off the cube: your bonus ratio φᵢ/xᵢ depends on your partners, not on you. With synergy the small player earns the biggest ratio (k = 2: 1.44, 1.67, 2.00); with overlap the big player keeps the most (k = −1: 0.81, 0.72, 0.65). At k = −1 this split is the actuarial page's uniform-decrement split of competing causes.</p>
 </div>
 </div>
@@ -158,7 +158,7 @@ footer{color:var(--soft);font-size:14px}
 </section>
 
 <section class="band" style="padding-top:0">
-<div class="wrap"><footer>31 of 31 checks pass (checks.py). 36 Lean theorems, core Lean 4.37, no sorry, standard axioms only (lean/Lean_7_5_3__GameTheory.lean).</footer></div>
+<div class="wrap"><footer>31 of 31 checks pass (checks.py). The Lean theorems are in core Lean 4.37, no sorry, standard axioms only (lean-library/FusedAlgebra/Topics/Lean_7_5_3__GameTheory.lean).</footer></div>
 </section>
 
 <script>

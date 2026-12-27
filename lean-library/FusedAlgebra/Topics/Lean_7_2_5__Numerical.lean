@@ -141,11 +141,11 @@ def horner (x : R) : List R → R
   | c :: cs => c + x * horner x cs
 
 /-- Combining with the same b n times by the circle operation is Horner on the polynomial b(1 + y + … + yⁿ⁻¹), y = 1 + b. -/
-theorem mpow_horner (b : R) : ∀ n, mpow b n = horner (1 + b) (List.replicate n b)
+theorem composition_power_equal_nested_polynomial_evaluation (b : R) : ∀ n, mpow b n = horner (1 + b) (List.replicate n b)
   | 0 => rfl
   | n + 1 => by
     simp only [mpow, List.replicate, horner]
-    rw [← mpow_horner b n, fma_shape_left]; constructive_ring
+    rw [← composition_power_equal_nested_polynomial_evaluation b n, fma_shape_left]; constructive_ring
 
 /-- Powers by squaring: a^(◯2n) = a^(◯n) ◯ a^(◯n). -/
 theorem mpow_double (a : R) (n : Nat) : mpow a (2 * n) = mpow a n ◯ mpow a n := by

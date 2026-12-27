@@ -439,6 +439,23 @@ math	FreyPieces.Weier.b8	LongFormCubicCurve.b₈	Dec 27, 2026	a combination of t
 math	FreyPieces.Weier.c4	LongFormCubicCurve.c₄	Dec 27, 2026	a combination of the five coefficients
 math	FreyPieces.Weier.disc	LongFormCubicCurve.discriminant	Dec 27, 2026	the discriminant
 math	CounterexampleMap.c6	LongFormCubicCurve.c₆	Dec 27, 2026	a combination of the five coefficients
+math	ChebyshevCircle.leadingCoefficient	Moves.InvariantDerivative.leadingCoefficient	Dec 27, 2026	the coefficient of the highest power
+math	ChebyshevCircle.divideOutPoint	Moves.InvariantDerivative.divideOutPoint	Dec 27, 2026	the coefficients of (p(x) − p(z))/(x − z)
+math	ChebyshevCircle.evaluatePolynomial_eq_add_sub_mul	Moves.InvariantDerivative.evaluatePolynomial_eq_add_sub_mul	Dec 27, 2026	p(x) = p(z) + (x − z)·q(x)
+math	ChebyshevCircle.length_divideOutPoint	Moves.InvariantDerivative.length_divideOutPoint	Dec 27, 2026	dividing out a point shortens the list by one
+math	ChebyshevCircle.leadingCoefficient_divideOutPoint	Moves.InvariantDerivative.leadingCoefficient_divideOutPoint	Dec 27, 2026	and keeps the leading coefficient
+math	ChebyshevCircle.evaluatePolynomial_eq_leadingCoefficient_mul_prodL	Moves.InvariantDerivative.evaluatePolynomial_eq_leadingCoefficient_mul_prodL	Dec 27, 2026	the factor theorem, once per zero
+math	ChebyshevCircle.coefficientDifference	Moves.InvariantDerivative.coefficientDifference	Dec 27, 2026	p − q, coefficient by coefficient
+math	ChebyshevCircle.evaluatePolynomial_coefficientDifference	Moves.InvariantDerivative.evaluatePolynomial_coefficientDifference	Dec 27, 2026	its value
+math	ChebyshevCircle.length_coefficientDifference	Moves.InvariantDerivative.length_coefficientDifference	Dec 27, 2026	its length
+math	ChebyshevCircle.leadingCoefficient_coefficientDifference	Moves.InvariantDerivative.leadingCoefficient_coefficientDifference	Dec 27, 2026	its leading coefficient
+math	ChebyshevCircle.apart_of_nonneg_sub	Moves.Limits.ComplexFromConstructiveReals.apart_of_nonneg_sub	Dec 27, 2026	a number at least c > 0 is apart from 0
+math	ChebyshevCircle.exists_prodL_mul_eq_one	Moves.Limits.ComplexFromConstructiveReals.exists_prodL_mul_eq_one	Dec 27, 2026	a product of numbers apart from 0 can be undone
+math	ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart	Moves.Limits.ComplexFromConstructiveReals.eq_zero_of_mul_eq_zero_of_apart	Dec 27, 2026	a factor apart from 0 divides out
+math	ChebyshevCircle.mem_of_prodL_sub_eq_zero	Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero	Dec 27, 2026	which factor is 0
+math	Moves.Limits.GammaTForm.mul_ofRat_equal_scale	Moves.Limits.Bracket.mul_ofRat_eq_scale	Dec 27, 2026	multiplying by a fraction is stretching
+math	ChebyshevCircle.three_div_eq_three_mul_one_div	OrderedFieldFacts.div_eq_mul_one_div	Dec 27, 2026	dividing is multiplying by the reciprocal; it was stated for 3 only
+math	CompoundingLimit.ofQ_pow	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ_pow	Dec 27, 2026	a fraction's power as a number
 mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
@@ -452,6 +469,22 @@ math	CircleOp.ComplexNumber.squaredNorm_mul	CircleOp.ComplexNumber.squared_norm_
 mathlib	TwistedBoosts.sdet_mul	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	Dec 26, 2026	|α|² + q·|β|² multiplies, for each q
 math	CounterexampleMap.znorm_mul	CounterexampleMap.norm_of_product_equal_product_of_norms	Dec 26, 2026	a² + 5b² multiplies on Z[√−5]
 physics	CircleOp.TwistCost.four_mul_le	CircleOp.TwistCost.four_times_product_at_most_square_of_sum	Dec 26, 2026	4ab ≤ (a + b)²
+math	CategoryTheory.ev_pmul	CategoryTheory.evaluation_of_polynomial_product_equal_product_of_evaluations	Dec 27, 2026	P(X × Y) = P(X)·P(Y) at every t
+math	DiffGeometry.rmul_form	DiffGeometry.conic_form_of_product_equal_product_of_conic_forms	Dec 27, 2026	form(u·v) = form(u)·form(v)
+math	Numerical.mpow_horner	Numerical.composition_power_equal_nested_polynomial_evaluation	Dec 27, 2026	n copies of b under the operation, as the nested evaluation of b(1 + y + … + yⁿ⁻¹)
+math	Dynamics.cheb_comp	Dynamics.double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order	Dec 27, 2026	T₂ ∘ T₃ = T₃ ∘ T₂ = T₆
+math	MeasureProbability.Ex_prod	MeasureProbability.expectation_of_independent_product_equal_product_of_expectations	Dec 27, 2026	E[f(X)·g(Y)] = E f(X)·E g(Y)
+math	StatFused.convPow_k2	StatFused.variance_of_repeated_sum_equal_count_times_variance	Dec 27, 2026	the variance of n independent copies is n times one
+math	KnotTheory.twist_closeD	KnotTheory.closure_of_twist_equal_power_of_kink_factor	Dec 27, 2026	closing n half-turns gives (−A⁻³)ⁿ
+math	KnotTheory.qnum_mul	KnotTheory.quantum_integer_of_product_equal_product_with_second_base_raised_to_first_factor	Dec 27, 2026	[p·q]_t = [p]_t·[q]_(t^p)
+math	KnotTheory.closeD_tsum	KnotTheory.closure_of_tangle_sum_equal_product_of_closures	Dec 27, 2026	closing a sum of tangles gives the product of the closures
+math	Combinatorics.ffold_fact	Combinatorics.slope_of_factorial_composition_equal_factorial	Dec 27, 2026	1 + (1 ◯ 2 ◯ ⋯ ◯ m) = (m + 1)!
+math	GameTheory.shapley3_eq	GameTheory.fair_share_of_three_players_equal_shared_corner_sum	Dec 27, 2026	x·(1 + k·e₁/2 + k²·e₂/3) over the other two
+math	InformationFull.kraft_one	InformationFull.full_binary_tree_code_sum_equal_one	Dec 27, 2026	weight one half per level sums to 1 over a full binary tree
+math	InformationFull.qlogN_mul	InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms	Dec 27, 2026	the q-logarithm turns products into the operation
+math	QDial.qnum_add	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	Dec 27, 2026	[m + n] = [m] ∘ [n] on dial q − 1
+mathlib	StatFused.convPow_k2	StatFused.variance_of_repeated_sum_equal_count_times_variance	Dec 27, 2026	the variance of n independent copies is n times one
+mathlib	QDial.qnum_add	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	Dec 27, 2026	[m + n] = [m] ∘ [n] on dial q − 1
 physics	SharedStrand.Arrows	SharedTimePath.Arrows	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put	SharedTimePath.put	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put_here	SharedTimePath.put_self	Dec 27, 2026	the value set on a path is the value there

@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (mult-add, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Page: [index.html](index.html) (self-contained). Checks: checks.py → checks_output.txt (38/38 pass). Lean: lean/Lean_7_2_7__MeasureProbability.lean (36 theorems, compiles clean), lean/README.md.
+Page: [index.html](index.html) (self-contained). Checks: checks.py → checks_output.txt (38/38 pass). Lean: [Lean_7_2_7__MeasureProbability.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_7__MeasureProbability.lean) (compiles clean), lean/README.md.
 
 ## Findings
 - Sugeno's λ-measure (1974), μ(A∪B) = μA + μB + λμAμB for disjoint sets, is the dial with k = λ. Known.

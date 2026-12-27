@@ -41,9 +41,9 @@ The leads, conclusion first:
    odds dial, not k. This sharpens a sentence in `affine-names/` §6 ("the weight rᴰ acts as the trace dial k"),
    which is true only at a fixed s. Worth fixing in the wording; it is not a new result.
 2. **Kraft's sum slides into Moran's wall (C4, slides).** The library proves every full binary tree has Kraft sum 1
-   (`kraft_one`, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (`wall_every_depth`). One
+   (`full_binary_tree_code_sum_equal_one`, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (`wall_every_depth`). One
    statement holds both: give every branch its own ratio, and every full tree weighs 1 at Moran's D. Checked on 40
-   random trees and 5 ratio pairs. The proof is `kraft_one`'s induction with 1/2 replaced by rᵢᴰ. Small and clean;
+   random trees and 5 ratio pairs. The proof is `full_binary_tree_code_sum_equal_one`'s induction with 1/2 replaced by rᵢᴰ. Small and clean;
    worth adding to Lean. I did not find it stated in my search, but it is close to folklore.
 3. **Box layers slide with D (C2, slides).** Newton's layers C(D, k) carry the cube (D = n) into the half box
    (D = 1/2) and every D between, exactly. New reading: the "Moran box" of side 1/r holds exactly N pieces, but its
@@ -169,12 +169,12 @@ and trades weight between them.*
 leaf weights add to exactly 1. Kraft's sum is the case where both ratios are 1/2 and D = 1. Right: Rényi dimensions of a
 uniform-ratio measure are Rényi entropies divided by log(1/r). Natural weights make them flat at D.*
 
-- **Both ends (slides):** `InformationFull.kraft_one` (every full binary tree has Kraft sum 1) and
-  `ZoomDial.wall_every_depth` (all depth-n words weigh 1 at Moran's D). Check K1 re-proves `kraft_one` on 40 random
+- **Both ends (slides):** `InformationFull.full_binary_tree_code_sum_equal_one` (every full binary tree has Kraft sum 1) and
+  `ZoomDial.wall_every_depth` (all depth-n words weigh 1 at Moran's D). Check K1 re-proves `full_binary_tree_code_sum_equal_one` on 40 random
   trees in exact fractions.
 - **The operation in between:** give left and right branches their own ratios r₁, r₂. Then every full tree weighs
   Σ over leaves of Π rᴰ = 1 at the Moran D, and not at D + 0.1 (K2: 5 ratio pairs × 40 trees). The induction is
-  `kraft_one`'s with 1/2 replaced by rᵢᴰ, so it is a few lines of Lean. With c + 1 branches at ratio 1/(c + 1) it gives
+  `full_binary_tree_code_sum_equal_one`'s with 1/2 replaced by rᵢᴰ, so it is a few lines of Lean. With c + 1 branches at ratio 1/(c + 1) it gives
   D = 1 for every c (`dary_full`'s tree; K3).
 - **Rényi (plausible):** at a uniform ratio the Rényi dimension is D_q = H_q(p)/log(1/r), exactly (K4). Natural
   weights pᵢ = rᵢᴰ make every D_q equal D (K5). With unequal ratios the multifractal formalism takes over:
@@ -182,7 +182,7 @@ uniform-ratio measure are Rényi entropies divided by log(1/r). Natural weights 
   (group 23) is proved; the multifractal law between is not, so this is plausible.
 - **Already known:** Kraft (1949), McMillan (1956); Moran (1946); Hentschel–Procaccia (1983), Halsey et al. (1986),
   Cawley–Mauldin (1992).
-- **New here:** the one statement that holds `kraft_one` and `wall_every_depth` both. Not found stated in my search (queries
+- **New here:** the one statement that holds `full_binary_tree_code_sum_equal_one` and `wall_every_depth` both. Not found stated in my search (queries
   below); it is close to folklore, since a prefix code is a self-similar tree.
 - **Verdict: worth adding to Lean.** It is small, it joins two proved modules, and it costs little.
 
@@ -325,7 +325,7 @@ covering starts.
 | D = log N/log(1/r), stops | Moran 1946; Mandelbrot 1977; Hutchinson 1981 (open set condition) | sorting only |
 | Box layers C(D, k) | Newton's binomial series | the Moran box and its r ≥ 1/2 convergence boundary (a reading) |
 | Weight rᴰ and k | `circK_scale` (Base); Bowen 1979 (pressure zero) | the weight is frozen at 1/N at the true D; one piece alone moves the odds |
-| Kraft ↔ Moran | Kraft 1949, McMillan 1956, Moran 1946 | one statement holding `kraft_one` and `wall_every_depth` (not found stated) |
+| Kraft ↔ Moran | Kraft 1949, McMillan 1956, Moran 1946 | one statement holding `full_binary_tree_code_sum_equal_one` and `wall_every_depth` (not found stated) |
 | Rényi dimension | Hentschel–Procaccia 1983; Halsey et al. 1986; Cawley–Mauldin 1992 | sorting only |
 | Cap ladder | Gentile 1940; Stefan–Boltzmann 7/8 textbook | the share (m + 1)^(−β) = r^β read as a ratio (not found stated) |
 | Clock | RG time units | already in `newton-g/` |

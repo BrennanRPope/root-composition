@@ -193,18 +193,18 @@ def shapley3 (k x y z : K) : K :=
     + 2 * ((chain k [x, y, z]).aggregate - (chain k [y, z]).aggregate)) / 6
 
 /-- Closed form: x·(1 + k·e₁/2 + k²·e₂/3) over the other two: each corner shared equally. -/
-theorem shapley3_eq (k x y z : K) :
+theorem fair_share_of_three_players_equal_shared_corner_sum (k x y z : K) :
     shapley3 k x y z = x * (1 + k * (y + z) / 2 + k * k * (y * z) / 3) := by
   unfold shapley3; simp only [aggregate_cons, aggregate_nil, circK_zero, marginal_eq_slope_mul, slope_of_circK_equal_product_of_slopes]; constructive_arith
 
 theorem shapley3_efficient (k x y z : K) :
     shapley3 k x y z + shapley3 k y x z + shapley3 k z x y = (chain k [x, y, z]).aggregate := by
-  rw [shapley3_eq, shapley3_eq, shapley3_eq]; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
+  rw [fair_share_of_three_players_equal_shared_corner_sum, fair_share_of_three_players_equal_shared_corner_sum, fair_share_of_three_players_equal_shared_corner_sum]; simp only [aggregate_cons, aggregate_nil]; unfold circK; constructive_arith
 
 /-- Corner by corner: singletons whole, each pair corner k·xy halved, the triple k²xyz in thirds. -/
 theorem shapley3_corners (k x y z : K) :
     shapley3 k x y z = x + (k * x * y) / 2 + (k * x * z) / 2 + (k * k * x * y * z) / 3 := by
-  rw [shapley3_eq]; constructive_arith
+  rw [fair_share_of_three_players_equal_shared_corner_sum]; constructive_arith
 
 /-- Bonus ratios φᵢ/xᵢ differ by (x₂ − x₁)(k/2 + k²x₃/3): it is your partners' size that counts. -/
 theorem bonus_gap (k x y z : K) :

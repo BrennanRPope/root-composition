@@ -57,7 +57,7 @@ theorem seriesAt_succ (c : Nat → α) (s : α) (N : Nat) :
 
 /-- **The series moves slowly, term by term**: for s, t in [−M, M] within d, the sums of the first N + 1 terms of cos
     (or sin) at s and at t are within d times the first N terms of exp M. -/
-theorem series_succ_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
+theorem series_succ_close_of_points_close {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1)
     {s t M d : α} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M) (hd : -d ≤ s - t ∧ s - t ≤ d) : ∀ N : Nat,
     -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
       seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N := fun N =>
@@ -71,7 +71,7 @@ theorem series_succ_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 
 
 /-- **The series moves slowly**: for s, t in [−M, M] within d, the partial sums of cos (or sin) are within
     d · `expSumCeiling M` (page 9.2.5.4.16). -/
-theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
+theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1)
     {s t M d : α} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M) (hd : -d ≤ s - t ∧ s - t ≤ d) (N : Nat) :
     -(d * NumberCurves.expSumCeiling M) ≤ seriesAt c s N - seriesAt c t N ∧
       seriesAt c s N - seriesAt c t N ≤ d * NumberCurves.expSumCeiling M := by
@@ -91,7 +91,7 @@ theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c
 
 /-- **Past the start the series is settled**: once K is past exp M's start, the first K + j terms at s in [−M, M]
     are within 2 · Mᴷ/K! of the first K. -/
-theorem series_settled {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) {s M : α}
+theorem series_settled {c : Nat → α} (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1) {s M : α}
     (hs : -M ≤ s ∧ s ≤ M) {K : Nat} (hK : expStart M ≤ K) (j : Nat) :
     -(2 * expTerm M K) ≤ seriesAt c s (K + j) - seriesAt c s K ∧
       seriesAt c s (K + j) - seriesAt c s K ≤ 2 * expTerm M K := by
@@ -124,7 +124,7 @@ theorem cutBound_within (X : Bracket α) {n : Nat} {s : α} (hs : X.Holds n s) :
 
 section TrigOfNumber
 
-variable (c : Nat → α) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket α)
+variable (c : Nat → α) (hc : ∀ n, -1 ≤ c n ∧ c n ≤ 1) (X : Bracket α)
 
 /-- Cut k from below: the series at X's lower cut, to k + start terms, less the rest and less `expSumCeiling` times the
     bracket's width. -/
@@ -212,7 +212,8 @@ theorem trig_cuts_close (ε : α) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo 
   unfold trigLo trigHi
   constructive_linarith
 
-/-- cos (c = cw) or sin (c = sw) of a number X, from cuts that never cross. -/
+/-- Σ cₙXⁿ/n! for a number X, with every coefficient cₙ between −1 and 1, from cuts that never cross: cos for c = cw, sin for c = sw,
+    e^X for cₙ = 1, the area under e^(Xt) from 0 to 1 for cₙ = 1/(n + 1). -/
 def trigOfNumber : Bracket α :=
   ofConsistentCuts (trigLo c X) (trigHi c X) (trig_cuts_never_cross c hc X) (trig_cuts_close c X)
 
@@ -224,19 +225,23 @@ theorem trigOfNumber_holds {n : Nat} {s : α} (hs : X.Holds n s) {N : Nat}
 
 end TrigOfNumber
 
+theorem neg_one_le_cw_and_le_one (n : Nat) : -1 ≤ (cw n : α) ∧ (cw n : α) ≤ 1 := neg_one_le_and_le_one_of_eq (cw_cases n)
+
+theorem neg_one_le_sw_and_le_one (n : Nat) : -1 ≤ (sw n : α) ∧ (sw n : α) ≤ 1 := neg_one_le_and_le_one_of_eq (sw_cases n)
+
 /-- **cos of a number** X. -/
-def cosOfNumber (X : Bracket α) : Bracket α := trigOfNumber cw cw_cases X
+def cosOfNumber (X : Bracket α) : Bracket α := trigOfNumber cw neg_one_le_cw_and_le_one X
 
 /-- **sin of a number** X. -/
-def sinOfNumber (X : Bracket α) : Bracket α := trigOfNumber sw sw_cases X
+def sinOfNumber (X : Bracket α) : Bracket α := trigOfNumber sw neg_one_le_sw_and_le_one X
 
 theorem cosOfNumber_holds (X : Bracket α) {n : Nat} {s : α} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (cosOfNumber X).Holds n (rsum (cp s) N) :=
-  trigOfNumber_holds cw cw_cases X hs hN
+  trigOfNumber_holds cw neg_one_le_cw_and_le_one X hs hN
 
 theorem sinOfNumber_holds (X : Bracket α) {n : Nat} {s : α} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (sinOfNumber X).Holds n (rsum (sp s) N) :=
-  trigOfNumber_holds sw sw_cases X hs hN
+  trigOfNumber_holds sw neg_one_le_sw_and_le_one X hs hN
 
 /-! ## What cos and sin of a number keep -/
 

@@ -11,6 +11,7 @@ turn. Status: working. Parent: [9.2.5.4 Limits](../README.md); it builds on
 [9.2.5.4.53, constructive reals](../9_2_5_4_53__constructive-reals/README.md) and the fractions of
 [9.2.5.7](../../9_2_5_7__fractions/README.md). Lean:
 [`Lean_9_2_5_4_54__ComplexFromConstructiveReals.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_54__ComplexFromConstructiveReals.lean),
+with [`Lean_9_2_5_4_54__ApartFromZero.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_54__ApartFromZero.lean) for products that are 0 (Dec 27, 2026; page 7.2.12 counts zeros with it);
 core Lean only, no `sorry`, no real-number type. Its physics use is core result 2.9, values are complex
 ([4.4.29.32](../../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md)).
 
@@ -80,6 +81,8 @@ All of these reach only `propext` and, where the quotient is used, `Quot.sound`.
 | `two_mul_half`, `eq_zero_of_sub_eq_two_mul`, `eq_zero_of_four_mul_eq_zero` | halves and quarters |
 | `recipOfPos`, `mul_recipOfPos` | a positive bracket's reciprocal, and their product is 1 |
 | `Apart`, `exists_mul_eq_one_of_apart` | every constructive real apart from 0 has an inverse |
+| `apart_of_nonneg_sub`, `eq_zero_of_mul_eq_zero_of_apart`, `exists_prodL_mul_eq_one` | a number at least a fraction c > 0 is apart from 0; a factor apart from 0 divides out; so does a product of them |
+| `mem_of_prodL_sub_eq_zero` | when z₁, z₂, … stand a known gap apart and (x − z₁)(x − z₂)⋯ = 0, x is one of them, and the proof says which |
 | `ConstructiveComplex.exists_mul_eq_one` | every complex number whose squared size is apart from 0 has an inverse |
 | `turnStretch`, `turnStretch_add`, `turnStretch_mul`, `turnStretch_one`, `turnStretch_imaginaryUnit`, `turnStretch_injective` | a + bi as the map [[a, −b], [b, a]], a one-to-one ring map |
 | `quarterTurn_mul_self` | the quarter turn done twice is −1 |

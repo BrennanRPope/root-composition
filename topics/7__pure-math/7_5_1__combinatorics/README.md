@@ -8,7 +8,7 @@ Files
 - index.html: the page (built by build.py from template.html + figures.json; self-contained).
 - checks.py -> checks_output.txt: 59 checks, all pass (sympy, exact fractions, networkx brute force).
 - figures.py -> figures.json: flow polynomials P_n(t) (n <= 10) and the exact sign grid of P_n(t), n <= 16, t in steps of 1/40.
-- lean/Lean_7_5_1__Combinatorics.lean: 35 theorems, compiles clean; lean/README.md.
+- [Lean_7_5_1__Combinatorics.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_5_1__Combinatorics.lean): compiles clean; lean/README.md.
 
 Findings
 - The cube prod(1 + x_i) - 1 is the subset generating function; the dial paints each chosen element in k colours, (1+k)^n = q^n; k = -1 is inclusion-exclusion (derangements), k = -2 parity. Known (Euler, de Montmort).

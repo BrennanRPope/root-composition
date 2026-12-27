@@ -698,7 +698,7 @@ theorem convPow_mean (d : Dist) (hd : mass d = 1) (n : Nat) : m1 (convPow d n) =
   | succ n ih =>
     simp only [convPow]; rw [mean_add _ _ (convPow_mass d hd n) hd, ih, OrderedFieldFacts.natCast_add (α := Moves.Fraction), Lean.Grind.Semiring.natCast_one]; constructive_arith
 
-theorem convPow_k2 (d : Dist) (hd : mass d = 1) (n : Nat) : k2 (convPow d n) = n * k2 d := by
+theorem variance_of_repeated_sum_equal_count_times_variance (d : Dist) (hd : mass d = 1) (n : Nat) : k2 (convPow d n) = n * k2 d := by
   induction n with
   | zero => simp only [convPow, point0, k2, m2, m1]; constructive_arith
   | succ n ih =>
@@ -760,14 +760,14 @@ theorem kurt_scale (c : Moves.Fraction) (hc : c ≠ 0) (d : Dist) : kurt (scale 
     review). -/
 theorem clt_skew (d : Dist) (hd : mass d = 1) (n : Nat) (hn : 0 < n) (hk : k2 d ≠ 0) :
     skewSq (convPow d n) * n = skewSq d := by
-  unfold skewSq; rw [convPow_k2 d hd n, convPow_k3 d hd n]
+  unfold skewSq; rw [variance_of_repeated_sum_equal_count_times_variance d hd n, convPow_k3 d hd n]
   have : (n : Moves.Fraction) ≠ 0 := by
     have := (OrderedFieldFacts.natCast_pos (α := Moves.Fraction)).mpr hn; constructive_linarith
   constructive_arith
 
 theorem clt_kurt (d : Dist) (hd : mass d = 1) (n : Nat) (hn : 0 < n) (hk : k2 d ≠ 0) :
     kurt (convPow d n) * n = kurt d := by
-  unfold kurt; rw [convPow_k2 d hd n, convPow_k4 d hd n]
+  unfold kurt; rw [variance_of_repeated_sum_equal_count_times_variance d hd n, convPow_k4 d hd n]
   have : (n : Moves.Fraction) ≠ 0 := by
     have := (OrderedFieldFacts.natCast_pos (α := Moves.Fraction)).mpr hn; constructive_linarith
   constructive_arith
@@ -790,7 +790,7 @@ theorem bern_var_parity (p : Moves.Fraction) : k2 (bern p) = circK (-2) p p / 2 
 theorem binom_mean_var (p : Moves.Fraction) (n : Nat) :
     m1 (convPow (bern p) n) = n * p ∧ k2 (convPow (bern p) n) = n * (p * (1 - p)) := by
   have hm := (bern_stats p).1
-  rw [convPow_mean _ hm, convPow_k2 _ hm, (bern_stats p).2.1, (bern_stats p).2.2.1]
+  rw [convPow_mean _ hm, variance_of_repeated_sum_equal_count_times_variance _ hm, (bern_stats p).2.1, (bern_stats p).2.2.1]
   exact ⟨rfl, rfl⟩
 
 /-- Fair coins: skewness 0 and kurtosis −2/n, falling to the normal's 0. -/

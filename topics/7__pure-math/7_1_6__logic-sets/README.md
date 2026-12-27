@@ -10,7 +10,7 @@ Page title: "Only two notches on the dial keep true and false: OR and XOR" (sour
 - index.html: the page (dial and truth table, wall fans, Hamacher line on the landscape, other t-norm families,
   Euler-characteristic wall, rung ladder, already known vs new here, verdict).
 - checks.py -> checks_output.txt: 67/67 pass (sympy, mpmath, exact fractions).
-- lean/Lean_7_1_6__LogicSets.lean: 35 theorems, compiles clean (see lean/README.md).
+- [Lean_7_1_6__LogicSets.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_6__LogicSets.lean): compiles clean (see lean/README.md).
 
 ## Findings
 1. For idempotents, (a ∘ₖ b)² − (a ∘ₖ b) = (k+1)(k+2)ab: only k = −1 (OR) and k = −2 (XOR) keep truth values,

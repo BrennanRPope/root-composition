@@ -113,8 +113,9 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 | **collapse** | yield end equal start composed with aggregate of steps | steps from place to place compose to one step, from the first place to the last | `SUM(x − LAG(x))` is last minus first |
 
 All three hold on every dial. Carry is the walk along the list. It uses no property of the operation at all, not even
-that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is a flow: it reorders, then calls carry with the relation "is the aggregate of
-this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
+that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is stated
+for any operation that groups, ignores order and has a unit; a chain on a dial is one setting and a product along a list is
+another. It is a flow: it reorders, then calls carry with the relation "is the aggregate of this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
 reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
 
 The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
@@ -206,7 +207,7 @@ facts below, which sit next to the moves (`Lean_9_2_5_9__ChainMoves.lean`), in t
 | any operation | `list_fold_eq_aggregate_of_any_operation`, `map_aggregate_of_any_operation`, `aggregate_property_of_any_operation` | carry |
 | slopes of a chain | `slope_of_circK_aggregate_equal_product_of_slopes` | carry, with x ↦ 1 + k·x |
 | sums of a list | `map_sumL`, `sumL_map_add`, `sumL_map_mul`, `sumL_map_zero`, `sumL_map_one`, `sumL_swap` | regroup and carry, dial 0 |
-| products of a list | `map_prodL`, `prodL_append`, `prodL_map_mul`, `prodL_replicate`, `prodL_property`, `prodL_eq_zero_of_mem`, `mem_of_prodL_eq_zero` | carry, for multiplying |
+| products of a list | `map_prodL`, `prodL_append`, `prodL_map_mul`, `prodL_replicate`, `prodL_property`, `prodL_eq_zero_of_mem`, `mem_of_prodL_eq_zero` | carry and regroup, for multiplying |
 | powers on a dial | `wpow_add_copies`, `wpow_mul_copies`, `wpow_of_composition`, `wpow_of_zero`, `wpow_on_dial_zero` | regroup, equal links |
 | sums over 0, …, m − 1 | `eq_rsum`, `map_rsum`, `rsum_property`, `rsum_cut`, `rsum_of_constant` | collapse, carry, regroup |
 
@@ -289,8 +290,10 @@ reach two or all three chain moves and add an estimate.
 
 - `CompositionCompatibleRelation` asks for two operations with starting values and nothing more. Carry uses only the definition of
   the aggregate.
-- Regroup and collapse assume a commutative semiring in the sense of core Lean's `Lean.Grind.CommSemiring`: adding and
-  multiplying, no subtraction, no order.
+- Regroup asks for one operation that groups, ignores order and has a unit, given as core Lean's `Std.Associative`,
+  `Std.Commutative` and `Std.LawfulLeftIdentity`. Every dial and every commutative product has all three.
+- Collapse assumes a commutative semiring in the sense of core Lean's `Lean.Grind.CommSemiring`: adding and multiplying, no
+  subtraction, no order.
 - The closed-loop reading assumes in addition that the first place has an undo, given as a hypothesis.
 - Nothing on this page is checked only numerically.
 
@@ -306,10 +309,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **Regroup for any operation.** Regroup is stated on a dial. Products need the same facts, so `prodL_append` and `prodL_map_mul` are proved beside
-  it. Stated for any operation that groups and reorders, regroup would give both, and the matching facts for brackets and matrices that commute.
 - **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups
-  (carry is already stated for any operation at all), it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
+  and has a unit, with each step composed on the right of the place it leaves, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
   It would tie the last two private totals, over numbers that need not commute, to the aggregate as well.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same

@@ -11,7 +11,7 @@ Page title: "Give each side a 'nothing' and the circle operation ∘₁ (called 
   the cube as associativity, reduced Euler characteristic line with the circle as wall, already known vs new here, verdict).
 - checks.py -> checks_output.txt: 29/29 pass (enumeration of bijections, pentagon/hexagon, Par universal property
   by brute force, align vs zip_longest, cell polynomials, simplicial homology of a torus and its suspension).
-- lean/Lean_7_1_5__CategoryTheory.lean: 36 theorems, compiles clean (see lean/README.md).
+- [Lean_7_1_5__CategoryTheory.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_5__CategoryTheory.lean): compiles clean (see lean/README.md).
 
 ## Findings (all textbook unless marked)
 1. A ∘₁ B = A + B + A×B is Haskell's `These` / Rust's `EitherOrBoth`; Option(A ∘₁ B) ≅ Option A × Option B

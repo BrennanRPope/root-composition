@@ -7,7 +7,7 @@
 Files
 - index.html: the page (built by build.py from template.html; self-contained).
 - checks.py -> checks_output.txt: 54 checks, all pass (brute-force multivariate Tutte / Potts sums, networkx, numpy, sympy).
-- lean/Lean_7_5_2__GraphTheory.lean: 38 theorems, compiles clean (imports Topics/Lean_7_2_8__Statistics); lean/README.md.
+- [Lean_7_5_2__GraphTheory.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_5_2__GraphTheory.lean): in the library; lean/README.md.
 
 Findings
 - Two-terminal reliability of series-parallel networks is exactly the dial pair (x, *_{-1}); failure side swaps them (De Morgan); in odds-against u = 1/p - 1 series is the plain circle operation (called mult-add before 1.0). Wheatstone bridge needs pivoting (deletion-contraction). Known (Moore-Shannon 1956).

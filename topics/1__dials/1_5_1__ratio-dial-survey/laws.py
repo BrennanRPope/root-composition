@@ -32,7 +32,7 @@ V = {  # group index (0-based) -> (verdict, candidate, reason)
  20: ("no", "", "union rule is k = -1; no sizes"),
  21: ("no", "", "logistic/softmax live on the odds; r only enters through C3's weights"),
  22: ("plausible", "C4", "Renyi entropy becomes the Renyi dimension D_q = H_q(p)/log(1/r) at a uniform ratio (exact); with unequal ratios the multifractal formalism (Cawley-Mauldin 1992) carries it, not proved in the repo"),
- 23: ("slides", "C4", "Kraft sum 1 for every full binary tree (InformationFull.kraft_one, r = 1/2, D = 1) slides to the Moran wall (ZoomDial.wall_every_depth) for any branch ratios at their D; checked on random trees along r"),
+ 23: ("slides", "C4", "Kraft sum 1 for every full binary tree (InformationFull.full_binary_tree_code_sum_equal_one, r = 1/2, D = 1) slides to the Moran wall (ZoomDial.wall_every_depth) for any branch ratios at their D; checked on random trees along r"),
  24: ("partly", "C5", "Gentile cap (repetition-dial: at most m copies = any-number element at size 1 over one at size m+1): leftover share r^beta with r = 1/(m+1); Fermi (r = 1/2, 7/8 at beta = 3) to Bose (r -> 0); holds only at r = 1/(m+1)"),
  25: ("disguise", "C3", "temperature in disguise: r_i = exp(-E_i) are Boltzmann factors and Moran's equation says the free energy is 0 (Bowen's equation, 1979); D comes out as the inverse temperature, a reading"),
  26: ("no", "", "Lee-Yang zeros of spin models; no self-similar pieces"),

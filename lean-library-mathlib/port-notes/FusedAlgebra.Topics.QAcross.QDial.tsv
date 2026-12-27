@@ -4,7 +4,7 @@ qnum_zero	ported	QDial.qnum_zero	any semiring
 qnum_succ	ported	QDial.qnum_succ	now a theorem (was the definition); any semiring
 qnum_eq_wpow	ported	QDial.qnum_eq_wpow	
 qnum_lift	ported	QDial.one_add_mul_qnum	renamed; proved from Finset.mul_geom_sum
-qnum_add	ported	QDial.qnum_add	
+qnum_add	ported	QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers	
 qnum_add_std	ported	QDial.qnum_add_eq_add_pow_mul	renamed; any semiring
 qnum_mpow	ported	QDial.mul_qnum_eq_mpow	renamed
 tate_glue_step	ported	QDial.tate_glue_step	

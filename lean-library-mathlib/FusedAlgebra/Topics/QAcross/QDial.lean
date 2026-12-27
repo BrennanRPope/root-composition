@@ -14,7 +14,7 @@ file records is that these facts are the weighted circle operation `circK k` wit
 ## Main results
 
 * `qnum_eq_wpow`: `[n]_q` is `n` copies of `1` under `circK (q - 1)`.
-* `qnum_add`: `[m + n]_q = circK (q - 1) [m]_q [n]_q`.
+* `quantum_integer_of_sum_equal_composition_of_quantum_integers`: `[m + n]_q = circK (q - 1) [m]_q [n]_q`.
 * `one_add_mul_qnum`: the lift, `1 + (q - 1) * [n]_q = q ^ n` (mathlib's `Finset.mul_geom_sum`).
 * `mul_qnum_eq_mpow`: `(q - 1) * [n]_q` is the circle power `mpow (q - 1) n`.
 * `tate_glue_n`: `(1 + a) * q ^ n = 1 + (a ✳ (q - 1) * [n]_q)`, the Tate gluing as a circle
@@ -85,7 +85,7 @@ theorem qnum_eq_wpow (q : R) (n : ℕ) : qnum q n = wpow (q - 1) 1 n := by
   | succ n ih => rw [qnum_succ, wpow_succ, ← ih, circK_def]; ring
 
 /-- `q`-integers add by the weighted circle operation of weight `q - 1`. -/
-theorem qnum_add (q : R) (m n : ℕ) : qnum q (m + n) = circK (q - 1) (qnum q m) (qnum q n) := by
+theorem quantum_integer_of_sum_equal_composition_of_quantum_integers (q : R) (m n : ℕ) : qnum q (m + n) = circK (q - 1) (qnum q m) (qnum q n) := by
   rw [qnum_add_eq_add_pow_mul, ← one_add_mul_qnum q m, circK_def]; ring
 
 /-- `(q - 1) * [n]_q` is the circle power of `q - 1`. -/
