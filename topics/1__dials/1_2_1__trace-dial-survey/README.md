@@ -267,9 +267,9 @@ the wall (q − 1)/q.*
 - A q-letter symmetric channel that errs with chance e sends the letter to each wrong letter with chance e/(q − 1). Two
   in a row err with chance e₁ ∘ₖ e₂, **k = −q/(q − 1)** (K1; Lean `qary_cascade` with c = 1/(q − 1)). The wall
   (q − 1)/q is full scrambling, and it absorbs (K2).
-- Stops (K3, K4): q = 2, k = −2: Haldane's map, bit and phase flips, the piling-up lemma (`haldane`, `bit_flip`,
+- Stops (K3, K4): q = 2, k = −2: Haldane's map, bit and phase flips, the piling-up lemma (`haldane`, `InfoFused.bsc_polarization`,
   `piling_up`). q = 4, k = −4/3: Jukes–Cantor for DNA and the depolarizing qubit channel (`depolarizing`). q → ∞, k = −1:
-  erasure, amplitude damping, the union rule (`amplitude_damping`).
+  erasure, amplitude damping, the union rule (`InfoFused.survival`).
 - Between the stops, the cure model k = −1/π (`where-k-moves/`) gives a law at every k ≤ −1, with the wall at the share π.
 - **Already known:** Jukes and Cantor (1969); symmetric channels; Haldane (1919). **New here:** reading the alphabet size as a stop
   of k. **Verdict: slides; a useful map, not a theorem.**

@@ -21,8 +21,8 @@ Checks: `checks_orbits.py` → `checks_orbits_output.txt`, **23 of 23 pass**, an
 `../division-algebras/magic/order2/checks_order2.py`, **7 of 7 pass** (section 11), and
 `../division-algebras/magic/twobody2/checks_twobody2.py`, **6 of 6 pass** (section 12), and, for section 13 and the
 correction, `twobody2/checks_static.py` **9 of 9**, `twobody2/checks_kinetic.py` **3 of 3**, `twobody2/checks_bps.py`
-**6 of 6**, `twobody2/checks_mixed2.py` **5 of 5** (numpy, scipy; real orbit simulations, not formulas fed back). Pictures: `figures_orbits.py` → `figures/`. Lean: `../lean/Lean_2_1_3__Hypersphere.lean` (§5–§9, 33 theorems),
-compiled in the shared library as `CausalComposition.Topics.Lean_2_1_3__Hypersphere` (no sorry, no statement changed). Colour key as before: **orange = known, blue = ours**.
+**6 of 6**, `twobody2/checks_mixed2.py` **5 of 5** (numpy, scipy; real orbit simulations, not formulas fed back). Pictures: `figures_orbits.py` → `figures/`. Lean: [Lean_2_1_3__Hypersphere.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_2_1_3__Hypersphere.lean) (§5–§9),
+compiled in the shared library as `CausalComposition.Topics.Lean_2_1_3__Hypersphere` (no sorry). Colour key as before: **orange = known, blue = ours**.
 
 ## The result
 
@@ -600,7 +600,7 @@ anywhere I looked.
 `results_twobody2.json`, `figure_twobody2.py`; for the correction and section 13: `fokker2.py`, `checks_static.py` 9/9,
 `checks_kinetic.py` 3/3, `checks_bps.py` 6/6, `multi.py`, `checks_mixed2.py` 5/5, their `_output.txt` files,
 `results_mixed2.json`, `figure_mixed2.py`), and
-`../lean/Lean_2_1_3__Hypersphere.lean`.
+[Lean_2_1_3__Hypersphere.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_2_1_3__Hypersphere.lean).
 
 ## References
 

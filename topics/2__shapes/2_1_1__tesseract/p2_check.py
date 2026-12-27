@@ -3,7 +3,7 @@
 A point [x:y:z] is stored normalized: ('A', a, b) is [a:b:1], ('L', u) is
 [1:u:0], ('N',) is [0:1:0]. Charts follow the fan with rays e1, e2, -e1-e2:
 c0 sees (x/z, y/z), c1 sees (z/x, y/x), c2 sees (z/y, x/y). Same definitions
-as Lean_2_1_1__ProjectivePlane.lean.
+as lean-library/FusedAlgebra/Topics/Toric/Lean_2_1_1__ProjectivePlane.lean.
 """
 import itertools
 from math import gcd

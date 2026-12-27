@@ -191,7 +191,7 @@ See section 4.
 - Klauder's "curvature −2/(βħ)" is read as scalar curvature. The Gaussian curvature is −1/(βħ) (M6).
 - The curvature trade (2c) assumes a closed genus-g quotient exists, which needs a lattice in SL(2,R), and that the symplectic form is the metric area form. That holds for Klauder's metric (B6).
 - Numerics: the oscillator and x⁴ levels come from a 1200-point grid on [−12, 12]. Monte Carlo tolerances are 4 standard errors. Hyperbolic Brownian motion uses 400 steps and 20,000 paths.
-- There is no Lean file for this sub-topic, because it claims no new identities: the ones it uses are algebraic and checked symbolically in sympy (K2, Q1, M2, M6, B6). The phase 1–2 file `../lean/Lean_3_1__WhyI.lean` compiles in the shared library (21 theorems).
+- There is no Lean file for this sub-topic, because it claims no new identities: the ones it uses are algebraic and checked symbolically in sympy (K2, Q1, M2, M6, B6). The phase 1–2 file [Lean_3_1__WhyI.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1__WhyI.lean) compiles in the shared library.
 
 ## 7. Files
 

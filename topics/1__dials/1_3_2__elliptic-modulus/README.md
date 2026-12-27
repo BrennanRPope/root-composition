@@ -351,9 +351,9 @@ at k_c = 3 + 2√2, and the pendulum's time to the top K blows up there.
 [Lean_1_3_2__EllipticModulus.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticModulus.lean), identities over Int with denominators cleared, compiled in the shared library as
 `FusedAlgebra.Topics.Lean_1_3_2__EllipticModulus` (the old name `MultAdd.multAdd` updated to `CircleOp.circ`): `wick_flips_kappa`, `slope_log_quartic`, `conic_is_square`, `fingerprint_general`,
 `slope_numerator`, `slope_numerator_wick`, `height_scales_fingerprint`, `normal_form_inverse`, `slope_monotone_sos`,
-`pendulum_kappa`, `theta_fold_three`. Section 7: [Lean_1_3_2__EllipticPendulum.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticPendulum.lean), 7 identities over Int (core Lean): `kappa_is_energy`, `halfway_condition`, `halfway_root`, `cap_partner`, `cap_is_root`, `quartic_palindromic`,
+`pendulum_kappa`, `theta_fold_three`. Section 7: [Lean_1_3_2__EllipticPendulum.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__EllipticPendulum.lean), identities over Int (core Lean): `kappa_is_energy`, `halfway_condition`, `halfway_root`, `cap_partner`, `cap_is_root`, `quartic_palindromic`,
 `complementary_time`; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum` (namespace
-`CircleOp.EllipticPendulum`). Section 8: [Lean_1_3_2__PendulumLeeYang.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__PendulumLeeYang.lean), 5 identities
+`CircleOp.EllipticPendulum`). Section 8: [Lean_1_3_2__PendulumLeeYang.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_3_2__PendulumLeeYang.lean), identities
 over Int (core Lean): `lattice_gas_edge`, `onsager_separatrix`, `ring_edge_amplitude`, `ring_zero_pendulum`,
 `density_identity`. Compiled in the shared library on Nov 27 as `FusedAlgebra.Topics.Lean_1_3_2__PendulumLeeYang` (namespace
 `CircleOp.PendulumLeeYang`).

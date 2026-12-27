@@ -11,7 +11,7 @@ Question: laws depend on other laws, and we group laws by shape. Do certain shap
 1. **Proof level (objective).** In the compiled library (3,003 theorems, uses read from Lean's own proof terms), the proof bodies form a real order: stick → square → box / hyperbox → cube of any size. Only 27% of the 637 uses between different bodies run backwards; shuffling labels inside each Lean module gives 44% (z ≈ −11, 0 of 300 shuffles as low). Box and hyperbox are a near tie. The point body is too sparse to place. The lead moves order too: read-off facts at the bottom, dial and squash near the top (27% backwards against 42%). Caveat: much of this is expected, because big statements get proved from small lemmas. It says the library is built bottom-up; it is not a fact about nature.
 2. **Families.** At the full 58-family level the graph tangles into cycles (mostly same-body families used both ways). Keep only links with 12 or more uses and it is a clean DAG of 20 edges. Main exception: cube of any size → stick, 43 uses, where a law proved for every n is used at one n. That is specialising, not building.
 3. **Whole science laws (39 laws, 57 textbook links).** No order. 13 links go to a bigger body, 12 to a smaller one, 32 stay level; chance would give as many down as up. Most laws are square-dominated by weak majorities. The chain electromagnetism → special relativity → general relativity → Gravity Probe B goes hyperbox → square → square → point. The library's import order even reverses history (the EM file imports the relativity files).
-4. **Exact level (composition shapes, the landscape's discriminant classes).** One clean line, proved in Lean (21 theorems, standard axioms only): addition is the root; the circle operation (called mult-add before 1.0) is addition plus the corner ab; the no-wall law is two walls turned by i; merging the two walls gives the border (addition); pinching the torus once gives the circle operation, twice gives addition. This is known math (formal group laws; singular cubics, Silverman III.2.5), now checked in this library's own terms.
+4. **Exact level (composition shapes, the landscape's discriminant classes).** One clean line, proved in Lean (standard axioms only): addition is the root; the circle operation (called mult-add before 1.0) is addition plus the corner ab; the no-wall law is two walls turned by i; merging the two walls gives the border (addition); pinching the torus once gives the circle operation, twice gives addition. This is known math (formal group laws; singular cubics, Silverman III.2.5), now checked in this library's own terms.
 
 ## Lead verdict
 
@@ -27,11 +27,11 @@ Each of the 57 links in `laws.py` is tagged:
 ## Files
 
 - `data/gallery_all.json`: proof gallery rerun on the current library (3,026 entries).
-- `data/extract.jsonl.gz`: theorem → constants used, from the proof engine's Extract (3,003 theorems).
+- `data/extract.jsonl.gz`: theorem → constants used, from the proof engine's Extract.
 - `proof_uses.py` → `proof_uses.json`, `proof_uses_output.txt`: body flow and null, body matrix, family graph at thresholds, strongest edges, move matrix.
 - `orders.py` → `orders.json`, `orders_output.txt`: best orders (exact search over subsets, fewest back uses), 300-draw nulls, pair counts, example lists.
 - `laws.py` → `laws.json`, `laws_output.txt`: 39 laws, 57 tagged links, shape flow along links.
-- `lean/Lean_2_2_8__ShapeDependencies.lean`: the 21 exact theorems. Compiled in the shared library as `FusedAlgebra/Topics/Lean_2_2_8__ShapeDependencies.lean` (imports `FusedAlgebra.Lean_0_1__Base` only; standard axioms only, no `sorry`; renamed for 1.0: `circ`, `circK`, dials k and d).
+- [Lean_2_2_8__ShapeDependencies.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_8__ShapeDependencies.lean): the exact theorems (standard axioms only, no `sorry`; renamed for 1.0: `circ`, `circK`, dials k and d).
 - `figures.py` → `figures/*.svg`: bodies, actions, families, laws, chain_physics, chain_exact, exception.
 - `index.html`: the page.
 

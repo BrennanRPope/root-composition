@@ -1,4 +1,4 @@
-# sympy mirror of every statement in lean/RuleBreakers.lean (run from shape-directions/)
+# sympy mirror of every statement in lean-library/FusedAlgebra/Topics/Lean_2_2_7__RuleBreakers.lean (run from shape-directions/)
 import sympy as sp
 from fractions import Fraction as F
 X=sp.symbols('A01 A02 A03 A12 A13 A23'); R=sp.sympify(open('waves/relation4.txt').read())

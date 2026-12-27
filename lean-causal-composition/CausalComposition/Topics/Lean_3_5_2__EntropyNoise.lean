@@ -222,7 +222,7 @@ theorem octahedron_in_ball (x y z u v w : Moves.Fraction)
 theorem ball_in_cube (x y z : Moves.Fraction) (h : x * x + y * y + z * z ≤ 1) : x * x ≤ 1 := by
   have := OrderedFieldFacts.mul_self_nonneg y; have := OrderedFieldFacts.mul_self_nonneg z; constructive_arith
 
-/-- Composition multiplies coordinates (QuantumNoise.comp_lx …), and a coordinate
+/-- Composition multiplies coordinates (QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates …), and a coordinate
     of a real channel lies in [−1, 1].  So composing never leaves the ball … -/
 theorem compose_stays_in_ball (ax ay az bx b_y bz : Moves.Fraction)
     (hx : bx * bx ≤ 1) (hy : b_y * b_y ≤ 1) (hz : bz * bz ≤ 1) :
@@ -249,7 +249,7 @@ theorem collision_series (p q : Pauli) (hp : p.i + p.x + p.y + p.z = 1) (hq : q.
       + (p.lz * q.lz) * (p.lz * q.lz)) / 4 := by
   have ht : (p.comp q).i + (p.comp q).x + (p.comp q).y + (p.comp q).z = 1 := by
     rw [comp_total, hp, hq]; constructive_arith
-  rw [collision_parseval _ ht]; unfold len2; rw [comp_lx, comp_ly, comp_lz]; constructive_arith
+  rw [collision_parseval _ ht]; unfold len2; rw [first_coordinate_of_composition_equal_product_of_first_coordinates, second_coordinate_of_composition_equal_product_of_second_coordinates, third_coordinate_of_composition_equal_product_of_third_coordinates]; constructive_arith
 
 theorem map_sq_outer (xs ys : List Moves.Fraction) :
     (InfoFused.outer xs ys).map (fun t => t * t)
