@@ -75,6 +75,8 @@ so don't write a second one here.
   areas grow toward both ends and close in on 3.
 - For a walk or a curve, `SmallCurves.lean` has one of each, whose places, lengths and faces can be worked out by hand, with a step of any
   size and a word read as a number.
+- For a whole-number table or a log of two tied readings, `lean-causal-composition/CausalCompositionTest/SmallTables.lean` writes a table
+  row by row, reads it back as rows, and has two turns and a log whose answers read their run alone.
 - For a number that can't be printed, such as a constructive real, write an `example` that proves two particular numbers
   equal, or unequal by a step at which their brackets lie apart (`Lean_9_2_5_4_53__BracketConstructiveReals.lean`).
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
@@ -143,6 +145,7 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Conditions inside one proof** (page 9.2.5.9.1.7, `SameCurve`): `Paced`, `Fits`, `Ready`, `FineFor`, `Choices` and `Written`. Each only
   gathers what one step of that proof hands to the next, and nothing else builds on them, so they can wait.
-- **The physics definitions:** only a few have tests so far, and it is where a
-  definition is furthest from the plain words it stands for.
+- **The physics definitions,** where a definition is furthest from the plain words it stands for. The tables, turns, steps and
+  write orders that the pages under 3.3.3.4 share have tests; the other files
+  that most others build on come next.
 - **The tool that keeps the list of claims** (`claims.py`).
