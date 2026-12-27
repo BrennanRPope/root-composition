@@ -524,8 +524,8 @@ CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.apart	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.keeps	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.on_mul	propext, Quot.sound
+CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.on_only	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Meeting.on_run_comm	propext, Quot.sound
-CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.Only.on	propext, Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.addUp_append	Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.addUp_congr	Quot.sound
 CausalComposition.Topics.Lean_3_3_3_4_10__SharedTimePath	SharedTimePath.addUp_mul	propext, Quot.sound
