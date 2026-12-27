@@ -34,6 +34,7 @@ private def scaledFlat : ShellBounds Fraction :=
 #guard [0, 1, 2].map scaledFlat.inner = [1 / 3, 1 / 6, 1 / 9]
 #guard [0, 1, 2].map scaledFlat.outer = [1 / 3, 2 / 3, 7 / 9]
 #guard (scaledFlat.nearC, scaledFlat.farC) = (4, 8)
+-- 2 times the width 3/2.
 #guard ((scaledFlat.step 1).lo 2, (scaledFlat.step 1).hi 2) = (3, 3)
 
 /-! ## Sums and multiples of heights -/
@@ -54,9 +55,12 @@ private def bumpByHalf : BoxHeights (1 : Fraction) 5 := timesBump half ofRat_zer
   ([(10, 112), (15, 84), (20, 56)], [(0, 56), (0, 28), (5, 14)])
 -- The sum reads the pairs of steps (0, 0), (1, 0), (0, 1) and (0, 2).
 #guard [0, 1, 2, 5].map (endsAt (addHeights bumpTwice bumpByHalf)) = [(10, 168), (15, 140), (10, 140), (15, 126)]
+-- 36 and 9.
 #guard ((addHeights bumpTwice bumpByHalf).height 3 (by decide)).lo 2 = 45
+-- Turned round: the floor is minus the ceiling.
 #guard endsAt (negHeights bumpTwice) 1 = (-84, -15)
 #guard ((negHeights bumpTwice).height 3 (by decide)).lo 2 = -36
+-- 3 times each, and with −3 the two ends change places.
 #guard endsAt (scaleHeights 3 (by decide) bumpTwice) 1 = (45, 252)
 #guard ((scaleHeights 3 (by decide) bumpTwice).height 3 (by decide)).lo 2 = 108
 #guard [3, 0, -3].map (fun number => endsAt (smulHeights number bumpTwice) 1) = [(45, 252), (0, 0), (-252, -45)]
@@ -69,6 +73,7 @@ example : Within (ofRat (5 : Fraction)) (ofRat 3) 2 :=
   ⟨fun _ => (by decide : (5 : Fraction) ≤ 3 + 2), fun _ => (by decide : (3 : Fraction) ≤ 5 + 2)⟩
 example : ¬ Within (ofRat (5 : Fraction)) (ofRat 3) 1 := fun near => absurd (near.1 0) (by decide : ¬ (5 : Fraction) ≤ 3 + 1)
 example : ¬ Within (ofRat (3 : Fraction)) (ofRat 5) 1 := fun near => absurd (near.2 0) (by decide : ¬ (5 : Fraction) ≤ 3 + 1)
+-- Within the number 2, given by its bracket, and not within 1/2, whose upper end is 1 at step 1.
 example : WithinNumber (ofRat (5 : Fraction)) (ofRat 3) two :=
   ⟨fun
     | 0 => (by decide : (5 : Fraction) ≤ 3 + 4)
@@ -118,6 +123,7 @@ private def twoTerms : LaplaceExpansionSetting Fraction where
   K := 4
   K_nonneg := by decide
 
+-- The powers are 1 + n.
 #guard [0, 1, 2].map (fun n => (twoTerms.expo n).lo 0) = [1, 2, 3]
 -- At 1 every power is 1, which leaves e^(−2), about 0.1353. At 2 the powers 1 and 2 give 2 and 4 times e^(−4)/2, about 0.0183 and 0.0366.
 #guard ((twoTerms.rateHeight 1 1 (by decide)).lo 0, (twoTerms.rateHeight 1 1 (by decide)).hi 0) = ((exp (-2)).lo 0, (exp (-2)).hi 0)
@@ -129,9 +135,19 @@ private def twoTerms : LaplaceExpansionSetting Fraction where
 #guard -272 / 1000 < (twoTerms.mainAt 1 (by decide) 2).lo 2 ∧ (twoTerms.mainAt 1 (by decide) 2).hi 2 < -270 / 1000
 #guard 541 / 1000 < (twoTerms.errorAt 1 (by decide)).lo 2 ∧ (twoTerms.errorAt 1 (by decide)).hi 2 < 542 / 1000
 
+-- At 2 the powers differ: 3·e^(−4) less 5·2·e^(−4), about −0.1282, and 4·2²·e^(−4), about 0.2930.
+#guard -129 / 1000 < (twoTerms.mainAt 2 (by decide) 2).lo 5 ∧ (twoTerms.mainAt 2 (by decide) 2).hi 5 < -127 / 1000
+#guard 292 / 1000 < (twoTerms.errorAt 2 (by decide)).lo 5 ∧ (twoTerms.errorAt 2 (by decide)).hi 5 < 294 / 1000
+
 -- From 1/2 to 1 every power is at most 1, so one box is at most 2·e^(−1) high and 1/2 wide.
 #guard (twoTerms.rateBox 1 (p := 1 / 2) (q := 1) (by decide) (by decide)).ceiling 0 (1 / 2) 1 = 2 * (exp (-1)).hi 0
 #guard (twoTerms.ratePiece 1 (p := 1 / 2) (q := 1) (by decide) (by decide)).hi 0 = (exp (-1)).hi 0
+
+-- From 1 to 2 one box is at most 2² high at the right end, times e^(−2) at the left end, and 1 wide.
+#guard ((twoTerms.rateBox 1 (p := 1) (q := 2) (by decide) (by decide)).ceiling 0 1 2,
+    (twoTerms.ratePiece 1 (p := 1) (q := 2) (by decide) (by decide)).hi 0) =
+  ((powOfNumber (2 : Fraction) (by decide) (ofRat 2)).hi 0 * (exp (-2)).hi 0,
+    (powOfNumber (2 : Fraction) (by decide) (ofRat 2)).hi 0 * (exp (-2)).hi 0)
 
 /-- The terms' area from 1/2 to 1, and their boxes there. -/
 private def termsPiece : Nat → Bracket Fraction := twoTerms.mainPiece (p := 1 / 2) (q := 1) (by decide) (by decide)
@@ -147,8 +163,16 @@ private def pieceToTwo (n : Nat) : Bracket Fraction := twoTerms.ratePiece n (p :
 #guard ((twoTerms.mainPiece (p := 1) (q := 2) (by decide) (by decide) 2).lo 0,
     (twoTerms.mainPiece (p := 1) (q := 2) (by decide) (by decide) 2).hi 0) =
   (3 * (pieceToTwo 0).lo 0 - 5 * (pieceToTwo 1).hi 0, 3 * (pieceToTwo 0).hi 0 - 5 * (pieceToTwo 1).lo 0)
+-- The boxes are twice as high as that, since they are 1/2 wide.
 #guard [0, 1, 2].map (fun k => ((termsBoxes k).floor 0 (1 / 2) 1, (termsBoxes k).ceiling 0 (1 / 2) 1)) =
   [(0, 0), (0, 6 * (exp (-1)).hi 0), (-10 * (exp (-1)).hi 0, 6 * (exp (-1)).hi 0)]
+
+/-- The box of the power n + 1 from 1 to 2, and both terms' boxes there. -/
+private def boxToTwo (n : Nat) : BoxHeights (1 : Fraction) 2 := twoTerms.rateBox n (by decide) (by decide)
+private def termsToTwo : BoxHeights (1 : Fraction) 2 := twoTerms.mainHeights (by decide) (by decide) 2
+
+#guard (termsToTwo.floor 0 1 2, termsToTwo.ceiling 0 1 2) =
+  (3 * (boxToTwo 0).floor 0 1 2 - 5 * (boxToTwo 1).ceiling 0 1 2, 3 * (boxToTwo 0).ceiling 0 1 2 - 5 * (boxToTwo 1).floor 0 1 2)
 
 /-- 2^(−n), by its first upper end. -/
 private def firstEnd (n : Fraction) : Fraction := (powOfNumber (2 : Fraction) (by decide) (neg (ofRat n))).hi 0
@@ -158,6 +182,21 @@ private def firstEnd (n : Fraction) : Fraction := (powOfNumber (2 : Fraction) (b
   ([1 / 4, 1 / 8, 1 / 16], [1 / 2, 1, 3 / 2])
 #guard ((twoTerms.termShells 1).nearC, (twoTerms.termShells 1).farC) = (firstEnd 2 * 128, firstEnd 2 * 192)
 #guard (twoTerms.errorShells.nearC, twoTerms.errorShells.farC) = (4 * firstEnd 3 * 128, 4 * firstEnd 3 * 1920)
+-- The error's piece from 1/2 to 1 with one box: 4 times e^(−1), as for the terms above.
+#guard (twoTerms.errorShells.piece (1 / 2) 1 (by decide) (by decide)).hi 0 = 4 * (exp (-1)).hi 0
+
+/-- The same terms from the power 2, given by its bracket. The number below it is 1. -/
+private def fromTwo : LaplaceExpansionSetting Fraction :=
+  { twoTerms with
+    L := two
+    σ := 1
+    σ_pos := by decide
+    σ_le := ofRat_one_le_two }
+
+-- The whole number above it is 4: 32 and 32·6!, times the first upper end of 2^(−2), which isn't that of 2² here.
+#guard ((fromTwo.termShells 0).nearC, (fromTwo.termShells 0).farC) =
+  ((powOfNumber (2 : Fraction) (by decide) (neg two)).hi 0 * 32, (powOfNumber (2 : Fraction) (by decide) (neg two)).hi 0 * 23040)
+
 -- For the power 1 it is 128 and 24, so 3 times 152, then 5 times 320 more, and 4 times 2048 more for the error.
 #guard [0, 1, 2].map twoTerms.mainConst = [0, 456 * firstEnd 1, 456 * firstEnd 1 + 1600 * firstEnd 2]
 #guard twoTerms.tailConst = 456 * firstEnd 1 + 1600 * firstEnd 2 + 8192 * firstEnd 3
@@ -170,6 +209,7 @@ private def termsCurve : HalfLineCurve Fraction where
   box above inOrder := twoTerms.mainHeights above inOrder 2
   box_height above inOrder t inside aboveAt := twoTerms.mainHeights_height above inOrder t inside aboveAt 2
 
+/-- The terms are within any error at least 0 of themselves. -/
 private theorem hugs_termsCurve : twoTerms.Hugs termsCurve := fun _ above =>
   have error_nonneg := GammaTForm.zero_le_mul (fun _ => (by decide : (0 : Fraction) ≤ 4))
     (GammaTForm.zero_le_mul (expOfNumber_nonneg _) (rateFalling_nonneg twoTerms.x_pos above))
@@ -186,6 +226,38 @@ private theorem hugs_termsCurve : twoTerms.Hugs termsCurve := fun _ above =>
 -- Twice the bound above, over 1, 2 and 3.
 #guard [0, 1, 2].map (curveOutward hugs_termsCurve).tail = [2 * twoTerms.tailConst, twoTerms.tailConst, 2 / 3 * twoTerms.tailConst]
 
+/-! ## A curve off its terms -/
+
+section AnyField
+open Lean.Grind
+variable {𝔽 : Type} [Field 𝔽] [LE 𝔽] [LT 𝔽] [Std.IsLinearOrder 𝔽] [Std.LawfulOrderLT 𝔽] [OrderedRing 𝔽]
+  [DecidableLE 𝔽] [OrderedFieldFacts.WholeNumbersUnbounded 𝔽]
+
+/-- The terms and all of the error, as a curve. In any ordered field, so that Lean needn't work out fractions to match them. -/
+private def termsAndError (terms : LaplaceExpansionSetting 𝔽) : HalfLineCurve 𝔽 where
+  height t above := add (terms.mainAt t above terms.N) (terms.errorAt t above)
+  box above inOrder := addHeights (terms.mainHeights above inOrder terms.N)
+    (scaleHeights terms.K terms.K_nonneg (terms.rateBox terms.N above inOrder))
+  box_height above inOrder t inside aboveAt :=
+    add_congr (terms.mainHeights_height above inOrder t inside aboveAt terms.N) (equal_refl _)
+
+/-- It is off its terms by the error, which is as far as the terms allow. -/
+private theorem hugs_termsAndError (terms : LaplaceExpansionSetting 𝔽) : terms.Hugs (termsAndError terms) := fun _ above =>
+  have error_nonneg := GammaTForm.zero_le_mul (fun _ => terms.K_nonneg)
+    (GammaTForm.zero_le_mul (expOfNumber_nonneg _) (rateFalling_nonneg terms.x_pos above))
+  ⟨le_refl _, le_trans (GammaFractions.le_add_of_zero_le error_nonneg) (GammaFractions.le_add_of_zero_le error_nonneg)⟩
+
+end AnyField
+
+-- What is left between 1/2 and 1: the curve from −5 to 3 + 4 times e^(−1), less the terms from −5 to 3 times it.
+#guard ((remainder (hugs_termsAndError twoTerms)).piece (1 / 2) 1 (by decide) (by decide)).hi 0 = 12 * (exp (-1)).hi 0
+#guard ((remainder (hugs_termsAndError twoTerms)).piece (1 / 2) 1 (by decide) (by decide)).lo 0 = -8 * (exp (-1)).hi 0
+
+-- One step out the ends are 1/8 and 1: one box 7/8 wide, 8·e^(−1/4) high at most for each term, so −35, and 21 and 28 for the error.
+#guard ((curveStep (W := twoTerms) (F := termsAndError twoTerms) 1).lo 0,
+    (curveStep (W := twoTerms) (F := termsAndError twoTerms) 1).hi 0) =
+  (-35 * (exp (-1 / 4)).hi 0, 49 * (exp (-1 / 4)).hi 0)
+
 /-! ## Out to both ends -/
 
 /-- The area under that term out to both ends, without its number a. -/
@@ -197,6 +269,8 @@ private def wholeTerm (n : Nat) : Bracket Fraction := (twoTerms.termShells n).ou
     (3 * (wholeTerm 0).lo 0 - 5 * (wholeTerm 1).hi 0, 3 * (wholeTerm 0).hi 0 - 5 * (wholeTerm 1).lo 0)]
 -- What is left of the curve is added to both terms.
 #guard (settleValue hugs_termsCurve).hi 0 = (twoTerms.mainToInfinity 2).hi 0 + (remainder hugs_termsCurve).outward.toInfinity.hi 0
+#guard (settleValue (hugs_termsAndError twoTerms)).hi 0 =
+  (twoTerms.mainToInfinity 2).hi 0 + (remainder (hugs_termsAndError twoTerms)).outward.toInfinity.hi 0
 
 /-- The same terms at the rate 1, where x^(−n) is exactly 1. -/
 private def atRateOne : LaplaceExpansionSetting Fraction := { twoTerms with x := 1, x_pos := by decide }
