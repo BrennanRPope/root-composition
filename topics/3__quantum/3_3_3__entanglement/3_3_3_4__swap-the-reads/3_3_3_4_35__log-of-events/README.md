@@ -2,15 +2,17 @@
 
 # A log of events, and of their actions: a proposal, under review
 
-**What this is.** A proposal for how to read the theory's growing log: it is made of events, the particles, places and times are properties of an event, and what each event adds is its *action*, in the physics sense. **It is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** The page also asks what such events give two clocks and two arrows, and proves how far that goes. Parent: [3.3.3.4](../README.md).
+**What this is.** A proposal for how to read the theory's growing log: it is made of events, those who took part are properties of an event, and what each event adds is its *action*, in the physics sense. **It is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** The page also asks what such events give two clocks and two arrows, and proves how far that goes. Parent: [3.3.3.4](../README.md).
 
 ![Left, a net of dots joined by three coloured lines; some dots lie on two or three lines. Right, two clocks' roads that part and meet three times, with ticks marked. They show 0 and 0, then 10 and 8, then 18 and 18](figures/le1_log_of_events.png)
 
 ## The proposal
 
-> **1. The log is made of events.** An event says what happened. Who took part, where and when are properties of it, and of those who took part none comes first.
+> **1. The log is made of events.** An event says what happened. Who took part is a property of it, and of those who took part none comes first.
 >
 > **2. It is a log of actions.** Each event has an action, an amount. The action behind a reading is the total over all the events that lie behind it, each counted once.
+>
+> **3. Where and when are properties of an event too.** This part is by itself for a reason: axiom 2a starts from points and their neighbours, and the two aren't squared yet. Nothing on this page uses it.
 
 One participant's record is then a **view**: the events it took part in, in order. It isn't a log of its own.
 
@@ -18,7 +20,7 @@ One participant's record is then a **view**: the events it took part in, in orde
 
 **Which action?** The one in physics: the quantity that a path adds up, and that turns its arrow. For a particle left alone it is its mass times its own clock's time, up to a sign (known). So a tick is an event with one participant, and its action is one mark. That is what [4.1.7](../../../../4__gravity/4_1_7__ticks-along-a-path/README.md) already has: along a straight run a clock's count and an arrow's turn are the same mark, once for each tick.
 
-The parts can be taken one without the other.
+Each part can be taken or left by itself.
 
 ## The first test: does a shared event's action belong to both?
 
@@ -34,13 +36,13 @@ joint(i, j) = own(i) + own(j) − the action of the events behind both
 
 This rule isn't new. For each event it is the operation on dial minus one, a + b − a·b, which already stands for "either or both" on [1.2.1](../../../../1__dials/1_2_1__trace-dial-survey/README.md) and in the [gallery](../../../../0__trunk/0_5__known-math-gallery/README.md) (at least one of two chances).
 
-**1. For clocks it is the missing step.** Let two clocks take part in two events together, with one step of action each and opposite signs. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). Given those two events, whose sizes and signs are put in by hand, nobody puts a step into the table: it comes from counting a shared event once.
+**1. For clocks it is the missing step.** Take one small log. Two clocks take part in two events together, with one step of action each and opposite signs. The one of −1 lies behind the far clock's reading before and its reading now, the one of +1 behind its reading now only, and both lie behind the same one reading here. Then the table of joint actions is a part for each clock in every entry but one, and that one is a step more (`jointAction_of_smallLog_equal_oneTiedStep`). The sizes, the signs and the places are all chosen by hand. Given them, the step comes from counting a shared event once. It has the opposite sign to the action behind both, −1, since that is what is taken off. **The places matter:** with both events behind the same readings the two actions cancel, and there is no step.
 
-**2. For arrows it is the tie.** Let the event turn the pair's arrow by w, once, where both paths went through it. That turn is put in by hand, just as the clocks' actions are, and what follows from it is one line of algebra. The pair is then tied by w − 1, times the arrows (`tie_of_shared_action`). So any event whose action is not a whole turn ties them, as long as none of their own arrows is nought. The two sentences are one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
+**2. For arrows, a turn that only the pair gets is the tie.** Let the pair's arrow be turned by w, once, where both paths went through the event. That turn is put in by hand, and what follows from it is one line of algebra. The theorem holds no event and no action: that an event's action sets the turn is part 2 of the proposal, not a result. The pair is then tied by w − 1, times the arrows (`tie_of_shared_turn`). So on that reading any event whose action is not a whole turn ties them, as long as none of their own arrows is nought. With part 2 the two sentences would be one: the action adds and the arrow multiplies, since the action is the operation's flat coordinate ([4.4.28](../../../../4__gravity/4_4__time-study/4_4_28__collapse-as-write/README.md)).
 
 **3. For the pull it is the same demand again.** The step is there. To make it bind, both clocks have to tick page by page on the joint action, with the order hidden, and on a pull that is ensemble additivity, both ways round (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`). So the action supplies the step and doesn't replace the assumption.
 
-**What is put in.** The size and the sign of a shared event's action, and with it the turn w. Two events of opposite sign are what the proof uses. Shared events that all have one step of one sign seem to be enough too: counting by threes, through every pull, only the straight ones are left (check E7). That isn't proved for whole numbers.
+**What is put in.** The size and the sign of a shared event's action, which readings it lies behind, and the turn w. In a real log the parents of an event would say what lies behind what; working the places out from there isn't done here. Two events of opposite sign are what the proof uses. Shared events that all have one step of one sign seem to be enough too: counting by threes, through every pull, only the straight ones are left (check E7). That isn't proved for whole numbers.
 
 **What about light?** Light has no ticks, and still it has a phase. So ticks alone aren't the whole action. In a log of events that needn't be a contradiction:
 - a light ray keeps its phase all the way (known), so along the ray nothing is added. The phase was given by the event that sent the light;
@@ -48,7 +50,7 @@ This rule isn't new. For each event it is the operation on dial minus one, a + b
 
 *The gap:* what action such an event has isn't derived anywhere here. A theory of light needs it.
 
-**Has it been said before?** The pieces, yes. That an event brings its own action is in print for causal sets, and so are a rule of the same shape for functionals of fields, and pairs that are tied by an action they share. The thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
+**Has it been said before?** The pieces, yes. That an event brings its own action has been supposed for causal sets. A rule of the same shape is known for functionals of fields, and so are pairs that are tied by an action they share. The thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
 
 One warning comes from there. The usual action of a causal set belongs to *pairs* of events and not to single ones, and for it the rule of counting once fails. So part 2 of the proposal says something: that the amounts sit on events.
 
@@ -95,8 +97,8 @@ So the open question has moved one step on. It was *where would two clocks get a
 
 | | |
 |---|---|
-| **Quantum theory** | A tie is one event with two parties, and its size goes by the event's action (`tie_of_shared_action`). Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`). *Gap:* which action a meeting has |
-| **Relativity** | No shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And clocks that met and disagree share a step (`clocks_that_disagree_once_share_one_tied_step`). *Gap:* that clocks tick on every page of what they share |
+| **Quantum theory** | *Part 1:* a tie is one event with two parties. Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`, 3.3.3.4.13's). *Part 2:* a turn that only the pair gets ties its arrows (`tie_of_shared_turn`, one line of algebra). *Gap:* which action a meeting has, and that it sets the turn |
+| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, one step apart at the second meeting and level at the third, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
 
 `same_view_in_every_order` asks for one thing: of two events with the same participant, one lies behind the other. Take that away and views come in many orders (check E2).
 
@@ -104,9 +106,9 @@ So the open question has moved one step on. It was *where would two clocks get a
 
 - *For adopting it:* a result that can be had from events with parties and not from records kept one by one. The shared step of clocks that met is a first small one. A proof that clocks made of paths tick page by page would be a strong one: then the straight pull would follow.
 - *Against:* something in the theory that needs a participant's record to hold what no event says.
-- *If adopted,* by the maintainer, in one part or both: the reading joins the named readings of [AXIOMS](../../../../../docs/AXIOMS.md); 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them; pages about clocks start from shared events. No proof changes. *If withdrawn:* the theorems here stay, since none of them rests on it.
+- *If adopted,* by the maintainer, in any of its parts: the reading joins the named readings of [AXIOMS](../../../../../docs/AXIOMS.md); 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them; pages about clocks start from shared events. No proof changes. *If withdrawn:* the theorems here stay, since none of them rests on it.
 
-**What it leaves open in the axioms.** Axiom 2a starts from points and their neighbours. To read places as properties of events would have to be squared with that, and isn't done here. Until then the proposal is about who took part and in what order.
+**What it leaves open in the axioms.** Axiom 2a starts from points and their neighbours. Part 3, places as properties of events, would have to be squared with that, and isn't here. Parts 1 and 2 don't need it.
 
 **Open questions, not answered here**
 - Is the step that two clocks share the entanglement itself, and does it belong to the event where they met? For paths a tie comes only from a shared meeting ([3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For clocks a shared step comes from meetings as well, and needs them to have disagreed. Whether the two are one thing isn't known.
@@ -130,18 +132,18 @@ So the open question has moved one step on. It was *where would two clocks get a
 
 ## How the bars came out
 
-**In part.** The shared step comes from events with two parties, by counting a shared event's action once, or by reading clocks since they last met. That it binds the pull has to be assumed besides, and on a pull that assumption is ensemble additivity. The circles were kept out: the assumption, that clocks tick page by page and hide their order, is named each time and used nowhere else. In the test with actions, the sizes and signs of the shared events are put in by hand, and which event counts for whom comes from the log.
+**In part.** A shared step comes out of events with two parties, placed by hand, by counting a shared event's action once or by reading clocks since they last met. That it binds the pull has to be assumed besides, and on a pull that assumption is ensemble additivity. The circles were kept out: the assumption, that clocks tick page by page and hide their order, is named each time and used nowhere else. In the test with actions, the sizes and signs of the shared events are put in by hand, and so are the readings they lie behind.
 
 ## Files
 
-Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_35__LogOfEvents.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_35__LogOfEvents.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), under a second. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) le1, le2.
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_35__LogOfEvents.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_35__LogOfEvents.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a second or two. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) le1, le2.
 
 ## Assumptions
 
 - The theorems don't rest on the proposal. Events wait for their parents and read nothing else, as in 4.4.38.
 - `same_view_in_every_order`: any two events with one participant are one behind the other.
 - The shared step: three meetings; the second lies behind one reading here and the far clock's two own readings, the third behind that reading and the far clock's reading now. The clocks disagree by one step at the second and agree at the third as at the first.
-- Actions are whole numbers of steps here. The small log has eight events with one participant and two with both; the readings here and there can be any whole numbers.
+- Actions are whole numbers of steps here. The small log has eight events with one participant and two with both; the readings here and there can be any whole numbers. Which events lie behind which reading is a table written out by hand, for the shared ones too, and isn't worked out from a log's parents.
 - That a clock that went and came back counts less is 4.1.7.1's, with its own assumptions. The numbers 10 and 8 are for travel at three fifths of the speed of light. In the picture the slopes are not to scale.
 - Wherever clocks tick page by page: both clocks have the same pull, with its own zero, and tick page by page. That is a hypothesis of the theorem, not a finding about clocks.
 - E4, E5 and E7 count by threes. The Lean doesn't rest on the script.
@@ -159,10 +161,10 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 | A turn that only the pair gets, where both went through one event, ties it | known: the controlled phase of quantum computing |
 | Counting what lies behind either of two, once | known: inclusion and exclusion; the operation on dial minus one, page 1.2.1 |
 | A clock that went and came back counts less | known: relativity |
-| An event that carries an amount of action of its own | known as an idea: each element of a causal set brings an action of about one unit, its sign going up and down at random, or better a phase (Ahmed, Dodelson, Greene and Sorkin 2002, for the size of the dark energy). A recent preprint offers, as a speculation, that every event is one indivisible quantum of action ([*Relational Theory of Time Emerging from Events*](https://www.researchgate.net/publication/392706472_Relational_Theory_of_Time_Emerging_from_Events)). Action as a count of changes: Margolus, Toffoli |
+| An event that carries an amount of action of its own | known as an idea: each element of a causal set brings an action of about one unit, its sign going up and down at random, or better a phase (Ahmed, Dodelson, Greene and Sorkin 2002, for the size of the dark energy). Action as a count of changes: Margolus, Toffoli |
 | A sum of two with what they share taken off once, for actions | the same shape is known in field theory: a local functional of fields obeys F(φ₁ + φ₂ + φ₃) = F(φ₁ + φ₃) − F(φ₃) + F(φ₂ + φ₃), for φ₁ and φ₂ that live in separate places and a background φ₃ that both share (Buchholz and Fredenhagen 2020). It is said there of fields, not of two regions and their overlap. For regions *it fails* for the usual action of a causal set, which counts pairs: pairs with one end in each part are missed (Dowker, Liu and Lloyd-Jones 2024). So the rule holds here because each event has its own amount |
-| Odds of two far-apart regions with the common past put in once | known: quantum factorizability, formally so in field theory (discussed by Dowker and others, arXiv 2305.16828, 2023) |
-| An action that belongs to a pair and not to either, and ties it | known: the direct action of two charges has one term for both worldlines (Fokker 1929; Wheeler and Feynman 1949); two masses in superposition are tied exactly when the phases from their joint action don't split into a part for each (Christodoulou and others 2022) |
+| Odds of two far-apart regions with the common past put in once | known: quantum factorizability, formally so in field theory (discussed by Dowker and Sorkin 2023, who set it aside for a principle of their own) |
+| An action that belongs to a pair and not to either, and ties it | known: the direct action of two charges has one term for both worldlines (Fokker 1929; Wheeler and Feynman 1949); two masses in superposition stay untied when the phases from their joint action split into a part for each, and are tied when a calculation gives phases that don't (Christodoulou and others 2022) |
 | Quantum clocks that act on each other get tied | known: Castro Ruiz, Giacomini and Brukner 2017, through gravity |
 | That the action of the shared past, counted once, or two clocks' disagreement at a meeting, is exactly one tied step between the two clocks' readings, and what else is needed for it to make a pull straight | ours as statements and Lean proofs. None found in this search (Dec 27, 2026: about a dozen searches and a dozen papers looked at, read in extracts, not whole). The pieces are all known, as the rows above say |
 
@@ -181,7 +183,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_35__LogOfEvents.lean`](
 - M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, [*Everpresent Λ*](https://arxiv.org/pdf/astro-ph/0209274), 2002. Looked at for this page.
 - D. Buchholz and K. Fredenhagen, [*A C\*-algebraic approach to interacting quantum field theories*](https://arxiv.org/pdf/1902.06062), Commun. Math. Phys., 2020. Looked at for this page.
 - F. Dowker, R. Liu and D. Lloyd-Jones, [*Timelike boundary and corner terms in the causal set action*](https://arxiv.org/html/2501.00139), 2024. Looked at for this page.
-- [*An intrinsic causality principle in histories-based quantum theory: a proposal*](https://arxiv.org/pdf/2305.16828), 2023. Looked at for this page.
+- F. Dowker and R. D. Sorkin, [*An intrinsic causality principle in histories-based quantum theory: a proposal*](https://arxiv.org/pdf/2305.16828), 2023. Looked at for this page.
 - M. Christodoulou and others, [*Locally mediated entanglement in linearised quantum gravity*](https://arxiv.org/pdf/2202.03368), 2022. Looked at for this page.
 - E. Castro Ruiz, F. Giacomini and Č. Brukner, [*Entanglement of quantum clocks through gravity*](https://arxiv.org/abs/1507.01955), 2017. Abstract read for this page.
 - [*Variational principle for the Wheeler–Feynman electrodynamics*](https://ar5iv.labs.arxiv.org/html/0901.1077), arXiv 0901.1077. Looked at for the direct action's form.

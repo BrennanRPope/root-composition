@@ -12,6 +12,9 @@
      again at the next, the table has exactly one tied step.
   3. What it takes for that step to bind the pull. `page_ticks_hide_order_if_and_only_if_pair_tick_local`: both ticks have to act on that table page by page, and then
      the demand is ensemble additivity again. `no_pull_ticks_as_one_number_on_every_page`: a tick that is one number can't do that.
+  4. An action for each event, counted once. `jointAction_equal_own_add_own_minus_action_behind_both`: what two readings share is the action of the events behind both. In one
+     small log, with sizes, signs and places chosen by hand, that is exactly one tied step (`jointAction_of_smallLog_equal_oneTiedStep`), and binding the pull asks the same as
+     before. `tie_of_shared_turn`: a turn that only the pair gets ties its arrows; the turn is given, and no event stands in the theorem.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_34__OneTiedStep
 import CausalComposition.Topics.Lean_3_3_3_4_13__OneRecord
@@ -285,9 +288,10 @@ def smallAction (x y : Read → Int) : SmallLog → Int
   | .earlier => -1
   | .later => 1
 
-/-- **A shared event's action, counted once, is a tied step.** Plain words: two clocks, each with events of its own, take part in two events together. Those two have
+/-- **In one small log, shared events' action, counted once, is a tied step.** Plain words: two clocks, each with events of its own, take part in two events together. Those two have
 one step of action, with opposite signs. Add up the action behind a reading here and a reading there, each event once. Every entry is a part for each clock, but for
-one, which is a step more. No step was put into the table: it comes from counting a shared event once. Formally: `jointAction` on `smallLog` is `oneTiedStep` at
+one, which is a step more. The sizes, the signs and the readings that the two lie behind (`smallAction`, `pastHere`, `pastThere`) are chosen by hand; given them, the step
+comes from counting a shared event once, and it has the opposite sign to the action behind both. Formally: `jointAction` on `smallLog` is `oneTiedStep` at
 (near₀, before), for any own readings x and y. -/
 theorem jointAction_of_smallLog_equal_oneTiedStep (x y : Read → Int) {near₀ : Read} (near far : Read) :
     jointAction smallLog (smallAction x y) (pastHere near₀) pastThere near far = oneTiedStep intSteps x y near₀ .before near far := by
@@ -316,10 +320,10 @@ theorem page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local {P
     exact h
   · exact (tick_hides_order_if_and_only_if_pull_has_no_signal zero).2 quiet _
 
-/-- **A shared event's action ties arrows.** Plain words: two paths each may or may not go through the event. Each has arrows of its own, and the event turns the pair's
-arrow by w, once, and only where both went through it. Then the pair is tied, unless w is no turn at all. Shape: one corner of the square is turned and the other
+/-- **A turn that only the pair gets ties its arrows.** Plain words: two paths each may or may not go through an event. Each has arrows of its own, and the pair's arrow is
+turned by a given w, once, and only where both went through it. Then the pair is tied, unless w is no turn at all. Shape: one corner of the square is turned and the other
 three aren't. Formally: the tie of p, q ↦ f(p)·g(q)·(w if p and q, else 1) is f(no)·f(yes)·g(no)·g(yes)·(w − 1). -/
-theorem tie_of_shared_action {K : Type} [Lean.Grind.CommRing K] (f g : Bool → K) (w : K) :
+theorem tie_of_shared_turn {K : Type} [Lean.Grind.CommRing K] (f g : Bool → K) (w : K) :
     OneTickForTwo.tie (fun p q => f p * g q * if p && q then w else 1) = f false * f true * (g false * g true) * (w - 1) := by
   simp only [OneTickForTwo.tie, Bool.and_true, Bool.and_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring
 

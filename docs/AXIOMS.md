@@ -735,19 +735,25 @@ what core result 2.11 says and rests on. 2.11's adopted text is in section 2 and
 **Proposed reading, the log is made of events and holds their actions: proposed Dec 27, 2026; under review.** Not an axiom: a reading of the growing log that the pages build on.
 No adopted text changes.
 
-- **Proposed reading (under review)**, in two parts that can be taken one without the other:
-  (1) the log is made of events. An event says what happened; who took part, where and when are properties of it, and of those who took part none comes first.
+- **Proposed reading (under review)**, in three parts, each to be taken or left by itself:
+  (1) the log is made of events. An event says what happened; who took part is a property of it, and of those who took part none comes first.
   One participant's record is a view: the events it took part in, in order.
   (2) it is a log of actions, in the physics sense. Each event has an action, and the action behind a reading is the total over the events behind it, each counted once.
+  (3) where and when are properties of an event too. Nothing on the page uses this part.
 - *What it replaces:* for most pages nothing. The log of 4.4.38 is made of births with parents, and on 3.3.3.4.13 a birth already names the paths it acts on. Pages
   that start from each clock's own record would start from events that clocks share.
-- *What it would give:* on the quantum side a tie is one event with two parties, and its size goes by the event's action (Lean, `LogOfEvents.tie_of_shared_action`);
-  on the relativity side there is no shared clock and no first party. A shared event's action, counted once, is a step that belongs to both
-  (Lean, `jointAction_of_smallLog_equal_oneTiedStep`).
-  Two clocks read since they last met share a step if they disagreed at a meeting (Lean, `LogOfEvents.clocks_that_disagree_once_share_one_tied_step`).
-- *What it would not give:* 2.11's straight pull. For that both clocks would have to tick on every page of what they share, which on a pull is
-  ensemble additivity again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`). Nor which action an event has when light is sent or two paths meet: that is put in by hand.
-- *What it puts at risk:* axiom 2a starts from points and their neighbours. Reading places as properties of events isn't squared with that yet.
+- *What it would give:* on the quantum side a tie is one event with two parties; on the relativity side there is no shared clock and no first party. With (2), what
+  two readings share is the action of the events behind both.
+- *Proved in Lean, whatever becomes of the proposal* (`LogOfEvents`): counted once, the action behind two readings is each one's own, less the action behind both
+  (`jointAction_equal_own_add_own_minus_action_behind_both`). In one small log, where two shared events of actions −1 and +1 and the readings they lie behind are
+  put in by hand, that is exactly one tied step, of opposite sign to the action behind both (`jointAction_of_smallLog_equal_oneTiedStep`). A turn w that only the
+  pair of arrows gets, put in by hand, ties them by w − 1 times the arrows (`tie_of_shared_turn`; no event or action stands in it). Two clocks that meet three
+  times, exactly one step apart at the second meeting and level at the third as at the first, share one tied step when read since they last met
+  (`clocks_that_disagree_once_share_one_tied_step`).
+- *What it would not give:* 2.11's straight pull. A log of events hides the order for bent pulls too. For a straight one both clocks would have to tick on every page of
+  what they share, which on a pull is ensemble additivity again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`), and which a tick that is
+  one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has, or that the action sets an arrow's turn.
+- *What it puts at risk:* only (3) does: axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md). Its theorems don't rest on the proposal.
 
 ## 2. Core results of the physics
