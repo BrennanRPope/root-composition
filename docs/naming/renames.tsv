@@ -455,6 +455,7 @@ math	ChebyshevCircle.eq_zero_of_mul_eq_zero_of_apart	Moves.Limits.ComplexFromCon
 math	ChebyshevCircle.mem_of_prodL_sub_eq_zero	Moves.Limits.ComplexFromConstructiveReals.mem_of_prodL_sub_eq_zero	Dec 27, 2026	which factor is 0
 math	ChebyshevCircle.mk_scale	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk_scale	Dec 27, 2026	a stretched bracket as a number
 math	Moves.Limits.GammaTForm.mul_ofRat_equal_scale	Moves.Limits.Bracket.mul_ofRat_eq_scale	Dec 27, 2026	multiplying by a fraction is stretching
+math	ChebyshevCircle.three_div_eq_three_mul_one_div	OrderedFieldFacts.div_eq_mul_one_div	Dec 27, 2026	dividing is multiplying by the reciprocal; it was stated for 3 only
 mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
 mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
 mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
