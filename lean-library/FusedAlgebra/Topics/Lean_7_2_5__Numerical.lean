@@ -237,7 +237,7 @@ theorem mpow_nonneg {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n 
 theorem theta_bound {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ (ds : List Moves.Fraction), (∀ d ∈ ds, -u ≤ d ∧ d ≤ u) →
     -(mpow u ds.length) ≤ foldCirc ds ∧ foldCirc ds ≤ mpow u ds.length := by
   intro ds h
-  have c := ComplexAnalysis.within.fold (fun d => d) (fun _ => u) ds h
+  have c := Moves.yield_aggregate_relation_by_stepwise_relation ComplexAnalysis.within (fun d => d) (fun _ => u) ds h
   rw [List.map_id', List.map_const', aggregate_replicate_eq_wpow, wpow_one, aggregate_one_eq_foldCirc] at c; exact c
 
 -- `pow_nonneg_rat`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
