@@ -1,4 +1,4 @@
-"""3.3.3.4.27 figures. hl1: a step that reads one hand keeps one length, a step that adds two hands doesn't. hl2: a strand's tick keeps the total of the squares while each cell's share comes and goes. hl3: on a dial only whole slopes close up."""
+"""3.3.3.4.27 figures. hl1: a step that reads one hand keeps one length, a step that adds two hands doesn't. hl2: a path's tick keeps the total of the squares while each cell's share comes and goes. hl3: on a dial only whole slopes close up."""
 import json, os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from fractions import Fraction

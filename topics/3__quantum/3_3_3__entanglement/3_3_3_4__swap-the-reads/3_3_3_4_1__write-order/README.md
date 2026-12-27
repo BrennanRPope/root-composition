@@ -12,7 +12,7 @@ miss were written down and committed before anything was run.
 
 **Dec 25, 2026. The order needs no new structure, only a rule that picks one. A log with a beginning already holds candidates; the simplest is how much has happened behind each event.** Every observer counts the same number, it never contradicts "happened before",
 and, if the reading below holds, the answers never show it. **Three things keep it from being the last word.** Other clocks made from the same log (the longest chain is one, and any blend of the two is another) order a few far-apart pairs the other way, and no
-answer can ever say which is right. The starts have to be spread evenly and stay unread. And "happened before" is taken here from the light cones of the events; the pair's own strand isn't counted in it, so the log has two kinds of link.
+answer can ever say which is right. The starts have to be spread evenly and stay unread. And "happened before" is taken here from the light cones of the events; the pair's own strand, the link between its two ends, isn't counted in it, so the log has two kinds of link.
 
 Checked: 11 checks ([`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), a few seconds; the pair's answers in exact fractions). Lean, with no real numbers and no choice:
 [`Lean_3_3_3_4_1__WriteOrder.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_1__WriteOrder.lean).
@@ -32,7 +32,7 @@ log already writes in some order, and this says only that nobody can read it off
 
 **2. It decides nearly every pair.** *Pass:* among far-apart pairs in a history of N events, the share with equal counts shrinks as N grows. *Expected:* about like 1/N. *Miss:* a share that settles.
 
-**3. It favours nobody.** *Pass:* on the golden history of [4.4.33](../../../../4__gravity/4_4__time-study/4_4_33__strands-and-frames/README.md) the golden boost about the beginning leaves every count exactly as it was, and events
+**3. It favours nobody.** *Pass:* on the golden history of [4.4.33](../../../../4__gravity/4_4__time-study/4_4_33__paths-and-frames/README.md) the golden boost about the beginning leaves every count exactly as it was, and events
 of equal count lie at equal age, within 2% once the count passes 1000. *Miss:* counts that lean toward one observer.
 
 **4. It is the only natural one.** *Expected miss:* the longest chain of events back to the beginning is another clock made of nothing but the log. Where space is lumpy the two should order some far-apart pairs in opposite ways.
@@ -51,7 +51,7 @@ with room to spare. Two events with equal counts are therefore always far apart 
 from the order alone can split two mirror-image events; the split has to come from what is written. The count is also final when an event is written: whatever comes later and isn't behind it leaves it alone (`past_count_is_final`), so the rule can run as the log grows.
 
 **3. It names nobody: a pass, on the golden history.** The golden boost leaves every count exactly as it was (O3a), and equal counts lie at equal age, within 0.08% once the count passes 1000 (O3b). So this is where the quantum side meets
-the gravity side. [4.4.33](../../../../4__gravity/4_4__time-study/4_4_33__strands-and-frames/README.md) found that a log with a beginning gives each place a rest frame of its own and none shared by all. One write order for the whole log looked
+the gravity side. [4.4.33](../../../../4__gravity/4_4__time-study/4_4_33__paths-and-frames/README.md) found that a log with a beginning gives each place a rest frame of its own and none shared by all. One write order for the whole log looked
 like a shared frame coming back. What is shared is an *age*. On the golden history the curves of equal age (left panel) run, at each place, along that place's own "now"; in lumpy space equal count and equal age part (step 4). *What this doesn't say:* at each place the
 curve does pick out one "now", and the writer uses it. The history supplies it, not the rule, as the oldest light supplies a rest frame at each place in our sky. And if a log begins from a whole first row, equal counts are flat rows, one frame shared by all.
 
@@ -104,7 +104,7 @@ This is the one-pair check of 3.3.3.4; the clock plays no part in it.
 ## Assumptions
 
 - One direction of space for the histories. The Lean statements hold for any "happened before" that is transitive and never loops, in any number of directions.
-- "Happened before" is the light cones of the events, not only the strands of 4.4.33 and 4.4.34. Along 4.4.33's strands alone the counts would be quite different, since those never leave their wedge.
+- "Happened before" is the light cones of the events, not only the paths through time of 4.4.33 and 4.4.34. Along 4.4.33's paths alone the counts would be quite different, since those never leave their wedge.
 - The writer may use a far entry already written. It reaches it along the pair's own tie, as on 3.3.3.4. This page doesn't derive that link.
 - Each reading has a hidden number of its own, spread evenly. Checked by script only: O2 to O6. O5a covers three states and six choices of settings.
 - The clock comparison (O4) uses one shape of clump.

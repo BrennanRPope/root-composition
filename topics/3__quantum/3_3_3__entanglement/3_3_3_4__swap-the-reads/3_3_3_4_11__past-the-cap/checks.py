@@ -34,7 +34,7 @@ check("P5 a far question that changes which kind of arrow arrives scores 4; one 
 flat = True
 for a, b, c, d in product(range(-4, 5), repeat=4):
     A, B = [[a, b], [b, -a]], [[c, d], [d, -c]]; M = [[x + y for x, y in zip(p, q)] for p, q in zip(times(A, B), times(B, A))]; flat &= M[0][1] == M[1][0] == 0 and M[0][0] == M[1][1]
-check("P6 for balanced mirrors on two-valued strands the near table can't follow the far question at all: there the cap is quantum theory's alone", flat, "6561 pairs of mirrors")
+check("P6 for balanced mirrors on two-valued paths the near table can't follow the far question at all: there the cap is quantum theory's alone", flat, "6561 pairs of mirrors")
 print(f"\n{n_pass}/{total} pass")
 json.dump({"cases": n, "past": past, "dots": [[round(x, 4), round(y, 4), z] for x, y, z in dots]}, open(os.path.join(at, "results.json"), "w"))
 raise SystemExit(n_pass != total)

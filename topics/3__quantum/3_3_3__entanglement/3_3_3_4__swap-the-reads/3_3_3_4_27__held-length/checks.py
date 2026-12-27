@@ -56,7 +56,7 @@ for n in (1, 2, 3, 6):
         if len({sum(v * v for v in pulled(s, n, p)) for p in pages}) == 1: any_held.append((n, s))
 check("W4 no straight pull holds a clock's hand", not any_held, f"{len(strengths)} strengths, with one, two, three and six neighbours: the length changes every time, with strength nought as well")
 
-# W5: a strand's tick on a ring of eight, every cell's arrow of length five at first
+# W5: a path's tick on a ring of eight, every cell's arrow of length five at first
 k, m, N = 1, 1, 8
 
 

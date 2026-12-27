@@ -83,13 +83,13 @@ one, two = [(0, 0), (180, 90)], [(0, 90), (180, 0)]
 same = all(near(sum(arrow(p[i]) for p in one), sum(arrow(p[i]) for p in two)) for i in (0, 1))
 check("W8 the average doesn't say what comes next", same and near(coast(one), 1) and near(coast(two), -1), "two crowds with one average before and one average now: a tick later, with no pull at all, their averages point opposite ways")
 
-# W9: a strand makes the same mix and keeps what the crowd loses
+# W9: a path makes the same mix and keeps what the crowd loses
 ok = True
 for _ in range(300):
     k, m = map(int, rng.integers(1, 6, 2)); a = [int(x) for x in rng.integers(-9, 10, 8)]; q = k * k + m * m
     along = [k * k * a[j] + m * m * a[(j + 1) % 8] for j in range(8)]; across = [k * m * (a[j] - a[j - 1]) for j in range(8)]
     ok &= all(q * (k * k * a[j] ** 2 + m * m * a[(j + 1) % 8] ** 2) - along[j] ** 2 == across[(j + 1) % 8] ** 2 for j in range(8)) and sum(x * x for x in along + across) == q * q * sum(x * x for x in a)
-check("W9 a strand keeps what the crowd loses", ok, "300 rings of eight: a strand's tick mixes a cell with the next in shares k*k and m*m, and the square that mix loses stands in the across part, to the last whole number")
+check("W9 a path keeps what the crowd loses", ok, "300 rings of eight: a path's tick mixes a cell with the next in shares k*k and m*m, and the square that mix loses stands in the across part, to the last whole number")
 
 # W10: gentler pulls over more ticks. A quarter of the share and twice the ticks turn the clock net's hands about as far
 def turned(z): return np.degrees(np.angle(z * arrow(start).conj()))

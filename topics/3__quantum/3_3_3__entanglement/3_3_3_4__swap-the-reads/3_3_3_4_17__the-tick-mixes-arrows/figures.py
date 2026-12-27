@@ -22,7 +22,7 @@ for i, (c, w) in enumerate(((BLUE, "here"), (ORANGE, "there"))):
 arrow(a, (.35, y[0]), (1.25, y[0] + .32), GREY, 2); arrow(a, (2.65, y[1]), (1.75, y[1] - .32), GREY, 2); a.text(1.5, 2.95, "each is pulled\ntoward the other", ha="center", color=GREY)
 a.set_xlim(-1.3, 4.3); a.set_ylim(-.5, 3.8); a.axis("off")
 # the hands
-a = fig.add_subplot(g[0, 5:]); a.set_title("Read as two hands: a strand that stood here, one tick later (strength 1/5)", loc="left", fontsize=13)
+a = fig.add_subplot(g[0, 5:]); a.set_title("Read as two hands: a thing that stood here, one tick later (strength 1/5)", loc="left", fontsize=13)
 def hand(cx, v, c, name, below):
     a.add_patch(Circle((cx, 0), 1, fc="#f6f6f6", ec=SOFT, lw=1.5)); a.plot([cx - 1, cx + 1], [0, 0], color=SOFT, lw=1); a.plot([cx, cx], [-1, 1], color=SOFT, lw=1)
     if v != (0, 0): arrow(a, (cx, 0), (cx + v[0], v[1]), c, 4)
@@ -41,6 +41,6 @@ for T in range(16):
 a.bar(range(16), hs, .72, color=BLUE, edgecolor="white", linewidth=1.5); a.bar(range(16), [1 - h for h in hs], .72, bottom=hs, color=ORANGE, edgecolor="white", linewidth=1.5)
 a.set_title("Tick after tick, unread: the odds swing between the two cells instead of settling at half and half", loc="left", fontsize=13)
 a.text(0, .5, "here", color="white", ha="center", va="center"); a.text(3, .5, "there", color="white", ha="center", va="center")
-a.set_xlabel("ticks since the strand stood here", color=GREY); a.set_ylabel("odds of finding it", color=GREY); a.set_xticks(range(16)); a.set_yticks([0, .5, 1]); a.set_xlim(-.6, 15.6); a.set_ylim(0, 1)
+a.set_xlabel("ticks since it stood here", color=GREY); a.set_ylabel("odds of finding it", color=GREY); a.set_xticks(range(16)); a.set_yticks([0, .5, 1]); a.set_xlim(-.6, 15.6); a.set_ylim(0, 1)
 for s in ("top", "right"): a.spines[s].set_visible(False)
 save_small(fig, os.path.join(here, "figures/tm1_two_hands.png"), dpi=115, bbox_inches="tight")

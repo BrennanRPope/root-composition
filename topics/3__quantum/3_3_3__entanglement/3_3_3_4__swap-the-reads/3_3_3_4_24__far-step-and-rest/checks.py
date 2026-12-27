@@ -32,14 +32,14 @@ check("W3 three pages", three == LINES, f"weights 1, 1 and -1, total 1: {len(thr
 one, flip = left((1,)), left((-1,))
 check("W4 one page is not enough", len(one) == len(RULES) and flip - LINES, f"with one far page of weight 1 every rule trades places; with weight -1, {len(flip)} do and {len(flip - LINES)} of them are bent; so two weights have to count")
 
-# The far strand takes the mirror inside its cell: page 0 becomes c*u + s*v, page 1 becomes s*u - c*v. Counting by primes.
+# The far path takes the mirror inside its cell: page 0 becomes c*u + s*v, page 1 becomes s*u - c*v. Counting by primes.
 bad = []
 for p in (3, 5, 7):
     rules = list(itertools.product(range(p), repeat=p)) if p < 7 else [tuple((q + n * x) % p for x in range(p)) for q in range(p) for n in range(p)]
     for c, s in itertools.product(range(1, p), repeat=2):
         hides = [f for f in rules if all(f[(c * u + s * v) % p] == (c * f[u] + s * f[v]) % p and f[(s * u - c * v) % p] == (s * f[u] - c * f[v]) % p for u in range(p) for v in range(p))]
         bad += [(p, c, s, f) for f in hides if f[0] or any(f[x] != x * f[1] % p for x in range(p))]
-check("W5 a far mirror", not bad, "a far strand that keeps some and passes some on leaves shares and no rest, for every strength counting by 3 and 5 (all rules) and by 7 (straight lines)")
+check("W5 a far mirror", not bad, "a far path that keeps some and passes some on leaves shares and no rest, for every strength counting by 3 and 5 (all rules) and by 7 (straight lines)")
 
 # The clock, whole numbers: rest plus shares hides; the same clock with a bent pull shows.
 def clock(pull): return lambda b, x, l, r: 2 * x - b + pull(l - x, r - x)

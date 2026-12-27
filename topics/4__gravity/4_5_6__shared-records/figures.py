@@ -88,6 +88,6 @@ a.plot([-18, 0, 18], [0, 18, 0], color=BLUE, lw=2); a.plot([-18 / r5, 0, 18 / r5
 phi = (1 + r5) / 2; k = np.arange(-120, 121); p, q = np.meshgrid(k, k); u, v = (p + q * phi) / phi, (p + q * (1 - phi)) * phi
 t, xx = (u + v) / 2, (v - u) / 2; m = (t > 0) & (t < 18.6) & (abs(xx) < 20); a.plot(xx[m], t[m], "o", ms=4, color="#b5b5b5")
 a.text(13.3, 9, bbox=dict(fc="white", ec="none", pad=1.5), s="light's reach:\nwhat counting sees", fontsize=10); a.text(0, 19.1, "one place", fontsize=10.5, ha="center")
-a.text(0, 2, "strands' reach:\n45% of light", ha="center", fontsize=10, bbox=dict(fc="white", ec="none", pad=1.5))
-a.set_xlim(-20.5, 24); a.set_ylim(-.5, 20.5); a.axis("off"); a.set_title("On the fair grid, strands can't keep up with light", fontsize=12)
+a.text(0, 2, "paths' reach:\n45% of light", ha="center", fontsize=10, bbox=dict(fc="white", ec="none", pad=1.5))
+a.set_xlim(-20.5, 24); a.set_ylim(-.5, 20.5); a.axis("off"); a.set_title("On the fair grid, paths can't keep up with light", fontsize=12)
 out(fig, "sh4_fair_grid.png")

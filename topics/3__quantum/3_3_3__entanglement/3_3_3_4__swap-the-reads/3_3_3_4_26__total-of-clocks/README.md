@@ -2,7 +2,7 @@
 
 # The total of the clocks: what a pull never touches
 
-**What this is.** Clocks that pull on each other the way core result 2.11 says ([AXIOMS](../../../../../docs/AXIOMS.md)) never move their own total. This page proves that for any number of clocks and any links, says what does move it, and shows that a crowd of strands adds up to a clock of its own. It then asks whether a clock of the world could be such a total. That last part is a question and not a result. Parent: [3.3.3.4](../README.md).
+**What this is.** Clocks that pull on each other the way core result 2.11 says ([AXIOMS](../../../../../docs/AXIOMS.md)) never move their own total. This page proves that for any number of clocks and any links, says what does move it, and shows that a crowd of paths adds up to a clock of its own. It then asks whether a clock of the world could be such a total. That last part is a question and not a result. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 ![Three coloured clocks weave round a straight black line, their total shared out equally. Below, one clock has a rest, and the black line bends away from its old course](figures/tc1_three_clocks_and_their_total.png)
 
@@ -25,27 +25,27 @@ One argument each, with no counting of cases. *Why the last one holds:* weigh ev
 
 **The rest is worth a look.** It is the one thing that can move the total. On [4.4.36](../../../../4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md), if the size of a place ticks by this rule, content has one slot to enter by: the rest. So content would move what the clocks share, which none of them can move by pulling.
 
-## 2. A crowd of strands is a clock
+## 2. A crowd of paths is a clock
 
-Now give every strand a clock in every cell. Cells pull on each other. Strands may pull on each other too, in each cell as they like.
+Now give every path a clock in every cell. Cells pull on each other. Paths may pull on each other too, in each cell as they like.
 
-**Add the strands up, cell by cell. The totals tick by the cells' pull, and nothing the strands do to each other shows** (`total_of_strands_ticks_as_one_clock`). It takes two things: the strands' pulls on each other are alike at both ends, and the cells pull every strand alike. The second can't be spared. Totals are a clock of their own exactly when every strand is pulled alike (`total_is_a_clock_if_and_only_if_strands_pulled_alike`).
+**Add the paths up, cell by cell. The totals tick by the cells' pull, and nothing the paths do to each other shows** (`total_of_time_paths_ticks_as_one_clock`). It takes two things: the paths' pulls on each other are alike at both ends, and the cells pull every path alike. The second can't be spared. Totals are a clock of their own exactly when every path is pulled alike (`total_is_a_clock_if_and_only_if_time_paths_pulled_alike`).
 
-*In words:* what a crowd does inside itself is hidden from the clock it adds up to. That the strands have to be pulled alike is a little like everything falling alike. That is a likeness, and not a result about gravity.
+*In words:* what a crowd does inside itself is hidden from the clock it adds up to. That the paths have to be pulled alike is a little like everything falling alike. That is a likeness, and not a result about gravity.
 
 ## 3. An open reading: is a world clock such a total?
 
-[3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that the link from clock readings to a strand's arrow holds on a line only if the strand's clocks are its own, and not the world's. That is a reading put in there, and not adopted. The two kinds of clock would be joined if this held:
+[3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that the link from clock readings to a path's arrow holds on a line only if the path's clocks are its own, and not the world's. That is a reading put in there, and not adopted. The two kinds of clock would be joined if this held:
 
-> *What a world clock shows is the total of the strands' clocks in its cell.*
+> *What a world clock shows is the total of the paths' clocks in its cell.*
 
 **This is a possible reading. It isn't adopted, and nothing here rests on it.** The theorems say that such a total behaves as a world clock does. They don't say that it is one. No number that could be measured hangs on it yet.
 
-**Why it can't just be read off a strand:**
-- *A strand alone doesn't show its clock.* Turn its arrow right over and the clock reads the opposite, while every square stays the same, and the squares are the odds. (By hand.)
+**Why it can't just be read off a path:**
+- *A path alone doesn't show its clock.* Turn its arrow right over and the clock reads the opposite, while every square stays the same, and the squares are the odds. (By hand.)
 - *How often it is found isn't a clock.* On a ring of three clocks at strength one half, the pull would ask for odds of minus one quarter (check W5).
 
-**One guess didn't fit:** that the gaps *between strands* are the arrows. Those gaps are just what the total never feels, so such arrows could never reach a world clock. The arrows of 3.3.3.4.17 are made from gaps between *cells*, and those survive the adding up.
+**One guess didn't fit:** that the gaps *between paths* are the arrows. Those gaps are just what the total never feels, so such arrows could never reach a world clock. The arrows of 3.3.3.4.17 are made from gaps between *cells*, and those survive the adding up.
 
 ## 4. Does it serve both sides?
 
@@ -58,11 +58,11 @@ So this isn't offered as a [shared piece](../../../../../docs/BOTH-SIDES.md). *W
 
 ## How it was found
 
-**It began as a different claim:** that a world clock shows the *average* of the strands' own clocks. Odds were expected to spoil it, since odds go by squares and squares don't tick by adding. They do spoil it, from three clocks up; on a ring of two it fits by luck (W5). Looking for what the average has that a single clock doesn't led to the total, and to the plain fact that a pull never touches it. That needs no odds and no strands, so it comes first here.
+**It began as a different claim:** that a world clock shows the *average* of the paths' own clocks. Odds were expected to spoil it, since odds go by squares and squares don't tick by adding. They do spoil it, from three clocks up; on a ring of two it fits by luck (W5). Looking for what the average has that a single clock doesn't led to the total, and to the plain fact that a pull never touches it. That needs no odds and no paths, so it comes first here.
 
 ## Future work
 
-- *How such a total could be read.* Compare a strand with a part of itself that stays still. Asked whether the two go together or against each other, the difference of the counts would go by the arrow and not by its square. To prove: that such averages tick by the pull, and that a far look nobody tells of never shows in them.
+- *How such a total could be read.* Compare a path with a part of itself that stays still. Asked whether the two go together or against each other, the difference of the counts would go by the arrow and not by its square. To prove: that such averages tick by the pull, and that a far look nobody tells of never shows in them.
 - *Content as a rest on the total,* joined to 4.4.36.
 - *The quiet pull* over any ordered numbers, not only whole ones. It would then take in the four-clock proof of 0.4.4.5.1, and one proof could go. That proof is in the mathematics package, and mathematics can't cite physics, so the quiet pull has to move there first. Sections 1 to 3 of the Lean file use no physics axiom and no reading, and belong there.
 
@@ -75,7 +75,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_26__TotalOfClocks.lean`
 - Finitely many clocks, whole numbers. A tick is 2.11's: go on as before, add a rest and the pull.
 - A link pulls both its ends alike. On a grid with one strength for each direction this holds; on other nets it is put in.
 - For the quiet pull: strengths aren't below nought, which axiom 3c's floor gives.
-- Section 2: the cells pull every strand alike.
+- Section 2: the cells pull every path alike.
 
 ## Known vs new
 
@@ -83,7 +83,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_26__TotalOfClocks.lean`
 |---|---|
 | Equal and opposite pulls leave the total motion alone | known since Newton |
 | Quiet only where linked clocks agree | known: the kernel of a net's Laplacian, one dimension for each cluster (Chung 1997, chapter 1) |
-| A total of strands is a clock exactly when all are pulled alike, and hides what they do to each other | ours as a statement; a short step from the first row, and not expected to be new |
+| A total of paths is a clock exactly when all are pulled alike, and hides what they do to each other | ours as a statement; a short step from the first row, and not expected to be new |
 | All of it in Lean, for any finite net, in whole numbers and without choice | ours |
 
 ## Sources

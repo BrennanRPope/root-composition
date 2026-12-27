@@ -2,7 +2,7 @@
 
 # A coin nobody holds
 
-**What this is.** The last of three inputs that the growing log of [3.3.3.4.12](../3_3_3_4_12__a-tie-in-a-growing-log/README.md) took by hand: a fair coin that nothing else reads. This page draws it from the record, and joins it with the tie ([3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md)) and the odds ([3.3.3.4.14](../3_3_3_4_14__only-the-record-counts/README.md)) in one growing log.
+**What this is.** The last of three inputs that the growing log of [3.3.3.4.12](../3_3_3_4_12__a-tie-in-a-growing-log/README.md) took by hand: a fair coin that nothing else reads. This page draws it from the record, and joins it with the tie ([3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md)) and the odds ([3.3.3.4.14](../3_3_3_4_14__only-the-record-counts/README.md)) in one growing log. (A *path* is a path through time: one thing followed from event to event, with a value on it.)
 
 **Dec 25, 2026. Proved, in Lean, for any growing log.** There is no tie, no odds and no coin among the givens. Every finished log comes equally often in every order it can grow in. And where two answers have equal arrows, they come equally often, and nothing written before can foretell which.
 
@@ -15,7 +15,7 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 ## The statement in full
 
 **Given**
-- the growing log of 3.3.3.4.13: a birth waits for its parents, reads what they wrote and nothing else, and acts on its own strands of the one record. It may turn them, read one of them, or both. Each strand is a line of births;
+- the growing log of 3.3.3.4.13: a birth waits for its parents, reads what they wrote and nothing else, and acts on its own paths of the one record. It may turn them, read one of them, or both. Each path is a line of births;
 - the shares of 3.3.3.4.14: each run writes one answer at each reading, and only the record counts.
 
 **Then**
@@ -27,7 +27,7 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 
 ## How it was done
 
-**1. A birth is a step.** Its turn and its reading make one act on its own strands (`Doing.whole`), so 3.3.3.4.13 applies: every order leaves one record. The scales multiply to the same number in every order. Only the record counts, so the share is the same (`same_share_in_every_order`).
+**1. A birth is a step.** Its turn and its reading make one act on its own paths (`Doing.whole`), so 3.3.3.4.13 applies: every order leaves one record. The scales multiply to the same number in every order. Only the record counts, so the share is the same (`same_share_in_every_order`).
 
 **2. Equal squares, equal shares.** In 3.3.3.4.14 the price of a unit arrow is one number for the whole log. Two answers with equal squares behind them hold equally many unit arrows (`a_fair_coin`). *Shape:* two piles with the same number of coins.
 
@@ -45,9 +45,9 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 | | |
 |---|---|
 | **No longer put in** | the tie, its odds, the coin, and the rule that only the ends may read it |
-| **Used, and already in the theory** | one record for all strands (core result 2.10); parents and own strands only (axiom 3a); counting the runs (axiom 1a). See [AXIOMS](../../../../../docs/AXIOMS.md) |
+| **Used, and already in the theory** | one record for all paths (core result 2.10); parents and own paths only (axiom 3a); counting the runs (axiom 1a). See [AXIOMS](../../../../../docs/AXIOMS.md) |
 | **The one input: only the record counts** | logs that leave the same record come equally often. The tie's odds and the coin both rest on it. It is drawn from smaller parts on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md) |
-| **Arrows that can cancel** | earned but for one reading. A cell's values are numbers with turns by core result 2.9; That a birth may mix the arrows of different answers, by a turn that keeps squares, comes from the clock's own tick between two neighbouring cells, on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md); it reads a strand's answers as places |
+| **Arrows that can cancel** | earned but for one reading. A cell's values are numbers with turns by core result 2.9; That a birth may mix the arrows of different answers, by a turn that keeps squares, comes from the clock's own tick between two neighbouring cells, on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md); it reads a path's answers as places |
 
 **What this does not say.** It doesn't say what picks the answer in a single run. It says that the record doesn't, and that nothing written before knows. In a log where the past settles everything, the pick would have to hang on something that isn't on the record.
 
@@ -60,14 +60,14 @@ Lean, 184 lines, with no real numbers and no choice: [`Lean_3_3_3_4_15__CoinNobo
 **What it could become**
 - *Only the record counts, derived.* Done on [3.3.3.4.16](../3_3_3_4_16__why-only-the-record-counts/README.md), from locality read on records, grouping and counting.
 - *Why arrows mix.* Found for two neighbouring cells on [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md): the clock's own tick is such a turn.
-- *A tie inside gravity's own accounts* (4.4.38, part B). What it would take: an account that also carries strands of this record.
+- *A tie inside gravity's own accounts* (4.4.38, part B). What it would take: an account that also carries paths of this record.
 
 ## Set down before the proof
 
 The growing log of [3.3.3.4.12](../3_3_3_4_12__a-tie-in-a-growing-log/README.md) had a fair coin put in at the start, with a rule that only the two tied ends may read it. [3.3.3.4.13](../3_3_3_4_13__one-record-nothing-reaches/README.md) earned the tie from one shared record, and [3.3.3.4.14](../3_3_3_4_14__only-the-record-counts/README.md) the odds from "only the record counts". This page goes for the coin, and joins all three in one growing log.
 
 **Given**
-- the growing log of 3.3.3.4.13: a birth waits for its parents and acts on its own strands of the one record, by a turn, a reading, or both;
+- the growing log of 3.3.3.4.13: a birth waits for its parents and acts on its own paths of the one record, by a turn, a reading, or both;
 - the shares of 3.3.3.4.14: each run writes one answer at each reading, and only the record counts. No coin, and no rule about who may read what.
 
 **Then**
@@ -87,7 +87,7 @@ A pass on all three.
 
 ## Assumptions
 
-- The givens above. Finitely many strands, with finitely many ways to stand; the odds use room for fresh strands, as on 3.3.3.4.14.
+- The givens above. Finitely many paths, each with finitely many values; the odds use room for fresh paths, as on 3.3.3.4.14.
 - Two finished logs are compared. That a rule finishes isn't proved here.
 
 ## Known vs new

@@ -3,7 +3,7 @@
  "checks": {
   "X1 the total is held and no clock's length is": true,
   "X2 the sine is felt at every tick": true,
-  "X3 with no gap a strand's hand stands still": true,
+  "X3 with no gap a path's hand stands still": true,
   "X4 going on straight isn't turning": true,
   "X5 a mass gives one rate, the same for all": true,
   "X6 all rates at once make a pulse": true,

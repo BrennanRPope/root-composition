@@ -2,7 +2,7 @@
 
 # Meetings that tie only in part: does a clump of energy show up in the ties?
 
-> **Names:** "tie", "strand" and "shared past" are as on [4.5.6](../README.md). A "stretch" is a run of L neighbouring cells;
+> **Names:** "tie", "path" and "shared past" are as on [4.5.6](../README.md). A "stretch" is a run of L neighbouring cells;
 > its tie is its entropy, in units where one fully tied two-valued cell counts ln 2. "Share" is how much of a
 > clump is present: 0 is empty, 1 is there for sure.
 
