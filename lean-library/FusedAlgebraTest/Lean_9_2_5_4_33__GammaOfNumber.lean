@@ -77,8 +77,7 @@ private def gammaOfTwo : Bracket Fraction := gammaOfNumber (ofRat 2) (σ := 1) (
 #guard gammaOfTwo.lo 1 = -112
 
 /-- Γ(2) again, from the bracket for 2 that starts from 1 to 4. -/
-private def gammaOfBracket : Bracket Fraction := gammaOfNumber two (σ := 1) (by decide)
-  (fun | 0 => (by decide : (1 : Fraction) ≤ 4) | 1 => (by decide : (1 : Fraction) ≤ 3) | _ + 2 => (by decide : (1 : Fraction) ≤ 2))
+private def gammaOfBracket : Bracket Fraction := gammaOfNumber two (σ := 1) (by decide) ofRat_one_le_two
 
 -- The whole number above it is 4 now, so 32 and 32·6! are missing.
 #guard (gammaOfBracket.lo 0, gammaOfBracket.hi 0) = (0 - 23072, (exp (-1 / 2)).hi 0 + 23072)
