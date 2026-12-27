@@ -33,6 +33,10 @@ cos((2j + 1)π/(2n)) for every j.
 - **There are no others:** dividing out the n zeros leaves T_n(x) = 2ⁿ⁻¹·∏(x − zⱼ), and a number x with T_n(x) = 0 is one of the zⱼ. The
   proof finds which one (`every_zero_is_listed_on_circle`).
 
+Two general steps have files of their own: dividing a zero out of any polynomial
+([Lean_9_2_5_1__DividingOutAPoint.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__DividingOutAPoint.lean)) and which factor of a product is 0
+([Lean_9_2_5_4_54__ApartFromZero.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_54__ApartFromZero.lean)).
+
 This is what `roots_count` says in the Mathlib file, for the constructive reals. The
 square root of a complex number and the side view (z + 1/z)/2 of every x are no longer needed for the result.
 
@@ -116,15 +120,18 @@ real line: outside [−1, 1], |Tₙ| > 1).
 
 ## Assumptions
 
-- Lean against Mathlib v4.37.0-rc1 (not core Lean, unlike the main library): Mathlib's Chebyshev `T` and `C`, its real
-  and complex numbers, and its `roots_T_real` for the count. No `sorry`; standard axioms only.
+- **The core files** (`Lean_7_2_12__ZerosOnTheCircle.lean`, `Lean_7_2_12__ZerosCounted.lean`): constructive reals over an ordered
+  field whose whole numbers are unbounded, with a whole number above every element (the fractions, for one), and n ≥ 1 for
+  the count. The count and places of the zeros are proved there in core Lean, with no Mathlib and no choice.
+- **The Mathlib file**, which the rest of this list is about: Lean against Mathlib v4.37.0-rc1 (not core Lean, unlike the main
+  library): Mathlib's Chebyshev `T` and `C`, its real and complex numbers, and its `roots_T_real` for the count. No `sorry`; standard axioms only.
 - The operation is a ∘ₖ b = a + b + k·ab, defined in the file; only `slope_iter` (composing n times is the n-th power
   of the slope) is used from it.
 - Labels: `slope_circ`, `slope_iter` are **derived** (from the operation alone). The bridge, the composition rule
   and the real-zeros proofs are **partly derived**: proved in Lean through the operation's powers, but on Mathlib's
   real and complex numbers, not the fraction core (the composition rule alone is proved on fractions). The count and
-  places of the zeros are **unproven** here in the repo's sense: proved in Mathlib by cosines and a degree count, not
-  through this view.
+  places of the zeros are **unproven** in this file, in the repo's sense: proved in Mathlib by cosines and a degree count,
+  not through this view.
 - "At most two real solutions for |c| > 1" is checked numerically only.
 - No forced fit: nothing was tuned to a target.
 

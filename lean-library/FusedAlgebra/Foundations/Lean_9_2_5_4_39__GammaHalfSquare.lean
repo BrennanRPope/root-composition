@@ -243,8 +243,8 @@ theorem bell_square_near_quarter_pi (j : Nat) :
   · -- π/4 = π/4·(1 − e^(−R²)) + π/4·e^(−R²)
     have sp : scale (1 / 4) (pi (α := α)) ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : α)) (exp (-((1 + (j : α)) * (1 + (j : α)))))) (pi (α := α))))
         (scale (1 / 4) (mul (exp (-((1 + (j : α)) * (1 + (j : α))))) (pi (α := α)))) :=
-      equal_trans (equal_symm (mul_ofRat_equal_scale _ _)) (equal_trans (split_quarter _ _)
-        (add_congr (mul_ofRat_equal_scale _ _) (mul_ofRat_equal_scale _ _)))
+      equal_trans (equal_symm (mul_ofRat_eq_scale _ _)) (equal_trans (split_quarter _ _)
+        (add_congr (mul_ofRat_eq_scale _ _) (mul_ofRat_eq_scale _ _)))
     exact le_trans sp.1 (add_le_add (le_trans st.1 eq.2)
       (le_trans (quarter_exp_pi_le _) (ofRat_le_ofRat small)))
   · exact le_trans eq.1 (le_trans st.2 (le_add_of_zero_le (zero_le_ofRat two0)))
@@ -279,8 +279,8 @@ theorem gamma_half_squared_equal_pi : mul (gammaAtFraction 0 1) (gammaAtFraction
   have e : ∀ X : Bracket α, mul (mul (ofRat (2 : α)) X) (mul (ofRat (2 : α)) X) ≈ mul (ofRat (4 : α)) (mul X X) := fun X => by bracket_ring
   have f : ∀ P : Bracket α, mul (ofRat (4 : α)) (mul (ofRat (1 / 4 : α)) P) ≈ P := fun P => by bracket_ring
   rw [show ((1 : Nat) : α) + 1 = 2 by rw [Semiring.natCast_one]; constructive_ring]
-  refine equal_trans (mul_congr (equal_symm (mul_ofRat_equal_scale _ _)) (equal_symm (mul_ofRat_equal_scale _ _)))
-    (equal_trans (e _) (equal_trans (mul_congr (equal_refl _) (equal_trans q (equal_symm (mul_ofRat_equal_scale _ _))))
+  refine equal_trans (mul_congr (equal_symm (mul_ofRat_eq_scale _ _)) (equal_symm (mul_ofRat_eq_scale _ _)))
+    (equal_trans (e _) (equal_trans (mul_congr (equal_refl _) (equal_trans q (equal_symm (mul_ofRat_eq_scale _ _))))
       (f _)))
 
 end GenericNumber4

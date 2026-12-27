@@ -28,7 +28,7 @@ twice the next term is 1/192. -/
 #guard [trigLo sw quarter 0, trigHi sw quarter 0] = [-7 / 8, 7 / 8]
 #guard [trigLo sw quarter 1, trigHi sw quarter 1] = [95 / 384 - 1 / 192, 95 / 384 + 1 / 192]
 
-#guard firstThree (trigOfNumber cw cw_cases quarter) =
+#guard firstThree (trigOfNumber cw neg_one_le_cw_and_le_one quarter) =
   [(1 / 8, 15 / 8), (185 / 192, 187 / 192), (31 / 32 + 1 / 6144 - 1 / 1920, 31 / 32 + 1 / 6144 + 1 / 1920)]
 #guard (firstThree (cosOfNumber quarter)).take 2 = [(1 / 8, 15 / 8), (185 / 192, 187 / 192)]
 #guard (firstThree (sinOfNumber quarter)).take 2 = [(-7 / 8, 7 / 8), (31 / 128, 97 / 384)]
