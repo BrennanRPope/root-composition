@@ -100,4 +100,4 @@ Nothing here is as promising as the solitons. Each piece matches known math: the
 
 ## Files
 
-The Lean files are in the [lean](lean) folder of this page: MultAddRing, Independence, FusedPeano, Rederive and Check, with a README and a build script.
+The Lean files live in the project folder under math-theory/axioms/lean: MultAddRing, Independence, FusedPeano, Rederive and Check, with a README and a build script.

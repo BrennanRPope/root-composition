@@ -128,12 +128,12 @@ code{overflow-wrap:anywhere;font-size:14px}
 <tr><td>The dial gas</td><td>Exact counts on 4×4 to 6×6 tori: the fugacity needed to add a particle goes flat across the middle densities once the pair weight is large enough, and that threshold climbs with size (3.06, 3.41, 3.69) toward k = 3 + 2√2 ≈ 5.83.</td><td>A true filling plateau in density, past k ≈ 5.83.</td></tr>
 </tbody></table>
 <p style="margin-top:12px">The cup in heat and the linger at the border behave in opposite ways at their edges. The latent heat shrinks to nothing as k falls to 3, faster than any power. The border linger grows without limit as the distance falls to 0. And the edge laws of both partition functions sit at (k, 0), inside the two-walls country for every k &gt; 0: the physical phase changes happen while the operation itself never crosses the border. So the two are the same picture drawn by different mechanisms, not one thing.</p>
-<p class="mute">Scripts: <code>fillspill_rungs.py</code>, <code>fillspill_border.py</code>, <code>fillspill_heat.py</code>, <code>fillspill_figure.py</code>; outputs in <code>fillspill/</code>. Lean: <code>lean/Lean_5_2_3__LeeYangSpill.lean</code>.</p>
+<p class="mute">Scripts: <code>fillspill_rungs.py</code>, <code>fillspill_border.py</code>, <code>fillspill_heat.py</code>, <code>fillspill_figure.py</code>; outputs in <code>fillspill/</code>. Lean: <code>lean/LeeYangSpill.lean</code>.</p>
 </section>
 
 <section class="band">
 <h2>Proofs</h2>
-<p>Files <code>lean/Lean_5_2_3__LeeYang.lean</code> (39 theorems), <code>Lean_5_2_3__LeeYangCluster.lean</code> (10 theorems) and <code>Lean_5_2_3__LeeYangSpill.lean</code> (10 theorems), all in the shared library, core Lean 4.37, no sorry, standard axioms only. The main ones:</p>
+<p>Files <code>math-theory/lee-yang/lean/LeeYang.lean</code> (39 theorems, merged into the shared library) , <code>LeeYangCluster.lean</code> (10 theorems, merged) and <code>LeeYangSpill.lean</code> (10 theorems, sent to the library), core Lean 4.37, no sorry, standard axioms only. The main ones:</p>
 <table class="stack"><thead><tr><th>Theorem</th><th>Says</th></tr></thead><tbody>
 <tr><td><code>edge_gas</code></td><td>one edge of the gas is 1 + (x ∘ₖ y)</td></tr>
 <tr><td><code>ringT_tr</code></td><td>the ring's transfer matrix has trace 1 + k·z</td></tr>
@@ -159,7 +159,7 @@ code{overflow-wrap:anywhere;font-size:14px}
 </section>
 
 <section class="band">
-<p class="mute">Files in this page's folder: <code>dialgas.py</code> (exact counts by transfer matrix), <code>potts_strips.py</code> (colour counts of strips), <code>checks.py</code> and <code>checks_output.txt</code> (190 checks), <code>figures.py</code>, <code>cluster_test.py</code> and <code>cluster/</code> (census and output), <code>cluster_figure.py</code>, the four <code>fillspill_*.py</code> scripts and <code>fillspill/</code>, <code>lean/Lean_5_2_3__LeeYang.lean</code>, <code>lean/Lean_5_2_3__LeeYangCluster.lean</code>, <code>lean/Lean_5_2_3__LeeYangSpill.lean</code>.</p>
+<p class="mute">Files in the project folder under <code>math-theory/lee-yang/</code>: <code>dialgas.py</code> (exact counts by transfer matrix), <code>potts_strips.py</code> (colour counts of strips), <code>checks.py</code> and <code>checks_output.txt</code> (190 checks), <code>figures.py</code>, <code>cluster_test.py</code> and <code>cluster/</code> (census and output), <code>cluster_figure.py</code>, the four <code>fillspill_*.py</code> scripts and <code>fillspill/</code>, <code>lean/LeeYang.lean</code>, <code>lean/LeeYangCluster.lean</code>, <code>lean/LeeYangSpill.lean</code>.</p>
 </section>
 
 <script>
