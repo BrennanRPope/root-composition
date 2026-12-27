@@ -104,9 +104,9 @@ These were checked numerically or with sympy, but never written in Lean.
 
 ## Files
 
-All in the lean-library folder under math-theory:
+All in the `lean-library/` folder:
 
 - **README.md:** status, how to build, the layout, and how to add a new proof.
-- **THEOREMS.md:** every one of the 2,735 theorems with its one-line meaning.
+- **THEOREMS.md:** every theorem with its one-line meaning.
 - **theorems.tsv:** the same list as data.
 - **build.sh:** rebuilds what changed and runs the checks.

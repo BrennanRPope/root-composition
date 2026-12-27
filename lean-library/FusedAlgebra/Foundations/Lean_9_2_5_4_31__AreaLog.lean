@@ -147,7 +147,7 @@ theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 
     (by simp only [atRateSum]; rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith)
     fun k _ => by
       have hp : _ ∧ t ^ (2 * k) ≤ (1 : 𝕜) ^ (2 * k) := pow_within (X := 1) (2 * k) t ht ht1
-      have h0 : 0 ≤ (t * t) ^ k := OrderedFieldFacts.pow_nonneg (Moves.Missing.sq_nonneg t)
+      have h0 : 0 ≤ (t * t) ^ k := OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.mul_self_nonneg t)
       have hp := hp.2
       rw [OrderedFieldFacts.one_pow, ← sq_pow] at hp
       simp only [atRateSum]; rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
@@ -234,7 +234,7 @@ theorem close_zOf {a b : 𝕜} (ha : 0 ≤ a) : CloseAntiderivative zOf zRate a 
     rw [this, hvu]; constructive_ring
   have w1 := mul_unit (yield_weak_bound_from_strict_bound hu0) hu1 (yield_weak_bound_from_strict_bound hv0) hv1
   have w := mul_unit (yield_weak_bound_from_strict_bound hu0) hu1 w1.1 w1.2
-  have hdd := Moves.Missing.sq_nonneg (y - x)
+  have hdd := OrderedFieldFacts.mul_self_nonneg (y - x)
   have m : (x + 1)⁻¹ * ((x + 1)⁻¹ * (y + 1)⁻¹) * ((y - x) * (y - x)) ≤ 1 * ((y - x) * (y - x)) :=
     OrderedFieldFacts.mul_le_mul_of_nonneg_right w.2 hdd
   have m0 := OrderedFieldFacts.mul_nonneg w.1 hdd
@@ -300,7 +300,7 @@ theorem inv_sub_rate_between {a b x : 𝕜} (ha : 0 < a) (hax : a ≤ x) (hxb : 
   rw [e]
   have r1 := rises_zOf (yield_weak_bound_from_strict_bound ha) a x OrderedFieldFacts.le_refl hax hxb
   have r2 := rises_zOf (yield_weak_bound_from_strict_bound ha) x b hax hxb OrderedFieldFacts.le_refl
-  have hp := pow_between (Moves.Missing.sq_nonneg (zOf x)) (sq_le_sqTop r1 r2) K
+  have hp := pow_between (OrderedFieldFacts.mul_self_nonneg (zOf x)) (sq_le_sqTop r1 r2) K
   have hi := OrderedFieldFacts.inv_le_inv_of_le ha hax
   have hi0 := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hx)
   have m1 : x⁻¹ * (zOf x * zOf x) ^ K ≤ a⁻¹ * (zOf x * zOf x) ^ K :=
@@ -403,8 +403,8 @@ theorem sqTop_facts {a b : 𝕜} (ha : 0 < a) (hb : 0 < b) :
     0 ≤ sqTop (zOf a) (zOf b) ∧ sqTop (zOf a) (zOf b) < 1 := by
   have h1 := one_sub_sq_zOf ha
   have h2 := one_sub_sq_zOf hb
-  have s1 := Moves.Missing.sq_nonneg (zOf a)
-  have s2 := Moves.Missing.sq_nonneg (zOf b)
+  have s1 := OrderedFieldFacts.mul_self_nonneg (zOf a)
+  have s2 := OrderedFieldFacts.mul_self_nonneg (zOf b)
   unfold sqTop; split <;> constructor <;> constructive_linarith
 
 /-- **yield area under reciprocal equal log rise** (candidate move, query level).
@@ -567,7 +567,7 @@ theorem yield_log_of_product_equal_sum_of_logs {x y : 𝕜} (hx : 0 < x) (hy : 0
     have hm' : y * ((1 + y) * (1 + y)⁻¹) = y := by rw [hm, OrderedFieldFacts.mul_one]
     have e : y - y * (1 + y)⁻¹ = y * y * (1 + y)⁻¹ := by constructive_linarith
     have : 0 ≤ y * y * (1 + y)⁻¹ :=
-      OrderedFieldFacts.mul_nonneg (Moves.Missing.sq_nonneg y) (yield_weak_bound_from_strict_bound hi)
+      OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg y) (yield_weak_bound_from_strict_bound hi)
     constructive_linarith
   have hq1 : y * (1 + y)⁻¹ ≤ 1 := by
     have := yield_weak_bound_from_strict_bound hi

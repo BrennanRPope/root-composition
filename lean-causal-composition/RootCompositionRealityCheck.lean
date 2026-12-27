@@ -367,7 +367,7 @@ theorem l5 : Statement .L5 model := by
     show (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (turnOf 1 v.D)).x * rate v.D = d.t
     rw [hx, clock_line, ← turnOf_rate 1 v.D hD]
     have hne : (turnOf 1 v.D).x ≠ 0 := by
-      have hp : v.D * v.D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg v.D; constructive_arith
+      have hp : v.D * v.D + 1 ≠ 0 := by have := OrderedFieldFacts.mul_self_nonneg v.D; constructive_arith
       unfold turnOf; simp only; intro h0
       have : (v.D * v.D + 1) / (2 * v.D) * (2 * v.D) = v.D * v.D + 1 :=
         OrderedFieldFacts.div_mul_cancel (by constructive_arith)

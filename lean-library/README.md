@@ -252,7 +252,7 @@ Chemistry subjects 7 to 9 compiled as sent. ChemGibbs (11) and ChemEquilibrium (
 unchanged. ChemRates lost first_order_compose (ThermoFused.ratio_series), qlog_zero
 (ThermoFused.partition_square) and qlog_two (InformationFull.qlog_neg_one), leaving 8.
 DiamondLattice (48) and DialPointProcesses (40) compiled unchanged after GameTheory, with no
-exact twins; the Rat helper `sq_nonneg'` of DialPointProcesses is now `Moves.Missing.sq_nonneg`.
+exact twins; the Rat helper `sq_nonneg'` of DialPointProcesses is now `OrderedFieldFacts.mul_self_nonneg`.
 SeveralWaves (23) had never been compiled; it compiled unchanged, the four `rule4` checks
 included, with no exact twins.
 RuleBreakers (14) had never been compiled and builds after SeveralWaves. Its seven symbolic

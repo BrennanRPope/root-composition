@@ -1,6 +1,6 @@
 """Constant census across every result page, tested against a fair null.
 
-Reads every *output*.txt and *results*.json under math-theory (not the Lean
+Reads every *output*.txt and *results*.json under topics/ (not the Lean
 library, not this folder), pulls out every number printed with at least 6
 significant digits, and asks which named constants it matches (the constant,
 its negative, its reciprocal, or one less / one more, since the circle operation shifts

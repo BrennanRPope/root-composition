@@ -61,7 +61,7 @@ theorem scale_congr (c : α) {x y : Bracket α} (h : x ≈ y) : scale c x ≈ sc
     gives the matching lower bound). This is the form with a free λ; the usual product form
     (∫f·g·W)² ≤ ∫f²·W · ∫g²·W follows by choosing λ, which this move does not do.
 
-    A flow move: the square that is never negative (`sq_nonneg`), the area of a curve at or above 0
+    A flow move: the square that is never negative (`mul_self_nonneg`), the area of a curve at or above 0
     (`yield_area_monotone_in_curve` against the zero curve), and linearity of the area
     (`yield_equal_area_of_sum_and_sum_of_areas`, `yield_equal_area_of_scaled_curve_and_scaled_area`). Carrying the
     bound out to infinity is a separate step (`le_to_infinity_of_le_at_ends`).
@@ -95,7 +95,7 @@ theorem yield_cross_moment_bound_by_completed_square {a b : α} (hab : a ≤ b) 
     have e3 : add (add (scale (l * l) (scale (f t * f t) (W t ht))) (scale (g t * g t) (W t ht)))
         (scale (-(2 * l)) (scale (f t * g t) (W t ht))) ≈
         scale ((l * f t - g t) * (l * f t - g t)) (W t ht) := by bracket_ring
-    exact le_trans (zero_le_scale (Moves.Missing.sq_nonneg _) (hW t ht)) (equal_trans e1 (equal_trans e2 e3)).2
+    exact le_trans (zero_le_scale (OrderedFieldFacts.mul_self_nonneg _) (hW t ht)) (equal_trans e1 (equal_trans e2 e3)).2
   have h0 : ofRat (0 : α) ≤ h.area hab :=
     le_trans (zeroCurve_area a b hab).2
       (yield_area_monotone_in_curve (zeroCurve a b) h hab (fun t ht => le_trans (zeroCurve_value a b t ht).1 (hv t ht)))
@@ -172,7 +172,7 @@ theorem gamma_half_midpoint (n : Nat) {l : α} (hl : 0 ≤ l) :
       add (scale (l * l) (gammaAtFraction n 1)) (gammaAtFraction (n + 2) 1) := by
   -- the bell's recipe of yield cross moment bound by completed square, carried out to infinity
   have h2l : 0 ≤ 2 * l := by constructive_linarith
-  have hll : 0 ≤ l * l := Moves.Missing.sq_nonneg l
+  have hll : 0 ≤ l * l := OrderedFieldFacts.mul_self_nonneg l
   have M : scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
       add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
     refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
@@ -307,7 +307,7 @@ set_option linter.unusedSectionVars false
 theorem pi_le_centralBinomialRatio (N : Nat) {k : α} (hk : 0 ≤ k) (hsq : k * k = (N : α) + 1) :
     (pi (α := α)) ≤ ofRat (centralBinomialRatio (N + 1)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
-  have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
+  have hkk : 0 ≤ k * k := OrderedFieldFacts.mul_self_nonneg k
   have hkpos : 0 < k := OrderedFieldFacts.lt_of_le_imp_false fun hk0 => by
     have : (0 : α) ≤ (N : α) := OrderedFieldFacts.natCast_nonneg
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk0 hk
@@ -357,7 +357,7 @@ theorem pi_le_centralBinomialRatio (N : Nat) {k : α} (hk : 0 ≤ k) (hsq : k * 
 theorem centralBinomialRatio_le (N : Nat) {k : α} (hk : 1 ≤ k) (hsq : k * k = (N : α) + 1) :
     ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) (pi (α := α)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
-  have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
+  have hkk : 0 ≤ k * k := OrderedFieldFacts.mul_self_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by constructive_linarith)
   rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by constructive_linarith] at Y
   have L : ofRat (2 * k * (fact (N + 1) : α)) ≤
@@ -445,8 +445,8 @@ theorem centralBinomialRatio_le (N : Nat) {k : α} (hk : 1 ≤ k) (hsq : k * k =
   have poly : (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) ≤ 4 * (k * k) * (k * k + k) := by
     have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by constructive_ring
     rw [this]; constructive_linarith
-  have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := Moves.Missing.sq_nonneg _
-  have hqq : 0 ≤ q * q := Moves.Missing.sq_nonneg q
+  have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := OrderedFieldFacts.mul_self_nonneg _
+  have hqq : 0 ≤ q * q := OrderedFieldFacts.mul_self_nonneg q
   have m1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left poly hqq
   have sqe : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) = 4 * (k * k) := by
     have : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) =

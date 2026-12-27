@@ -67,7 +67,7 @@ theorem mul_self_ne_neg_one (x : BracketConstructiveReal α) : x * x ≠ -1 := b
   obtain ⟨n, hn⟩ := (mul b b).narrows (1 / 2) half
   have h1 := (hold n).1
   have h2 := (mul_holds (holds_lo b n) (holds_lo b n)).2
-  have h3 := Moves.Missing.sq_nonneg (b.lo n)
+  have h3 := OrderedFieldFacts.mul_self_nonneg (b.lo n)
   have h4 : (1 : α) / 2 < 1 := by
     have := OrderedFieldFacts.mul_one_div_cancel (a := (2 : α)) (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
     constructive_linarith

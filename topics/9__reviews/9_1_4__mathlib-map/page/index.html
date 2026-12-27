@@ -118,7 +118,7 @@ pre{background:var(--panel);border:1px solid var(--rule);padding:14px;overflow-x
 
 <section class="band" id="push"><div class="wrap">
 <h2>The Lean folder</h2>
-<p>This page's folder holds five linking modules (<code>CircleOperation</code>, <code>Walls</code>, <code>Neumann</code>, <code>Jacobson</code>, <code>Lucas</code>), a sixth, <code>LeeYangBand</code>, that only states the Lee–Yang rule, <code>Check.lean</code>, a README and the figures. All six compile with no sorry. It depends on Mathlib (pinned to <code>v4.37.0-rc1</code>, like the port) and on the core library at <code>../lean-library</code>. It compiled here against Mathlib master of Nov 25, 2026 on the same toolchain; the Mathlib workflow (<code>.github/workflows/mathlib-build.yml</code>) builds it on the pinned tag. No names in the library were changed.</p>
+<p>When this page was written, its folder held five linking modules (<code>CircleOperation</code>, <code>Walls</code>, <code>Neumann</code>, <code>Jacobson</code>, <code>Lucas</code>), a sixth, <code>LeeYangBand</code>, that only states the Lee–Yang rule, <code>Check.lean</code>, a README and the figures, and all six compiled with no sorry; <a href="../MathlibMap/README.md">MathlibMap/README.md</a> lists what it holds today. It depends on Mathlib (pinned to <code>v4.37.0-rc1</code>, like the port) and on the core library at <code>../../../lean-library</code>. It compiled here against Mathlib master of Nov 25, 2026 on the same toolchain; the Mathlib workflow (<code>.github/workflows/mathlib-build.yml</code>) builds it on the pinned tag. No names in the library were changed.</p>
 <pre>lake exe cache get
 lake build
 lake env lean Check.lean</pre>

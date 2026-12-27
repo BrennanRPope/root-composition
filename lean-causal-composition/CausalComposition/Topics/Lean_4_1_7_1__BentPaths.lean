@@ -172,7 +172,7 @@ theorem cost_by_sharpness_is_left_after_undoing : NoTurnTakesTicksAway 1 costByS
     rw [size_is_walls 1 1 (by decide +kernel)]; exact OrderedFieldFacts.mul_pos goes.forward goes.backward
   refine ⟨fun _ before after goes_before goes_after => ?_, fun _ before after frame size => ?_, fun undone => ?_⟩
   · unfold costBySharpness
-    exact OrderedFieldFacts.mul_nonneg (Moves.Missing.sq_nonneg _) (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (OrderedFieldFacts.mul_pos (positive goes_before) (positive goes_after))))
+    exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg _) (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (OrderedFieldFacts.mul_pos (positive goes_before) (positive goes_after))))
   · have area : signedArea (pmul 0 1 before frame) (pmul 0 1 after frame) = signedArea before after * psize 0 1 frame := by
       simp only [signedArea, pmul, psize]; constructive_ring
     unfold costBySharpness; rw [area, psize_mul, psize_mul, size, Fraction.mul_one, Fraction.mul_one, Fraction.mul_one]

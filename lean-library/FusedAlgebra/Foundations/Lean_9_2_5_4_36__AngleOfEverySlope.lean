@@ -159,7 +159,7 @@ theorem turnedBack_fifth_le {x : α} (hx : 1 / 5 ≤ x) : turnedBack (1 / 5) x �
   rw [Semiring.mul_assoc, show (1 + 1 / 5 * x)⁻¹ * (1 + 1 / 5 * x) = 1 by
     calc _ = (1 + 1 / 5 * x) * (1 + 1 / 5 * x)⁻¹ := by constructive_ring
       _ = 1 := hi]
-  have sq := Moves.Missing.sq_nonneg (x - 1 / 20)
+  have sq := OrderedFieldFacts.mul_self_nonneg (x - 1 / 20)
   constructive_linarith
 
 /-- **Twice the area under 1/(1 + s²) from 0 to x is the angle of (1 + ix)²**, for every x ≥ 0.
