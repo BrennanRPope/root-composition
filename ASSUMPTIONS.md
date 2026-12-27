@@ -116,6 +116,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_1_7_3__OuterArrowsCancel` | 11 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_4__TurnsMakeTheTick` | 17 | 3 |
 | `CausalComposition.Topics.Lean_4_1_7_5__NearZigzagsDecide` | 45 | 2 |
+| `CausalComposition.Topics.Lean_4_1_7_6__NetIsKept` | 37 | 1 |
 | `CausalComposition.Topics.Lean_4_1_7__TicksAlongAPath` | 21 | 0 |
 | `CausalComposition.Topics.Lean_4_2_1__GeneralRelativity` | 28 | 1 |
 | `CausalComposition.Topics.Lean_4_2_2__GRBridges` | 20 | 1 |

@@ -11,6 +11,37 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 27, 2026
 
+### Are the points what space is made of, or only markers on it?
+
+- *The question (open):* are the scattered points the stuff of space, or only markers, like buoys on the sea, that show where it is packed?
+- *Context:* it goes with the entries here on [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) and on [less dense space](#where-events-lie-less-dense-things-should-behave-differently).
+- *Beside it, our notes:* the trial on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) takes them as real, since there the density changes what a wave does on one scatter. Nothing in the axioms settles it.
+- *The test it has to pass:* if they are only markers, adding more of them must change nothing.
+- *With it, a hunch:* if the points started out even, they would be packed closer where space has become compact, and light would take longer to cross there.
+- *What to compare that with:* the known late radar echo past the Sun (I. I. Shapiro, "Fourth test of general relativity", Physical Review Letters 13, 789, 1964). It also has to leave the speed of light alone in empty space, where that is checked very tightly.
+- *Tried:* nothing yet; untested. *Known:* in the study of causal sets the points are taken as real, and their number gives the volume. Whether the hunch is in print was not searched for.
+
+### Where events lie less dense, things should behave differently
+
+- *The conjecture (not a result):* if waves keep going only where events lie dense, then behavior should change in a definite way where space is less dense. Seen or not seen, that would be a prediction to test.
+- *Context:* it goes with the entry below, on brief events. On [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) a clock on a single random scatter keeps to its straight path where events lie dense, and smears where they lie loose.
+- *Beside it, our notes and not part of the conjecture:* the page has a rule for it. The square of the whole wave grows by e to the power of the wait over four times the events in a square, a square being one radian of the clock's arrow in time and in space. So fewer events would mean strays sooner, and in a heavy clock before a light one.
+  It is an estimate that the runs bear out, in one line of space, with weights that are borrowed.
+- *What stands in the way:* nothing in the picture says yet where events would be sparser, since the scatter is even everywhere. And the rule counts against itself for heavy things: with one event to each Planck length and Planck time, a proton taken as one clock would last only some fifteen million years, unless three lines of space change the rule.
+- *Tried:* nothing yet. *What it would take:* the rule in three lines of space, then a reason for the density to differ from place to place, and only then a number to hold against an observation.
+- *Known:* that a random scatter of events could leave traces in how things travel is an old question for causal sets. For light in three lines of space one model finds almost none (F. Dowker, J. Henson and R. D. Sorkin, "Discreteness and the transmission of light from distant sources",
+  [arXiv:1009.3058](https://arxiv.org/abs/1009.3058), 2010). A trace that goes with the density from place to place was not searched for in print.
+
+### A particle might catch some of the events around it and carry them along
+
+- *The conjecture (not a result):* particles might catch part of the net of brief events that they move through, and carry it with them. Space is pictured as a soup of brief particles, free until something knots them. In a knot they are steadier and stay with the particle. So the same events would do two jobs: carry waves when free, and hold a particle together when knotted. Untested. (This net is the events and what joins them, not the kept *net* of arrows on 4.1.7.6.)
+- *Context:* it joins two entries on this page: [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) as what fills space, and [particles as knotted waves](#particles-as-knots-in-a-smooth-quantum-soup).
+- *Beside it, our notes and not part of the conjecture:* it could be what holds a knotted wave open. A trefoil on the clock net shrank away ([4.4.29.36.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/4_4_29_36_1__trefoil/README.md), C103). In the smooth soup a knot kept a size only with a twist cost that was added on top
+  and isn't forced by the axioms ([4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md), C110). Caught events might do that job in its place.
+- *A guess of ours, untested too:* a particle that brings its own dense patch might not smear where events lie thin. That would bear on the proton's time on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md), which comes out too short at an even density. Nothing shows this yet.
+- *The test it has to pass:* no drag. A particle in steady motion must not slow down by catching events, nor single out a state of rest.
+- *Tried:* nothing yet. *Known:* not searched for in print.
+
 ### Brief events that come and go are what a clock counts
 
 - *The conjecture (not a result):* space isn't still between things. It is full of brief events that come and go, with no grid that stands still under them. They are a candidate for what ticks along a path, the open step four of
@@ -20,10 +51,11 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Beside it, our notes and not part of the conjecture:* an event is over at once and its record stays, which fits an append-only record. And events scattered by plain chance aren't quantum yet. Quantum theory needs the ways that something could happen
   to add up and cancel, as paths do. How brief events could do that is the open question for step four.
 - *Tried:* adding arrows over events scattered at random, by two ways in print with borrowed weights, in numbers and in one line of space ([4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md)). No drift for a moving observer, as hoped. On average a clock goes straight. On a single scatter it does so only where
-  events lie dense for its wait, and the second way lets later events change the odds of earlier ones. So brief events can add up and cancel, but these weights don't keep the whole.
+  events lie dense for its wait, and the second way lets later events change the odds of earlier ones. So brief events can add up and cancel, but these weights don't keep the whole's square. They do keep the net of forward and backward arrows, on every scatter (in Lean), and that gives no odds by itself.
 - *Known:* a random scatter of points in flat spacetime has no preferred state of rest, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
   breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
   links of such a net.
+- *See also:* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along) (untested).
 
 ## Dec 26, 2026
 
@@ -1183,6 +1215,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   ended on the need for two values per cell and something that sets a size. *(guess)* The soup picture moves the knot off
   the grid so its size can come from the field's own tensions.
 - *Tried:* [4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md).
+- *See also (Dec 27):* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along), an untested idea for what could hold a knot open without the added twist cost.
 - *Came out:* **his "spring tensions" are there, two of them, if the operation's order gap is charged.** The stretch
   cost is sync; the twist cost is the order gap squared, the Skyrme term. With both a Hopf knot holds one size; without
   the twist cost it shrinks. The heat-and-pressure idea **misses**: pressure squeezes. The decay-as-hits idea **fits**,
