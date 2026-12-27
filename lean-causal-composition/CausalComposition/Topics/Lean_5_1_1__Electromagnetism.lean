@@ -156,7 +156,7 @@ theorem dop_compose (D1 D2 : Moves.Fraction) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 *
   rw [dop_vD _ h12, dop_vD _ h1, dop_vD _ h2]; exact doppler_circ D1 D2
 
 /-- **Speeds of composed boosts add by Einstein's rule**: v(D₁D₂) = v(D₁) ⊕ v(D₂). -/
-theorem vD_mul (D1 D2 : Moves.Fraction) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 * D2 + 1 ≠ 0)
+theorem speed_of_composed_boosts_equal_velocity_addition (D1 D2 : Moves.Fraction) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 * D2 + 1 ≠ 0)
     (h12 : (D1 * D1 + 1) * (D2 * D2 + 1) + (D1 * D1 - 1) * (D2 * D2 - 1) ≠ 0) :
     vD (D1 * D2) = vel (vD D1) (vD D2) := by
   unfold vD vel
@@ -182,7 +182,7 @@ def inv1 (f : EB) : Moves.Fraction := f.ex * f.ex + f.ey * f.ey + f.ez * f.ez - 
 def inv2 (f : EB) : Moves.Fraction := f.ex * f.bx + f.ey * f.by_ + f.ez * f.bz
 
 /-- **E² − B² is the same in every frame.** -/
-theorem inv1_boost (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv1 (boost D f) = inv1 f := by
+theorem boost_keeps_difference_of_squared_fields (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv1 (boost D f) = inv1 f := by
   have h := gam_sq D hD
   unfold inv1 boost; simp only
   have e : (gam D * f.ey - gv D * f.bz) * (gam D * f.ey - gv D * f.bz)
@@ -193,7 +193,7 @@ theorem inv1_boost (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv1 (boost D 
   constructive_arith
 
 /-- **E·B is the same in every frame.** -/
-theorem inv2_boost (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv2 (boost D f) = inv2 f := by
+theorem boost_keeps_dot_product_of_fields (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv2 (boost D f) = inv2 f := by
   have h := gam_sq D hD
   unfold inv2 boost; simp only
   have e : (gam D * f.ey - gv D * f.bz) * (gam D * f.by_ + gv D * f.ez)
@@ -204,7 +204,7 @@ theorem inv2_boost (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) : inv2 (boost D 
 /-- Light stays light: a null field (E² = B², E ⊥ B) is null in every frame. -/
 theorem null_stays_null (D : Moves.Fraction) (f : EB) (hD : D ≠ 0) (h1 : inv1 f = 0) (h2 : inv2 f = 0) :
     inv1 (boost D f) = 0 ∧ inv2 (boost D f) = 0 := by
-  rw [inv1_boost D f hD, inv2_boost D f hD]; exact ⟨h1, h2⟩
+  rw [boost_keeps_difference_of_squared_fields D f hD, boost_keeps_dot_product_of_fields D f hD]; exact ⟨h1, h2⟩
 
 /-- A light wave moving along +x: E_y = B_z = a. -/
 def wave (a : Moves.Fraction) : EB := ⟨0, a, 0, 0, 0, a⟩
@@ -232,7 +232,7 @@ theorem purcell (D e : Moves.Fraction) : (boost D ⟨0, e, 0, 0, 0, 0⟩).bz = -
 
 The circle operation on complex numbers with fraction parts is the library's own `◯` on `ComplexNumber Moves.Fraction`
 (`Foundations/Lean_7_2_2__ComplexNumber`): the lift of a ◯ b is the product of lifts,
-`CircleOp.slope_of_circ_equal_product_of_slopes`, and |xy|² = |x|²|y|², `ComplexNumber.squaredNorm_mul`. -/
+`CircleOp.slope_of_circ_equal_product_of_slopes`, and |xy|² = |x|²|y|², `ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms`. -/
 
 section Phase
 open CircleOp CircleOp.ComplexNumber
@@ -246,7 +246,7 @@ theorem circ_conjugate_eq_ofReal_squaredNorm_one_add_sub_one (a : ComplexNumber 
 theorem phase_closed (a b : ComplexNumber Moves.Fraction)
     (ha : squaredNorm (1 + a) = 1) (hb : squaredNorm (1 + b) = 1) :
     squaredNorm (1 + (a ◯ b)) = 1 := by
-  rw [slope_of_circ_equal_product_of_slopes]; exact (squaredNorm_mul _ _).trans (by rw [ha, hb]; constructive_ring)
+  rw [slope_of_circ_equal_product_of_slopes]; exact (squared_norm_of_product_equal_product_of_squared_norms _ _).trans (by rw [ha, hb]; constructive_ring)
 
 /-- The wall a = −1 is never a phase: |1 + (−1)|² = 0. -/
 theorem wall_not_phase : squaredNorm (1 + (⟨-1, 0⟩ : ComplexNumber Moves.Fraction)) = 0 := by

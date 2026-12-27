@@ -75,7 +75,7 @@ theorem mul_imaginaryUnit_imaginaryUnit_eq_wall : mul (imaginaryUnit : ComplexNu
   apply ComplexNumber.ext <;> simp only [mul, imaginaryUnit, wall] <;> constructive_ring
 
 /-- Lengths multiply (Brahmagupta–Fibonacci two-square identity). -/
-theorem squaredNorm_mul (z w : ComplexNumber R) : squaredNorm (mul z w) = squaredNorm z * squaredNorm w := by
+theorem squared_norm_of_product_equal_product_of_squared_norms (z w : ComplexNumber R) : squaredNorm (mul z w) = squaredNorm z * squaredNorm w := by
   simp only [squaredNorm, mul]; constructive_ring
 
 /-! ## Complex numbers form a commutative ring
@@ -186,7 +186,7 @@ theorem squaredNorm_conjugate (z : ComplexNumber R) : squaredNorm (conjugate z) 
 theorem squaredNorm_pow (z : ComplexNumber R) (n : Nat) : squaredNorm (z ^ n) = squaredNorm z ^ n := by
   induction n with
   | zero => rw [Semiring.pow_zero, Semiring.pow_zero]; show (1 : R) * 1 + 0 * 0 = 1; constructive_ring
-  | succ n known => rw [Semiring.pow_succ, Semiring.pow_succ, ← known]; exact squaredNorm_mul _ _
+  | succ n known => rw [Semiring.pow_succ, Semiring.pow_succ, ← known]; exact squared_norm_of_product_equal_product_of_squared_norms _ _
 
 /-- The mirror of a product is the product of the mirrors. -/
 theorem conjugate_mul (z w : ComplexNumber R) : conjugate (z * w) = conjugate z * conjugate w := ComplexNumber.ext
@@ -226,7 +226,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 theorem ext {a b : UnitCircle R} (same : a.1 = b.1) : a = b := Subtype.ext same
 
 /-- One turn after another. -/
-instance : Mul (UnitCircle R) := ⟨fun a b => ⟨a.1 * b.1, (ComplexNumber.squaredNorm_mul a.1 b.1).trans (by rw [a.2, b.2]; constructive_ring)⟩⟩
+instance : Mul (UnitCircle R) := ⟨fun a b => ⟨a.1 * b.1, (ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms a.1 b.1).trans (by rw [a.2, b.2]; constructive_ring)⟩⟩
 
 /-- No turn. -/
 instance : One (UnitCircle R) := ⟨⟨1, by show (1 : R) * 1 + 0 * 0 = 1; constructive_ring⟩⟩

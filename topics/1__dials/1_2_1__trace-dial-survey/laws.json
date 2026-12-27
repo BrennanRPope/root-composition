@@ -399,7 +399,7 @@
    "modules": "DialPotential, SeveralWaves, Checkerboard, CheckerboardPotential",
    "verdict": "no",
    "candidate": "",
-   "reason": "dial_rescale, dial_flip: k is a unit choice there"
+   "reason": "dial_rescale, circle_mirror: k is a unit choice there"
   },
   {
    "law": "Size weight, fractional boxes, corner weights",

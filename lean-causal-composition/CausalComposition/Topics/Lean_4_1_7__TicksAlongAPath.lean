@@ -221,6 +221,6 @@ theorem only_difference_in_ticks_shows_when_two_arrows_add {mark : V → UnitCir
     rw [arrow_of_straight_run_equal_power_of_one_tick light same adds whole_second, OrderedFieldFacts.pow_add, ← arrow_of_straight_run_equal_power_of_one_tick light same adds whole_first]
     show _ = (mark first).1 * (1 + (mark tick).1 ^ more)
     constructive_ring
-  rw [shared, ComplexNumber.squaredNorm_mul, (mark first).2, Fraction.one_mul]
+  rw [shared, ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms, (mark first).2, Fraction.one_mul]
 
 end TicksAlongAPath

@@ -47,7 +47,7 @@ shape	ported	TwistedBoosts.shape	matrix !![α, β; -q * conj β, conj α]; new s
 boost_shape	ported	TwistedBoosts.boost_shape	ℚ-pairs became ℂ, the dial q : ℝ
 shape_mul	ported	TwistedBoosts.shape_mul	first argument written α * γ - q * (β * conj δ); ℚ-pairs became ℂ, the dial q : ℝ
 sdet	ported	TwistedBoosts.sdet	Complex.normSq α + q * Complex.normSq β; new det_shape shows it is Matrix.det of the shape
-sdet_mul	ported	TwistedBoosts.sdet_mul	now a corollary of Matrix.det_mul via det_shape and shape_mul
+sdet_mul	ported	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	now a corollary of Matrix.det_mul via det_shape and shape_mul
 boost_det	ported	TwistedBoosts.boost_det	ℚ-pairs became ℂ, the dial q : ℝ
 light_wall_2d	ported	TwistedBoosts.light_wall_2d	ℚ-pairs became ℂ, the dial q : ℝ
 under_light_2d	ported	TwistedBoosts.under_light_2d	ℚ-pairs became ℂ, the dial q : ℝ
