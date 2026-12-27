@@ -11,6 +11,8 @@ private def tenTimes : Heights (1 : Fraction) 3 := fun t _ => ofRat (10 * t)
 
 -- Both ends count, and outside the height is 0.
 #guard [0, 1, 2, 3, 4].map (fun t => (atPt tenTimes t).lo 0) = [0, 10, 20, 30, 0]
+-- To the left of 1 the line itself would give −10 and 5.
+#guard [-1, 1 / 2].map (fun t => (atPt tenTimes t).lo 0) = [0, 0]
 
 /-- e^(−t²) from 1 to 2. -/
 private def bellFromOneToTwo : RisingFalling (1 : Fraction) 2 := bellOn 1 2 (by decide) (by decide)
