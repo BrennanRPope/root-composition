@@ -2001,7 +2001,7 @@ SharedRecords.no_two_full_partners variables
 SharedRecords.shared_with_two name
 SharedRecords.steps_compose variables
 SharedTimePath.Meeting.on_mul variables
-SharedTimePath.Only.on variables
+SharedTimePath.Meeting.on_only variables
 SharedTimePath.addUp_only variables
 SharedTimePath.addUp_perm variables
 SharedTimePath.meeting_elsewhere variables

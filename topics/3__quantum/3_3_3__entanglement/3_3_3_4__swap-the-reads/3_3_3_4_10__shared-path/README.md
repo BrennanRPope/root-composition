@@ -27,7 +27,7 @@ Lean, 337 lines, with no real numbers and no choice: [`Lean_3_3_3_4_10__SharedTi
 
 **1. Write the two pasts first.** Meetings with no path in common trade places. So every meeting behind neither end can be moved to after all the others (`pasts_first`). *Shape:* slide the grey bars in the picture to the top.
 
-**2. The pasts give a product.** The meetings behind e turn only paths of G; those behind f, only the rest. An untied start stays untied (`meeting_inside`).
+**2. The pasts give a product.** The meetings behind e turn only paths of G; those behind f, only the rest. An untied start stays untied (`Meeting.on_mul`).
 
 **3. The rest doesn't show.** The moved meetings touch neither end. Each keeps squares, so the sum of squares over its two paths takes its scale and nothing else (`meeting_elsewhere`). *Shape:* turning an arrow leaves its length alone.
 

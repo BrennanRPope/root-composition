@@ -4,7 +4,7 @@
 
 **What this is.** The first of three inputs that the growing log of [3.3.3.4.12](../3_3_3_4_12__a-tie-in-a-growing-log/README.md) took by hand, now earned. There, one end of a tied pair was simply allowed to read what the other end wrote. Here no birth reads anything far away. The tie comes out of the log's one shared record. (A *path* is a path through time: one thing followed from event to event, with a value on it.)
 
-**Dec 25, 2026. Proved, in Lean, for any growth rule, any number of paths and any number of ties.** Births act only on their own paths. In every order the log can grow, the same events happen and the same record is left. And from two paths at rest that meet once, a tie appears that no list of answers fixed beforehand can copy.
+**Dec 25, 2026. Proved, in Lean, for any growth rule, any number of paths and any number of ties.** Births act only on their own paths. In every order the log can grow, the same events happen and the same record is left. And from two paths at rest (the value on each stands at its own zero) that meet once, a tie appears that no list of answers fixed beforehand can copy.
 
 ![Two paths at rest meet once, part, and are read far apart, with no word going across. Beside them the one record of both, a square of four cells with one crossed out. If the left end writes yes, one row remains and the right end can only write no. If the right end writes yes, one column remains and the left end can only write no](figures/or1_one_record.png)
 

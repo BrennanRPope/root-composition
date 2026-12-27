@@ -42,7 +42,7 @@ for c, s in CASES[:-1]:
         for (q, j), v in r.items(): at_cell[j] += F(v * v, N * N)
         reach &= all(sum(abs(x - 3) for x in j) <= 1 for j in at_cell); odds &= at_cell[o] == F(c * c, N) and all(at_cell[move(o, i, 1, L)] + at_cell[move(o, i, -1, L)] == F(s[i] ** 2, N) for i in range(d))
 check("M4 one tick reaches one cell along one direction", reach)
-check("M5 a path stays with odds c^2/N and leaves along each direction with that direction's strength", odds, "from every set of directions")
+check("M5 the thing on a path stays with odds c^2/N and leaves along each direction with that direction's strength", odds, "from every set of directions")
 def line_19(k, m, A, S):
     """One tick as on 3.3.3.4.19: turn in every cell, step the second part, turn back."""
     n = len(A); P = [k * a - m * b for a, b in zip(A, S)]; Q = [m * a + k * b for a, b in zip(A, S)]; H = Q[1:] + Q[:1]

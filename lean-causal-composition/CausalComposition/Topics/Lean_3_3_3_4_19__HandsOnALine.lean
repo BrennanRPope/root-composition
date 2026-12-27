@@ -9,7 +9,7 @@
 
   A. `LineTicks`, `line_tick_turns_parts`: the parts `ahead` and `off` of 3.3.3.4.17, taken against one neighbour only, are turned by a tick into a mix with the next cell's.
   B. `turn_step_turn_back`: the tick as two turns with a step between them.
-  C. `stepped_turns`, `line_turns`: on a ring of any size it is a turn of the log's record. `odds_of_a_step`: a path moves on with odds equal to the strength.
+  C. `stepped_turns`, `line_turns`: on a ring of any size it is a turn of the log's record. `odds_of_a_step`: the thing on a path moves on with odds equal to the strength.
   D. `squares_are_energy_and_drift`: what the squares add up to, and the other hand's.
 
   Known: quantum walks and quantum cellular automata built from two layers. See the page's Known vs new.

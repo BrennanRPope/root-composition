@@ -449,7 +449,7 @@ physics	SharedStrand.Meeting.act	SharedTimePath.Meeting.act	Dec 27, 2026	as befo
 physics	SharedStrand.Meeting.act_on	SharedTimePath.Meeting.act_on	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.meetings_swap	SharedTimePath.meetings_swap	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.meeting_inside	SharedTimePath.Meeting.on_mul	Dec 27, 2026	a meeting inside G leaves a factor that looks only outside G alone
-physics	SharedStrand.still_only	SharedTimePath.Only.on	Dec 27, 2026	a meeting inside G keeps arrows that look only at G so
+physics	SharedStrand.still_only	SharedTimePath.Meeting.on_only	Dec 27, 2026	a meeting inside G keeps arrows that look only at G so
 physics	SharedStrand.or_three	SharedTimePath.or_three	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.in_past	SharedTimePath.past_eq_true	Dec 27, 2026	what is in a set of paths is in its past
 physics	SharedStrand.past_the_rest	SharedTimePath.Meeting.on_run_comm	Dec 27, 2026	a meeting trades places with a list of meetings that share no path with it
@@ -470,7 +470,7 @@ physics	SharedStrand.table	SharedTimePath.table	Dec 27, 2026	as before; only the
 physics	SharedStrand.no_tie_without_a_shared_strand	SharedTimePath.no_tie_without_a_shared_time_path	Dec 27, 2026	two ends whose pasts share no path are independent
 physics	SharedStrand.tieRule	SharedTimePath.tieRule	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.every_tie_from_one_meeting	SharedTimePath.every_tie_from_one_meeting	Dec 27, 2026	as before; only the module is renamed, path for strand
-physics	CoinNobodyHolds.Strands	CoinNobodyHolds.timePaths	Dec 27, 2026	the world of the values on a set of paths
+physics	CoinNobodyHolds.Strands	CoinNobodyHolds.worldOfTimePaths	Dec 27, 2026	the world of the values on a set of paths
 physics	TotalOfClocks.total_of_strands_ticks_as_one_clock	TotalOfClocks.total_of_time_paths_ticks_as_one_clock	Dec 27, 2026	the total of paths that the cells pull alike ticks as one clock
 physics	TotalOfClocks.total_is_a_clock_if_and_only_if_strands_pulled_alike	TotalOfClocks.total_is_a_clock_if_and_only_if_time_paths_pulled_alike	Dec 27, 2026	the total is a clock exactly when the cells pull every path alike
 physics	HeldLength.tick_of_strand_holds_total	HeldLength.tick_of_time_path_holds_total	Dec 27, 2026	a path's tick keeps the total of the squares

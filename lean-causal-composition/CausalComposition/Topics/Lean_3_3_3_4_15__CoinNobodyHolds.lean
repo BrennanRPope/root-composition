@@ -23,7 +23,7 @@ open AnyNumberOfSteps EvenHere SquaresHere SharedTimePath OneHiddenOrder OneReco
 variable {I V E W : Type} [Entries V] [DecidableEq V] [Entries (I → V)] [DecidableEq (I → V)]
 
 /-- All the ways the values can stand on the paths I. -/
-abbrev timePaths (I V : Type) [Entries (I → V)] [DecidableEq (I → V)] : World := ⟨I → V⟩
+abbrev worldOfTimePaths (I V : Type) [Entries (I → V)] [DecidableEq (I → V)] : World := ⟨I → V⟩
 
 /-- An act as a table over all the ways the values can stand on the paths. -/
 def table (d : Act I V) : Tab (I → V) (I → V) := fun x y => total fun p => d.rule x p * unit (d.before x p) y
@@ -61,12 +61,12 @@ def Doing.whole (d : Doing I V) : Act I V where
     rw [this, d.act.own x y h]
 
 /-- The birth's step, put on a log. -/
-def Doing.step (d : Doing I V) (l : Log (timePaths I V)) : Log (timePaths I V) :=
+def Doing.step (d : Doing I V) (l : Log (worldOfTimePaths I V)) : Log (worldOfTimePaths I V) :=
   match d.reads with
   | none => l.turn (table d.act) d.scale d.turns
   | some (i, p) => (l.turn (table d.act) d.scale d.turns).read ⟨V⟩ (fun x => x i) p
 
-theorem Doing.step_record (d : Doing I V) (l : Log (timePaths I V)) : (d.step l).record = d.whole.on l.record := funext fun x => by
+theorem Doing.step_record (d : Doing I V) (l : Log (worldOfTimePaths I V)) : (d.step l).record = d.whole.on l.record := funext fun x => by
   have pull : d.whole.on l.record x = if agrees d.reads x = true then d.act.on l.record x else 0 := by
     show (total fun p => (if agrees d.reads x = true then d.act.rule x p else 0) * l.record (d.act.before x p)) = _
     by_cases h : agrees d.reads x = true
@@ -82,11 +82,11 @@ theorem Doing.step_record (d : Doing I V) (l : Log (timePaths I V)) : (d.step l)
     · rw [ite_eq_left h, ite_eq_left (decide_eq_true h)]
     · rw [ite_eq_right h, ite_eq_right fun k => h (of_decide_eq_true k)]
 
-theorem Doing.step_scale (d : Doing I V) (l : Log (timePaths I V)) : (d.step l).scale = d.scale * l.scale := by
+theorem Doing.step_scale (d : Doing I V) (l : Log (worldOfTimePaths I V)) : (d.step l).scale = d.scale * l.scale := by
   unfold Doing.step; split <;> rfl
 
 /-- **A log of births as a log of steps:** the births l, the latest first, one after the other from paths at rest at z. -/
-def grown (does : E → W → Doing I V) (h : History E W) (z : I → V) (l : List E) : Log (timePaths I V) :=
+def grown (does : E → W → Doing I V) (h : History E W) (z : I → V) (l : List E) : Log (worldOfTimePaths I V) :=
   l.foldr (fun e k => (h e).elim k fun w => (does e w).step k) (.rest z)
 
 theorem grown_record (does : E → W → Doing I V) (h : History E W) (z : I → V) : ∀ l : List E, (grown does h z l).record = record (fun e w => (does e w).whole) h l (unit z)
@@ -98,7 +98,7 @@ theorem grown_record (does : E → W → Doing I V) (h : History E W) (z : I →
     | some w => exact ((does e w).step_record _).trans (congrArg _ (grown_record does h z l))
 
 theorem grown_scale (does : E → W → Doing I V) (h : History E W) (z : I → V) {l l' : List E} (p : l.Perm l') : (grown does h z l).scale = (grown does h z l').scale := by
-  have one : ∀ e (k : Log (timePaths I V)), ((h e).elim k fun w => (does e w).step k).scale = ((h e).elim 1 fun w => (does e w).scale) * k.scale := fun e k => by
+  have one : ∀ e (k : Log (worldOfTimePaths I V)), ((h e).elim k fun w => (does e w).step k).scale = ((h e).elim 1 fun w => (does e w).scale) * k.scale := fun e k => by
     cases h e with
     | none => exact (Int.one_mul _).symm
     | some w => exact (does e w).step_scale k

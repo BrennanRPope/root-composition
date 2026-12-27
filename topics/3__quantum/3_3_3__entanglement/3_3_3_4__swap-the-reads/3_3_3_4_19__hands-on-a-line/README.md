@@ -58,7 +58,7 @@ At strength 1 the front goes one cell a tick. That is the pace that nothing pass
 
 ## What came of it
 
-**A lead worth following? Yes.** The quantum step of one path is now a local step on a line of any length, and it is the clock-sync tick itself. The choice of side looks like the two ways a light strand can turn, and that is worth asking next.
+**A lead worth following? Yes.** The quantum step of one path is now a local step on a line of any length, and it is the clock-sync tick itself. The choice of side looks like the two ways that light can turn, left or right, and that is worth asking next.
 
 **What it could become**
 - *More directions of space.* Done on [3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md), for any number of directions: one part for each set of directions, and two mirrors in place of the turns.

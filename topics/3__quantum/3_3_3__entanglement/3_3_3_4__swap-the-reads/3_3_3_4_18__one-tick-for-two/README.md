@@ -4,7 +4,7 @@
 
 **What this is.** [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) found the turn of one path in the clock's own tick. A tie between two paths needs one more thing: a meeting, a birth that both share, after which what one is found to do hangs on the other. Until now a meeting was taken as given. This page draws it from the same tick. (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
-**Dec 25, 2026. Proved, in Lean, for every pair of strengths under the floor.** If a birth that two paths share is *one* tick of their record, and not one tick each, the pair ends up tied. No rule says what one path does to the other. In space of two directions or more, every shared tick ties. And no list of answers fixed beforehand fits the tie.
+**Dec 25, 2026. Proved, in Lean, for every pair of strengths under the floor.** If a birth that two paths share is *one* tick of their record, and not one tick each, the pair ends up tied. No rule says what the thing on one path does to the thing on the other. In space of two directions or more, every shared tick ties. And no list of answers fixed beforehand fits the tie.
 
 ![Top left, four cells for the ways the things on two paths can stand, linked where one moves and the other stays. Top right, the hand for both paths: after two ticks apart it has turned 37 and 37 degrees, 74 in all; after one shared tick it has turned only 53 degrees, and the gap between the two is the tie. Below, bars show the tie growing from 0.18 after one shared tick to 0.999 after nine, then loosening](figures/ot1_one_tick_for_two.png)
 
@@ -14,7 +14,7 @@ Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickF
 
 ## The statement in full
 
-**Given** two paths, the thing on each *here* or *there*, with one record: a cell for each way both can stand (core result 2.10). Two cells are neighbours if one path moves and the other stays (axiom 3a). A shared birth is one tick of the four cells (`SharedTick`): next = 2·now − before + the pulls of both paths, with strengths a/N and a′/N.
+**Given** two paths, the thing on each *here* or *there*, with one record: a cell for each way both can stand (core result 2.10). Two cells are neighbours if the thing on one path moves and the other stays (axiom 3a). A shared birth is one tick of the four cells (`SharedTick`): next = 2·now − before + the pulls of both paths, with strengths a/N and a′/N.
 
 **Then**
 1. `wave_ticks`, `hand_turns`, `shared_tick_turns`: the four cells swing in four ways, each a hand that turns by its own strength: 0, a, a′ and a + a′. So the tick turns the four arrows;
@@ -46,7 +46,7 @@ Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickF
 
 | | |
 |---|---|
-| **No longer put in** | what one path does to the other when they meet; how strong the tie is |
+| **No longer put in** | what the thing on one path does to the thing on the other when they meet; how strong the tie is |
 | **A reading, not yet part of the theory** | a birth that two paths share is one tick of their record, by both pulls at once. Apart, each path ticks alone. This is the smallest thing the meeting needs. Whether to take it up is the maintainer's decision |
 | **From the page before** | a path's answers can be places, and a cell's value now and before is the arrow for being there |
 | **The strengths** | any under the floor. [AXIOMS](../../../../../docs/AXIOMS.md) doesn't pick them |
@@ -77,7 +77,7 @@ Lean, 340 lines, with no real numbers and no choice: [`Lean_3_3_3_4_18__OneTickF
 3. with two directions of space or more, the floor's edge is out of reach, so every shared tick ties;
 4. the tie is a real one: turned settings exist at which no answers fixed beforehand fit.
 
-*Pass:* one argument for all strengths, with no rule that says what one path does to the other. *Miss:* the pull on one path has to be made to hang on where the thing on the other stands; a strength has to be picked; the tie can be matched by a list.
+*Pass:* one argument for all strengths, with no rule that says what the thing on one path does to the thing on the other. *Miss:* the pull on one path has to be made to hang on where the thing on the other stands; a strength has to be picked; the tie can be matched by a list.
 
 **What each side supplies.** Relativity: far-apart births are two ticks, and only a shared birth is one. Quantum theory: one record for the pair.
 

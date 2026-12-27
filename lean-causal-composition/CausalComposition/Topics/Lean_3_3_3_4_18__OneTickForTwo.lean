@@ -70,7 +70,7 @@ def turnOf (u v w : K) : Bool → Bool → K
   | true, true => w
 
 /-- **One shared tick turns the four arrows among themselves.**
-Plain words: each way of swinging is a hand turning at its own pace. The arrow of a cell adds the four hands up, with plus and minus. So one tick turns the arrows into each other, and how much goes from one cell to another hangs only on which paths moved.
+Plain words: each way of swinging is a hand turning at its own pace. The arrow of a cell adds the four hands up, with plus and minus. So one tick turns the arrows into each other, and how much goes from one cell to another hangs only on which of the two things moved.
 Formal: with arrows ψ = wave (hands), 4·ψ'(p, q) = Σ T(p, q; r, s)·ψ(r, s), where T is `wave turnOf` read at the places that differ. -/
 theorem shared_tick_turns (u v w : K) (hands : Bool → Bool → K) (p q : Bool) :
     4 * wave (fun c d => turnOf u v w c d * hands c d) p q =
@@ -302,7 +302,7 @@ def meetingHands (k m r : Int) : Bool × Bool → Int × Int
   | (true, false) => (r * r, k * m)
   | (true, true) => (r * r - m * m, 2 * (m * r))
 
-/-- **The meeting: one shared tick, as a step of the log.** For whole numbers with k² = m² + 2r², such as 3, 1, 2, it is a turn; and nobody said what one path does to the other. -/
+/-- **The meeting: one shared tick, as a step of the log.** For whole numbers with k² = m² + 2r², such as 3, 1, 2, it is a turn; and nobody said what the thing on one path does to the thing on the other. -/
 theorem meeting_turns {k m r : Int} (size : k * k = m * m + 2 * (r * r)) (some : 0 < m * m + r * r) :
     Turn (times signs (times (spun (meetingHands k m r)) signs)) (4 * ((m * m + r * r) * (m * m + r * r)) * 4) := by
   refine signs_turn.times ((spun_turns (Int.mul_pos some some) fun c => ?_).times signs_turn)

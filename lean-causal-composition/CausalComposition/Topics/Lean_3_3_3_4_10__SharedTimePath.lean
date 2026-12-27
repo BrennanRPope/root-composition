@@ -134,7 +134,7 @@ theorem Meeting.on_mul (m : Meeting I V) {G : I → Bool} {u w : Arrows I V} (ou
   rw [Int.mul_comm (total _), ← total_times]
   exact total_congr fun p => by rw [same]; constructive_ring
 
-theorem Only.on (m : Meeting I V) {G : I → Bool} {u : Arrows I V} (only : Only G u) (ha : G m.first = true) (hb : G m.second = true) : Only G (m.on u) := fun x y h => by
+theorem Meeting.on_only (m : Meeting I V) {G : I → Bool} {u : Arrows I V} (only : Only G u) (ha : G m.first = true) (hb : G m.second = true) : Only G (m.on u) := fun x y h => by
   show (total fun p => _) = total fun p => _
   exact total_congr fun p => by
     rw [h _ ha, h _ hb, only (m.set x p) (m.set y p) fun k hk => by unfold Meeting.set put; rw [h k hk]]
@@ -185,7 +185,7 @@ theorem pasts_first {G : I → Bool} {u w : Arrows I V} (on : Only G u) (off : O
         | false => rfl
         | true => have := hF _ (inside m.first (.inl rfl) tF); rw [ga] at this; cases this
       obtain ⟨r, u', w', on', off', free, e⟩ := pasts_first on off l _ F (by rw [grown tE]; exact hE) (by rw [same tF]; exact hF)
-      exact ⟨r, m.on u', w', Only.on m on' ga gb, off', fun n hn => ⟨(clear (free n hn).1).1, (free n hn).2⟩,
+      exact ⟨r, m.on u', w', Meeting.on_only m on' ga gb, off', fun n hn => ⟨(clear (free n hn).1).1, (free n hn).2⟩,
         (congrArg m.on e).trans ((Meeting.on_run_comm m _ r fun n hn => (clear (free n hn).1).2).trans (congrArg (run r) (Meeting.on_mul m off' ga gb)))⟩
     | false =>
       cases tF : m.touches F with
@@ -196,7 +196,7 @@ theorem pasts_first {G : I → Bool} {u w : Arrows I V} (on : Only G u) (off : O
         have turn := Meeting.on_mul (G := fun k => !G k) (u := w') (w := u') m on'' (by show (!G m.first) = true; rw [ga]; rfl) (by show (!G m.second) = true; rw [gb]; rfl)
         have turn : m.on (fun x => u' x * w' x) = fun x => u' x * m.on w' x := by
           rw [show (fun x => u' x * w' x) = fun x => w' x * u' x from funext fun _ => Int.mul_comm .., turn]; exact funext fun _ => Int.mul_comm ..
-        exact ⟨r, u', m.on w', on', Only.on m off' (by show (!G m.first) = true; rw [ga]; rfl) (by show (!G m.second) = true; rw [gb]; rfl), fun n hn => ⟨(free n hn).1, (clear (free n hn).2).1⟩,
+        exact ⟨r, u', m.on w', on', Meeting.on_only m off' (by show (!G m.first) = true; rw [ga]; rfl) (by show (!G m.second) = true; rw [gb]; rfl), fun n hn => ⟨(free n hn).1, (clear (free n hn).2).1⟩,
           (congrArg m.on e).trans ((Meeting.on_run_comm m _ r fun n hn => (clear (free n hn).2).2).trans (congrArg (run r) turn))⟩
       | false =>
         obtain ⟨r, u', w', on', off', free, e⟩ := pasts_first on off l E F (by rw [same tE]; exact hE) (by rw [same tF]; exact hF)

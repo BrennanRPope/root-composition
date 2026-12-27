@@ -85,7 +85,7 @@ At the floor's edge, one third for each of three directions, c is zero: a path n
 2. one mirror after the other is a step whose every part ticks by the pull above;
 3. it reaches one cell, along one direction, in one tick;
 4. on a finite world it is a step of the log, so it keeps squares;
-5. a path moves along a direction with odds equal to that direction's strength, and stays with the odds left over, c² out of N.
+5. the thing on a path moves along a direction with odds equal to that direction's strength, and stays with the odds left over, c² out of N.
 
 *Pass:* one argument for any number of directions. *Miss:* a different trick for two and for three directions; a part that reaches further; strengths that the floor allows but the mirrors don't.
 

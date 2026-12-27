@@ -349,7 +349,7 @@ theorem odds_among (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int)
   · rw [ite_eq_left e, ite_eq_left e, second]
   · rw [ite_eq_right e, ite_eq_right e, Int.zero_mul]
 
-/-- **A path stays with the odds left over.**
+/-- **The thing on a path stays with the odds left over.**
 Plain words: one tick after it stood at a cell, the thing that follows the path is found there in c² out of N runs.
 Formal: in a world where a step leads to another cell, N · share(found at j) = c², with N = c² + Σ sᵢ². -/
 theorem odds_of_staying (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C)
@@ -362,7 +362,7 @@ theorem odds_of_staying (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat →
   · rw [ite_eq_left (decide_eq_true e), show unit j i = 1 from ite_eq_left e, Int.mul_one]
   · rw [ite_eq_right fun k => e (of_decide_eq_true k), show unit j i = 0 from ite_eq_right e, Int.mul_zero]
 
-/-- **A path moves along a direction with that direction's strength.**
+/-- **The thing on a path moves along a direction with that direction's strength.**
 Plain words: one tick after it stood at a cell, the thing that follows the path is found one step along the direction i, one way or the other, in sᵢ² out of N runs.
 Formal: N · share(found at nextᵢ j or backᵢ j) = sᵢ², where those two cells lie beside j along i only and two steps don't lead back. -/
 theorem odds_of_a_direction (sh : LocalShares Moves.Fraction) (c : Int) (s : Nat → Int) (o : Nat → Row C) (n : Nat) (h : Space o n) (some : 0 < whole c s n) (p : Corner n) (j : C) (i : Nat) (hi : i < n)

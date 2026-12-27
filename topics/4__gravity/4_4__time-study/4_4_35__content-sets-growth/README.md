@@ -117,7 +117,7 @@ for what energy does to ties. That page shows on paper that no rule can, by losi
 ## Assumptions
 
 - One direction of space. The bend is read with corner patches a quarter of the side long; the paper argument is for the smooth limit.
-- Put in by hand: the rule and its strength, a first row, the number of starts each place begins with, starts laid out in rows and evenly over each place, and the paths of the marks. **How content moves is not set by the rule.**
+- Put in by hand: the rule and its strength, a first row, the number of starts each place begins with, starts laid out in rows and evenly over each place, and how the marks move. **How content moves is not set by the rule.**
 - "Place" is bookkeeping: a stretch of 40 events in the first row, and what grows out of it. The rule acts on whole places, so it is local down to that size and no finer.
 - C1, C2 and C9 are exact. The rest are counts from histories of about ten million events, with the pull and the starts kept as decimals.
 - No quantum state was run.
