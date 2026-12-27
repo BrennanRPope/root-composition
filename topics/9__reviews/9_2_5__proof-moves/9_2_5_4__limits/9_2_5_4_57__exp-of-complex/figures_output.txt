@@ -1,0 +1,3 @@
+1 + x <= e^x on the grid: True
+weighted mean of e^s and e^t at least e^mean: True
+|e^z - 1| <= e^x |z| for x >= 0: True

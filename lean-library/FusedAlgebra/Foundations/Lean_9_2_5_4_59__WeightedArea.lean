@@ -1,3 +1,17 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_4_59__WeightedArea: the area under a falling weight times a steady curve (tree 9.2.5.4.59)
+  ==============================================================================================================================
+
+  Core Lean 4 only (no mathlib, no `sorry`, no real numbers, no choice). Page:
+  topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_59__weighted-area/README.md.
+
+  The box areas of page 9.2.5.4.26 take a height that is a rising curve times a falling one. A wave is neither. But a curve g
+  that never falls faster than some speed L becomes rising once the ramp L·t + M is added, so
+  F·g = F·(g + L·t + M) − F·(L·t + M), two shapes that box areas already read. The samples of F·g on finer and finer grids settle
+  to that area, with an error below any ε. Section 1 has the small tools: a number within a fraction of zero on both sides.
+
+  Known: the Riemann integral of a monotone function times a Lipschitz one. Mathlib: `intervalIntegral`.
+-/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_57__ExpOfComplex
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 
@@ -11,7 +25,9 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-/-- closedness -/
+/-! ## 1. Numbers and fractions that bound them -/
+
+/-- If x + ε is not negative for every fraction ε > 0, neither is x. -/
 theorem nonneg_of_nonneg_add_ofQ (x : BracketConstructiveReal α) (every : ∀ ε : α, 0 < ε → (NonnegPart.ofConstructiveReals (α := α)).nonneg (x + BracketConstructiveReal.ofQ ε)) :
     (NonnegPart.ofConstructiveReals (α := α)).nonneg x := by
   induction x using BracketConstructiveReal.ind with
@@ -22,7 +38,7 @@ theorem nonneg_of_nonneg_add_ofQ (x : BracketConstructiveReal α) (every : ∀ �
         rw [← BracketConstructiveReal.mk_add]; show _ = BracketConstructiveReal.mk X + BracketConstructiveReal.ofQ ε - 0; constructive_ring)).mp this)
     exact ⟨X, rfl, b⟩
 
-/-- comparing squares -/
+/-- If y ≥ 0 and x² ≤ y², then x ≤ y. -/
 theorem nonneg_sub_of_sq (x y : BracketConstructiveReal α) (nonnegative : (NonnegPart.ofConstructiveReals (α := α)).nonneg y)
     (squares : (NonnegPart.ofConstructiveReals (α := α)).nonneg (y * y - x * x)) : (NonnegPart.ofConstructiveReals (α := α)).nonneg (y - x) := by
   induction x using BracketConstructiveReal.ind with | h X => induction y using BracketConstructiveReal.ind with | h Y =>
@@ -43,8 +59,10 @@ theorem nonneg_sub_of_sq (x y : BracketConstructiveReal α) (nonnegative : (Nonn
   have p : 0 < (X.lo n - Y.hi n) * (X.lo n + Y.hi n) := OrderedFieldFacts.mul_pos (by constructive_linarith) (by constructive_linarith)
   constructive_linarith
 
+/-- **x is within the fraction q of zero**, on both sides. Standard term: |x| ≤ q. -/
 abbrev Bounded (x : BracketConstructiveReal α) (q : α) : Prop := (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost x (BracketConstructiveReal.ofQ q)
 
+/-- Every constructive real is within some fraction of zero. -/
 theorem exists_bounded (x : BracketConstructiveReal α) : ∃ q : α, 0 ≤ q ∧ Bounded x q := by
   let P := NonnegPart.ofConstructiveReals (α := α)
   induction x using BracketConstructiveReal.ind with
@@ -63,19 +81,30 @@ theorem exists_bounded (x : BracketConstructiveReal α) : ∃ q : α, 0 ≤ q �
       rw [BracketConstructiveReal.ofQ_add _ (X.lo 0)] at r
       exact (congrArg P.nonneg (by show _ + BracketConstructiveReal.ofQ (X.lo 0) + (_ - BracketConstructiveReal.ofQ (X.lo 0)) = _; constructive_ring)).mp (P.add r down)
 
+/-- Bounds add. -/
 theorem bounded_add {x y : BracketConstructiveReal α} {p q : α} (first : Bounded x p) (second : Bounded y q) : Bounded (x + y) (p + q) :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_congr rfl (BracketConstructiveReal.ofQ_add _ _).symm ((NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_add first second)
+
+/-- Bounds multiply. -/
 theorem bounded_mul {x y : BracketConstructiveReal α} {p q : α} (first : Bounded x p) (second : Bounded y q) : Bounded (x * y) (p * q) :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_congr rfl (BracketConstructiveReal.ofQ_mul _ _).symm ((NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_mul NonnegPart.half_add_half first second)
+
+/-- A bound can be widened. -/
 theorem bounded_mono {x : BracketConstructiveReal α} {p q : α} (bound : Bounded x p) (wider : p ≤ q) : Bounded x q :=
   (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost_mono bound ((congrArg _ (BracketConstructiveReal.ofQ_sub _ _)).mp (ofQ_nonneg (show 0 ≤ q - p by constructive_linarith)))
+
+/-- Equal numbers have the same bounds. -/
 theorem bounded_congr {x y : BracketConstructiveReal α} {p : α} (same : x = y) (bound : Bounded x p) : Bounded y p := same ▸ bound
 
-/-- the sampled sum on grid n -/
+/-! ## 2. Samples settle to a box area -/
+
+/-- **The sampled sum on grid n**: the heights at the left ends of the boxes, times the box width.
+    Standard terms: a left Riemann sum; the rectangle rule (numerical analysis). -/
 def sampleSum {a b : α} (H : α → BracketConstructiveReal α) (n : Nat) : BracketConstructiveReal α :=
   rsum (fun i => H (boxPoint a b n i) * BracketConstructiveReal.ofQ (boxWidth a b n)) (boxCount n)
 
-/-- samples settle to the area -/
+/-- **Samples settle to the area**: from some grid on, the sampled sum is within ε of the box area.
+    Shape: each sample lies between the floor and the ceiling of its box, and floors and ceilings close in. -/
 theorem sample_sums_settle_to_the_area {a b : α} (B : BoxHeights a b) (H : α → BracketConstructiveReal α)
     (same : ∀ t ht, H t = BracketConstructiveReal.mk (B.height t ht)) (ε : α) (positive : 0 < ε) :
     ∃ N, ∀ n, N ≤ n → (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
@@ -108,13 +137,16 @@ theorem sample_sums_settle_to_the_area {a b : α} (B : BoxHeights a b) (H : α �
   exact ⟨(congrArg P.nonneg (by show _ + (_ + (BracketConstructiveReal.mk B.area - BracketConstructiveReal.ofQ _)) = _; constructive_ring)).mp (P.add gap' (P.add under area_above)),
     (congrArg P.nonneg (by show _ + (_ + (BracketConstructiveReal.ofQ _ - BracketConstructiveReal.mk B.area)) = _; constructive_ring)).mp (P.add gap' (P.add above area_under))⟩
 
-/-- a falling weight on [0,1] -/
+/-! ## 3. A falling weight times a steady curve -/
+
+/-- **A falling weight** on [0, 1]: a height at every fraction, never negative and never rising. -/
 structure FallingWeight (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α] where
   height : Heights (0 : α) 1
   nonneg : ∀ t ht, ofRat (0 : α) ≤ height t ht
   falls : ∀ x y hx hy, x ≤ y → height y hy ≤ height x hx
 
-/-- a curve that never falls faster than `speed`, and never goes below −`depth` -/
+/-- **A steady curve** on [0, 1]: it never falls faster than `speed`, and never goes below −`depth`.
+    Standard term: a one-sided Lipschitz function. -/
 structure SteadyCurve (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α] where
   value : α → Bracket α
   speed : α
@@ -124,6 +156,7 @@ structure SteadyCurve (α : Type) [Field α] [LE α] [LT α] [Std.IsLinearOrder 
   falls_at_most : ∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → value x ≤ add (value y) (ofRat (speed * (y - x)))
   at_least : ∀ x, 0 ≤ x → x ≤ 1 → ofRat (0 : α) ≤ add (value x) (ofRat depth)
 
+/-- The weight times the curve with its ramp added: rising times falling. -/
 def tiltedProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 : α) 1 where
   le := OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
   rising t _ := add (g.value t) (ofRat (g.speed * t + g.depth))
@@ -139,6 +172,7 @@ def tiltedProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0
     show (g.value x).lo n + (g.speed * x + g.depth) ≤ (g.value y).hi n + (g.speed * y + g.depth); constructive_linarith
   falls := F.falls
 
+/-- The weight times the ramp alone: rising times falling. -/
 def rampProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 : α) 1 where
   le := OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
   rising t _ := ofRat (g.speed * t + g.depth)
@@ -152,15 +186,20 @@ def rampProduct (F : FallingWeight α) (g : SteadyCurve α) : RisingFalling (0 :
     show g.speed * x + g.depth ≤ g.speed * y + g.depth; constructive_linarith
   falls := F.falls
 
+/-- **The area under weight times curve**, from 0 to 1.
+    Plain words: tilt the curve until it only rises, take the area, then take the tilt's own area away.
+    Formal: ∫ F·(g + L·t + M) − ∫ F·(L·t + M). Standard term: ∫₀¹ F(t)·g(t) dt. -/
 def weightedArea (F : FallingWeight α) (g : SteadyCurve α) : BracketConstructiveReal α :=
   BracketConstructiveReal.mk (tiltedProduct F g).toBoxHeights.area - BracketConstructiveReal.mk (rampProduct F g).toBoxHeights.area
 
-/-- the weight as a function on all fractions (0 outside) -/
+/-- The weight as a function on all fractions, 0 outside [0, 1]. -/
 def FallingWeight.heightAt (F : FallingWeight α) (t : α) : BracketConstructiveReal α :=
   if ht : 0 ≤ t ∧ t ≤ 1 then BracketConstructiveReal.mk (F.height t ht) else 0
 
+/-- Inside [0, 1] it is the height itself. -/
 theorem FallingWeight.heightAt_eq (F : FallingWeight α) (t : α) (inside : 0 ≤ t ∧ t ≤ 1) : F.heightAt t = BracketConstructiveReal.mk (F.height t inside) := dite_eq_left inside
 
+/-- **Samples of weight times curve settle to the weighted area**, within any ε from some grid on. -/
 theorem sample_sums_settle_to_the_weighted_area (F : FallingWeight α) (g : SteadyCurve α) (ε : α) (positive : 0 < ε) :
     ∃ N, ∀ n, N ≤ n → (NonnegPart.ofConstructiveReals (α := α)).sizeAtMost
       (sampleSum (a := 0) (b := 1) (fun t => F.heightAt t * BracketConstructiveReal.mk (g.value t)) n - weightedArea F g) (BracketConstructiveReal.ofQ ε) := by

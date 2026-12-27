@@ -1,3 +1,21 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_4_60__CosineAreaOffTheLine: a falling, concave weight has a cosine area with zeros only on the line (tree 9.2.5.4.60)
+  =========================================================================================================================================================
+
+  Core Lean 4 only (no mathlib, no `sorry`, no real numbers, no choice). Page:
+  topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_60__cosine-area-off-the-line/README.md.
+
+  Page 9.2.5.4.56 proves this for a total in whole steps, with a margin. Here the steps shrink and the total becomes an area.
+
+  The wave is e^(tζ) + e^(−tζ) = 2·cosh(tζ) with ζ = V + iU, which is 2·cos(zt) for z = U − iV; so V is how far z is off the
+  real line. Its two parts are steady curves, so the area under weight times wave is a number (page 9.2.5.4.59). On each grid the
+  whole-step margin holds, the samples settle to the area, and a bound that holds for numbers as close as you like holds for the
+  numbers themselves:
+      |ζ|⁴·|area|² ≥ (V·F(0)·(1 − e^(−V)))²,
+  where F(1) = 0 and the weight bends down. No step uses the weight's slope.
+
+  Known: that the zeros are real is due to Pólya (1918). The margin: not found stated in a short search (Dec 27, 2026), unsure.
+-/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_56__FallingConcaveWeights
 import FusedAlgebra.Foundations.Lean_9_2_5_4_59__WeightedArea
 
@@ -13,11 +31,15 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-/-- the whole-step total over N equal steps, times the step -/
+/-! ## 1. The margin on one grid -/
+
+/-- **The whole-step total**, N equal steps of length δ: δ·(h 0 + Σ h(j+1)·(e^((j+1)δz) + e^(−(j+1)δz))). -/
 def cosineSum (h : Nat → BracketConstructiveReal α) (z : BracketConstructiveComplex α) (N : Nat) (δ : BracketConstructiveReal α) : BracketConstructiveComplex α :=
   ComplexNumber.ofReal δ * (ComplexNumber.ofReal (h 0) + rsum (fun j => ComplexNumber.ofReal (h (j + 1)) *
     (expOfComplex (((j + 1 : Nat) : BracketConstructiveComplex α) * (ComplexNumber.ofReal δ * z)) + expOfComplex (-(((j + 1 : Nat) : BracketConstructiveComplex α) * (ComplexNumber.ofReal δ * z))))) N)
 
+/-- **The margin on one grid.** Page 9.2.5.4.56's margin, at the step w = e^(δz) and with N·δ = 1:
+    (e^(δv))²·|z|⁴·|total|² ≥ (v·h 0·(1 − e^(−v)))², v the real part of z. -/
 theorem whole_step_cosine_total_off_the_line_at_least_a_margin (z : BracketConstructiveComplex α) (forward : (NonnegPart.ofConstructiveReals (α := α)).nonneg z.re)
     (N : Nat) (δ : BracketConstructiveReal α) (δ_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg δ)
     (steps : (N : BracketConstructiveReal α) * δ = 1) (h : Nat → BracketConstructiveReal α) (ends_at_zero : h N = 0)
@@ -78,15 +100,18 @@ theorem whole_step_cosine_total_off_the_line_at_least_a_margin (z : BracketConst
         - (r * r') * (r * r') * ((N : BracketConstructiveReal α) * δ) * ((N : BracketConstructiveReal α) * δ) * (z.re * (h 0 * q) * (z.re * (h 0 * q))) := by constructive_ring
     _ = _ := by rw [undo, steps]; constructive_ring
 
-/-- the pair of waves e^{tz} + e^{-tz} -/
+/-! ## 2. The waves are steady -/
+
+/-- **The pair of waves** e^(tz) + e^(−tz), which is 2·cosh(tz). -/
 def twoWaves (z : BracketConstructiveComplex α) (t : BracketConstructiveReal α) : BracketConstructiveComplex α :=
   expOfComplex (ComplexNumber.ofReal t * z) + expOfComplex (-(ComplexNumber.ofReal t * z))
 
+/-- A number times a pair scales both parts. -/
 theorem ofReal_mul_re_im (t : BracketConstructiveReal α) (z : BracketConstructiveComplex α) :
     ComplexNumber.ofReal t * z = ⟨t * z.re, t * z.im⟩ :=
   ComplexNumber.ext (by show t * z.re - 0 * z.im = t * z.re; constructive_ring) (by show t * z.im + 0 * z.re = t * z.im; constructive_ring)
 
-/-- |(A+B)|^2 ≤ 2|A|^2+2|B|^2 -/
+/-- |a + b|² ≤ 2|a|² + 2|b|², for lengths squared. -/
 theorem squaredNorm_add_le (P : NonnegPart (BracketConstructiveReal α)) (a b : BracketConstructiveComplex α) :
     P.nonneg (2 * squaredNorm a + 2 * squaredNorm b - squaredNorm (a + b)) := by
   refine (congrArg P.nonneg ?_).mp (ChebyshevCircle.squaredNorm_nonneg P (a - b))
@@ -94,6 +119,7 @@ theorem squaredNorm_add_le (P : NonnegPart (BracketConstructiveReal α)) (a b : 
     - ((a.re + b.re) * (a.re + b.re) + (a.im + b.im) * (a.im + b.im))
   constructive_ring
 
+/-- **The waves are steady**: from x to x + d the pair moves by at most 2·e^(re z)·|z|·d, squared. -/
 theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward : (NonnegPart.ofConstructiveReals (α := α)).nonneg z.re)
     (x d : BracketConstructiveReal α) (start_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg x) (step_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg d)
     (end_at_most_one : (NonnegPart.ofConstructiveReals (α := α)).nonneg (1 - (x + d))) :
@@ -157,17 +183,22 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
   rw [change]
   exact (congrArg P.nonneg (by constructive_ring)).mp (P.add (P.add (P.two_mul one) (P.two_mul two)) (squaredNorm_add_le P (expOfComplex i * (expOfComplex j - 1)) (expOfComplex (-(i + j)) * (1 - expOfComplex j))))
 
-/-- the complex number V + iU of two brackets -/
+/-- The complex number V + iU of two bracketed numbers. -/
 def complexOfNumbers (V U : Bracket α) : BracketConstructiveComplex α := ⟨BracketConstructiveReal.mk V, BracketConstructiveReal.mk U⟩
 
+/-- Scaling a bracket by a fraction multiplies its number by that fraction. -/
 theorem mk_scale (c : α) (X : Bracket α) : BracketConstructiveReal.mk (scale c X) = BracketConstructiveReal.ofQ c * BracketConstructiveReal.mk X :=
   BracketConstructiveReal.sound (equal_of_points fun n => ⟨_, _, scale_holds _ (holds_lo _ n), mul_holds (ofRat_holds _ n) (holds_lo _ n), rfl⟩)
 
+/-- The real part of e^(tζ) + e^(−tζ), ζ = V + iU, as a bracket. -/
 def waveRe (V U : Bracket α) (t : α) : Bracket α :=
   add (mul (expOfNumber (scale t V)) (cosOfNumber (scale t U))) (mul (expOfNumber (neg (scale t V))) (cosOfNumber (neg (scale t U))))
+
+/-- The imaginary part of e^(tζ) + e^(−tζ), ζ = V + iU, as a bracket. -/
 def waveIm (V U : Bracket α) (t : α) : Bracket α :=
   add (mul (expOfNumber (scale t V)) (sinOfNumber (scale t U))) (mul (expOfNumber (neg (scale t V))) (sinOfNumber (neg (scale t U))))
 
+/-- The two brackets are the two parts of the pair of waves. -/
 theorem twoWaves_eq (V U : Bracket α) (t : α) :
     twoWaves (complexOfNumbers V U) (BracketConstructiveReal.ofQ t) = ⟨BracketConstructiveReal.mk (waveRe V U t), BracketConstructiveReal.mk (waveIm V U t)⟩ := by
   unfold twoWaves; rw [ofReal_mul_re_im]
@@ -175,10 +206,11 @@ theorem twoWaves_eq (V U : Bracket α) (t : α) :
     + expOfComplex (-⟨BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk V, BracketConstructiveReal.ofQ t * BracketConstructiveReal.mk U⟩) = _
   rw [← mk_scale, ← mk_scale]; rfl
 
-/-- a fraction above 4·(e^V)²·|z|² -/
+/-- A fraction at or above 2·e^V·|ζ|, the fastest the waves can move. -/
 def waveSpeed (V U : Bracket α) : α :=
   (scale 4 (mul (mul (expOfNumber V) (expOfNumber V)) (add (mul V V) (mul U U)))).hi 0 + 1
 
+/-- Its square is at or above 4·(e^V)²·|ζ|². -/
 theorem waveSpeed_sq (V U : Bracket α) : 0 ≤ waveSpeed V U ∧ (NonnegPart.ofConstructiveReals (α := α)).nonneg
     (BracketConstructiveReal.ofQ (waveSpeed V U) * BracketConstructiveReal.ofQ (waveSpeed V U)
       - 4 * (expOfConstructiveReal (complexOfNumbers V U).re * expOfConstructiveReal (complexOfNumbers V U).re * squaredNorm (complexOfNumbers V U))) := by
@@ -199,7 +231,7 @@ theorem waveSpeed_sq (V U : Bracket α) : 0 ≤ waveSpeed V U ∧ (NonnegPart.of
   show BracketConstructiveReal.ofQ (B.hi 0) - _ + _ = (BracketConstructiveReal.ofQ (B.hi 0) + 1) * (BracketConstructiveReal.ofQ (B.hi 0) + 1) - _
   constructive_ring
 
-/-- both parts move at most speed·d -/
+/-- Each part falls by at most speed times distance. -/
 theorem waveRe_sub_le_and_waveIm_sub_le (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) (x y : α) (start_nonneg : 0 ≤ x) (ordered : x ≤ y) (end_at_most_one : y ≤ 1) :
     (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ (waveSpeed V U * (y - x))
         - (BracketConstructiveReal.mk (waveRe V U x) - BracketConstructiveReal.mk (waveRe V U y))) ∧
@@ -228,15 +260,18 @@ theorem waveRe_sub_le_and_waveIm_sub_le (V U : Bracket α) (nonnegative : ofRat 
   exact ⟨nonneg_sub_of_sq _ _ reach ((congrArg P.nonneg (by constructive_ring)).mp (P.add bound (P.mul_self (p' - q')))),
     nonneg_sub_of_sq _ _ reach ((congrArg P.nonneg (by constructive_ring)).mp (P.add bound (P.mul_self (p - q))))⟩
 
+/-- At t = 0 the pair is 2. -/
 theorem twoWaves_zero (z : BracketConstructiveComplex α) : twoWaves z 0 = ⟨2, 0⟩ := by
   have z0 : ComplexNumber.ofReal (0 : BracketConstructiveReal α) * z = 0 := by
     show (0 : BracketConstructiveComplex α) * z = 0; constructive_ring
   unfold twoWaves; rw [z0, show -(0 : BracketConstructiveComplex α) = 0 by constructive_ring, expOfComplex_zero]
   exact ComplexNumber.ext (by show (1 : BracketConstructiveReal α) + 1 = 2; constructive_ring) (by show (0 : BracketConstructiveReal α) + 0 = 0; constructive_ring)
 
+/-- X ≤ Y + Z, read off Z − (X − Y) not being negative. -/
 theorem le_add_of_nonneg_sub {X Y Z : Bracket α} (gap_nonneg : (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.mk Z - (BracketConstructiveReal.mk X - BracketConstructiveReal.mk Y))) :
     X ≤ add Y Z := (NonnegPart.le_iff_nonneg _ _).2 ((congrArg (NonnegPart.ofConstructiveReals (α := α)).nonneg (by rw [← BracketConstructiveReal.mk_add]; constructive_ring)).mp gap_nonneg)
 
+/-- A curve that starts at or above 0 and falls at most C per unit stays at or above −C on [0, 1]. -/
 theorem zero_le_add_of_nonneg {A B : Bracket α} {C x : α} (speed_nonneg : 0 ≤ C) (at_most_one : x ≤ 1) (start : (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.mk A))
     (steady : (NonnegPart.ofConstructiveReals (α := α)).nonneg (BracketConstructiveReal.ofQ (C * (x - 0)) - (BracketConstructiveReal.mk A - BracketConstructiveReal.mk B))) :
     ofRat (0 : α) ≤ add B (ofRat C) := by
@@ -249,6 +284,7 @@ theorem zero_le_add_of_nonneg {A B : Bracket α} {C x : α} (speed_nonneg : 0 �
   show _ = BracketConstructiveReal.mk B + BracketConstructiveReal.ofQ C - 0
   rw [e]; constructive_ring
 
+/-- The real part of the waves, as a steady curve. -/
 def steadyWaveRe (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : SteadyCurve α where
   value := waveRe V U
   speed := waveSpeed V U
@@ -260,6 +296,7 @@ def steadyWaveRe (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : Stead
     have start : BracketConstructiveReal.mk (waveRe V U 0) = 2 := congrArg ComplexNumber.re ((twoWaves_eq V U 0).symm.trans (twoWaves_zero _))
     exact zero_le_add_of_nonneg (waveSpeed_sq V U).1 hx1 (by rw [start]; exact ofQ_nonneg (α := α) (q := 2) (by constructive_linarith)) (waveRe_sub_le_and_waveIm_sub_le V U nonnegative 0 x OrderedFieldFacts.le_refl hx hx1).1
 
+/-- The imaginary part of the waves, as a steady curve. -/
 def steadyWaveIm (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : SteadyCurve α where
   value := waveIm V U
   speed := waveSpeed V U
@@ -271,13 +308,18 @@ def steadyWaveIm (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : Stead
     have start : BracketConstructiveReal.mk (waveIm V U 0) = 0 := congrArg ComplexNumber.im ((twoWaves_eq V U 0).symm.trans (twoWaves_zero _))
     exact zero_le_add_of_nonneg (waveSpeed_sq V U).1 hx1 (by rw [start]; exact (NonnegPart.ofConstructiveReals (α := α)).zero) (waveRe_sub_le_and_waveIm_sub_le V U nonnegative 0 x OrderedFieldFacts.le_refl hx hx1).2
 
-/-- twice the area under F(x) cos(z x), for z = U - iV -/
+/-! ## 3. The cosine area, and the limit -/
+
+/-- **Twice the cosine area** of a weight F at z = U − iV: 2·∫₀¹ F(t)·cos(zt) dt.
+    Formal: the pair of weighted areas under F·Re(e^(tζ) + e^(−tζ)) and F·Im(e^(tζ) + e^(−tζ)), ζ = V + iU.
+    Standard terms: the cosine transform of F at a complex frequency; the characteristic function of the even weight F(|t|). -/
 def cosineArea (F : FallingWeight α) (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) : BracketConstructiveComplex α :=
   ⟨weightedArea F (steadyWaveRe V U nonnegative), weightedArea F (steadyWaveIm V U nonnegative)⟩
 
+/-- A whole number as a complex number is the whole number on the real line. -/
 theorem natCast_ofReal (j : Nat) : ((j : Nat) : BracketConstructiveComplex α) = ComplexNumber.ofReal ((j : Nat) : BracketConstructiveReal α) := rfl
 
-/-- the whole-step total is the sample minus one small box -/
+/-- The whole-step total is the sampled sum with one box δ·F(0) taken away. -/
 theorem cosineSum_eq_sampleSum (F : FallingWeight α) (V U : Bracket α) (n : Nat) (last : F.heightAt 1 = 0) :
     cosineSum (fun j => F.heightAt (boxPoint 0 1 n j)) (complexOfNumbers V U) (boxCount n) (BracketConstructiveReal.ofQ (boxWidth (0 : α) 1 n))
       = ⟨sampleSum (a := 0) (b := 1) (fun t => F.heightAt t * BracketConstructiveReal.mk (waveRe V U t)) n, sampleSum (a := 0) (b := 1) (fun t => F.heightAt t * BracketConstructiveReal.mk (waveIm V U t)) n⟩
@@ -331,7 +373,7 @@ theorem cosineSum_eq_sampleSum (F : FallingWeight α) (V U : Bracket α) (n : Na
   have key : ∀ o S : BracketConstructiveComplex α, δ * (o + S) = δ * (2 * o + S) - δ * o := fun o S => by constructive_ring
   exact key _ _
 
-/-- a fraction small enough for a coefficient -/
+/-- For any ε > 0 and k ≥ 0 there is a q in (0, 1] with 4kq ≤ ε. -/
 theorem exists_mul_le (ε k : α) (positive : 0 < ε) (nonnegative : 0 ≤ k) : ∃ q : α, 0 < q ∧ q ≤ 1 ∧ 4 * (k * q) ≤ ε := by
   have D : 0 < 4 * (k + 1) + ε := by constructive_linarith
   have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt D)
@@ -345,11 +387,13 @@ theorem exists_mul_le (ε k : α) (positive : 0 < ε) (nonnegative : 0 ≤ k) : 
     have e : ε * ((4 * (k + 1) + ε) * (4 * (k + 1) + ε)⁻¹) = 4 * (k * (ε * (4 * (k + 1) + ε)⁻¹)) + ε * (4 * (4 * (k + 1) + ε)⁻¹ + ε * (4 * (k + 1) + ε)⁻¹) := by constructive_ring
     rw [i] at e; constructive_linarith
 
+/-- From some grid on, the boxes are thinner than q. -/
 theorem exists_forall_boxWidth_le (q : α) (positive : 0 < q) : ∃ N, ∀ n, N ≤ n → boxWidth (0 : α) 1 n ≤ q := by
   obtain ⟨N, small⟩ := halving_to_zero (fun j => boxWidth (0 : α) 1 j) (fun j => by show boxWidth 0 1 j / 2 * 2 ≤ boxWidth 0 1 j; constructive_linarith) q positive
   exact ⟨N, fun n late => OrderedFieldFacts.le_trans (boxWidth_anti (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one) late) small⟩
 
-/-- the limit step on numbers -/
+/-- **A bound survives the limit.** If numbers as close as you like to 1, A and B satisfy e·Z²·(a² + b²) ≥ M, then
+    Z²·(A² + B²) ≥ M. -/
 theorem nonneg_sub_of_forall_exists_bounded (Z M A B : BracketConstructiveReal α)
     (close : ∀ η : α, 0 < η → η ≤ 1 → ∃ e a b : BracketConstructiveReal α, Bounded (e - 1) η ∧ Bounded (a - A) η ∧ Bounded (b - B) η ∧
       (NonnegPart.ofConstructiveReals (α := α)).nonneg (e * (Z * Z) * (a * a + b * b) - M)) :
@@ -378,7 +422,11 @@ theorem nonneg_sub_of_forall_exists_bounded (Z M A B : BracketConstructiveReal �
     rw [e]; constructive_linarith
   exact (congrArg P.nonneg (by constructive_ring)).mp (P.add margin gap.1)
 
-/-- **The cosine area keeps its distance from zero off the real line** -/
+/-- **The cosine area keeps its distance from zero off the line.**
+    Plain words: if a weight on [0, 1] falls to 0 and bends down, its cosine area can only vanish at real z, and off the real line
+    it is at least a stated amount.
+    Formal: |ζ|⁴·|cosineArea|² ≥ (V·F(0)·(1 − e^(−V)))² for ζ = V + iU, V ≥ 0, F(1) = 0 and 2F(x + d) ≥ F(x) + F(x + 2d).
+    Standard terms: the zeros of the cosine transform of a concave decreasing density are real (Pólya 1918). -/
 theorem cosine_area_of_falling_concave_weight_off_the_line_at_least_a_margin (F : FallingWeight α) (V U : Bracket α) (nonnegative : ofRat (0 : α) ≤ V) (last : F.heightAt 1 = 0)
     (weight_concave : ∀ x d : α, 0 ≤ x → 0 ≤ d → x + d + d ≤ 1 →
       (NonnegPart.ofConstructiveReals (α := α)).nonneg (2 * F.heightAt (x + d) - F.heightAt x - F.heightAt (x + d + d))) :

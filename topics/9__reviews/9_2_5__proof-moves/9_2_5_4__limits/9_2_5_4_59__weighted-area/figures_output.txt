@@ -1,0 +1,3 @@
+the tilted wave only rises, and is never negative: True
+the two areas subtract to the area: True
+the samples settle: True
