@@ -88,9 +88,9 @@ protected theorem total_fun_add (φ ψ : Nat → K → K) : ∀ l : List (CurveP
   | [] => by show (0 : K) = 0 + 0; constructive_ring
   | x :: l => by rw [total_cons, total_cons, total_cons, CurvePiece.total_fun_add φ ψ l]; constructive_ring
 
-theorem total_mul_left (c : K) (φ : Nat → K → K) : ∀ l : List (CurvePiece K), total (fun p μ => c * φ p μ) l = c * total φ l
+protected theorem total_fun_mul (c : K) (φ : Nat → K → K) : ∀ l : List (CurvePiece K), total (fun p μ => c * φ p μ) l = c * total φ l
   | [] => by show (0 : K) = c * 0; constructive_ring
-  | x :: l => by rw [total_cons, total_cons, total_mul_left c φ l]; constructive_ring
+  | x :: l => by rw [total_cons, total_cons, CurvePiece.total_fun_mul c φ l]; constructive_ring
 
 /-- The order of two totals doesn't matter. -/
 theorem total_comm (Φ : Nat → K → Nat → K → K) (m : List (CurvePiece K)) : ∀ l : List (CurvePiece K),
@@ -101,7 +101,7 @@ theorem total_comm (Φ : Nat → K → Nat → K → K) (m : List (CurvePiece K)
     | nil => rfl
     | cons y m ih => rw [total_cons, ← ih]; constructive_ring
   | x :: l => by
-    rw [total_cons, total_comm Φ m l, ← total_mul_left, ← CurvePiece.total_fun_add]; rfl
+    rw [total_cons, total_comm Φ m l, ← CurvePiece.total_fun_mul, ← CurvePiece.total_fun_add]; rfl
 
 /-- Two lists make the same curve when they come to the same, whatever the shapes tᵖ·e^(μt) are worth. -/
 instance instSameCurve (K : Type) [CommRing K] : Setoid (List (CurvePiece K)) :=
@@ -164,7 +164,7 @@ theorem total_fun_add (φ ψ : Nat → K → K) (f : ExponentialPolynomial K) :
   induction f using Quotient.ind; exact CurvePiece.total_fun_add φ ψ _
 
 theorem total_fun_mul (c : K) (φ : Nat → K → K) (f : ExponentialPolynomial K) : total (fun p μ => c * φ p μ) f = c * total φ f := by
-  induction f using Quotient.ind; exact CurvePiece.total_mul_left c φ _
+  induction f using Quotient.ind; exact CurvePiece.total_fun_mul c φ _
 
 theorem total_comm (Φ : Nat → K → Nat → K → K) (f g : ExponentialPolynomial K) :
     total (fun p μ => total (fun q ν => Φ p μ q ν) g) f = total (fun q ν => total (fun p μ => Φ p μ q ν) f) g := by
@@ -234,8 +234,9 @@ instance : CommRing (ExponentialPolynomial K) where
 
 end ExponentialPolynomial
 
-/-- **An exponential, and the areas under its curves**: `area p μ` is the area under tᵖ·e^(μt) from t = 0 to 1, pinned down by the one
-    rule that a curve's rate has its rise as area. -/
+/-- **An exponential, and the areas under its curves**: `area p μ` is the area under tᵖ·e^(μt) from t = 0 to 1. The one
+    rule asked of it is that a curve's rate has its rise as area. That fixes the areas wherever μ is known to be 0 or known to be apart
+    from 0. -/
 structure ExponentialAreas (K : Type) [CommRing K] where
   exp : K → K
   exp_zero : exp 0 = 1
@@ -394,14 +395,6 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
-omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
-theorem ofQ_zero_pow (p : Nat) : ofQ ((0 : α) ^ p) = 0 ^ p := by
-  cases p with
-  | zero => rw [Semiring.pow_zero, Semiring.pow_zero]; rfl
-  | succ p =>
-    rw [Semiring.pow_succ, Semiring.pow_succ, show (0 : α) ^ p * 0 = 0 by constructive_ring]
-    show (0 : BracketConstructiveReal α) = _; constructive_ring
-
 /-- **e and its areas on the constructive reals**: e^X, and the area under tᵖ·e^(Xt), for any constructive real X. -/
 def ofConstructiveReals : ExponentialAreas (BracketConstructiveReal α) where
   exp := Quotient.lift (fun X => BracketConstructiveReal.mk (expOfNumber X)) fun _ _ h => sound (expOfNumber_congr h)
@@ -412,7 +405,7 @@ def ofConstructiveReals : ExponentialAreas (BracketConstructiveReal α) where
   area p := Quotient.lift (fun X => BracketConstructiveReal.mk (areaUnderPowerTimesExp p X)) fun _ _ h => sound (areaUnderPowerTimesExp_congr p h)
   area_step p a := by
     induction a using BracketConstructiveReal.ind with | h A =>
-    rw [← ofQ_zero_pow]; exact sound (area_under_rate_of_power_times_exponential_equal_rise p A)
+    rw [show (0 : BracketConstructiveReal α) = ofQ 0 from rfl, ← BracketConstructiveReal.ofQ_pow]; exact sound (area_under_rate_of_power_times_exponential_equal_rise p A)
 
 end ConstructiveReals
 end ExponentialAreas

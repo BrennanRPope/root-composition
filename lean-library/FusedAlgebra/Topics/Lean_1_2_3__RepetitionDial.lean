@@ -72,9 +72,7 @@ def gbinom (a : Moves.Fraction) : Nat → Moves.Fraction
   | 0 => 1
   | n + 1 => gbinom a n * (a - (n : Moves.Fraction)) / ((n : Moves.Fraction) + 1)
 
-theorem natCast_succ_pos (n : Nat) : (0 : Moves.Fraction) < (n : Moves.Fraction) + 1 := by
-  have : (0 : Moves.Fraction) ≤ (n : Moves.Fraction) := OrderedFieldFacts.natCast_nonneg
-  constructive_linarith
+theorem natCast_succ_pos (n : Nat) : (0 : Moves.Fraction) < (n : Moves.Fraction) + 1 := OrderedFieldFacts.natCast_add_one_pos n
 
 /-- **The binomial series is the cell polynomial.** For k ≠ 0,
     C(1/k, n)·kⁿ = ∏_{j<n}(1 − jk)/n!. -/

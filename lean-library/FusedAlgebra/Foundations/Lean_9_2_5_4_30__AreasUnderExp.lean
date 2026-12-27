@@ -23,15 +23,12 @@ set_option linter.unusedSectionVars false
 /-- The weight of Xⁱ/i!: the area 1/(p + i + 1) under tᵖ⁺ⁱ. -/
 def areaWeight (p i : Nat) : α := (((p + i : Nat) : α) + 1)⁻¹
 
-theorem natCast_add_one_pos (n : Nat) : (0 : α) < (n : α) + 1 := by
-  have := OrderedFieldFacts.natCast_nonneg (α := α) (a := n); constructive_linarith
-
 theorem natCast_add_one_mul_areaWeight (p i : Nat) : (((p + i : Nat) : α) + 1) * areaWeight p i = 1 :=
-  Field.mul_inv_cancel (OrderedFieldFacts.ne_of_gt (natCast_add_one_pos _))
+  Field.mul_inv_cancel (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_add_one_pos _))
 
 theorem neg_one_le_areaWeight_and_le_one (p i : Nat) : -1 ≤ (areaWeight p i : α) ∧ (areaWeight p i : α) ≤ 1 := by
   have a := natCast_add_one_mul_areaWeight (α := α) p i
-  have b := natCast_add_one_pos (α := α) (p + i)
+  have b := OrderedFieldFacts.natCast_add_one_pos (α := α) (p + i)
   have w : (0 : α) ≤ areaWeight p i := inv_nonneg_of_pos b
   have n := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := p + i)) w
   constructor <;> constructive_linarith
@@ -57,7 +54,7 @@ theorem mul_seriesAt_add_mul_seriesAt (s : α) (p : Nat) : ∀ N,
     have term : expTerm s (N + 1) * ((N : α) + 1) = expTerm s N * s := by
       show expTerm s N * (s * ((N : α) + 1)⁻¹) * ((N : α) + 1) = _
       calc _ = expTerm s N * s * (((N : α) + 1) * ((N : α) + 1)⁻¹) := by constructive_ring
-        _ = _ := by rw [Field.mul_inv_cancel (OrderedFieldFacts.ne_of_gt (natCast_add_one_pos N))]; constructive_ring
+        _ = _ := by rw [Field.mul_inv_cancel (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_add_one_pos N))]; constructive_ring
     have shares : s * (areaWeight p N * expTerm s N) + (p : α) * (areaWeight (p - 1) (N + 1) * expTerm s (N + 1)) = expTerm s (N + 1) := by
       have w := natCast_add_one_mul_areaWeight (α := α) p N
       have e : s * (areaWeight p N * expTerm s N) = areaWeight p N * ((N : α) + 1) * expTerm s (N + 1) := by
@@ -82,11 +79,11 @@ theorem mul_seriesAt_add_mul_seriesAt (s : α) (p : Nat) : ∀ N,
           (s * (areaWeight p N * expTerm s N) + (p : α) * (areaWeight (p - 1) (N + 1) * expTerm s (N + 1))) := by constructive_ring
       _ = _ := by rw [ih, shares]; constructive_ring
 
-theorem areaUnderPowerTimesExp_congr (p : Nat) {X Y : Bracket α} (h : X ≈ Y) :
+theorem areaUnderPowerTimesExp_congr (p : Nat) {X Y : Bracket α} (same_exponent : X ≈ Y) :
     areaUnderPowerTimesExp p X ≈ areaUnderPowerTimesExp p Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
+  obtain ⟨s, hX, hY⟩ := shared_point_of_equal same_exponent n
   obtain ⟨N, hN⟩ : ∃ N, N = n + expStart (cutBound X) + expStart (cutBound Y) := ⟨_, rfl⟩
   exact ⟨_, trigOfNumber_holds _ (neg_one_le_areaWeight_and_le_one p) X hX (N := N) (by constructive_linarith),
     trigOfNumber_holds _ (neg_one_le_areaWeight_and_le_one p) Y hY (N := N) (by constructive_linarith)⟩

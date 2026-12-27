@@ -441,6 +441,10 @@ theorem natCast_inj {a b : Nat} : (Nat.cast a : α) = Nat.cast b ↔ a = b :=
 theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
   rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
 
+/-- A whole number plus one is above 0. -/
+theorem natCast_add_one_pos (n : Nat) : (0 : α) < (n : α) + 1 := by
+  rw [← Semiring.natCast_succ]; exact natCast_pos.mpr (Nat.succ_pos n)
+
 /-- **Casting whole numbers keeps order**: m ≤ n gives (m : α) ≤ (n : α). -/
 theorem intCast_le_intCast_of_le {m n : Int} (h : m ≤ n) : (Int.cast m : α) ≤ Int.cast n := by
   obtain ⟨k, hk⟩ := Int.le.dest h

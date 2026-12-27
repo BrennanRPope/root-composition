@@ -30,8 +30,12 @@ decide whether two forces are equal, or whether one is 0. On it both results hol
 The areas themselves come from one series, exp's own with its terms weighed by 1/(p + i + 1)
 ([Lean_9_2_5_4_30__AreasUnderExp.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__AreasUnderExp.lean)).
 
-**Assumptions.** The causes are independent and their list is finite. The built ring holds sums of the pieces above and no other
-curves; the Mathlib file covers every path with a continuous rate, and the theorems above cover any ring with a rate and an area.
+**Assumptions.** The causes are independent and their list is finite. The built ring holds sums of the pieces above, with p a
+whole number, and no other curves. It leaves out e^(−t²), where the force grows with time, and 1/(1 + t), for example. The Mathlib
+file stays for those: it covers every path with a continuous rate. The theorems above cover any ring with a rate and an area.
+
+**Next step.** The areas here are given by a series and pinned to their rule. Proving them equal to the area by boxes of page
+[9.2.5.4.14](../../9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_14__integral/README.md) would tie the two together.
 
 **Known vs new.** Exponential polynomials and their integrals are textbook calculus. Building them from totals, so that forces need
 not be compared, is only a way of writing them down.

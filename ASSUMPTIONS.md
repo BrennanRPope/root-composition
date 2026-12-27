@@ -237,7 +237,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm` | 27 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity` | 12 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic` | 12 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp` | 6 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp` | 5 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber` | 12 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog` | 33 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog` | 31 | 0 |
@@ -264,7 +264,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError` | 60 | 1 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail` | 5 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals` | 24 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals` | 25 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NonnegPart` | 16 | 9 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_53__NotNegative` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_54__ApartFromZero` | 4 | 0 |
@@ -299,7 +299,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing` | 87 | 46 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges` | 7 | 1 |
-| `FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts` | 135 | 114 |
+| `FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts` | 136 | 114 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` | 26 | 7 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Reflect` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts` | 26 | 8 |
@@ -321,7 +321,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk` | 6 | 6 |
 | `FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs` | 8 | 0 |
 | `FusedAlgebra.Topics.Lean_0_2_3__RungShape` | 18 | 3 |
-| `FusedAlgebra.Topics.Lean_0_2_6__ConstantForceCurves` | 41 | 5 |
+| `FusedAlgebra.Topics.Lean_0_2_6__ConstantForceCurves` | 40 | 5 |
 | `FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths` | 31 | 16 |
 | `FusedAlgebra.Topics.Lean_0_3_1__E` | 58 | 3 |
 | `FusedAlgebra.Topics.Lean_0_3_2__Pi` | 35 | 4 |
@@ -369,7 +369,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_1_8_1__EntropyKnots` | 12 | 1 |
 | `FusedAlgebra.Topics.Lean_2_1_1__CubeCorners` | 6 | 0 |
 | `FusedAlgebra.Topics.Lean_2_2_10__CubeSimplex` | 3 | 0 |
-| `FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit` | 8 | 1 |
+| `FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit` | 7 | 1 |
 | `FusedAlgebra.Topics.Lean_2_2_4__ShapeDials` | 16 | 3 |
 | `FusedAlgebra.Topics.Lean_2_2_7__RuleBreakers` | 14 | 0 |
 | `FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves` | 23 | 2 |

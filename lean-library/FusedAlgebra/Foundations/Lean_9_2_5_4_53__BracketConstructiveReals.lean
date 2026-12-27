@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace Moves.Limits.BracketConstructiveReals
 
@@ -208,6 +209,9 @@ instance : Lean.Grind.CommRing (BracketConstructiveReal α) where
     show ofQ ((OfNat.ofNat n : Int) : α) = ofQ (OfNat.ofNat n : α)
     rw [Ring.intCast_ofNat]
   intCast_neg := intCast_neg
+
+/-- A fraction's power, glued: ofQ (aⁿ) = (ofQ a)ⁿ. -/
+theorem ofQ_pow (a : α) (n : Nat) : ofQ (a ^ n) = ofQ a ^ n := Moves.map_pow ofQ rfl ofQ_mul a n
 
 end BracketConstructiveReal
 
