@@ -76,7 +76,8 @@ so don't write a second one here.
 - For a walk or a curve, `SmallCurves.lean` has one of each, whose places, lengths and faces can be worked out by hand, with a step of any
   size and a word read as a number.
 - For a whole-number table or a log of two tied readings, `lean-causal-composition/CausalCompositionTest/SmallTables.lean` writes a table
-  row by row, reads it back as rows, and has two turns and a log whose answers read their run alone.
+  row by row, reads it back as rows, and has two turns, a log whose answers read their run alone, a list of arrows and the four ends of
+  two pairs.
 - For a number that can't be printed, such as a constructive real, write an `example` that proves two particular numbers
   equal, or unequal by a step at which their brackets lie apart (`Lean_9_2_5_4_53__BracketConstructiveReals.lean`).
 - No theorems about the mathematics in these files. A fact worth proving goes in the library, once.
