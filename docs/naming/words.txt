@@ -94,6 +94,7 @@ below
 bend
 bending
 bends
+bent
 beside
 beta
 between
@@ -131,6 +132,7 @@ bump
 but
 by
 calm
+came
 cancel
 cancels
 cap
@@ -522,6 +524,7 @@ glue
 glued
 gluing
 gnomonic
+go
 goals
 goes
 gold
@@ -667,6 +670,7 @@ leaves
 leaving
 left
 leftover
+leg
 legal
 legs
 length
@@ -888,6 +892,7 @@ past
 pasts
 patch
 path
+paths
 patterns
 peaked
 per
@@ -1078,6 +1083,7 @@ shapes
 share
 shared
 shares
+sharpness
 shear
 shell
 shells
@@ -1339,6 +1345,8 @@ vertices
 view
 vortex
 vorticity
+wait
+waiting
 waits
 walk
 walks
@@ -1362,6 +1370,7 @@ what
 wheel
 when
 where
+while
 whole
 wider
 widest

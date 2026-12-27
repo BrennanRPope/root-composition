@@ -135,6 +135,7 @@ import CausalComposition.Topics.Lean_0_4_4_4_1__DiracSteps
 import CausalComposition.Topics.Lean_4_1_5__SpeedRuler
 import CausalComposition.Topics.Lean_4_1_6__CausalOrder
 import CausalComposition.Topics.Lean_4_1_7__TicksAlongAPath
+import CausalComposition.Topics.Lean_4_1_7_1__BentPaths
 import CausalComposition.Topics.Lean_4_4_29_32__WhyComplex
 import CausalComposition.Topics.Lean_4_4_29_32_1_3__ManyCells
 import CausalComposition.Foundations.Lean_9_2_5__PhysicsBridges
