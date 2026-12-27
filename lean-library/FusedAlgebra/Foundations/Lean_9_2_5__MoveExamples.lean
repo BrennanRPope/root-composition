@@ -94,7 +94,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Mov
 
 -- The three moves on a chain (page 9.2.5.9, the core).
 
--- move: yield aggregate relation by stepwise relation | query | candidate | Moves.yield_aggregate_relation_by_stepwise_relation, Moves.map_aggregate, def:CompositionCompatibleRelation
+-- move: yield aggregate relation by stepwise relation | query | candidate | Moves.yield_aggregate_relation_by_stepwise_relation, Moves.map_aggregate_of_any_operation, Moves.aggregate_property_of_any_operation, def:CompositionCompatibleRelation
 -- Example (setting: the property "even", kept by composing on dial 2): even numbers compose to an even number.
 example (l : List Int) (h : ∀ a ∈ l, a % 2 = 0) : (chain 2 l).aggregate % 2 = 0 := by
   have c := yield_aggregate_relation_by_stepwise_relation (op := circK 2) (e := 0) (.ofProperty (fun a : Int => a % 2 = 0) rfl
