@@ -2,7 +2,7 @@
   Fused Hyperoperation Algebra: fill, linger, spill at the landscape's border.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports FusedAlgebra.Lean_0_1__Base.
   LIBRARY NOTE: merged unchanged at FusedAlgebra/Topics/Lean_5_2_3__LeeYangSpill.lean after LeeYangCluster.
-  No exact twins. Its Int helper sq_nonneg' is now CircleOp.JetFields.sq_nonneg_int.
+  No exact twins. Its Int helper sq_nonneg' is now OrderedFieldFacts.mul_self_nonneg.
   Intended library path: FusedAlgebra/Topics/Lean_5_2_3__LeeYangSpill.lean (after LeeYangCluster).
 
   Repeat one landscape law with a fixed step x:  a ↦ a ⊕ x = (a + x + k·a·x)/(1 − q·a·x).
@@ -52,13 +52,13 @@ theorem border_orbit (u x t : R) :
 
 end Ring
 
--- `sq_nonneg'` (A square is never negative): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'` (A square is never negative): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- On the turning side the slowest step is bounded below by the distance to the border:
     4q·(1 + k·a + q·a²) ≥ 4q − k² for every a. -/
 theorem slowest_step (k q a : Int) : 4 * q * (1 + k * a + q * a * a) ≥ 4 * q - k * k := by
   have h := wall_square k q a
-  have hs := CircleOp.JetFields.sq_nonneg_int (2 * q * a + k)
+  have hs := OrderedFieldFacts.mul_self_nonneg (2 * q * a + k)
   constructive_linarith
 
 /-- On the turning side the step never stalls: if q > 0 and 4q > k², the step size is positive. -/

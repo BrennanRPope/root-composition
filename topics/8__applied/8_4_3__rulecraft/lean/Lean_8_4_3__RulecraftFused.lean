@@ -6,10 +6,9 @@
   "Rulecraft, in fused algebra" and to ../checks.py (numbers) and
   ../figures.py (pictures).
 
-  STATUS: UNCHECKED. Written in core Lean 4 only (no mathlib, no `sorry`),
-  in the same style as ../../../2__shapes/2_1_1__tesseract/Lean_2_1_1__ToricCharts.lean, which was compiled
-  with Lean 4.37.0-rc1. No Lean toolchain was at hand when this
-  file was written, so this copy was not compiled then. Every identity below
+  STATUS: UNCHECKED. Written in core Lean 4 only (no mathlib, no `sorry`).
+  No Lean toolchain was at hand when this file was written, so it was
+  not compiled then. Every identity below
   was checked symbolically with sympy in ../checks.py (section 0), so a
   failure would be a proof-script problem, not a false statement. Run it
   with `lean Lean_8_4_3__RulecraftFused.lean`.

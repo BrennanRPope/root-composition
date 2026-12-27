@@ -113,7 +113,7 @@ def pairTurn (turn : ComplexNumber R) : Nat → ComplexNumber R
   | paths + 1 => turn ^ paths * pairTurn turn paths
 
 theorem squaredNorm_pow_of_one {turn : ComplexNumber R} (whole : ComplexNumber.squaredNorm turn = 1) (n : Nat) : ComplexNumber.squaredNorm (turn ^ n) = 1 := by
-  rw [ComplexNumber.squaredNorm_pow, whole, Semiring.one_pow]
+  rw [ComplexNumber.squaredNorm_pow, whole, Lean.Grind.Semiring.one_pow]
 
 theorem squaredNorm_pairTurn {turn : ComplexNumber R} (whole : ComplexNumber.squaredNorm turn = 1) (paths : Nat) : ComplexNumber.squaredNorm (pairTurn turn paths) = 1 := by
   induction paths with

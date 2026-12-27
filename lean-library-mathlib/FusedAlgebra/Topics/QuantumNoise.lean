@@ -17,7 +17,7 @@ The noise channels of a qubit compose by the weighted circle operation
 
 * `QuantumNoise.Pauli`: a Pauli channel, the four chances of doing nothing, `X`, `Y` or `Z`, with
   composition `Pauli.comp` and the three coordinates `Pauli.lx`, `Pauli.ly`, `Pauli.lz` of its
-  point in the cube `[-1, 1]³`. `comp_lx`, `comp_ly`, `comp_lz`: composition multiplies the
+  point in the cube `[-1, 1]³`. `first_coordinate_of_composition_equal_product_of_first_coordinates`, `second_coordinate_of_composition_equal_product_of_second_coordinates`, `third_coordinate_of_composition_equal_product_of_third_coordinates`: composition multiplies the
   coordinates. `faces`: the four faces of the tetrahedron are the four chances.
 * `maj3`, `vote`: the 3-qubit repetition code's failure chance and its form in the polarization
   `l = 1 - 2 * p`; `vote_helps`: between the wall and the clean corner the vote always helps.
@@ -115,13 +115,13 @@ section CommRing
 
 variable [CommRing R]
 
-theorem comp_lx (p q : Pauli R) : (p.comp q).lx = p.lx * q.lx := by
+theorem first_coordinate_of_composition_equal_product_of_first_coordinates (p q : Pauli R) : (p.comp q).lx = p.lx * q.lx := by
   simp only [Pauli.comp, Pauli.lx]; ring
 
-theorem comp_ly (p q : Pauli R) : (p.comp q).ly = p.ly * q.ly := by
+theorem second_coordinate_of_composition_equal_product_of_second_coordinates (p q : Pauli R) : (p.comp q).ly = p.ly * q.ly := by
   simp only [Pauli.comp, Pauli.ly]; ring
 
-theorem comp_lz (p q : Pauli R) : (p.comp q).lz = p.lz * q.lz := by
+theorem third_coordinate_of_composition_equal_product_of_third_coordinates (p q : Pauli R) : (p.comp q).lz = p.lz * q.lz := by
   simp only [Pauli.comp, Pauli.lz]; ring
 
 /-- The total chance of a composed channel is the product of the totals. -/

@@ -50,11 +50,11 @@ theorem commuting_no_twist (k a b : R) (hk : ∀ x : R, k * x = x * k) (hab : a 
 
 end General
 
--- `sq_nonneg'` (The square of a difference is never negative (core Lean has no `Int.mul_self_nonneg`)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'` (The square of a difference is never negative (core Lean has no `Int.mul_self_nonneg`)): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 4ab ≤ (a + b)², with the gap exactly (a − b)². -/
 theorem four_mul_le (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
-  have h := CircleOp.JetFields.sq_nonneg_int (a - b)
+  have h := OrderedFieldFacts.mul_self_nonneg (a - b)
   have e : (a + b) * (a + b) = (a - b) * (a - b) + 4 * (a * b) := by constructive_ring
   constructive_linarith
 

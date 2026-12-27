@@ -108,7 +108,7 @@ theorem total_mul_pullOn {strength : I → I → Int} (equal_both_sides : ∀ i 
 /-- If the values, weighed by their own pulls, total nought, then every two linked clocks show the same. -/
 theorem eq_of_total_mul_pullOn_eq_zero [DecidableEq I] {strength : I → I → Int} (equal_both_sides : ∀ i j, strength i j = strength j i) (together : ∀ i j, 0 ≤ strength i j) {shown : I → Int}
     (total_eq_zero : (total fun j => shown j * pullOn strength shown j) = 0) (j i : I) (linked : strength j i ≠ 0) : shown i = shown j := by
-  have least : ∀ j i, 0 ≤ strength j i * ((shown i - shown j) * (shown i - shown j)) := fun j i => Int.mul_nonneg (together j i) (CircleOp.JetFields.sq_nonneg_int _)
+  have least : ∀ j i, 0 ≤ strength j i * ((shown i - shown j) * (shown i - shown j)) := fun j i => Int.mul_nonneg (together j i) (OrderedFieldFacts.mul_self_nonneg _)
   have squares : (total fun j => total fun i => strength j i * ((shown i - shown j) * (shown i - shown j))) = 0 := by
     have h := total_mul_pullOn equal_both_sides shown
     rw [total_eq_zero] at h; constructive_linarith

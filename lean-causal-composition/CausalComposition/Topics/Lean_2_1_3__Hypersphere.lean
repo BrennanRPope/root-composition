@@ -84,7 +84,7 @@ theorem tangent_sq (x y z : Int) :
 
 /-- **The norm multiplies** (Euler's four-square identity): what makes the polar split
     u = r·ω work on S³. -/
-theorem norm_mul (p q : Q) : norm (mul p q) = norm p * norm q := by
+theorem norm_of_product_equal_product_of_norms (p q : Q) : norm (mul p q) = norm p * norm q := by
   simp only [norm, mul]; constructive_ring
 
 /-! ## 2. Fock's map: a momentum p with |p|² = s lands on the unit 3-sphere -/
