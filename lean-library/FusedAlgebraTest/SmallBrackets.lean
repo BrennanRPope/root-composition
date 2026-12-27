@@ -43,10 +43,17 @@ def closingEvenly (q : Fraction) : Bracket Fraction :=
 /-- 2, both ends above 0: from 1 to 4, then from 3/2 to 3. -/
 def two : Bracket Fraction := closingOn 2 1 4 (3 / 2) 3 (by decide)
 
+/-- `two` is at least 0, which some definitions ask of their input. -/
 theorem ofRat_zero_le_two : Bracket.ofRat (0 : Fraction) ≤ two
   | 0 => (by decide : (0 : Fraction) ≤ 4)
   | 1 => (by decide : (0 : Fraction) ≤ 3)
   | _ + 2 => (by decide : (0 : Fraction) ≤ 2)
+
+/-- `two` is at least 1. -/
+theorem ofRat_one_le_two : Bracket.ofRat (1 : Fraction) ≤ two
+  | 0 => (by decide : (1 : Fraction) ≤ 4)
+  | 1 => (by decide : (1 : Fraction) ≤ 3)
+  | _ + 2 => (by decide : (1 : Fraction) ≤ 2)
 
 /-- 5, both ends above 0: from 2 to 7, then from 4 to 6. -/
 def five : Bracket Fraction := closingOn 5 2 7 4 6 (by decide)
@@ -54,6 +61,7 @@ def five : Bracket Fraction := closingOn 5 2 7 4 6 (by decide)
 /-- 1/2, with 0 between the ends at first: from −1 to 2, then from −1/2 to 1. -/
 def half : Bracket Fraction := closingOn (1 / 2) (-1) 2 (-1 / 2) 1 (by decide)
 
+/-- `half` is at least 0. -/
 theorem ofRat_zero_le_half : Bracket.ofRat (0 : Fraction) ≤ half
   | 0 => (by decide : (0 : Fraction) ≤ 2)
   | 1 => (by decide : (0 : Fraction) ≤ 1)

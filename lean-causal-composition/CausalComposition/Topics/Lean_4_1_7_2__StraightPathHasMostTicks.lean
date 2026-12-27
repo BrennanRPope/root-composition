@@ -37,12 +37,7 @@ def GoesStraight (path : List Leg) : Prop := path.Pairwise fun first second => s
 
 instance (path : List Leg) : Decidable (GoesStraight path) := inferInstanceAs (Decidable (path.Pairwise _))
 
-/-- What the square of the speed of light is multiplied by to give one is more than nought. -/
-theorem pos_of_mul_mul_self_eq_one {q c : Fraction} (light : q * (c * c) = 1) : 0 < q := by
-  have square : 0 < c * c := OrderedFieldFacts.mul_self_pos.mpr fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
-  exact OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff square).2 down))
-
-/-- **The loss of two legs goes by the square of the area that they span.** Plain words: the loss, times the loss and four times the product of the ticks, is four times the square of the area (in units where light goes one place in a tick). So a small bend loses very little: half the bend, a quarter of the loss.
+/-- **The loss of two legs goes by the square of the area that they span.** Plain words: the loss, times the loss and four times the product of the ticks, is four times the square of the area (in units where light goes one place in a tick). So a small bend loses very little: half the bend, nearly a quarter of the loss, and the nearer the smaller the bend.
 
 *Shape:* the area is the corner between the two legs, and the loss is as good as its square. *Known:* the square of the hyperbolic cosine is one more than the square of the sine. -/
 theorem loss_of_two_legs_goes_by_square_of_area {q c : Fraction} (light : q * (c * c) = 1) {first second : Leg} (whole_first : WholeTicks c first.step first.ticks) (whole_second : WholeTicks c second.step second.ticks) :
@@ -221,7 +216,7 @@ theorem clock_on_straight_path_counts_the_most {mark : V → Fraction} {turn : E
   rw [clock_of_bent_path_equal_ticks_of_its_legs_times_one_tick light same adds never_less undone start whole, clock_of_bent_path_equal_ticks_of_its_legs_times_one_tick light same adds never_less undone start whole_one]
   exact ⟨OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast.2 at_most) (OrderedFieldFacts.le_of_lt goes_on), fun bends => OrderedFieldFacts.mul_lt_mul_of_pos_right (OrderedFieldFacts.natCast_lt_natCast.2 (fewer bends)) goes_on⟩
 
-/-- **Near the straight path, arrows agree.** For quantum theory. Plain words: let an arrow go only by its clock's count, and let one tick move it by at most `size`. Compare the straight path with a bent one to the same end. Twice the ticks of the bent one, times how far apart the two arrows point, is at most the bent path's loss times that size. The loss goes by the square of the bend. Both paths are whole ticks long, so a bent one is at least one tick short. So its arrow nearly agrees with the straight one's when one tick turns an arrow a little and few ticks are lost, and such arrows add up.
+/-- **Near the straight path, arrows nearly agree.** For quantum theory. Plain words: let an arrow go only by its clock's count, and let one tick move it by at most `size`. Compare the straight path with a bent one to the same end. Twice the ticks of the bent one, times how far apart the two arrows point, is at most the bent path's loss times that size. The loss goes by the square of the bend. Both paths are whole ticks long, so a bent one is at least one tick short. So its arrow nearly agrees with the straight one's when one tick turns an arrow a little and few ticks are lost, and such arrows add up.
 
 *Shape:* the count is flat at its highest point. *Known:* the stationary phase of paths near the classical one. -/
 theorem arrow_of_path_near_the_straight_one_is_near {arrow : List Leg → UnitCircle Fraction} {mark : V → Fraction} {turn : Event → V → V → Fraction} {q c size : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
