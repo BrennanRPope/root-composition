@@ -24,7 +24,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
@@ -33,7 +33,7 @@ namespace ReflectionPositivity
 
 open Lean.Grind
 
--- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nn`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 1. The chain's multiplier -/
 
@@ -67,8 +67,8 @@ theorem sitePair_square (T F : Bool → Bool → Moves.Fraction) (hT : ∀ a b, 
 theorem site_rp (T F : Bool → Bool → Moves.Fraction) (hT : ∀ a b, T a b = T b a) : 0 ≤ sitePair T F := by
   rw [sitePair_square T F hT]
   simp only [sumB]
-  have := Moves.Missing.sq_nonneg (F false false * T false false + F false true * T true false)
-  have := Moves.Missing.sq_nonneg (F true false * T false true + F true true * T true true)
+  have := OrderedFieldFacts.mul_self_nonneg (F false false * T false false + F false true * T true false)
+  have := OrderedFieldFacts.mul_self_nonneg (F true false * T false true + F true true * T true true)
   constructive_linarith
 
 /-! ## 3. Link reflection: a positive slice -/
@@ -82,19 +82,19 @@ theorem link_rp (t11 t12 t22 f1 f2 : Moves.Fraction) (h11 : 0 ≤ t11) (h22 : 0 
   unfold linkPair
   by_cases h0 : t11 = 0
   · subst h0
-    have hs := Moves.Missing.sq_nonneg t12
+    have hs := OrderedFieldFacts.mul_self_nonneg t12
     have ht : t12 * t12 = 0 := by constructive_linarith
     have : t12 = 0 := by
       rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero ht with h | h <;> exact h
     subst this
-    have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg h22 (Moves.Missing.sq_nonneg f2)) (show (0:Moves.Fraction) ≤ 1 by decide)
+    have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg h22 (OrderedFieldFacts.mul_self_nonneg f2)) (show (0:Moves.Fraction) ≤ 1 by decide)
     constructive_linarith
   · have hpos : 0 < t11 := by constructive_arith
     have key : t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2)
         = (t11 * f1 + t12 * f2) * (t11 * f1 + t12 * f2) + (t11 * t22 - t12 * t12) * (f2 * f2) := by
       constructive_ring
-    have hA := Moves.Missing.sq_nonneg (t11 * f1 + t12 * f2)
-    have hB := OrderedFieldFacts.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by constructive_linarith) (Moves.Missing.sq_nonneg f2)
+    have hA := OrderedFieldFacts.mul_self_nonneg (t11 * f1 + t12 * f2)
+    have hB := OrderedFieldFacts.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg f2)
     have hprod : 0 ≤ t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2) := by
       rw [key]; constructive_linarith
     by_cases hneg : 0 ≤ f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2
@@ -201,7 +201,7 @@ theorem feynman_pairing_negative (ki c : Moves.Fraction) (hi : ki ≠ 0) (hc : c
     intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h1 | h1
     · exact hi h1
     · exact hc h1
-  have hs := Moves.Missing.sq_nonneg (ki * c)
+  have hs := OrderedFieldFacts.mul_self_nonneg (ki * c)
   have hne : ki * c * (ki * c) ≠ 0 := by
     intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h1 | h1 <;> exact hk h1
   unfold cmul

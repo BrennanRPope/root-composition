@@ -26,12 +26,12 @@
      s = 0 is the circle operation (called mult-add before 1.0), s = −1 the union of failures, s = −1/2 velocity
      addition with speed limit 2.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_5_2_4__DialPointProcesses.lean; merged unchanged; no exact twins. Its Moves.Fraction helper sq_nonneg'
-  is now Moves.Missing.sq_nonneg.
+  is now OrderedFieldFacts.mul_self_nonneg.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DialPointProcesses
@@ -117,12 +117,12 @@ theorem mode_fano (k x : Moves.Fraction) (hx : x ≠ 0) : modeVar k x / x = 1 + 
   unfold modeVar
   constructive_arith
 
--- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Fermion side (k ≤ 0) is sub-Poisson, boson side (k ≥ 0) super-Poisson. -/
 theorem fermion_subpoisson (k x : Moves.Fraction) (hk : k ≤ 0) : modeVar k x ≤ x := by
   rw [modeVar_expand]
-  have h := Moves.Missing.sq_nonneg x
+  have h := OrderedFieldFacts.mul_self_nonneg x
   have : k * (x * x) ≤ 0 := by
     have h2 : 0 ≤ (-k) * (x * x) := OrderedFieldFacts.mul_nonneg (by constructive_linarith) h
     constructive_linarith
@@ -130,7 +130,7 @@ theorem fermion_subpoisson (k x : Moves.Fraction) (hk : k ≤ 0) : modeVar k x �
 
 theorem boson_superpoisson (k x : Moves.Fraction) (hk : 0 ≤ k) : x ≤ modeVar k x := by
   rw [modeVar_expand]
-  have : 0 ≤ k * (x * x) := OrderedFieldFacts.mul_nonneg hk (Moves.Missing.sq_nonneg x)
+  have : 0 ≤ k * (x * x) := OrderedFieldFacts.mul_nonneg hk (OrderedFieldFacts.mul_self_nonneg x)
   constructive_linarith
 
 /-- Total variance over the modes of a region. -/

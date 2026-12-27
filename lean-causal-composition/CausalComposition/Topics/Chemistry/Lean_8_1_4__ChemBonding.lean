@@ -21,7 +21,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -58,7 +58,7 @@ theorem split_asymmetry (α β S : Moves.Fraction) :
 
 -- `one_pow_rat` (1ⁿ = 1 over Moves.Fraction (core has no lemma by this name)): covered by `OrderedFieldFacts.one_pow`, kept there (one proof per fact, Dec 17, 2026).
 
--- `sq_nonneg_rat` (Squares are nonnegative over Moves.Fraction): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg_rat` (Squares are nonnegative over Moves.Fraction): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The chain recurrence at landscape point (k, q): P 0 = 1, P 1 = k. -/
 def chainP (k q : Moves.Fraction) : Nat → Moves.Fraction
@@ -100,7 +100,7 @@ theorem band_square (t x : Moves.Fraction) : 4 * (t * t - x * t + 1) = (2 * t - 
 theorem no_root_in_band (t x : Moves.Fraction) (h : x * x < 4) : t * t - x * t + 1 ≠ 0 := by
   intro h0
   have hs := band_square t x
-  have hn : 0 ≤ (2 * t - x) * (2 * t - x) := Moves.Missing.sq_nonneg _
+  have hn : 0 ≤ (2 * t - x) * (2 * t - x) := OrderedFieldFacts.mul_self_nonneg _
   have : 0 < 4 - x * x := by constructive_linarith
   constructive_linarith
 
