@@ -54,7 +54,7 @@ set_option linter.unusedSectionVars false
 
 
 /-- Log of a whole power: log(x^m) = m·log x. -/
-theorem log_pow (x : α) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : α) (log x hx)
+theorem log_pow (x : α) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (OrderedFieldFacts.pow_pos hx) ≈ scale (m : α) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := OrderedFieldFacts.zero_lt_one) (OrderedFieldFacts.pow_zero x)]
     refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_one_equal_zero (α := α))) ?_
@@ -64,8 +64,8 @@ theorem log_pow (x : α) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos
       have h := scale_holds (0 : α) this
       simp only [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul] at h ⊢; exact h, rfl⟩
   | m + 1 => by
-    rw [log_congr (y' := x ^ m * x) (hy' := OrderedFieldFacts.mul_pos (pow_pos_of_pos hx m) hx) (OrderedFieldFacts.pow_succ x m)]
-    refine equal_trans (yield_log_of_product_equal_sum_of_logs (pow_pos_of_pos hx m) hx) ?_
+    rw [log_congr (y' := x ^ m * x) (hy' := OrderedFieldFacts.mul_pos (OrderedFieldFacts.pow_pos hx) hx) (OrderedFieldFacts.pow_succ x m)]
+    refine equal_trans (yield_log_of_product_equal_sum_of_logs (OrderedFieldFacts.pow_pos hx) hx) ?_
     refine equal_trans (add_congr (log_pow x hx m) (equal_refl _)) ?_
     have hm : (0 : α) ≤ (m : α) := OrderedFieldFacts.natCast_nonneg
     have e : ((m + 1 : Nat) : α) = (m : α) + 1 := Lean.Grind.Semiring.natCast_succ m
@@ -123,10 +123,10 @@ theorem log_two_centralBinomialRatio (m : Nat) :
         (((m + 1 : Nat) : α)⁻¹ * ((fact (2 * (m + 1)) : α) ^ 2)⁻¹)) := by
     unfold centralBinomialRatio
     rw [sixteen_pow, show (2 : α) ^ (4 * (m + 1) + 1) = 2 ^ (4 * (m + 1)) * 2 from OrderedFieldFacts.pow_succ _ _]; constructive_linarith
-  have p1 := pow_pos_of_pos h2 (4 * (m + 1) + 1)
-  have p2 := pow_pos_of_pos hf 4
+  have p1 := OrderedFieldFacts.pow_pos (n := 4 * (m + 1) + 1) h2
+  have p2 := OrderedFieldFacts.pow_pos (n := 4) hf
   have p3 : (0 : α) < ((m + 1 : Nat) : α)⁻¹ := OrderedFieldFacts.inv_pos.mpr hn
-  have p4 := pow_pos_of_pos hF 2
+  have p4 := OrderedFieldFacts.pow_pos (n := 2) hF
   have p4' : (0 : α) < (((fact (2 * (m + 1)) : α) ^ 2)⁻¹) := OrderedFieldFacts.inv_pos.mpr p4
   rw [log_congr (hy' := OrderedFieldFacts.mul_pos p1 (OrderedFieldFacts.mul_pos p2 (OrderedFieldFacts.mul_pos p3 p4'))) ew]
   have L := equal_trans (yield_log_of_product_equal_sum_of_logs p1 (OrderedFieldFacts.mul_pos p2 (OrderedFieldFacts.mul_pos p3 p4')))

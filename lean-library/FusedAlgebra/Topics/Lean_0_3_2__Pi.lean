@@ -18,13 +18,11 @@
   units (half of the circle operation's period 2πi).
 
   Proved here (all exact, no analysis):
-  * The gaussian circle operation: lift, commutative, associative, identity 0.
   * The lens: slope addition on pairs (num, den) IS multiplication of den + i·num;
     the conjugate lift multiplies too, so 1 + a(x ⊕ y) = (1 + a(x))(1 + a(y)).
-  * The circle |1 + a| = 1 is closed under the circle operation (norms multiply).
   * On the real line, the circle is exactly {0, −2}; and the slope ∞ lands on −2.
-  * The quarter step a = −1 + i: a ◯ a = −2 and four copies make 0
-    (slope 1 ⊕ 1 = 2/0 = ∞, four slope-1 steps come back to 0).
+  * The quarter step a = −1 + i lies on the circle, and in slopes 1 ⊕ 1 = 2/0 = ∞,
+    the parity point.
   * Machin (1706) and the other three two-term identities Størmer (1899) proved are
     the only ones, as exact Gaussian circle-operation identities: four steps of i/5 and one
     step back of i/239 land exactly on the 45° ray.
@@ -34,6 +32,11 @@
     fall, and each odd one sits above each even one (nested intervals).
   * Kernel check: the Machin combination of Gregory sums traps a number between
     3.14159265358979323846264338327950288419716939937510 and …511.
+
+  Proved elsewhere in the library: the operation's own facts, as 1 + (a ◯ b) =
+  (1 + a)(1 + b) (Lean_0_1__Base); the circle |1 + a| = 1 is closed under the
+  operation, and four quarter steps make 0 (Lean_7_2_2__ComplexAnalysis); two
+  quarter steps make −2 (Lean_3_1_5__EIPi).
 
   NOT proved here (core Lean has no reals, limits or trigonometry):
   * that these nested intervals close on pi = the half-period of the turning law,
@@ -60,8 +63,8 @@ facts are the ring's: `slope_of_circ_equal_product_of_slopes` (1 + (a ◯ b) = (
 `circ_zero`, and `slope_of_circ_power_equal_power_of_slope` for n copies, 1 + a^(◯n) = (1 + a)ⁿ. Lengths multiply by
 `ComplexNumber.squaredNorm_mul`, and `ComplexNumber.squaredNorm_conjugate` says that the mirror keeps them. -/
 
-/-- grouping does not matter in a product, as in every ring -/
-theorem mul_assoc' (a b c : ComplexNumber Int) : a * b * c = a * (b * c) := Lean.Grind.Semiring.mul_assoc a b c
+-- `mul_assoc'` (grouping does not matter in a product): same statement as `OrderedFieldFacts.mul_assoc`, kept there
+-- (one proof per fact, Dec 26, 2026).
 
 /-! ## 2. The circle around the wall -/
 

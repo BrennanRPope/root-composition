@@ -7,10 +7,7 @@
 Page: [page/index.html](page/index.html) (slug 9f53fea2-9e95-4578-854c-316b2d06687e)
 Rebuild: python3 figures.py && python3 page/build.py (writes page/index.html from page/template.html + SVGs).
 
-Lean: lean/Lean_0_1_7__JetFields.lean, 46 theorems, core Lean 4.37.0-rc1, compiled against the shared library;
-in a temp copy of the library all 1251 theorems pass Check (standard axioms, no sorry).
-It is in the shared library as lean-library/FusedAlgebra/Topics/Lean_0_1_7__JetFields.lean, built by build.sh and
-checked by CI on every push.
+Lean: [Lean_0_1_7__JetFields.lean](../../../lean-library/FusedAlgebra/Topics/Lean_0_1_7__JetFields.lean), in the library, core Lean only, standard axioms, no `sorry`; compiled and checked by CI on every push.
 
 Findings (all known math; the cube reading is the framework's):
 - k-jet = element of R[e]/e^(k+1); relative jets combine by x+y+xy (multiplicative formal group);

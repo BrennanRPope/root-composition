@@ -12,7 +12,7 @@ eigenvalue crosses −1). At k = −1 the same fold is the chance of seeing at l
 - index.html: the page (self-contained, all figures drawn as SVG by script; two sliders).
 - checks.py -> checks_output.txt: 48 of 48 checks pass (numpy, scipy, sympy; Nyström quadrature; 40000-sample CUE Monte Carlo).
   results.json: Volterra norm roots, Neumann misses, CUE kernel eigenvalues and count distributions, void chances.
-- lean/Lean_7_2_3__FunctionalAnalysis.lean: 35 theorems, compiles clean, no sorry, standard axioms; operator laws over noncommutative rings.
+- [Lean_7_2_3__FunctionalAnalysis.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_3__FunctionalAnalysis.lean): the theorems, in the library; no sorry, standard axioms; operator laws over noncommutative rings.
   See lean/README.md.
 
 ## Findings

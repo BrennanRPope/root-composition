@@ -59,17 +59,17 @@ def charpoly3 (x : M3 R) (t : R) : R :=
 /-- k = −1 is the characteristic polynomial at 1 (Fredholm's λ is −k). -/
 theorem det_one_sub_2 (x : TwoByTwoMatrix R) :
     determinant (add one (smul (-1) x)) = charpoly2 x 1 := by
-  rw [TwoByTwoMatrix.determinant_one_add_smul]; unfold charpoly2; constructive_ring
+  rw [TwoByTwoMatrix.determinant_of_one_plus_multiple_equal_quadratic_in_dial]; unfold charpoly2; constructive_ring
 
 theorem det_one_sub_3 (x : M3 R) :
     M3.det (M3.add M3.one (M3.smul (-1) x)) = charpoly3 x 1 := by
-  rw [M3.det_one_add_smul]; unfold charpoly3; constructive_ring
+  rw [M3.determinant_of_one_plus_multiple_equal_cubic_in_dial]; unfold charpoly3; constructive_ring
 
 /-- The top of the dial: det(I + kA) − k³·det A has only lower powers of k. -/
 theorem det_top (k : R) (x : M3 R) :
     M3.det (M3.add M3.one (M3.smul k x)) - k * k * k * M3.det x
       = 1 + k * M3.tr x + k * k * M3.e2 x := by
-  rw [M3.det_one_add_smul]; constructive_ring
+  rw [M3.determinant_of_one_plus_multiple_equal_cubic_in_dial]; constructive_ring
 
 /-! ## 3. Rotations at k = −1 -/
 
@@ -187,12 +187,12 @@ variable {K : Type} [Lean.Grind.Field K]
 /-- det(I + kA) = k²·p_A(−1/k) (2×2), for k ≠ 0. -/
 theorem determinant_one_add_smul_eq_mul_charpoly2 (k : K) (dial_nonzero : k ≠ 0) (x : TwoByTwoMatrix K) :
     determinant (add one (smul k x)) = k * k * charpoly2 x (-1 / k) := by
-  rw [TwoByTwoMatrix.determinant_one_add_smul]; unfold charpoly2; constructive_arith
+  rw [TwoByTwoMatrix.determinant_of_one_plus_multiple_equal_quadratic_in_dial]; unfold charpoly2; constructive_arith
 
 /-- det(I + kA) = (−k)³·p_A(−1/k) (3×3), for k ≠ 0. -/
 theorem det_charpoly3 (k : K) (hk : k ≠ 0) (x : M3 K) :
     M3.det (M3.add M3.one (M3.smul k x)) = -(k * k * k) * charpoly3 x (-1 / k) := by
-  rw [M3.det_one_add_smul]; unfold charpoly3; constructive_arith
+  rw [M3.determinant_of_one_plus_multiple_equal_cubic_in_dial]; unfold charpoly3; constructive_arith
 
 /-- The matrix sits on the wall of weight k exactly when −1/k is an eigenvalue. -/
 theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :

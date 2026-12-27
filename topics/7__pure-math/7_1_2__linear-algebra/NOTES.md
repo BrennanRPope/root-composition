@@ -1,10 +1,10 @@
 # Linear algebra from the circle operation (Nov 25, 2026)
 Page: [index.html](index.html) (slug 2b63cb86-ecf4-43fb-bbfe-a127715d93e0, version 1795589645-7228)
 - checks.py: 37/37 pass (checks_output.txt)
-- lean/Lean_7_1_2__LinearAlgebra.lean: 51 theorems, core Lean style, NOT COMPILED (no toolchain in the writing session).
-  Fold in as FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean. Heaviest proof: M3.det_mul (grind, maxHeartbeats 2000000).
+- Lean, in the library: [Lean_7_1_2__LinearAlgebra.lean](../../../lean-library/FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean) and, for the 2×2 matrix itself, [Lean_7_1_2__TwoByTwoMatrix.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_7_1_2__TwoByTwoMatrix.lean).
+  Heaviest proof: M3.det_mul.
 - Left out of Lean: n×n; non-triangular eigenvalues; exterior/symmetric powers and alpha-permanent dial;
-  3x3 Cauchy factoring; log/exp. 3x3 dial homomorphism proved over fields only (rings: sympy).
+  3x3 Cauchy factoring; log/exp. 3x3 dial homomorphism, over any commutative ring.
 Findings: see page ledger. Lead: KdV Hirota cube = det(I+M), M Cauchy-type (Sato; Poppe 1984).
 
 ## Dial sweep (Nov 25, 2026) — page version 1795590492-ba79

@@ -132,9 +132,9 @@ theorem timesFraction_value_equal {a b : α} (c : NumberCurve a b) (p : α → �
 /-- **u^n e^(−u^q) on [0, X]**, q = Q + 1, as a number curve. -/
 def fracCurve (n Q : Nat) (X : α) (hX : 0 ≤ X) : NumberCurve 0 X :=
   timesFraction (expNegPowCurve Q X hX) (fun u => u ^ n) (powSlope X n) (X ^ n) (negSumBound (X ^ (Q + 1)))
-    (powSlope_nonneg hX n) (X_pow_nonneg hX n) (negSumBound_nonneg (X_pow_nonneg hX (Q + 1))) (slope_pow n)
+    (powSlope_nonneg hX n) (OrderedFieldFacts.pow_nonneg hX) (negSumBound_nonneg (OrderedFieldFacts.pow_nonneg hX)) (slope_pow n)
     (pow_boundedBy n)
-    (fun _ u hu huX => expSum_neg_boundedBy (X_pow_nonneg hX (Q + 1)) _ (u ^ (Q + 1))
+    (fun _ u hu huX => expSum_neg_boundedBy (OrderedFieldFacts.pow_nonneg hX) _ (u ^ (Q + 1))
       (pow_between hu huX (Q + 1)).1 (pow_between hu huX (Q + 1)).2)
 
 theorem fracCurve_value (n Q : Nat) (X : α) (hX : 0 ≤ X) (u : α) (hu : 0 ≤ u ∧ u ≤ X) :

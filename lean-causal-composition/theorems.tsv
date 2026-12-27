@@ -378,11 +378,9 @@ CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.E_comm_H	p
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.E_sq_zero	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.J_comm_H	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.J_comm_anticomm	propext
-CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.add_comm'	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.coeffs_of_shifts	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.comm_sq	
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.dbl_sub	propext
-CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.eq_neg_of_add	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.eq_of_sub	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.lin_a	propext
 CausalComposition.Topics.Lean_3_1_8__EnergyShift	CircleOp.EnergyShift.lin_x	propext
@@ -1179,14 +1177,12 @@ CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rewind_identity	prope
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rung_two_barrier	propext
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.rung_two_mixer	propext
 CausalComposition.Topics.Lean_3_5_3__Tunnelling	Tunnelling.sphere_paths	propext
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.boost_mul	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.boost_mul_vel	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.cone_fixed	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.cone_fixed'	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.corner_tax	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_back	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_lift	propext, Quot.sound
-CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_vel	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.dop_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.gap_to_light	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.hyperbola	propext, Quot.sound
@@ -1197,6 +1193,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_minus	propext, 
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.kicks_plus	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_point	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.landscape_walls	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_k	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_natural_q	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.rung_one_is_multadd	propext, Quot.sound
@@ -1209,6 +1206,7 @@ CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_plus	propext,
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.squeeze_ratio	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.under_light	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velC_units	propext, Quot.sound
+CausalComposition.Topics.Lean_4_1_1__Relativity	Relativity.velocity_addition_equal_composition_through_squared_light_shift	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.corner_tiny	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.double_pulsar_within_error	propext, Quot.sound
 CausalComposition.Topics.Lean_4_1_2__BinaryPulsar	BinaryPulsar.drag_needed	propext, Quot.sound
@@ -1548,7 +1546,6 @@ CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.speed_
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Doppler.sq_pos_iff	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cancel'	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.cone_and_edge	propext
-CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.div_eq'	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.front_is_wall	propext, Quot.sound
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.lg_add	propext
 CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Front.mass_stays_behind	propext

@@ -41,7 +41,7 @@ theorem pow_sub_le_sub_pow {x y : α} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ Q : N
     have hd : 0 ≤ x - y := by constructive_linarith
     have hx : 0 ≤ x := by constructive_linarith
     have hA := (pow_between hd (show x - y ≤ x by constructive_linarith) (Q + 1)).1
-    have hC := X_pow_nonneg hy (Q + 1)
+    have hC := OrderedFieldFacts.pow_nonneg (n := Q + 1) hy
     have k1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (show x - y ≤ x by constructive_linarith) hA
     have k2 := OrderedFieldFacts.mul_le_mul_of_nonneg_right ih hx
     have k3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy hC

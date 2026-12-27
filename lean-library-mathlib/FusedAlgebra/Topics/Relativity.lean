@@ -19,11 +19,12 @@ Speeds are in units of light (`c = 1`). Velocity addition is
 
 ## Main results
 
-* `dop_vel`: velocity addition is the circle operation in disguise, `dop (vel u v) = dop u ✳ dop v`.
+* `velocity_addition_equal_composition_through_squared_light_shift`: velocity addition is
+  the circle operation in disguise, `dop (vel u v) = dop u ✳ dop v`.
 * `under_light`: two forward speeds under light add to a speed under light.
 * `kD_add_kN`, `kD_sub_kN`, `kicks_lift`: `n` equal kicks lift to the `n`-th power.
-* `boost_mul`, `boost_mul_boost`: boosts multiply as speeds velocity-add; `det_boost` and
-  `hyperbola` are the invariant `T ^ 2 - X ^ 2`.
+* `product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum`, `boost_mul_boost`:
+  boosts multiply as speeds velocity-add; `det_boost` and `hyperbola` are the invariant `T ^ 2 - X ^ 2`.
 * `rung_walls`: in natural units rung `s = t ^ 2` has walls `1 + (1 + t) * a` and
   `1 - (1 - t) * a`.
 
@@ -56,7 +57,8 @@ theorem gap_to_light (u v : K) (h : 1 + u * v ≠ 0) :
   unfold vel; field_simp; ring
 
 /-- **Velocity addition is the circle operation in disguise**: `dop (vel u v) = dop u ✳ dop v`. -/
-theorem dop_vel (u v : K) (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
+theorem velocity_addition_equal_composition_through_squared_light_shift (u v : K)
+    (hu : 1 - u ≠ 0) (hv : 1 - v ≠ 0) (huv : 1 + u * v ≠ 0) :
     dop (vel u v) = dop u ✳ dop v := by
   rw [dop, gap_to_light u v huv]
   unfold dop vel circ
@@ -98,7 +100,7 @@ def boost (u : R) : Matrix (Fin 2) (Fin 2) R := !![1, u; u, 1]
 
 /-- Boosts multiply as speeds velocity-add: `B u * B v = (1 + u * v) • B (vel u v)`, written
 without division. -/
-theorem boost_mul (u v : R) :
+theorem product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum (u v : R) :
     boost u * boost v = !![1 + u * v, u + v; u + v, 1 + u * v] := by
   rw [boost, boost, mul_fin_two]
   simp only [one_mul, mul_one]
@@ -111,7 +113,7 @@ theorem boost_mul_vel (u v : K) (h : 1 + u * v ≠ 0) : (1 + u * v) * vel u v = 
 /-- Boosts multiply as speeds velocity-add, in matrix form. -/
 theorem boost_mul_boost (u v : K) (h : 1 + u * v ≠ 0) :
     boost u * boost v = (1 + u * v) • boost (vel u v) := by
-  rw [boost_mul]
+  rw [product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [boost, boost_mul_vel u v h]
 

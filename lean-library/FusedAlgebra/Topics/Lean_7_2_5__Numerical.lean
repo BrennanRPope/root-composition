@@ -16,7 +16,7 @@
   * a chain of circle operations is a chain of Horner (fma) steps, and Bernoulli: a^(◯n) ≥ n·a.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean; merged unchanged. Since Dec 17, 2026 (one proof per fact) this file imports
   ComplexAnalysis and uses its corner_bound in place of its own circ_bound, and uses the shared Moves.Fraction helpers
-  (Moves.Missing.sq_nonneg and Moves.Limits.Gamma.X_pow_nonneg) in place of its local copies.
+  (Moves.Missing.sq_nonneg and OrderedFieldFacts.pow_nonneg) in place of its local copies.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
@@ -247,7 +247,7 @@ theorem gamma_lift {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ 
   | 0 => by rw [OrderedFieldFacts.pow_zero]; constructive_arith
   | n + 1 => by
     have ih := gamma_lift hu n
-    have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Moves.Fraction) ≤ 1 + u) n
+    have hp := OrderedFieldFacts.pow_nonneg (n := n) (by constructive_linarith : (0:Moves.Fraction) ≤ 1 + u)
     rw [OrderedFieldFacts.pow_succ]
     have hsq := OrderedFieldFacts.mul_nonneg hu hu
     have step : (1 + u) * (1 - ((n + 1 : Nat) : Moves.Fraction) * u) ≤ 1 - n * u := by

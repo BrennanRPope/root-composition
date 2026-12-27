@@ -131,7 +131,7 @@ theorem diag_conj (q : ℝ) (u v : ℂ) :
   apply Complex.ext <;> simp
 
 /-- In one dimension at `q = -1` the product is `(1 + u * v) • B (vel u v)`, as in
-`Relativity.boost_mul`. -/
+`Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum`. -/
 theorem boost_mul_real (u v : ℝ) :
     boost (-1) u * boost (-1) v =
       (!![1 + u * v, u + v; u + v, 1 + u * v] : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -317,7 +317,7 @@ theorem half_kick {K : Type*} [Field K] (t : K) : vel t t = 2 * t / (1 + t * t) 
 half-velocity is half a kick. -/
 theorem half_kick_ruler {K : Type*} [Field K] (t : K) (h : 1 - t ≠ 0) (h2 : 1 + t * t ≠ 0) :
     dop (vel t t) = dop t ✳ dop t :=
-  dop_vel t t h h h2
+  velocity_addition_equal_composition_through_squared_light_shift t t h h h2
 
 /-- Both parts of the twist's tangent `Y / X` come from the one corner `conj u * v`. -/
 theorem twist_from_corner (q : ℝ) (u v : ℂ) :

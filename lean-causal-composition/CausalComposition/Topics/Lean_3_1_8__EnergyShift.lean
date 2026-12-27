@@ -29,8 +29,8 @@ variable {R : Type} [Ring R]
 theorem dbl_sub (a b : R) (h : -(a + a) = -(b + b)) : (a - b) + (a - b) = 0 := by constructive_arith
 /-- In any ring, two elements whose difference is zero are equal. -/
 theorem eq_of_sub (a b : R) (h : a - b = 0) : a = b := by constructive_arith
-/-- In any ring, adding in either order gives the same element: a + b = b + a. -/
-theorem add_comm' (a b : R) : a + b = b + a := by constructive_arith
+-- `add_comm'` (a + b = b + a): same statement as `OrderedFieldFacts.add_comm`, kept there (one proof per fact, Dec
+-- 26, 2026).
 
 /-- The c-expansion of (B + cJ)² = −(H + c)² is its three coefficient equations.
     Stated for c = 0, 1, −1, which already determine the three coefficients. -/
@@ -62,7 +62,8 @@ theorem lin_a (q x a h : R) (hp : -q + x + a = -(q + (h + h) + 1))
     (hm : -q - x + a = -(q - (h + h) + 1)) : (a + 1) + (a + 1) = 0 := by constructive_arith
 theorem lin_x (q x a h : R) (hp : -q + x + a = -(q + (h + h) + 1))
     (hm : -q - x + a = -(q - (h + h) + 1)) : (x + (h + h)) + (x + (h + h)) = 0 := by constructive_arith
-theorem eq_neg_of_add (a b : R) (h : a + b = 0) : a = -b := by constructive_arith
+-- `eq_neg_of_add` (a + b = 0 gives a = −b): same statement as `OrderedFieldFacts.eq_neg_of_add_eq_zero`, kept there
+-- (one proof per fact, Dec 26, 2026).
 /-- Reading the c², c¹ coefficients of (B + cJ)² = −(H + c)² off the shifts c = ±1. -/
 theorem coeffs_of_shifts (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
     (h0 : B * B = -(H * H))
@@ -74,7 +75,7 @@ theorem coeffs_of_shifts (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   simp only [Semiring.mul_one, Semiring.one_mul] at hp hm
   have ha := no2 _ (lin_a _ _ _ _ hp hm)
   have hx := no2 _ (lin_x _ _ _ _ hp hm)
-  exact ⟨eq_neg_of_add _ _ ha, eq_neg_of_add _ _ hx⟩
+  exact ⟨OrderedFieldFacts.eq_neg_of_add_eq_zero ha, OrderedFieldFacts.eq_neg_of_add_eq_zero hx⟩
 
 /-- Step 1: J commutes with any combination BJ + JB, given J² = −1. -/
 theorem J_comm_anticomm (J B : R) (hJ : J * J = -1) :
@@ -106,7 +107,7 @@ theorem A2_from_A3_A4 (J B H : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have h : B * (B * J + J * B) = (B * J + J * B) * B := by
     have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by constructive_arith
     have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by constructive_arith
-    rw [e1, e2, hB, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, comm_sq J H hJH, add_comm']
+    rw [e1, e2, hB, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, comm_sq J H hJH, OrderedFieldFacts.add_comm]
   rw [hBJ, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   exact eq_of_sub _ _ (no2 _ (dbl_sub _ _ h))
 
