@@ -15,6 +15,7 @@ across
 act
 action
 add
+added
 adding
 addition
 additive
@@ -703,6 +704,7 @@ list
 listed
 lists
 lit
+little
 live
 local
 log
@@ -1420,4 +1422,6 @@ yield
 zero
 zeros
 zeta
+zigzag
+zigzags
 zip
