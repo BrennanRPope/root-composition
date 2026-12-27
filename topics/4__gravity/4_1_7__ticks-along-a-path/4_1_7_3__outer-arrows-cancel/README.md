@@ -58,11 +58,11 @@ Both rest on the one count of section 1, and the build checks that they do ([bot
 
 *Picture:* 20 ticks at home. On the left the counts fall evenly, which is what lets the arrows cancel. On the right they grow by the thousands before they fall. The straight path is the single one at nought.
 
-With 80 ticks at home, still more than four fifths of the arrows' whole length is left ([check S5](checks_output.txt)). So **why big things go straight doesn't follow yet** from free turns with every path counted once. *What it would take:* a weight on each turn, for the arrow and not for the clock. That is known to work on a grid at the speed of light, where each corner brings a small quarter-turned factor (Feynman and Hibbs 1965). What such a weight is here, and whether it can be derived, is open.
+With 80 ticks at home, still more than four fifths of the arrows' whole length is left ([check S5](checks_output.txt)). So **why big things go straight doesn't follow yet** from free turns with every path counted once. *What it would take:* a weight on each turn, for the arrow and not for the clock. That is known to work on a grid at the speed of light, where each corner brings a small quarter-turned factor (Feynman and Hibbs 1965). The [next page](../4_1_7_4__turns-make-the-tick/README.md) tries it.
 
 ## 5. Next steps
 
-- **What does a turn weigh in an arrow?** It adds no ticks. But each path counted once gives too much to the bent ones. Weights that keep the total of the squares, as in the exchanges of [3.3.3.4.33](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_33__paths-follow-clocks/README.md), are the first thing to try.
+- **What does a turn weigh in an arrow?** Tried on [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md), with legs at the speed of light, which have no ticks. There a turn weighs a quarter turn against going on, if waits keep their length, and all the zigzags of so many steps, wherever they end, come to one arrow.
 - **Two turns, or three.** With two turns the ticks no longer fix the path: it can swing like a linkage. So the ways can't be counted without saying which of them count.
 - **Step four, what ticks?** Still the open question of [the road](../README.md#5-next-steps).
 
