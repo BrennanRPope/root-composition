@@ -8,7 +8,7 @@
 
 **What this is.** A trial, and the part that [the page before](../4_1_7_4__turns-make-the-tick/README.md) left open: do big things go straight? For a clock that waits on the tiles they do, in Lean, by one argument for any number of steps and any weight of a turn but nought. The physics is known: a broad wave packet follows the classical path. The main file is [`Lean_4_1_7_5__NearZigzagsDecide.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_5__NearZigzagsDecide.lean). Nothing here is adopted, and no axiom is added.
 
-**Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from Feynman's checkerboard, because it lists every path once. **Nothing in the theory forces it.** [Section 5](#5-what-needs-the-tiles) says which lines of the proof need it.
+**Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from Feynman's checkerboard, because it lists every path once. **Nothing in the theory forces it.** It is the simplest version of a grid, not the most realistic one, so what is shown on the tiles is about the tiles and not yet about real space. [Section 5](#5-what-needs-the-tiles) says which lines of the proof need it.
 
 > **Names:** a *zigzag* and the *weights* of going on and of a turn are as on [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md). A *crowd* is an arrow at each place for each way of going. How far *astray* a place is counts how many more steps went one way than the other, so the straight path is astray by nought. A *stray* is a zigzag that misses a gate. The square of a crowd is the squares of its arrows added, and its *length* is said by that square.
 
@@ -19,7 +19,7 @@
 
 > **Start smooth, over 2W places. Go on for W times W steps, in M equal stretches, and keep the zigzags that are within one stretch of the straight path at the end of each. The others together come to at most 4·M²/(s·W) of the whole,** for a turn that weighs s (`strays_add_up_to_little`).
 
-So choose any small share of the way, one over M, and then W as large as you like. The kept zigzags are within twice that share of the straight path all along, and the strays come to as little as you like. A heavier turn helps too: *bigger things go straighter.*
+So choose any small share of the way, one over M, and then W as large as you like. The kept zigzags are within twice that share of the straight path all along, and the strays come to as little as you like. A heavier turn helps too: *on the tiles, bigger things go straighter.*
 
 The bound is a safe one and not a sharp one. It says something only once W is larger than 4·M²/s, and the bars in the picture fall faster than it does ([checks Z5 and Z6](checks_output.txt)).
 
