@@ -19,7 +19,8 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *The test it has to pass:* no drift on average for any observer. A crowd of streaming particles has an average motion, so it makes a wind, as the old ether did. Events scattered at random through space and time together don't.
 - *Beside it, our notes and not part of the conjecture:* an event is over at once and its record stays, which fits an append-only record. And events scattered by plain chance aren't quantum yet. Quantum theory needs the ways that something could happen
   to add up and cancel, as paths do. How brief events could do that is the open question for step four.
-- *Tried:* nothing yet.
+- *Tried:* adding arrows over events scattered at random, by two ways in print with borrowed weights, in numbers and in one line of space ([4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md)). No drift for a moving observer, as hoped. On average a clock goes straight. On a single scatter it does so only where
+  events lie dense for its wait, and the second way lets later events change the odds of earlier ones. So brief events can add up and cancel, but these weights don't keep the whole.
 - *Known:* a random scatter of points in flat spacetime has no preferred state of rest, not even one scatter by itself: no rule that treats all observers alike can read one off it (L. Bombelli, J. Henson and R. D. Sorkin, "Discreteness without symmetry
   breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
   links of such a net.

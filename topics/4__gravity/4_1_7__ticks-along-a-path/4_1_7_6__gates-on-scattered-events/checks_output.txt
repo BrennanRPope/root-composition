@@ -1,0 +1,10 @@
+PASS  S1: the page's table of strays, both tests, in percent: {'4,2': (90, 92), '4,8': (82, 83), '4,32': (79, 77), '8,2': (84, 95), '8,8': (73, 74), '8,32': (53, 51)}
+PASS  S2: the whole, squared, grows by e to the power wait / (4 x events to a square): 4,2 grew 2.56 (rule 2.63), 4,8 grew 1.26 (rule 1.27), 4,32 grew 1.06 (rule 1.06), 4,128 grew 1.03 (rule 1.02), 8,2 grew 43.9 (rule 47.5), 8,8 grew 2.64 (rule 2.63), 8,32 grew 1.27 (rule 1.27), 16,2 grew 3.68e+06 (rule 5.1e+06), 8,128 grew 1.04 (rule 1.06), 16,8 grew 44.5 (rule 47.5)
+PASS  S3: a start at one event doesn't go straight: at least 85% strays on each of 47 runs
+PASS  S4: a moving observer: strays differ by 0.05 of a percent on 600 scatters, with a standard error of 0.14
+PASS  S5: second test: later events change the odds of earlier ones by 1 to 4 points in a hundred
+PASS  S6: one scatter of 700 events: in the second test no odds between two events pass one (the most is 1.00)
+PASS  S7: leave out the last fifth of the events: the hop sums between earlier ones don't change, the second test's table does, by up to 18% of its largest entry
+PASS  S8: with one event to each Planck square the rule makes the whole, squared, grow by e in 9.3e+16 years for an electron and 1.5e+07 for a proton, in one line of space
+all pass
+8/8
