@@ -62,7 +62,7 @@ With 80 ticks at home, still more than four fifths of the arrows' whole length i
 
 ## 5. Next steps
 
-- **What does a turn weigh in an arrow?** Tried on [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md), with legs at the speed of light, which have no ticks. There a turn weighs a quarter turn against going on, and all the paths together, however often they turn, come to one arrow.
+- **What does a turn weigh in an arrow?** Tried on [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md), with legs at the speed of light, which have no ticks. There a turn weighs a quarter turn against going on, if waits keep their length, and all the zigzags of so many steps, wherever they end, come to one arrow.
 - **Two turns, or three.** With two turns the ticks no longer fix the path: it can swing like a linkage. So the ways can't be counted without saying which of them count.
 - **Step four, what ticks?** Still the open question of [the road](../README.md#5-next-steps).
 

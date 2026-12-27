@@ -20,13 +20,13 @@ Now give its arrow a weight at each step: one for going on, and one for turning.
 
 > **The total is one fixed mark, once for each step. The mark is the weight of going on and the weight of a turn, added** (`arrows_added_over_all_zigzags_make_one_mark_for_each_step`).
 
-One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none.
+One fixed mark for each tick is just what a waiting clock carries on [4.1.7](../README.md). So the tick of a waiting clock can be built from legs that have none. Going on and turning make it together. If a turn weighed nothing and going on kept the arrow's length, there would still be a mark for each step, and going on alone would have to turn the arrow. That the turns make the tick is the reading in which going on doesn't turn it.
 
 *Shape:* each step doubles the zigzags. Each half is the whole before it, once for going on and once for a turn.
 
 ## 2. Why a turn weighs a quarter turn
 
-A clock can wait in two ways: with its two directions alike, or opposed. Turning then adds to the mark of a step, or takes from it. Ask one thing, that waiting changes no arrow's length, for both.
+A clock can wait in two ways: with its two directions alike, or opposed. Alike, every zigzag counts as it is. Opposed, those that end going the other way count with a minus, so a turn's weight does too. Turning then adds to the mark of a step, or takes from it. Ask one thing, that waiting changes no arrow's length, for both.
 
 > **That holds exactly when the squares of the two weights make one, and the weight of a turn stands at a right angle to the weight of going on** (`waits_keep_length_if_and_only_if_turn_at_right_angle`).
 
@@ -34,7 +34,7 @@ Feynman's factor i at each corner is that right angle. Here it isn't put in. It 
 
 *Shape:* the two diagonals of a box are equal only if its corner is square.
 
-**With these weights all the zigzags cancel down to one arrow,** however often they may turn (`arrows_of_all_zigzags_come_to_one_arrow`). On the page before, with every path counted once, they didn't.
+**With these weights all the zigzags of so many steps, wherever they end, cancel down to one arrow,** however often they may turn (`arrows_of_all_zigzags_come_to_one_arrow`). The page before asked it of paths that come home to one place, each counted once, and those didn't cancel.
 
 **The size isn't fixed.** Four fifths and three fifths will do, and so will three fifths and four fifths (`size_of_turn_weight_is_left_open`). In the known physics the size is the mass. So how fast the clock ticks is still put in by hand.
 
@@ -69,10 +69,10 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 | Part | Without the tiles |
 |---|---|
 | A leg at the speed of light has no ticks | Holds as it stands |
-| A turn weighs a quarter turn, if waits keep their length | Holds as it stands: it speaks only of the two weights |
-| One zigzag's arrow doesn't go by its clock | Holds as it stands: two legs at the speed of light are enough |
+| A turn weighs a quarter turn, if waits keep their length | The line itself speaks only of two weights and holds as it stands. To read it as two kinds of wait takes steps that can be counted and just two directions |
+| One zigzag's arrow doesn't go by its clock | Holds as it stands, for paths that come in with a direction: two legs at the speed of light are enough |
 | All zigzags together make one mark for each step | Needs steps that can be counted one after the other, but no places in rows |
-| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets) |
+| The ticks squared count the zigzags that turn back once | Needs the tiles. The area of the rectangle is still the ticks squared, so among scattered events the number inside it would stand in for the count, on average (known for causal sets: Bombelli, Lee, Meyer and Sorkin 1987) |
 | The total to a place spreads as a wave | Needs the tiles. This is the part that a sum over scattered events would have to do anew |
 
 ## 6. What is still missing
@@ -86,6 +86,7 @@ That makes two pictures, and they shouldn't be mixed. In one the legs tick and t
 
 - One line of space, flat, with one speed of light. Every step is of one size, so there is a grid of light: square tiles that stand still, put in by hand. In section 3 two observers use steps of different sizes to the right and to the left.
 - **Put in by hand:** the arrows of different zigzags add. A zigzag's arrow is the weights of its steps, multiplied. The weights are the same everywhere and for both directions. Every zigzag counts once.
+- A zigzag comes in with a direction, so its first step goes on or turns too. In section 3 it comes in going left and goes out going right.
 - In section 2, that waiting changes no arrow's length, for a clock whose directions are alike and for one where they are opposed.
 - "A clock that waits" is the total over all ends. The arrow at one place alone gets shorter as the crowd spreads.
 - Section 3 counts turns back, each with one weight. That is the same as a weight for each step and turn, up to a factor for the number of steps ([check W5](checks_output.txt), not in Lean).

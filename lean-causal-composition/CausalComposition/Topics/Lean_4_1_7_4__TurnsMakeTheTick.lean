@@ -11,10 +11,10 @@
   2. `arrows_added_over_all_zigzags_make_one_mark_for_each_step`: over so many steps the total is one fixed mark, once for each step. Going on and turning make that mark together.
   3. `waits_keep_length_if_and_only_if_turn_at_right_angle`: arrows of waits keep their length just when the weight of a turn is a quarter turn from that of going on, and the two squares make one. Then all the zigzags, twice as many for each step more, come to one arrow's length: `arrows_of_all_zigzags_come_to_one_arrow`. How large a turn weighs stays open: `size_of_turn_weight_is_left_open`.
   4. `little_square_of_zigzags`: how zigzags to one place are counted by their turns. Both results that follow rest on it.
-  5. For relativity, `square_of_ticks_counts_zigzags_with_one_turn_back`. For quantum theory, `total_of_arrows_goes_round_little_square`.
+  5. For relativity, `square_of_ticks_counts_zigzags_with_one_turn_back`. For quantum theory, `total_of_arrows_goes_round_little_square_of_zigzags`.
   6. `arrow_of_one_zigzag_does_not_go_by_ticks`: for one zigzag alone, "the arrow goes only by the clock's count" can't hold.
 
-  Known physics: Feynman's checkerboard, where the weight of a turn is the mass, and the wave rule of a particle with mass on a grid of light. That the arrows of different paths add is put in by hand.
+  Known physics: Feynman's checkerboard, where the weight of a turn is the mass, and the wave rule of a particle with mass on a grid of light. That the arrows of different paths add is put in by hand. So are the square tiles that the zigzags run on: they stand still, with one line of space, and are borrowed from the checkerboard to list every path once.
 -/
 import CausalComposition.Topics.Lean_4_1_7_3__OuterArrowsCancel
 
@@ -198,7 +198,7 @@ theorem total_of_arrows_goes_round_little_square_of_zigzags (weight : ComplexNum
 
 /-! ## All zigzags together -/
 
-/-- Every way to go so many steps, turning before a step (`true`) or going on (`false`). -/
+/-- Every way to go so many steps, turning before a step (`true`) or going on (`false`). The first step has one too, so a zigzag comes in with a direction. `Checkerboard.allLists` lists the same things in another order. -/
 def stepsWithOrWithoutTurn : Nat → List (List Bool)
   | 0 => [[]]
   | steps + 1 => (stepsWithOrWithoutTurn steps).map (true :: ·) ++ (stepsWithOrWithoutTurn steps).map (false :: ·)
