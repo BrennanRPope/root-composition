@@ -10,12 +10,8 @@ counterexample hunt "for method": build up what can't work.
 
 ## Files
 
-- `lean/Lean_6_5_3__CounterexampleMap.lean`: 24 theorems in core Lean 4 (no mathlib, no `sorry`; the four
-  deep theorems are fields of the structure `DeepArrows`, never axioms). The library copy is
-  `FusedAlgebra/Topics/Fermat/Lean_6_5_3__CounterexampleMap.lean`, importing `FermatRoute`.
-  When this page was written no Lean toolchain was at hand, so every identity was checked in
-  sympy and every number in PARI/Python (below); the file has since been added to the library's
-  import list (`lean-library/FusedAlgebra.lean`), after `FermatRoute`.
+- [Lean_6_5_3__CounterexampleMap.lean](../../../lean-library/FusedAlgebra/Topics/Fermat/Lean_6_5_3__CounterexampleMap.lean): core Lean 4 (no mathlib, no `sorry`; the four
+  deep theorems are fields of the structure `DeepArrows`, never axioms). It is in the library.
 - `checks.py` / `checks_output.txt`: 11 checks (sympy + PARI via cypari2), about 20 s.
 
 ## The forced properties, elementary to deep

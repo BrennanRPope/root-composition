@@ -31,6 +31,6 @@
 [PASS] each p-adic place matters (dropping p=2 hurts more than p=97) 
 [PASS] Bose beats Fermi and Boltzmann 
 [PASS] sign flip and time reversal both hurt 
-[PASS] Lean: 12 theorems, no sorry 
+[PASS] Lean: the theorems are in the library, no sorry 
 
 34 of 34 pass

@@ -75,7 +75,7 @@ J = {
  57: ("no", "", "holographic gluing does not use d"),
  58: ("slides", "C12", "carrier mass m^2 = Delta/4 = -d at k = 0: Yukawa (d < 0) -> Coulomb (d = 0) -> closed ruler / tower (d > 0) (ForceReach drift_removal, double_root_iff_border)"),
  59: ("slides", "C13", "a barrier is B_{-1}(u), a beam splitter B_{+1}(u); averaged, probabilities compose by o_k with k = -2d (Tunnelling mean_law_curvature, rung_two_barrier, rung_two_mixer)"),
- 60: ("slides", "C14", "the heat flow on a pair of zeros keeps their sum (k) and moves their product (d) by 2t; crossing the parabola is a collision (RiemannRound3 heat_pair_disc, fused_disc, conj_disc)"),
+ 60: ("slides", "C14", "the heat flow on a pair of zeros keeps their sum (k) and moves their product (d) by 2t; crossing the parabola is a collision (RiemannRound3 heat_pair_disc, conj_disc)"),
  61: ("disguise", "C15", "kappa = 1 - 2m moves the modulus m (the t^4 coefficient, off the (k, d) plane); it meets the d road only at kappa = +1 and -1 (EllipticModulus)"),
  62: ("slides", "C1", "the flow x' = 1 + d x^2: tanh -> linear -> tan; wall exponents +-2 sqrt(-d) shrink to 0 at d = 0 (BeyondOneLoop plane_generator, plane_exponents_opposite)"),
  63: ("no", "", "Boolean lattice and fuzzy frame are k = -1 laws"),

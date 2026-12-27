@@ -53,7 +53,7 @@ end General
 -- `sq_nonneg'` (The square of a difference is never negative (core Lean has no `Int.mul_self_nonneg`)): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 4ab ≤ (a + b)², with the gap exactly (a − b)². -/
-theorem four_mul_le (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
+theorem four_times_product_at_most_square_of_sum (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have h := OrderedFieldFacts.mul_self_nonneg (a - b)
   have e : (a + b) * (a + b) = (a - b) * (a - b) + 4 * (a * b) := by constructive_ring
   constructive_linarith
@@ -61,7 +61,7 @@ theorem four_mul_le (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
 /-- Derrick's balance without roots: l·E = l²·e2 + e4 satisfies 4·(l²·e2)·e4 ≤ (l²·e2 + e4)². -/
 theorem derrick_balance (e2 e4 l : Int) :
     4 * ((l * l * e2) * e4) ≤ (l * l * e2 + e4) * (l * l * e2 + e4) :=
-  four_mul_le (l * l * e2) e4
+  four_times_product_at_most_square_of_sum (l * l * e2) e4
 
 -- `sq_eq_zero'` (A square is zero only at zero): same statement as `CliffordW.sq_eq_zero'`, kept there (one proof per fact, Dec 17, 2026).
 

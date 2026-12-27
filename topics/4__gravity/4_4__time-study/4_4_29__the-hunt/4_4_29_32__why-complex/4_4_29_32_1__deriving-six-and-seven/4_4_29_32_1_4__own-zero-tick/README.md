@@ -1091,7 +1091,7 @@ six-fold pattern repeats at larger scales ([intuitions, Dec 20, 2026](../../../.
 **Result. Under an assumed settling rule, the packing picks equal sizes and, on a plane, hexagons, with no new number; it does not yet pick a scale or
 build levels. With walls shared, a wall settles where the total rest rate of its two neighbours is least, and for two
 boxes on a line that is the middle: 1/a + 1/b with a + b fixed is least at a = b (the two-variable mean inequality,
-already proved in the repo, `four_mul_le`). Among tiles that fill the plane at equal area, the hexagon is lightest:
+already proved in the repo, `four_times_product_at_most_square_of_sum`). Among tiles that fill the plane at equal area, the hexagon is lightest:
 its lowest rest rate is 1.0 % above a disc's, against 3.6 % for the square and 10 % for the triangle
 ([tiles.py](tiles.py)). So a plane packed with shared-wall enclosures takes the honeycomb, the snowflake's six-fold
 symmetry, picked by the packing. In space the two cells of sphere packings come within half a percent of each other
@@ -1106,7 +1106,7 @@ truncated octahedron are close, the cube heavier](figures/packing.png)
 
 94. **A shared wall settles in the middle.** Two boxes of a and b cells share a mirror. Their rest rates are 1/(4a)
     and 1/(4b) (round 23), and with a + b fixed the total is least when ab is largest, at a = b
-    (4ab ≤ (a + b)², `four_mul_le`). No cost per wall cell enters, because a shared wall's cost doesn't change when it
+    (4ab ≤ (a + b)², `four_times_product_at_most_square_of_sum`). No cost per wall cell enters, because a shared wall's cost doesn't change when it
     moves.
     *Picture:* the left panel's middle walls drifting until the boxes match.
 95. **A row settles near equal.** With five boxes and each wall stepped to lower the total, the sizes go from
@@ -4216,7 +4216,7 @@ limit; the rhombic dodecahedron below the truncated octahedron, the cube far abo
 (the wall's own response); that grid cells are themselves enclosures each holding one count (the levels picture,
 round 26); the fine-structure constant's value, read through quantum electrodynamics. *Chosen:* the units of the
 comparison (same far field, same cell volume, from round 77). No Lean in this round: T2's one-line argument is the
-two-variable mean inequality already proved (`four_mul_le`, round 26), and T1 and T3 are numerical.
+two-variable mean inequality already proved (`four_times_product_at_most_square_of_sum`, round 26), and T1 and T3 are numerical.
 
 **Misses kept.** *T1 measured the wrong quantity,* the total energy instead of the lowest pattern's; the rerun is
 reported apart. *The push is not derived:* the tick gives a wall nowhere to put energy, so the derivation stops at the
