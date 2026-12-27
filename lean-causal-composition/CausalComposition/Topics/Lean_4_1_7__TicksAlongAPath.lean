@@ -20,6 +20,7 @@
 -/
 import CausalComposition.Topics.Lean_4_1_6__CausalOrder
 import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 
 namespace TicksAlongAPath
 
@@ -100,10 +101,6 @@ theorem arrow_of_straight_run_equal_power_of_one_tick {mark : V → UnitCircle F
   rw [straight_run_carries_one_equal_mark_for_each_tick light same adds whole, marksInARow_mul_eq_pow]
 
 /-! ## What the assumptions do -/
-
-/-- Of two whole numbers, the one with the smaller square is smaller. Core Lean's `Nat.mul_self_lt_mul_self_iff` says it too, but rests on choice. -/
-theorem lt_of_mul_self_lt_mul_self {a b : Nat} (squares : a * a < b * b) : a < b :=
-  (Nat.lt_or_ge a b).resolve_right fun at_least => Nat.not_le_of_lt squares (Nat.mul_le_mul at_least at_least)
 
 /-- The whole number at most `bound` whose square is the given fraction, or 0 if there is none. Found by trying them from the top down. -/
 def wholeRootUpTo (square : Fraction) : Nat → Nat
@@ -190,23 +187,27 @@ theorem clock_settles_every_fraction_of_tick {mark : V → Fraction} {q c : Frac
 
 /-! ## One result for each side -/
 
+/-- A run takes at least as much of an observer's time as it has own ticks, and more if it moves. -/
+theorem straight_run_takes_at_least_its_ticks_and_more_if_it_moves {q c : Fraction} (light : q * (c * c) = 1) {step : V} {ticks : Nat} (whole : WholeTicks c step ticks) : (ticks : Fraction) ≤ step.x ∧ (step.y ≠ 0 → (ticks : Fraction) < step.x) := by
+  have positive : (0 : Fraction) < c * c := LeaningHelix.Spin.sq_pos' c fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
+  have sizes : (ticks : Fraction) * ticks + q * (step.y * step.y) = step.x * step.x := by
+    rw [← whole.2.2, ← size_is_walls q c light]; simp only [psize]; constructive_ring
+  have scale : 0 < q := OrderedFieldFacts.lt_of_not_le fun down => absurd (OrderedFieldFacts.zero_lt_one : (0 : Fraction) < 1) (OrderedFieldFacts.not_lt.2 (light ▸ Fraction.zero_mul (c * c) ▸ (scaled_le_iff positive).2 down))
+  have least := OrderedFieldFacts.le_of_lt whole.2.1
+  refine ⟨Moves.Roots.le_of_sq_le least ?_, fun moved => OrderedFieldFacts.lt_of_not_le fun above => ?_⟩
+  · have across := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt scale) (Moves.Missing.sq_nonneg step.y)
+    constructive_linarith
+  · have across := OrderedFieldFacts.mul_pos scale (LeaningHelix.Spin.sq_pos' step.y moved)
+    have squares : step.x * step.x ≤ (ticks : Fraction) * ticks := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left above least) (OrderedFieldFacts.mul_le_mul_of_nonneg_right above (OrderedFieldFacts.le_trans least above))
+    exact absurd squares fun below => OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_lt_of_le (by constructive_linarith : (ticks : Fraction) * ticks < step.x * step.x) below)
+
 /-- **A clock that moved counts less.** For relativity. Plain words: a clock leaves at a steady speed. When it has made its n-th tick, my own clock, which stayed, stands at N. Then its count is the smaller one, if it moved at all. It holds for every clock that meets the assumptions and goes forward (`goes_on`: the mark of one tick is more than nought), however fast that is, when N is a whole number. This is the straight half of the two step counters. That they also differ when they meet again needs a bent path.
 
 *Shape:* n·n is N·N less a square, so the curve of all n-tick runs lies above its lowest point. -/
 theorem clock_that_moved_counts_less_than_clock_at_rest {mark : V → Fraction} {q c : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) (goes_on : 0 < mark tick)
     {step : V} {ticks time : Nat} (whole : WholeTicks c step ticks) (time_taken : step.x = time) (moved : step.y ≠ 0) : mark step < mark ⟨(time : Fraction), 0⟩ := by
-  have positive : (0 : Fraction) < c * c := LeaningHelix.Spin.sq_pos' c fun nought => by rw [nought] at light; exact absurd light (by rw [Fraction.zero_mul, Fraction.mul_zero]; decide +kernel)
-  have sizes : (ticks : Fraction) * ticks + q * (step.y * step.y) = (time : Fraction) * time := by
-    rw [← whole.2.2, ← size_is_walls q c light, ← time_taken]; simp only [psize]; constructive_ring
-  have across : 0 < q * (step.y * step.y) := by
-    have scaled : 0 < q * (step.y * step.y) * (c * c) := by
-      rw [show q * (step.y * step.y) * (c * c) = q * (c * c) * (step.y * step.y) by constructive_ring, light, Fraction.one_mul]
-      exact LeaningHelix.Spin.sq_pos' step.y moved
-    exact if up : 0 < q * (step.y * step.y) then up else absurd scaled (OrderedFieldFacts.not_lt.2 (Fraction.zero_mul (c * c) ▸ (scaled_le_iff positive).2 (OrderedFieldFacts.not_lt.1 up)))
-  have fewer : ticks < time := lt_of_mul_self_lt_mul_self (OrderedFieldFacts.natCast_lt_natCast (α := Fraction).1 (by
-    rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_mul, ← sizes]; constructive_linarith))
   rw [clock_of_straight_run_equal_ticks_times_one_tick light same adds whole, eq_marksInARow_of_addsAtRest adds, marksInARow_add_eq_mul]
-  exact OrderedFieldFacts.mul_lt_mul_of_pos_right (OrderedFieldFacts.natCast_lt_natCast.2 fewer) goes_on
+  exact OrderedFieldFacts.mul_lt_mul_of_pos_right (time_taken ▸ (straight_run_takes_at_least_its_ticks_and_more_if_it_moves light whole).2 moved) goes_on
 
 /-- **When two arrows add, only the difference in ticks shows.** For quantum theory. Plain words: two paths start in step, each goes straight, and they meet. One has made m ticks and the other d more. That arrows from two paths add is quantum theory's own rule, put in here. The square of the sum is then the square of 1 plus d turns of one tick. How fast either went, and how many ticks they share, doesn't show. So where the squares are the odds, bright and dark go by the difference of the two counts. -/
 theorem only_difference_in_ticks_shows_when_two_arrows_add {mark : V → UnitCircle Fraction} {q c : Fraction} (light : q * (c * c) = 1) (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· * ·) 1 mark)
