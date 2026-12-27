@@ -19,10 +19,14 @@ private def heightAndGap {a b : Fraction} (c : NumberCurve a b) (t : Fraction) :
 #guard heightAndGap (settledLine.restrict 3 5 (by decide) (by decide)) 4 = [(12, 4), (14, 1), (15, 0)]
 #guard (settledLine.restrict 3 5 (by decide) (by decide)).slope = 4
 #guard (settledLine.restrict 3 5 (by decide) (by decide)).areaLo 0 = 2
+-- From 3 to 4: 9 high and 1 wide, with an error bar of 2 and the gap, 4.
+#guard (settledLine.restrict 3 4 (by decide) (by decide)).areaLo 0 = 3
 
 -- Times −2 the heights turn over. The gaps and the slope bound don't: they grow to twice as much.
 #guard heightAndGap (settledLine.scale (-2)) 4 = [(-24, 8), (-28, 2), (-30, 0)]
 #guard (settledLine.scale (-2)).slope = 8
+-- Half the line has half the slope bound.
+#guard (settledLine.scale (1 / 2)).slope = 2
 #guard heightAndGap (settledLine.scale 0) 4 = [(0, 0), (0, 0), (0, 0)]
 
 -- One step further along: what was at step 1 comes first.

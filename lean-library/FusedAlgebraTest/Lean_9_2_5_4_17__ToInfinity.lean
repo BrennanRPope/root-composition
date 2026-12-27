@@ -63,4 +63,4 @@ private def areasClosingOnSix : OutwardAreas Fraction where
 #guard ((expNegArea 1).lo 0, (expNegArea 1).hi 0) = ((-11 / 24, 59 / 24) : Fraction × Fraction)
 -- Counted twice over, since two areas can each be off by that much.
 #guard [0, 1, 2].map (expNegOutward (α := Fraction)).tail = [4, 2, 4 / 3]
-#guard ((expNegOutward (α := Fraction)).area 1).hi 0 = 59 / 24
+#guard [0, 1].map (fun j => ((expNegOutward (α := Fraction)).area j).hi 0) = [0, 59 / 24]

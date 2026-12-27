@@ -13,6 +13,8 @@ open Moves Moves.Limits Moves.Limits.NumberCurves SmallBrackets SmallNumberCurve
 
 -- At 2: 6 within 4, 8 within 1, and 9.
 #guard firstThree (settledLine.value 2 (by decide)) = [(2, 10), (7, 9), (9, 9)]
+-- At 4: 12 within 4, 14 within 1, and 15.
+#guard firstThree (settledLine.value 4 (by decide)) = [(8, 16), (13, 15), (15, 15)]
 -- The left sums are 18, 99/4 + 6 and 225/8 + 9. Off come the error bar, 18, 9 and 9/2, and 3 times the gap, 12, 3 and 0.
 #guard [0, 1, 2].map settledLine.areaLo = [-12, 75 / 4, 261 / 8]
 #guard [0, 1, 2].map settledLine.areaHi = [48, 171 / 4, 333 / 8]
@@ -21,7 +23,7 @@ open Moves Moves.Limits Moves.Limits.NumberCurves SmallBrackets SmallNumberCurve
 
 /-! ## e^(−t) -/
 
--- The series of e^(1/2) halves from its third term on: 1 + 1/2 + 1/8, and twice 1/48. That of e starts later: 8/3 and twice 1/24.
+-- For 1/2 three terms and twice the next: 1 + 1/2 + 1/8, and twice 1/48. For 1 four terms: 8/3, and twice 1/24.
 #guard [1 / 2, 1].map (expSumCeiling (α := Fraction)) = [5 / 3, 11 / 4]
 
 /-- e^(−t) between 0 and 1/2. -/
@@ -30,10 +32,12 @@ private def exponentialToHalf : NumberCurve (0 : Fraction) (1 / 2) := expNegCurv
 -- Three terms and then four: 1 − t + t²/2, and −t³/6 with it. At 1/2 that is 5/8, and 1/48 less.
 #guard ([0, 1].map fun k => (exponentialToHalf.approx k 0, exponentialToHalf.approx k (1 / 2))) = [(1, 5 / 8), (1, 29 / 48)]
 #guard exponentialToHalf.slope = 5 / 3
+-- Out to 1 there are four terms at first, also at 1/2: 1 − 1/2 + 1/8 − 1/48.
+#guard (expNegCurve (1 : Fraction) (by decide)).approx 0 (1 / 2) = 29 / 48
 -- Twice the next term of the series of e^(1/2): 2/48 and 2/384.
 #guard [0, 1].map exponentialToHalf.gap = [1 / 24, 1 / 192]
 
--- 1/2 for the first, then (1 + 0)/2, (3 + 3/2)/3 and (9/2 + 9/2)/4.
+-- 0 for the first, then (1 + 0)/2, (3 + 3/2)/3 and (9/2 + 9/2)/4.
 #guard [0, 1, 2, 3].map (secondCoef (3 : Fraction)) = [0, 1 / 2, 3 / 2, 9 / 4]
 -- One term more than the curve has, with a minus: −(1 − 1/2 + 1/8 − 1/48), and at the next step −1/384 with it.
 #guard [0, 1].map (fun k => expNegAntiderivative (1 / 2 : Fraction) k (1 / 2)) = [-29 / 48, -233 / 384]
