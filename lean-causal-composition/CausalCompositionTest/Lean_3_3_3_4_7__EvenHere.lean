@@ -62,8 +62,9 @@ private def threeSetting : Setting (Fin 3) := ⟨threeTurn, 9, turn_threeTurn⟩
 
 -- With the tie [[1, 2], [−2, 1]], the setting makes (−5, 10) and (−10, −5). Its columns against the exchanged rows:
 -- 50 + 50, 25 − 100, −100 + 25, −50 − 50. With nothing exchanged, 125 on the diagonal.
-private def leanTable : Tab (Fin 2) (Fin 2) := ofRows [[1, 2], [-2, 1]]
-private theorem turn_lean : Turn leanTable 5 :=
+/-- The tie of these tests, whose two rows lean apart at a right angle: 1 and 2, then −2 and 1. -/
+private def lean : Tab (Fin 2) (Fin 2) := ofRows [[1, 2], [-2, 1]]
+private theorem turn_lean : Turn lean 5 :=
   ⟨by decide, funext fun a => funext fun b => by revert a b; decide, funext fun a => funext fun b => by revert a b; decide⟩
 #guard rowsOf (undo ⟨5, turn_lean⟩ fiveSetting 0 1).1 = [[100, -75], [-75, -100]]
 #guard rowsOf (undo ⟨5, turn_lean⟩ fiveSetting 1 1).1 = [[125, 0], [0, 125]]
@@ -159,30 +160,30 @@ example : ({ reading with menu := fun _ => False } : TiedLog Nat (Fin 2) (Fin 3)
 example : ({ reading with farMenu := fun _ => False } : TiedLog Nat (Fin 2) (Fin 3)).OrderNeverShows [0, 1, 2, 3] :=
   fun _ _ _ _ _ no => no.elim
 
-example : (runOnlyLog leanTable fiveSetting rest (Fin.ofNat 2) fun s => Fin.ofNat 2 (s / 2)).OrderNeverShows [0, 1, 2] :=
+example : (runOnlyLog lean fiveSetting rest (Fin.ofNat 2) fun s => Fin.ofNat 2 (s / 2)).OrderNeverShows [0, 1, 2] :=
     fun _ _ l l' _ _ allowed allowed' _ => by
   rcases eq_or_eq_of_perm allowed.1 with e | e <;> rcases eq_or_eq_of_perm allowed'.1 with e' | e' <;> rw [e, e'] <;> rfl
 
 /-! ## Does only the table count? -/
 
 -- The mirror image: tie transposed, settings and answers trading ends. A pair (a, b) here is (b, a) there.
-example : OnlyTheTableCounts (runOnlyLog leanTable fiveSetting rest parity halfParity)
-    (runOnlyLog (transpose leanTable) rest fiveSetting halfParity parity)
+example : OnlyTheTableCounts (runOnlyLog lean fiveSetting rest parity halfParity)
+    (runOnlyLog (transpose lean) rest fiveSetting halfParity parity)
     (fun a b => (b, a)) [0, 1, 2] :=
   fun _ _ _ _ _ _ here far here' far' _ _ _ _ => by rw [here, far, here', far']; rfl
 -- One table, or one three times the other, and different answers: over runs 0, 1, 3 the answer here is 1 twice in the first log and
 -- once in the other.
-example : ¬ OnlyTheTableCounts (runOnlyLog leanTable fiveSetting rest parity halfParity)
-    (runOnlyLog leanTable fiveSetting rest halfParity parity) Prod.mk [0, 1, 3] :=
+example : ¬ OnlyTheTableCounts (runOnlyLog lean fiveSetting rest parity halfParity)
+    (runOnlyLog lean fiveSetting rest halfParity parity) Prod.mk [0, 1, 3] :=
   fun table => absurd (table fiveSetting rest fiveSetting rest 1 1 rfl rfl rfl rfl (by decide) (by decide) (fun _ _ => rfl)
     fun a _ => decide (a = 1)) (by decide)
-example : ¬ OnlyTheTableCounts (runOnlyLog (scaled 3 leanTable) fiveSetting rest parity halfParity)
-    (runOnlyLog leanTable fiveSetting rest halfParity parity)
+example : ¬ OnlyTheTableCounts (runOnlyLog (scaled 3 lean) fiveSetting rest parity halfParity)
+    (runOnlyLog lean fiveSetting rest halfParity parity)
     Prod.mk [0, 1, 3] :=
   fun table => absurd (table fiveSetting rest fiveSetting rest 1 3 rfl rfl rfl rfl (by decide) (by decide) (by decide)
     fun a _ => decide (a = 1)) (by decide)
-example : ¬ OnlyTheTableCounts (runOnlyLog leanTable fiveSetting rest parity halfParity)
-    (runOnlyLog (scaled 3 leanTable) fiveSetting rest halfParity parity)
+example : ¬ OnlyTheTableCounts (runOnlyLog lean fiveSetting rest parity halfParity)
+    (runOnlyLog (scaled 3 lean) fiveSetting rest halfParity parity)
     Prod.mk [0, 1, 3] :=
   fun table => absurd (table fiveSetting rest fiveSetting rest 3 1 rfl rfl rfl rfl (by decide) (by decide) (by decide)
     fun a _ => decide (a = 1)) (by decide)
@@ -197,7 +198,7 @@ example : OnlyTheTableCounts (runOnlyLog still fiveSetting rest parity halfParit
     exact absurd corner (Int.ne_of_gt (Int.mul_pos above (by decide)))
 
 -- Nor does a table of zeros on either side: 0 times (−5, 10) is no scale.
-example : OnlyTheTableCounts (runOnlyLog leanTable fiveSetting rest parity halfParity)
+example : OnlyTheTableCounts (runOnlyLog lean fiveSetting rest parity halfParity)
     (runOnlyLog (ofRows []) fiveSetting rest halfParity parity) Prod.mk [0, 1, 3] :=
   fun _ _ _ _ m n here far here' far' above _ same _ => by
     rw [here, far, here', far'] at same
@@ -205,7 +206,7 @@ example : OnlyTheTableCounts (runOnlyLog leanTable fiveSetting rest parity halfP
     rw [Int.mul_zero] at corner
     exact absurd corner (Int.ne_of_gt (Int.mul_pos above (by decide)))
 example : OnlyTheTableCounts (runOnlyLog (ofRows []) fiveSetting rest parity halfParity)
-    (runOnlyLog leanTable fiveSetting rest halfParity parity) Prod.mk [0, 1, 3] :=
+    (runOnlyLog lean fiveSetting rest halfParity parity) Prod.mk [0, 1, 3] :=
   fun _ _ _ _ m n here far here' far' _ above same _ => by
     rw [here, far, here', far'] at same
     have corner : m * 0 = n * 10 := same 0 1
@@ -216,20 +217,20 @@ example : OnlyTheTableCounts (runOnlyLog (ofRows []) fiveSetting rest parity hal
 
 /-- The answer here is the run's own name for a row, read off the setting: the first row when its corner is 3. -/
 private def follows : TiedLog Nat (Fin 2) (Fin 2) :=
-  { runOnlyLog leanTable fiveSetting rest parity halfParity with
+  { runOnlyLog lean fiveSetting rest parity halfParity with
     answer := fun s g _ => if g.1 0 0 = 3 then parity s else exchange 0 1 (parity s) }
 
 -- Runs 0, 1, 2, 4: the parity is 1 once. A setting with its rows exchanged exchanges the counts 3 and 1, unless the answer ignores it.
 #guard (List.finRange 2).map (fun a => follows.count [0, 1, 2, 4] fiveSetting rest fun x _ => decide (x = a)) = [3, 1]
 example : follows.NamesDontMatter [0, 1, 2, 4] := fun _ _ i j here far => by rw [here, far]; revert i j; decide
-example : ¬ (runOnlyLog leanTable fiveSetting rest parity halfParity).NamesDontMatter [0, 1, 2, 4] := fun names =>
+example : ¬ (runOnlyLog lean fiveSetting rest parity halfParity).NamesDontMatter [0, 1, 2, 4] := fun names =>
   absurd (names fiveSetting rest 0 1 rfl rfl) (by decide)
 
 /-! ## Menus that hold enough -/
 
 /-- A log with these menus. -/
 private def menuPair (menu farMenu : Setting (Fin 2) → Prop) : TiedLog Nat (Fin 2) (Fin 2) :=
-  { runOnlyLog leanTable fiveSetting rest parity halfParity with menu, farMenu }
+  { runOnlyLog lean fiveSetting rest parity halfParity with menu, farMenu }
 
 example : (menuPair (fun _ => True) fun _ => True).Enough ⟨5, turn_lean⟩ := ⟨fun _ _ _ _ => trivial, fun _ _ _ _ => trivial, trivial⟩
 -- Each part can fail alone: an exchanged setting missing here, an undoing turn missing far away, no turn missing far away.
