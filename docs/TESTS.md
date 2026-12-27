@@ -145,4 +145,4 @@ Not tested yet, most fundamental first:
   the ones after them).
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
-- **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
+- **The tools that keep the lists of claims and theorems** (`claims.py`, `theorem_lists.py`).

@@ -10,7 +10,7 @@ which side, and why, is in [docs/MATH-AND-PHYSICS.md](../docs/MATH-AND-PHYSICS.m
 
 **Status:** every module compiles with core Lean 4.37.0-rc1, no theorem uses `sorry` or the axiom of choice, and every one
 uses only Lean's standard axioms. `Check.lean` verifies this on every build. The list of theorems is
-[THEOREMS.md](THEOREMS.md); the live count is at the top of [ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates.
+[THEOREMS.md](THEOREMS.md); [ASSUMPTIONS.md](../ASSUMPTIONS.md), which CI regenerates, counts them module by module.
 
 The module root is `FusedAlgebra`, the library's first name.
 
