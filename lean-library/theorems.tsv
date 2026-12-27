@@ -382,7 +382,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_step	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_walk	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_one_number	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_uniform	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.aggregate_range_add	propext

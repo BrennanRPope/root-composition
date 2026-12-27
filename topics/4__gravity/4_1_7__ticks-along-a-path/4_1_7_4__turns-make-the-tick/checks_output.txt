@@ -1,0 +1,6 @@
+PASS  W1 zigzags counted by their turns back: every place up to 6 right and 6 left, and 400 little squares
+PASS  W2 the ticks squared count the zigzags that turn back once: six ticks, read as 1 and 36, 2 and 18, 3 and 12, 4 and 9, 6 and 6, 9 and 4
+PASS  W3 all the zigzags come to one arrow: 4096 zigzags of 12 steps, whose arrows end to end are 25.0 long
+PASS  W4 with smaller steps the total goes by the ticks alone: four readings of six ticks differ by 0.0487, 0.0107, 0.0026 with steps 4, 16 and 64 times finer
+PASS  W5 weights for steps, or for turns back: coming in from the right side and going out to it
+5 of 5 pass

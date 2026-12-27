@@ -78,8 +78,8 @@ So for now the two share a word. Whether they are more is what step 4 below has 
 
 - **Are whole ticks forced for an arrow?** Turns whose parts are fractions can't be halved without end (known: such turns are the four quarter turns and a free abelian group). So an arrow that adds over every fraction of a tick shouldn't turn at all. Whole ticks, or some grain of time, would then be forced and not put in. This rests on turns having parts that are fractions: with constructive reals for parts, an arrow can turn steadily and add over every fraction. It isn't in Lean yet, and is worth one short proof.
 - **Step 2, bent paths:** done on [4.1.7.1](4_1_7_1__bent-paths/README.md). Travel along a curve costs time, and only the instant of turning is free. That is put in as two halves that can be judged one at a time.
-- **Step 3, the straight path has the most ticks:** done on [4.1.7.2](4_1_7_2__straight-path-has-most-ticks/README.md), by one exact line for all legs at once.
-- **Step 4, what ticks?** This is the open question, and until it has an answer this page is known physics, derived. *What it would take:* a process inside the model whose count no observer disputes.
+- **Step 3, the straight path has the most ticks:** done on [4.1.7.2](4_1_7_2__straight-path-has-most-ticks/README.md), by one exact line for all legs at once. On [4.1.7.3](4_1_7_3__outer-arrows-cancel/README.md) the arrows of all paths with one turn are added, and the outer ones cancel. With any number of turns, each path counted once, they don't.
+- **Step 4, what ticks?** A trial on [4.1.7.4](4_1_7_4__turns-make-the-tick/README.md): the turns do. Legs at the speed of light have no ticks, and with a weight for each turn all of them together tick. On [4.1.7.5](4_1_7_5__near-zigzags-decide/README.md) the zigzags near the straight path decide the total, so big things go straight. Both run on square tiles that are put in by hand. Why there are turns, and how much one weighs, is open. This is the open question, and until it has an answer this page is known physics, derived. *What it would take:* a process inside the model whose count no observer disputes.
 
 ## Assumptions
 

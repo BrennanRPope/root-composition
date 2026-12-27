@@ -15,6 +15,7 @@ across
 act
 action
 add
+added
 adding
 addition
 additive
@@ -66,6 +67,7 @@ arrow
 arrows
 as
 aside
+astray
 at
 atom
 atoms
@@ -125,6 +127,7 @@ bracket
 branches
 break
 breaks
+brought
 budget
 build
 built
@@ -203,6 +206,7 @@ comb
 combination
 combine
 come
+comes
 common
 commutative
 commutator
@@ -287,6 +291,7 @@ cycle
 cycles
 cyclotomic
 decidable
+decide
 decides
 decimation
 deep
@@ -579,6 +584,7 @@ hidden
 hide
 hides
 high
+hill
 histories
 history
 hold
@@ -673,6 +679,7 @@ lcm
 lead
 leading
 lean
+leaning
 least
 leave
 leaves
@@ -707,6 +714,7 @@ list
 listed
 lists
 lit
+little
 live
 local
 log
@@ -1202,6 +1210,7 @@ straight
 strain
 strand
 strands
+strays
 strength
 strict
 strictness
@@ -1427,4 +1436,6 @@ yield
 zero
 zeros
 zeta
+zigzag
+zigzags
 zip

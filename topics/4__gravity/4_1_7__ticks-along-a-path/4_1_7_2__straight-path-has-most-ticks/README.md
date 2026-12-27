@@ -49,14 +49,14 @@ Both are said of squares. So the straight path needn't take a whole number of ti
 
 *Picture:* paths out and back, with the turn at different distances to the side. The picture uses fractions of a tick, to show the shape. The theorem is about whole ticks. The count is flat at its highest point. There the arrows nearly agree. Further out the count falls faster, and the arrows point every which way. That those cancel is known, and not shown here.
 
-**What isn't shown:** that the arrows further out cancel, so that only the paths near the straight one are left. That is the known reason why big things go straight. It needs a sum over many paths, and here two are compared at a time. It also needs many ticks, beside what one tick turns an arrow by: in whole ticks a bent path is at least one tick short, so with few ticks near and far can't be told apart.
+**What isn't shown here:** that the arrows further out cancel, so that only the paths near the straight one are left. That is the known reason why big things go straight. It needs a sum over many paths, and here two are compared at a time. It also needs many more ticks than it takes to turn an arrow once round: in whole ticks a bent path is at least one tick short, so with few ticks near and far can't be told apart.
 
 Both results rest on the one line, and the build checks that they do ([both sides](../../../../docs/BOTH-SIDES.md)).
 
 ## 4. Next steps
 
 - **Step four, what ticks?** The open question of [the road](../README.md#5-next-steps). All three steps hold for any process whose count no observer disputes. None of them names one.
-- **The sum over many paths.** Do the arrows further out cancel, for paths of whole ticks?
+- **The sum over many paths.** Done for paths with one turn on [4.1.7.3](../4_1_7_3__outer-arrows-cancel/README.md): the arrows further out cancel. With any number of turns, each path counted once, they don't.
 - **More directions of space.** The exact line is the same, and any two legs lie in one plane, so by hand it holds there too. It is checked on random paths ([check S5](checks_output.txt)) and not in Lean.
 
 ## Assumptions
