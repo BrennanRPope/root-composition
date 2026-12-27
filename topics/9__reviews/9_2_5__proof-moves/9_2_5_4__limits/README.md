@@ -167,6 +167,10 @@ the facts about e are stated about the number itself.
   [9.2.5.4.55](9_2_5_4_55__falling-convex-weights/README.md): weigh the shadows of an arrow turned step by step by weights that
   bend up and fall to 0, and the total is never negative; the whole-step form of rung 12, over any commutative ring with a
   notion of not negative.
+- **Falling, concave weights on a turning arrow, done Dec 27, 2026** on
+  [9.2.5.4.56](9_2_5_4_56__falling-concave-weights/README.md): with weights that fall to 0 and bend down, the weighted total
+  is zero only when the arrow has length 1. This is Pólya's theorem (1918) behind the Lee–Yang curves with a up to 1: the
+  whole-step form is in Lean, the curve form is on paper.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

@@ -182,6 +182,12 @@ theorem conjugate_conjugate (z : ComplexNumber R) : conjugate (conjugate z) = z 
 theorem squaredNorm_conjugate (z : ComplexNumber R) : squaredNorm (conjugate z) = squaredNorm z := by
   show z.re * z.re + -z.im * -z.im = z.re * z.re + z.im * z.im; constructive_ring
 
+/-- The squared length of a power is the power of the squared length: |zⁿ|² = (|z|²)ⁿ. -/
+theorem squaredNorm_pow (z : ComplexNumber R) (n : Nat) : squaredNorm (z ^ n) = squaredNorm z ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero, Semiring.pow_zero]; show (1 : R) * 1 + 0 * 0 = 1; constructive_ring
+  | succ n known => rw [Semiring.pow_succ, Semiring.pow_succ, ← known]; exact squaredNorm_mul _ _
+
 /-- The mirror of a product is the product of the mirrors. -/
 theorem conjugate_mul (z w : ComplexNumber R) : conjugate (z * w) = conjugate z * conjugate w := ComplexNumber.ext
   (by show z.re * w.re - z.im * w.im = z.re * w.re - -z.im * -w.im; constructive_ring)
