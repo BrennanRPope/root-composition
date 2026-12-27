@@ -1752,3 +1752,5 @@ deprecated_alias FreyPieces.Weier.c4 := LongFormCubicCurve.c₄ on Int since "20
 deprecated_alias FreyPieces.Weier.disc := LongFormCubicCurve.discriminant on Int since "2026-12-27"
 deprecated_alias CounterexampleMap.c6 := LongFormCubicCurve.c₆ on Int since "2026-12-27"
 deprecated_alias CircleOp.ComplexNumber.squaredNorm_mul := CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms since "2026-12-26"
+deprecated_alias CounterexampleMap.znorm_mul := CounterexampleMap.norm_of_product_equal_product_of_norms since "2026-12-26"
+deprecated_alias DialSweep.dial_discriminant := DialSweep.discriminant_of_two_roots_equal_square_of_difference since "2026-12-27"

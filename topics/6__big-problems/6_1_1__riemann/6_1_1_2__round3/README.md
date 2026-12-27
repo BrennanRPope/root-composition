@@ -9,7 +9,7 @@ Continues the work on the Riemann hypothesis. The working idea: fused hyperopera
 the heat-flow rewind needs, since reversibility is the whole point of fusion.
 Method as before: our own tools first, then the literature, then a polishing step.
 Checks: `checks.py` → `checks_output.txt`, **23 of 23 pass** (16 math, 7 polish). Pictures: `figures.py` → `figures/`.
-Lean: `lean/Lean_6_1_1_2__RiemannRound3.lean`, 10 short statements, compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3`.
+Lean: [Lean_6_1_1_2__RiemannRound3.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_2__RiemannRound3.lean), short statements, in the library as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3`.
 Earlier rounds: [`../README.md`](../README.md) (first look), [`../6_1_1_1__elliptic-object/`](../6_1_1_1__elliptic-object/README.md) (second look).
 Colour key in every picture: **blue = our reading, orange = already known, grey = reference, red = where a road stops.**
 
@@ -187,18 +187,18 @@ Suggested "Where it unifies" line (no Promising-leads entry): *A chain of tunnel
 is zeta's Euler product: the per-barrier Legendre K gives the mean size ∏ (2/π)·K(p^(−σ)) of ζ off the line
 (Bohr–Jessen), and the chain's spread blows up exactly on the critical line.*
 
-## Lean (`lean/Lean_6_1_1_2__RiemannRound3.lean`, compiled)
+## Lean ([Lean_6_1_1_2__RiemannRound3.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_2__RiemannRound3.lean), compiled)
 
-There are 10 theorems in core Lean 4 with `grind`, importing `FusedAlgebra.Lean_0_1__Base`, with no `sorry`:
+The theorems are in core Lean 4, with no `sorry`; `DialSweep.discriminant_of_two_roots_equal_square_of_difference` is in another library file:
 
-- `fused_pair`, `fused_disc`, `conj_pair`, `conj_disc`: the fused pair, and a conjugate pair as a real fused point.
+- `fused_pair`, `DialSweep.discriminant_of_two_roots_equal_square_of_difference`, `conj_pair`, `conj_disc`: the fused pair, and a conjugate pair as a real fused point.
 - `heat_pair_disc`, `heat_pair_gap`: on one pair, the flow moves the discriminant along a straight line, (gap)² + 8t.
 - `real_ring`, `turned_ring`: the ring average adds v², or with v turned by i, subtracts w².
 - `barrier_sq`: one barrier with a phase, |1 − r·e^(iφ)|² = 1 + r² − 2r·cos φ.
 - `pointwise_fixes_zeros`: a step that fixes 0, and only 0, leaves every zero in place.
 
 Nothing here touches the zeros of zeta, which need analysis that core Lean doesn't have. It was compiled in the shared
-library on Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3` (namespace `CircleOp.RiemannRound3`), with no proof changed.
+library on Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3` (namespace `CircleOp.RiemannRound3`).
 
 ## Checks (`checks_output.txt`)
 
@@ -222,7 +222,7 @@ library on Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3` (namespac
 | `roads.py` → `roads.json.gz` | the toy fused rewind, the Kerr turn, the barrier chain, S(T) |
 | `figures.py` → `figures/` | 7 pictures |
 | `checks.py` → `checks_output.txt` | 23 checks |
-| `lean/Lean_6_1_1_2__RiemannRound3.lean` | 10 theorems, compiled in the shared library |
+| [Lean_6_1_1_2__RiemannRound3.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_2__RiemannRound3.lean) | the theorems, in the library |
 
 The first 5,000 zeros come from `../6_1_1_1__elliptic-object/zeros.json`.
 

@@ -468,6 +468,8 @@ physics	Electromagnetism.inv1_boost	Electromagnetism.boost_keeps_difference_of_s
 physics	Electromagnetism.inv2_boost	Electromagnetism.boost_keeps_dot_product_of_fields	Dec 26, 2026	E·B is the same in every frame
 math	CircleOp.ComplexNumber.squaredNorm_mul	CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms	Dec 26, 2026	|z·w|² = |z|²·|w|²
 mathlib	TwistedBoosts.sdet_mul	TwistedBoosts.determinant_of_shape_product_equal_product_of_determinants	Dec 26, 2026	|α|² + q·|β|² multiplies, for each q
+math	CounterexampleMap.znorm_mul	CounterexampleMap.norm_of_product_equal_product_of_norms	Dec 26, 2026	a² + 5b² multiplies on Z[√−5]
+physics	CircleOp.TwistCost.four_mul_le	CircleOp.TwistCost.four_times_product_at_most_square_of_sum	Dec 26, 2026	4ab ≤ (a + b)²
 physics	SharedStrand.Arrows	SharedTimePath.Arrows	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put	SharedTimePath.put	Dec 27, 2026	as before; only the module is renamed, path for strand
 physics	SharedStrand.put_here	SharedTimePath.put_self	Dec 27, 2026	the value set on a path is the value there
@@ -561,3 +563,5 @@ physics	AnyNumberOfSteps.steps_on_two_strands_swap	AnyNumberOfSteps.steps_on_two
 physics	OneHiddenOrder.strandsMeet	OneHiddenOrder.timePathsMeet	Dec 27, 2026	do these two paths meet
 math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring
 physics	StraightPathHasMostTicks.pos_of_mul_mul_self_eq_one	TicksAlongAPath.pos_of_mul_mul_self_eq_one	Dec 27, 2026	q > 0 when q·c² = 1
+math	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
+mathlib	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²

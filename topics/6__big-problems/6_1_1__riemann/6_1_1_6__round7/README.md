@@ -209,7 +209,7 @@ All in this folder.
 
 **Checks.** [checks.py](checks.py) runs 46 checks, and all 46 pass ([checks_output.txt](checks_output.txt)).
 
-**Lean.** [lean/Lean_6_1_1_6__RiemannRound7.lean](lean/Lean_6_1_1_6__RiemannRound7.lean) has 18 small theorems in core Lean with `grind`. Among them: the Fermi local factor, the Gaussian coefficients at q = −1, the ladder's geometric step, the cyclotomic identity at degree 6, the Ihara factorisation and spread, the Lee–Yang bond, the BBM real and imaginary parts, and the Witt numbers at t = 1/2, 2 and 3. It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_6__RiemannRound7` (namespace `CircleOp.RiemannRound7`): all 18 theorems, no proof changed, no sorry.
+**Lean.** [Lean_6_1_1_6__RiemannRound7.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_6__RiemannRound7.lean) has small theorems in core Lean. Among them: the Gaussian coefficients at q = −1, the ladder's geometric step, the cyclotomic identity at degree 6, the Ihara factorisation and spread, the Lee–Yang bond, the BBM real and imaginary parts, and the Witt numbers at t = 1/2, 2 and 3. It compiles in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_6__RiemannRound7` (namespace `CircleOp.RiemannRound7`): no sorry. The Fermi local factor is the library's `PowersetDials.euler_squarefree`.
 
 ## Literature
 

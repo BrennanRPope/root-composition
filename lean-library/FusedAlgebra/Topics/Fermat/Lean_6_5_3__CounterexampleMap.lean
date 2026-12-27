@@ -324,7 +324,7 @@ def zmul (x y : Int × Int) : Int × Int := (x.1 * y.1 - 5 * x.2 * y.2, x.1 * y.
 def znorm (x : Int × Int) : Int := x.1 ^ 2 + 5 * x.2 ^ 2
 
 /-- F4c. The norm is multiplicative. -/
-theorem znorm_mul (x y : Int × Int) : znorm (zmul x y) = znorm x * znorm y := by
+theorem norm_of_product_equal_product_of_norms (x y : Int × Int) : znorm (zmul x y) = znorm x * znorm y := by
   simp only [znorm, zmul]; constructive_arith
 
 /-- F4d. The two factorisations of 6. -/

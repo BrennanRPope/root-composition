@@ -150,11 +150,11 @@ Take the kernels e^(−|u|^p) on the roundness dial and their cosine transforms 
 
 ## Lean
 
-`lean/Lean_6_1_1_4__RiemannRound5.lean`: **10 theorems**, core Lean 4 with `grind`, importing FusedAlgebra.Lean_0_1__Base. compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_4__RiemannRound5` (namespace `CircleOp.RiemannRound5`; no proof changed). Each statement is a ring identity:
+[Lean_6_1_1_4__RiemannRound5.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_4__RiemannRound5.lean): core Lean 4. Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_4__RiemannRound5` (namespace `CircleOp.RiemannRound5`). Each statement is a ring identity, and `CellUnit.patch_kept` is in another library file:
 
 - **Two bends:** `lk_product`, `lk_factor`, `bends_meet_twice`.
 - **Order dial:** `qmulti_11`, `qmulti_21`, `necklace_two`.
-- **Light:** `boost_keeps_xp`, `light_same_speed`.
+- **Light:** `CellUnit.patch_kept`, `light_same_speed`.
 - **Detector:** `pair_offline_detected`, `neff_two`.
 
 ## Checks
@@ -172,7 +172,7 @@ Take the kernels e^(−|u|^p) on the roundness dial and their cosine transforms 
 - `pair3_height_roundness.py`, `pair3_nonreal.py` → `pair3.json`: the kernels, h*, the non-real zeros.
 - `figures.py` → `figures/` (8 pictures).
 - `checks.py`.
-- `lean/Lean_6_1_1_4__RiemannRound5.lean`.
+- [Lean_6_1_1_4__RiemannRound5.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_4__RiemannRound5.lean).
 
 ## Conventions
 

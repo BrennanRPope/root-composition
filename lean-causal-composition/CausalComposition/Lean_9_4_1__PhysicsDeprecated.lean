@@ -41,6 +41,7 @@ import CausalComposition.Topics.Lean_0_4_2__EarlyScience
 import CausalComposition.Topics.Lean_3_5_2__EntropyNoise
 import CausalComposition.Topics.Lean_3_5_1__QuantumNoise
 import CausalComposition.Topics.Lean_2_1_3__Hypersphere
+import CausalComposition.Topics.Lean_4_4_29_37__TwistCost
 import CausalComposition.Topics.Lean_4_1_3__Precession
 import CausalComposition.Topics.Lean_4_2_1__GeneralRelativity
 import CausalComposition.Topics.Lean_4_2_2__GRBridges
@@ -331,3 +332,4 @@ deprecated_alias Precession.nsq_mul := Precession.squared_norm_of_product_equal_
 deprecated_alias Electromagnetism.vD_mul := Electromagnetism.speed_of_composed_boosts_equal_velocity_addition since "2026-12-26"
 deprecated_alias Electromagnetism.inv1_boost := Electromagnetism.boost_keeps_difference_of_squared_fields since "2026-12-26"
 deprecated_alias Electromagnetism.inv2_boost := Electromagnetism.boost_keeps_dot_product_of_fields since "2026-12-26"
+deprecated_alias CircleOp.TwistCost.four_mul_le := CircleOp.TwistCost.four_times_product_at_most_square_of_sum since "2026-12-26"

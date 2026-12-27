@@ -13,8 +13,7 @@
   squared length is smaller by a sum of things that are not negative.
 
   This is the whole-step form of the fact that the Lee–Yang curves (1 − xᵖ)ᵃ with p ≥ 1 and 0 < a ≤ 1 have a cosine area with
-  only real zeros. The cited theorem is the curve form; shrinking the
-  steps is by hand on the page, not in this file.
+  only real zeros. The curve form, the theorem itself, is on pages 9.2.5.4.60 and 9.2.5.4.61.
 
   Known: Pólya 1918 (the theorem for curves), Eneström 1893 and Kakeya 1912 (rising coefficients), Schur and Cohn (the
   reduction by one step).
@@ -346,7 +345,7 @@ theorem falling_concave_weights_with_zero_total_off_the_unit_circle_are_zero (P 
   have falls := rsum_telescope (fun i => h (j + i)) (N - j)
   rw [Nat.add_sub_of_le below, ends_at_zero, rsum_congr (N - j) (g := fun _ => 0) fun i inside => by
     have level : h (j + i) - h (j + i + 1) = 0 := by
-      rw [← rsum_fallIncrement, rsum_congr (j + i + 1) (g := fun _ => 0) fun i small => vanishes i (Nat.lt_of_lt_of_le small (Nat.add_lt_of_lt_sub' inside)), rsum_zero]
+      rw [← rsum_fallIncrement, rsum_congr (j + i + 1) (g := fun _ => 0) fun m small => vanishes m (Nat.lt_of_lt_of_le small (Nat.add_lt_of_lt_sub' inside)), rsum_zero]
     show h (j + i + 1) - h (j + i) = 0
     rw [show h (j + i + 1) - h (j + i) = -(h (j + i) - h (j + i + 1)) by constructive_ring, level]; constructive_ring, rsum_zero] at falls
   calc h j = -(0 - h (j + 0)) := by rw [Nat.add_zero]; constructive_ring
@@ -406,11 +405,11 @@ theorem re_pow_le_pow (P : NonnegPart R) {half : R} (halves : half + half = 1) {
     _ = _ := by rw [back]; constructive_ring
 
 /-- Bernoulli's inequality: rⁿ − 1 ≥ n·(r − 1) for r ≥ 1. -/
-theorem mul_sub_one_le_pow_sub_one (P : NonnegPart R) {r : R} (nonnegative : P.nonneg r) (at_least_one : P.nonneg (r - 1)) :
+theorem mul_sub_one_le_pow_sub_one (P : NonnegPart R) {r : R} (at_least_one : P.nonneg (r - 1)) :
     ∀ n : Nat, P.nonneg (r ^ n - 1 - (n : R) * (r - 1))
   | 0 => by rw [Semiring.pow_zero, Semiring.natCast_zero]; exact (congrArg P.nonneg (by constructive_ring)).mp P.zero
   | n + 1 => by
-    have known := mul_sub_one_le_pow_sub_one P nonnegative at_least_one n
+    have known := mul_sub_one_le_pow_sub_one P at_least_one n
     have more := P.mul (pow_sub_one_nonneg P at_least_one n) at_least_one
     rw [Semiring.natCast_succ, Semiring.pow_succ]
     exact (congrArg P.nonneg (by constructive_ring)).mp (P.add known more)
@@ -423,7 +422,7 @@ theorem mul_sub_one_le_pow_mul_one_sub_re_pow (P : NonnegPart R) {half : R} (hal
   have turned := P.mul (CompoundingLimit.pow_nonneg P nonnegative (i + m)) (re_pow_le_pow P halves back_nonnegative ((CommSemiring.mul_comm _ _).trans undo) v size m)
   have grown := P.mul (CompoundingLimit.pow_nonneg P nonnegative i) (pow_sub_one_nonneg P at_least_one m)
   have more := P.mul (pow_sub_one_nonneg P at_least_one i) (pow_sub_one_nonneg P at_least_one m)
-  have line := mul_sub_one_le_pow_sub_one P nonnegative at_least_one m
+  have line := mul_sub_one_le_pow_sub_one P at_least_one m
   refine (congrArg P.nonneg ?_).mp (P.add (P.add turned more) line)
   rw [Semiring.pow_add]
   generalize r ^ i = a at *; generalize r ^ m = b at *; generalize r' ^ m = c at *
@@ -432,8 +431,7 @@ theorem mul_sub_one_le_pow_mul_one_sub_re_pow (P : NonnegPart R) {half : R} (hal
 
 
 /-- A real factor comes out of the real part. -/
-theorem re_ofReal_mul (x : R) (z : ComplexNumber R) : (ComplexNumber.ofReal x * z).re = x * z.re := by
-  show x * z.re - 0 * z.im = _; constructive_ring
+theorem re_ofReal_mul (x : R) (z : ComplexNumber R) : (ComplexNumber.ofReal x * z).re = x * z.re := by rw [ComplexNumber.ofReal_mul_eq_re_im]
 
 /-- The boxes' total area, counted by boxes or by turns: Σ d i·(N − i) = Σ_j (d 0 + … + d j). -/
 theorem rsum_mul_sub_eq_rsum_rsum (d : Nat → R) : ∀ N : Nat, rsum (fun i => d i * ((N - i : Nat) : R)) N = rsum (fun j => rsum d (j + 1)) N

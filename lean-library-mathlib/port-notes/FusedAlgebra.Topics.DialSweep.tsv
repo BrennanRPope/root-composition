@@ -12,7 +12,7 @@ dialU_sq	ported	DialSweep.dialU_mul_self	renamed
 dial_product	ported	DialSweep.dial_product	
 dial_det	ported	DialSweep.dial_det	q * a * a written q * a ^ 2
 dial_det_eigen	ported	DialSweep.dial_det_eigen	
-dial_discriminant	ported	DialSweep.dial_discriminant	squares written with ^ 2
+dial_discriminant	ported	DialSweep.discriminant_of_two_roots_equal_square_of_difference	squares written with ^ 2
 or_line	ported	DialSweep.or_line	
 unitU	ported	DialSweep.unitU	
 unitU_sq	ported	DialSweep.unitU_mul_self	renamed

@@ -481,7 +481,6 @@ DialSweep.det_one_add_vecMulVec name
 DialSweep.dialU name
 DialSweep.dial_det name
 DialSweep.dial_det_eigen name
-DialSweep.dial_discriminant name
 DialSweep.dial_lens name+variables
 DialSweep.dial_product name
 DialSweep.eval_charpoly_fin_three name

@@ -414,6 +414,7 @@ expected
 expert
 exponent
 exponential
+exponentials
 exponents
 extends
 extension
@@ -701,6 +702,7 @@ level
 levels
 levelwise
 library
+lies
 light
 limit
 limits
@@ -835,6 +837,7 @@ node
 non
 nonempty
 nonnegative
+nonpositive
 nonzero
 norm
 normal
@@ -1072,6 +1075,7 @@ rungs
 runs
 said
 same
+sample
 sand
 saturation
 says
