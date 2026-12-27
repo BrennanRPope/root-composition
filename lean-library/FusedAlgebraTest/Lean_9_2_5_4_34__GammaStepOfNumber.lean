@@ -121,6 +121,8 @@ private def risingAndFalling : ByPartsCurves (1 : Fraction) 3 :=
 -- Steps of 3/4 from 1, stopped at 3. The last two are 5/2 and 3: 81·6·3/4 − 125/2·5·1/2, and 6 times 3·5/2·113/24 − 5/2·2·3.
 #guard [0, 1, 2, 3, 4].map (risingAndFalling.gridIn (3 / 4)) = [1, 7 / 4, 5 / 2, 3, 3]
 #guard (firstThree (risingAndFalling.gridCross (w := 3 / 4) (by decide) 2)).take 1 = [(2641 / 8, 2641 / 8)]
+-- The first two are 1 and 7/4: 1127/32·7/2·3/2 − 13·2·9/8, and 6 times 7/4·4·31/3 − 1·13/4·1471/192.
+#guard (firstThree (risingAndFalling.gridCross (w := 3 / 4) (by decide) 0)).take 1 = [(1761 / 4, 1761 / 4)]
 
 /-- The first curve times the rate of the second, from 1 to 2. -/
 private def across : RisingFalling (1 : Fraction) 2 := risingAndFalling.acrossOn (by decide) (by decide) (by decide)
