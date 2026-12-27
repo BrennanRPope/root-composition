@@ -103,6 +103,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 import FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_30__AreasUnderExp
 import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
@@ -203,6 +204,7 @@ import FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle
 import FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle
 import FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted
 import FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths
+import FusedAlgebra.Topics.Lean_0_2_6__ConstantForceCurves
 import FusedAlgebra.Topics.Lean_2_2_4__ShapeDials
 import FusedAlgebra.Topics.Lean_2_2_4__CompoundingLimit
 import FusedAlgebra.Topics.Lean_6_2_6__KleinFlow

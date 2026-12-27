@@ -29,6 +29,8 @@ straight from e's: t^0 = 1, and t^(s + r) = t^s·t^r because e^(x + y) = e^x·e^
 | t to a number | `powOfNumber` | t^S = e^(S · log t), t a fraction above 0 |
 | t^0 = 1 | `powOfNumber_zero_equal_one` | |
 | t^(S + R) = t^S · t^R | `powOfNumber_add_equal_mul` | for any two numbers |
+| The area under tᵖ·e^(Xt) from 0 to 1 | `areaUnderPowerTimesExp` | exp's series with its k-th term weighed by 1/(p + k + 1), for any number X |
+| Its rule | `area_under_rate_of_power_times_exponential_equal_rise` | X·Aₚ + p·Aₚ₋₁ = e^X − 0ᵖ, already exact between partial sums; nothing is divided by X |
 
 ## Assumptions
 
@@ -46,3 +48,4 @@ straight from e's: t^0 = 1, and t^(s + r) = t^s·t^r because e^(x + y) = e^x·e^
 ## Files
 
 - [`Lean_9_2_5_4_30__PowerOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__PowerOfNumber.lean): the theorems.
+- [`Lean_9_2_5_4_30__AreasUnderExp.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__AreasUnderExp.lean): the areas under tᵖ·e^(Xt) (Dec 27, 2026).
