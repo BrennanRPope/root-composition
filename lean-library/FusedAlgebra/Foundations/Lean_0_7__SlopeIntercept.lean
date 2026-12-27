@@ -220,11 +220,8 @@ theorem eq_inv_of_mul_eq_one' {a b : K} (h : a * b = 1) : a = b⁻¹ := by
     _ = (a * b) * b⁻¹ := by constructive_ring
     _ = b⁻¹ := by rw [h]; constructive_ring
 
-/-- The inverse of a product of two nonzero numbers is the product of the inverses. -/
-theorem inv_mul_of_ne_zero {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b)⁻¹ = a⁻¹ * b⁻¹ :=
-  (eq_inv_of_mul_eq_one' (by
-    calc a⁻¹ * b⁻¹ * (a * b) = (a * a⁻¹) * (b * b⁻¹) := by constructive_ring
-      _ = 1 := by rw [Field.mul_inv_cancel ha, Field.mul_inv_cancel hb]; constructive_ring)).symm
+-- `inv_mul_of_ne_zero` (the inverse of a product of two nonzero numbers is the product of the inverses): same
+-- statement as `OrderedFieldFacts.mul_inv_of_ne_zero`, kept there (one proof per fact, Dec 26, 2026).
 
 /-- The slope v = V/U of a lift composes by (v₁ + v₂)/(1 + s·v₁·v₂): turning (tangent addition) for s < 0,
     plain adding (Galileo) for s = 0, velocity addition for s > 0. Deciding whether the denominator is zero is the
@@ -251,7 +248,7 @@ theorem slope_compose [DecidableEq K] (s U₁ V₁ U₂ V₂ : K) (h₁ : U₁ �
   rw [eN, eD]
   by_cases hD : U₁ * U₂ + s * V₁ * V₂ = 0
   · rw [hD, show (0 : K) * (U₁⁻¹ * U₂⁻¹) = 0 by constructive_ring, Field.inv_zero]; constructive_ring
-  · rw [inv_mul_of_ne_zero hD hc]
+  · rw [OrderedFieldFacts.mul_inv_of_ne_zero hD hc]
     have hcc := Field.mul_inv_cancel hc
     calc (U₁ * V₂ + V₁ * U₂) * (U₁ * U₂ + s * V₁ * V₂)⁻¹
         = (U₁ * V₂ + V₁ * U₂) * (U₁ * U₂ + s * V₁ * V₂)⁻¹ * ((U₁⁻¹ * U₂⁻¹) * (U₁⁻¹ * U₂⁻¹)⁻¹) := by

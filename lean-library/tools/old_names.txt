@@ -2051,7 +2051,6 @@ FreyPieces.pow_mod_two variables
 FreyPieces.prime_dvd_gcd_false name+variables
 FreyPieces.prime_ne_two_odd name+variables
 FreyPieces.rat_div_pow name+variables
-FreyPieces.rat_mul_ne_zero name+variables
 FreyPieces.two_pow_dvd variables
 FunctionalAnalysis.character_op name+variables
 FunctionalAnalysis.cube_zero_qi name+variables
@@ -3916,7 +3915,6 @@ Moves.Limits.FractionPowers.rootNum name+variables
 Moves.Limits.FractionPowers.rootNum_nonneg variables
 Moves.Limits.FractionPowers.rootNum_pow variables
 Moves.Limits.FractionPowers.yield_equal_nonnegative_numbers_by_equal_positive_powers variables
-Moves.Limits.Gamma.X_pow_nonneg name+variables
 Moves.Limits.Gamma.area_under_power_times_exp_neg name+variables
 Moves.Limits.Gamma.close_add name+variables
 Moves.Limits.Gamma.close_congr name+variables
@@ -4186,7 +4184,6 @@ Moves.Limits.GammaTForm.mapPieces_ok name+variables
 Moves.Limits.GammaTForm.mul_ofRat_equal_scale name
 Moves.Limits.GammaTForm.ofRat_le_scale variables
 Moves.Limits.GammaTForm.pow_in name+variables
-Moves.Limits.GammaTForm.pow_pos_of_pos variables
 Moves.Limits.GammaTForm.pow_succ_sub_between name+variables
 Moves.Limits.GammaTForm.powerPullback name
 Moves.Limits.GammaTForm.pullback_tSide_height name+variables
@@ -5471,7 +5468,6 @@ PiCircle.machin_50_digits name
 PiCircle.machin_lo_le_hi name
 PiCircle.machin_nested name
 PiCircle.machin_slopes name
-PiCircle.mul_assoc' name
 PiCircle.odd_pos name+variables
 PiCircle.one_div_succ_bounds name+variables
 PiCircle.quarter_on_circle name
@@ -6117,7 +6113,6 @@ SlopeIntercept.Aff.id_comp name
 SlopeIntercept.dial_zero name
 SlopeIntercept.eq_inv_of_mul_eq_one' name+variables
 SlopeIntercept.intercept_law name
-SlopeIntercept.inv_mul_of_ne_zero variables
 SlopeIntercept.lawMap_b name
 SlopeIntercept.lawMap_comp name
 SlopeIntercept.lawMap_fixes_wall name+variables

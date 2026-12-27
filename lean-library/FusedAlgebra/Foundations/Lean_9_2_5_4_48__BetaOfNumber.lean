@@ -202,7 +202,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:α) ^ (k + 1)) (hxy : (2:α) ^ (k + 
   show _ ≤ _
   simp only [ofRat]
   have nf := far_numeric hσ0 k
-  have hP := pow_pos_of_pos h2 K
+  have hP := OrderedFieldFacts.pow_pos (n := K) h2
   have eW : (2:α) ^ (k + 1 + 1) - u = u := by show (2:α) ^ (k + 1 + 1) - 2 ^ (k + 1) = 2 ^ (k + 1); rw [OrderedFieldFacts.pow_succ (2:α) (k + 1)]; constructive_linarith
   rw [eW]
   have eu : u⁻¹ * u = 1 := OrderedFieldFacts.inv_mul_cancel u (OrderedFieldFacts.ne_of_gt hu)

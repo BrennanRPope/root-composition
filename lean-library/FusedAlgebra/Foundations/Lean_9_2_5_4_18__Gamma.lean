@@ -157,8 +157,8 @@ theorem pow_between {X t : α} (ht : 0 ≤ t) (htX : t ≤ X) : ∀ n : Nat, 0 �
 theorem pow_boundedBy {X : α} (n : Nat) : BoundedBy (fun t => t ^ n) 0 X (X ^ n) := fun t ht htX => by
   have := pow_between ht htX n; constructor <;> constructive_linarith
 
-/-- A power of a number that isn't negative isn't negative: 0 ≤ X gives 0 ≤ Xⁿ. -/
-theorem X_pow_nonneg {X : α} (hX : 0 ≤ X) (n : Nat) : 0 ≤ X ^ n := (pow_between hX (OrderedFieldFacts.le_refl) n).1
+-- `X_pow_nonneg` (0 ≤ X gives 0 ≤ Xⁿ): same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per
+-- fact, Dec 26, 2026).
 
 /-- A slope bound for t^n on [0, X], built one factor at a time. -/
 def powSlope (X : α) : Nat → α
@@ -169,7 +169,7 @@ theorem powSlope_nonneg {X : α} (hX : 0 ≤ X) : ∀ n, 0 ≤ powSlope X n
   | 0 => OrderedFieldFacts.le_refl
   | n + 1 => by
     have := powSlope_nonneg hX n
-    have := X_pow_nonneg hX n
+    have := OrderedFieldFacts.pow_nonneg (n := n) hX
     have := yield_product_keeps_sign_above_zero .weak hX (powSlope_nonneg hX n)
     simp only [Strictness.aboveZero] at this
     simp only [powSlope]; constructive_linarith
@@ -209,8 +209,8 @@ theorem close_pow {X : α} (hX : 0 ≤ X) :
       have m0 : 0 ≤ ((n : α) + 1) * t ^ n := yield_product_keeps_sign_above_zero .weak hn this.1
       dsimp only; constructor <;> constructive_linarith
     have p := yield_close_antiderivative_of_product hc (close_id 0 X) (pow_boundedBy (n + 1)) hBf
-      (BG := X) (fun t ht htX => by constructor <;> constructive_linarith) (slope_id 0 X) (X_pow_nonneg hX _)
-      (yield_product_keeps_sign_above_zero .weak hn (X_pow_nonneg hX _)) hX (by constructive_linarith)
+      (BG := X) (fun t ht htX => by constructor <;> constructive_linarith) (slope_id 0 X) (OrderedFieldFacts.pow_nonneg hX)
+      (yield_product_keeps_sign_above_zero .weak hn (OrderedFieldFacts.pow_nonneg hX)) hX (by constructive_linarith)
     have e : (fun t : α => t ^ (n + 1) * t) = (fun t => t ^ (n + 1 + 1)) := funext fun t => (OrderedFieldFacts.pow_succ t (n + 1)).symm
     rw [e] at p
     refine close_congr p (fun t _ _ => ?_)
@@ -333,7 +333,7 @@ def timesFraction {a b : α} (c : NumberCurve a b) (p : α → α) (Lp Bp Bc : �
 /-- tⁿ e^(−t) on [0, X] as a number curve: tⁿ times the partial sums of e^(−t). -/
 def gammaCurve (n : Nat) (X : α) (hX : 0 ≤ X) : NumberCurve 0 X :=
   timesFraction (expNegCurve X hX) (fun t => t ^ n) (powSlope X n) (X ^ n) (negSumBound X)
-    (powSlope_nonneg hX n) (X_pow_nonneg hX n) (negSumBound_nonneg hX) (slope_pow n) (pow_boundedBy n)
+    (powSlope_nonneg hX n) (OrderedFieldFacts.pow_nonneg hX) (negSumBound_nonneg hX) (slope_pow n) (pow_boundedBy n)
     (fun k => expSum_neg_boundedBy hX (expStart X + k))
 
 /-- **The antiderivative by parts.** For n = 0 it is −(partial sum of e^(−t)); for n + 1,
@@ -359,7 +359,7 @@ theorem gammaAnti_close {X : α} (hX : 0 ≤ X) :
       dsimp only; constructor <;> constructive_linarith
     have p := yield_close_antiderivative_of_product (close_pow hX n) (close_expSum_neg hX L)
       (pow_boundedBy (n + 1)) hBf (expSum_neg_boundedBy hX (L + 1)) (expSum_neg_slope hX (L + 1))
-      (X_pow_nonneg hX _) (yield_product_keeps_sign_above_zero .weak hn (X_pow_nonneg hX _))
+      (OrderedFieldFacts.pow_nonneg hX) (yield_product_keeps_sign_above_zero .weak hn (OrderedFieldFacts.pow_nonneg hX))
       (negSumBound_nonneg hX) (expSumCeiling_nonneg hX)
     have q := close_add (close_neg p) (close_scale ((n : α) + 1) hn (gammaAnti_close hX n (L + 1)))
     refine close_congr q (fun t _ _ => ?_)
@@ -495,7 +495,7 @@ theorem gammaAnti_far_end_small (x : α) (hx : 0 ≤ x) :
     have g := hK' (L + 1) (by constructive_linarith)
     have hn : (0 : α) ≤ (n : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := n); constructive_linarith
     have w := mul_within (u := (n : α) + 1) (U := (n : α) + 1) ⟨by constructive_linarith, by constructive_linarith⟩ ⟨g.1, g.2⟩
-    have p0 := yield_product_keeps_sign_above_zero .weak h.1 (X_pow_nonneg hx (n + 1 + 1))
+    have p0 := yield_product_keeps_sign_above_zero .weak h.1 (OrderedFieldFacts.pow_nonneg (n := n + 1 + 1) hx)
     simp only [Strictness.aboveZero] at p0
     have e : x * gammaAnti (n + 1) L x =
         -(expSum (-x) (L + 1) * x ^ (n + 1 + 1)) + ((n : α) + 1) * (x * gammaAnti n (L + 1) x) := by
