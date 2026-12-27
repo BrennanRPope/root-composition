@@ -1,6 +1,6 @@
 /-
-  Tests of Lean_3_3_3_4_18__OneTickForTwo: one tick that two paths share, the four ways of swinging, the tie it leaves, and their meeting as a
-  step of the log. Every value is worked out by hand. How tests work here: docs/TESTS.md.
+  Tests of Lean_3_3_3_4_18__OneTickForTwo: one tick that two paths share, the four ways of swinging, the tie it leaves, and their meeting as
+  a step of the log. Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_18__OneTickForTwo
 

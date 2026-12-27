@@ -35,7 +35,8 @@ private def liveArrows (arrows : Corner 2 → SmallWorld → Int) : List (Nat ×
 #guard liveArrows (mirror 2 weight direction 2 (only (true, true, ()) (1, 1))) = [(1, (1, 2), 5), (2, (2, 1), -3), (3, (1, 1), 2)]
 -- Inside the cells nothing moves.
 #guard liveArrows (inside 2 weight 2 (false, false, ()) (1, 1)) = [(0, (1, 1), 2), (1, (1, 1), 3), (2, (1, 1), 5)]
-#guard liveArrows (mirror 2 weight (stay SmallWorld) 2 (only (false, false, ()) (1, 1))) = liveArrows (inside 2 weight 2 (false, false, ()) (1, 1))
+#guard liveArrows (mirror 2 weight (stay SmallWorld) 2 (only (false, false, ()) (1, 1))) =
+  liveArrows (inside 2 weight 2 (false, false, ()) (1, 1))
 
 -- 4, 4 + 9 and 4 + 9 + 25.
 #guard [0, 1, 2].map (whole 2 weight) = [4, 13, 38]
