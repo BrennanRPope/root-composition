@@ -141,8 +141,7 @@ Not tested yet, most fundamental first:
   `ViewAsMirror`; on page 9.2.5 `CameraQuery`, `MoveCounts`, `Reflect`, `TryMoves`, `WholeNumberFacts` and `WrapAroundField`.
 - **Conditions inside one proof** (page 9.2.5.9.1.7, `SameCurve`): `Paced`, `Fits`, `Ready`, `FineFor`, `Choices` and `Written`. Each only
   gathers what one step of that proof hands to the next, and nothing else builds on them, so they can wait.
-- **Numbers as shrinking brackets** (the pages of 9.2.5.4 on series products, on log as an area, on Γ in t and at numbers, and
-  the ones after them).
+- **Numbers as shrinking brackets** (the pages of 9.2.5.4 on Γ in t and at numbers, and the ones after them).
 - **The physics definitions:** only a few have tests so far, and it is where a
   definition is furthest from the plain words it stands for.
 - **The tools that keep the lists of claims, theorems and assumptions** (`claims.py`, `theorem_lists.py`, `assumptions.py`).
