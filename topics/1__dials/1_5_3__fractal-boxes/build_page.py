@@ -94,7 +94,7 @@ html = f"""<!DOCTYPE html>
 <h3>Files</h3>
 <ul>
 <li><code>checks.py</code>: 27 of 27 pass (exact fractions, box counting, Hausdorff distances, Cantor codes).</li>
-<li><code>lean/Lean_1_5_3__FractalBoxes.lean</code>: 15 theorems, compiled in the shared library as <code>Topics/Lean_1_5_3__FractalBoxes</code>, no sorry.</li>
+<li><code>lean-library/FusedAlgebra/Topics/Lean_1_5_3__FractalBoxes.lean</code>: in the library, no sorry.</li>
 <li><code>figures.py</code> and <code>figures/*.svg</code>: the six plates.</li>
 </ul>
 <h3>Sources</h3>

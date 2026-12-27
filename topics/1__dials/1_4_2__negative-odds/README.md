@@ -10,7 +10,7 @@ point? The negative side might mean a different arrow of time; could the two con
 fundamentally the same thing?
 
 Checks: `checks.py` → `checks_output.txt`, **37 of 37 pass** (exact fractions, numpy, a Poisson simulation).
-Lean: `lean/Lean_1_4_2__NegativeOdds.lean`, **22 theorems**, core Lean 4.37.0-rc1 against `FusedAlgebra.Lean_0_1__Base`, compiles clean, no
+Lean: [Lean_1_4_2__NegativeOdds.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_2__NegativeOdds.lean), core Lean 4.37.0-rc1 against `FusedAlgebra.Lean_0_1__Base`, compiles clean, no
 `sorry`. In the shared library as `FusedAlgebra.Topics.Lean_1_4_2__NegativeOdds` (namespace `CircleOp.NegativeOdds`). On adding it, the
 old names `MultAdd`, `multAdd` and `multAdd_lift` became the library's current `CircleOp`, `circ` and `slope_of_circ_equal_product_of_slopes`; no
 statement or proof step changed otherwise. Pictures: `figures.py` → `figures/`.
@@ -35,7 +35,7 @@ Odds t is chance over not-chance, and the chance is p = t/(1 + t). Independent i
 | t > 0 | 0 < p < 1 | ordinary chances; t = 0 never, t = 1 a coin flip, t → ∞ certain |
 | −1 < t < 0 | p < 0 | **rewinds**: the undo of an ordinary chance. The undo of odds t has "chance" exactly −t (Lean `prob_rewind`). A −1/3 chance cancels a 1/4 chance: ¼ + (−⅓) − (¼)(−⅓) = 0 |
 | t = −1 | p = ±∞ | **the wall**, the absorbing element of ∘₁ (already in the repo as the wall −1/k) |
-| t < −1 | p > 1 | **past the wall**: an ordinary chance with a sign bit flipped. t = −2 (p = 200%) is its own undo: two of them stack to "never" (Lean `two_hundred_twice`; `CircleOp.neg_two_circ_neg_two` in the library). Two items past the wall always give a positive lift (Lean `past_wall_pair`), so the sign cancels in pairs |
+| t < −1 | p > 1 | **past the wall**: an ordinary chance with a sign bit flipped. t = −2 (p = 200%) is its own undo: two of them stack to "never" (Lean `CircleOp.neg_two_circ_neg_two`). Two items past the wall always give a positive lift (Lean `past_wall_pair`), so the sign cancels in pairs |
 
 In the lift u = 1 + t, stacking is plain multiplication. The positive half (u > 0) is the ordinary chances and their
 undos; the negative half (u < 0) adds exactly one sign; the wall is u = 0, the one number with no inverse. So the whole
@@ -44,7 +44,7 @@ negative side of the dial brings in only two new things: undo, and a sign.
 ## 2. The wall, looked at closely
 
 - **It swallows union** (t ∘₁ −1 = −1 for every t), **it is fixed by the complement** (1/(−1) = −1), and therefore
-  **it swallows intersection too** (Lean `wall_absorbs`, which the library keeps as `CircleOp.neg_one_absorbs`, `mirror_fixes_wall`, `wall_absorbs_inter`). Never (0) swallows
+  **it swallows intersection too** (Lean `CircleOp.neg_one_absorbs`, `mirror_fixes_wall`, `wall_absorbs_inter`). Never (0) swallows
   only intersection and certain (∞) swallows only union; the wall is the one point every operation leaves stuck.
 - **The complement swaps the two negative regions**: chance below zero (−1 < t < 0) mirrors to chance above 100%
   (t < −1). The complement's two fixed points on the real line are t = 1 (the coin flip; the odds-dial survey's N1) and
@@ -184,4 +184,4 @@ structure that produces it. It does not settle the dial audit.
 - `README.md` (this page, DRAFT)
 - `checks.py` → `checks_output.txt` (37 checks)
 - `figures.py` → `figures/fig1_regions.png` … `fig5_tokens.png`
-- `lean/Lean_1_4_2__NegativeOdds.lean` (22 theorems; compile with `LEAN_PATH` pointing at a built `lean-library`)
+- [Lean_1_4_2__NegativeOdds.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_4_2__NegativeOdds.lean) (the theorems, in the library)

@@ -23,7 +23,7 @@ algebraic and discrete forms of that picture; no integral or limit is taken.
 3. Non-uniqueness: the trapezoid scheme of `x' = 2 * √x` has a whole fan of solutions out of `0`
    (`fan_step`, `fan_distinct`); the same scheme for the Lipschitz `x' = x` has only the zero
    solution (`lipschitz_unique`).
-4. The test moves down one rung exactly: Cauchy condensation (`dsum_le_csum`, `csum_le_dsum`,
+4. The test moves down one rung exactly: Cauchy condensation (`dyadic_sum_at_most_condensed_sum`, `condensed_sum_at_most_first_term_plus_twice_dyadic_sum`,
    `condensation`). The blocks `[2 ^ j, 2 ^ (j + 1))` start at `1 + mpow 1 j` (`block_start`).
    Instances: `1 / k` grows at least like `n / 2` (`harmonic_grows`); `1 / k ^ 2` stays below `2`
    (`inverse_squares_bounded`).
@@ -267,7 +267,7 @@ theorem le_blk (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (j : ℕ) :
 
 /-- Upper squeeze: `a 1 + ⋯ + a (2 ^ n - 1) ≤ ∑ j < n, 2 ^ j * a (2 ^ j)`. This is mathlib's
 `Finset.le_sum_condensed'`. -/
-theorem dsum_le_csum (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (n : ℕ) :
+theorem dyadic_sum_at_most_condensed_sum (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (n : ℕ) :
     dsum a n ≤ csum a n := by
   induction n with
   | zero => simp [dsum, csum]
@@ -275,7 +275,7 @@ theorem dsum_le_csum (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (n : ℕ) :
 
 /-- Lower squeeze: `∑ j ≤ n, 2 ^ j * a (2 ^ j) ≤ a 1 + 2 * (a 1 + ⋯ + a (2 ^ n - 1))`. Compare
 mathlib's `Finset.sum_condensed_le`. -/
-theorem csum_le_dsum (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (n : ℕ) :
+theorem condensed_sum_at_most_first_term_plus_twice_dyadic_sum (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (n : ℕ) :
     csum a (n + 1) ≤ a 1 + 2 * dsum a n := by
   induction n with
   | zero => simp [dsum, csum]
@@ -290,13 +290,13 @@ theorem condensation (a : ℕ → K) (ha : AntitoneOn a (Set.Ici 1)) (hpos : ∀
     (∃ B, ∀ n, csum a n ≤ B) ↔ ∃ B, ∀ n, dsum a n ≤ B := by
   constructor
   · rintro ⟨B, hB⟩
-    exact ⟨B, fun n ↦ (dsum_le_csum a ha n).trans (hB n)⟩
+    exact ⟨B, fun n ↦ (dyadic_sum_at_most_condensed_sum a ha n).trans (hB n)⟩
   · rintro ⟨B, hB⟩
     refine ⟨a 1 + 2 * B, fun n ↦ ?_⟩
     have hB0 : 0 ≤ B := by simpa [dsum] using hB 0
     cases n with
     | zero => simpa [csum] using add_nonneg (hpos 1) (mul_nonneg zero_le_two hB0)
-    | succ n => linarith [csum_le_dsum a ha n, hB n]
+    | succ n => linarith [condensed_sum_at_most_first_term_plus_twice_dyadic_sum a ha n, hB n]
 
 /-- Every partial sum `a 1 + ⋯ + a N` sits under a dyadic one, so the dyadic sums decide
 boundedness of all partial sums. -/
@@ -323,7 +323,7 @@ theorem csum_harm (n : ℕ) : csum harm n = n := by
 
 /-- Rung 0 passes: `1 + 1 / 2 + ⋯ + 1 / (2 ^ n - 1) ≥ n / 2`, the clock never stops. -/
 theorem harmonic_grows (n : ℕ) : (n : ℚ) ≤ 2 * dsum harm n := by
-  have h := csum_le_dsum harm harm_anti n
+  have h := condensed_sum_at_most_first_term_plus_twice_dyadic_sum harm harm_anti n
   rw [csum_harm] at h
   have h1 : harm 1 = 1 := by simp [harm]
   push_cast at h
@@ -339,7 +339,7 @@ theorem isq_anti : AntitoneOn isq (Set.Ici 1) := fun i hi k _ hik ↦ by
 
 /-- One rung down, the inverse squares become a geometric series:
 `∑ j < n, 2 ^ j / 4 ^ j = 2 - 2 / 2 ^ n`. -/
-theorem csum_isq (n : ℕ) : csum isq n = 2 - 2 * (1 / 2 ^ n) := by
+theorem condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two (n : ℕ) : csum isq n = 2 - 2 * (1 / 2 ^ n) := by
   induction n with
   | zero => simp [csum]
   | succ n ih =>
@@ -351,8 +351,8 @@ theorem csum_isq (n : ℕ) : csum isq n = 2 - 2 * (1 / 2 ^ n) := by
 /-- One power past rung 0 fails the test (the sum converges):
 `1 + 1 / 4 + 1 / 9 + ⋯ + 1 / (2 ^ n - 1) ^ 2 ≤ 2` for every `n`. -/
 theorem inverse_squares_bounded (n : ℕ) : dsum isq n ≤ 2 := by
-  have h := dsum_le_csum isq isq_anti n
-  rw [csum_isq] at h
+  have h := dyadic_sum_at_most_condensed_sum isq isq_anti n
+  rw [condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two] at h
   have hp : (0 : ℚ) < 1 / 2 ^ n := by positivity
   linarith
 

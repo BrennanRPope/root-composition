@@ -81,7 +81,7 @@ theorem dual_point (x y : Int) : mu 0 1 x 1 y = x + y ∧ mre 0 1 x 1 y = 1 := b
 def norm (k q a b : Int) : Int := a * a + k * a * b + q * b * b
 
 /-- the norm multiplies (the generalized Brahmagupta–Fibonacci identity) -/
-theorem norm_mul (k q a b c d : Int) :
+theorem norm_of_product_equal_product_of_norms (k q a b c d : Int) :
     norm k q (mre q a b c d) (mu k a b c d) = norm k q a b * norm k q c d := by
   unfold norm mre mu; constructive_ring
 

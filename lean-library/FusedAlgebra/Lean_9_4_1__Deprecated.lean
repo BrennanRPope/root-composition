@@ -101,6 +101,7 @@ import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FermatRoute
 import FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap
 import FusedAlgebra.Topics.Lean_6_6__PvsNP
 import FusedAlgebra.Topics.Lean_1_4_6__PowersetDials
+import FusedAlgebra.Topics.Lean_1_1_3__DialAudit
 import FusedAlgebra.Topics.Lean_1_1_4__DialSurvey
 import FusedAlgebra.Topics.Lean_1_2_4__SizeDialResidual
 import FusedAlgebra.Topics.Lean_1_1_4_1__DialWall
@@ -1327,10 +1328,10 @@ deprecated_alias MultAdd.OsgoodInverse.condensation := CircleOp.OsgoodInverse.co
 deprecated_alias MultAdd.OsgoodInverse.const_block := CircleOp.OsgoodInverse.const_block
 deprecated_alias MultAdd.OsgoodInverse.csum := CircleOp.OsgoodInverse.csum
 deprecated_alias MultAdd.OsgoodInverse.csum_harm := CircleOp.OsgoodInverse.csum_harm
-deprecated_alias MultAdd.OsgoodInverse.csum_isq := CircleOp.OsgoodInverse.csum_isq
-deprecated_alias MultAdd.OsgoodInverse.csum_le_dsum := CircleOp.OsgoodInverse.csum_le_dsum
+deprecated_alias MultAdd.OsgoodInverse.csum_isq := CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two
+deprecated_alias MultAdd.OsgoodInverse.csum_le_dsum := CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum
 deprecated_alias MultAdd.OsgoodInverse.dsum := CircleOp.OsgoodInverse.dsum
-deprecated_alias MultAdd.OsgoodInverse.dsum_le_csum := CircleOp.OsgoodInverse.dsum_le_csum
+deprecated_alias MultAdd.OsgoodInverse.dsum_le_csum := CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum
 deprecated_alias MultAdd.OsgoodInverse.dsum_succ := CircleOp.OsgoodInverse.dsum_succ
 deprecated_alias MultAdd.OsgoodInverse.fan := CircleOp.OsgoodInverse.fan
 deprecated_alias MultAdd.OsgoodInverse.fan_distinct := CircleOp.OsgoodInverse.fan_distinct
@@ -1338,7 +1339,7 @@ deprecated_alias MultAdd.OsgoodInverse.fan_step := CircleOp.OsgoodInverse.fan_st
 deprecated_alias MultAdd.OsgoodInverse.fan_zero := CircleOp.OsgoodInverse.fan_zero
 deprecated_alias MultAdd.OsgoodInverse.fsum := CircleOp.OsgoodInverse.fsum
 deprecated_alias MultAdd.OsgoodInverse.fsum_append := CircleOp.OsgoodInverse.fsum_append
-deprecated_alias MultAdd.OsgoodInverse.fsum_le_dsum := CircleOp.OsgoodInverse.fsum_le_dsum
+deprecated_alias MultAdd.OsgoodInverse.fsum_le_dsum := CircleOp.OsgoodInverse.partial_sum_at_most_dyadic_sum
 deprecated_alias MultAdd.OsgoodInverse.fsum_mono := CircleOp.OsgoodInverse.fsum_mono
 deprecated_alias MultAdd.OsgoodInverse.fsum_nonneg := CircleOp.OsgoodInverse.fsum_nonneg
 deprecated_alias MultAdd.OsgoodInverse.harm := CircleOp.OsgoodInverse.harm
@@ -1707,3 +1708,10 @@ deprecated_alias LinearAlgebraCirc.M3.det_one_add := LinearAlgebraCirc.M3.determ
 deprecated_alias CircleOp.TwoByTwoMatrix.rationalRotation_eq := CircleOp.TwoByTwoMatrix.rational_rotation_entries_equal_half_angle_fractions since "2026-12-26"
 deprecated_alias CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one := CircleOp.TwoByTwoMatrix.rational_rotation_on_unit_circle since "2026-12-26"
 deprecated_alias GroupsLie.gen_sq := GroupsLie.square_of_generator_equal_combination_of_generator_and_one since "2026-12-26"
+deprecated_alias CircleOp.OsgoodInverse.dsum_le_csum := CircleOp.OsgoodInverse.dyadic_sum_at_most_condensed_sum since "2026-12-26"
+deprecated_alias CircleOp.OsgoodInverse.csum_le_dsum := CircleOp.OsgoodInverse.condensed_sum_at_most_first_term_plus_twice_dyadic_sum since "2026-12-26"
+deprecated_alias CircleOp.OsgoodInverse.fsum_le_dsum := CircleOp.OsgoodInverse.partial_sum_at_most_dyadic_sum since "2026-12-26"
+deprecated_alias CircleOp.OsgoodInverse.csum_isq := CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two since "2026-12-26"
+deprecated_alias SimpleLaws.norm_mul := SimpleLaws.norm_of_product_equal_product_of_norms since "2026-12-26"
+deprecated_alias SimpleLaws.ladder_fib := SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two since "2026-12-26"
+deprecated_alias CircleOp.DialAudit.qint_pow := CircleOp.DialAudit.slope_of_quantum_integer_equal_power since "2026-12-26"

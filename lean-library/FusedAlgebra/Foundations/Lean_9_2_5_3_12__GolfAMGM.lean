@@ -20,12 +20,12 @@
   `sorry`, no axiom of choice; stated over any ordered field.
 -/
 
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.ProofGolf.AMGM
-open Moves.Missing Lean.Grind
+open Lean.Grind
 
 section AMGM
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]

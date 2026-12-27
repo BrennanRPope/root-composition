@@ -63,7 +63,7 @@ The ℓp sum is left out on purpose: it is a *relation* between two primaries (r
 
 ## Assumptions
 
-- A dial counts as derived when it is a function of the listed primaries alone, given the setting in the "How" column. Rows whose "Where checked" points into this folder are checked in [checks.py](checks.py) (37/37) or in the Lean file [DialAudit.lean](lean/Lean_1_1_3__DialAudit.lean); the others rest on the topic named.
+- A dial counts as derived when it is a function of the listed primaries alone, given the setting in the "How" column. Rows whose "Where checked" points into this folder are checked in [checks.py](checks.py) (37/37) or in the Lean file [Lean_1_1_3__DialAudit.lean](../../../lean-library/FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean); the others rest on the topic named.
 - The list is what the repo has found so far, not a proof that no other derived dial exists. A grey cell means none found, not none possible.
 
 ## Known vs new

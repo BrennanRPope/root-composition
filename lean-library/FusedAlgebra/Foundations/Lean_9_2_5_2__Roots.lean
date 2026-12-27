@@ -29,7 +29,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
@@ -37,7 +37,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Roots
 
-open Lean.Grind Moves.Shortcuts Moves.Missing Moves.Curves
+open Lean.Grind Moves.Shortcuts Moves.Curves
 
 section Roots
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K] [DecidableLE K]
