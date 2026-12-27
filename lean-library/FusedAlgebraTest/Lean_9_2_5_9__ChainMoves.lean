@@ -27,7 +27,7 @@ private instance (light : Bool) (p : Prop) [Decidable p] : Decidable (eitherIsOu
   dsimp only [eitherIsOut, CompositionCompatibleRelation.ofTest]; infer_instance
 private instance (k r : Int) (l : List Int) : Decidable ((aggregateOfList (circK k) 0).rel r l) := by
   dsimp only [aggregateOfList]; infer_instance
-private instance (r : Int) (l : List Int) : Decidable ((aggregateOfList (· * ·) 1).rel r l) := by
+private instance (r : Int) (l : List Int) : Decidable ((aggregateOfList (A := Int) (· * ·) 1).rel r l) := by
   dsimp only [aggregateOfList]; infer_instance
 
 -- 3 goes with 1 + 2·3 = 7.
@@ -52,7 +52,7 @@ private instance (r : Int) (l : List Int) : Decidable ((aggregateOfList (· * ·
 #guard (aggregateOfList (circK (2 : Int)) 0).rel 0 []
 
 -- For multiplying, the aggregate of 3, 4 is 12, and with no links it is 1.
-#guard (aggregateOfList (· * ·) (1 : Int)).rel 12 [3, 4]
-#guard ¬ (aggregateOfList (· * ·) (1 : Int)).rel 7 [3, 4]
-#guard (aggregateOfList (· * ·) (1 : Int)).rel 1 []
-#guard ¬ (aggregateOfList (· * ·) (1 : Int)).rel 0 []
+#guard (aggregateOfList (A := Int) (· * ·) 1).rel 12 [3, 4]
+#guard ¬ (aggregateOfList (A := Int) (· * ·) 1).rel 7 [3, 4]
+#guard (aggregateOfList (A := Int) (· * ·) 1).rel 1 []
+#guard ¬ (aggregateOfList (A := Int) (· * ·) 1).rel 0 []
