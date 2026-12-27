@@ -19,3 +19,4 @@ open Moves Moves.Limits Moves.Limits.GammaTFormToInfinity
 #guard (tOutArea (K := Fraction) 3 2 1).hi 0 = (GammaTForm.tArea (K := Fraction) 3 2 (α := 1 / 2) (β := 2) (by decide) (by decide)).hi 0
 #guard (tOutArea (K := Fraction) 3 2 2).hi 0 = (GammaTForm.tArea (K := Fraction) 3 2 (α := 1 / 3) (β := 3) (by decide) (by decide)).hi 0
 #guard ((tFormOutward (K := Fraction) 3 2).area 1).hi 0 = (tOutArea (K := Fraction) 3 2 1).hi 0
+#guard ((tFormOutward (K := Fraction) 3 2).area 2).hi 0 = (tOutArea (K := Fraction) 3 2 2).hi 0
