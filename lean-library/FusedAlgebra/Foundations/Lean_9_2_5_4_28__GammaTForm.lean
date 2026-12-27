@@ -42,13 +42,6 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 /-! ## Small pieces -/
 
-
-theorem mul_ofRat_equal_scale (c : K) (x : Bracket K) : mul (ofRat c) x ≈ scale c x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨c * x.lo n, mul_holds (ofRat_holds c n) ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩,
-      scale_holds c ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩⟩
-
-
 theorem ofRat_le_scale {c p : K} {x : Bracket K} (hc : 0 ≤ c) (h : ofRat p ≤ x) : ofRat (c * p) ≤ scale c x :=
   le_trans (fun k => by show c * p ≤ (scale c (ofRat p)).hi k; rw [(scale_ofRat c p k).2]; exact OrderedFieldFacts.le_refl)
     (scale_le_scale_of_nonneg hc h)
@@ -107,9 +100,9 @@ theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Na
 /-- A bigger factor, a bigger scaled number (for numbers at or above 0). -/
 theorem scale_le_scale_of_factor {c c' : K} (hc : 0 ≤ c) (h : c ≤ c') {x : Bracket K} (hx : ofRat (0 : K) ≤ x) :
     scale c x ≤ scale c' x :=
-  le_trans (equal_symm (mul_ofRat_equal_scale c x)).1
+  le_trans (equal_symm (mul_ofRat_eq_scale c x)).1
     (le_trans (bracket_mul_le_mul_of_nonneg (fun _ => hc) hx (show ofRat c ≤ ofRat c' from fun _ => h) (le_refl x))
-      (mul_ofRat_equal_scale c' x).1)
+      (mul_ofRat_eq_scale c' x).1)
 
 
 /-! ## The u-side: u^n e^(−u^q) as u^(n+Q) times u^(−Q) e^(−u^q) on [α, β] -/
@@ -146,7 +139,7 @@ def uSide : RisingFalling α β where
 theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (uSide n Q hα hαβ).height u hu ≈ scale (u ^ n) (exp (-(u ^ (Q + 1)))) := by
   have u0 : 0 < u := OrderedFieldFacts.lt_of_lt_of_le hα hu.1
-  have e1 := mul_ofRat_equal_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
+  have e1 := mul_ofRat_eq_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
   have e2 := Moves.Limits.GammaStep.scale_scale (u ^ (n + Q)) ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
   have e3 : u ^ (n + Q) * (u ^ Q)⁻¹ = u ^ n := by
     rw [OrderedFieldFacts.pow_add, OrderedFieldFacts.mul_assoc,
@@ -207,7 +200,7 @@ theorem tSide_rising_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
 theorem tSide_falling_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
     (tSide n Q hα hαβ).falling (u ^ (Q + 1)) (pow_in Q hα hu) ≈ (uSide n Q hα hαβ).falling u hu :=
   equal_trans (mul_congr (fracPowNeg_of_power (OrderedFieldFacts.lt_of_lt_of_le hα hu.1) Q Q _) (equal_refl _))
-    (mul_ofRat_equal_scale _ _)
+    (mul_ofRat_eq_scale _ _)
 
 end TSide
 
@@ -482,7 +475,7 @@ theorem pullback_tSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
   have u0 : 0 ≤ u := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.lt_of_lt_of_le hα hu.1)
   have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [OrderedFieldFacts.pow_add]; exact OrderedFieldFacts.mul_comm _ _
   have h1 : scale (u ^ Q) (ofRat (u ^ n)) ≈ ofRat (u ^ (n + Q)) := by
-    have := equal_trans (equal_symm (mul_ofRat_equal_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))
+    have := equal_trans (equal_symm (mul_ofRat_eq_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))
     rwa [e] at this
   exact mul_congr (equal_trans (scale_congr_of_nonneg (OrderedFieldFacts.pow_nonneg u0) (tSide_rising_at_power n Q hα hαβ hu)) h1)
     (tSide_falling_at_power n Q hα hαβ hu)

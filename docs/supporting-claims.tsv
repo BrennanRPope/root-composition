@@ -489,6 +489,7 @@ K483	Gamma's t-form on [α, β] by power substitution	1
 K484	Gamma at fractions as Euler's integral: Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt	1		
 K485	No halving dial of power sets on well-ordered sizes	1		C20
 K486	e to a number and t to a number: e^(X+Y) = e^X·e^Y, t^(s+r) = t^s·t^r	1		
+K774	The area under a power times an exponential, for any force, zero included	1		
 K487	log as the area under 1/x: area log = series log, log(xy) = log x + log y	1		
 K488	e^(log t) = t	1		
 K489	Γ(s) as an integral for every number s	1		

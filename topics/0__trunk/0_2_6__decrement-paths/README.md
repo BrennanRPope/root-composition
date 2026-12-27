@@ -17,7 +17,28 @@ numbers and no integral built by limits. It uses two rules about curves: the rat
 rest, and the area under a rate is the rise. From those, the shares add to the same total on every path (`area_shares`), uniform
 timing splits each corner equally (`uniform_share`), and constant force splits in proportion to the forces
 (`constant_force_share`), since the survivors' curve is its own area up to a factor. It is stated for any ring of curves that has a
-rate and an area; the library does not yet build one such ring, which is future work.
+rate and an area.
+
+**One such ring, built (Dec 27, 2026).** [Lean_0_2_6__ConstantForceCurves.lean](../../../lean-library/FusedAlgebra/Topics/Lean_0_2_6__ConstantForceCurves.lean)
+builds a ring of curves that holds both timing assumptions: finite sums of pieces c·tᵖ·e^(μt), where the heights c and the forces μ can
+be any constructive real numbers. A curve is known by what it comes to when each shape tᵖ·e^(μt) is given a worth, so nothing has to
+decide whether two forces are equal, or whether one is 0. On it both results hold with nothing left to assume:
+
+- `constant_force_shares_are_proportional_to_forces`: (Σμ)·(cause j's area) = μⱼ·(1 − e^(−Σμ)), a sum of 0 included;
+- `uniform_shares_split_each_corner_into_equal_parts`: the equal split of corners, with 1/(m + 1) read off as the area under tᵐ.
+
+The areas themselves come from one series, exp's own with its terms weighed by 1/(p + i + 1)
+([Lean_9_2_5_4_30__AreasUnderExp.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__AreasUnderExp.lean)).
+
+**Assumptions.** The causes are independent and their list is finite. The built ring holds sums of the pieces above, with p a
+whole number, and no other curves. It leaves out e^(−t²), where the force grows with time, and 1/(1 + t), for example. The Mathlib
+file stays for those: it covers every path with a continuous rate. The theorems above cover any ring with a rate and an area.
+
+**Next step.** The areas here are given by a series and pinned to their rule. Proving them equal to the area by boxes of page
+[9.2.5.4.14](../../9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_14__integral/README.md) would tie the two together.
+
+**Known vs new.** Exponential polynomials and their integrals are textbook calculus. Building them from totals, so that forces need
+not be compared, is only a way of writing them down.
 
 ## The question in plain words
 

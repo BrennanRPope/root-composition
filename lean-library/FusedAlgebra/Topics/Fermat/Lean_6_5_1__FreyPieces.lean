@@ -438,7 +438,7 @@ theorem frey_coprime {A B C a2 a4 : Int} (hC : A + B = C) (hcop : Int.gcd A B = 
 
 /-- 3e. **The Frey model has the smallest discriminant of all the equations of its curve**, at every prime at once: any other
     whole-number equation of the curve, reached by sliding, tilting and rescaling with fractions, has discriminant d¹²·Δ for a whole
-    number k. Since Δ and c4 share no factor, there is nothing left to divide out. -/
+    number d. Since Δ and c4 share no factor, there is nothing left to divide out. -/
 theorem curve_of_coprime_sum_has_smallest_discriminant {A B C a2 a4 : Int} (sum : A + B = C) (coprime : Int.gcd A B = 1)
     (second_coefficient : 4 * a2 = B - A - 1) (fourth_coefficient : 16 * a4 = -(A * B)) {W' : LongFormCubicCurve Int}
     {u r s t : Moves.Fraction}

@@ -401,7 +401,7 @@ theorem gamma_piece_equal_scaled_rate_piece {a b : α} (ha : 0 < a) (hab : a ≤
   have Sc := yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling (rateConst S hc) (rateConst_nonneg S hc)
     (gammaRateShape S hS hc ha hab)
   have i1 : c * c⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
-  refine equal_trans L (equal_trans (equal_symm (mul_ofRat_equal_scale c _))
+  refine equal_trans L (equal_trans (equal_symm (mul_ofRat_eq_scale c _))
     (equal_trans (mul_congr (equal_refl _) (equal_trans Hs Sc)) ?_))
   -- c · ((Pc · c⁻¹) · R) ≈ Pc · R
   refine equal_trans (equal_symm (mul_assoc _ _ _)) (mul_congr ?_ (equal_refl _))

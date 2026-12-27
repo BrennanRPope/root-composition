@@ -182,6 +182,7 @@ theorem squaredNorm_twoWaves_sub_le (z : BracketConstructiveComplex α) (forward
 /-- The complex number V + iU of two bracketed numbers. -/
 def complexOfNumbers (V U : Bracket α) : BracketConstructiveComplex α := ⟨BracketConstructiveReal.mk V, BracketConstructiveReal.mk U⟩
 
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
 /-- Scaling a bracket by a fraction multiplies its number by that fraction. -/
 theorem mk_scale (c : α) (X : Bracket α) : BracketConstructiveReal.mk (scale c X) = BracketConstructiveReal.ofQ c * BracketConstructiveReal.mk X :=
   BracketConstructiveReal.sound (equal_of_points fun n => ⟨_, _, scale_holds _ (holds_lo _ n), mul_holds (ofRat_holds _ n) (holds_lo _ n), rfl⟩)
