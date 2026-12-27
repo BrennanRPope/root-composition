@@ -60,7 +60,7 @@ theorem fold_scale (k : Moves.Fraction) (l : List Moves.Fraction) :
 
 /-- Fermions (k = −1): the aggregate is P(at least one point) = 1 − ∏(1 − μᵢ). -/
 theorem fold_fermion (l : List Moves.Fraction) : (chain (-1) l).aggregate = 1 - prodL (l.map (fun x => 1 - x)) := by
-  have c := Moves.map_aggregate (op' := (· * ·)) (e' := 1) (fun a : Moves.Fraction => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
+  have c := Moves.map_aggregate_of_any_operation (op := circK (-1)) (e := 0) (op' := (· * ·)) (e' := 1) (fun a : Moves.Fraction => 1 - a) (by constructive_ring) one_sub_circK_neg_one l
   rw [aggregate_mul_eq_prodL] at c; rw [← c]; constructive_ring
 
 /-- Order of the modes never matters. -/

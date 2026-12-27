@@ -200,7 +200,7 @@ Reverse, a record's `with`).
 | 9 | Average | the mean of a list | maybe: needs division (fractions); ties to the hope that we see averages ("the aggregates") |
 | 10 | null-conditional `?.` | pass "no value" along a chain of steps | small: one theorem saying **decline** carries through **apply**; a near-duplicate of decline |
 | 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
-| 12 | Cast, OfType | move a list to another number system | covered: `map_aggregate` with the cast as the map |
+| 12 | Cast, OfType | move a list to another number system | covered: `map_aggregate_of_any_operation` with the cast as the map |
 
 **Built: a chain of chains (SelectMany).** SelectMany is Lean's `List.flatMap`, and SQL's `UNNEST`, which opens a nested
 column into rows. The fact is `aggregate_flatMap`: composing the flattened
