@@ -822,23 +822,27 @@ attribute [local instance] Semiring.natCast Ring.intCast
     last piece; what it has is one structure for every cut, and `fullStructure_flatten_perm` says how each sits inside the finer ones.
     Formal: for times p 0 ≤ p 1 ≤ … ≤ p (m + 1) in [a, b] and L t the layer aggregates of C on [p t, p (t + 1)], the sum over the pieces
     of L 0, …, L m of their sizes on dial 1 is those of C on [p 0, p (m + 1)].
-    Setting of `CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces`, with
+    Setting of `CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces`, then of yield end equal start composed with aggregate of
+    steps on layer aggregates, whose steps are the parts and whose places are the stretches from p 0, with
     `Curve.yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point`. -/
 theorem Curve.sum_over_pieces_of_cut_eq_layerAggregates {a b : α} (C : Curve ι a b) (p : Nat → α) (inside : ∀ t, a ≤ p t ∧ p t ≤ b)
     (rises : ∀ t, p t ≤ p (t + 1)) (L : Nat → LayerAggregates (BracketConstructiveReal α) ι)
     (hL : ∀ t, L t = (C.part (inside t).1 (rises t) (inside (t + 1)).2).layerAggregates) : ∀ (m : Nat) (h : p 0 ≤ p (m + 1)),
-    (CrossTerm.ofLayerAggregates 1).sumOfSizes (fun r => r) (fullStructure ((List.range (m + 1)).map L)) = (C.part (inside 0).1 h (inside (m + 1)).2).layerAggregates
-  | 0, h => (CrossTerm.sumOfSizes_of_one_step _ _ _).trans (hL 0)
-  | m + 1, h => by
-    have up : ∀ m, p 0 ≤ p (m + 1) := fun m => by
-      induction m with
-      | zero => exact rises 0
-      | succ m ih => exact OrderedFieldFacts.le_trans ih (rises (m + 1))
-    rw [List.range_succ, List.map_append, fullStructure_append, CrossTerm.sumOfSizes_join, compose_ofLayerAggregates,
-      Curve.sum_over_pieces_of_cut_eq_layerAggregates C p inside rises L hL m (up m)]
-    have one : (CrossTerm.ofLayerAggregates 1).sumOfSizes (fun r => r) (fullStructure ([m + 1].map L)) = L (m + 1) := CrossTerm.sumOfSizes_of_one_step _ _ _
-    rw [one, hL (m + 1)]
-    exact ((C.part (inside 0).1 h (inside (m + 1 + 1)).2).yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point (up m) (rises (m + 1))).symm
+    (CrossTerm.ofLayerAggregates 1).sumOfSizes (fun r => r) (fullStructure ((List.range (m + 1)).map L)) = (C.part (inside 0).1 h (inside (m + 1)).2).layerAggregates :=
+  fun m h => by
+  have up : ∀ m, p 0 ≤ p (m + 1) := fun m => by
+    induction m with
+    | zero => exact rises 0
+    | succ m ih => exact OrderedFieldFacts.le_trans ih (rises (m + 1))
+  rw [CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces, List.map_id', List.range_succ_eq_map, List.map_cons, List.map_map]
+  show LayerAggregates.compose 1 (L 0) (Chain.mk (LayerAggregates.compose 1) LayerAggregates.rest ((List.range m).map fun t => L (t + 1))).aggregate = _
+  rw [hL 0]
+  exact yield_end_equal_start_composed_with_aggregate_of_steps (fun t => L (t + 1))
+    (fun t => (C.part (inside 0).1 (up t) (inside (t + 1)).2).layerAggregates) m fun t _ => by
+      show LayerAggregates.compose 1 _ (L (t + 1)) = _
+      rw [hL (t + 1)]
+      exact ((C.part (inside 0).1 (up (t + 1)) (inside (t + 1 + 1)).2).yield_layer_aggregates_equal_composition_of_layer_aggregates_split_at_point
+        (up t) (rises (t + 1))).symm
 
 end Curves
 
