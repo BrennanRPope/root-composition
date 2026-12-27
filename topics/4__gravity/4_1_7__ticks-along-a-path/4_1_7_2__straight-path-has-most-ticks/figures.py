@@ -43,7 +43,7 @@ def flat_at_the_top():
     for i in range(-9, 10):
         y = i / 2; a = turn * (count(y) - 10); near = abs(y) <= 1; color = BLUE if near else GREY
         ax.annotate("", (y + .2 * math.sin(a), 1.4 + .75 * math.cos(a)), (y - .2 * math.sin(a), 1.4 - .75 * math.cos(a)), arrowprops=dict(arrowstyle="-|>", color=color, lw=2.6 if near else 1.8, mutation_scale=14))
-    ax.text(0, 2.75, "these agree and add up", color=BLUE, fontsize=12.5, ha="center"); ax.text(3.6, 2.75, "these cancel", color=GREY, fontsize=12.5, ha="center"); ax.text(-3.6, 2.75, "these cancel", color=GREY, fontsize=12.5, ha="center")
+    ax.text(0, 2.75, "these nearly agree", color=BLUE, fontsize=12.5, ha="center"); ax.text(2.95, 2.75, "these point every which way", color=GREY, fontsize=12.5, ha="center"); ax.text(-2.95, 2.75, "these point every which way", color=GREY, fontsize=12.5, ha="center")
     ax.text(0, .0, "how far to the side the path bends", color=GREY, fontsize=12.5, ha="center"); ax.text(-5.35, 7, "ticks", color=ORANGE, fontsize=13, rotation=90, va="center")
     for v in (4, 6, 8, 10): ax.text(-5.0, v, str(v), color=GREY, fontsize=11, ha="right", va="center"); ax.plot([-4.9, 4.9], [v, v], color="#dfe3e8", lw=1, zorder=0)
     ax.set_xlim(-5.6, 5.2); ax.set_ylim(-.4, 11.2); ax.axis("off")
