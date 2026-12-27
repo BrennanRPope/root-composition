@@ -22,6 +22,24 @@ example : CloseAntiderivative (fun t : Fraction => t * t) (fun t => 2 * t) 1 3 :
   have rise : y * y - x * x - 2 * x * (y - x) = 1 * (y - x) * (y - x) := by constructive_ring;
   have := OrderedFieldFacts.mul_nonneg (show 0 ≤ y - x by constructive_linarith) (show 0 ≤ y - x by constructive_linarith);
   dsimp only; rw [rise]; constructor <;> constructive_linarith⟩
+/-- 0 from 0 to 1, and 7 on either side. -/
+private def flatInside (t : Fraction) : Fraction := if t < 0 then 7 else if t ≤ 1 then 0 else 7
+
+/-- 0 up to 1, and 5 from there. -/
+private def fiveFromOne (t : Fraction) : Fraction := if t < 1 then 0 else 5
+
+-- Between the ends only, and with the slope read at the left point of each pair: the 7s and the 5 at 1 do no harm.
+example : CloseAntiderivative flatInside fiveFromOne 0 1 := ⟨0, by decide, fun x y first inOrder last => by
+  have atRight : flatInside y = 0 := by
+    unfold flatInside; rw [ite_eq_right (fun h => by constructive_linarith), ite_eq_left last];
+  have atLeft : flatInside x = 0 := by
+    unfold flatInside; rw [ite_eq_right (fun h => by constructive_linarith), ite_eq_left (by constructive_linarith)];
+  have slope : fiveFromOne x * (y - x) = 0 := by
+    unfold fiveFromOne; split;
+    · constructive_ring
+    · next late => rw [show y - x = 0 by constructive_linarith]; constructive_ring;
+  rw [atRight, atLeft, slope]; constructor <;> constructive_linarith⟩
+
 -- t doesn't rise like 0. For any M, over a step s of 1/(1 + M) it rises by s, and M·s² is only s − s².
 example : ¬ CloseAntiderivative (fun t : Fraction => t) (fun _ => 0) 0 1 := fun ⟨M, positive, close⟩ => by
   have above : 0 < 1 + M := by constructive_linarith;
@@ -44,6 +62,23 @@ example : ¬ CloseAntiderivative (fun t : Fraction => -t) (fun _ => 0) 0 1 := fu
   have square := OrderedFieldFacts.mul_pos step step;
   have less : M * (s - 0) * (s - 0) = (1 + M) * s * s - s * s := by constructive_ring;
   dsimp only at rise; rw [less, inverse] at rise; constructive_linarith
+
+/-- 0 up to 1, and 1 from there on. -/
+private def jumpAfterOne (t : Fraction) : Fraction := if t ≤ 1 then 0 else 1
+
+-- A jump in the middle can't be made up for: just past 1 the height is 1 and M·s² is again only s − s².
+example : ¬ CloseAntiderivative jumpAfterOne (fun _ => 0) 0 2 := fun ⟨M, positive, close⟩ => by
+  have above : 0 < 1 + M := by constructive_linarith;
+  have inverse := OrderedFieldFacts.mul_inv_cancel (1 + M) (OrderedFieldFacts.ne_of_gt above);
+  have step := OrderedFieldFacts.inv_pos_of_pos above;
+  generalize (1 + M)⁻¹ = s at inverse step;
+  have short := OrderedFieldFacts.mul_nonneg positive (OrderedFieldFacts.le_of_lt step);
+  have rise := (close 1 (1 + s) (by decide) (by constructive_linarith) (by constructive_linarith)).1;
+  have before : jumpAfterOne 1 = 0 := by decide;
+  have after : jumpAfterOne (1 + s) = 1 := ite_eq_right (fun h => by constructive_linarith);
+  have square := OrderedFieldFacts.mul_pos step step;
+  have less : M * (1 + s - 1) * (1 + s - 1) = (1 + M) * s * s - s * s := by constructive_ring;
+  dsimp only at rise; rw [before, after, less, inverse] at rise; constructive_linarith
 
 -- The slope bound of tⁿ up to 3 is n·3ⁿ⁻¹.
 #guard [0, 1, 2, 3].map (powSlope (3 : Fraction)) = [0, 1, 6, 27]
@@ -98,3 +133,13 @@ private def squareTimesExp : NumberCurve (0 : Fraction) (1 / 2) := gammaCurve 2 
 
 -- e^(−t) up to 1: 1 high at 0, with an error bar of 11/8 and a gap of 1/12.
 #guard ((gammaArea 0 0).lo 0, (gammaArea 0 0).hi 0) = ((-11 / 24, 59 / 24) : Fraction × Fraction)
+-- t·e^(−t) up to 1: 0 high at 0, with an error bar of 13/4, half of 11/4 + 15/4, and the same gap.
+#guard ((gammaArea 1 0).lo 0, (gammaArea 1 0).hi 0) = ((-10 / 3, 10 / 3) : Fraction × Fraction)
+-- e^(−t) up to 2: a box of 2, with a slope bound of 109/15 + 8/45 = 67/9 and a gap of 8/45, each times 2.
+#guard ((gammaArea 0 1).lo 0, (gammaArea 0 1).hi 0) = ((-596 / 45, 776 / 45) : Fraction × Fraction)
+-- What is missing past 1, 2 and 3 is at most twice 24, over 1, 2 and 3.
+#guard [0, 1, 2].map (gammaOutward (α := Fraction) 2).tail = [48, 24, 16]
+#guard [((0, 1) : Nat × Nat), (1, 0)].map (fun (n, j) => ((gammaOutward (α := Fraction) n).area j).lo 0) = [-596 / 45, -10 / 3]
+-- So Γ(1) starts from the first area less 4 to that area plus 4, and Γ(2) with 12 for 4.
+#guard ((gammaAtSucc 0).lo 0, (gammaAtSucc 0).hi 0) = ((-107 / 24, 155 / 24) : Fraction × Fraction)
+#guard ((gammaAtSucc 1).lo 0, (gammaAtSucc 1).hi 0) = ((-46 / 3, 46 / 3) : Fraction × Fraction)
