@@ -22,7 +22,7 @@ Gram test and prime drift on the torus and Klein bottle (Nov 27): [`klein-gram/`
 Method: a first pass at the Riemann hypothesis from a fresh perspective, without looking at existing work, then a second
 pass with the existing work.
 Checks: `checks.py` → `checks_output.txt`, **20 of 20 pass** in 144 s, including 7 polish checks (marked POLISH). Pictures: `figures.py` → `figures/`.
-Lean: `lean/Lean_6_1_1__Riemann.lean`, 10 short statements, compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1__Riemann` (built by CI).
+Lean: [Lean_6_1_1__Riemann.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean), short statements, in the library as `FusedAlgebra.Topics.Lean_6_1_1__Riemann` (built by CI).
 Colour key in every picture: **blue = our reading, orange = already known, grey = reference.**
 
 ## The result in two sentences
@@ -213,21 +213,19 @@ nothing under "Promising leads".
 
 ## Lean
 
-`lean/Lean_6_1_1__Riemann.lean`, core Lean 4 against `FusedAlgebra.Lean_0_1__Base`, no `sorry`. It was compiled in the shared library on
-Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1__Riemann` (old names updated to `circK` and `foldCirc`, one proof step fixed; the
-statements are as written). It has 10 statements:
+[Lean_6_1_1__Riemann.lean](../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean), core Lean 4 against `FusedAlgebra.Lean_0_1__Base`, no `sorry`. It is in the library, as
+`FusedAlgebra.Topics.Lean_6_1_1__Riemann`. The page's statements:
 
-- `cubeFold_lift`, the lift of a composite to the Euler product, and `cubeFold_one`, dial 1 as the plain circle operation
-  (the library file reads both from its base file: `slope_of_circK_aggregate_equal_product_of_slopes` and `aggregate_one_eq_foldCirc`);
+- `CircleOp.slope_of_circK_aggregate_equal_product_of_slopes`, the lift of a composite to the Euler product, and `CircleOp.aggregate_one_eq_foldCirc`, dial 1 as the plain circle operation
+  (both from the library's base file);
 - `boson_times_fermion`: ∏(1+x)·∏(1−x) = ∏(1−x²), the finite form of ζ/ζ(2s)·1/ζ = 1/ζ(2s);
 - `step_identity_kernel` and `heat_step_factor`;
 - `localFactor_reciprocal`: the roots pair as u and 1/(du);
 - `elliptic_no_int_root`: on the elliptic side there's no integer root;
 - `genus1_p5_elliptic`: a worked example;
-- two helpers.
+- a helper.
 
-Nothing about the zeros of zeta is in Lean: that needs complex analysis that core Lean doesn't have. Library path:
-[`lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1__Riemann.lean).
+Nothing about the zeros of zeta is in Lean: that needs complex analysis that core Lean doesn't have.
 
 ## Checks
 

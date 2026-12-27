@@ -75,6 +75,6 @@ first = md.split('\n## ')[1] if '\n## ' in md else ''
 check('P5 the README opens with the answer and says plainly whether each road is a lead', first.startswith('The answer') and 'lead' in first)
 check('P6 numbers quoted in the README match the data',
       all(x in md for x in ['0.00094', '0.00071', '4765', '6709', '1e-31', f"{T2['A_lands_at']:.3f}", f"{T2['B_leaves_at']:.3f}"]))
-lean = open('lean/Lean_6_1_1_2__RiemannRound3.lean').read()
+lean = open('../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_2__RiemannRound3.lean').read()
 check('P7 the Lean file says it is compiled in the shared library and has no sorry', 'compiled in the shared library' in lean and 'sorry' not in re.sub(r'--.*', '', re.sub(r'/-.*?-/', '', lean, flags=re.S)))
 print(f'\n{sum(res)} of {len(res)} pass')

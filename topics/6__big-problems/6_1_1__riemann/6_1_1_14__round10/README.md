@@ -169,11 +169,11 @@ pictures of known mathematics.
 - `r10.py`, `r10.json`, `r10_output.txt`: sieve to 10⁸, lifecycle stages, untried results, hyper integrals.
 - `jets.py`, `jets.json`: the comparison with the jet layers.
 - `checks.py`, `checks_output.txt`: 28 checks.
-- `lean/Lean_6_1_1_14__RiemannRound10.lean`: wheel spoke counts (`wheel6`, `wheel30`, `wheel210`), the layer identities
-  (`jet2`, `jet3`, `fold_at_minus_one`), `newton2`, `rung3_log_mult`.
-  Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_14__RiemannRound10` (namespace `CircleOp.RiemannRound10`), all
-  8 theorems, standard axioms only. One proof changed, statement unchanged: core Lean has no `Int.mul_self_nonneg`, so
-  `newton2` gets 0 ≤ (a − b)² from `Int.mul_nonneg` by cases on the sign, then `grind`.
+- [Lean_6_1_1_14__RiemannRound10.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_6_1_1_14__RiemannRound10.lean): wheel spoke counts (`wheel6`, `wheel30`, `wheel210`), the layer identities
+  (`jet2`, `jet3`, `fold_at_minus_one`), `rung3_log_mult`. The two-variable Newton step, 4ab ≤ (a + b)², is
+  `CircleOp.TwistCost.four_times_product_at_most_square_of_sum`.
+  Compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_14__RiemannRound10` (namespace `CircleOp.RiemannRound10`),
+  standard axioms only.
 - `figures/`: 11 figures.
 - The inventory and the jet comparison read files already in this repo: `topics/7__pure-math/7_4_1__primes/`, the topics listed in `inventory.md`, and `topics/4__gravity/4_2_4__gravity-from-theory/4_2_4_2__jet-river/`. The working copies in `inputs/` are not committed.
 

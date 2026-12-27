@@ -1719,3 +1719,4 @@ deprecated_alias CircleOp.DialAudit.qint_pow := CircleOp.DialAudit.slope_of_quan
 deprecated_alias Moves.InvariantDerivative.evaluate_polynomial := Moves.InvariantDerivative.evaluatePolynomial since "2026-12-27"
 deprecated_alias CircleOp.Toric.P2.chart_trans := CircleOp.Toric.P2.transition_keeps_chart_point since "2026-12-26"
 deprecated_alias CircleOp.ComplexNumber.squaredNorm_mul := CircleOp.ComplexNumber.squared_norm_of_product_equal_product_of_squared_norms since "2026-12-26"
+deprecated_alias CounterexampleMap.znorm_mul := CounterexampleMap.norm_of_product_equal_product_of_norms since "2026-12-26"

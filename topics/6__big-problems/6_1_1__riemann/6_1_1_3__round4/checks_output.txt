@@ -21,6 +21,6 @@ PASS P3 no overclaim phrases in the README
 PASS P4 wording rule: "backward heat flow" and "rewind" used; no "downward"/"going down" for the flow
 PASS P5 the README opens with the answer and says plainly whether it is a lead
 PASS P6 numbers quoted in the README match the data
-PASS P7 the Lean file says it is compiled in the shared library, has 12 theorems and no sorry
+PASS P7 the Lean file says it is compiled in the shared library and has no sorry
 
 24 of 24 checks pass
