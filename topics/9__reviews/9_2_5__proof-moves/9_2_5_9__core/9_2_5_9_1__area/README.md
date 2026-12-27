@@ -106,8 +106,8 @@ a Carnot group), and the vectors are that group with its loops divided out.
 
 Regroup, carry and collapse still do the walking. Cutting a chain anywhere is `layerAggregatesOfSteps_append`. Fill is carry with one
 named relation, "these pieces fill the rectangle". Collapse gives the lengths, and its closed-loop reading removes the
-starting corner from the area round a loop. Carry was stated for one dial's chain; it never used any property of the
-operation, so it now has a form for any two operations (`CompositionCompatibleRelation.fold`), and the chain's own statement is unchanged.
+starting corner from the area round a loop. Carry never used any property of the
+operation, so it is stated for any two operations, and one move serves a dial's chain and layer aggregates alike.
 
 ## Area calculations as readings of the layer aggregates
 

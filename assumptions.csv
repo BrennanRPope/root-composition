@@ -5878,7 +5878,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors,Moves.Layers.upperTriangular_co
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.Borrowed.aggregate_append,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.Borrowed.zero_compose,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.CompositionCompatibleRelation.composition,,,,
-FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.CompositionCompatibleRelation.fold,,,,
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.CompositionCompatibleRelation.identity,,,,
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.LevelSets.aggregate_map_compose,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves,Moves.LevelSets.aggregate_map_zero,yes,,,
