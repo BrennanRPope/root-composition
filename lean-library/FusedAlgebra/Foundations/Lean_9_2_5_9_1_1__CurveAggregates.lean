@@ -190,11 +190,6 @@ theorem cutSum_congr_shorter (a : LayerAggregates R ι) {b b' : List ι → R} (
     simp only [cutSum]
     rw [a.empty, cutSum_congr_right (fun u => a.entry (i :: u)) w fun u hu => h u (Nat.lt_succ_of_le hu)]; constructive_ring
 
-theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a := by
-  apply LayerAggregates.ext; funext w
-  show a.entry w + 0 + k * cutSum a.entry (fun _ => 0) w = a.entry w
-  rw [cutSum_zero_right]; constructive_ring
-
 /-- The undo, worked out for words of up to n letters. -/
 def undoUpTo (k : R) (a : LayerAggregates R ι) : Nat → List ι → R
   | 0, _ => 0

@@ -1,5 +1,5 @@
 /-
-  Small whole-number tables, written row by row, for the tests of the pages under 3.3.3.4. How tests work here: docs/TESTS.md.
+  Small whole-number tables, written row by row, and small lists, for the tests of the pages under 3.3.3.4. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere
 
@@ -64,5 +64,8 @@ def halfParity (s : Nat) : Fin 2 := Fin.ofNat 2 (s / 2)
 
 /-- Three answers with arrows 1, −2 and 0, so with 1 cell, 4 cells and none. -/
 def arrows (s : Fin 3) : Int := [1, -2, 0].getD s.val 0
+
+/-- The four ends of two pairs, each with its pair and "is it the second end?": pair 0 first and first ends first. -/
+def fourEnds : List (Fin 2 × Bool) := [(0, false), (0, true), (1, false), (1, true)]
 
 end SmallTables

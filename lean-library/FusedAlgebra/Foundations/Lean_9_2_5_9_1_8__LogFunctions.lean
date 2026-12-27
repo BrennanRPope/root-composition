@@ -94,7 +94,7 @@ theorem AgreeOnDirections.undo {K : ι → Prop} (k : R) {a b : LayerAggregates 
   have x : LayerAggregates.compose k (a.undo k) (LayerAggregates.compose k a (b.undo k)) = b.undo k := by
     rw [← LayerAggregates.compose_assoc, undo_compose, LayerAggregates.rest_compose]
   have y : LayerAggregates.compose k (a.undo k) (LayerAggregates.compose k b (b.undo k)) = a.undo k := by
-    rw [compose_undo, compose_rest]
+    rw [compose_undo, LayerAggregates.compose_rest]
   have same : ∀ c : LayerAggregates R ι, AgreeOnDirections K c c := fun _ _ _ => rfl
   have e := (same (a.undo k)).compose k (h.compose k (same (b.undo k)))
   rw [x, y] at e

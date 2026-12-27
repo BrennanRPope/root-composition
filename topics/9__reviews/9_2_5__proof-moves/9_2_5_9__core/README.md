@@ -73,13 +73,14 @@ The operation run along a list on dial k from 0 has no second definition: topic 
 A page ties its own total to the aggregate in one line, with one of two general facts beside the moves in
 `Lean_9_2_5_9__ChainMoves.lean`:
 
-- **A running total** starts at 0 and composes one more link at the end. It is **collapse**, with the running value as the
-  places and the links as the steps: `running_fold_eq_aggregate`, and `running_sum_eq_aggregate` on dial 0.
+- **A running total** starts at the unit (0 on a dial) and composes one more link at the end. It is **collapse**, with the running value as the
+  places and the links as the steps: `running_fold_eq_aggregate` for any operation, `running_sum_eq_aggregate` on dial 0, and
+  `running_product_eq_prodL` for multiplying.
 - **A total along a list** composes the front link onto the rest: `list_fold_eq_aggregate`, and `list_sum_eq_aggregate` on
   dial 0.
 
 The bridge sits below the definition, so the page's own proofs can read facts about aggregates through it. Two totals have
-none, because their numbers need not commute: `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3.
+none yet, since the products of their numbers need not commute: `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3.
 
 **Base facts are cited, not proved again.** The operation's first facts sit in the base file (`Lean_0_1__Base.lean`, page 0.1)
 or in a move, and a page that needs one under its own name cites it:
@@ -115,8 +116,14 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 All three hold on every dial. Carry is the walk along the list. It uses no property of the operation at all, not even
 that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is stated
 for any operation that groups, ignores order and has a unit; a chain on a dial is one setting and a product along a list is
-another. It is a flow: it reorders, then calls carry with the relation "is the aggregate of this list" (`aggregateOfList`). Collapse needs no undo, because the steps are given and not worked out by taking places apart. Its **closed-loop
-reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says that a correction which ends where it began changes nothing round a loop.
+another. It is a flow: it reorders, then calls carry with the relation "is the aggregate of this list" (`aggregateOfList`).
+
+Collapse is stated for any operation that groups and has a unit. Each step is composed on the right of the place it leaves, so
+order is kept, and it also reads the layer aggregates of a walk, where order matters
+(`Curve.sum_over_pieces_of_cut_eq_layerAggregates`, page 9.2.5.9.1.5). It needs no undo, because the steps are given and not
+worked out by taking places apart. Its **closed-loop reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says
+that a correction which ends where it began changes nothing round a loop. That one draws the corrections out from between the
+steps, so there order must not matter.
 
 The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
 [Page 9.2.5](../README.md#every-move-its-use-count-and-an-example-generated) lists them, and sorts every move into four lists:
@@ -292,9 +299,8 @@ reach two or all three chain moves and add an estimate.
   the aggregate.
 - Regroup asks for one operation that groups, ignores order and has a unit, given as core Lean's `Std.Associative`,
   `Std.Commutative` and `Std.LawfulLeftIdentity`. Every dial and every commutative product has all three.
-- Collapse assumes a commutative semiring in the sense of core Lean's `Lean.Grind.CommSemiring`: adding and multiplying, no
-  subtraction, no order.
-- The closed-loop reading assumes in addition that the first place has an undo, given as a hypothesis.
+- Collapse asks for one operation that groups and has a unit (`Std.Associative` and `Std.LawfulIdentity`). It does not ask that order can be ignored.
+- The closed-loop reading asks for everything regroup asks for, and that the first place has an undo, given as a hypothesis.
 - Nothing on this page is checked only numerically.
 
 ## Known vs new
@@ -304,14 +310,13 @@ reach two or all three chain moves and add an estimate.
   relations in computer science (Mathlib `List.rel_foldr`). Collapse is the telescoping sum or product (Mathlib
   `Finset.sum_range_sub`, `Finset.prod_range_div`), and the closed-loop reading is the statement that an exact term sums to
   zero round a closed loop.
-- **Ours:** stating them once for the operation on any dial, naming the relation as an object with fields, and building the
-  rest of the language on them. This is an arrangement of known mathematics, not new mathematics.
+- **Ours:** stating each once, so that a chain on any dial, a product and a walk's layer aggregates are settings of it, naming
+  the relation as an object with fields, and building the rest of the language on them. This is an arrangement of known mathematics, not new mathematics.
 
 ## Next steps
 
-- **Collapse for layer aggregates.** Collapse is stated for numbers on a dial, where order doesn't matter. Stated for any operation that groups
-  and has a unit, with each step composed on the right of the place it leaves, it would also give a walk's layer aggregates from its running layer aggregates, and retire a few separate walks.
-  It would tie the last two private totals, over numbers that need not commute, to the aggregate as well.
+- **The last two totals.** `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3 add numbers whose products need not commute. Collapse
+  no longer asks for a dial, so plain adding, with 0 as its unit, could tie both to the aggregate.
 - **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
   place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
   goes for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
