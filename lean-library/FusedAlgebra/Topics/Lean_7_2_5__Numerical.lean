@@ -240,7 +240,7 @@ theorem theta_bound {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ (ds : List Moves.F
   have c := ComplexAnalysis.within.fold (fun d => d) (fun _ => u) ds h
   rw [List.map_id', List.map_const', aggregate_replicate_eq_wpow, wpow_one, aggregate_one_eq_foldCirc] at c; exact c
 
--- `pow_nonneg_rat`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `pow_nonneg_rat`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- (1 + u)ⁿ(1 − nu) ≤ 1 for u ≥ 0: the γₙ bound without division. -/
 theorem gamma_lift {u : Moves.Fraction} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1

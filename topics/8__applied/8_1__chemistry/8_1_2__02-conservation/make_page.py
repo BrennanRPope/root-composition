@@ -66,7 +66,7 @@ n = build("index.html", title="Conservation of mass and charge", tile=("2","M","
  verdict_h="Lead check: a sturdy picture, not a lead to new results",
  verdict="The angle picture is exact and geometric, and it ties Lavoisier, atomic binding and free collisions into one law of cosines; it predicts hydrogen's ionisation energy to 2.5 parts per million from α alone. But it is known physics reparametrised: θ = Zα is the Coulomb binding energy written as an angle. I found no prediction it makes that the usual formulas don't. Its value for the project is the map it gives the rest of the chemistry pass: bound means turning, free means two walls.",
  sections=sections, claims=claims, lean_file="chemistry/02-conservation/lean/ChemConservation.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/02-conservation/: <code>checks.py</code> (15 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_2__ChemConservation.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (15 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_2__ChemConservation.lean</code>, <code>make_page.py</code>.",
  sources="Sources: CODATA 2018 masses and α; NIST hydrogen ionisation energy 13.598434005 eV and 1s Lamb shift 8172.874 MHz; NIST-JANAF and CRC bond energies for H₂ (4.478 eV) and HCl (4.434 eV); deuteron binding 2.224566 MeV.",
  series_nav="Chemistry pass, part 2 of 13: conservation of mass and charge. Before: quantum chemistry. Next: the periodic law.")
 print("page bytes", n)

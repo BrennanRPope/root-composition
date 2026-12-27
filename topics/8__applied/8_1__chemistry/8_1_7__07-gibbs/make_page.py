@@ -57,7 +57,7 @@ n = build("index.html", title="Chemical thermodynamics", tile=("7","ΔG","Gibbs"
  verdict_h="Lead check: a useful reading, not yet a lead",
  verdict="The dial gets a plain physical meaning here, the Boltzmann factor of an interaction, with addition and the circle operation as its exclusion and independence settings. That is exact and it organizes the next subjects, but on two sites it is ordinary statistical mechanics. Whether it says anything new depends on many sites, which subject 8 tests.",
  sections=sections, claims=claims, lean_file="chemistry/07-gibbs/lean/ChemGibbs.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/07-gibbs/: <code>checks.py</code> (11 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_7__ChemGibbs.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (11 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_7__ChemGibbs.lean</code>, <code>make_page.py</code>.",
  sources='Sources: NIST Chemistry WebBook and CRC Handbook standard values for NH₃, N₂, H₂; Lehninger, Principles of Biochemistry, for the glutamine synthetase and ATP ΔG°′.',
  series_nav="Chemistry pass, part 7 of 13: chemical thermodynamics. Before: gas laws. Next: equilibrium and mass action.")
 print("page bytes", n)

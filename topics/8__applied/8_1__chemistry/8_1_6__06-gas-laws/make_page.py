@@ -81,7 +81,7 @@ n = build("index.html", title="Gas laws", tile=("6","Ar","Gas laws"),
  verdict_h="Lead check: not a lead",
  verdict="The van der Waals factorization is exact, but it is van der Waals' own product form divided through, so it predicts nothing new. The Mayer reading is exact and is what the cluster expansion already is. The cubic-equation placement is formal.",
  sections=sections, claims=claims, lean_file="chemistry/06-gas-laws/lean/ChemGas.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/06-gas-laws/: <code>checks.py</code> (15 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_6__ChemGas.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (15 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_6__ChemGas.lean</code>, <code>make_page.py</code>.",
  sources='Sources: <a href="https://arxiv.org/pdf/2304.14719">Thermophysical properties of argon gas from an improved two-body potential (2023)</a> for the 408 K sign change; van der Waals (1873); Mayer and Mayer, Statistical Mechanics (1940); Redlich and Kwong (1949); Peng and Robinson (1976); textbook van der Waals constants.',
  series_nav="Chemistry pass, part 6 of 13: gas laws. Before: stoichiometry. Next: chemical thermodynamics.")
 print("page bytes", n)

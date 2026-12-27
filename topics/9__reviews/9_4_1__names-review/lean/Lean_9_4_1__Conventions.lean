@@ -3,7 +3,7 @@
   ============================================================================
 
   Part of Fused Hyperoperation Algebra (1.0 checklist, item 4, names and
-  notation). Companion: math-theory/names-review/README.md.
+  notation). Companion: topics/9__reviews/9_4_1__names-review/README.md.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports Base only.
 
   The dial k is defined by a ◯[k] b = a + b + k·a·b on the quantity being

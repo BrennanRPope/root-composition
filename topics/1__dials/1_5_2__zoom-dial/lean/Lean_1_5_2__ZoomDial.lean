@@ -3,7 +3,7 @@
   ==================================================================
 
   Part of Fused Hyperoperation Algebra (1.0 checklist, item 2). Companion files:
-  math-theory/zoom-dial/ (README.md, checks.py, figures). Completes the
+  topics/1__dials/1_5_2__zoom-dial/ (README.md, checks.py, figures). Completes the
   fractal-dials page, which found the circle operation (called mult-add before 1.0) had every dial but zoom.
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports Base only.
 

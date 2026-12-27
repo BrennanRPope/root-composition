@@ -3,7 +3,7 @@
   ===========================================================
 
   Part of Fused Hyperoperation Algebra (1.0 checklist, item 1). Companion page
-  and checks: math-theory/repetition-dial/ (README.md, checks.py, figures).
+  and checks: topics/1__dials/1_2_3__repetition-dial/ (README.md, checks.py, figures).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports Base only.
 
   An element ("atom") with twist k has the weight Z_k(x) = (1 + kx)^(1/k):

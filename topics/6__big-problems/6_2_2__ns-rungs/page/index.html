@@ -214,7 +214,7 @@ html{scroll-padding-top:72px}
 <tr><td>One fused ladder at every real height with identity 0; corner = s, bend = s(s−1)/4; fusing leaves rungs below addition unchanged</td><td><span class="tag n">not seen in what I searched</span> (the pieces are classical)</td></tr>
 </tbody></table></div>
 <div class="box red"><b>Lead check:</b> nothing here is as strong as the soliton cube. The most useful new piece is the ladder itself: a clean answer to “can rungs be fractional?” with 0 kept as identity everywhere.</div>
-<p class="soft">42 of 42 exact algebra checks pass (<code>symbolic_proofs.py</code>, sympy) and 16 of 16 numeric checks (<code>regular_iteration.py</code>). <code>lean/FractionalRungs.lean</code> is the first draft, in core Lean; the library's FractionalRungs.lean is the compiled version. Files are in <code>math-theory/fractional-rungs/</code>.</p>
+<p class="soft">42 of 42 exact algebra checks pass (<code>symbolic_proofs.py</code>, sympy) and 16 of 16 numeric checks (<code>regular_iteration.py</code>). <code>lean/FractionalRungs.lean</code> is the first draft, in core Lean; the library's FractionalRungs.lean is the compiled version. Files are in the folder of <a href="../../../0__trunk/0_2_2__fractional-rungs/README.md">page 0.2.2</a>.</p>
 </section>
 
 <section class="band" id="known">
@@ -241,7 +241,7 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="lean">
 <h2>What Lean checked, and what it didn't</h2>
-<p><code>lean/FusedRungs.lean</code>, core Lean 4.37 (mathlib's download is blocked here), compiles clean with no <code>sorry</code>, standard axioms only. Proved, on whole numbers through x ↦ 1 + x:</p>
+<p><code>lean/Lean_6_2_2__FusedRungs.lean</code>, core Lean 4.37 (mathlib's download is blocked here), compiles clean with no <code>sorry</code>, standard axioms only. Proved, on whole numbers through x ↦ 1 + x:</p>
 <ul>
 <li>The lift of each rung; mult-add is commutative and associative with identity 0.</li>
 <li>Fused exponent: right identity, left absorber, carries mult-add, right distributivity, tower law, sum law, non-associativity (63 vs 511), non-commutativity.</li>
@@ -255,6 +255,6 @@ html{scroll-padding-top:72px}
 
 <section class="band" id="files">
 <h2>Files</h2>
-<p>In the project folder <code>math-theory/ns-rungs/</code>: <code>algebra_checks.py</code>, <code>burgers_kdv_cube.py</code>, <code>restricted_euler.py</code>, <code>helical_shell.py</code>, <code>shell_scan.py</code>, <code>sabra_check.py</code>, <code>higher_rungs.py</code>, <code>stretching_signature.py</code>, the scan results (<code>scan_eps.json</code>, <code>scan_N.json</code>, <code>scan_eps005_long.json</code>), the figure scripts, and <code>lean/FusedRungs.lean</code>.</p>
+<p>In this page's folder: <code>algebra_checks.py</code>, <code>burgers_kdv_cube.py</code>, <code>restricted_euler.py</code>, <code>helical_shell.py</code>, <code>shell_scan.py</code>, <code>sabra_check.py</code>, <code>higher_rungs.py</code>, <code>stretching_signature.py</code>, the scan results (<code>scan_eps.json</code>, <code>scan_N.json</code>, <code>scan_eps005_long.json</code>), the figure scripts, and <code>lean/Lean_6_2_2__FusedRungs.lean</code>.</p>
 </section>
 </body></html>

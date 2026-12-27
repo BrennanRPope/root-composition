@@ -1,4 +1,4 @@
-"""Numeric and symbolic checks for the statistics page (math-theory/statistics).
+"""Numeric and symbolic checks for the statistics page (topics/7__pure-math/7_2_8__statistics).
 Everything Lean can't do here: real exponentials, limits, the normal law, Poisson,
 plus brute-force cross-checks of the Lean identities. Run: python3 checks.py"""
 import itertools, math, random
