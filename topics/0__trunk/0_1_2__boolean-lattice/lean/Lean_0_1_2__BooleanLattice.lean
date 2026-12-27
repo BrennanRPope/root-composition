@@ -7,7 +7,7 @@
   the chain is inclusion–exclusion. In a poset's incidence algebra, the way back of
   the strict zeta function is the Möbius function (Rota, Hall).
 
-  Companion: math-theory/boolean-lattice/README.md, checks.py (92 exact checks).
+  Companion: topics/0__trunk/0_1_2__boolean-lattice/README.md, checks.py (92 exact checks).
   Core Lean 4.37, imports the library's Base for `circK`.
 -/
 import FusedAlgebra.Lean_0_1__Base

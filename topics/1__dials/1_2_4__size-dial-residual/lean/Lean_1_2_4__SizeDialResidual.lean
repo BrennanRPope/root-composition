@@ -3,7 +3,7 @@
   ==============================================================
 
   Part of Fused Hyperoperation Algebra. Companion page and checks:
-  math-theory/size-dial-residual/ (index.html, checks.py).
+  topics/1__dials/1_2_4__size-dial-residual/ (index.html, checks.py).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports Base only.
 
   What is proved (the elementary identities behind the page):

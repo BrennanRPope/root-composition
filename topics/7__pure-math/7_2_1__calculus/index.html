@@ -111,7 +111,7 @@ html{scroll-padding-top:20px}
 
 <div class="band" id="newton">
 <h2>The nth-derivative formula is the cube's layers</h2>
-<p>The original formula wasn't kept, but it matched the binomial theorem and Taylor's series, so this builds on the binomial form, Newton's forward formula: f(n) = Σ C(n,k)·Δᵏf(0). The n-th difference is a signed walk over the n-cube's layers, and the layers weigh the differences when you rebuild f. Lean proves this exactly.</p>
+<p>The formula that prompted this section wasn't kept, but it matched the binomial theorem and Taylor's series, so this builds on the binomial form, Newton's forward formula: f(n) = Σ C(n,k)·Δᵏf(0). The n-th difference is a signed walk over the n-cube's layers, and the layers weigh the differences when you rebuild f. Lean proves this exactly.</p>
 <p>Now shrink the step to x/N. The layer weight C(N,k)·(x/N)ᵏ closes on xᵏ/k!, the same collapse that builds e on the e page, and Δᵏf/hᵏ closes on the k-th derivative. Newton's formula turns into Taylor's series. That last move is a limit, so it is checked numerically, not in Lean.</p>
 </div>
 
@@ -132,7 +132,7 @@ html{scroll-padding-top:20px}
 
 <div class="band" id="lean">
 <h2>What Lean checked</h2>
-<p>29 theorems in core Lean 4.37, no mathlib, no sorry, standard axioms only, in <code>math-theory/calculus/lean/FusedCalculus.lean</code>. They cover the fundamental theorem in the circle operation, box and ordinary forms, constant slope as a power, the product rule as a sum rule, Leibniz with the corner, the block chain rule (a power of a power), time-scale ⊕ with its exponential law and inverse, Jackson's gap and Newton's forward formula. Limits are not in core Lean, so h → 0, Taylor and eˣ are checked in <code>checks.py</code> instead.</p>
+<p>29 theorems in core Lean 4.37, no mathlib, no sorry, standard axioms only, in <code>lean/Lean_7_2_1__FusedCalculus.lean</code>. They cover the fundamental theorem in the circle operation, box and ordinary forms, constant slope as a power, the product rule as a sum rule, Leibniz with the corner, the block chain rule (a power of a power), time-scale ⊕ with its exponential law and inverse, Jackson's gap and Newton's forward formula. Limits are not in core Lean, so h → 0, Taylor and eˣ are checked in <code>checks.py</code> instead.</p>
 </div>
 
 <script>

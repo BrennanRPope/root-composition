@@ -91,7 +91,7 @@ n = build("index.html", title="Equilibrium and mass action", tile=("8","K","Equi
  verdict_h="Lead check: not a lead",
  verdict="Every result here is exact, and the MWC identity gives the weighted fold a clean biochemical meaning, but MWC, Bjerrum's diacid picture and the real-zeros criterion are all established. Nothing here predicts something those models don't, so I didn't follow it further.",
  sections=sections, claims=claims, lean_file="chemistry/08-equilibrium/lean/ChemEquilibrium.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/08-equilibrium/: <code>checks.py</code> (12 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_8__ChemEquilibrium.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (12 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_8__ChemEquilibrium.lean</code>, <code>make_page.py</code>.",
  sources='Sources: <a href="https://en.wikipedia.org/wiki/Dicarboxylic_acid">Dicarboxylic acid (Wikipedia)</a> for pKa values; Bjerrum (1923); Monod, Wyman and Changeux (1965); Wyman and Gill, Binding and Linkage (1990); Lee and Yang (1952).',
  series_nav="Chemistry pass, part 8 of 13: equilibrium. Before: chemical thermodynamics. Next: rates and Arrhenius.")
 print("page bytes", n)

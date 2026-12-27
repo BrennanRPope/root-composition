@@ -76,7 +76,7 @@ n = build("index.html", title="Quantum chemistry and the circle operation", tile
  verdict_h="Lead check: not a lead",
  verdict="Size-consistency is fully understood in quantum chemistry: it is why coupled cluster replaced truncated CI decades ago. The circle operation explains it in one line, which makes this the clearest teaching picture of the failure, but it adds no prediction. The one small new fact, that a partial corner weight still fails, follows directly from the algebra.",
  sections=sections, claims=claims, lean_file="chemistry/01-quantum/lean/ChemQuantum.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/01-quantum/: <code>checks.py</code> (25 checks, numpy and PySCF), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_1__ChemQuantum.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (25 checks, numpy and PySCF), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_1__ChemQuantum.lean</code>, <code>make_page.py</code>.",
  sources="Sources: Szabo and Ostlund, <i>Modern Quantum Chemistry</i> (1982), ch. 4 on size-consistency of truncated CI; Bartlett and Musiał, Rev. Mod. Phys. 79, 291 (2007), on coupled cluster; PySCF (Sun et al., WIREs Comput. Mol. Sci. 2018).",
  series_nav="Chemistry pass, part 1 of 13: quantum chemistry. Next: conservation of mass and charge.")
 print("page bytes", n)

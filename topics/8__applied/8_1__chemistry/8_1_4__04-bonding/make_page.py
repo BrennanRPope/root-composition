@@ -107,7 +107,7 @@ n = build("index.html", title="Bonding and valence", tile=("4","N≡N","Bonding"
  verdict_h="Lead check: not a lead",
  verdict="The overlap-as-cosine and band-as-country readings are exact and tie this subject to the conservation page, but they are the standard transfer-matrix picture of tight binding renamed. The bond-ladder test is a genuine check of the dial and it fails outside carbon, so it gives nothing to follow.",
  sections=sections, claims=claims, lean_file="chemistry/04-bonding/lean/ChemBonding.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/04-bonding/: <code>checks.py</code> (19 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_4__ChemBonding.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (19 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_4__ChemBonding.lean</code>, <code>make_page.py</code>.",
  sources='Sources: <a href="https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Book:_Introduction_to_Inorganic_Chemistry_(Wikibook)/12:_Resources_for_Students_and_Teachers/12.07:_Appendix_3-_Bond_Enthalpies">LibreTexts, Appendix 3: Bond Enthalpies</a>; Hückel (1931); Frost and Musulin (1953); Heilbronner (1964) on Möbius rings; Su, Schrieffer and Heeger (1979) on polyacetylene; Wolfsberg and Helmholz (1952) for β ≈ 1.75 S α.',
  series_nav="Chemistry pass, part 4 of 13: bonding and valence. Before: the periodic law. Next: stoichiometry.")
 print("page bytes", n)

@@ -57,7 +57,7 @@ n = build("index.html", title="Electrochemistry and Nernst", tile=("10","E","Ele
  verdict_h="Lead check: not a lead",
  verdict="Everything here checks out, but each piece is either a restatement (K − 1 composes by the circle operation, losses fold at k = −1) or a known result (Luther's rule, the 35.6 mV statistical spacing, Kok's model). The two-site dial is the same structure as subject 8 and adds nothing beyond it. I didn't follow any of it further.",
  sections=sections, claims=claims, lean_file="chemistry/10-electrochemistry/lean/ChemElectro.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/10-electrochemistry/: <code>checks.py</code> (22 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_10__ChemElectro.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (22 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_10__ChemElectro.lean</code>, <code>make_page.py</code>.",
  sources='Sources: standard reduction potential tables (CRC Handbook); Zhu, Long and Ort, Curr. Opin. Biotechnol. 19, 153 (2008) for the 4.6% and 6.0% ceilings, with the PAR-based 9.4% and 12.3% as listed by BioNumbers; Kok, Forbush and McGloin, Photochem. Photobiol. 11, 457 (1970) for the S-state clock; standard texts for Butler–Volmer and the two-site 35.6 mV spacing.',
  series_nav="Chemistry pass, part 10 of 13: electrochemistry. Before: rates. Next: acids and bases.")
 print("page bytes", n)

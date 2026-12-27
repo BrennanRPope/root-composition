@@ -22,7 +22,7 @@ All five proposed shorthands were accepted, all marked ours, for the 1.0 rename 
 
 ## Summary table
 
-"Uses" counts regex matches of the move's words and formulas across 946 files in math-theory (pages, checks, Lean). It is rough: "wall" and "lift" pick up some other senses, and Lean files are mirrored in two folders, so treat the numbers as an order of magnitude.
+"Uses" counts regex matches of the move's words and formulas across 946 files of the project as it stood then (pages, checks, Lean). It is rough: "wall" and "lift" pick up some other senses, and Lean files are mirrored in two folders, so treat the numbers as an order of magnitude.
 
 | # | Operation | Formula | Existing name | Proposed shorthand | Already known vs new here | Uses (files) |
 |---|---|---|---|---|---|---|
@@ -187,7 +187,7 @@ Every operation and dial move here is known. Ours: the observation that the flip
 
 - `README.md` (this page), `figures/fig01`–`fig21` PNGs, `figures.py`.
 - `checks.py`, `checks_output.txt` (33 of 33 pass; mpmath).
-- `count_uses.py`, `count_uses_output.txt`, `counts.json` (run as `python3 -I count_uses.py <math-theory folder>`).
+- `count_uses.py`, `count_uses_output.txt`, `counts.json` (run as `python3 -I count_uses.py <topics folder>`).
 
 ## Sources
 

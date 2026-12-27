@@ -7,7 +7,7 @@
 Checked Nov 25, 2026, against branch `mathlib-port` of BrennanRPope/fused-hyperoperation-algebra
 (folder `lean-library-mathlib/`, head `95bf1f4`), compared with the core-Lean originals it was
 ported from (`lean-library/` as of main `7a51396`). Those 62 original files are byte-identical to
-the current library in the project folder, so nothing ported has changed since.
+the library as it stood that day, so nothing ported had changed since.
 
 This page and its tables keep the names in use on that date. On Dec 25, 2026 the Mathlib version took the
 core library's names for the circle operation, with no statement changed; the old and new names are in

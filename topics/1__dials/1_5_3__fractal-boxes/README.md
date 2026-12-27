@@ -25,12 +25,10 @@ Joining yes; iterating no; canonical number yes, canonical shape no; fits the ci
 ## Files
 - checks.py / checks_output.txt: 27 of 27 pass (pure Python: fractions, math, itertools).
 - figures.py, figures/p1..p6 *.svg: the six plates (white ground). build_page.py assembles index.html.
-- lean/Lean_1_5_3__FractalBoxes.lean: 15 theorems, core Lean 4, no imports, no sorry. Compiled in the shared library as Topics/Lean_1_5_3__FractalBoxes (Lean 4.37.0-rc1; library now 115 modules, 2,915 theorems, Check passes). build.sh, FusedAlgebra.lean, README.md and theorems.tsv in lean-library updated.
+- lean/Lean_1_5_3__FractalBoxes.lean: 15 theorems, core Lean 4, no imports, no sorry. Compiled in the shared library as Topics/Lean_1_5_3__FractalBoxes.
 
-## For the repo thread (push to BrennanRPope/root-composition)
-- whole folder math-theory/fractal-boxes/ (README.md, checks.py, checks_output.txt, figures.py, figures/*.svg, build_page.py, index.html, lean/Lean_1_5_3__FractalBoxes.lean)
-- lean-library: FusedAlgebra/Topics/Lean_1_5_3__FractalBoxes.lean, build.sh, FusedAlgebra.lean, README.md, theorems.tsv
-- README catalog: no line added. Everything here is known math; it closes a route but isn't a new result.
+## Known or new
+Everything here is known math; it closes a route but isn't a new result.
 
 ## Sources
 Kneser, J. reine angew. Math. 187 (1950); Wikipedia "Half-exponential function"; Nazarov–Peres–Volberg / Łaba–Zhai, arXiv 0902.0964 (four-corner Favard length); McClure, Real Analysis Exchange 21 (1995/96) (hyperspace entropy dimensions); Meckes, Potential Analysis 42 (2015) (magnitude dimension).

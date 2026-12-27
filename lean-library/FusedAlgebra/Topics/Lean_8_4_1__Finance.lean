@@ -64,7 +64,7 @@ theorem gordon (q j : Moves.Fraction) (h : q * (1 + j) = 1) : ∀ N, j * gsum q 
     _ = _ := by rw [t]; constructive_ring
 -- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
--- `pow_nonneg'`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `pow_nonneg'`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `one_le_pow`: same statement as `Moves.Limits.GammaFractions.one_le_pow`, kept there (one proof per fact, Dec 17, 2026).
 
