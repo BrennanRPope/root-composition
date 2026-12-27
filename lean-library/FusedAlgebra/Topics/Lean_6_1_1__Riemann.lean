@@ -97,7 +97,7 @@ theorem localFactor_reciprocal (k d u : K) (hd : d ≠ 0)
 
 end Field
 
--- `int_sq_nonneg` (Squares of integers are nonnegative (local helper)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `int_sq_nonneg` (Squares of integers are nonnegative (local helper)): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Elliptic side, no integer root: if 0 < d and k² < 4d then 1 + k·u + d·u² ≠ 0
     for every integer u.  (4d·(1 + ku + du²) = (2du + k)² + (4d − k²) > 0.) -/
@@ -108,7 +108,7 @@ theorem elliptic_no_int_root (k d : Int) (_hd : 0 < d) (hk : k * k < 4 * d) (u :
       = (2 * d * u + k) * (2 * d * u + k) + (4 * d - k * k) := by
     constructive_ring
   rw [h, Int.mul_zero] at key
-  have hs := CircleOp.JetFields.sq_nonneg_int (2 * d * u + k)
+  have hs := OrderedFieldFacts.mul_self_nonneg (2 * d * u + k)
   constructive_linarith
 
 /-- The genus-1 curve y² = x³ + x + 1 at p = 5: a = p + 1 − #E = −3 (#E = 9),

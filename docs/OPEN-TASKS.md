@@ -4,7 +4,7 @@
 
 Work you can pick up without knowing the whole theory, smallest and most concrete first. Before you start, open or find the GitHub issue for it and comment `/claim` so two people don't do the same work (see [CONTRIBUTING.md](../CONTRIBUTING.md#how-we-work)). The list is regenerated from the [claims map](CLAIMS-MAP.md) and the tree, so it is never stale on main.
 
-## 1. Move a claim up: 22 unblocked claims
+## 1. Move a claim up: the unblocked claims
 
 Each is checked by a script, and every claim it uses is already proved in Lean, so nothing upstream blocks it. Where the claim is a mathematical statement, prove it in Lean (core Lean 4, no mathlib unless the page says otherwise, no `sorry`); the check script says what has to hold. Where it is a numerical fit to data or a simulation, Lean can't hold it as it stands: the task is to find the exact statement inside it that could be proved, or to say on the issue that it stays a checked result. Both answers are progress.
 
@@ -31,7 +31,7 @@ Each is checked by a script, and every claim it uses is already proved in Lean, 
 - **C137** ([0.4.4.5](TREE.md)): A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and anti-sync), a quaternion pair none, what commutes with a quaternion direction is the complex plane through it, and over independent mirror choices the operation averages to the operation on plain parts, so independent unit grains fade as cⁿ while correlated ones keep their turn. Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py`.
 - **C143** ([0.9.2](TREE.md)): Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when two endless inputs compose to a fraction ((−1+√2)∘₁(−1+√2) = 1), and the bracket form averages about three times a fraction's length; the stall and the length are checked runs, and the Lean line is only the algebra, empty as stated over fractions, where nothing squares to 2. Check: `topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`.
 
-## 2. One step away: 24 claims
+## 2. One step away
 
 Each would be unblocked once one claim it uses is proved. Proving that one first unblocks it.
 
@@ -60,11 +60,11 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 315 pages with a named gap
+## 3. Open pages: each with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
-<details><summary>Branch 0: 16 open pages</summary>
+<details><summary>Branch 0: open pages</summary>
 
 - [0.2.6](../topics/0__trunk/0_2_6__decrement-paths/README.md) Decrement paths: a timing assumption is a path through the cube
 - [0.3.5](../topics/0__trunk/0_3_5__named-functions/README.md) Named functions: the hypernatural pair, what each shape carries, and the names that already exist
@@ -85,7 +85,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 1: 19 open pages</summary>
+<details><summary>Branch 1: open pages</summary>
 
 - [1.1.5](../topics/1__dials/1_1_5__new-ties/README.md) What ties the new pieces together, and what we can build with them
 - [1.2.1](../topics/1__dials/1_2_1__trace-dial-survey/README.md) Trace-dial survey: which proved laws slide into one another
@@ -109,7 +109,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 2: 17 open pages</summary>
+<details><summary>Branch 2: open pages</summary>
 
 - [2.1.2](../topics/2__shapes/2_1_2__simplex/README.md) The simplex as its own shape
 - [2.1.3](../topics/2__shapes/2_1_3__hypersphere/README.md) Starting from the hypersphere: which laws come out, and are polar coordinates simplest there?
@@ -131,7 +131,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 3: 62 open pages</summary>
+<details><summary>Branch 3: open pages</summary>
 
 - [3.1.10](../topics/3__quantum/3_1__why-i/3_1_10__bridge-paper/README.md) Why quantum needs i, and a small bridge toward gravity (Nov 28, 2026)
 - [3.1.11](../topics/3__quantum/3_1__why-i/3_1_11__unimodular/README.md) Unimodular gravity and why quantum needs i (Nov 28, 2026)
@@ -198,12 +198,11 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 143 open pages</summary>
+<details><summary>Branch 4: open pages</summary>
 
 - [4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md) The ticks along a path: with one line of space and one speed of light, along a straight run of n own ticks, a mark that looks the same to every observer and adds at rest is one fixed mark, n times over, for a clock's numbers and for quantum theory's turns alike (Lean); known physics, derived; bent paths and what ticks are open
 - [4.1.7.1](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_1__bent-paths/README.md) The ticks along a bent path: a path of straight legs counts the ticks of its legs, and a turn adds nothing, put in as two halves (no turn takes ticks away, a turn undone on the spot leaves nothing); an arrow that goes only by the count shows how many ticks differ and not how paths bend (Lean); known physics, derived; what ticks is open
 - [4.1.7.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md) The straight path has the most ticks: with one line of space and one speed of light, the square of the straight path is the square of a bent path's ticks and a loss for each two legs, which goes by the square of the bend; so clocks that go straight count the most and arrows near the straight path nearly agree when one tick turns them little (Lean); known physics, derived; the sum over many paths and what ticks are open
-- [4.1.7.3](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_3__outer-arrows-cancel/README.md) The outer arrows cancel, for paths with one turn: among paths out and back with one turn and whole ticks the count falls evenly with the ticks lost, so their arrows, added, leave the straight path's own arrow, stretched and turned, but for one arrow's length (Lean); with any number of turns, each path counted once, they don't cancel (Lean, seven paths); known physics; what a turn weighs in an arrow is open
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
 - [4.2.4.1](../topics/4__gravity/4_2_4__gravity-from-theory/4_2_4_1__dimension-dial/README.md) How the dimension dial sets the power of gravity (Nov 26, 2026)
@@ -346,7 +345,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 5: 3 open pages</summary>
+<details><summary>Branch 5: open pages</summary>
 
 - [5.1.2](../topics/5__fields/5_1_2__force-reach/README.md) Does one dial set the reach of every force?
 - [5.1.2.2](../topics/5__fields/5_1_2__force-reach/5_1_2_2__new-force/README.md) Does the theory predict a force we don't know about?
@@ -354,7 +353,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 6: 41 open pages</summary>
+<details><summary>Branch 6: open pages</summary>
 
 - [6.1.1](../topics/6__big-problems/6_1_1__riemann/README.md) The Riemann hypothesis through Root Composition Theory
 - [6.1.1.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_1__elliptic-object/README.md) Is there an elliptic object for zeta? (Riemann, second look)
@@ -400,14 +399,14 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 7: 2 open pages</summary>
+<details><summary>Branch 7: open pages</summary>
 
 - [7.4.3](../topics/7__pure-math/7_4_3__hat-primes/README.md) The hat tile and the primes: can a never-repeating surface map to the primes?
 - [7.4.3.1](../topics/7__pure-math/7_4_3__hat-primes/7_4_3_1__hidden-space/README.md) a hidden space built from all the primes
 
 </details>
 
-<details><summary>Branch 8: 4 open pages</summary>
+<details><summary>Branch 8: open pages</summary>
 
 - [8.3.4](../topics/8__applied/8_3_4__liebig-tropical/README.md) Liebig's law of the minimum: a stop at the end of one knob
 - [8.4.4](../topics/8__applied/8_4_4__rulecraft-history/README.md) History in Rulecraft: what the model does when rules come one at a time
@@ -416,7 +415,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 9: 8 open pages</summary>
+<details><summary>Branch 9: open pages</summary>
 
 - [9.1.3](../lean-library-mathlib/MathlibCandidates/README.md) Mathlib candidates
 - [9.3.1](../topics/9__reviews/9_3_1__known-vs-new/README.md) already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What

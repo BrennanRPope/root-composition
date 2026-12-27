@@ -3514,10 +3514,8 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.ofNat_re
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.omega_cube	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.one_im	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.one_re	
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.pow_succ'	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.pow_zero'	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.small_of_sq_le_one	propext
-FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.sq_pos'	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.sub_im	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.sub_re	
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3	Fermat3.Eis.units_list	propext
@@ -3764,7 +3762,6 @@ FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dQ	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dR	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_traceless	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.shift_is_corner	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sq_nonneg_int	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_e2_nonpos	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_e2_sumsq	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_tr_cube	propext
@@ -6906,7 +6903,6 @@ FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts	CircleOp.Toric.length_pairs	pr
 FusedAlgebra.Topics.Toric.Lean_2_1_1__PointCounts	CircleOp.Toric.length_withInfinity	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_cover	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_injective	propext
-FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_trans	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_wind	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.fan_count	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.inChart_iff	propext
@@ -6918,6 +6914,7 @@ FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans01_
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans02_circ	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_cocycle	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.trans_wind	propext
+FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.transition_keeps_chart_point	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_cover	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_injective	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts	CircleOp.Toric.chart1_trans	propext

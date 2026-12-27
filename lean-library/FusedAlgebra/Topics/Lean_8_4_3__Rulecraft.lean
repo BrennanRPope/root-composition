@@ -124,12 +124,12 @@ end Field
 
 /-! ## 3. Balance on the integers: the even split is largest -/
 
--- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem balance_le (s d : Int) : (s + d) * (s - d) ≤ s * s := by
   have h1 : (s + d) * (s - d) = s * s - d * d := by
     rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm d s]; constructive_linarith
-  have h2 := CircleOp.JetFields.sq_nonneg_int d
+  have h2 := OrderedFieldFacts.mul_self_nonneg d
   constructive_linarith
 
 /-! ## 4. The fused exponent rung does not commute -/
