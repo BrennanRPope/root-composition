@@ -661,6 +661,7 @@ join
 joined
 joint
 jump
+jumps
 keep
 keeping
 keeps
@@ -677,6 +678,7 @@ lands
 laps
 larger
 last
+late
 later
 lattice
 law
@@ -1110,6 +1112,7 @@ seen
 segment
 self
 semiring
+sent
 separate
 sequence
 series
@@ -1252,6 +1255,8 @@ survivors
 swap
 swapping
 swaps
+sweeps
+swept
 swizzle
 symmetric
 symmetry
@@ -1317,6 +1322,7 @@ torus
 total
 totals
 touches
+toward
 tower
 trace
 traceless

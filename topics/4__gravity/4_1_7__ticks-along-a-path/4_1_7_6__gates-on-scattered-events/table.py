@@ -62,6 +62,13 @@ def answers(G, half):
     return out
 
 
+def exact(rng, rho, half):
+    """The same strays with the positive part taken from all the eigenvalues, beside the quick way. Small scatters only."""
+    wide, wait = size(half); far = wait + wide + 20; n = rng.poisson(rho * 4 * far * far); t, x = rng.uniform(-far, far, n), rng.uniform(-far, far, n); k = region(t, x, half, "snug"); t, x = t[k], x[k]; V = questions(t, x, half, 1 / rho)
+    C = (t[:, None] - t[None] > abs(x[:, None] - x[None])).astype(float); R = np.linalg.solve(np.eye(len(t)) + C / (2 * rho), C / 2); val, vec = np.linalg.eigh(-1j * (R - R.T)); E = np.sqrt(np.maximum(val, 0))[:, None] * (vec.conj().T @ V)
+    return dict(events=len(t), quick=answers(table(t, x, rho, V)[0], half)["wide"]["stray"], exact=answers(E.conj().T @ E, half)["wide"]["stray"])
+
+
 def region(t, x, half, kind):
     wide, wait = size(half); X = wide + wait / 2 + 2; lo, hi = -RISE - 1, wait + 3
     if kind == "larger": return (t > lo - 8) & (t < hi + 8) & (abs(x) < X + 8)
@@ -93,6 +100,7 @@ if __name__ == "__main__":
         res["8,32"] = []
         for i in range(int(sys.argv[2])): res["8,32"].append(one(np.random.default_rng(90 + i), 32, 8, picture=RUNS / "arrows_table_dense.npz" if i == 0 else None)["snug"]); (RUNS / "table_dense.json").write_text(json.dumps(res, indent=1))
     if what == "loose": res["8,8"] = [one(np.random.default_rng(90), 8, 8, picture=RUNS / "arrows_table_loose.npz")["snug"]]
+    if what == "exact": res["4,2"] = [exact(rng, 2, 4) for _ in range(4)]; print(res)
     if what == "edge":
         for h, r, n in ((4, 8, 8), (4, 32, 2), (8, 8, 2)): res[f"{h},{r}"] = [one(rng, r, h, ("snug", "larger", "diamond", "later")) for _ in range(n)]
     if what != "try": (RUNS / f"table_{what}.json").write_text(json.dumps(res, indent=1))

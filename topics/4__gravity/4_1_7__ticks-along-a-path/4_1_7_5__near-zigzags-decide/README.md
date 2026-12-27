@@ -8,7 +8,7 @@
 
 **What this is.** A trial, and the part that [the page before](../4_1_7_4__turns-make-the-tick/README.md) left open: do big things go straight? For a clock that waits on the tiles they do, in Lean, by one argument for any number of steps and any weight of a turn but nought. The physics is known: a broad wave packet follows the classical path. The main file is [`Lean_4_1_7_5__NearZigzagsDecide.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_5__NearZigzagsDecide.lean). Nothing here is adopted, and no axiom is added.
 
-**Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from Feynman's checkerboard, because it lists every path once. **Nothing in the theory forces it.** [Section 5](#5-what-needs-the-tiles) says which lines of the proof need it.
+**Put in by hand: the tiles.** The zigzags run on square tiles in neat rows that stand still, with one line of space. That grid is borrowed from Feynman's checkerboard, because it lists every path once. **Nothing in the theory forces it.** It is the simplest version of a grid, not the most realistic one, so what is shown on the tiles is about the tiles and not yet about real space. [Section 5](#5-what-needs-the-tiles) says which lines of the proof need it.
 
 > **Names:** a *zigzag* and the *weights* of going on and of a turn are as on [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md). A *crowd* is an arrow at each place for each way of going. How far *astray* a place is counts how many more steps went one way than the other, so the straight path is astray by nought. A *stray* is a zigzag that misses a gate. The square of a crowd is the squares of its arrows added, and its *length* is said by that square.
 
@@ -19,7 +19,7 @@
 
 > **Start smooth, over 2W places. Go on for W times W steps, in M equal stretches, and keep the zigzags that are within one stretch of the straight path at the end of each. The others together come to at most 4·M²/(s·W) of the whole,** for a turn that weighs s (`strays_add_up_to_little`).
 
-So choose any small share of the way, one over M, and then W as large as you like. The kept zigzags are within twice that share of the straight path all along, and the strays come to as little as you like. A heavier turn helps too: *bigger things go straighter.*
+So choose any small share of the way, one over M, and then W as large as you like. The kept zigzags are within twice that share of the straight path all along, and the strays come to as little as you like. A heavier turn helps too: *on the tiles, bigger things go straighter.*
 
 The bound is a safe one and not a sharp one. It says something only once W is larger than 4·M²/s, and the bars in the picture fall faster than it does ([checks Z5 and Z6](checks_output.txt)).
 
@@ -72,7 +72,7 @@ Let events lie scattered at random, with no rows, and let a path hop from one ev
 - **A sum over paths does reach that far, and it is in print.** Johnston (2008) adds over chains of events, with one weight for a hop and one for a stop. In one line of space the hops go to any later event, and the average over scatterings is the known wave of a particle with mass. In three the hops have no event between, and the average is that wave once the events lie dense. Shuman (2023) finds a whole family of such sums.
 - **It is close to the zigzags.** Johnston's weight for a stop is minus the mass squared, for each event's share of spacetime. On the tiles a turn back has the same kind of weight, the square of a quarter turn. And as the ticks squared count the places to turn back once, so they count the events between two events, on average.
 - **What would be missing.** Each single scattering strays from the average. And the length of the whole, which this proof leans on, isn't kept from step to step, because there are no steps. Johnston's paper doesn't take that up. The arrows there also have no two ways of going. A sum like the checkerboard's for scattered events didn't turn up in a first search.
-- **A first test,** on [4.1.7.6](../4_1_7_6__gates-on-scattered-events/README.md): the gates of this page among scattered events, with Johnston's weights, in numbers. On average the strays cancel as here. On a single scatter they do so only where events lie dense for the wait, because the whole isn't kept.
+- **A first test,** on [4.1.7.6](../4_1_7_6__gates-on-scattered-events/README.md): the gates of this page among scattered events, with Johnston's weights, in numbers. On average the strays cancel as here. On a single scatter they do so only where events lie dense for the wait, because the whole's square isn't kept. What is kept there is the net of forward and backward arrows.
 
 ## Assumptions
 
