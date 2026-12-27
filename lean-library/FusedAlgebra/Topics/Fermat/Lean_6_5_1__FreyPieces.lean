@@ -542,9 +542,8 @@ theorem node_point (m1 m2 t : Int) :
     simp only [x, nodeX]; rw [EllipticLead.slopes_factor]
   rw [e]; exact h
 
-/-- Nonzero times nonzero is nonzero in Rat. -/
-theorem rat_mul_ne_zero {a b : Moves.Fraction} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
-  intro h; rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h with h | h <;> contradiction
+-- `rat_mul_ne_zero` (nonzero times nonzero is nonzero): same statement as `OrderedFieldFacts.mul_ne_zero`, kept
+-- there (one proof per fact, Dec 26, 2026).
 
 /-- (1 + d/b)·b = b + d for b ≠ 0. -/
 theorem one_add_div_mul {b d : Moves.Fraction} (h : b ≠ 0) : (1 + d / b) * b = b + d := by
@@ -573,8 +572,8 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Moves.Fraction) (hm : m1 ≠ m2)
     generalize 1 + (m2 - m1) / (t3 - m2) = u3 at f3 ⊢
     constructive_arith
   have hV : (t1 - t2) * (t2 - t3) * (t3 - t1) ≠ 0 :=
-    rat_mul_ne_zero (rat_mul_ne_zero (sub_ne _ _ h12) (sub_ne _ _ h23)) (sub_ne _ _ h31)
-  have hB : (t1 - m2) * (t2 - m2) * (t3 - m2) ≠ 0 := rat_mul_ne_zero (rat_mul_ne_zero e1 e2) e3
+    OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.mul_ne_zero (sub_ne _ _ h12) (sub_ne _ _ h23)) (sub_ne _ _ h31)
+  have hB : (t1 - m2) * (t2 - m2) * (t3 - m2) ≠ 0 := OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.mul_ne_zero e1 e2) e3
   have hd : m2 - m1 ≠ 0 := sub_ne _ _ (fun h => hm h.symm)
   generalize chordDet (nodeX m1 m2 t1) (t1 * nodeX m1 m2 t1) (nodeX m1 m2 t2)
         (t2 * nodeX m1 m2 t2) (nodeX m1 m2 t3) (t3 * nodeX m1 m2 t3) = D at key ⊢

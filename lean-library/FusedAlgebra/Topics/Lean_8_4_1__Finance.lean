@@ -155,7 +155,7 @@ theorem mall_growth (rs : List Moves.Fraction) : (chain 1 rs).aggregate = growth
   constructive_ring
 
 theorem gsum_le (q j : Moves.Fraction) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N : Nat) : j * gsum q N ≤ 1 := by
-  rw [gordon q j h N]; have := Moves.Limits.Gamma.X_pow_nonneg hq N; constructive_linarith
+  rw [gordon q j h N]; have := OrderedFieldFacts.pow_nonneg (n := N) hq; constructive_linarith
 
 theorem gsum_pole {q : Moves.Fraction} (hq : 1 ≤ q) : ∀ N : Nat, (N : Moves.Fraction) ≤ gsum q N := fun N =>
   CircleOp.E.le_of_start_le_of_steps_le (fun N => (N : Moves.Fraction)) (gsum q) N (by simp only [gsum]; constructive_arith) fun k _ => by
@@ -164,7 +164,7 @@ theorem gsum_pole {q : Moves.Fraction} (hq : 1 ≤ q) : ∀ N : Nat, (N : Moves.
 
 theorem lowest_rate_wins {x y : Moves.Fraction} (hy : 0 ≤ y) (hxy : y ≤ x) (n : Nat) :
     x ^ n / 2 ≤ (x ^ n + y ^ n) / 2 ∧ (x ^ n + y ^ n) / 2 ≤ x ^ n := by
-  have := Moves.Limits.Gamma.X_pow_nonneg hy n
+  have := OrderedFieldFacts.pow_nonneg (n := n) hy
   have := Moves.Limits.FractionPowers.pow_le_pow_of_le hy hxy n
   constructor <;> constructive_linarith
 

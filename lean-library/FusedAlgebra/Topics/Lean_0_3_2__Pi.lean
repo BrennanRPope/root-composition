@@ -60,8 +60,8 @@ facts are the ring's: `slope_of_circ_equal_product_of_slopes` (1 + (a ◯ b) = (
 `circ_zero`, and `slope_of_circ_power_equal_power_of_slope` for n copies, 1 + a^(◯n) = (1 + a)ⁿ. Lengths multiply by
 `ComplexNumber.squaredNorm_mul`, and `ComplexNumber.squaredNorm_conjugate` says that the mirror keeps them. -/
 
-/-- grouping does not matter in a product, as in every ring -/
-theorem mul_assoc' (a b c : ComplexNumber Int) : a * b * c = a * (b * c) := Lean.Grind.Semiring.mul_assoc a b c
+-- `mul_assoc'` (grouping does not matter in a product): same statement as `OrderedFieldFacts.mul_assoc`, kept there
+-- (one proof per fact, Dec 26, 2026).
 
 /-! ## 2. The circle around the wall -/
 

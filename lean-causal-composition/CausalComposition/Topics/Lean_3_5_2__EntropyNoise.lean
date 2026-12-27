@@ -65,11 +65,11 @@ open CircleOp
 
 -- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
--- `pow_nn`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `pow_nn`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_le_one'`: same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
--- `mul_ne_zero'`: same statement as `FreyPieces.rat_mul_ne_zero`, kept there (one proof per fact, Dec 17, 2026).
+-- `mul_ne_zero'`: same statement as `OrderedFieldFacts.mul_ne_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- |a·b| ≤ u whenever |a| ≤ u and |b| ≤ 1, written without `abs`. -/
 theorem mul_bound (a b u : Moves.Fraction) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 : b ≤ 1) (hb2 : -1 ≤ b) :
@@ -305,7 +305,7 @@ theorem cancellation_hides (x : Moves.Fraction) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
     have hc : 0 ≤ (1 + x) / 2 := by constructive_arith
     have e := OrderedFieldFacts.mul_le_mul_of_nonneg_right ih hc
-    have hxn := Moves.Limits.Gamma.X_pow_nonneg h0 n
+    have hxn := OrderedFieldFacts.pow_nonneg (n := n) h0
     have hxn1 := Moves.Limits.pow_le_one_of_le_one h0 h1 n
     have key : 0 ≤ (1 - x) * (1 - x ^ n) := OrderedFieldFacts.mul_nonneg (by constructive_arith) (by constructive_arith)
     constructive_arith

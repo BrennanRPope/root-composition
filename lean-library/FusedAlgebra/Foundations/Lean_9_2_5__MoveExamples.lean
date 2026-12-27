@@ -527,14 +527,14 @@ example (Q : Nat) (X : Moves.Fraction) (hX : 0 ≤ X) (L : Nat) :
     Moves.Limits.Gamma.CloseAntiderivative (fun u => -Moves.Limits.expSum (-(u ^ (Q + 1))) (L + 1))
       (fun u => -(-Moves.Limits.expSum (-(u ^ (Q + 1))) L) * (((Q : Moves.Fraction) + 1) * u ^ Q)) 0 X :=
   Moves.Limits.ChainRule.yield_close_antiderivative_along_rising_curve
-    (Moves.Limits.Gamma.close_neg (Moves.Limits.Gamma.close_expSum_neg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)) L))
+    (Moves.Limits.Gamma.close_neg (Moves.Limits.Gamma.close_expSum_neg (OrderedFieldFacts.pow_nonneg hX) L))
     (Moves.Limits.Gamma.close_pow hX Q) (Moves.Limits.ChainRule.pow_rises X (Q + 1))
     (Moves.Limits.ChainRule.pow_mapsInto (Q + 1)) (Moves.Limits.Gamma.slope_pow (Q + 1))
     (fun t h1 h2 => by
-      have := Moves.Limits.Gamma.expSum_neg_boundedBy (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)) L t h1 h2
+      have := Moves.Limits.Gamma.expSum_neg_boundedBy (OrderedFieldFacts.pow_nonneg (n := Q + 1) hX) L t h1 h2
       constructor <;> constructive_arith)
     (Moves.Limits.Gamma.powSlope_nonneg hX (Q + 1))
-    (Moves.Limits.Gamma.negSumBound_nonneg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)))
+    (Moves.Limits.Gamma.negSumBound_nonneg (OrderedFieldFacts.pow_nonneg hX))
 -- Example (recipe, the reciprocal rule: outer curve 1/u, inner curve 1 + s², rising on [0, 1]): 2/(1 + s²) has rate
 -- −2s·2/(1 + s²)², the rule behind the half-angle walk of the quarter circle.
 example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Moves.Fraction)

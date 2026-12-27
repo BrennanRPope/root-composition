@@ -8,23 +8,26 @@ import FusedAlgebraTest.SmallCurves
 open Moves Moves.Layers SmallCurves
 
 /-- A step taken (`false`) or undone (`true`), with how far it goes right and up. -/
-def signed (undone : Bool) (right up : Int) : SignedStep Int (Fin 2) := (undone, stepBy right up)
+private def signed (undone : Bool) (right up : Int) : SignedStep Int (Fin 2) := (undone, stepBy right up)
 
 /-- The marks and sizes of a chain, to compare. -/
-def shown (chain : List (SignedStep Int (Fin 2))) : List (Bool × Int × Int) := chain.map fun s => (s.1, s.2 0, s.2 1)
+private def shown (chain : List (SignedStep Int (Fin 2))) : List (Bool × Int × Int) := chain.map fun s => (s.1, s.2 0, s.2 1)
 
 /-- A reading to work on: 1 at the empty word, 11 and 12 at the letters, 112 at right, up, and so on. -/
-def numberOfWord (word : List (Fin 2)) : Int := word.foldl (fun (number : Int) (i : Fin 2) => 10 * number + i.val + 1) 1
+private def numberOfWord (word : List (Fin 2)) : Int := word.foldl (fun (number : Int) (i : Fin 2) => 10 * number + i.val + 1) 1
 
 -- The tips (0, 0), (1, 2), (3, 6) are on one line, in any order; (3, 5) is off it. Two equal tips are always on a line with a third.
 example : Collinear (stepBy (0 : Int) 0) (stepBy 1 2) (stepBy 3 6) := by unfold Collinear; decide
 example : Collinear (stepBy (1 : Int) 2) (stepBy 3 6) (stepBy 0 0) := by unfold Collinear; decide
+-- A line that doesn't go through 0, 0.
+example : Collinear (stepBy (1 : Int) 1) (stepBy 2 3) (stepBy 3 5) := by unfold Collinear; decide
 example : ¬ Collinear (stepBy (0 : Int) 0) (stepBy 1 2) (stepBy 3 5) := by unfold Collinear; decide
 example : ¬ Collinear (stepBy (5 : Int) 5) (stepBy 6 7) (stepBy 7 8) := by unfold Collinear; decide
 example : Collinear (stepBy (4 : Int) 1) (stepBy 4 1) (stepBy 3 5) := by unfold Collinear; decide
 
 -- The last step comes first, and every mark turns.
 #guard shown (undoneChain [signed false 2 1, signed true (-1) 3, signed false 4 0]) = [(true, 4, 0), (false, -1, 3), (true, 2, 1)]
+#guard shown (undoneChain [signed false 2 1, signed false (-1) 3, signed true 4 0]) = [(false, 4, 0), (true, -1, 3), (true, 2, 1)]
 
 -- Right 2 and up 1 taken in front: 11 + 2·1, 12 + 1·1, 112 + 2·12 and 122 + 1·12.
 #guard [[], [0], [1], [0, 1], [1, 1]].map (takeInFront (stepBy 2 1) numberOfWord) = [1, 13, 13, 136, 134]
@@ -55,10 +58,10 @@ example : UnwindsTo [signed false 4 0, signed false 1 2, signed true 3 6, signed
 example : ¬ UnwindsTo [signed false 2 1, signed true (-1) 3] [] := fun h => absurd (congrFun h.reading_eq [0]) (by decide)
 
 /-- Three numbers in a row, the topmost last. -/
-def threeNumbers (lowest middle topmost : Int) : Coords Int 2 := ((lowest, middle), topmost)
+private def threeNumbers (lowest middle topmost : Int) : Coords Int 2 := ((lowest, middle), topmost)
 
 /-- The numbers of such a row, to compare. -/
-def numbersOf (row : Coords Int 2) : List Int := [row.1.1, row.1.2, row.2]
+private def numbersOf (row : Coords Int 2) : List Int := [row.1.1, row.1.2, row.2]
 
 -- Counted from the top, and past the end the lowest again.
 #guard [0, 1, 2, 5].map (coord 2 (threeNumbers 7 8 9)) = [9, 8, 7, 7]
@@ -67,11 +70,11 @@ def numbersOf (row : Coords Int 2) : List Int := [row.1.1, row.1.2, row.2]
 #guard total 2 (threeNumbers 7 8 9) = (24 : Int)
 
 /-- Two numbers in a row, the topmost last. -/
-def twoNumbers (lowest topmost : Int) : Coords Int 1 := (lowest, topmost)
+private def twoNumbers (lowest topmost : Int) : Coords Int 1 := (lowest, topmost)
 
 /-- Two heights over the floor. A first letter, right or up, takes the first new point to 5 or 7 at the floor less 2 or 3 of itself, and the
     second to 1, 4 or 6, −1 below less 10 or 11 of itself. -/
-def twoHeights : Heights Int (Fin 2) 2 := (Heights.floor.up (stepBy (R := Int) 5 7) (stepBy 2 3)).up
+private def twoHeights : Heights Int (Fin 2) 2 := (Heights.floor.up (stepBy (R := Int) 5 7) (stepBy 2 3)).up
   (stepBy (twoNumbers 1 4) (twoNumbers 6 (-1))) (stepBy 10 11)
 
 -- One hundred at the floor, 2 of the first new point and 3 of the second.
@@ -90,19 +93,34 @@ example : ¬ ((Heights.floor (R := Int) (ι := Fin 2)).up (fun _ => (0 : Int)) (
 example : Passes (Heights.floor (R := Int) (ι := Fin 2)) [(stepBy 2 1, stepBy 2 1)] (1 : Int) :=
   ⟨(1 : Int), funext fun | [] => rfl | _ :: word => valueAt_zeros .floor word, rfl⟩
 example : ¬ Passes (Heights.floor (R := Int) (ι := Fin 2)) [] (2 : Int) := fun h => absurd (congrFun h []) (by decide)
+-- Nor does a chain of one edge end at 2: an edge keeps the number at the empty word, and it starts from 1.
+example : ¬ Passes (Heights.floor (R := Int) (ι := Fin 2)) [(stepBy 2 1, stepBy 2 1)] (2 : Int) := fun ⟨_, start, edge⟩ =>
+  absurd ((congrFun edge []).trans (congrFun start [])) (by decide)
 
 /-- One height over the floor: the reading of the one step right 2 and up 1. Its first letter takes it to 2 or 1 at the floor. -/
-def oneStepHeight : Heights Int (Fin 2) 1 := Heights.floor.up (stepBy (R := Int) 2 1) (stepBy 0 0)
+private def oneStepHeight : Heights Int (Fin 2) 1 := Heights.floor.up (stepBy (R := Int) 2 1) (stepBy 0 0)
 
--- From 1 on the floor, taking the step and undoing nothing leads to that new point.
-example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) :=
+-- From 1 on the floor, taking the step and undoing nothing leads to that new point. Then undoing the step leads back: the latest edge is
+-- first on the list.
+example : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) ∧
+    Passes oneStepHeight [(stepBy 0 0, stepBy 2 1), (stepBy 2 1, stepBy 0 0)] (twoNumbers 1 0) :=
   have none (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word = 0 := valueAt_zeros oneStepHeight word;
   have equal (undone taken : Int) (word : List (Fin 2)) : valueAt oneStepHeight (zeros 1) word + 0 * undone =
       valueAt oneStepHeight (zeros 1) word + taken * valueAt oneStepHeight (zeros 1) word := (by rw [none]; constructive_ring);
-  ⟨twoNumbers 1 0, funext fun | [] => rfl | 0 :: word => none word | 1 :: word => none word, funext fun
+  have edge : Edge (stepBy 2 1) (stepBy 0 0) (valueAt oneStepHeight (twoNumbers 1 0)) (valueAt oneStepHeight (twoNumbers 0 1)) := funext fun
     | [] | [0] | [1] => rfl
     | 0 :: 0 :: word | 0 :: 1 :: word => equal _ 2 word
-    | 1 :: 0 :: word | 1 :: 1 :: word => equal _ 1 word⟩
+    | 1 :: 0 :: word | 1 :: 1 :: word => equal _ 1 word;
+  have there : Passes oneStepHeight [(stepBy 2 1, stepBy 0 0)] (twoNumbers 0 1) :=
+    ⟨twoNumbers 1 0, funext fun | [] => rfl | 0 :: word => none word | 1 :: word => none word, edge⟩;
+  ⟨there, twoNumbers 0 1, there, edge.symm⟩
+-- The other way round, undoing it first, the point between would read −2 at right and 4 at right, right. No point here does.
+example : ¬ Passes oneStepHeight [(stepBy 2 1, stepBy 0 0), (stepBy 0 0, stepBy 2 1)] (twoNumbers 1 0) := fun ⟨(x, y), _, edge⟩ =>
+  have linear (lowest topmost : Int) (empty : 1 = lowest + topmost) (right : 0 = topmost * 2 + 2 * (lowest + topmost))
+      (twice : 0 = 2 * (topmost * 2)) : False := (by constructive_linarith);
+  linear x y (by simpa [takeInFront, valueAt, total, twoNumbers] using congrFun edge [])
+    (by simpa [takeInFront, valueAt, offFirst, total, scaleAdd, twoNumbers, oneStepHeight, stepBy] using congrFun edge [0])
+    (by simpa [takeInFront, valueAt, offFirst, total, scaleAdd, twoNumbers, oneStepHeight, stepBy] using congrFun edge [0, 0])
 
 -- On dial 1 the entries are the reading's own, 3, −2, −9, −2. On dial 2 the faces double.
 #guard [[0], [1], [0, 1], [1, 0]].map (layerAggregatesOfSignedSteps 1 [signed false 2 1, signed true (-1) 3]).entry = [3, -2, -9, -2]

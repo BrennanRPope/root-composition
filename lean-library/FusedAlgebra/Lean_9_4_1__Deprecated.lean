@@ -1004,7 +1004,7 @@ deprecated_alias FinanceMultAdd.lowest_rate_wins := FinanceCircle.lowest_rate_wi
 deprecated_alias FinanceMultAdd.mall_growth := FinanceCircle.mall_growth
 deprecated_alias FinanceMultAdd.one_le_pow := Moves.Limits.GammaFractions.one_le_pow
 deprecated_alias FinanceMultAdd.pow_le_pow' := Moves.Limits.FractionPowers.pow_le_pow_of_le
-deprecated_alias FinanceMultAdd.pow_nonneg' := Moves.Limits.Gamma.X_pow_nonneg
+deprecated_alias FinanceMultAdd.pow_nonneg' := OrderedFieldFacts.pow_nonneg
 deprecated_alias FinanceMultAdd.power_mean := FinanceCircle.power_mean
 deprecated_alias FinanceMultAdd.sq_nonneg' := Moves.Missing.sq_nonneg
 
@@ -1460,7 +1460,7 @@ deprecated_alias PiMultAdd.machin_50_digits := PiCircle.machin_50_digits
 deprecated_alias PiMultAdd.machin_lo_le_hi := PiCircle.machin_lo_le_hi
 deprecated_alias PiMultAdd.machin_nested := PiCircle.machin_nested
 deprecated_alias PiMultAdd.machin_slopes := PiCircle.machin_slopes
-deprecated_alias PiMultAdd.mul_assoc' := PiCircle.mul_assoc'
+deprecated_alias PiMultAdd.mul_assoc' := OrderedFieldFacts.mul_assoc
 deprecated_alias PiMultAdd.multAdd_self_zero := PiCircle.circ_self_zero
 deprecated_alias PiMultAdd.neg_one_pow_even := Moves.Limits.neg_one_pow_even
 deprecated_alias PiMultAdd.neg_one_pow_odd := Moves.Limits.neg_one_pow_odd
