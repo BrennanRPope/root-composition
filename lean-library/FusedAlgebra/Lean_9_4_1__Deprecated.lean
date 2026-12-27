@@ -183,6 +183,7 @@ deprecated_alias CircleOp.mpow_lift := CircleOp.slope_of_circ_power_equal_power_
 deprecated_alias CircleOp.aggregate_lift := CircleOp.slope_of_circK_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircleOp.foldCirc_lift := CircleOp.slope_of_circ_aggregate_equal_product_of_slopes since "2026-12-25"
 deprecated_alias CircFound.FusedPeano.circ_eq' := CircFound.FusedPeano.circ_eq_add_add_mul since "2026-12-25"
+deprecated_alias Moves.Missing.sq_nonneg := OrderedFieldFacts.mul_self_nonneg since "2026-12-27"
 
 -- The shared 2×2 matrix in place of each page's own (Dec 26, 2026). The linear algebra page's
 deprecated_alias LinearAlgebraCirc.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"
@@ -1007,7 +1008,7 @@ deprecated_alias FinanceMultAdd.pow_le_pow' := Moves.Limits.FractionPowers.pow_l
 -- The exponent is implicit in the new fact: an old call `pow_nonneg' h n` becomes `pow_nonneg' (n := n) h`.
 deprecated_alias FinanceMultAdd.pow_nonneg' := OrderedFieldFacts.pow_nonneg
 deprecated_alias FinanceMultAdd.power_mean := FinanceCircle.power_mean
-deprecated_alias FinanceMultAdd.sq_nonneg' := Moves.Missing.sq_nonneg
+deprecated_alias FinanceMultAdd.sq_nonneg' := OrderedFieldFacts.mul_self_nonneg
 
 -- FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset
 deprecated_alias FractionalPowerset.flat_madd_iff_flat_mul := FractionalPowerset.flat_circ_iff_flat_mul

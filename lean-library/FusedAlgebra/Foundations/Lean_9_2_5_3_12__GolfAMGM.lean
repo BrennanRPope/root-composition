@@ -47,7 +47,7 @@ theorem yield_power_curve_above_tangent_line {a b : K} (ha : 0 ≤ a) (hb : 0 �
     have hn : (0 : K) ≤ (n : K) + 1 :=
       OrderedFieldFacts.add_nonneg OrderedFieldFacts.natCast_nonneg (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one)
     have hsq : 0 ≤ a ^ n * ((n + 1) * ((b - a) * (b - a))) :=
-      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak ha) (yield_product_keeps_sign_above_zero .weak hn (sq_nonneg _))
+      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak ha) (yield_product_keeps_sign_above_zero .weak hn (OrderedFieldFacts.mul_self_nonneg _))
     rw [view_as_power_with_one_factor_split_off a n, view_as_power_with_one_factor_split_off b (n + 1), Semiring.natCast_succ,
       show a ^ n * a * (((n : K) + 1 + 1) * b - ((n : K) + 1) * a) =
         a ^ n * ((n + 1) * b - n * a) * b - a ^ n * ((n + 1) * ((b - a) * (b - a))) by constructive_ring]

@@ -19,7 +19,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemEquilibrium
@@ -42,13 +42,13 @@ theorem two_site_disc (ω : Moves.Fraction) : 2 * 2 - 4 * ω * 1 = 4 * (1 - ω) 
 theorem two_site_square (ω x : Moves.Fraction) : ω * (ω * x * x + 2 * x + 1) = (ω * x + 1) * (ω * x + 1) + (ω - 1) := by
   constructive_ring
 
--- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg_rat`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Cooperative pairs (ω > 1) have no real binding zero. -/
 theorem cooperative_no_real_zero (ω x : Moves.Fraction) (h : 1 < ω) : ω * x * x + 2 * x + 1 ≠ 0 := by
   intro h0
   have e := two_site_square ω x
-  have s := Moves.Missing.sq_nonneg (ω * x + 1)
+  have s := OrderedFieldFacts.mul_self_nonneg (ω * x + 1)
   rw [h0] at e
   constructive_linarith
 

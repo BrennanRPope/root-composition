@@ -48,7 +48,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace FractionCore
 
--- `sq_nonneg` (A fraction times itself is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg` (A fraction times itself is never negative): same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 open Lean.Grind
 
@@ -191,7 +191,7 @@ theorem sp_lip (x y : α) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y 
   have hD : 0 < (1 + x * x) * (1 + y * y) := OrderedFieldFacts.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
   have hxy0 : 0 ≤ x * y := OrderedFieldFacts.mul_nonneg hx (by constructive_linarith)
   have hD1 : 1 ≤ (1 + x * x) * (1 + y * y) := by
-    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := OrderedFieldFacts.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); constructive_linarith
+    have := OrderedFieldFacts.mul_self_nonneg x; have := OrderedFieldFacts.mul_self_nonneg y; have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg x) (OrderedFieldFacts.mul_self_nonneg y); constructive_linarith
   have h2 : 0 ≤ 2 * (y - x) := by constructive_linarith
   have key : 2 * (y - x) * (1 - x * y) ≤ 2 * (y - x) * ((1 + x * x) * (1 + y * y)) := by
     apply OrderedFieldFacts.mul_le_mul_of_nonneg_left _ h2; constructive_linarith
@@ -380,7 +380,7 @@ theorem bernoulli (x : α) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : α) * x ≤ (
     have ih := bernoulli x hx n
     have h1 : 0 ≤ 1 + x := by constructive_linarith
     have h2 := mul_le_mul_of_nonneg_right ih h1
-    have h3 : 0 ≤ (n : α) * (x * x) := mul_nonneg natCast_nonneg (Moves.Missing.sq_nonneg x)
+    have h3 : 0 ≤ (n : α) * (x * x) := mul_nonneg natCast_nonneg (OrderedFieldFacts.mul_self_nonneg x)
     rw [pow_succ, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
     have : (1 + (n : α) * x) * (1 + x) = 1 + ((n : α) + 1) * x + (n : α) * (x * x) := by constructive_ring
     constructive_linarith

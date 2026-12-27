@@ -407,3 +407,4 @@ math	CircleOp.TwoByTwoMatrix.rationalRotation.mul_self_add_mul_self_eq_one	Circl
 math	GroupsLie.gen_sq	GroupsLie.square_of_generator_equal_combination_of_generator_and_one	Dec 26, 2026	X² = p·X − q·I for the generator X
 mathlib	Relativity.dop_vel	Relativity.velocity_addition_equal_composition_through_squared_light_shift	Dec 26, 2026	d(u ⊕ v) = d(u) ◯ d(v), with d the squared light shift less 1
 mathlib	Relativity.boost_mul	Relativity.product_of_boosts_equal_matrix_with_entries_one_plus_product_and_sum	Dec 26, 2026	B(u)·B(v) written out as a matrix: 1 + uv on the diagonal, u + v off it
+math	Moves.Missing.sq_nonneg	OrderedFieldFacts.mul_self_nonneg	Dec 27, 2026	0 ≤ a·a, in any ordered commutative ring

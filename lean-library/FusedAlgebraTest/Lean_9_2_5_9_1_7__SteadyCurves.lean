@@ -130,7 +130,7 @@ example : ¬ RoomToGrow [0, 1] (walkOf []) 0 1 (-1 / 8) (1 / 2) := fun h => absu
 /-- t² from 0 to 2 bends by 2h² over two stretches of h, so it is steady with any turning from 2 up, 3 for one. -/
 private def squareSteady : squareCurve.Steady [false, true] :=
   Curve.graphSteady _ _ _ (K := 3) (by decide) fun s h _ _ _ => by
-    have := Moves.Missing.sq_nonneg (h * h); constructive_linarith
+    have := OrderedFieldFacts.mul_self_nonneg (h * h); constructive_linarith
 
 -- Its clock never goes slower than 1, over a stretch of any length up to 1.
 #guard (squareSteady.slowest, squareSteady.reachIn, squareSteady.turning) = (1, 1, 3)

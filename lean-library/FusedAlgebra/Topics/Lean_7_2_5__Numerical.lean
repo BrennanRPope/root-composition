@@ -16,11 +16,11 @@
   * a chain of circle operations is a chain of Horner (fma) steps, and Bernoulli: a^(◯n) ≥ n·a.
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean; merged unchanged. Since Dec 17, 2026 (one proof per fact) this file imports
   ComplexAnalysis and uses its corner_bound in place of its own circ_bound, and uses the shared Moves.Fraction helpers
-  (Moves.Missing.sq_nonneg and OrderedFieldFacts.pow_nonneg) in place of its local copies.
+  (OrderedFieldFacts.mul_self_nonneg and OrderedFieldFacts.pow_nonneg) in place of its local copies.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -180,7 +180,7 @@ theorem inverse_lift (u : K) (h : 1 + u ≠ 0) : (1 + circInv u) * (1 + u) = 1 :
 
 end Field
 
--- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg_rat`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem nonneg_of_mul_pos {x y : Moves.Fraction} (hy : 0 < y) (h : 0 ≤ x * y) : 0 ≤ x := by
   rcases (OrderedFieldFacts.le_total : (0:Moves.Fraction) ≤ x ∨ x ≤ 0) with hx | hx

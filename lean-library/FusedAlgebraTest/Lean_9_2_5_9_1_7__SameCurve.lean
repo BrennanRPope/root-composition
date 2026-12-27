@@ -124,6 +124,6 @@ example : ¬ upAndBack.Follows (steadyRise (start := 0) (stop := 1) 1 0 (by deci
   have back : (2 * (2 - 2) - 0 * (2 - 0) - (1 * clock 2 + 0 - (1 * 0 + 0))) *
     (2 * (2 - 2) - 0 * (2 - 0) - (1 * clock 2 + 0 - (1 * 0 + 0))) + 0 ≤ 1 / 16 := back;
   have later := rises 1 2 (by decide);
-  have := Moves.Missing.sq_nonneg (clock 2 - clock 1);
-  have := Moves.Missing.sq_nonneg (1 - clock 1 - clock 2);
+  have := OrderedFieldFacts.mul_self_nonneg (clock 2 - clock 1);
+  have := OrderedFieldFacts.mul_self_nonneg (1 - clock 1 - clock 2);
   constructive_linarith

@@ -57,11 +57,11 @@ def smul (a : K) (z : K × K) : K × K := (a * z.1, a * z.2)
 def dot (u z : K × K) : K := u.1 * z.1 + u.2 * z.2
 
 theorem size2_nonneg (z : K × K) : 0 ≤ size2 z := by
-  unfold size2; have := sq_nonneg z.1; have := sq_nonneg z.2; constructive_linarith
+  unfold size2; have := OrderedFieldFacts.mul_self_nonneg z.1; have := OrderedFieldFacts.mul_self_nonneg z.2; constructive_linarith
 
 theorem size2_eq_zero {z : K × K} (h : size2 z = 0) : z = (0, 0) := by
   unfold size2 at h
-  have h1 := sq_nonneg z.1; have h2 := sq_nonneg z.2
+  have h1 := OrderedFieldFacts.mul_self_nonneg z.1; have h2 := OrderedFieldFacts.mul_self_nonneg z.2
   have a : z.1 * z.1 = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h1
   have b : z.2 * z.2 = 0 := Std.IsPartialOrder.le_antisymm _ _ (by constructive_linarith) h2
   have a' : z.1 = 0 := by rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero a with h | h <;> exact h
@@ -354,9 +354,9 @@ theorem within_eighth_turn_of_squared_gap {P Q : K × K} (hP : 0 < size2 P) (h :
   generalize size2 (csub Q P) = c at *
   have h2 : a * (2 * c) < a * a := yield_product_monotone_in_one_input .strict .second h hP
   have aa := yield_product_keeps_sign_above_zero .strict hP hP
-  have sq := sq_nonneg (a + 2 * b)
+  have sq := OrderedFieldFacts.mul_self_nonneg (a + 2 * b)
   rw [show a * (2 * c) = 2 * (a * c) by constructive_ring] at h2
-  have sqb := sq_nonneg b
+  have sqb := OrderedFieldFacts.mul_self_nonneg b
   have hb : 0 < a + b := OrderedFieldFacts.lt_of_le_imp_false fun hle => by
     have hneg : a ≤ -b := by constructive_linarith
     have hm : a * a ≤ -b * -b :=

@@ -92,7 +92,7 @@ theorem neg_one_pow_cases : ∀ n : Nat, ((-1 : α)) ^ n = 1 ∨ ((-1 : α)) ^ n
     · exact Or.inr (by constructive_ring)
     · exact Or.inl (by constructive_ring)
 
--- `sq_nonneg_q`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
+-- `sq_nonneg_q`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Σ_{k<n} (−1)ᵏ·a^(2k), the start of 1/(1 + a²). -/
 def geoAlt (a : α) : Nat → α
@@ -153,11 +153,11 @@ theorem evenSum_gap {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n 
   gregory_arith
 
 theorem inv_one_add_sq (a : α) : 0 < (1 + a * a)⁻¹ ∧ (1 + a * a)⁻¹ ≤ 1 ∧ (1 + a * a) * (1 + a * a)⁻¹ = 1 := by
-  have hp : 0 < 1 + a * a := by have := Moves.Missing.sq_nonneg a; gregory_arith
+  have hp : 0 < 1 + a * a := by have := OrderedFieldFacts.mul_self_nonneg a; gregory_arith
   have hi : (1 + a * a) * (1 + a * a)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by gregory_arith)
   have hpos : 0 < (1 + a * a)⁻¹ := yield_inverse_keeps_sign_above_zero .strict hp
   refine ⟨hpos, ?_, hi⟩
-  have := yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg a) (yield_weak_bound_from_strict_bound hpos)
+  have := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.mul_self_nonneg a) (yield_weak_bound_from_strict_bound hpos)
   gregory_arith
 
 /-! ## Small angles: cos w is 1 and sin w is w, give or take 3w² -/
@@ -183,7 +183,7 @@ theorem expTerm_two_shift {s : α} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTer
       rw [Semiring.natCast_one, show (1 : α) + 1 = 2 by constructive_ring, OrderedFieldFacts.div_def,
         OrderedFieldFacts.one_mul]
     show 1 * (s * (((0 : Nat) : α) + 1)⁻¹) * (s * (((1 : Nat) : α) + 1)⁻¹) ≤ s * s * 1
-    rw [a, b]; have := Moves.Missing.sq_nonneg s; gregory_arith
+    rw [a, b]; have := OrderedFieldFacts.mul_self_nonneg s; gregory_arith
   · have hinv := inv_succ_le_inv (α := α) (j := j)
     rw [show (j : α) + 2 + 1 = ((j + 2 : Nat) : α) + 1 by
       rw [OrderedFieldFacts.natCast_add, ← Semiring.ofNat_eq_natCast 2]] at hinv
@@ -221,7 +221,7 @@ theorem series_past_two {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
       constructor <;> gregory_arith
   intro j
   obtain ⟨lo, hi⟩ := key j
-  have := yield_product_monotone_in_one_input .weak .second (expSum_one_le_three j) (Moves.Missing.sq_nonneg w)
+  have := yield_product_monotone_in_one_input .weak .second (expSum_one_le_three j) (OrderedFieldFacts.mul_self_nonneg w)
   constructor <;> gregory_arith
 
 -- `expTerm_one_eq`: same statement as `Moves.Limits.NumberCurves.expTerm_one_eq_self`, kept there (one proof per fact, Dec 17, 2026).
@@ -264,8 +264,8 @@ theorem w_unit (y : α) : wr y * wr y + wi y * wi y = 1 := by
 
 theorem w_bounds (y : α) : (-1 ≤ wr y ∧ wr y ≤ 1) ∧ (-1 ≤ wi y ∧ wi y ≤ 1) := by
   have hu := w_unit y
-  have a := Moves.Missing.sq_nonneg (wr y)
-  have b := Moves.Missing.sq_nonneg (wi y)
+  have a := OrderedFieldFacts.mul_self_nonneg (wr y)
+  have b := OrderedFieldFacts.mul_self_nonneg (wi y)
   have sq_le : ∀ z : α, z * z ≤ 1 → -1 ≤ z ∧ z ≤ 1 := by
     intro z hz
     constructor
@@ -321,7 +321,7 @@ theorem turn_close {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
   have hAB := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA0) (yield_weak_bound_from_strict_bound hB0)
   have hAB1 : (1 + a * a)⁻¹ * (1 + b * b)⁻¹ ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .first hA1 (yield_weak_bound_from_strict_bound hB0); gregory_arith
-  have hhh := Moves.Missing.sq_nonneg (b - a)
+  have hhh := OrderedFieldFacts.mul_self_nonneg (b - a)
   -- 1 − tr = 2h²·A·B
   have er : 1 - tr a b = 2 * ((b - a) * (b - a)) * ((1 + a * a)⁻¹ * (1 + b * b)⁻¹) := by
     have k : 1 - tr a b - 2 * ((b - a) * (b - a)) * ((1 + a * a)⁻¹ * (1 + b * b)⁻¹) =
@@ -557,7 +557,7 @@ theorem greg_step_close {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 
     exact le_half_of_scaled hh (OrderedFieldFacts.le_trans k3 (OrderedFieldFacts.le_trans k2
       (OrderedFieldFacts.le_trans hgap k4)))
   have hD2 := yield_product_monotone_in_one_input .weak .second hD hh
-  have hhh := Moves.Missing.sq_nonneg (b - a)
+  have hhh := OrderedFieldFacts.mul_self_nonneg (b - a)
   have e : greg b n - greg a n - (b - a) * (1 + a * a)⁻¹ =
       (greg b n - greg a n - (b - a) * geoAlt a n) + (b - a) * (geoAlt a n - (1 + a * a)⁻¹) := by gregory_arith
   rw [e]
@@ -680,8 +680,8 @@ theorem trig_step {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (
     (cd := seriesAt cw (2 * (greg b n - greg a n)) N) (sd := seriesAt sw (2 * (greg b n - greg a n)) N)
     (η := 2 * expTerm (2 : α) N) (κ := 64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n))) hp hq
     (cos_combo_within hc hη) (sin_combo_within hs hη)
-    (cd_close (Moves.Missing.sq_nonneg (b - a)) k5 sc htr hww.2)
-    (sd_close (Moves.Missing.sq_nonneg (b - a)) k5 ss hti hR hww.2)
+    (cd_close (OrderedFieldFacts.mul_self_nonneg (b - a)) k5 sc htr hww.2)
+    (sd_close (OrderedFieldFacts.mul_self_nonneg (b - a)) k5 ss hti hR hww.2)
   exact alg
 
 /-- The walk starts at (1, 0): Gregory's sum at 0 is 0, so the angle is 0. -/

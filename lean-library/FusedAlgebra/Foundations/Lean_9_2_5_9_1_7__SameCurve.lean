@@ -359,8 +359,8 @@ theorem dot_scale (dirs : List ι) (v Z : ι → α) (c : α) : dot dirs v (fun 
 theorem dot_within (dirs : List ι) {u v : ι → α} {A B : α} (hA : 0 < A) (hB : 0 < B) (hu : dot dirs u u ≤ A * A) (hv : dot dirs v v ≤ B * B) :
     Within (dot dirs u v) (A * B) := by
   have AB := OrderedFieldFacts.mul_pos hA hB
-  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hu (Moves.Missing.sq_nonneg B)
-  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hv (Moves.Missing.sq_nonneg A)
+  have e1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hu (OrderedFieldFacts.mul_self_nonneg B)
+  have e2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hv (OrderedFieldFacts.mul_self_nonneg A)
   have p := dot_self_nonneg dirs fun i => B * u i + A * v i
   have q := dot_self_nonneg dirs fun i => B * u i + -A * v i
   rw [dot_square] at p q
@@ -430,7 +430,7 @@ theorem growth_le_of_sum_le {a b : Nat → α} {c θ G : α} (hc : 0 ≤ c) (hθ
         have q1 := OrderedFieldFacts.mul_le_mul_of_nonneg_right gc x0
         have q2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left xθ hc
         have q3 := OrderedFieldFacts.mul_nonneg g0 cθ
-        have q4 := Moves.Missing.sq_nonneg (a m)
+        have q4 := OrderedFieldFacts.mul_self_nonneg (a m)
         constructive_linarith
       have r := OrderedFieldFacts.mul_le_mul_of_nonneg_left q (OrderedFieldFacts.mul_nonneg (show 0 ≤ growth b n by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith) pw)
       rw [a1, OrderedFieldFacts.pow_succ]; constructive_linarith
@@ -491,9 +491,9 @@ theorem carry_within_growth (dirs : List ι) {w ρ : α} {v : Nat → ι → α}
       rw [show (fun i => Z i + y * v s i) = fun i => 1 * Z i + y * v s i from funext fun i => by constructive_ring, e, dot_comm dirs Z (v s)]
       have q1 := (h1.mul p1).2
       have yy : y * y ≤ E * E := (h1.mul h1).2
-      have ρρ := Moves.Missing.sq_nonneg ρ
-      have q2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (hv s hs) (OrderedFieldFacts.mul_nonneg ρρ (Moves.Missing.sq_nonneg y))
-      have q3 := OrderedFieldFacts.mul_le_mul_of_nonneg_right yy (OrderedFieldFacts.mul_nonneg ρρ (Moves.Missing.sq_nonneg (μ s)))
+      have ρρ := OrderedFieldFacts.mul_self_nonneg ρ
+      have q2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (hv s hs) (OrderedFieldFacts.mul_nonneg ρρ (OrderedFieldFacts.mul_self_nonneg y))
+      have q3 := OrderedFieldFacts.mul_le_mul_of_nonneg_right yy (OrderedFieldFacts.mul_nonneg ρρ (OrderedFieldFacts.mul_self_nonneg (μ s)))
       have q4 := OrderedFieldFacts.mul_le_mul_of_nonneg_left q1 (OrderedFieldFacts.le_of_lt hρ)
       constructive_linarith
 
@@ -561,18 +561,18 @@ theorem Paced.one_step (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu w
   have y0 : 0 < y := OrderedFieldFacts.lt_of_lt_of_le one0 y1
   have ρ0 := F.strength
   have ρ'0 : 0 < ρ' := OrderedFieldFacts.lt_of_lt_of_le ρ0 F.close
-  have w0 : 0 ≤ w := OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg ρ) F.below
+  have w0 : 0 ≤ w := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_self_nonneg ρ) F.below
   have l0 := H.never_stops s hs
   have m0 : 0 < mu s := OrderedFieldFacts.lt_of_lt_of_le l0 (H.lam_le_mu s hs)
   have yy := OrderedFieldFacts.mul_pos y0 y0
-  have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg w0 (Moves.Missing.sq_nonneg (mu s))) (F.second s hs)
+  have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg w0 (OrderedFieldFacts.mul_self_nonneg (mu s))) (F.second s hs)
   have s0 : (0 : α) ≤ (s : α) := OrderedFieldFacts.natCast_nonneg
   have small : (s : α) * η ≤ 3 := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le (Nat.le_of_lt hs)) η0) F.seconds
   have Z4 : w * dot dirs Z Z ≤ 4 * (y * y) := by
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right small (OrderedFieldFacts.le_of_lt yy); constructive_linarith
   have wq := OrderedFieldFacts.mul_nonneg w0 forward
   have pull1 : ρ * dot dirs (v s) Z ≤ mu s * (2 * y) := by
-    refine (pull_within dirs (Moves.Missing.sq_nonneg ρ) ρ0 OrderedFieldFacts.le_refl m0 (show 0 < 2 * y by constructive_linarith) (H.at_most s hs) ?_).1.2
+    refine (pull_within dirs (OrderedFieldFacts.mul_self_nonneg ρ) ρ0 OrderedFieldFacts.le_refl m0 (show 0 < 2 * y by constructive_linarith) (H.at_most s hs) ?_).1.2
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right F.below (dot_self_nonneg dirs Z); constructive_linarith
   have pull2 : w * dot dirs (v s) Z ≤ y := by
     refine OrderedFieldFacts.le_of_mul_le_mul_right (c := ρ) ?_ ρ0
@@ -592,7 +592,7 @@ theorem Paced.one_step (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu w
     have ywq := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt y0) wq
     have t0 : 0 ≤ ((s : α) + 1) * η := OrderedFieldFacts.mul_nonneg (by constructive_linarith) η0
     have p3 := OrderedFieldFacts.mul_nonneg t0 ywq
-    have p4 := OrderedFieldFacts.mul_nonneg (show 0 ≤ 1 + ((s : α) + 1) * η by constructive_linarith) (Moves.Missing.sq_nonneg (w * q))
+    have p4 := OrderedFieldFacts.mul_nonneg (show 0 ≤ 1 + ((s : α) + 1) * η by constructive_linarith) (OrderedFieldFacts.mul_self_nonneg (w * q))
     constructive_linarith
 
 /-- The needle of a paced walk never points back, and stays close to the size. -/
@@ -614,7 +614,7 @@ theorem Paced.invariant (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu 
     generalize (carry dirs w v still s).2 = Z at *
     refine ⟨by constructive_linarith, ?_, a4⟩
     have one0 := OrderedFieldFacts.zero_lt_one (α := α)
-    have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg ρ) F.below) (Moves.Missing.sq_nonneg (mu s))) (F.second s hs')
+    have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_self_nonneg ρ) F.below) (OrderedFieldFacts.mul_self_nonneg (mu s))) (F.second s hs')
     have small : ((s + 1 : Nat) : α) * η ≤ 3 := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le (Nat.le_of_lt hs)) η0) F.seconds
     generalize hy' : y + w * dot dirs (v s) Z = y' at *
     have y'0 : 0 < y' := by constructive_linarith
@@ -622,7 +622,7 @@ theorem Paced.invariant (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu 
       have p := OrderedFieldFacts.mul_le_mul_of_nonneg_right F.below (dot_self_nonneg dirs fun i => Z i + y * v s i)
       have q := OrderedFieldFacts.mul_le_mul_of_nonneg_right small (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos y'0 y'0))
       constructive_linarith
-    have turn := (pull_within dirs (Moves.Missing.sq_nonneg ρ) F.strength OrderedFieldFacts.le_refl H.turn_pos (show 0 < 2 * y' by constructive_linarith) (H.turns_gently s hs) Z4).1.1
+    have turn := (pull_within dirs (OrderedFieldFacts.mul_self_nonneg ρ) F.strength OrderedFieldFacts.le_refl H.turn_pos (show 0 < 2 * y' by constructive_linarith) (H.turns_gently s hs) Z4).1.1
     have e : dot dirs (v (s + 1)) (fun i => Z i + y * v s i)
         = dot dirs (fun i => v (s + 1) i - v s i) (fun i => Z i + y * v s i) + dot dirs (v s) (fun i => Z i + y * v s i) := by
       rw [← dot_add_left]; congr 1; funext i; constructive_ring
@@ -685,7 +685,7 @@ theorem Paced.keeps_up (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu w
     have f0 : (0 : α) ≤ (1 + ζ) ^ s := OrderedFieldFacts.pow_nonneg (by constructive_linarith)
     refine step (s + 1) hs (OrderedFieldFacts.pow_nonneg (by constructive_linarith)) ?_
     obtain ⟨y1, fwd, ndl⟩ := H.invariant F (s + 1) hs
-    have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg ρ) F.below) (Moves.Missing.sq_nonneg (mu s))) (F.second s hs')
+    have η0 : 0 ≤ η := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_self_nonneg ρ) F.below) (OrderedFieldFacts.mul_self_nonneg (mu s))) (F.second s hs')
     have small : ((s + 1 : Nat) : α) * η ≤ 3 := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le (Nat.le_of_lt hs)) η0) F.seconds
     generalize (carry dirs w v still (s + 1)).1 = y at *
     generalize (carry dirs w v still (s + 1)).2 = Z at *
@@ -695,7 +695,7 @@ theorem Paced.keeps_up (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu w
       have p := OrderedFieldFacts.mul_le_mul_of_nonneg_right F.below (dot_self_nonneg dirs Z)
       have q := OrderedFieldFacts.mul_le_mul_of_nonneg_right small (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos y0 y0))
       constructive_linarith
-    have turn := (pull_within dirs (Moves.Missing.sq_nonneg ρ) F.strength OrderedFieldFacts.le_refl H.turn_pos (show 0 < 2 * y by constructive_linarith) (H.turns_gently s hs) Z4).1.1
+    have turn := (pull_within dirs (OrderedFieldFacts.mul_self_nonneg ρ) F.strength OrderedFieldFacts.le_refl H.turn_pos (show 0 < 2 * y by constructive_linarith) (H.turns_gently s hs) Z4).1.1
     have e : dot dirs (v (s + 1)) Z = dot dirs (fun i => v (s + 1) i - v s i) Z + dot dirs (v s) Z := by
       rw [← dot_add_left]; congr 1; funext i; constructive_ring
     have before : ρ * dot dirs (v s) Z ≤ ρ * dot dirs (v (s + 1)) Z + κ * (2 * y) := by rw [e]; constructive_linarith
@@ -738,7 +738,7 @@ theorem Paced.growth_le (H : Paced dirs v M κ ζ lam mu) (F : Fits M κ lam mu 
       have p := OrderedFieldFacts.mul_le_mul_of_nonneg_right F.below (dot_self_nonneg dirs Z)
       have q := OrderedFieldFacts.mul_le_mul_of_nonneg_right F.seconds (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos y0 y0))
       constructive_linarith
-    have pull := (pull_within dirs (Moves.Missing.sq_nonneg ρ) F.strength OrderedFieldFacts.le_refl m0 (show 0 < 2 * y by constructive_linarith) (H.at_most s hs) Z4).1.2
+    have pull := (pull_within dirs (OrderedFieldFacts.mul_self_nonneg ρ) F.strength OrderedFieldFacts.le_refl m0 (show 0 < 2 * y by constructive_linarith) (H.at_most s hs) Z4).1.2
     have a := OrderedFieldFacts.mul_le_mul_of_nonneg_right (H.mu_le s hs) (OrderedFieldFacts.le_of_lt y0)
     have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left (show lam s * y + ρ * dot dirs (v s) Z ≤ 5 * (lam s * y) by constructive_linarith) f0
     refine OrderedFieldFacts.le_of_mul_le_mul_right (c := lam s) ?_ l0
@@ -777,9 +777,9 @@ theorem pairing_four_points (dirs : List ι) {w σ : α} (hw : 0 ≤ w) {x y p :
   generalize x.1 = A at *
   generalize y.1 = B at *
   generalize p.1 = S at *
-  have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx (Moves.Missing.sq_nonneg (S * B))
-  have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy (Moves.Missing.sq_nonneg (S * A))
-  have c := OrderedFieldFacts.mul_le_mul_of_nonneg_left hp (Moves.Missing.sq_nonneg (2 * (A * B)))
+  have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx (OrderedFieldFacts.mul_self_nonneg (S * B))
+  have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left hy (OrderedFieldFacts.mul_self_nonneg (S * A))
+  have c := OrderedFieldFacts.mul_le_mul_of_nonneg_left hp (OrderedFieldFacts.mul_self_nonneg (2 * (A * B)))
   refine OrderedFieldFacts.le_of_mul_le_mul_right (c := A * B * S) ?_ (OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos hA hB) hS)
   constructive_linarith
 
@@ -802,12 +802,12 @@ theorem pairing_carry_within (dirs : List ι) {w ρ η E : α} {v : Nat → ι �
     generalize carry dirs w v a t = x at *
     generalize carry dirs w v b t = y at *
     have p := (pull_within dirs hw hρ wρ m0 hE hv a2).1.mul (pull_within dirs hw hρ wρ m0 hE hv b2).1
-    have EE := Moves.Missing.sq_nonneg E
+    have EE := OrderedFieldFacts.mul_self_nonneg E
     have second := OrderedFieldFacts.mul_le_mul_of_nonneg_right hη EE
     -- w²·(v·X)(v·Y) is within w·μ²·E²
     have q : Within (w * (w * (dot dirs (v t) x.2 * dot dirs (v t) y.2))) (η * (E * E)) := by
       have ww := OrderedFieldFacts.mul_le_mul_of_nonneg_left wρ hw
-      have M0 : 0 ≤ μ t * E * (μ t * E) := Moves.Missing.sq_nonneg _
+      have M0 : 0 ≤ μ t * E * (μ t * E) := OrderedFieldFacts.mul_self_nonneg _
       have r := OrderedFieldFacts.mul_le_mul_of_nonneg_right wρ M0
       have ρρ := OrderedFieldFacts.mul_pos hρ hρ
       have l := OrderedFieldFacts.mul_le_mul_of_nonneg_left p.1 (OrderedFieldFacts.mul_nonneg hw hw)
@@ -864,7 +864,7 @@ theorem Ready.pos (H : Ready dirs v M κ ζ lam mu w ρ ρ' η E G c θ) : 0 < �
   have ρ0 := H.fits.strength
   have ρ'0 : 0 < ρ' := OrderedFieldFacts.lt_of_lt_of_le ρ0 H.fits.close
   have m0 : ∀ r, r < M → 0 < mu r := fun r hr => OrderedFieldFacts.lt_of_lt_of_le (H.paced.never_stops r hr) (H.paced.lam_le_mu r hr)
-  refine ⟨ρ'0, OrderedFieldFacts.le_trans (Moves.Missing.sq_nonneg ρ) H.fits.below, m0,
+  refine ⟨ρ'0, OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_self_nonneg ρ) H.fits.below, m0,
     fun r hr => OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ρ'0 (m0 r hr)), fun r hr => ⟨OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ρ0 (H.paced.never_stops r hr)), ?_⟩⟩
   exact OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left (H.paced.lam_le_mu r hr) (OrderedFieldFacts.le_of_lt ρ0))
     (OrderedFieldFacts.mul_le_mul_of_nonneg_right H.fits.close (OrderedFieldFacts.le_of_lt (m0 r hr)))
@@ -909,7 +909,7 @@ theorem Ready.far_end (H : Ready dirs v M κ ζ lam mu w ρ ρ' η E G c θ) (s 
     unfold pairing; show _ * 1 - w * dot dirs _ (fun _ => 0) = _; rw [dot_zero]; constructive_ring
   rw [e] at h
   have k := OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le (α := α) (Nat.sub_le M s))
-    (show 0 ≤ 2 * (η * (E * E)) from OrderedFieldFacts.ofNat_mul_nonneg 2 (OrderedFieldFacts.mul_nonneg H.second_nonneg (Moves.Missing.sq_nonneg E)))
+    (show 0 ≤ 2 * (η * (E * E)) from OrderedFieldFacts.ofNat_mul_nonneg 2 (OrderedFieldFacts.mul_nonneg H.second_nonneg (OrderedFieldFacts.mul_self_nonneg E)))
   have := h.2; have := H.seconds
   constructive_linarith
 
@@ -1013,13 +1013,13 @@ theorem Ready.pairing_le (H : Ready dirs v M κ ζ lam mu w ρ ρ' η E G c θ) 
   -- one cone for all three
   obtain ⟨σ, hσ, σ1, σ2⟩ : ∃ σ : α, σ * (E * E) ≤ 1 ∧ (M : α) * η ≤ σ ∧ (M' : α) * η ≤ σ := by
     rcases Nat.le_total M M' with h | h
-    · exact ⟨(M' : α) * η, by have := H'.seconds; have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M')) H.second_nonneg) (Moves.Missing.sq_nonneg E); constructive_linarith,
+    · exact ⟨(M' : α) * η, by have := H'.seconds; have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M')) H.second_nonneg) (OrderedFieldFacts.mul_self_nonneg E); constructive_linarith,
         OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le h) H.second_nonneg, OrderedFieldFacts.le_refl⟩
-    · exact ⟨(M : α) * η, by have := H.seconds; have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M)) H.second_nonneg) (Moves.Missing.sq_nonneg E); constructive_linarith,
+    · exact ⟨(M : α) * η, by have := H.seconds; have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M)) H.second_nonneg) (OrderedFieldFacts.mul_self_nonneg E); constructive_linarith,
         OrderedFieldFacts.le_refl, OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le h) H.second_nonneg⟩
   have widen : ∀ {N j : Nat} {y D : α}, (N : α) * η ≤ σ → D ≤ (1 + ((N - j : Nat) : α) * η) * (y * y) → D ≤ (1 + σ) * (y * y) := fun {N j y D} hN h => by
     have p := OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.natCast_le_natCast_of_le (α := α) (Nat.sub_le N j)) H.second_nonneg
-    have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.le_trans p hN) (Moves.Missing.sq_nonneg y)
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (OrderedFieldFacts.le_trans p hN) (OrderedFieldFacts.mul_self_nonneg y)
     constructive_linarith
   have hA := widen σ1 hA
   have hB := widen σ2 hB
@@ -1082,8 +1082,8 @@ theorem Ready.pairing_ge (H : Ready dirs v M κ ζ lam mu w ρ ρ' η E G c θ) 
     have m0 : 0 ≤ (N : α) * η := OrderedFieldFacts.mul_nonneg OrderedFieldFacts.natCast_nonneg H.second_nonneg
     have yz0 := OrderedFieldFacts.mul_nonneg y0 z0
     have yz : y * z ≤ E * E := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_right yE z0) (OrderedFieldFacts.mul_le_mul_of_nonneg_left zE (OrderedFieldFacts.le_trans y0 yE))
-    have a := OrderedFieldFacts.mul_le_mul_of_nonneg_right hD (Moves.Missing.sq_nonneg z)
-    have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right n0 (Moves.Missing.sq_nonneg (y * z))
+    have a := OrderedFieldFacts.mul_le_mul_of_nonneg_right hD (OrderedFieldFacts.mul_self_nonneg z)
+    have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right n0 (OrderedFieldFacts.mul_self_nonneg (y * z))
     have c := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.mul_le_mul_of_nonneg_left yz m0) yz0
     have d := OrderedFieldFacts.mul_le_mul_of_nonneg_left hN yz0
     constructive_linarith
@@ -1263,12 +1263,12 @@ theorem carry_turns (dirs : List ι) {q m : α} {v : Nat → ι → α} {M : Nat
           have sq2 := dot_self_nonneg dirs fun i => (dot dirs Z Z + 1) * v s i + -dot dirs (v s) Z * Z i
           rw [dot_square, ← h] at sq2
           have zz := dot_self_nonneg dirs Z
-          have qq := Moves.Missing.sq_nonneg (dot dirs (v s) Z)
+          have qq := OrderedFieldFacts.mul_self_nonneg (dot dirs (v s) Z)
           have := OrderedFieldFacts.mul_nonneg zz qq
           constructive_linarith
       have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left cs (OrderedFieldFacts.mul_nonneg hm hm)
       have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right (hv s hs)
-        (show 0 ≤ y * y + m * dot dirs Z Z by have := Moves.Missing.sq_nonneg y; have := OrderedFieldFacts.mul_nonneg hm (dot_self_nonneg dirs Z); constructive_linarith)
+        (show 0 ≤ y * y + m * dot dirs Z Z by have := OrderedFieldFacts.mul_self_nonneg y; have := OrderedFieldFacts.mul_nonneg hm (dot_self_nonneg dirs Z); constructive_linarith)
       have c := OrderedFieldFacts.mul_le_mul_of_nonneg_right ih (show 0 ≤ 1 + q by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith)
       rw [OrderedFieldFacts.pow_succ]
       constructive_linarith
@@ -1848,11 +1848,11 @@ theorem fineFor_eventually {T p R c : α} (hT : 0 ≤ T) (hp : 0 < p) (hR : 0 < 
   have one0 := OrderedFieldFacts.zero_lt_one (α := α)
   have Rp := OrderedFieldFacts.mul_pos hR hp
   obtain ⟨E, E1, hE⟩ := fine_power hT (A := 4 * (R * p)) (by constructive_linarith)
-  have EE := Moves.Missing.sq_nonneg E
+  have EE := OrderedFieldFacts.mul_self_nonneg E
   have f1 := fine_width hT (A := 4 * (R * p)) (by constructive_linarith) hc
   have f2 := fine_width hT (A := 16 * (R * p)) (by constructive_linarith) one0
   have f3 := fine_width hT (A := 32 * (R * p * (R * p)) * (E * E) * T) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg
-    (by have := Moves.Missing.sq_nonneg (R * p); constructive_linarith) EE) hT) one0
+    (by have := OrderedFieldFacts.mul_self_nonneg (R * p); constructive_linarith) EE) hT) one0
   refine ⟨E, E1, (hE.and (f1.and (f2.and f3))).mono fun n ⟨h0, h1, h2, h3⟩ => ?_⟩
   have h0 : (1 + 4 * (R * p) * boxWidth 0 T n) ^ boxCount n ≤ E := h0
   have h1 : 4 * (R * p) * boxWidth 0 T n ≤ c := h1
@@ -1900,23 +1900,23 @@ theorem Paced.ready {dirs : List ι} {v : Nat → ι → α} {M : Nat} {κ ζ : 
     paced := H
     fits := {
       strength := h0, below := below, above := above, close := h3
-      strong := fun r hr => OrderedFieldFacts.le_trans (each r hr).2 (OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (Moves.Missing.sq_nonneg _))
+      strong := fun r hr => OrderedFieldFacts.le_trans (each r hr).2 (OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.mul_self_nonneg _))
       fine := fun r hr => by
         have a := (pull r hr).2
         have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left (show ρ' * mu r * 2 ≤ 1 / 2 by have := F.small; constructive_linarith) (OrderedFieldFacts.le_of_lt ρ'0)
         constructive_linarith
       second := fun r hr => by
         obtain ⟨p0, p1⟩ := pull r hr
-        have a := OrderedFieldFacts.mul_le_mul_of_nonneg_right above (Moves.Missing.sq_nonneg (mu r))
+        have a := OrderedFieldFacts.mul_le_mul_of_nonneg_right above (OrderedFieldFacts.mul_self_nonneg (mu r))
         have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left p1 p0
         have c := OrderedFieldFacts.mul_le_mul_of_nonneg_right p1 (show 0 ≤ 4 * (R * ℓ) by constructive_linarith)
         constructive_linarith
       seconds := by
-        have a := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M)) (Moves.Missing.sq_nonneg (R * ℓ))
+        have a := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := M)) (OrderedFieldFacts.mul_self_nonneg (R * ℓ))
         have e : 1 ≤ E * E := by have := OrderedFieldFacts.mul_le_mul_of_nonneg_left E1 (show 0 ≤ E by constructive_linarith); constructive_linarith
         have b := OrderedFieldFacts.mul_le_mul_of_nonneg_left e a
         have := F.seconds; constructive_linarith }
-    second_nonneg := by have := Moves.Missing.sq_nonneg (R * ℓ); constructive_linarith
+    second_nonneg := by have := OrderedFieldFacts.mul_self_nonneg (R * ℓ); constructive_linarith
     under := OrderedFieldFacts.le_trans (growth_le_power (show 0 ≤ 4 * (R * ℓ) by constructive_linarith) pull) F.under
     seconds := F.seconds
     turning := hG
@@ -2450,7 +2450,7 @@ theorem Choices.gets_nowhere {ρ0 p G T S ε B : α} {j : Nat} {γ L c g0 R c' q
     rw [Nat.add_comm 1 k]
     refine power_le_four (OrderedFieldFacts.le_of_lt T0) (OrderedFieldFacts.ofNat_mul_nonneg 4 (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt L0) Sd)) ?_ k
     rw [OrderedFieldFacts.natCast_mul j j, hL]
-    have b := OrderedFieldFacts.mul_nonneg (Moves.Missing.sq_nonneg (j : α)) (OrderedFieldFacts.le_of_lt γ0)
+    have b := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_self_nonneg (j : α)) (OrderedFieldFacts.le_of_lt γ0)
     calc 4 * ((j : α) * (j : α) * γ * (S * ((dirs.length : α) + 1))) * T = (j : α) * (j : α) * (γ * (4 * (S * ((dirs.length : α) + 1)) * T + 1)) - (j : α) * (j : α) * γ := by constructive_ring
       _ ≤ (j : α) * (j : α) := by rw [hγ]; constructive_linarith
   have room : RoomToGrow dirs X N L
@@ -2459,7 +2459,7 @@ theorem Choices.gets_nowhere {ρ0 p G T S ε B : α} {j : Nat} {γ L c g0 R c' q
     room := by constructive_linarith }
   have sq : ∀ r, r < N → dot dirs (X r) (X r) ≤ (dirs.length : α) * (S * boxWidth 0 T n * (S * boxWidth 0 T n)) := fun r hr => dot_speed dirs (moves r hr)
   generalize boxWidth 0 T n = δ at *
-  have sq0 := OrderedFieldFacts.mul_nonneg d0 (Moves.Missing.sq_nonneg (S * δ))
+  have sq0 := OrderedFieldFacts.mul_nonneg d0 (OrderedFieldFacts.mul_self_nonneg (S * δ))
   have μ0 : 0 ≤ 4 * (L * (S * ((dirs.length : α) + 1))) * δ := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.ofNat_mul_nonneg 4 (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt L0) Sd)) Δ0
   exact room.gets_nowhere K.j_pos γ0 hL (B := B) (ε := ε) (q := L * L * ((dirs.length : α) * (S * δ * (S * δ)))) (by
       -- the layers past the ones read add little
@@ -2548,7 +2548,7 @@ theorem Curve.Steady.stops_follow {a b a' b' : α} {C : Curve ι a b} {C' : Curv
   have LL := OrderedFieldFacts.mul_pos L0 L0
   have RR := OrderedFieldFacts.mul_pos hR0 hR0
   have near := C.readings_near C' h dirs (W := L * L + R * R) (by constructive_linarith) e0
-  have dS := OrderedFieldFacts.mul_nonneg d0 (Moves.Missing.sq_nonneg S)
+  have dS := OrderedFieldFacts.mul_nonneg d0 (OrderedFieldFacts.mul_self_nonneg S)
   have LdS := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt LL) dS
   have w2 := fine_width (OrderedFieldFacts.le_of_lt T0) (A := L * L * ((dirs.length : α) * (S * S)) * T) (OrderedFieldFacts.mul_nonneg LdS (OrderedFieldFacts.le_of_lt T0)) (show (0 : α) < 1 / 2 by constructive_linarith)
   have w3 := fine_width (OrderedFieldFacts.le_of_lt T0) (A := 2 * ((dirs.length : α) * (S * S) * T)) (OrderedFieldFacts.ofNat_mul_nonneg 2 (OrderedFieldFacts.mul_nonneg dS (OrderedFieldFacts.le_of_lt T0))) (show 0 < ε * (1 / 2) by constructive_linarith)
@@ -2567,7 +2567,7 @@ theorem Curve.Steady.stops_follow {a b a' b' : α} {C : Curve ι a b} {C' : Curv
       obtain ⟨_, x, y⟩ := ea r hr
       have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left δa (OrderedFieldFacts.le_of_lt pa0)
       have b := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt pb0) Δ0
-      have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt ρb0) (Moves.Missing.sq_nonneg (lam r))
+      have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt ρb0) (OrderedFieldFacts.mul_self_nonneg (lam r))
       rw [hp, hρ0]; constructor <;> constructive_linarith }
   have Wb : Written dirs (C'.stepsAt n) (boxCount n) ρ0 (p * boxWidth 0 T n) G q0 κ' ζ' lam' mu' := {
     paced := Pb, turning := by rw [hG]; constructive_linarith
@@ -2576,7 +2576,7 @@ theorem Curve.Steady.stops_follow {a b a' b' : α} {C : Curve ι a b} {C' : Curv
       obtain ⟨_, x, y⟩ := eb r hr
       have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left δb (OrderedFieldFacts.le_of_lt pb0)
       have b := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt pa0) Δ0
-      have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt ρa0) (Moves.Missing.sq_nonneg (lam' r))
+      have c := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt ρa0) (OrderedFieldFacts.mul_self_nonneg (lam' r))
       rw [hp, hρ0]; constructor <;> constructive_linarith }
   have hℓ : (boxCount n : α) * (p * boxWidth 0 T n) = p * T := by
     calc _ = p * (boxWidth 0 T n * (boxCount n : α)) := by constructive_ring
