@@ -253,9 +253,9 @@ theorem rsum_add (f g : Nat → α) (m : Nat) : rsum (fun k => f k + g k) m = rs
   have c := Moves.LevelSets.aggregate_map_compose (0 : α) (List.range m) f g
   simp only [circK_weight_zero, aggregate_zero_range_eq_rsum] at c; exact c.symm
 
-/-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_aggregate`). -/
+/-- A common factor comes out of a sum: scaling goes through a chain on dial 0 (`Moves.map_aggregate_of_any_operation`). -/
 theorem rsum_mul (c : α) (f : Nat → α) (m : Nat) : rsum (fun k => c * f k) m = c * rsum f m := by
-  have e := Moves.map_aggregate (k := 0) (op' := circK 0) (e' := 0) (fun a => c * a) (Semiring.mul_zero c)
+  have e := Moves.map_aggregate_of_any_operation (op := circK 0) (e := 0) (op' := circK 0) (e' := 0) (fun a => c * a) (Semiring.mul_zero c)
     (fun a b => by rw [circK_weight_zero, circK_weight_zero]; constructive_ring) ((List.range m).map f)
   rw [List.map_map, aggregate_zero_range_eq_rsum] at e
   exact (e.trans (aggregate_zero_range_eq_rsum _ m)).symm

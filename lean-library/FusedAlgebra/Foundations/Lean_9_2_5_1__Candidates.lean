@@ -56,7 +56,7 @@ def foldLines (k : R) (l : List R) : Aff R :=
     stepwise relation (page 9.2.5.9), for `view_as_affine_map`.
     Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `List.prod_map`. -/
 theorem fuse (k : R) (l : List R) : view_as_affine_map k (chain k l).aggregate = foldLines k l :=
-  map_aggregate (view_as_affine_map k) (view_as_affine_map_zero k) (view_as_affine_map_compose k) l
+  map_aggregate_of_any_operation (view_as_affine_map k) (view_as_affine_map_zero k) (view_as_affine_map_compose k) l
 
 /-- **zip**: the aggregate of two lists of the same length zipped point by point is the two aggregates composed.
     The blocks-of-two setting of yield aggregate equal by regrouped composition (`LevelSets.aggregate_map_compose`), for two
@@ -74,9 +74,8 @@ def Guarded (k : R) (P : R → Prop) : Prop := P 0 ∧ ∀ a b, P a → P b → 
 /-- **guard**: check the property once, on the links, and it holds for the aggregate. The kept-property setting of
     yield aggregate relation by stepwise relation (page 9.2.5.9).
     Not an RCL move: the move guard was dropped Dec 12, 2026 as a copy (set 2.0 dropped the moves that copy Lean or Mathlib). Mathlib: `Submonoid.list_prod_mem`. -/
-theorem guard_aggregate {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) : P (chain k l).aggregate := by
-  have c := yield_aggregate_relation_by_stepwise_relation (.ofProperty P h.1 h.2) (fun a => a) (fun _ => ()) l hl
-  rwa [List.map_id'] at c
+theorem guard_aggregate {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) : P (chain k l).aggregate :=
+  aggregate_property_of_any_operation P h.1 h.2 l hl
 
 /-- **yield slope property preserved by composition**: the one statement behind the slope guards.
     Plain words: if something is true of slopes and multiplying keeps it true, composing keeps it true too, because
