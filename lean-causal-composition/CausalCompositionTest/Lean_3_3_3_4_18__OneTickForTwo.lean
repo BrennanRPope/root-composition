@@ -62,7 +62,7 @@ private def along (part part' : Bool) (table : Tab OneTickForTwo.Pair.Ways OneTi
 
 -- With 3, 1 and 2, since 9 = 1 + 2·4: hands of length 5.
 #guard fourWays.map (meetingHands 3 1 2) = [(5, 0), (4, 3), (4, 3), (3, 4)]
--- Each hand turns its own way of swinging: along keeps the first number, and across gives it to along with a minus.
+-- Each hand turns its own way of swinging: along keeps the first number, and what across gives to along is the second one with a minus.
 #guard along false false (spun (meetingHands 3 1 2)) = [[5, 0, 0, 0], [0, 4, 0, 0], [0, 0, 4, 0], [0, 0, 0, 3]]
 #guard along false true (spun (meetingHands 3 1 2)) = [[0, 0, 0, 0], [0, -3, 0, 0], [0, 0, -3, 0], [0, 0, 0, -4]]
 

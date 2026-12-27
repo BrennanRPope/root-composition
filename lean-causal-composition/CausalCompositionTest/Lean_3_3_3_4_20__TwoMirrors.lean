@@ -29,7 +29,7 @@ private def liveArrows (arrows : Corner 2 → SmallWorld → Int) : List (Nat ×
 
 -- One arrow of the set with no direction, at (1, 1).
 #guard liveArrows (only (false, false, ()) (1, 1)) = [(0, (1, 1), 1)]
--- It stays with 2, and is passed into each set from the cell one step before.
+-- It stays with 2, and is passed into each set at the cell one step before.
 #guard liveArrows (mirror 2 weight direction 2 (only (false, false, ()) (1, 1))) = [(0, (1, 1), 2), (1, (0, 1), 3), (2, (1, 0), 5)]
 -- Of the set with both directions: it stays with two minus signs, and is passed out one step on, the first direction with one minus.
 #guard liveArrows (mirror 2 weight direction 2 (only (true, true, ()) (1, 1))) = [(1, (1, 2), 5), (2, (2, 1), -3), (3, (1, 1), 2)]
@@ -44,7 +44,7 @@ private def liveArrows (arrows : Corner 2 → SmallWorld → Int) : List (Nat ×
 
 /-! ## The neighbours, added up -/
 
-/-- One and ten times the first place and a hundred times the second. -/
+/-- One, ten times the first place and a hundred times the second, added up. -/
 private def height (j : SmallWorld) : Int := 1 + 10 * j.1.val + 100 * j.2.val
 
 -- At (2, 1), 121: the neighbours along the first direction are 101 and 111, and along the second 221 and 21.
@@ -79,7 +79,7 @@ private def liveInOne (arrows : Corner 1 → SmallWorld → Int) : List (Nat × 
 -- Inside, 2 and 3 at (1, 1). Then 2·2 stays and 3·3 goes one step on; 3·2 goes in one step before, and 2·3 stays with a minus.
 #guard liveInOne (tick 2 weight direction 1 (only (false, ()) (1, 1))) = [(0, (1, 1), 4), (0, (2, 1), 9), (1, (0, 1), 6), (1, (1, 1), -6)]
 
--- As much goes from one place to another as back.
+-- As much goes from one place to another as back. What stays in the set stays with a minus.
 #guard mirrorTable 2 weight direction 1 ((true, ()), (0, 1)) ((false, ()), (1, 1)) = 3
 #guard mirrorTable 2 weight direction 1 ((false, ()), (1, 1)) ((true, ()), (0, 1)) = 3
 #guard mirrorTable 2 weight direction 1 ((true, ()), (1, 1)) ((true, ()), (1, 1)) = -2
