@@ -1,6 +1,6 @@
 """4.4.29.24 The critics of emergent gravity, run against our model. One-time run (not CI).
-Brennan, Dec 1, 2026, 23:09: "let's look at what the critics say, and I want to run our understanding of the model right
-up against it." Our model: gravity from frame and clock sync across the whole net (a crowd force, docs/AXIOMS.md
+Goal (Dec 1, 2026): look at what the critics say, and run our understanding of the model right up against it.
+Our model: gravity from frame and clock sync across the whole net (a crowd force, docs/AXIOMS.md
 section 7), clocks slowed by the lift e^(-U), rulers stretched to match at first order (C69), sync that rings (4.4.29.23).
 
 Rule-it-out tests, written before the runs. For each objection: does it apply to us, miss us, or hurt us?
@@ -74,7 +74,7 @@ m, d, dx, tau = 1e-14, 450e-6, 250e-6, 2.5          # Bose et al. 2017's numbers
 dphi = G*m*m*tau/hbar*(1/d - 1/(d + dx))
 say(f"K3 two masses of {m:.0e} kg, {d*1e6:.0f} um apart at closest, split {dx*1e6:.0f} um, for {tau} s: the branch phase "
     f"difference is {dphi:.2f} rad, enough to witness entanglement if gravity can carry it.")
-# Bulk test (Brennan, 23:11: "Gravity might be able to perform a bulk operation. Or pressure might ..."): two masses, each
+# Bulk test (gravity, or pressure, might act on many things at once, as one bulk operation): two masses, each
 # in two places (a two-state system, s = +1 or -1), both pushing on one shared mode of the net (frequency w), the mode
 # losing energy to the rest of the net at rate kappa. kappa << w: the mode rings (a sync with momentum); kappa >> w: it
 # relaxes (the sync used for statics). Precedent: trapped ions entangled through one shared vibration (Molmer-Sorensen).

@@ -1,7 +1,7 @@
 """Checks for the proof of the q -> 1 slope rule for Bradley's q-MZVs.  (DRAFT)
 Run: python3 slope_proof_checks.py   (sympy, mpmath, numpy)
 
-Asked by Brennan, Nov 27 05:38Z: "Yes" to "Should I try to prove the q -> 1 slope rule at every depth?"
+Question (Nov 27, 2026): does the q -> 1 slope rule hold at every depth?
 
 Theorem (proved in README section 7). Let s = (s1, ..., sr) be positive integers with s1 >= 2, not starting (2, 1).
 As q -> 1-,  zeta_q(s) = zeta(s) + (q - 1) D(s) + o(1 - q), with

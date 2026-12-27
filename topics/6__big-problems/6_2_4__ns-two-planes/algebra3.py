@@ -1,4 +1,4 @@
-"""DRAFT. Round 2: three mutually perpendicular planes (Brennan: "it might be three orthagonal planes").
+"""DRAFT. Round 2: three mutually perpendicular planes (the conjecture: there might be three orthogonal planes).
 Plane m = the coordinate plane with normal e_m (m = x, y, z): plane x = yz-plane, plane y = xz-plane, plane z = xy-plane.
 Run: python3 algebra3.py -> algebra3_results.json"""
 import json, itertools, numpy as np, sympy as sp

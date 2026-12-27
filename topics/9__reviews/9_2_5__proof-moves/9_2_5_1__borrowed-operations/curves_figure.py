@@ -2,7 +2,7 @@
 
 figures/curves.png, three panels:
   hull: a quadratic Bézier curve and its three control points, all above a floor; the curve stays above the floor
-        (hull_bezier_below), Brennan's "curve never goes below a certain length".
+        (hull_bezier_below), so the curve never goes below a certain length.
   push: a loop of 12 points once round a circle, and the same loop pushed through z -> z^2; the unwrapped angle
         climbs one full turn, then two (turnSum 64 -> 128 in Lean).
   bisect: x^3 - 2 sampled at x = i/8; halving the interval [0, 2] keeps the half with the sign change and lands

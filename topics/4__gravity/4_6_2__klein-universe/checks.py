@@ -1,6 +1,6 @@
 """DRAFT round: is space itself shaped like a Klein bottle, or twisted at all?
-Asked for by Brennan (Nov 27 2026): "Did we determine if reality was really a Klein bottle?" / "This is my hypothesis that I want to check".
-Scope widened on his call the same evening to twisted shapes in general and to how a twist of the shape relates to local torsion.
+The hypothesis checked here (Nov 27, 2026): reality is a Klein bottle.
+The scope was widened the same day to twisted shapes in general and to how a twist of the shape relates to local torsion.
 
 Checks:
  U0 (numbers)  distances in the measured universe (Planck 2018 LCDM): distance to the last-scattering sphere, its diameter,

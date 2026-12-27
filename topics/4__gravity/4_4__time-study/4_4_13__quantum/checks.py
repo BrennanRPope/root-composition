@@ -1,4 +1,4 @@
-"""DRAFT quantum checks. Brennan: "I think we could bridge right to quantum" / "Queue it". Does the same rung-1 chain, with
+"""DRAFT quantum checks. Question: can the chain bridge right to quantum theory? Does the same rung-1 chain, with
 i in its steps, give a quantum particle's phase turning in time (e^{-iEt}), so that one chain carries both the wave's twist
 (B = i*E, ../4_4_5__twist) and quantum phase? Units hbar = c = 1."""
 import json, numpy as np

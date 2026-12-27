@@ -242,7 +242,7 @@ from derived_dials import PRIMARIES, PRIMARY_NAMES, DERIVED
 import matplotlib.colors as mcolors
 order = ['k', 'd', 's', 'p', 't', 'r', 'q']
 pcol = {'k': '#d62728', 'd': '#ff7f0e', 'q': '#bcbd22', 'r': '#2ca02c', 't': '#17becf', 'p': '#1f5fae', 's': '#9467bd'}
-# each primary's verdict (Brennan, Nov 29: label each dial fundamental or derived)
+# each primary's verdict: fundamental or derived (labelled since Nov 29, 2026)
 VERD = {key: ('partly derived' if key in ('r', 'q') else 'fundamental') for key in order}
 cells = {}
 for name, sym, par, *_ in DERIVED:

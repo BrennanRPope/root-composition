@@ -1,5 +1,5 @@
 """DRAFT tilt + chain checks. Units c = 1, linear order in the wave strain.
-Q1: can the law make the shared time axis tilt from place to place (GR's shift)?  Q2 (Brennan's hunch): is time a
+Q1: can the law make the shared time axis tilt from place to place (GR's shift)?  Q2 (a conjecture): is time a
 composition chain of a pure function at each point, and does that chain make the tilt?"""
 import json, itertools, numpy as np, sympy as sp
 R = {}
@@ -117,7 +117,7 @@ ok("A10 rung 3: left and right readings differ, yet each step is one-to-one (100
    abs(lf(seq3) - rf(seq3)) > 0.05 and distinct(outs) == 1000,
    f"left {lf(seq3):.4f}, right {rf(seq3):.4f}; rung 1 left = right: {abs(__import__('functools').reduce(law, seq3) - __import__('functools').reduce(lambda p,q: law(q,p), seq3[::-1])) < 1e-12}")
 
-# S1 (speed limit, his hunch): neighbour-only chain on rung 1 (lifts multiply; geometric mean of three neighbours).
+# S1 (speed limit, a conjecture): neighbour-only chain on rung 1 (lifts multiply; geometric mean of three neighbours).
 #    A nudge at one place spreads at most one place per step: a light cone. Its speed is 1 place per step, which is c
 #    only if c is how a place and a step are measured; the chain gives the cone, not the number.
 n_sites, n_steps = 81, 30; logl = np.zeros(n_sites); logl[40] = np.log(1.5); front = []   # work with log of the lift

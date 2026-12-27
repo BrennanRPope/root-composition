@@ -1,4 +1,4 @@
-"""Lee-Yang, Dec 10: meet the two paths at the complex corner (Brennan: bend the paths, "I think so").
+"""Lee-Yang, Dec 10: meet the two paths at the complex corner (by bending the paths).
 
 Bending a path changes nothing while its ends stay put (Cauchy). What sets a two-piece split is where the two paths
 meet. The straight split meets at i*infinity, which loads both pieces with the region where g is huge. The natural

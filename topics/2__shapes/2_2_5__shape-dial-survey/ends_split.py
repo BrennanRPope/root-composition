@@ -1,4 +1,4 @@
-"""Lee-Yang, Dec 10: the two ends of the rim, written exactly, and Brennan's dot test.
+"""Lee-Yang, Dec 10: the two ends of the rim, written exactly, and the dot test.
 
 For 1 < p < 4 the integral over (0, 1) can be turned into two paths straight up the complex plane, one from the
 corner x = 0 and one from the far end x = 1 (no branch point of (1 - z^p) lies between them when p < 4):
@@ -14,7 +14,7 @@ on the paths, and the value at z = 0 is the true limit 0.
 E1  the split rebuilds the integral (h and g), against direct quadrature
 E2  the race: at p = 3, a = 4 the zero crossings of G stop near s* = (A/B)^(1/(a-p)) = 81
 E3  peak test: at every peak of the wave in (0.5, 40], |Re(i A0)| / |A1| < 1 when a <= p
-E4  Brennan's dot test: D(s) = B0/B1 (push divided by the wave's radius) stays inside the unit circle?
+E4  the dot test: D(s) = B0/B1 (push divided by the wave's radius) stays inside the unit circle?
     Far out yes (limit p^(1-p) at a = p); at small s both pieces blow up and nearly cancel, D rides the rim, and at
     p = 3, a = 3 it pokes outside (about 1.18). Recorded as a miss: the split is the wrong centre at small s.
 Floating point (mpmath quadrature, scipy QAWO); numerical only.

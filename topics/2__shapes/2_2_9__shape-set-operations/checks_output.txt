@@ -42,7 +42,7 @@
 [PASS] J1 Tsirelson's CHSH = 2 sqrt 2 has no realization by sets with ordinary sizes: CHSH 2.8284; linear program with sizes >= 0 is infeasible (Bell, Pitowsky's correlation polytope)
 [PASS] J2 it does have a realization with signed sizes (Abramsky-Brandenburger 2011, Thm 5.5): least total negative size 0.2071 (total size 1.0000)
 [PASS] J3 corners of the 4-cube give CHSH in {-2, 2}: [-2, 2]
-[PASS] K1 coordinator's algebra: union a o_k b, XOR a o_2k b, AND -k ab, A minus B a + k ab, complement -1/k - a: all five exact
+[PASS] K1 the union-rule algebra: union a o_k b, XOR a o_2k b, AND -k ab, A minus B a + k ab, complement -1/k - a: all five exact
 [PASS] K2 of the 16 Boolean operations, exactly four are commutative, associative and non-constant: ['AND', 'OR', 'XNOR', 'XOR']
 [PASS] K3 AND and XNOR are OR and XOR seen in the mirror (the complement, a reflection about -1/(2k)): conjugation by the complement
 [PASS] K4 De Morgan in sizes: complement(a o_k b) = complement(a) AND complement(b): exact

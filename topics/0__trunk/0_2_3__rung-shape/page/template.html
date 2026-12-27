@@ -75,7 +75,7 @@ li{margin-bottom:6px}
 <div><b>29/29</b><span>numeric checks pass</span></div>
 <div><b>20/20</b><span>exact identities pass</span></div>
 </div>
-<p class="note" style="margin-top:14px">Drag to turn the sheet. Orange lines are the whole rungs −2 to 3. The Lean file is written but not compiled.</p>
+<p class="note" style="margin-top:14px">Drag to turn the sheet. Orange lines are the whole rungs −2 to 3. The library has a compiled copy of the Lean file.</p>
 </div>
 <div class="fig"><div id="sheet3d"></div></div>
 </div></header>
@@ -125,7 +125,7 @@ li{margin-bottom:6px}
 <div>
 <h2>Is the sheet the flow's "equals 1" slice? Not literally, but it is the same engine</h2>
 <p>The flow surface's own "equals 1" slice is a single curve: the x where Eˢ(x) = 1, which is x = E⁻ˢ(1), the path of 1 run backward (1.718 at s = −1, 1 at s = 0, ln 2 ≈ 0.693 at s = 1, 0.527 at s = 2).</p>
-<p>The rung sheet is the "equals 1" level of the rung operation instead, and it is exactly the flow applied to straight lines: (a, b) is on the slice at height s exactly when E⁻ˢ(a) + E⁻ˢ(b) = E⁻ˢ(1). That holds at every height, whole or fractional, with no exceptions. I checked 26 heights to about 10⁻⁹, and the Lean file proves it for any lens (not compiled). The flow's curve tells you where the straight line sits, and the sheet's diagonal point is the flow carrying half of it back out. Turn the dial: the left panel bends, the right one stays straight.</p>
+<p>The rung sheet is the "equals 1" level of the rung operation instead, and it is exactly the flow applied to straight lines: (a, b) is on the slice at height s exactly when E⁻ˢ(a) + E⁻ˢ(b) = E⁻ˢ(1). That holds at every height, whole or fractional, with no exceptions. I checked 26 heights to about 10⁻⁹, and the Lean file proves it for any lens. The flow's curve tells you where the straight line sits, and the sheet's diagonal point is the flow carrying half of it back out. Turn the dial: the left panel bends, the right one stays straight.</p>
 <p>What the flow adds: every other level (one nested sheet per value c), the actual value of any a ⊕ₛ b, and how points travel as the dial turns. The single sheet at c = 1 isn't enough on its own: I built a different, still associative rung ½ with exactly the same unit curve, which differs from the real one by up to 0.076 elsewhere and by 0.053 on its level-½ curve. All levels together are enough: halving with the rung operation alone gives the flow back to four or five decimals.</p>
 <p>So they're one object. I've merged them in the ranking at 80%: the flow is the engine, and the sheet is its clearest picture.</p>
 </div>
@@ -177,12 +177,12 @@ li{margin-bottom:6px}
 <ul>
 <li><b>Known:</b> the smooth in-between rungs are the regular iteration of eˣ − 1 (Szekeres 1958, Écalle); the in-between ladder of "commutative hyperoperations" goes back to Bennett (1915); the tropical floor is Maslov's limit.</li>
 <li><b>Possibly new, small:</b> drawing every rung as one sheet with an exact area gauge (½ at addition, 2 ln 2 − 1 at the circle operation), and the two-dial surface joining the cube count to the rung height. I found no lead as promising as the solitons.</li>
-<li><b>Proofs:</b> <code>RungShape.lean</code> has 17 core-Lean theorems (twist = corner area, double ruling, exact unit curves at rungs 0 and 1, the near-identity flow's heights adding, the cube count 2ᵈ, and the sheet as the flow's pull-back of a straight line for any lens). No Lean here, so it is not compiled; the algebraic ones are also checked as exact sympy identities (20 of 20 pass).</li>
+<li><b>Proofs:</b> <code>RungShape.lean</code> has 17 core-Lean theorems (twist = corner area, double ruling, exact unit curves at rungs 0 and 1, the near-identity flow's heights adding, the cube count 2ᵈ, and the sheet as the flow's pull-back of a straight line for any lens). A copy has since joined the library, whose build compiles it; the algebraic ones are also checked as exact sympy identities (20 of 20 pass).</li>
 </ul>
 </div>
 <div>
 <h2>Files</h2>
-<p class="note">In the project folder, math-theory/rung-shape/: <code>rung_shape.py</code> (29 numeric checks, output in checks_output.txt), <code>symbolic_checks.py</code> (20 exact checks), <code>sheet_vs_flow.py</code> (6 checks: sheet versus flow), <code>lean/RungShape.lean</code> (uncompiled), <code>export_data.py</code> (this page's grids). The in-between rungs come from math-theory/fractional-rungs/regular_iteration.py.</p>
+<p class="note">In the project folder, math-theory/rung-shape/: <code>rung_shape.py</code> (29 numeric checks, output in checks_output.txt), <code>symbolic_checks.py</code> (20 exact checks), <code>sheet_vs_flow.py</code> (6 checks: sheet versus flow), <code>lean/RungShape.lean</code>, <code>export_data.py</code> (this page's grids). The in-between rungs come from math-theory/fractional-rungs/regular_iteration.py.</p>
 <p class="note">Rungs here are the s-ladder of the fractional-rungs page. The other ladder (fused tetration and up) is the count dial; its in-between values above rung 3 depend on the chosen extension, which is why the rung-constant surface ranks last.</p>
 </div>
 </div></section>

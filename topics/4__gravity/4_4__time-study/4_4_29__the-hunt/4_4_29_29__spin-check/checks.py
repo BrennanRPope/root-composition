@@ -212,7 +212,7 @@ res["S5"] = {"combos": S5, "c_needed": need, "c_needed_zero_spin": need0, "spin_
 
 
 # ---------------- S6: reading the signal with our metric (mass refit) ----------------
-# Brennan's second ask: LIGO's mass is read with Einstein's equations; read with ours, would the remnant come out
+# The second question: LIGO's mass is read with Einstein's equations; read with ours, would the remnant come out
 # different enough to close the gap? Two numbers from the ringing: its tone f and how many cycles it lasts, Q = pi f tau.
 # The tone sets mass once spin is known; Q depends on spin alone (mass cancels). Eikonal: Q is proportional to Omega/lambda.
 M_F, M_A, M_B = 62.7, 33.6, 32.2          # solar masses: remnant, the two holes before merging (90% intervals in README)

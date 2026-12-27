@@ -3222,7 +3222,7 @@ any cutoff that counts points only.
   `push_shadow_radius`; round 29 adds `push_null_term`, `one_dial_beta_gamma`, `square_dial_perihelion`; round 30 adds `third_level_phase_weight`, `pi_floor_phase`;
   round 31 adds `boost_safe_shape`, `time_part_circle`; round 32 adds `lag_cancels_shape`,
   `lagged_sum_is_time_derivative`; round 33 adds `pi_forms_differ_by_time_derivative`, `adm_pi_circle`; round 34
-  adds `boost_drops_out`; round 35 adds `nordtvedt_weight`; round 36 adds `square_symmetric_form`; round 37 adds `boost_keeps_interval` (round 37's not yet compiled). Rounds 27–28's were checked in sympy; rounds 29–36's have compiled in the library (round 32's
+  adds `boost_drops_out`; round 35 adds `nordtvedt_weight`; round 36 adds `square_symmetric_form`; round 37 adds `boost_keeps_interval`. Rounds 27–28's were checked in sympy; rounds 29–37's have compiled in the library (round 32's
   ported there in grind style, so the library's copy differs from this file's).
   Rounds 18–26's theorems have compiled in the library (as `Topics.Lean_4_2_4_4__SpinningRiver`). It builds on `FusedAlgebra.Topics.Lean_0_1_7__JetFields`.
 

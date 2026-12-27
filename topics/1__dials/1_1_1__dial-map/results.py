@@ -14,8 +14,8 @@ DIALS = [  # the seven primaries (dial audit, Nov 26): letter, name, colour
     ("q", "order dial q (or ħ)", "#e377c2"),
 ]
 
-# Derived dials, drawn lighter and joined to the primaries they are built from (Brennan, Nov 26:
-# "Show both that way"). The list itself lives in ../1_1_3__dial-audit/derived_dials.py, the one catalogue.
+# Derived dials, drawn lighter and joined to the primaries they are built from
+# (since Nov 26, 2026). The list itself lives in ../1_1_3__dial-audit/derived_dials.py, the one catalogue.
 # A result can name a derived dial by its key here; "C" is the cubic form.
 DERIVED_KEYS = {"C": "cubic form"}
 
