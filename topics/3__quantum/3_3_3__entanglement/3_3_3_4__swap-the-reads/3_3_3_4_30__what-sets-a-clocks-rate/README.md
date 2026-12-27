@@ -60,7 +60,7 @@ Put the halves together. The gap moves what stands there, by the sine. What stan
 
 *Picture:* hands whose own square sets the rate, against the clock net. If a full cell turns its hand by one radian a tick, the hand soon loses the clock. At ten it keeps close, and at a hundred the lines lie on each other. Seven starts, all within 0.7 of a radian, 300 ticks, nothing fitted (S4). The faster a full cell turns, the smaller the amounts that have to move, so the hands stay nearly equally long.
 
-*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be.
+*Which way round?* What comes over is turned one way, and what stands there turns the hand one way. Turn one of them about, and the clocks push each other off instead of pulling together (S5). Nothing here says which it has to be. (Near no gap axiom 3c does, by hand: [3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md).)
 
 ![The average hand of 20, 80 and 800 strands against the clock net](figures/wr4_many_strands.png)
 
@@ -71,7 +71,7 @@ So this is how the clash of [3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/READ
 ## 4. What it does for each side
 
 - **For quantum theory:** a condition and an answer. A step between two cells that moves nothing without a gap has its quarter turn forced, and what it moves is then the sine and a spread, for a strand alone and for one among many. And a hand can't set its own rate, while a count can.
-- **For relativity:** a source for the clock net's rule, which the gravity pages take as given. Here it comes out in trials, with its strength worked out, for a hand's own square as full cells turn faster, and for a count as strands are added at one fixed rate of a full cell. The two were not taken together, and that isn't a proof.
+- **For relativity:** a source for the clock net's rule, which the gravity pages take as given. Here it comes out in trials, with its strength worked out, for a hand's own square as full cells turn faster, and for a count as strands are added at one fixed rate of a full cell. The two were not taken together, and that isn't a proof. What is new here is the pull's shape, the sine, and its strength. *That* neighbouring clocks pull is given already, by axiom 3b. For a clock made of strands that alone gives some two strands a turn ([3.3.3.4.32](../3_3_3_4_32__strands-are-motion/README.md)). So the step on this page from the turn to a pull is a consistency check for 3b and not a second reason for it.
 
 So no shared piece is offered. The page is listed as a link ([BOTH-SIDES](../../../../../docs/BOTH-SIDES.md)): the relativity half would need the clock net's rule, with a bound on the miss, as a theorem.
 

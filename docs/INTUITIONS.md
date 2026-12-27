@@ -19,7 +19,9 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* partly. The sine is how a turn *changes*, at every tick, counted by the area the hand sweeps (Lean). With no gap it is nought, and then a clock goes on turning, while the hand of a strand
   with no mass stands still (Lean). *Tried next:* an amount in the cell that the sine moves between neighbours and that sets how fast the clock turns, on
   [3.3.3.4.30](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_30__what-sets-a-clocks-rate/README.md). It is how many strands stand there, and then the clock net comes out of their average in trials. The count and the turn for each two strands are put in by hand. That turn isn't given by
-  the axioms looked at (by hand). One candidate sentence would give it, own motion read on a clock made of strands: the same demand in other words, not adopted ([3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-strands/README.md)).
+  the axioms looked at (by hand). One candidate sentence would give it, own motion read on a clock made of strands: the same demand in other words, not adopted
+  ([3.3.3.4.31](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_31__turn-for-each-two-strands/README.md)). For a clock made of kept strands that shows its hand and not its count, the sentence follows from there being a pull at all;
+  the strands we have meet that nearly ([3.3.3.4.32](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_32__strands-are-motion/README.md)).
 - *Known:* the pair of superconductors with a thin gap has a count that moves by the sine and a voltage that sets the rate (Josephson 1962); a wave's rate at rest is its mass.
 
 ### The clock net's sine is what many whole steps look like together
