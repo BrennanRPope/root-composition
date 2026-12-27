@@ -66,13 +66,13 @@ The number of turns looks like the natural thing to group by, since the weight o
 
 ## 6. The same sum over scattered events
 
-Let events lie scattered at random, with no rows, and let a path hop from one event to any later one. This is what is known, and what it would take. None of it is tried here.
+Let events lie scattered at random, with no rows, and let a path hop from one event to any later one. This is what is known, and what it would take. A first test is on [the next page](../4_1_7_6__gates-on-scattered-events/README.md).
 
 - **What was lost before.** On [4.4.27](../../4_4__time-study/4_4_27__random-cells/README.md) the log's rule on random cells lost its waves. There each cell was written from one chosen diamond close by. A wave needs more than that: on scattered events its rule must reach over many events at once.
 - **A sum over paths does reach that far, and it is in print.** Johnston (2008) adds over chains of events, with one weight for a hop and one for a stop. In one line of space the hops go to any later event, and the average over scatterings is the known wave of a particle with mass. In three the hops have no event between, and the average is that wave once the events lie dense. Shuman (2023) finds a whole family of such sums.
 - **It is close to the zigzags.** Johnston's weight for a stop is minus the mass squared, for each event's share of spacetime. On the tiles a turn back has the same kind of weight, the square of a quarter turn. And as the ticks squared count the places to turn back once, so they count the events between two events, on average.
 - **What would be missing.** Each single scattering strays from the average. And the length of the whole, which this proof leans on, isn't kept from step to step, because there are no steps. Johnston's paper doesn't take that up. The arrows there also have no two ways of going. A sum like the checkerboard's for scattered events didn't turn up in a first search.
-- **A first test:** put the gates of this page around the straight path among scattered events, use Johnston's weights, and see in numbers whether the strays still cancel.
+- **A first test,** on [4.1.7.6](../4_1_7_6__gates-on-scattered-events/README.md): the gates of this page among scattered events, with Johnston's weights, in numbers. On average the strays cancel as here. On a single scatter they do so only where events lie dense for the wait, because the whole isn't kept.
 
 ## Assumptions
 
