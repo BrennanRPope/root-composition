@@ -54,7 +54,7 @@ n = build("index.html", title="Biochemistry", tile=("13","E·S","Biochem"),
  verdict_h="Lead check: not a lead",
  verdict="This is the clearest place the dial appears in chemistry: it is a constant enzymologists measure, and its two ends are the two standard rules for drug combinations. But all of that is established, and the dial reading predicts nothing beyond the Yonetani–Theorell equation. The rest is bookkeeping, so I didn't follow it further.",
  sections=sections, claims=claims, lean_file="chemistry/13-biochemistry/lean/ChemBiochem.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/13-biochemistry/: <code>checks.py</code> (13 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_13__ChemBiochem.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (13 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_13__ChemBiochem.lean</code>, <code>make_page.py</code>.",
  sources='Sources: Yonetani and Theorell, Arch. Biochem. Biophys. 106, 243 (1964); Loewe (1926) and Bliss (1939) on drug combinations; Greco, Bravo and Parsons, Pharmacol. Rev. 47, 331 (1995); Hopfield, PNAS 71, 4135 (1974); standard biochemistry texts for the nitrogenase and Calvin-cycle stoichiometry.',
  series_nav="Chemistry pass, part 13 of 13: biochemistry. Before: organic. This is the last subject.")
 print("page bytes", n)

@@ -10,7 +10,7 @@ Page: [index.html](index.html), a copy you can open in a browser.
 
 ## Files
 - checks.py / checks_output.txt: 18 of 18 pass. Pure Python (fractions), no libraries.
-- lean/Lean_1_4_5__FractionalPowerset.lean: core Lean 4, no imports, no sorry. Since compiled in the shared library as Topics/Lean_1_4_5__FractionalPowerset, where `no_dyadic_dial` is `no_dyadic_dial_nat` ([theorem list](../../../lean-library/THEOREMS.md)). The theorems are about whole-number sizes, with ℕ standing in for the well-ordered infinite sizes; the infinite version is not formalised.
+- lean/Lean_1_4_5__FractionalPowerset.lean: core Lean 4, no imports, no sorry. Since compiled in the shared library as Topics/Lean_1_4_5__FractionalPowerset; `no_dyadic_dial` is kept there once as `Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat` ([theorem list](../../../lean-library/THEOREMS.md)). The theorems are about whole-number sizes, with ℕ standing in for the well-ordered infinite sizes; the infinite version is not formalised.
 - index.html: the page (inline SVG plates, same style as infinities/).
 
 ## Findings

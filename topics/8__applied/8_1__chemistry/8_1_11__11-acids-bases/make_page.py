@@ -49,7 +49,7 @@ n = build("index.html", title="Acids and bases", tile=("11","pH","Acids"),
  verdict_h="Lead check: not a lead",
  verdict="The triprotic test is clean and decisive. It goes against the dial's rank-only (many-site) fold, which does not describe polyprotic acids, but it is consistent with the pair-only corner weights, and the picture that fits is classical pairwise electrostatics (corrected Nov 26; see closed-leads-fresh-look, F5). The rest restates known log and mixing rules. I noted the negative result and didn't follow it further.",
  sections=sections, claims=claims, lean_file="chemistry/11-acids-bases/lean/ChemAcids.lean", lean_items=lean,
- files="In the project folder under math-theory/chemistry/11-acids-bases/: <code>checks.py</code> (14 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_11__ChemAcids.lean</code>, <code>make_page.py</code>.",
+ files="In this page's folder: <code>checks.py</code> (14 checks), <code>checks_output.txt</code>, <code>results.json</code>, <code>lean/Lean_8_1_11__ChemAcids.lean</code>, <code>make_page.py</code>.",
  sources='Sources: pKa values from a general-chemistry ionization-constant appendix (citric 3.13, 4.76, 6.40; phosphoric 2.14, 7.20, 12.34; arsenic 2.21, 6.93, 11.52; arsenic varies between tables); Bjerrum (1923) and Kirkwood and Westheimer (1938) for the electrostatic pairwise picture; Monod, Wyman and Changeux (1965).',
  series_nav="Chemistry pass, part 11 of 13: acids and bases. Before: electrochemistry. Next: organic chemistry.")
 print("page bytes", n)
