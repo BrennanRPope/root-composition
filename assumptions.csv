@@ -9867,7 +9867,6 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.bsum_shift,yes
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.bsum_zero,yes,,,
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.coprime_of_lt,yes,,yes,
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.divmod_of_eq,yes,,,
-FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.exists_prime_factor,yes,,,
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.frobenius,yes,,yes,
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.layer_zero_left,,,,
 FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs,CircleOp.Cube.lucas,yes,,yes,
