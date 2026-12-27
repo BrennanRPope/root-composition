@@ -717,7 +717,7 @@ EntropyNoise.cancellation_hides name+variables
 EntropyNoise.centre name
 EntropyNoise.centre_point name
 EntropyNoise.certainty_absorbs_iff name
-EntropyNoise.chain_rule_pair name+variables
+EntropyNoise.chain_rule_pair variables
 EntropyNoise.coll name
 EntropyNoise.collision_parallel name
 EntropyNoise.collision_parseval name+variables
@@ -1866,7 +1866,6 @@ QuantumNoise.macwilliams_rep3 name
 QuantumNoise.maj3 name
 QuantumNoise.maj3_polar name
 QuantumNoise.odd3_polar name
-QuantumNoise.stacked_bit_flips name
 QuantumNoise.undetected_two_ways name
 ReadingsFromCore.J_sq name
 ReadingsFromCore.cadd name
@@ -2232,8 +2231,6 @@ Tunnelling.continuum_log_unique name+variables
 Tunnelling.continuum_mean_unique name+variables
 Tunnelling.hyperbolic_direct_wins name+variables
 Tunnelling.mean_law_curvature name
-Tunnelling.pair_identity name
-Tunnelling.piling_up name
 Tunnelling.rewind_identity name
 Tunnelling.rung_two_barrier name
 Tunnelling.rung_two_mixer name

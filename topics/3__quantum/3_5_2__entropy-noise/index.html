@@ -57,7 +57,7 @@ pre,.scroll{overflow-x:auto}
     <h1>Entropy is how far noise has pushed a qubit toward the wall</h1>
     <p class="lede">On the quantum noise page every fault channel was a point in a tetrahedron inside the cube, with total noise at the centre, the circle-operation wall. Entropy turns out to be distance from that centre, and different entropies measure it with different rulers: the cube, the sphere and the octahedron. All three touch at the same six points. Error correction is the work of pumping entropy back out, and the surface code's threshold sits just under half a bit per qubit.</p>
     <ul class="stats">
-      <li><b>47</b>Lean theorems, compiled, no sorry</li>
+      <li><b>Lean</b>theorems in the library, no sorry</li>
       <li><b>45 / 45</b>numeric and symbolic checks</li>
       <li><b>0</b>leads at the level of the solitons</li>
     </ul>
@@ -190,7 +190,7 @@ pre,.scroll{overflow-x:auto}
 
 <section class="band" id="lean"><div class="wrap">
   <h2>What Lean proves, and what it doesn't</h2>
-  <p><code>lean/Lean_3_5_2__EntropyNoise.lean</code>: 47 theorems in core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, each using only Lean's standard axioms (list in <code>lean/theorems.tsv</code>). It imports the shared library's Base, QuantumNoise and InformationTheory modules and is ready to go in as <code>CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean</code>. Of the 47, 9 are small order and algebra helpers and 4 restate library theorems under entropy names, which leaves 34 new results.</p>
+  <p><code>lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean</code>: core Lean 4.37.0-rc1, no mathlib, no <code>sorry</code>, each using only Lean's standard axioms (list in <code>lean/theorems.tsv</code>). The library's build compiles it.</p>
   <ul>
     <li>The weight: certainty absorbs exactly at k = −1; weights compose by the union rule; Carnot's 1 − T₀/T cascades; escorts of escorts multiply their orders.</li>
     <li>The tetrahedron: Parseval Σp² = (1 + |λ|²)/4; linear entropy (3 − |λ|²)/4; Σp² ≤ ½ iff inside the midsphere; corner, centre and edge-midpoint values; octahedron inside the ball inside the cube; all three absorb under composition; collision sums in series and in parallel; the depolarizing diagonal.</li>
@@ -199,7 +199,7 @@ pre,.scroll{overflow-x:auto}
     <li>Nishimori: tanh K = 1 − 2p; the Kramers–Wannier lens sends λ to p/(1 − p); decimation is the bit-flip law.</li>
   </ul>
   <p class="muted">Not in Lean, because core Lean has no real numbers or logarithms: Shannon and von Neumann entropy as numbers, the hashing bound and its 0.18929 point, the 0.8107 plane, King's formula, that the octahedron is exactly the entanglement-breaking set, Baez's identity, and h(p) = ½ at 0.1100. All of these are in <code>checks.py</code> (45 checks, output in <code>checks_output.txt</code>). The surface-code thresholds 0.103 and 0.1093 are from the literature and the noise page's simulation, not re-run here.</p>
-  <p class="muted">Files in this page's folder: index.html, lean/Lean_3_5_2__EntropyNoise.lean, lean/Lean_3_5_2__CheckEntropyNoise.lean, lean/theorems.tsv, checks.py, checks_output.txt, figures.py, figures/. Builds on the quantum noise, information theory, thermodynamics and statistics pages.</p>
+  <p class="muted">Files in this page's folder: index.html, lean/Lean_3_5_2__CheckEntropyNoise.lean, lean/theorems.tsv, checks.py, checks_output.txt, figures.py, figures/. The Lean file is in the library: lean-causal-composition/CausalComposition/Topics/Lean_3_5_2__EntropyNoise.lean. Builds on the quantum noise, information theory, thermodynamics and statistics pages.</p>
   <p class="muted">References: Tsallis, J. Stat. Phys. 1988; Bennett, DiVincenzo, Smolin and Wootters, Phys. Rev. A 1996; King, J. Math. Phys. 2002; Ruskai, Rev. Math. Phys. 2003; Horodecki, Shor and Ruskai, Rev. Math. Phys. 2003; Baez, "Rényi entropy and free energy", 2011; Beck and Schlögl, Thermodynamics of Chaotic Systems 1993 (escorts); Nishimori, Prog. Theor. Phys. 1981; Nishimori and Nemoto, J. Phys. Soc. Japan 2002; Dennis, Kitaev, Landahl and Preskill, J. Math. Phys. 2002; Landauer, IBM J. Res. Dev. 1961.</p>
 </div></section>
 

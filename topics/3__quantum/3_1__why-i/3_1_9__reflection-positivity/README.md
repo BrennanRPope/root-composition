@@ -8,7 +8,7 @@ Part of topics/3__quantum/3_1__why-i.
 
 **Answer.** Both, split by the dial. On the real dial axis, reflection positivity **must hold** for any chain of symmetric (reversible) slices. Mirroring through a site it holds at every real k. Mirroring across a slice it holds exactly when every slice multiplier 1 + kεE is nonnegative. With the framework's rewind slices that becomes, at every step size, exactly the positive-energy condition k·E ≤ 0. Off the real axis it **cannot hold**. For any Im k ≠ 0 the simplest pairing ⟨θF, F⟩ is not even a real number, and at Feynman's dial k = −i/ħ it is a negative number. Osterwalder–Schrader is the bridge between the two. Turning the dial from the real axis to the imaginary one brings in i as **one scalar shared by every Hamiltonian**, and that is exactly the paper's assumption (A4). So the answer strengthens the paper. For any theory that has a reflection-positive Euclidean side, (A4) is derived rather than assumed. Real quantum theory with all symmetric observables can't be the Wick rotation of any reflection-positive family.
 
-The transfer-matrix criterion is known (references in §8). The dial reading, the rewind-slice statement, the off-axis failure, and the link to (A4) and to the paper are ours. All 15 checks pass (`checks.py`). 23 Lean theorems compile with core Lean 4.37.0-rc1 and use only the standard axioms (`lean/Lean_3_1_9__ReflectionPositivity.lean`). The whole library still builds with the new module in it: 3190 theorems in the shared-folder copy.
+The transfer-matrix criterion is known (references in §8). The dial reading, the rewind-slice statement, the off-axis failure, and the link to (A4) and to the paper are ours. All 15 checks pass (`checks.py`). The Lean theorems compile with core Lean 4.37.0-rc1 and use only the standard axioms ([Lean_3_1_9__ReflectionPositivity.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean)).
 
 ![scorecard](figures/f7-scorecard.png)
 
@@ -46,7 +46,7 @@ So reflection positivity is exactly a statement about one slice: it is symmetric
 
 ![window](figures/f2-the-real-axis-window.png)
 
-On an energy level E the explicit slice is the number 1 + kεE, so the link mirror is positive for k in [−1/(εE_max), 1/(ε|E_min|)]. Here that is [−2, 4]. The Gram matrix's lowest eigenvalue crosses zero at exactly those walls (R4, R5). In framework language, positivity holds while every εE sits on the identity's side of the wall −1/k. That side is a subgroup under ∘ₖ, and the wall absorbs (R15; Lean `positive_side_closed`, `positive_side_inverse`, `wall_absorbs`).
+On an energy level E the explicit slice is the number 1 + kεE, so the link mirror is positive for k in [−1/(εE_max), 1/(ε|E_min|)]. Here that is [−2, 4]. The Gram matrix's lowest eigenvalue crosses zero at exactly those walls (R4, R5). In framework language, positivity holds while every εE sits on the identity's side of the wall −1/k. That side is a subgroup under ∘ₖ, and the wall absorbs (R15; Lean `MeasureProbability.wall_blocks`, `positive_side_inverse`, `DialPointProcesses.wall_absorbs`).
 
 ![rewind](figures/f4-rewind-slices-and-positive-energy.png)
 
@@ -111,5 +111,5 @@ Connes and Consani (arXiv:2006.13771) prove Weil positivity for the single archi
 - `rp.py`: slices, brute-force Gram matrices, and the violation measure.
 - `checks.py` → `checks_output.txt`: checks R1–R15, all pass.
 - `figures.py` → `figures/f1…f7`.
-- `lean/Lean_3_1_9__ReflectionPositivity.lean`: 23 theorems, core Lean, no sorry. Library path `CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean`. Compiled clean on Nov 27 in the shared library as `CausalComposition.Topics.Lean_3_1_9__ReflectionPositivity` (namespace `CircleOp.ReflectionPositivity`; library now 3,755 theorems in 172 modules). The topic copy's `MultAdd`, `wAdd` and `wAdd_lift` were renamed to the library's `CircleOp`, `circK` and `slope_of_circK_equal_product_of_slopes`; no proof changed.
+- [Lean_3_1_9__ReflectionPositivity.lean](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_1_9__ReflectionPositivity.lean): core Lean, no sorry. In the physics library.
 - `paper-section-DRAFT.tex`: a new section for `rotations-force-i/arxiv/main.tex`. main.tex itself is untouched.

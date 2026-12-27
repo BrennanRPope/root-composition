@@ -419,3 +419,12 @@ mathlib	CircleOp.OsgoodInverse.csum_le_dsum	CircleOp.OsgoodInverse.condensed_sum
 mathlib	CircleOp.OsgoodInverse.csum_isq	CircleOp.OsgoodInverse.condensed_sum_of_inverse_squares_equal_two_minus_two_over_power_of_two	Dec 26, 2026	Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ
 mathlib	SimpleLaws.norm_mul	SimpleLaws.norm_of_product_equal_product_of_norms	Dec 26, 2026	the norm of a + bu with u² = ku − q multiplies
 mathlib	SimpleLaws.ladder_fib	SimpleLaws.ladder_values_equal_consecutive_terms_of_sequence_adding_previous_two	Dec 26, 2026	n sections of the ladder give F(2n + 2)/F(2n + 1)
+physics	Hypersphere.norm_mul	Hypersphere.norm_of_product_equal_product_of_norms	Dec 26, 2026	|p·q|² = |p|²·|q|² for four-part numbers
+physics	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
+physics	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
+physics	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
+math	CircleOp.Toric.P2.chart_trans	CircleOp.Toric.P2.transition_keeps_chart_point	Dec 26, 2026	moving from chart c to chart d names the same point
+mathlib	QuantumNoise.comp_lx	QuantumNoise.first_coordinate_of_composition_equal_product_of_first_coordinates	Dec 26, 2026	one channel then another multiplies the first coordinates
+mathlib	QuantumNoise.comp_ly	QuantumNoise.second_coordinate_of_composition_equal_product_of_second_coordinates	Dec 26, 2026	one channel then another multiplies the second coordinates
+mathlib	QuantumNoise.comp_lz	QuantumNoise.third_coordinate_of_composition_equal_product_of_third_coordinates	Dec 26, 2026	one channel then another multiplies the third coordinates
+mathlib	CircleOp.Toric.P2.chart_trans	CircleOp.Toric.P2.transition_keeps_chart_point	Dec 26, 2026	moving from chart c to chart d names the same point

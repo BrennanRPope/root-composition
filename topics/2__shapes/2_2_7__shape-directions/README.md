@@ -21,7 +21,7 @@ Question: is there another whole dimension underneath, like d was?
 - jets.py → jets.json (rung jets; rate valid through a⁶)
 - checks.py → checks_output.txt, results.json (29/29 pass)
 - lean_mirror.py (sympy mirror of every Lean statement, 39/39)
-- lean/Lean_2_2_7__ShapeDirections.lean (36 theorems, core Lean 4, no sorry, ∘₁ notation; imports only Base; a copy has since joined the library as FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean, whose build compiles it)
+- [Lean_2_2_7__ShapeDirections.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_7__ShapeDirections.lean) (core Lean 4, no sorry, ∘₁ notation; in the library)
 - page/index.html (published page)
 
 ## Several waves, followed (second pass)
@@ -29,10 +29,10 @@ Question: is there another whole dimension underneath, like d was?
 - A = 1 exactly when a wave is trivial (p = q): two real waves always interact. A = 0 when they share a point (resonance). Spreading waves apart sends every A to 1: g separate circle operations.
 - Count: g(g−1)/2 weights vs 2g−3 numbers from points (exact Jacobian rank, g = 2..8). Excess (g−2)(g−3)/2, the same as Riemann period numbers over curves. KdV (q = −p): g−1 numbers, excess from three waves.
 - Four waves: one explicit rule (waves/relation4.txt), irreducible, S4-symmetric, degree 2 in each weight, 393 terms; vanishes identically on cross ratios (relcheck2.py). Five weights fix the sixth up to two values. All-2s array breaks it.
-- Lean: lean/Lean_2_2_7__SeveralWaves.lean (23 theorems; mirrored in waves/mirror_check.py). Intended path FusedAlgebra/Topics/Lean_2_2_7__SeveralWaves.lean.
+- Lean: [Lean_2_2_7__SeveralWaves.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_7__SeveralWaves.lean) (mirrored in waves/mirror_check.py). In the library.
 - Files: waves/rank.py (rank.json), kp.py (kp.json), sixth.py, interp4.py → relation4.txt, relcheck2.py (relcheck.json), mirror_check.py, tolean.py.
 
 ## Rule breakers (third pass)
 - Graph-shaped arrays (weight on a graph's pairs, 1 elsewhere): every graph without a 4-cycle obeys the four-wave rule for all weights (path, star, triangle, paw and their subgraphs). The 4-cycle gives rule = ∏(w−1)²; 4-cycle + diagonal gives k(k−1)⁸; K₄ gives −k³(k−1)⁸(k+2). Breaking the (closed) rule means not even a limit of point-waves.
 - One weight k on every pair: two waves any k; three waves any k ≠ 0, 1 (third wave at a root of t² − (k+1)t + 1; real iff k > 1 or k ≤ −3); four waves only k = −2 (roots forced to be cube roots of unity: waves (0,∞),(1,−1/2),(ω,−ω/2),(ω²,−ω²/2), the tetrahedron's vertex–antipode axes, complex only); five or more waves never.
-- Lean: lean/Lean_2_2_7__RuleBreakers.lean (14 theorems, imports SeveralWaves); mirror waves/breakers_mirror.py (14/14). Checks: waves/breakers.py, breakers2.py, breakers_graphs.json.
+- Lean: [Lean_2_2_7__RuleBreakers.lean](../../../lean-library/FusedAlgebra/Topics/Lean_2_2_7__RuleBreakers.lean); mirror waves/breakers_mirror.py (14/14). Checks: waves/breakers.py, breakers2.py, breakers_graphs.json.

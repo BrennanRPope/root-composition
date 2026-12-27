@@ -1,7 +1,5 @@
 import CausalComposition.Topics.Lean_3_5_2__EntropyNoise
--- Dec 8, 2026 (after review): six theorems the library copy no longer has were dropped from this list so it
--- compiles: tsallis_two_is_union, tsallis_weight, weights_compose, carnot_weight, linear_entropy_parallel and
--- decimation. They remain in the topic copy Lean_3_5_2__EntropyNoise.lean beside this file.
+-- Six facts the page also uses are other library facts, named in the header of the imported file.
 #print axioms EntropyNoise.sq_nn
 #print axioms EntropyNoise.pow_nn
 #print axioms EntropyNoise.pow_le_one'
