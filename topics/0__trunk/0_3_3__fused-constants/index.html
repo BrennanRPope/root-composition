@@ -214,6 +214,7 @@ footer{border-top:1px solid var(--rule)}
 <li><code>ladder</code>: if each rung is the rung below run after one step of s, then rung j is the bottom rung run after j steps. This is the structure of the closed form on the second unit of height. It uses no axioms at all.</li>
 <li><code>grow</code>: if each step multiplies a gap by at least p/q, then j steps multiply it by at least (p/q)<sup>j</sup>. This is the counting template for the escape time.</li>
 <li><code>two_lt</code>: 2·1000<sup>700</sup> &lt; 1001<sup>700</sup>. <code>e_pow_lt</code>: 27182819<sup>69</sup> &lt; 2<sup>100</sup>·10<sup>483</sup>. With two textbook facts that are not in the file, (1 + 1/n)<sup>n</sup> &lt; e and e &lt; 2.7182819, these give 0.69 &lt; ln 2 &lt; 0.7, so 0.714 &lt; 1/ln 4 &lt; 0.7247 and 2(ln 2)<sup>2</sup> &lt; 0.98.</li>
+<li>Since Dec 27, 2026 the library file also proves these for ln 2 and 1/ln 4 themselves, with no textbook fact left over and no real-number type: ln 2 is a number closed in on by fractions (page 9.2.5.4.6). <code>two_mul_log_two_sq_le</code>: 2(ln 2)<sup>2</sup> ≤ 0.962. <code>le_invNum_log_four</code>, <code>invNum_log_four_le</code>: 0.7212 ≤ 1/ln 4 ≤ 0.7215.</li>
 </ul>
 <p class="mute">Not in Lean: core Lean has no real numbers, so the in-between heights, the kiss itself (value and slope together), e<sup>1/e</sup>, 1.6353, the closed form on the second unit, the limit, and the two sides of the rate sandwich are checked in Python and argued here.</p>
 </div></section>

@@ -178,17 +178,32 @@ def geom (x : R) (m : Nat) : R := CircleOp.E.rsum (fun k => x ^ k) m
 /-- The geometric total, read from its one proof (`CircleOp.E.rsum_geometric`). -/
 theorem geom_mul (x : R) (m : Nat) : (1 - x) * geom x m = 1 - x ^ m := CircleOp.E.rsum_geometric x m
 
-/-- If kᵐ = 0, every a has a ◯[k]-inverse, namely −a·(1 − ka + (ka)² − …).
-    This is why a nilpotent ideal sits inside the Jacobson radical. -/
-theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
+/-- **Once some power of k·a is 0, a has a way back on dial k**, and it is a finite sum: −a·(1 − ka + (ka)² − …), m terms.
+    Shape: the slope 1 + k·a times the sum misses 1 by (−ka)ᵐ, which is 0. -/
+theorem circK_neg_mul_geom_eq_zero {k a : R} {m : Nat} (power_zero : (k * a) ^ m = 0) :
     circK k a (-a * geom (-(k * a)) m) = 0 := by
   have h1 := geom_mul (-(k * a)) m
-  have h2 : (-(k * a)) ^ m = (-a) ^ m * k ^ m := by
+  have h2 : (-(k * a)) ^ m = (-1) ^ m * (k * a) ^ m := by
     rw [← OrderedFieldFacts.mul_pow]; congr 1; constructive_ring
-  rw [h2, hk, show 1 - -(k * a) = 1 + k * a by constructive_ring] at h1
+  rw [h2, power_zero, show 1 - -(k * a) = 1 + k * a by constructive_ring] at h1
   calc circK k a (-a * geom (-(k * a)) m) = (1 + k * a) * (-a * geom (-(k * a)) m) + a := Moves.compose_apply k a _
     _ = a - a * ((1 + k * a) * geom (-(k * a)) m) := by constructive_ring
     _ = 0 := by rw [h1]; constructive_ring
+
+/-- If kᵐ = 0, every a has a ◯[k]-inverse, namely −a·(1 − ka + (ka)² − …).
+    This is why a nilpotent ideal sits inside the Jacobson radical. -/
+theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
+    circK k a (-a * geom (-(k * a)) m) = 0 :=
+  circK_neg_mul_geom_eq_zero (by rw [OrderedFieldFacts.mul_pow, hk]; constructive_ring)
+
+/-- **A nilpotent element has a way back on every dial**: if aᵐ = 0, then b = −a·(1 − ka + (ka)² − …) gives a ∘ₖ b = 0,
+    whatever k is.
+    Plain words: something that dies out when repeated never meets a wall, however far the dial is turned.
+    Formal: nilpotent elements are quasiregular at every weight, so they lie in the Jacobson radical. Standard terms: the
+    finite Neumann series. -/
+theorem nilpotent_element_has_inverse_on_every_dial {a : R} {m : Nat} (power_zero : a ^ m = 0) (k : R) :
+    circK k a (-a * geom (-(k * a)) m) = 0 :=
+  circK_neg_mul_geom_eq_zero (by rw [OrderedFieldFacts.mul_pow, power_zero]; constructive_ring)
 
 /-- So with a nilpotent weight, (R, ◯[k]) is a commutative group. -/
 theorem nilpotent_weight_group (k : R) (m : Nat) (hk : k ^ m = 0) : CommGroupLaws (circK k) 0 :=

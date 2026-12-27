@@ -476,6 +476,35 @@ theorem exists_root_iff_exists_square {R : Type} [Lean.Grind.CommRing R] {half :
       _ = (half * 2) * (half * 2) * a := by constructive_ring
       _ = a := by rw [h]; constructive_ring
 
+/-- 3e. **When the Frey node splits, read in whole numbers**: for an odd q, T² + T − a2 has a root mod q exactly when B − A
+    is a square mod q. At a prime dividing A that square is B, and at one dividing B it is −A.
+    Plain words: the two tangent directions at the crossing are whole numbers mod q exactly when B − A is a square there.
+    Formal: for 4·a2 = B − A − 1 and q odd (prime or not), (∃ t, q ∣ t² + t − a2) ↔ (∃ s, q ∣ s² − (B − A)). Standard terms:
+    split multiplicative reduction of the Frey curve, away from 2.
+    Shape: the same completed square as `exists_root_iff_exists_square`, 4(t² + t − a2) = (2t + 1)² − (B − A), counted mod q,
+    where (q + 1)/2 is the half. -/
+theorem node_splits_exactly_when_difference_is_square_modulo_odd_number {A B a2 q : Int} (second_coefficient : 4 * a2 = B - A - 1) (odd : q % 2 = 1) :
+    (∃ t, q ∣ t * t + t - a2) ↔ ∃ s, q ∣ s * s - (B - A) := by
+  obtain ⟨n, hn⟩ : ∃ n, q = 2 * n + 1 := ⟨q / 2, by constructive_linarith_cases⟩
+  constructor
+  · rintro ⟨t, c, hc⟩
+    exact ⟨2 * t + 1, 4 * c, by constructive_linarith⟩
+  · rintro ⟨s, c, hc⟩
+    refine ⟨(s - 1) * (n + 1), ?_⟩
+    -- with t = (s − 1)(n + 1), 2t + 1 = s + q(s − 1), so q divides 4X for X = t² + t − a2; and 4(n + 1)²X = X + q(q + 2)X
+    have four : 4 * ((s - 1) * (n + 1) * ((s - 1) * (n + 1)) + (s - 1) * (n + 1) - a2) =
+        q * (c + 2 * s * (s - 1) + q * ((s - 1) * (s - 1))) := by
+      have e : q * (c + 2 * s * (s - 1) + q * ((s - 1) * (s - 1))) =
+          q * c + q * (2 * s * (s - 1)) + q * q * ((s - 1) * (s - 1)) := by constructive_ring
+      rw [e, ← hc, hn]
+      calc _ = 4 * ((s - 1) * (n + 1) * ((s - 1) * (n + 1)) + (s - 1) * (n + 1)) - 4 * a2 := by constructive_ring
+        _ = _ := by rw [second_coefficient]; constructive_ring
+    generalize hX : (s - 1) * (n + 1) * ((s - 1) * (n + 1)) + (s - 1) * (n + 1) - a2 = X at four ⊢
+    generalize c + 2 * s * (s - 1) + q * ((s - 1) * (s - 1)) = D at four
+    refine ⟨(n + 1) * (n + 1) * D - (q + 2) * X, ?_⟩
+    calc X = (n + 1) * (n + 1) * (4 * X) - (2 * n + 1) * (2 * n + 1 + 2) * X := by constructive_ring
+      _ = q * ((n + 1) * (n + 1) * D - (q + 2) * X) := by rw [four, ← hn]; constructive_ring
+
 /-- 3e. At 2: A odd and 32 ∣ B make c4 odd and 4 ∣ Δ, so 2 is a bad prime with a node. -/
 theorem frey_at_two {A B C a2 a4 : Int} (hC : A + B = C) (hA : A % 2 = 1) (hB : 32 ∣ B)
     (h2 : 4 * a2 = B - A - 1) (h4 : 16 * a4 = -(A * B)) :

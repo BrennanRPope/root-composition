@@ -3628,6 +3628,7 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.neg_pow_of_odd	prop
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_chord_circ	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_chord_identity	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_point	propext
+FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.node_splits_exactly_when_difference_is_square_modulo_odd_number	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.normalize_core	propext
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.not_dvd_pow	propext, Quot.sound
 FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces	FreyPieces.odd_prime_coprime_two	propext, Quot.sound
@@ -4010,11 +4011,17 @@ FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.slope_one_twice
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.term_shrink	propext
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.e_pow_lt	
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.grow	propext
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.invNum_log_four_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.inv_hi	
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.inv_lo	
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.ladder	
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.le_invNum_log_four	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.le_log_four	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.log_four_eq_log_two_add_log_two	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.log_four_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.sq_bound	
 FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.two_lt	
+FusedAlgebra.Topics.Lean_0_3_3__ClosingRate	FusedRate.two_mul_log_two_sq_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_3__FusedConstants	FusedConstants.H_add	
 FusedAlgebra.Topics.Lean_0_3_3__FusedConstants	FusedConstants.H_mul	
 FusedAlgebra.Topics.Lean_0_3_3__FusedConstants	FusedConstants.H_pow	
@@ -5461,6 +5468,7 @@ FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.OpIso.map_op
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.OpIso.right	
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.OpIso.self_op	
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circK_commMonoid	propext
+FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circK_neg_mul_geom_eq_zero	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circK_unit_iff	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_commMonoid	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.circ_not_distrib_add	propext
@@ -5491,6 +5499,7 @@ FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.mpow_one	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.mpow_zero_base	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.mul_commMonoid	propext
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.neg_two_self_inverse	propext
+FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.nilpotent_element_has_inverse_on_every_dial	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.nilpotent_weight_group	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.nilpotent_weight_inverse	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra	AbstractAlgebra.parity_is_xor	propext
