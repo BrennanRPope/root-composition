@@ -44,7 +44,7 @@ def gap : Read → Int
 -- An event behind both is counted once: three events with 2, 3 and 5 steps of action, the first behind here, the last behind there, the middle one behind both. 2 + 3 + 5, not 13.
 def steps : Nat → Int
   | 0 => 2 | 1 => 3 | _ => 5
-#guard countIf true == 1 && countIf false == 0
+#guard (countIf true : Int) == 1 && (countIf false : Int) == 0
 #guard actionOf [0, 1, 2] steps (· < 2) == 5
 #guard actionOf [0, 1, 2] steps (0 < ·) == 8
 #guard actionOf [0, 1, 2] steps (fun _ => false) == 0

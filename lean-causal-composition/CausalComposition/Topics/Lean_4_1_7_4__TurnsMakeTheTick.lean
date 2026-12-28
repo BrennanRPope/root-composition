@@ -180,14 +180,14 @@ theorem square_of_ticks_counts_zigzags_with_one_turn_back {c : Fraction} {step :
 /-- **The total of the arrows spreads as a wave with mass.** For quantum theory. Plain words: give each turn back a weight in the arrow, and add the arrows of all the zigzags to a place, which is quantum theory's own rule and is put in here. Then round every little square of the grid of light the total is uneven by the weight times what stands at the near corner. With no weight for a turn, so that no zigzag turns, nothing holds the wave back.
 
 *Known:* the wave rule of a particle with mass on a grid (Klein and Gordon). It is exact here, for steps of any size. -/
-theorem total_of_arrows_goes_round_little_square_of_zigzags (weight : ComplexNumber Fraction) (right left : Nat) :
+theorem total_of_arrows_goes_round_little_square_of_zigzags (weight : α) (right left : Nat) :
     overZigzags (right + 1) (left + 1) (fun turns => weight ^ turns) - overZigzags right (left + 1) (fun turns => weight ^ turns) - overZigzags (right + 1) left (fun turns => weight ^ turns) + overZigzags right left (fun turns => weight ^ turns) = weight * overZigzags right left (fun turns => weight ^ turns) := by
   have square := little_square_of_zigzags (fun turns => weight ^ turns) right left
   have onward : overZigzags right left (fun turns => weight ^ (turns + 1)) = weight * overZigzags right left (fun turns => weight ^ turns) := by
     unfold overZigzags
     generalize zigzags right left = group
     induction group with
-    | nil => show (0 : ComplexNumber Fraction) = weight * 0; constructive_ring
+    | nil => show (0 : α) = weight * 0; constructive_ring
     | cons one rest known =>
       rw [List.map_cons, List.sum_cons, known, List.map_cons, List.sum_cons]
       show weight ^ (turnsBack one + 1) + _ = weight * (weight ^ turnsBack one + _)

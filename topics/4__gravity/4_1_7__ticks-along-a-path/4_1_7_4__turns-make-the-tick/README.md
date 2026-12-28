@@ -48,7 +48,7 @@ On the way to one place there are as many zigzags that turn back once as the two
 
 > **For relativity: the square of a straight path's ticks counts the zigzags to its end that turn back once** (`square_of_ticks_counts_zigzags_with_one_turn_back`), for every observer whose light readings are whole steps.
 
-**For quantum theory: the total to one place spreads as a wave with mass.** Give each turn back a weight and add the arrows of all the zigzags to a place. Round every little square of the grid, the total is uneven by that weight times what stands at the near corner (`total_of_arrows_goes_round_little_square_of_zigzags`). That is the wave rule of a particle with mass, exact for steps of any size.
+**For quantum theory: the total to one place spreads as a wave with mass.** Give each turn back a weight and add the arrows of all the zigzags to a place. Round every little square of the grid, the total is uneven by that weight times what stands at the near corner (`total_of_arrows_goes_round_little_square_of_zigzags`). That is the wave rule of a particle with mass, exact for steps of any size. *Since then* [3.3.3.4.38](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_38__one-last-event/README.md) reads that near corner as what one event sends on, for any log of events on a line.
 
 Both rest on one count, how zigzags to neighbouring places are related by their turns back (`little_square_of_zigzags`). The build checks that they do ([both sides](../../../../docs/BOTH-SIDES.md)).
 

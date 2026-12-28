@@ -218,25 +218,26 @@ theorem no_pull_ticks_as_one_number_on_every_page {D : StepCoords X} {P : X → 
 /-! ## 4. An action for each event, counted once -/
 
 /-- One for an event that lies behind, nought for one that doesn't. -/
-def countIf (behind : Bool) : Int := if behind then 1 else 0
+def countIf {K : Type} [Lean.Grind.CommRing K] (behind : Bool) : K := if behind then 1 else 0
 
 /-- **The action behind two readings:** every event that lies behind the reading i here or the reading j there gives its action, and an event behind both gives it once. -/
-def jointAction {ι κ : Type} (events : List E) (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : Int :=
+def jointAction {K ι κ : Type} [Lean.Grind.CommRing K] (events : List E) (action : E → K) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : K :=
   (events.map fun e => action e * CircleOp.circK (-1) (countIf (here e i)) (countIf (there e j))).sum
 
 /-- The total action of the events that pass a test, each counted once: of those behind one reading, say, or behind two. -/
-def actionOf (events : List E) (action : E → Int) (test : E → Bool) : Int := (events.map fun e => action e * countIf (test e)).sum
+def actionOf {K : Type} [Lean.Grind.CommRing K] (events : List E) (action : E → K) (test : E → Bool) : K := (events.map fun e => action e * countIf (test e)).sum
 
 /-- **An event behind both is counted once,** by the operation on dial minus one: either, or both, is one. -/
-theorem behind_either_equal_circK_minus_one (a b : Bool) : countIf (a || b) = CircleOp.circK (-1) (countIf a) (countIf b) := by cases a <;> cases b <;> rfl
+theorem behind_either_equal_circK_minus_one {K : Type} [Lean.Grind.CommRing K] (a b : Bool) : countIf (K := K) (a || b) = CircleOp.circK (-1) (countIf a) (countIf b) := by
+  cases a <;> cases b <;> (simp only [countIf, CircleOp.circK, Bool.or_true, Bool.or_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring)
 
 omit [DecidableEq E] in
 /-- **What two readings share is the action of the events behind both.** Plain words: add up what lies behind the reading here and what lies behind the reading there.
 The events behind both have then been counted twice, so take them away once. That part belongs to the pair and to neither alone. Shape: two circles that overlap.
 Formally: joint(i, j) = own(i) + own(j) − Σ over events behind both, the pair term of a ∘₋₁ b = a + b − a·b. -/
-theorem jointAction_equal_own_add_own_minus_action_behind_both {ι κ : Type} (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : ∀ events : List E,
+theorem jointAction_equal_own_add_own_minus_action_behind_both {K ι κ : Type} [Lean.Grind.CommRing K] (action : E → K) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : ∀ events : List E,
     jointAction events action here there i j = actionOf events action (here · i) + actionOf events action (there · j) - actionOf events action (fun e => here e i && there e j)
-  | [] => rfl
+  | [] => by show (0 : K) = 0 + 0 - 0; constructive_ring
   | e :: events => by
     have rest := jointAction_equal_own_add_own_minus_action_behind_both action here there i j events
     unfold jointAction actionOf at rest ⊢
