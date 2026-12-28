@@ -485,7 +485,7 @@ the core results it already is.
   result. *Before the move, kept as it was:* the pull on a cell is that cell meeting its neighbours. *Unflagged Dec 18, 2026*
   (the flag first narrowed, then taken off in two steps). **Its straight-line part is
   proved:** a pull that lets no
-  far reading send a signal (nothing outruns the wall; Gisin 1990, Polchinski 1991) is a straight line in the
+  far reading send a signal (nothing outruns the wall; Gisin 1990, and Polchinski 1991 on the price of keeping the signals out) is a straight line in the
   displacement, and linear with no pull at rest, already on one shared record of two cells
   (`OwnZeroTick.steeredNoSignal_iff_noSignal`, `noSignal_linear`), so a cubic pull and sine sync, which pass every
   other rule tried (C121), are ruled out. The three reading rules that proof uses are proved too: each member of a
@@ -748,11 +748,11 @@ No adopted text changes.
   (`jointAction_equal_own_add_own_minus_action_behind_both`). In one small log, where two shared events of actions −1 and +1 and the readings they lie behind are
   put in by hand, that is exactly one tied step, of opposite sign to the action behind both (`jointAction_of_smallLog_equal_oneTiedStep`). A turn w that only the
   pair of arrows gets, put in by hand, ties them by w − 1 times the arrows (`tie_of_shared_turn`; no event or action stands in it). Two clocks that meet three
-  times, exactly one step apart at the second meeting and level at the third as at the first, share one tied step when read since they last met
-  (`clocks_that_disagree_once_share_one_tied_step`).
+  times, at places put in by hand, with one step more between them at the second meeting than at the first and the third, share one tied step when read since they
+  last met (`clocks_that_disagree_once_share_one_tied_step`).
 - *What it would not give:* 2.11's straight pull. A log of events hides the order for bent pulls too. For a straight one both clocks would have to tick on every page of
   what they share, which on a pull is ensemble additivity again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`), and which a tick that is
-  one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has, or that the action sets an arrow's turn.
+  one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has. That the action sets an arrow's turn is part of the reading, not proved.
 - *What it puts at risk:* only (3) does: axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md). Its theorems don't rest on the proposal.
 
@@ -842,7 +842,7 @@ passes every rule taken one at a time and signals (`crossPull_steered_signals`).
 every rule but no signalling (`cubic_pull_signals`). That readings count steps is read from round 6's evenly spaced
 reading, and on dial k the values along a step are evenly spaced only when k·g² = 0
 (`dialMultiple_evenly_spaced_iff`); that this reading must be used is not yet a theorem. *Originally from* nonlinear
-updates signalling (Gisin 1990, Polchinski 1991) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993);
+updates signalling (Gisin 1990; Polchinski 1991 on the price of keeping the signals out) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993);
 ours the derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's
 tick as a turn (C121, section 1). Page:
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
@@ -1080,7 +1080,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   Round 8 on the tick (Dec 17; flag narrowed Dec 18, 2026): no signal outrunning the wall
   makes a pull a straight line, for every pair of collections at once (`OwnZeroTick.noSignal_iff`) and already through
   one shared record of two cells read in two far frames, {c, c} against {c + 1, c − 1} with the same mix
-  (`steeredNoSignal_iff_noSignal`); the cubic pull signals. Known: Gisin 1990, Polchinski 1991, steering from
+  (`steeredNoSignal_iff_noSignal`); the cubic pull signals. Known: Gisin 1990, Polchinski 1991 on the price of keeping the signals out, steering from
   Schrödinger 1935 and Hughston, Jozsa and Wootters 1993; ours: the core-Lean whole-number proofs. What stays open is
   why a pull is built from meetings with the neighbours
   ([4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md), rounds 5 to 7).

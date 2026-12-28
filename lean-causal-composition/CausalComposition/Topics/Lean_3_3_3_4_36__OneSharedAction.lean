@@ -13,7 +13,7 @@
      measure but one. `order_hidden_on_sharedAction_if_and_only_if_pair_tick_local`: and there the demand is ensemble additivity again.
   3. The miss. `periodic_pull_hides_order_when_sharedSteps_are_multiples`, `odd_or_even_pull_hides_order_on_squared_gap`: if all shared steps are even, a pull that
      asks only "odd or even?" passes, and it is bent.
-  4. The full list, for a pull that reads one gap. `one_gap_pull_hides_order_if_and_only_if_straight_in_strides_and_in_amounts`: with g the common measure of the shared steps,
+  4. The full list, for a pull that reads one gap. `one_gap_pull_hides_order_if_and_only_if_straight_in_strides_and_in_amounts`: with every shared step a multiple of g, and g made from two of them,
      the pull hides the order exactly when it is straight in strides of g and in strides of whatever it adds for one of them.
   5. Arrows. `tie_of_shared_action`: turn a pair's arrow by S, and the same shared step is what ties it.
 
@@ -122,7 +122,7 @@ theorem pull_straight_in_steps_of_sharedStep {D : StepCoords X} {P P' : X → X 
 /-- Up by c adds as much as down by c takes away, wherever one starts. -/
 def EvenInStepsOf (f : Int → Int) (c : Int) : Prop := ∀ u, f (u + c) + f (u - c) = f u + f u
 
-/-- Many strides on from u: where each stride of c adds the same, k of them add k times as much. -/
+/-- Many strides on from u: where each stride of c adds the same, k of them add k times as much. Formally: f(u + k·c) = f(u) + k·(f(u + c) − f(u)). -/
 theorem eq_add_mul_of_evenInStepsOf {f : Int → Int} {c : Int} (even : EvenInStepsOf f c) (u k : Int) : f (u + k * c) = f u + k * (f (u + c) - f u) := by
   have line := secondDiff_line (fun k => f (u + k * c)) (fun k => by
     have h := even (u + k * c)
