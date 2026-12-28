@@ -118,7 +118,7 @@ Core result 2.11 rests on *ensemble additivity*, which speaks of averages over m
 | Piece | Status |
 |---|---|
 | A rule trades places with every average exactly when it is a straight line | known: Jensen's equation |
-| Pulls that act on a run's average and aren't straight would signal | known: Gisin 1990; Polchinski 1991 |
+| Pulls that act on a run's average and aren't straight can signal | known: Gisin 1990; Polchinski 1991 on the price of keeping the signals out |
 | The average of a fixed quantity, summed over the runs, doesn't depend on how a far partner was read | known: textbook quantum theory, no signalling |
 | In quantum theory a force that depends on place enters as the average of the force | known: Ehrenfest 1927 |
 | For a clock's tick, a hidden order, ensemble additivity as 2.11 has it, and trading places with averaging are one condition, on every dial; and what each reading of the average leaves open | ours as a statement and a Lean proof, put together from the known pieces above. Not searched for in print beyond 3.3.3.4.21's searches. Not new physics |
