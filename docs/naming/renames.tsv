@@ -581,3 +581,4 @@ physics	StraightPathHasMostTicks.pos_of_mul_mul_self_eq_one	TicksAlongAPath.pos_
 math	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
 mathlib	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
 math	Moves.Layers.compose_rest	Moves.Layers.LayerAggregates.compose_rest	Dec 27, 2026	composing with nothing on the right changes nothing
+physics	LogOfEvents.ownAction	LogOfEvents.actionOf	Dec 28, 2026	the total action of the events that pass a test; for one reading i the test is `here · i`

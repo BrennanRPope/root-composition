@@ -94,7 +94,7 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 - A finite net of events, whole numbers, any weights on the legs. The action of a leg is the triangle or the square of its gap. For other actions step 4 doesn't hold as it stands, and step 9 does in its first form.
 - The clocks tick as in core result 2.11, on any links, the first and the last moment held. A rest is allowed in step 6, and none in step 7 and in the statement in squares.
 - In step 8 there is at least one inner moment. The changes are asked for there, for steps of one: each is minus twice the mass times the push, up to an amount for each event that is always the same.
-- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them. The first is enough for an odd number of places, or with every leg counted both ways: that is worked out by hand and tried with numbers, and not proved in Lean. That the arrows of an even surface cancel unless the push is a whole turn also needs numbers in which a product is nought only if one of its parts is. In pairs of numbers it can fail (the test file has such a pair).
+- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them. The first is enough for an odd number of places, or with every leg counted both ways. Both are worked out by hand and not proved in Lean, and only the first is tried with numbers (check B9). That the arrows of an even surface cancel unless the push is a whole turn also needs numbers in which a product is nought only if one of its parts is. In pairs of numbers it can fail (the test file has such a pair).
 - No axiom is added or changed.
 
 ## Known vs new

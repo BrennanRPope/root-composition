@@ -77,13 +77,13 @@ Every way to the next place comes through one of the places before. So one side'
 
 ## What it could become
 
-- **Why would a clock count what it has heard of?** This is the weakest spot, and the next question. Such a clock can keep steady time: if only the first row of events has an action, one each, it reads 1, 2, 3, 4, one more each row (check C8). How that fits a clock's own time along its path isn't settled.
+- **Why would a clock count what it has heard of?** This is the weakest spot. *Since then* [3.3.3.4.38](../3_3_3_4_38__one-last-event/README.md) gives a reason for arrows, where news arrives whole: every path has one last event. A clock's time doesn't count so. Such a clock can keep steady time: if only the first row of events has an action, one each, it reads 1, 2, 3, 4, one more each row (check C8). How that fits a clock's own time along its path isn't settled.
 - **An uneven log bends the tick, by an amount that can be counted.** That is the *extra* of step 2. Whether it has to do with gravity isn't shown. It would take a log with a clump in it, and a comparison with how clocks near a mass run.
-- **The same little square for arrows.** On [4.1.7.4](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) the arrows of zigzags keep next + before = left + right as well, up to a weight times the arrow at the near corner, and that weight goes with the mass. What the leftover here and the leftover there have in common is open.
+- **The same little square for arrows.** On [4.1.7.4](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) the arrows of zigzags keep next + before = left + right as well, up to a weight times the arrow at the near corner, and that weight goes with the mass. *Since then* [3.3.3.4.38](../3_3_3_4_38__one-last-event/README.md) finds that this is the *own* part here: both are what one event sends on.
 
 ## Assumptions
 
-- A finite log of events, each with a whole-number action. What stands behind a reading is a yes or no for each event.
+- A finite log of events, each with an action: a whole number for clocks, and in steps 1 to 3 a value in any commutative ring. What stands behind a reading is a yes or no for each event.
 - *Step 2:* the new event has two parents, isn't behind either of them, and what is behind the reading before is behind both.
 - *Steps 3 and 4:* the events lie on a line, read by two light directions. In step 4 the far reading doesn't have the new event behind it. The actions behind a far reading may be any at all.
 - *Step 5:* arrows are values in any commutative ring. Each way to the next place comes through one of the places before, and arrows of different ways add.
