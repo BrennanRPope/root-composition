@@ -1,4 +1,4 @@
-"""Round 62 (with the axiom 8 proposal, on a branch): two gears, a quarter-turn and a third-turn, run as fixed in the
+"""Round 62 (rests on proposed axiom 8, withdrawn): two gears, a quarter-turn and a third-turn, run as fixed in the
 README before computing. Q1 the twelve places; Q2 sorting today's numbers into one factor from each gear; Q3 whether
 the cell sets anything new; Q4 whether the leptons' phase sits on the twelve-click clock."""
 import math

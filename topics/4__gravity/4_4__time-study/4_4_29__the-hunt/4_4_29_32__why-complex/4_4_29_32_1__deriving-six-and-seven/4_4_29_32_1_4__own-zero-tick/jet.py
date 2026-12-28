@@ -1,4 +1,4 @@
-"""Round 68 (rests on proposed axiom 8, under review): the whole jet between the raw value and the log ruler on the
+"""Round 68 (rests on proposed axiom 8, withdrawn): the whole jet between the raw value and the log ruler on the
 quarter-turn dial. Run as fixed in the README before computing. The jet is the power series of
 tau(a) = log(1 + i a)/i about a = 0; it converges for |a| < 1 and sums to tau there."""
 import cmath

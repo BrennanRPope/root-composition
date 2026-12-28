@@ -1,4 +1,4 @@
-"""Round 59 (with the axiom 8 proposal, on a branch): do the quarks set the leptons' phase? Run as fixed in the README
+"""Round 59 (rests on proposed axiom 8, withdrawn): do the quarks set the leptons' phase? Run as fixed in the README
 before comparing. The electron's full cell splits into complementary colour pieces with charge shares j/3 and
 (3 - j)/3; on the quarter-turn dial they meet as a + b + i a b; the pair pick a b is the part moved across, and by the
 walk reading (axiom 8's proposal) it turns the hand a b radians. Compared with the leptons' band and with the

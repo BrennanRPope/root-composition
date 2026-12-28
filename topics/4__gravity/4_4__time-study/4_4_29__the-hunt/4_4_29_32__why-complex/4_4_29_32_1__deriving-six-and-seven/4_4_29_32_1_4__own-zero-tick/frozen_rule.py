@@ -1,4 +1,4 @@
-"""Round 69 (rests on proposed axiom 8, under review): one frozen rule, scored on measured data, and one advance
+"""Round 69 (rests on proposed axiom 8, withdrawn): one frozen rule, scored on measured data, and one advance
 prediction, all as written in the README before computing. Rule: levels are the positive square roots of the masses;
 a free (whole-charge) family sits on Koide's cone, Q = 2/3; every family's phase is two ninths of a radian, read up
 the helix; one scale per family. Phase read without a labelling choice: cos 3d = prod(e) / (2 b^(3/2))."""

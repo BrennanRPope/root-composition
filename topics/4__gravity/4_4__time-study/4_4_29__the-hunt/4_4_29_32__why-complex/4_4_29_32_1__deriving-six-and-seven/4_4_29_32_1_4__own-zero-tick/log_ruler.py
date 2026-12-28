@@ -1,4 +1,4 @@
-"""Round 67 (rests on proposed axiom 8, under review): value against log ruler on the quarter-turn dial, the relativity
+"""Round 67 (rests on proposed axiom 8, withdrawn): value against log ruler on the quarter-turn dial, the relativity
 reading of round 64's two readings. Run as fixed in the README before computing. tau = log(1 + i a)/i adds over
 meetings, like rapidity; its turn part is the lift's angle."""
 import cmath, math

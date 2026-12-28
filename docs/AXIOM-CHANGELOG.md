@@ -15,6 +15,23 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 28, 2026: proposed axiom 8 and proposed wall inertia withdrawn
+
+- **What changed:** two proposals leave AXIOMS.md's "Under review" section by the maintainer's decision and move to a new section, "Withdrawn proposals, kept as history", word for word
+  as they stood: *proposed axiom 8*, a tick turns as much as it walks, and *proposed wall inertia*, a wall between cells has a mass of its own. Neither was ever adopted, so no
+  axiom, core result or adopted reading changes. The number 8 isn't used again.
+- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with both numbers fixed the muon misses by about one part in a hundred
+  thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
+- **What would bring them back:** for axiom 8, a reason for the turn. For wall inertia, a reason for what holds a wall together.
+- **What it fixed:** fewer open assumptions. The pages also say now what a wall is: the border between two neighbouring cells, and not the operation's own wall at −1/k, which is light speed.
+- **What it broke or put at risk:** nothing adopted. The rounds of page 4.4.29.32.1.4 that rest on either proposal are kept as history: 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 78
+  to 102, in whole or in part.
+- **In the same push, wording only:** what is said around the two readings of the event log and the turn is more exact (a clock's mark is the unit, and how big it is as a turn is put in;
+  without the turn an amount does nothing to an arrow; a whole number of turns, or an arrow that is nought, gives no tie). What was adopted and what is under review stay as they were.
+- **Pages and claims affected:** docs/AXIOMS.md; page 4.4.29.32.1.4 (headings, labels, assumptions, the head of its scripts) and its Lean file's comments; page 6.3.1;
+  docs/supporting-claims.tsv (K603, K605, K609 to K611); docs/INTUITIONS.md; docs/PARKED-LEADS.md; docs/DECISIONS.md. No row in docs/claims.csv.
+- **Commit:** this push.
+
 ## Dec 28, 2026: two readings adopted, the log is made of events and each event has an action; the proposal behind them split
 
 - **What changed:** two pieces of the reading proposed on Dec 27 are adopted by the maintainer, as readings and not axioms. *Part one* moves from AXIOMS.md's "Under review" section to the named readings of
@@ -33,9 +50,9 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   out yet what one event between two points writes at each. What "take part" means is still open: the pages take it that a neighbour that is only read doesn't, and the reading
   doesn't settle it. The reading also speaks of a growing log, and that the universe is one is claim C25, still open.
   With the amount, one amount is known, a clock's tick, which counts as one mark. The amounts of a collision and of a shared event, sizes and signs, are put in by hand,
-  and until the turn is adopted or derived the amount has no work to do in a proof.
+  and until the turn is adopted or derived the amount has no work to do for arrows.
 - **In the same push, wording only:** the proposal for 2.11 below says that no whole-number strength *but nought* has a floor in three directions, and that its line on
-  weight times strength is by hand and by numbers, not in Lean.
+  weight times strength is by numbers, not in Lean.
 - **Pages and claims affected:** docs/AXIOMS.md (Part II sections 1 and 4, Under review, and the picture axioms_map.png), page 3.3.3.4.35 and what quotes its status
   and its parts (page 3.3.3.4.37, INDEX.md, docs/TREE.tsv, docs/INTUITIONS.md, docs/NAMING-COLLISIONS.md, docs/shared-pieces-files.tsv, the head of its Lean file). No row in docs/claims.csv.
 - **Commit:** this push.

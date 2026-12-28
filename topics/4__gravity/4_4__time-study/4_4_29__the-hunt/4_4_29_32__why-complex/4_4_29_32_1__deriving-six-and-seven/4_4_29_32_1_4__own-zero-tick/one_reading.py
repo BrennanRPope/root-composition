@@ -1,4 +1,4 @@
-"""Round 64 (with the axiom 8 proposal, on a branch): can one reading of the hand give both one radian (the tick) and
+"""Round 64 (rests on proposed axiom 8, withdrawn): can one reading of the hand give both one radian (the tick) and
 two ninths of a radian (the leptons' phase)? Run as fixed in the README before computing. On the quarter-turn dial
 (k = i) an element a has lift 1 + i a; a meeting multiplies lifts. A1 reads every angle off the lift, A2 off the
 element's part across; B places each quantity as a compose or an aggregate by what the theory already says it is."""

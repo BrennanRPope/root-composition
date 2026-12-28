@@ -1,4 +1,4 @@
-"""Round 63 (with the axiom 8 proposal, on a branch): free and bound, run as fixed in the README before comparing.
+"""Round 63 (rests on proposed axiom 8, withdrawn): free and bound, run as fixed in the README before comparing.
 P1 which fillings the colour shift leaves alone and whether they are the whole-charge ones; P2 whether both quark
 families sit on the far side of Koide's cone; P3 whether the fully compounded reading, one radian, lands in their
 ranges."""
