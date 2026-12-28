@@ -1,4 +1,4 @@
-"""Round 54 (with the axiom 8 proposal, on a branch): deriving the split. Round 53 needed a reading to say that the
+"""Round 54 (rests on proposed axiom 8, withdrawn): deriving the split. Round 53 needed a reading to say that the
 generations' cone is read by adding and the tick by compounding. This script checks the derivation that replaces it:
 one reading of the principle, a walk as long as the arm, gives 45 degrees on dial 0 at every grain and one radian on
 the quarter-turn dial in the fine limit; then it applies the derived rule to the four pairings and, as an outside

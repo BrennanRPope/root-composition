@@ -1,4 +1,4 @@
-"""Round 56 (with the axiom 8 proposal, on a branch): the theory's own count of a quark family's shape, run as fixed
+"""Round 56 (rests on proposed axiom 8, withdrawn): the theory's own count of a quark family's shape, run as fixed
 in the README before computing. Four readings (R1 to R4) built from pieces already in the theory, each giving Koide's
 quotient Q for a family; a reading passes for a family if Q lies in round 55's range, and the count passes only if
 one reading passes for both families."""

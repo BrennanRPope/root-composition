@@ -678,58 +678,9 @@ open, but has not been adopted (status set Dec 21, 2026; docs/DECISIONS.md). A p
 - passes its status on: a result that uses it is marked "rests on proposed axiom N, under review" in its page and its
   doc comments, and stays at that status until the proposal is adopted or withdrawn;
 - leaves by the maintainer's word only: adopted (it moves into section 1, with a change-log entry) or withdrawn (it
-  moves to history, kept as it was, and the results that rest on it are marked so).
+  moves to [Withdrawn proposals](#withdrawn-proposals-kept-as-history), kept as it was, and the results that rest on it are marked "withdrawn").
 
 The same status serves any drafted proposal from now on, an axiom, a core result or a rule.
-
-**Proposed axiom 8, the tick's unit: proposed Dec 20, 2026; under review since Dec 21, 2026.** Kept on a branch from
-Dec 20 to Dec 21, 2026, then brought to main under review on the maintainer's decision. It was given a check it was
-not aimed at in round 69 and failed it (*Tested* below); it stays under review until the maintainer adopts or withdraws it.
-
-- **Proposed axiom 8, a tick turns as much as it walks (under review)**: in one tick the tip of each cell's own clock hand (its zero's turn,
-  2b) walks a distance equal to the hand's length. *Reworded Dec 20, 2026,* on the maintainer's word, so that the axiom
-  holds no number: the tick is many small meetings at the quarter-turn, each moving the tip across by a small share of
-  the arm, the shares adding to one arm. The turn they close in on is one radian, which comes out of the rule as a
-  constructive real (64 meetings already land inside cos 1's bracket, `OwnZeroTick.tangent_walk_lands_on_cos_one`,
-  choice-free) instead of being put in. *Single-purpose:* it sets only how far a tick turns a hand; how that turn is
-  shared and which hops take it are the results and readings below.
-  *Before (Dec 20, 2026), kept as it was:* "one tick turns each cell's own clock hand (its zero's turn, 2b) by one
-  radian, the turn whose arc equals the radius."
-- *What it would give:* with round 49's ninths (a lemma plus two readings: the clock and shift share a tick's turn equally over the nine points
-  of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
-  between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
-  and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12 (the 2/9 phase and this tau mass were
-  noticed earlier in Koide's formula, Koide 1982 and Brannen 2006; the proposal would give them a reason)
-  ([4.4.29.32.1.4, rounds 47 to 50](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
-- *What it puts at risk:* the rule itself is finite (small meetings whose shares add to one arm), but the turn it
-  gives is reached as a limit, a constructive real, where every other axiom's values are counts or fractions. It was
-  found while aiming at the leptons' phase; the rewording takes the number out of the axiom, and a walk of one arm is
-  the one ratio that needs no number, but the choice of that ratio is still what hits the target, so if accepted it is
-  a forced fit until a check it was not aimed at passes. The readings it needs stay readings: the generations as the
-  slots of the nine-part numbers, one share per order of a meeting, and levels as square roots of masses.
-- *Tested (round 69, Dec 21, 2026):* the proposal, frozen into one rule with no choice left (Koide's quotient exactly
-  two thirds and a phase of exactly two ninths of a radian for every family of three), hits only the charged leptons it
-  was built on. Both quark families miss (phases about 0.100 and 0.052 radians), and the neutrinos' ratio of
-  splittings comes out 8.4 times too small, so the advance prediction it makes (the lightest neutrino mass and the sum)
-  is already excluded by measured data
-  ([round 69](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-69-one-frozen-rule-scored-and-one-advance-prediction-dec-21-2026-rests-on-proposed-axiom-8-under-review)).
-  *The leptons, tested more sharply:* the phase band that round 69's scorecard uses lets Koide's quotient float. With
-  the quotient exactly two thirds and the phase exactly two ninths, as the rule has them, the three masses are fixed up
-  to one scale, at 1 : 206.77032 : 3477.47. The measured muon-to-electron ratio is 206.768283 (CODATA 2018, known to
-  about two parts in a hundred million), so the rule is off by about one part in a hundred thousand, hundreds of times
-  the measurement's error; the tau, at 3477.47 against 3477.23 ± 0.23, is within its error. So the two numbers together
-  miss even the family they were chosen for; each alone sits in its band.
-
-**Proposed wall inertia: proposed Dec 21, 2026; under review since Dec 21, 2026.** Not an axiom candidate for section 1
-in its present form: a modelling piece proposed in [round 79 of 4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-79-giving-walls-energy-dec-21-2026-rests-on-the-proposed-wall-inertia-under-review),
-listed here so that every proposal under review is on one page.
-
-- **Proposed wall inertia (under review):** a wall between cells has a mass of its own, so the push of the pull on its
-  last link moves it. One number per wall, put in by hand. *What it would give:* the push on a wall and the balance of
-  pushes follow from the pull (rounds 79 and 80, checked numerically, not in Lean). *What it puts at risk:* the number
-  is chosen, not derived; it may come from round 72's reading of mass as a held level, if a wall's cell can hold a level,
-  which is round 25's open question (what holds a wall together). Rounds 79 and 80, and round 78's cell-shape result
-  through them, rest on it.
 
 **Proposed core result 2.11, one result with two halves: proposed Dec 26, 2026; under review.** Not an axiom: a change to
 what core result 2.11 says and rests on. 2.11's adopted text is in section 2 and is unchanged.
@@ -798,6 +749,73 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 - *What it puts at risk:* axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
 - *What would make it ready:* the points and their neighbours of axiom 2a rebuilt from events alone.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
+
+## Withdrawn proposals, kept as history
+
+Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
+back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
+
+**Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with both numbers
+fixed the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't found by aiming at the leptons. *What rests on it:*
+rounds 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 82 to 102 of 4.4.29.32.1.4, in whole or in part, as each heading says. The number 8 isn't used again.
+
+*As it stood:*
+
+**Proposed axiom 8, the tick's unit: proposed Dec 20, 2026; under review since Dec 21, 2026.** Kept on a branch from
+Dec 20 to Dec 21, 2026, then brought to main under review on the maintainer's decision. It was given a check it was
+not aimed at in round 69 and failed it (*Tested* below); it stays under review until the maintainer adopts or withdraws it.
+
+- **Proposed axiom 8, a tick turns as much as it walks (under review)**: in one tick the tip of each cell's own clock hand (its zero's turn,
+  2b) walks a distance equal to the hand's length. *Reworded Dec 20, 2026,* on the maintainer's word, so that the axiom
+  holds no number: the tick is many small meetings at the quarter-turn, each moving the tip across by a small share of
+  the arm, the shares adding to one arm. The turn they close in on is one radian, which comes out of the rule as a
+  constructive real (64 meetings already land inside cos 1's bracket, `OwnZeroTick.tangent_walk_lands_on_cos_one`,
+  choice-free) instead of being put in. *Single-purpose:* it sets only how far a tick turns a hand; how that turn is
+  shared and which hops take it are the results and readings below.
+  *Before (Dec 20, 2026), kept as it was:* "one tick turns each cell's own clock hand (its zero's turn, 2b) by one
+  radian, the turn whose arc equals the radius."
+- *What it would give:* with round 49's ninths (a lemma plus two readings: the clock and shift share a tick's turn equally over the nine points
+  of the nine-part numbers, `translation_kept_share_is_a_ninth`) and round 37's two orders of a meeting, the hop
+  between generations turns by 2/9 of a radian: the charged leptons' Koide phase, 12.7324° against 12.7328 ± 0.0005°,
+  and with Koide's 2/3 a tau mass of 1776.97 MeV against 1776.86 ± 0.12 (the 2/9 phase and this tau mass were
+  noticed earlier in Koide's formula, Koide 1982 and Brannen 2006; the proposal would give them a reason)
+  ([4.4.29.32.1.4, rounds 47 to 50](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
+- *What it puts at risk:* the rule itself is finite (small meetings whose shares add to one arm), but the turn it
+  gives is reached as a limit, a constructive real, where every other axiom's values are counts or fractions. It was
+  found while aiming at the leptons' phase; the rewording takes the number out of the axiom, and a walk of one arm is
+  the one ratio that needs no number, but the choice of that ratio is still what hits the target, so if accepted it is
+  a forced fit until a check it was not aimed at passes. The readings it needs stay readings: the generations as the
+  slots of the nine-part numbers, one share per order of a meeting, and levels as square roots of masses.
+- *Tested (round 69, Dec 21, 2026):* the proposal, frozen into one rule with no choice left (Koide's quotient exactly
+  two thirds and a phase of exactly two ninths of a radian for every family of three), hits only the charged leptons it
+  was built on. Both quark families miss (phases about 0.100 and 0.052 radians), and the neutrinos' ratio of
+  splittings comes out 8.4 times too small, so the advance prediction it makes (the lightest neutrino mass and the sum)
+  is already excluded by measured data
+  ([round 69](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-69-one-frozen-rule-scored-and-one-advance-prediction-dec-21-2026-rests-on-proposed-axiom-8-withdrawn)).
+  *The leptons, tested more sharply:* the phase band that round 69's scorecard uses lets Koide's quotient float. With
+  the quotient exactly two thirds and the phase exactly two ninths, as the rule has them, the three masses are fixed up
+  to one scale, at 1 : 206.77032 : 3477.47. The measured muon-to-electron ratio is 206.768283 (CODATA 2018, known to
+  about two parts in a hundred million), so the rule is off by about one part in a hundred thousand, hundreds of times
+  the measurement's error; the tau, at 3477.47 against 3477.23 ± 0.23, is within its error. So the two numbers together
+  miss even the family they were chosen for; each alone sits in its band.
+
+**Withdrawn Dec 28, 2026: proposed wall inertia.** *What a wall is here:* the border between two neighbouring cells, where a cell can be a box made of many grid cells. It isn't the
+operation's own wall at −1/k, which is light speed (2.6). *Why it was withdrawn:* it is one number for each wall, chosen by hand and derived from nothing yet. *What would bring it back:*
+a reason for what holds a wall together (round 25's question). *What rests on it:* rounds 79 and 80, round 78's cell-shape result, and the tension of rounds 81, 84 and 91 to 94,
+which is the same number read per area.
+
+*As it stood:*
+
+**Proposed wall inertia: proposed Dec 21, 2026; under review since Dec 21, 2026.** Not an axiom candidate for section 1
+in its present form: a modelling piece proposed in [round 79 of 4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md#round-79-giving-walls-energy-dec-21-2026-rests-on-the-proposed-wall-inertia-withdrawn),
+listed here so that every proposal under review is on one page.
+
+- **Proposed wall inertia (under review):** a wall between cells has a mass of its own, so the push of the pull on its
+  last link moves it. One number per wall, put in by hand. *What it would give:* the push on a wall and the balance of
+  pushes follow from the pull (rounds 79 and 80, checked numerically, not in Lean). *What it puts at risk:* the number
+  is chosen, not derived; it may come from round 72's reading of mass as a held level, if a wall's cell can hold a level,
+  which is round 25's open question (what holds a wall together). Rounds 79 and 80, and round 78's cell-shape result
+  through them, rest on it.
 
 ## 2. Core results of the physics
 

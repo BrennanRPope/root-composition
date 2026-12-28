@@ -213,17 +213,17 @@
      to any other in exactly one way (`translations_act_regularly`), so a share of a tick's turn that they keep is
      the same at every point, a ninth of the whole (`translation_kept_share_is_a_ninth`). Miss kept: that the whole
      is one radian per tick is the radian clock, still assumed.
-  AT. Round 51 (proposed axiom 8, under review). A tick that turns as much as it walks: 64 small meetings at the
+  AT. Round 51 (proposed axiom 8, withdrawn). A tick that turns as much as it walks: 64 small meetings at the
      quarter-turn, each moving the hand's tip across by 1/64 of the arm, walk exactly the arm's length and land on a
      direction whose cosine is inside cos 1's bracket, 0.5403 to 0.5404, with the arm stretched by under 0.8%
      (`tangent_walk_lands_on_cos_one`). The radian comes out of the rule rather than being put in.
   AU. Round 52. The generations on a sphere: with levels a + cₖ, the c's adding to zero, 3Σe² − 2(Σe)² =
      3(Σc² − 3a²) (`koide_cone_is_equal_parts`), so Koide's 2/3, the 45° cone round the diagonal, is exactly where the
      moving part of the three square-root masses is as large as their staying part.
-  AV. Round 53 (rests on proposed axiom 8, under review). One principle, moving as much as staying, read by adding
+  AV. Round 53 (rests on proposed axiom 8, withdrawn). One principle, moving as much as staying, read by adding
      and by compounding: one straight step as long as the arm turns the hand exactly an eighth of a turn
      (`straight_step_is_eighth_turn`), the cone's 45°, while many small steps close in on one radian (section AT).
-  AW. Round 54 (its one-radian reading rests on proposed axiom 8, under review). Deriving the split: two meetings of x land where one of 2x
+  AW. Round 54 (its one-radian reading rests on proposed axiom 8, withdrawn). Deriving the split: two meetings of x land where one of 2x
      does, for every x, exactly on dial 0 (`chunk_free_iff_dial_zero`), and on the parabolic turn, the dial-0 turn
      (ε² = 0), n small steps of 1/n end at exactly an eighth of a turn at every grain n (`parabolic_walk_slope`),
      while on the elliptic turn they close in on one radian (section AT). So the one reading, a walk as long as the
@@ -236,15 +236,15 @@
      when it is empty or full (`shift_fixes_iff_empty_or_full`), and moves each other filling round three distinct
      ones (`coloured_fillings_come_in_threes`); a charge the shift keeps, totalling −1 on the full cell, is −1/3 per
      slot (`slot_charge_is_a_third`). So charges 0, −1/3, −2/3, −1 come with no colour, three colours, three, none.
-  AZ. Round 59 (rests on proposed axiom 8, under review). Do the quarks set the leptons' phase? The full cell's two
+  AZ. Round 59 (rests on proposed axiom 8, withdrawn). Do the quarks set the leptons' phase? The full cell's two
      complementary pieces, shares j/3 and (3 − j)/3, meet on the quarter-turn dial to the whole charge with a pair
      pick of j(3 − j)/9 across (`complementary_pieces_meet`), which is 2/9 for both quark splits and 0 for the empty
      and full one (`complementary_pair_picks`). Read as the electron's tick, that walks 2/9 of the arm; the reading is
      new, so it is flagged as a forced fit.
-  BA. Round 62 (rests on proposed axiom 8, under review). Two gears: a quarter-turn gear and a third-turn gear turning
+  BA. Round 62 (rests on proposed axiom 8, withdrawn). Two gears: a quarter-turn gear and a third-turn gear turning
      together reach twelve positions, each from exactly one pair of gear positions (`two_gears_reach_twelve`), and
      their clicks differ by one twelfth of a turn (`gear_clicks_differ_by_a_twelfth`).
-  BB. Round 63 (rests on proposed axiom 8, under review). Free and bound: a filling of the three colour slots is left
+  BB. Round 63 (rests on proposed axiom 8, withdrawn). Free and bound: a filling of the three colour slots is left
      as it is by the colour shift exactly when its charge is a whole number of the electron's
      (`shift_fixed_iff_whole_charge`): the states that can be read alone are the whole-charge ones.
 -/
@@ -3739,7 +3739,7 @@ theorem translation_kept_share_is_a_ninth (s : Fin 3 → Fin 3 → Int)
 
 end DerivingTheNinth
 
-/-! ## AT. Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, under review)
+/-! ## AT. Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, withdrawn)
 The proposed axiom 8, reworded with no number in it: in one tick the tip of a cell's hand walks a distance equal to
 the hand's length. Made of n small meetings at the quarter-turn, each moving the tip across by 1/n of the arm. -/
 
@@ -3787,7 +3787,7 @@ theorem koide_cone_is_equal_parts (a c0 c1 : Int) :
 
 end GenerationSphere
 
-/-! ## AV. Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, under review)
+/-! ## AV. Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, withdrawn)
 Moving as much as staying, read by adding (one straight step) and by compounding (many small meetings). -/
 
 section OnePrinciple
@@ -3801,7 +3801,7 @@ theorem straight_step_is_eighth_turn : tangentWalk 1 1 = (1, 1) := by decide
 
 end OnePrinciple
 
-/-! ## AW. Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, under review)
+/-! ## AW. Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, withdrawn)
 Where the order of the parts carries nothing, the dial is 0 and a walk is straight; where it carries something, the
 walk curls. -/
 
@@ -3937,7 +3937,7 @@ theorem slot_charge_is_a_third (q : Fin 3 → Int) (hshift : ∀ i : Fin 3, q (i
 
 end DerivingTheCharges
 
-/-! ## AZ. Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, under review)
+/-! ## AZ. Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 The electron's full cell split into its two quark-shaped pieces, and the meeting of those pieces on the quarter-turn
 dial. -/
 
@@ -3967,7 +3967,7 @@ theorem complementary_pair_picks : [0, 1, 2, 3].map (fun j : Nat => j * (3 - j))
 
 end QuarkPhase
 
-/-! ## BA. Round 62: two gears (Dec 21, 2026; rests on proposed axiom 8, under review)
+/-! ## BA. Round 62: two gears (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 A gear that clicks a quarter turn and a gear that clicks a third, turning together. -/
 
 section TwoGears
@@ -3988,7 +3988,7 @@ theorem gear_clicks_differ_by_a_twelfth : (3 : Int) - 4 = -1 := by decide
 
 end TwoGears
 
-/-! ## BB. Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, under review)
+/-! ## BB. Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 Which fillings of the colour slots the colour shift leaves alone. -/
 
 section FreeAndBound

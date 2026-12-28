@@ -127,10 +127,10 @@ theory's near-misses are such gaps between two of its own steps.
 
 **Where it stands:** round 67 of [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) tested the chart gap (the value against its log ruler, two
 ninths against tan of two ninths), so it did not test a comma. Tested as a comma, the theory does own such pairs (one
-radian against one turn, under proposed axiom 8; the hop of two ninths of a radian against the turn; doubling against
+radian against one turn, under proposed axiom 8, withdrawn; the hop of two ninths of a radian against the turn; doubling against
 tripling, which is music's own pair), but none closes cleanly: a turn is about 56.55 ninths of a radian, a miss of
 nearly half a step, close to the worst possible. Commas are also cheap to find after the fact: 311 hops against 11
-turns match the Cabibbo gap as well as round 67's number did. The idea depends on proposed axiom 8 (under review), so it
+turns match the Cabibbo gap as well as round 67's number did. The idea depends on proposed axiom 8 (withdrawn Dec 28, 2026), so it
 cannot rescue it. It does remove one choice: amounts that add when steps chain (ticks, hops, shares, phases) belong on
 the log ruler, so reading the across part of a meeting as an arc (the cross-term route of rounds 59 and 61) is
 inconsistent with it. Independent review, Dec 21, 2026.
@@ -146,7 +146,7 @@ TEST C1: phases on the radian-and-turn lattice        (commit this block before 
 Reading rule (no choice): every amount that adds when steps chain (ticks, hops, shares,
   phases) is read on the log ruler. Koide's phase is the hop's amount on the log ruler.
   No raw value is re-read as an arc.
-Steps: g1 = one ninth of a radian (proposed axiom 8, under review, with round 49);
+Steps: g1 = one ninth of a radian (proposed axiom 8, withdrawn, with round 49);
        g2 = one 24th of a turn (round 62's two gears, halved; round 45's 15 degrees).
 Rule:  phase(family) = h*g1 + c*g2, folded to 0..60 degrees by the ring's symmetries.
        h = 2 for every family (round 37).

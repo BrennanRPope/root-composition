@@ -189,7 +189,7 @@ supported to the least:
 
 ![A clock with three hours: the top hour holds whole charges 0 and −1, seen alone; the other two hold the quarks' and antiquarks' charges of one third and two thirds; round 63's eight fillings sit on the matching hands](figures/charge_clock.png)
 
-Round 63's first test (`shift_fixed_iff_whole_charge`, on the axiom 8 proposal at this writing): the colour shift leaves a filling alone exactly when its charge is a
+Round 63's first test (`shift_fixed_iff_whole_charge`, on the axiom 8 proposal at this writing, since withdrawn): the colour shift leaves a filling alone exactly when its charge is a
 whole number. In the literature this is the **centre of SU(3)** acting by "triality", and the link between triality
 and fractional charge is a known fact of the Standard Model: the gauge group can be (SU(3) × SU(2) × U(1)) divided by a
 six-element group, and every Standard Model field obeys q = 3z₂ − 2z₃ (mod 6), with z₃ the SU(3) centre charge (Tong,

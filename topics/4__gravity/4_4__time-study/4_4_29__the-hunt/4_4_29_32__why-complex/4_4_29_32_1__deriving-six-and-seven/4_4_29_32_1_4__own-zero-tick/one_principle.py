@@ -1,4 +1,4 @@
-"""Round 53 (with the axiom 8 proposal, on a branch): one principle, moving as much as staying. Round 52 found Koide's
+"""Round 53 (rests on proposed axiom 8, withdrawn): one principle, moving as much as staying. Round 52 found Koide's
 2/3 is where the generations' moving part is as large as their staying part; the proposed axiom 8 has a tick's hand
 walk as far as it is long. Each can be read two ways: by adding (one straight step, the moving part added to the
 staying part at dial 0) or by compounding (many small meetings, the operation at a curved dial). This script works out

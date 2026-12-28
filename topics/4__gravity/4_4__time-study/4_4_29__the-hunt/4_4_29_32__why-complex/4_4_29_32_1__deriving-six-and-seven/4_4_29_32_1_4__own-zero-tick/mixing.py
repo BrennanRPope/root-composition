@@ -1,4 +1,4 @@
-"""Round 60 (with the axiom 8 proposal, on a branch): quark mixing as the up and down twist, run as fixed in the
+"""Round 60 (rests on proposed axiom 8, withdrawn): quark mixing as the up and down twist, run as fixed in the
 README before comparing. Round 59's meeting of up with reversed down is one along and two ninths across; four
 readings turn that into an angle, and each sine is compared with the Particle Data Group's |V_us| = sin(theta_C)
 = 0.22431 +- 0.00085 (2024), passing within twice the uncertainty."""

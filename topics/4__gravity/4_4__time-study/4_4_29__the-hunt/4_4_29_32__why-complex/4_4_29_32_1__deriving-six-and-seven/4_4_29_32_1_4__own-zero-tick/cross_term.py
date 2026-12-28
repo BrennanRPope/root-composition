@@ -1,4 +1,4 @@
-"""Round 61 (with the axiom 8 proposal, on a branch): the cross term on a curved dial, run as fixed in the README
+"""Round 61 (rests on proposed axiom 8, withdrawn): the cross term on a curved dial, run as fixed in the README
 before computing. On the quarter-turn dial (k = i) the meeting of a = 1/3 and b = 2/3 is a + b + i a b; three
 readings turn the cross term into an angle (walked, the excess of a spherical right triangle, the area of a curved
 patch), each compared with the leptons' band."""

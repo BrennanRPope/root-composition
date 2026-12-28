@@ -4,6 +4,9 @@
 
 *Started Dec 4, 2026, under the project's practice of working on a central, unproven piece until it is settled.*
 
+**Withdrawn proposals (Dec 28, 2026).** Two proposals that some rounds of this page rest on were withdrawn: axiom 8, the tick's unit (round 50 on), and wall inertia (round 79 on).
+The rounds stay, as history, and each is marked. No axiom, core result or claim rests on either. Lean statements that don't assume them stand as before.
+
 **Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026): the pull's straight-line part is proved (rounds 5 and 6); the
 three standard reading rules it used are derived in round 7 and came off the flag the same day; the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
@@ -2350,7 +2353,7 @@ open. A derivation of the ninth, for instance a radian shared equally among the 
 numbers, would turn 2/9 from a fit into a result and predict the tau's mass to 0.01%. If the down-type quarks' near
 one-step phase survives better quark masses, a single step per hop for them would be the next thing to explain.
 
-## Round 49: deriving the ninth (Dec 20, 2026; its one radian per tick rests on proposed axiom 8, under review)
+## Round 49: deriving the ninth (Dec 20, 2026; its one radian per tick rests on proposed axiom 8, withdrawn)
 
 The question: round 48 read the leptons' phase as two steps of a ninth of a radian, with the two derived (a meeting's
 two orders) and the nine not. Can the ninth come from round 44's nine-part numbers, for instance as one radian shared
@@ -2404,7 +2407,7 @@ the phase 2/9 and the tau's mass, 1776.97 MeV against the measured 1776.86 ± 0.
 the phase could be reviewed. A test that the same rule passes elsewhere, such as a single share per hop for the
 down-type quarks with better masses, would show whether it is more than a fit.
 
-## Round 50: the radian tick, a proposed axiom (Dec 20, 2026; proposed axiom 8, under review)
+## Round 50: the radian tick, a proposed axiom (Dec 20, 2026; proposed axiom 8, withdrawn)
 
 **The plain picture.** Every cell carries a clock hand (axiom 2b). The proposal is that one tick of time turns that
 hand by one radian: the turn whose arc along the circle is as long as the radius, about 57.3°. It is the same turn
@@ -2453,11 +2456,15 @@ not aimed at, before it is considered for main.
 on the maintainer's decision: readable and testable in the open, not adopted, not counted among the axioms. Every
 round below that uses it says so in its heading.
 
+**Withdrawn (Dec 28, 2026).** By the maintainer's decision. It fits only the charged leptons it was built on: both quark families and the neutrinos miss (round 69), and with
+both numbers fixed the muon misses by about one part in a hundred thousand. It can come back if a reason for the turn turns up. The proposal is kept as it was in
+[AXIOMS.md, Withdrawn proposals](../../../../../../../docs/AXIOMS.md#withdrawn-proposals-kept-as-history), and every round that uses it now says "withdrawn".
+
 **What it could become.** If the maintainer accepts it, the phase and the tau's mass become consequences, and the
 page's forced-fit flag would move from the phase to this axiom until a check it was not aimed at passes. If not, the
 three rounds that point to it stay as a lead: the leptons' phase needs exactly one radian per tick shared nine ways.
 
-## Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, under review)
+## Round 51: a tick that turns as much as it walks (Dec 20, 2026; proposed axiom 8, withdrawn)
 
 **The plain picture.** Round 50's proposal put a number in the axiom: one radian. Reworded, the axiom holds no
 number: in one tick the tip of a cell's hand walks as far as the hand is long. The tick is many small meetings at the
@@ -2539,13 +2546,13 @@ tables; round 35's hop is on the cone at every phase](figures/sphere.png)
 
 **Misses kept.** *Round 35's hop is still flagged:* its size √2 rests on readings chosen while aiming at Koide's 2/3
 (the page's forced-fit section), so the circle rests on them too. *The position needs the radian tick* of the
-proposal, under review. *Nothing here puts the quarks on a circle.*
+proposal, withdrawn. *Nothing here puts the quarks on a circle.*
 
 **What it could become.** The sphere gives the leptons one picture: their arrow on the circle where moving and staying
 balance, turned 2/9 of a radian along it. The balance has the same shape as the proposed tick rule, a tick turning as
 much as it walks; whether one principle, moving as much as staying, gives both is the question this round leaves.
 
-## Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, under review)
+## Round 53: one principle, moving as much as staying (Dec 20, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 52 found that Koide's 2/3 is where the generations' moving part is as large as their staying
 part, and the proposed axiom 8 has a tick's hand walk as far as it is long. Is that one principle, moving as much as
@@ -2591,7 +2598,7 @@ was not aimed at passes.
 already separates (dial 0 adds, a curved dial compounds), the two leptons' numbers would rest on one principle and
 nothing else, and axiom 8 could be reworded as that principle.
 
-## Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, under review)
+## Round 54: deriving the split (Dec 20, 2026; its one-radian reading rests on proposed axiom 8, withdrawn)
 
 The question: round 53 found that one principle, moving as much as staying, gives the leptons' 2/3 when added and
 their 2/9 when compounded, and left which is which as a reading. Can the dials decide it?
@@ -2697,7 +2704,7 @@ fails is the shape of a forced fit and would be flagged as one, unless the narro
 own. *Give the theory its own count of a quark's mass:* then the test could be made without QCD's inference at all,
 and, since the families sit apart, that count would need something that tells up-type from down-type quarks.
 
-## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; rests on proposed axiom 8, under review)
+## Round 56: the theory's own count of a quark's mass (Dec 20, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 55 found both quark families off the 45° cone, with masses inferred through QCD. What does the
 theory itself say a family of quarks should look like, and does that pass where the rule failed?
@@ -2858,7 +2865,7 @@ through QCD.
 **What it could become.** A rule the theory gives for how the filled slots enter a family's shape, fixed before
 comparing, could be tested against these two ranges; the four tried here are ruled out.
 
-## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 59: do the quarks set the leptons' phase? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question, a working conjecture: the leptons' phase on Koide's ring is 2/9 of a radian (rounds 47 and 48), and the
 quarks carry thirds (round 57); 2/9 = (1/3)·(2/3), the product of the two quark charge sizes. Do the quark charges
@@ -2922,7 +2929,7 @@ the 2/9 would follow from the quarks' charges with no reading left, and round 49
 shown to be the same thing (the two-slot piece as the "two"). T1's three crossing spots, the ring's 120° places, are a
 separate lead: the generations' spacing from two charges turning opposite ways.
 
-## Round 60: quark mixing as the up and down twist (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 60: quark mixing as the up and down twist (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question, a working conjecture (taken up from the parked leads): the up-type and down-type quarks turn in
 opposite directions, and round 59 found their meeting twists the arm by two ninths across. Is quark mixing, the
@@ -2971,7 +2978,7 @@ read through the Standard Model.*
 comparing, would turn the near-miss into a test: if that step gave the tangent, the up and down twist would be a
 derived Cabibbo angle; if it gave the walk, this round stands as a bound.
 
-## Round 61: the cross term on a curved dial (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 61: the cross term on a curved dial (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question, a working conjecture: two ninths is one third times two thirds, a product, and the operation's cross
 term k·a·b is a product too. Is the leptons' phase that cross term, multiplication on a curved surface, read as an
@@ -3032,7 +3039,7 @@ derived (the axiom 8 proposal turned into a result) and the electron's tick show
 pieces, the two ninths would be the operation's own cross term
 on the tick's dial, with no reading left.
 
-## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 62: two gears, a quarter-turn and a third-turn (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question, a working conjecture: today's hints come from two places, the quarter-turn dial (the walk that curls to
 one radian, the doubling side) and the thirds (the charges, the two ninths, three generations, the tripling side).
@@ -3085,7 +3092,7 @@ and 59).
 walk) and a third-turn part (colour, generations), the two kinds of hint would have one source each, and the split
 here would be the reason the phase is a radian times two ninths.
 
-## Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 63: free and bound (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: the charged leptons sit on Koide's cone and the quarks do not (round 55). Quarks are never seen alone;
 leptons are. Can the theory say, from its own pieces, why a free family sits on the cone and a bound one does not,
@@ -3142,7 +3149,7 @@ same for both families except through something that tells them apart (their cha
 two quark positions. Deriving that colour-moved states cannot be read alone would make P1 a result rather than a
 reading.
 
-## Round 64: one reading for both numbers? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 64: one reading for both numbers? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: an independent review of round 61 found that the tick's walk to one radian (round 51) reads the hand as
 the lift, 1 + k·a, compounded, while round 59's two ninths reads it as the element, a ∘ b, once. That choice is a knob.
@@ -3336,7 +3343,7 @@ in the Standard Model the electron's whole charge comes from the weak and hyperc
 **What it could become.** If the smallest-turn reading followed from the axioms (a meeting as one short step of the
 walk, as rounds 49 and 51 read the tick), charge would rest on the clock, the shift and the slots alone.
 
-## Round 67: value against log ruler, the relativity reading (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 67: value against log ruler, the relativity reading (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: in relativity speeds compose by (u + v)/(1 + uv), and read on the log ruler, rapidity, boosts just add;
 in music, equal temperament works because pitch is read on a log scale, and pure ratios miss each other by a small
@@ -3397,7 +3404,7 @@ when a value and its log ruler are read against each other, is kept as a lead (d
 ruler, so a rule that says which quantities are read on which (a velocity-like quantity raw, a rapidity-like one on the
 log ruler) would remove round 64's knob if it came from the axioms rather than the targets.
 
-## Round 68: the whole jet between the two readings (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 68: the whole jet between the two readings (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 67 found the gap between a turn of two ninths and its slope is the first term of a series. Could
 the whole series, the jet of correction terms between the raw value and the log ruler, summed, account for the gap
@@ -3451,7 +3458,7 @@ the theory said meetings beyond the edge must be read raw (no series reaches the
 that would be a rule that tells the two readings apart for a reason other than the targets; it would need a reason
 from the axioms for expanding about 0, and a check it was not aimed at.
 
-## Round 69: one frozen rule, scored, and one advance prediction (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 69: one frozen rule, scored, and one advance prediction (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: an independent review (Dec 21, 2026) advised freezing one complete rule from a family of particles to
 its phase, with no choice left, scoring it on data already measured, and only then committing an advance prediction.
@@ -3956,7 +3963,7 @@ small nudges to the cells always stays one turn, under large nudges it can chang
 
 **The readings, marked (W3).** *Mass as a held clock level:* round 72, resting on pages 4.4.29.18 and 4.4.29.25
 (energy slows clocks). *Rest energy as a steady turning:* the moving-equilibrium picture (docs/INTUITIONS.md), here a reading:
-the clock hand turns steadily (axiom 2's own zero; how far per tick is proposed axiom 8, under review). *Energy
+the clock hand turns steadily (axiom 2's own zero; how far per tick is proposed axiom 8, withdrawn). *Energy
 proportional to the turning rate (E = hf), and the size of its unit:* not derived; Planck's constant is measured, as
 the coupling is. *The whole-step protection:* derived (W2's rerun) for a kept circulation.
 
@@ -4115,7 +4122,10 @@ not derived; deriving it, or finding that it reduces to P1 or P2, would turn thi
 result is also what one expects of the densest packing in any dimension, so E8 would be the eight-dimensional
 analogue; nothing here was computed there.
 
-## Round 78: deriving the settling rule (Dec 21, 2026)
+## Round 78: deriving the settling rule (Dec 21, 2026; its cell-shape result rests on the proposed wall inertia, withdrawn)
+
+**What a wall is, in plain words.** In this round and the ones after it a wall is the border between two neighbouring cells, where a cell can be a box made of many grid
+cells. It isn't the operation's own wall at −1/k, which is light speed (core result 2.6).
 
 The question: round 26 moved shared walls to wherever the total rest rate of the enclosures on either side is least,
 and said so plainly: a rule of settling assumed on top, since the tick doesn't move walls (round 25). Round 77 then
@@ -4230,7 +4240,7 @@ energy the pattern releases goes into the wall's motion instead of into ringing.
 fully derived, and with it round 77's split would be decided by rest energy, toward the densest packing, under the
 levels assumption. A boundary-fitted computation of the two close-packed cells' lowest rates would settle T3 (ii).
 
-## Round 79: giving walls energy (Dec 21, 2026; rests on the proposed wall inertia, under review)
+## Round 79: giving walls energy (Dec 21, 2026; rests on the proposed wall inertia, withdrawn)
 
 The question: round 78 found that a wall stepped by hand takes none of the energy its box's pattern gives up, so the
 push on a wall, and with it the settling rule, still rested on a wall's own response. What would let a wall take up
@@ -4311,6 +4321,11 @@ energy as its inertia. That would need the wall's cell to hold a level, which is
 wall together), so it is not claimed here. The piece is a proposal for the maintainer to adopt or not; until then
 every use of it says "rests on the proposed wall inertia, under review".
 
+**Withdrawn (Dec 28, 2026).** By the maintainer's decision: it is one number for each wall, chosen by hand and derived from nothing yet. It can come back with a reason for what
+holds a wall together. It is kept as it was in [AXIOMS.md, Withdrawn proposals](../../../../../../../docs/AXIOMS.md#withdrawn-proposals-kept-as-history). What rests on it now says
+"withdrawn": rounds 79 and 80, round 78's cell-shape result, and the tension of rounds 81, 84 and 91 to 94, which is the same number read per area. Rounds 84 to 94 call it the
+wall mass.
+
 **Labels.** *Argued and checked numerically, not yet derived (no Lean):* the push on a wall, as the change in its
 last link's stored energy (from the pull); that the count is kept and the released energy goes into the wall; that a free wall swings about the least total.
 *Adapted:* the wall at a fractional position, with its last link shortened in proportion, and the sub-steps of one
@@ -4329,7 +4344,7 @@ than one pattern might settle by itself. The other is round 25's question, what 
 whether its inertia is a held level. With the push now following from the pull (checked numerically), round 78's cell-shape result rests on the proposed
 inertia and the levels picture, not on an assumed settling rule.
 
-## Round 80: why the wall never settles (Dec 21, 2026; rests on the proposed wall inertia, under review)
+## Round 80: why the wall never settles (Dec 21, 2026; rests on the proposed wall inertia, withdrawn)
 
 The question: round 79's free wall swings about the balance point forever. Why doesn't it settle, and can it settle by
 itself on the theory's tick, with no friction put in?
@@ -4428,7 +4443,7 @@ steadily, against a flat dashed line for a tube that pushes the same at every di
 
 **Labels.** *Argued and checked numerically, not yet derived (no Lean):* the swing's fixed rate (from the pull, given
 the wall's mass); that the push grows with
-distance. *Unproven:* the wall's mass (round 79's proposal, under review); this round rests on it. *Adapted:* round
+distance. *Unproven:* the wall's mass (round 79's proposal, withdrawn); this round rests on it. *Adapted:* round
 79's fractional wall.
 
 **Misses kept.** *S1 and S2 measured the swing with the wrong period,* and S1 released the wall about 10 cells from the
@@ -4444,7 +4459,7 @@ the working conjecture of a particle in the never-settling wall: a mode that rin
 hadrons (MIT, 1974), quarks are held in a bag whose wall balances their pressure, as round 79's wall does, and the bag
 has breathing modes much like this swing. That is the closer analogue, and it would be the place to look next.
 
-## Round 81: membrane tension (Dec 21, 2026)
+## Round 81: membrane tension (Dec 21, 2026; rests on the proposed wall inertia, withdrawn)
 
 The question: if space is made of densely packed cells, the walls between them may be membranes in their own right
 ([intuitions, Dec 21, 2026](../../../../../../../docs/INTUITIONS.md)). A membrane has a tension, an energy for each
@@ -4478,7 +4493,7 @@ rhombic dodecahedron 5.345, truncated octahedron 5.315, ball 4.836).
 3. *Where tension comes from.* An argument, not a computation: if a wall is made of cells that each hold a level
    (round 72, mass as a held level), its energy is its number of cells times one rest energy, which is its area times a
    constant: a tension, equal to its mass per area. This is round 79's proposed wall mass read per cell, not a second
-   new number. Recorded as resting on round 79's proposal, under review.
+   new number. Recorded as resting on round 79's proposal, withdrawn.
 4. *H, does tension hold a lone cell together?* A ball of cells holding one count in its lowest pattern, its skin with
    tension σ. On the cubic grid, with the count's rate from the grid's lowest value for balls of radius 4 to 14 cells,
    pass if the total, tension times area plus count times rate, has a least value at a finite radius, with the energy
@@ -4537,8 +4552,7 @@ side; for every pattern a side, spiking and returning in 200-cell boxes and drai
 draining and returning many times](figures/membrane_long.png)
 - *Where tension comes from: argued, not computed.* A wall made of cells that each hold a level (round 72) has an
   energy equal to its number of cells times one rest energy: a tension equal to its mass per area. This is round 79's
-  proposed wall mass, read per cell, not a second new number. Like round 79's mass, it rests on a proposal under
-  review.
+  proposed wall mass, read per cell, not a second new number. Like round 79's mass, it rests on a proposal withdrawn.
 - *H, a lone cell held together: passes.* A ball of cells holding one count, with a skin of tension one ten-thousandth,
   has its least energy at a radius of 11.0 cells, within 2 % of the smooth formula's 10.8, and the energy rises on both
   sides, so the size is stable. A skin under tension holds a lone enclosure at a size set by the count and the tension:
@@ -4576,7 +4590,7 @@ tension, the truncated octahedron lowest by a hair, the cube far above](figures/
 
 **Labels.** *Checked numerically, not in Lean:* the lone cell's stable size, and the packed cell's ranking, from tension plus the pull's rates;
 that a slow swing settles only when its boxes hold many patterns (within the runs here). *Unproven:* the tension itself, which rests on
-round 79's proposed wall mass (under review) and on the wall's cells each holding a level (round 72's reading).
+round 79's proposed wall mass (withdrawn) and on the wall's cells each holding a level (round 72's reading).
 *Adapted:* the smooth wall, a strong local pull standing in for a mirror, with sub-steps of one hundredth of a tick.
 Known: the relativistic membrane (Nambu–Goto), Laplace's balance, Kelvin's cell, the bag model; the bag model holds
 quarks with an energy per volume (the bag constant), and the balance here uses an energy per area instead.
@@ -4595,7 +4609,7 @@ judge, and measure how the return time grows with the number of patterns. The ce
 choice would be settled by a boundary-fitted computation of the two cells' rates. Tension also makes the cells' size a
 balance of the count and the tension, which is the first time the theory gives a cell a size of its own.
 
-## Round 82: the muon's small gap (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 82: the muon's small gap (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: with Koide's ratio at exactly two thirds and the phase at exactly two ninths of a radian (round 48 and
 proposed axiom 8), the muon comes out 206.77032 times the electron's mass, against a measured 206.76828: about ten
@@ -4656,7 +4670,7 @@ explanation.** ([koide_gap.py](koide_gap.py), [koide_gap_output.txt](koide_gap_o
      shift is about one thirtieth of the fine-structure constant over pi, squared; it is the mass ratio's gap, not the
      phase's, that has the size of that square.
 
-**Labels.** *Unproven:* the rule itself (Koide's two thirds and proposed axiom 8's two ninths, under review); the
+**Labels.** *Unproven:* the rule itself (Koide's two thirds and proposed axiom 8's two ninths, withdrawn); the
 one-loop electric formulas, from quantum electrodynamics. No new piece is proposed, and axiom 8 is unchanged.
 
 **Misses kept.** All three candidates fail. The two-loop scale was noted, not tested, since no principled term was in
@@ -4667,7 +4681,7 @@ acting on the mass ratio. A principled two-loop electric correction to the masse
 free number, is the one candidate left on this list; if it lands within a millionth and keeps the tau, the gap is
 explained. Otherwise the two ninths is close but not exact, and the rule would be marked a near miss.
 
-## Round 83: the muon's gap at second order (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 83: the muon's gap at second order (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 82 found the muon's ten-parts-per-million gap is the size of the fine-structure constant over pi,
 squared, which is the size of a second-order electric effect. Does the full second-order electric correction, worked
@@ -4709,7 +4723,7 @@ wrong way and doubles the gap.** ([koide_second_order.py](koide_second_order.py)
 299. **The second-order electric correction, read at each lepton's own scale, doubles the muon's gap.** The coupling's
      running pushes the muon up by more than the lighter lepton's loop pulls it down.
 
-**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, under review); the
+**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, withdrawn); the
 second-order formulas, from quantum electrodynamics, carried over from the quark case with the charge factors.
 *Chosen:* the reading, each mass at its own scale, fixed before computing. Axiom 8 is unchanged.
 
@@ -4722,7 +4736,7 @@ statement of how close, as a near miss. Or a principle could pick a reading in w
 the leptons (for example, all three read in one effective theory); that reading would have to be fixed in advance, and
 it would leave the loop term, which nearly fits. Either is a fresh test, not a repair of this one.
 
-## Round 84: a cell size from a balance, and one shared scale (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 84: a cell size from a balance, and one shared scale (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both withdrawn)
 
 The question: the cell's size might come from a balance of forces ([intuitions](../../../../../../../docs/INTUITIONS.md)).
 Round 81 has one: a charge pushing out against a membrane's tension settles at a radius of its own. If that sets one
@@ -4731,7 +4745,7 @@ thirds with a phase of exactly two ninths then match the measured muon-to-electr
 
 **The balance (fixed first).** Round 81's: total energy tension times area plus count times rate, least at a radius
 R = (count times π times light's speed over eight π times tension), to the one third. The tension rests on round 79's
-proposed wall mass, under review.
+proposed wall mass, withdrawn.
 
 **Known before computing.** At first order in the electric coupling, a running mass at scale μ is the measured mass
 times one minus alpha over pi times (one plus three quarters of the log of μ squared over the mass squared). In the
@@ -4769,8 +4783,8 @@ Planck energy, the masses' ratio is about two percent away from the rule's.** ([
 301. **The balance gives a size only in grid steps.** A length in physical units needs the wall's tension in physical
      units, which nothing in the theory yet fixes.
 
-**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, under review); the tension
-(round 79's wall mass, under review); the first-order running, from quantum electrodynamics.
+**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, withdrawn); the tension
+(round 79's wall mass, withdrawn); the first-order running, from quantum electrodynamics.
 
 **Misses kept.** Both tests fail. The balance gives a size relative to the grid, which is real, but not one that
 can be compared with a measured length.
@@ -4781,7 +4795,7 @@ tension at the electron's measured mass. If that gave a length, it would also gi
 has not yet set. On the muon's gap, this round and round 83 close off the two natural ways of reading the masses at a
 scale; what remains is that two ninths may be close but not exact.
 
-## Round 85: could curvature explain the muon's gap? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 85: could curvature explain the muon's gap? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: the hand that sets the phase may turn on a slightly curved surface rather than a flat one
 ([intuitions](../../../../../../../docs/INTUITIONS.md)). An arc of exactly two ninths on a curved surface reads slightly
@@ -4830,7 +4844,7 @@ thousands of times too large, the cosmos's is far too small, and the lepton sphe
      Nothing in the theory fixes such a curvature; the theory's own curvatures are the wrong sign, far too small, or
      no change.
 
-**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, under review); the cosmic
+**Labels.** *Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, withdrawn); the cosmic
 flatness limit, from the Planck satellite read through the standard cosmological model. *Derived:* the needed
 curvature's sign and size, from the geometry of a circle on a curved surface.
 
@@ -4844,7 +4858,7 @@ already in the theory and not chosen to fit, it would be a real candidate. Its s
 parts in a million, is the same order as the fine-structure constant over pi, squared (round 82); that is noted, not
 claimed.
 
-## Round 86: light going round a loop, and the phase (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 86: light going round a loop, and the phase (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 85 found that the muon's gap would need a slight saddle, the boost side of the theory's dial. The
 theory pictures a particle as trapped light or energy, always moving round a loop
@@ -4900,7 +4914,7 @@ of year could check.
 
 **Labels.** *Known:* Thomas precession and Wigner rotation (special relativity, 1926 onward). *Unproven:* the reading
 that the phase is swept by something going round a loop; the rule (Koide's two thirds and proposed axiom 8's two
-ninths, under review). *Derived here:* only the numbers, from the known formula.
+ninths, withdrawn). *Derived here:* only the numbers, from the known formula.
 
 **Misses kept.** Light's speed gives an infinite tilt, not a small leftover. The size of the loop makes no difference,
 so the guess about the muon's tighter loop fails. The one speed that works is not one the theory fixes.
@@ -4911,7 +4925,7 @@ into the loop and partly along it, like a helix, with the split fixed by somethi
 real candidate; the needed split is about one eight-hundredth sideways. The cosmic-background coincidence is a
 separate, testable question about whether the gap varies over the year.
 
-## Round 87: can a helix set the loop speed? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 87: can a helix set the loop speed? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 86 found that the Thomas turn of something going round a loop tilts the phase the way the muon
 needs, but only at a loop speed of about 376 km/s, while light's own speed gives an infinite tilt. Could light that
@@ -4958,7 +4972,7 @@ the needed tilt, and then the pitch is a free choice.** ([helix_tilt.py](helix_t
 
 **Labels.** *Known:* Thomas precession, and that boosts along an axis are symmetries of the space of velocities
 (special relativity). *Unproven:* the reading of the phase as swept by moving light (round 86); the rule (Koide's two
-thirds and proposed axiom 8's two ninths, under review).
+thirds and proposed axiom 8's two ninths, withdrawn).
 
 **Misses kept.** The helix fails for light and for time's helix. The one way to a finite tilt, motion below light's
 speed, leaves the speed as a free choice.
@@ -4968,7 +4982,7 @@ light's: something with mass going round, not light. A trapped pattern's own cen
 a pattern whose energy circulates at light's speed while its centre drifts round more slowly. That would need the drift
 speed fixed by the theory, as a ratio like one eight-hundredth, before it could be tested.
 
-## Round 88: is anything going round at the speed the muon needs? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 88: is anything going round at the speed the muon needs? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: rounds 86 and 87 found that a Thomas turn would close the muon's gap only for something going round at
 about 376 km/s, one eight-hundredth of light's speed, and light itself can't do it. Is anything slower, among
@@ -5026,7 +5040,7 @@ that matches, the Sun's motion through the cosmic microwave background, is a str
 
 **Labels.** *Known:* each candidate's speed (atomic physics, quark spectroscopy, astronomy). *Unproven:* the reading of
 the phase as swept by something moving round a loop (round 86); the rule (Koide's two thirds and proposed axiom 8's two
-ninths, under review).
+ninths, withdrawn).
 
 **Misses kept.** Every candidate misses; the galaxy's orbit is the nearest loop and is still well short.
 
@@ -5036,7 +5050,7 @@ isn't a motion at all, so that the gap is a sign that two ninths is close but no
 from inside the theory, if some piece fixed a ratio near one eight-hundredth on its own, which would then have to be
 found before being compared.
 
-## Round 89: does the muon's gap change through the year? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 89: does the muon's gap change through the year? (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 86 noted that the speed the muon's gap needs, about 376 km/s, is within two percent of the Sun's
 drift through the cosmic microwave background, about 370 km/s. If that were more than chance, the gap would rise and
@@ -5083,7 +5097,7 @@ year, and the sources don't give the dates, so the check is inconclusive.** ([ye
 **Labels.** *Known:* the Sun's motion through the cosmic background (Planck satellite, read through the standard
 cosmological model) and the Earth's orbit; the muonium measurements. *Unproven:* the preferred-frame assumption, which
 special relativity rules out and which this idea would need; the rule (Koide's two thirds and proposed axiom 8's two
-ninths, under review).
+ninths, withdrawn).
 
 **Misses kept.** The idea needs a preferred frame with speed-dependent masses, a much stronger assumption than any
 used so far, and the check against data is inconclusive because the data-taking dates weren't found.
@@ -5094,7 +5108,7 @@ muonium hyperfine data taken across a year, would show a 13.5 kHz swing or rule 
 Lorentz violation with muons (storage-ring and muonium analyses) would very likely already exclude a speed-dependent
 muon mass of this size; reading those bounds for an isotropic, speed-squared term is the first thing to do next.
 
-## Round 90: a tick of finitely many steps (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 90: a tick of finitely many steps (Dec 21, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 51 builds the radian tick from n small meetings at the quarter-turn and takes n to infinity; the
 turn per tick is n·arctan(1/n), short of one radian by about 1/(3n²). A brainstorm on the muon gap noticed that a
@@ -5141,7 +5155,7 @@ Right: close up near 650; the pale band is within one part per million, the dark
      (650 = 25 × 26) or 31.
 
 **Labels.** *Known:* n·arctan(1/n) and its shortfall 1/(3n²); the measured masses (CODATA, Particle Data Group).
-*Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, under review); that the tick's meetings
+*Unproven:* the rule (Koide's two thirds and proposed axiom 8's two ninths, withdrawn); that the tick's meetings
 stop at a finite count.
 
 **Misses kept.** The strict bar fails. The one close count, 648, was known before the test and misses by about three
@@ -5154,7 +5168,7 @@ for. Whatever fixes the gap this way, the tau comes out near 1776.97 MeV rather 
 difference of 16 keV. Today's error is 90 keV, so a tau mass about seventeen times more precise would be needed to see
 it at three errors, and it would test any fix of the phase, not the finite tick alone.
 
-## Round 91: what in the cell counts as a step? (Dec 21, 2026; rests on proposed axiom 8, under review)
+## Round 91: what in the cell counts as a step? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both withdrawn)
 
 The question: round 90 found that no count the theory already names gives the number of small meetings in a tick.
 Can the cell itself set that number? Round 51's tick walks the tip of the hand one arm's length in n equal meetings.
@@ -5166,7 +5180,7 @@ arm, or what counts as one step.
 computed once and all are reported. A reading counts as fixed by the theory only if no number goes in by hand.
 - *A, the arm is the cell's radius.* n = the radius in grid steps from round 81's balance of a charge against a
   membrane (round 84: the radius goes as the cube root of the count over the tension). Hand-set: the tension, which
-  rests on round 79's proposed wall mass, under review. Report n at round 81's tension of one ten-thousandth, and the
+  rests on round 79's proposed wall mass, withdrawn. Report n at round 81's tension of one ten-thousandth, and the
   tension that any given n would need.
 - *B, the arm is the cell's width.* Twice A. Same hand-set tension.
 - *C, a step is one grid site of the cell.* n = the number of grid sites inside the balanced cell, about four thirds
@@ -5208,8 +5222,8 @@ it visits only eight directions and comes back, with two or three it never repea
      *Picture:* the right panel.
 
 **Labels.** *Known:* n·arctan(1/n); that arctan(1/n) is a rational part of a turn only for n = 1; the coordination
-numbers of the packings. *Unproven:* round 79's wall mass and round 81's tension (under review, and set by hand); the
-rule (Koide's two thirds and proposed axiom 8's two ninths, under review).
+numbers of the packings. *Unproven:* round 79's wall mass and round 81's tension (withdrawn, and set by hand); the
+rule (Koide's two thirds and proposed axiom 8's two ninths, withdrawn).
 
 **Misses kept.** No reading fixes 650. The size readings could hit it, but only by choosing the tension, which would
 be a forced fit. The one global condition tried, closure, picks the wrong count.
@@ -5220,7 +5234,7 @@ definite value, each size reading then predicts the step count with nothing chos
 Until then the gap can be read the other way round, as a measurement of the tension (about 8 × 10⁻⁴ if a step is a
 grid site), which counts only if something else in the theory lands on the same tension.
 
-## Round 92: can the theory set the wall tension? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+## Round 92: can the theory set the wall tension? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both withdrawn)
 
 The question: round 91 found that the tick's step count follows the cell's size, and the cell's size follows the wall
 tension, which rounds 81 and 84 set by hand. Round 81 reads the tension as round 79's wall mass per area: each wall
@@ -5270,8 +5284,8 @@ routes give cells of about one grid step, far below the dotted line at 650](figu
      the grid's own scale, and the theory doesn't yet set any mass in grid units (round 84).
 
 **Labels.** *Known:* the scalings, from round 81's balance; the rest rates of the whole turns (rounds 21 and 23).
-*Unproven:* round 79's wall mass and its reading as tension (rounds 79 and 81, under review); the rule (Koide's two
-thirds and proposed axiom 8's two ninths, under review).
+*Unproven:* round 79's wall mass and its reading as tension (rounds 79 and 81, withdrawn); the rule (Koide's two
+thirds and proposed axiom 8's two ninths, withdrawn).
 
 **Misses kept.** All four routes miss. The self-consistent route (T4), the most principled of the four, gives the
 largest tension and the smallest cell.
@@ -5283,7 +5297,7 @@ the count is the cell's size and the wall's tension is its mass per area (both r
 idea needs a small number for how light a wall is compared with the grid. A count fixed some other way would not. If the theory
 comes to set particle masses in grid units, the same number would set the wall, and the muon would test it.
 
-## Round 93: can the theory make a small number by itself? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+## Round 93: can the theory make a small number by itself? (Dec 21, 2026; rests on proposed axiom 8 and the proposed wall mass, both withdrawn)
 
 The question: round 92 found that every wall tension read from a single cell is of order one in grid units, while the
 finite-tick reading of the muon's gap needs a much lighter wall. Physics knows three ways to get a very small number
@@ -5334,7 +5348,7 @@ line](figures/small_number.png)
 
 **Labels.** *Known:* tunnelling weights e^(−action); the tetrahedral gap (a classic of geometric frustration);
 the counts' sources (rounds 44 and 47). *Unproven:* that a wall's weight is any of these; the wall mass and its reading
-as tension (rounds 79 and 81, under review); the rule (proposed axiom 8, under review).
+as tension (rounds 79 and 81, withdrawn); the rule (proposed axiom 8, withdrawn).
 
 **Misses kept.** No strict hit. The nearest needs a count chosen from a list and still misses by twelve errors.
 
@@ -5344,7 +5358,7 @@ wall's action instead of taking 2π per turn, tunnelling would give a definite t
 would test it. The tetrahedral gap is the theory's own frustration number and could set a wall's lightness if a wall
 is where tetrahedra fail to close; that too needs a derivation of how many powers, not a list.
 
-## Round 94: the cost of undoing a wall (Dec 22, 2026; rests on proposed axiom 8 and the proposed wall mass, both under review)
+## Round 94: the cost of undoing a wall (Dec 22, 2026; rests on proposed axiom 8 and the proposed wall mass, both withdrawn)
 
 The question: round 93 found that tunnelling is the one way to a small number with a reason behind it, since walls
 hold whole turns (round 66) and undoing a whole turn is the kind of process whose weight falls as e to the minus an
@@ -5402,8 +5416,8 @@ none on them](figures/wall_undo.png)
 
 **Labels.** *Known:* the phase slip and its instanton action in a pendulum or Josephson junction, and the band width
 of the Mathieu problem (standard quantum mechanics); round 81's balance. *Unproven:* that the slip's weight or level is
-the wall tension (this round's reading); one radian per tick as the unit of action (proposed axiom 8, under review); the
-wall mass and its reading as tension (rounds 79 and 81, under review).
+the wall tension (this round's reading); one radian per tick as the unit of action (proposed axiom 8, withdrawn); the
+wall mass and its reading as tension (rounds 79 and 81, withdrawn).
 
 **Misses kept.** The test fails at both strengths it named. The near value at strength 2 was found after looking.
 
@@ -5414,7 +5428,7 @@ slip runs through and how the tension follows from it, so the reading isn't pick
 wall differs from the pull's own strength of one; strength 2, the edge where the wave stops riding the grid, is the
 candidate the after-look points to, and testing it fairly would need its reading fixed first.
 
-## Round 95: walls as passing meetings (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 95: walls as passing meetings (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 94 found that a whole-turn slip across a link gives the right kind of small number, but its
 reading as a wall tension was picked, and its test failed at the two strengths named. Before any further test, can the
@@ -5459,13 +5473,13 @@ W/2 for blocked slips and W for a held half twist](figures/wall_meeting.png)
      size readings still open as well, there are six ways left, so by the plan no test was run.
      *Picture:* the dashed lines.
 
-**What changes in rounds 79 and 81 (both under review).** Round 79's wall inertia, put in by hand, would not be a
+**What changes in rounds 79 and 81 (both rest on a withdrawn proposal).** Round 79's wall inertia, put in by hand, would not be a
 standing mass but the slow hopping of the jump from link to link, with amplitude Δ per tick; round 81's tension would
 keep its form, an energy per area, but its constant would be the slips' level instead of a hand-set number.
 
 **Labels.** *Known:* a slip band (E(q) = E₀ + (W/2)(1 − cos 2πq), tight binding), phase slips in a Josephson
 junction. *Unproven:* that a wall is a passing meeting (a working conjecture); the radian tick as the unit of action
-(proposed axiom 8, under review).
+(proposed axiom 8, withdrawn).
 
 **Misses kept.** The derivation stops one choice short, so the strengths were not tested, strength two included.
 
@@ -5474,7 +5488,7 @@ on slipping or a half twist? The helix lift (round 66) is where to look, since i
 when the combined pick chooses the shorter way. Once that and round 91's size reading are fixed, the test is one
 number against the muon's bar, at strength one, with nothing chosen.
 
-## Round 96: settling the wall's two open choices (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 96: settling the wall's two open choices (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 95 left two choices before the wall's slip could be tested against the muon: whether a wall is a
 link whose slips are blocked (energy W/2) or a link holding half a turn of twist (energy W), and round 91's choice of
@@ -5515,7 +5529,7 @@ work through a one-link slip.**
 
 **Labels.** *Known:* tight-binding bands, the instanton action of a pendulum. *Unproven:* that round 95's twist is the
 helix lift's held turn; that the hand's length is the cell's radius (round 91's premise); walls as passing meetings (a
-working conjecture); proposed axiom 8, under review.
+working conjecture); proposed axiom 8, withdrawn.
 
 **Misses kept.** The derived reading fails by a wide margin. Strength two was not tested: nothing in the derivation
 gives a reason for it.
@@ -5525,7 +5539,7 @@ whole-turn kink spreads (page 4.4.29.35), slips with a larger action, which is e
 and so would be far lighter; that is the next place the needed factor of three thousand could come from, if the
 kink's width can be derived rather than chosen.
 
-## Round 97: how wide is a wall? (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 97: how wide is a wall? (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 96 found a wall held across a single link far too heavy for the finite-tick reading of the muon's
 gap. A wall spread over several links might be lighter. What, in the theory, sets how far a whole turn spreads? The
@@ -5576,7 +5590,7 @@ has a least width near 2π times the root of s over h (dotted lines)](figures/wa
      *Picture:* the right panel.
 
 **Labels.** *Known:* the sine-Gordon and Frenkel–Kontorova kink width, √(pull over pinning); spreading of a phase
-twist without pinning. *Unproven:* walls as passing meetings (a working conjecture); proposed axiom 8, under review.
+twist without pinning. *Unproven:* walls as passing meetings (a working conjecture); proposed axiom 8, withdrawn.
 
 **Misses kept.** No test: the width needs a new number. Round 96's wall energy was undercounted by two.
 
@@ -5587,7 +5601,7 @@ solar system); it could still be looked at if the wall's pull and gravity's scre
 pieces. Otherwise the muon's gap has to come from somewhere other than a finite tick. Rounds 82 to
 89 and the brainstorm list the other places looked.
 
-## Round 98: what the rule takes as given (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 98: what the rule takes as given (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: rounds 82 to 97 looked for something outside the lepton rule that could close the muon's gap. This round
 looks at the rule itself: Koide's ratio of two thirds with a phase of exactly two ninths. Which of the two do the
@@ -5643,7 +5657,7 @@ exact](figures/rule_given.png)
        turn and two thirds (rounds 45, 53, 54, with Lean). Rests on reading the generations as a side pick (axiom 1b).
      - *Phase exactly two ninths:* derived given one radian per tick: the ninth from the clock-and-shift torus (round
        49), the two from a meeting's two orders (round 48), the radian from the walk of one arm (round 51). The radian
-       tick itself is proposed axiom 8, under review, and round 51 records it as a forced fit reframed, not removed.
+       tick itself is proposed axiom 8, withdrawn, and round 51 records it as a forced fit reframed, not removed.
      - *Pole masses:* assumed; round 82 found running masses no better.
      - *The same rule at every energy:* assumed; round 84 found no shared scale that works.
 335. **The operation's own next term.** Composing the hop's two shares of a ninth with the operation gives
@@ -5654,7 +5668,7 @@ exact](figures/rule_given.png)
 
 **Labels.** *Known:* Koide's relation and its fit to the measured masses (Koide 1982; the near-exactness of Q is long
 known); the measured masses (read through quantum electrodynamics, unproven here). *Partly derived:* two thirds (dial
-0, with axiom 1b); two ninths (given the radian tick, proposed axiom 8, under review).
+0, with axiom 1b); two ninths (given the radian tick, proposed axiom 8, withdrawn).
 
 **Misses kept.** No next term from the operation fits. The data can't choose between the two inputs. A slip, corrected before this round went anywhere: the first write-up read the half-error agreement of each input alone as the rule passing with all three masses, and listed 1776.985 MeV as a live prediction of the exact rule; both were projections that ignored how the tau's error runs along the electron-muon line.
 
@@ -5664,7 +5678,7 @@ thirds from a phase slightly under two ninths would need about 1 keV. And the ra
 derived, is where a small correction to two ninths would have to come from, since the operation's composition gives
 none of the right size.
 
-## Round 99: the radian tick itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 99: the radian tick itself (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 98 left the radian tick, proposed axiom 8, as the one input to two ninths not yet derived. Could
 the tick carry the small correction the muon needs, and can one radian per tick be derived at all?
@@ -5700,7 +5714,7 @@ and left for later, not computed.
 |---|---|
 | 47 | A clock counting in radians reaches the leptons' phase; nothing in the theory sets its rate |
 | 49 | Given one radian per tick, the ninth follows from the clock-and-shift torus |
-| 50 | The radian tick written as proposed axiom 8 (under review) |
+| 50 | The radian tick written as proposed axiom 8 (withdrawn) |
 | 51 | Reworded with no number: a tick walks one arm, which gives one radian; a forced fit reframed, not removed |
 | 53 | One principle, moving as much as staying, gives both two thirds (adding) and one radian (compounding) |
 | 54 | The dial decides which: dial 0 for the generations, the quarter-turn dial for the tick |
@@ -5738,7 +5752,7 @@ the dotted line the muon would need](figures/tick_balance.png)
 
 **Labels.** *Known:* equipartition and the virial theorem, and their failure for a pull that isn't a straight line
 (the pendulum). *Unproven:* reading the principle's slack as the energy balance of a link's ground state (a working
-reading); proposed axiom 8, under review.
+reading); proposed axiom 8, withdrawn.
 
 **Misses kept.** The derivation's correction misses by about 2 × 10⁵. The method listed a phase jitter (T4), which was
 set aside when the round was narrowed.
@@ -5747,7 +5761,7 @@ set aside when the round was narrowed.
 staying" stands as the axiom's own content, and the tick stays a proposal. What would still decide between the two
 small fixes is a tau mass near 1 keV (round 98). The phase jitter of T4 is the one untested idea left on the list.
 
-## Round 100: is the jitter the helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 100: is the jitter the helix? (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 99 set aside one untested idea, a small jitter in the phase. A working conjecture answers the
 obvious objection, that a deterministic theory has nothing to jitter: the jitter might be the helix
@@ -5803,7 +5817,7 @@ thousandth of a radian](figures/helix_wobble.png)
 
 **Labels.** *Known:* the trembling motion of the Dirac electron (Schrödinger 1930) and helical models of it (Barut and
 Zanghi 1984; Hestenes 1990); averaging a cosine over a sine wobble gives J₀. *Unproven:* that the jitter is the helix
-(a working conjecture); that a meeting reads the hand in the frame riding the helix; proposed axiom 8, under review.
+(a working conjecture); that a meeting reads the hand in the frame riding the helix; proposed axiom 8, withdrawn.
 
 **Misses kept.** The helix's pitch isn't set, so the wobble's size isn't either; no test was run. The wobble can only
 lower two thirds, never move the phase.
@@ -5814,7 +5828,7 @@ theory comes to set a particle's level in grid units (the number rounds 92 and 9
 nothing chosen. Because the wobble moves only the ratio, a tau mass known to about 1 keV would also tell this reading
 apart from the phase fix (1776.969 MeV).
 
-## Round 101: a small helix for time itself (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 101: a small helix for time itself (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 100 found that a wobble lowers two thirds the right way, and read its size as the helix's pitch,
 a particle's held level in grid units. A working conjecture changes the picture
@@ -5870,7 +5884,7 @@ D at 7.36, E at 2.27) sit on either side, none on the line](figures/time_helix.p
 **Labels.** *Known:* lepton size limits from LEP (form factors, 95% confidence: electron 2.8 × 10⁻¹⁹ m, muon
 2.4 × 10⁻¹⁹ m, tau 4.0 × 10⁻¹⁹ m; Bourilkov 2000, L3 2000, as tabulated in arXiv:2506.02450); reduced Compton
 lengths. *Unproven:* that time has a helix of its own that every cell rides (a working conjecture); proposed axiom 8,
-under review.
+withdrawn.
 
 **Misses kept.** No angle the theory has gives about 3.5 degrees. The two angles with a reason miss the most.
 
@@ -5879,7 +5893,7 @@ cell, and the muon's gap says it is about 3.5 degrees, with the tau then at 1776
 that angle yet; if a derivation of time's pitch arrives from elsewhere (light's speed is the obvious place, and it
 gives 45 degrees only if the hand's arm is one grid step), it can be checked against this number with nothing chosen.
 
-## Round 102: what could set the size of time's helix? (Dec 22, 2026; rests on proposed axiom 8, under review)
+## Round 102: what could set the size of time's helix? (Dec 22, 2026; rests on proposed axiom 8, withdrawn)
 
 The question: round 101 found that a helix every cell rides gives the one shared shrink Koide's form needs, and that
 none of the theory's angles gives the pitch the electron and muon would need. This round starts from the other end:
@@ -5998,7 +6012,7 @@ icosahedral frustration of close packing (Frank 1952); close-packed and tight he
 Pierański 2001; Olsen and Bohr 2010) and the zero-twist rope angles (Bohr and Olsen 2011), all peer reviewed. *Ours:*
 reading the leptons' rule as a triple helix read at one height (a restatement of rounds 38 onward, with C66's rigid
 triangle as a new reason for one pitch); the bound that a spatial helix under one radian per tick is never flatter than
-45 degrees. *Unproven:* that time has a helix every cell rides (a working conjecture); proposed axiom 8, under review.
+45 degrees. *Unproven:* that time has a helix every cell rides (a working conjecture); proposed axiom 8, withdrawn.
 
 **Misses kept.** No balance, closure or leftover with a reason gives the pitch. The strand and rope angles miss by
 orders of magnitude. The nearest angle, the icosahedral shell's gap, came after the target and misses at the strict
@@ -6050,13 +6064,13 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5; [AXIOMS.md](../
 - **Where it broke:** the quotient fits by construction; the phase, which nothing aimed at, comes out 15° against
   12.73°, so the electron is massless and the tau is 13.9 times the muon instead of 16.8. The flag stays until the
   two remaining readings (generations as the slots, one-step words) are derived, and the phase still misses.
-- **Rounds 47 to 51 (the radian tick; rests on proposed axiom 8, under review):** *tuned:* no number, but four choices
+- **Rounds 47 to 51 (the radian tick; rests on proposed axiom 8, withdrawn):** *tuned:* no number, but four choices
   were made with the leptons' phase, two ninths of a radian, already known (round 42): the radian as the tick's unit
   (one arm walked), the tick shared over nine points, one share per order of a meeting, and two shares per hop.
   *Against:* the charged leptons' phase band. *Where it broke:* round 69 froze the chain into one rule and scored it on
   data it was not built on: both quark families and the neutrinos' ratio of splittings miss, and with Koide's quotient
   held at exactly two thirds the muon-to-electron ratio misses by about one part in a hundred thousand.
-- **Round 59 (rests on proposed axiom 8, under review):** *tuned:* no number; one reading, the electron's tick as the
+- **Round 59 (rests on proposed axiom 8, withdrawn):** *tuned:* no number; one reading, the electron's tick as the
   meeting of its two quark-shaped pieces (shares one third and two thirds), chosen knowing the target 2/9.
   *Against:* the charged leptons' phase band. *Where it broke:* not yet; the number lands in the band by
   construction, so the flag stays until that reading is derived.
@@ -6218,41 +6232,41 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5; [AXIOMS.md](../
   result holds for any total); assumed, not derived: one radian of turn per tick for the whole nine-point cell (the
   radian clock of round 47), and one point's share per order of a meeting; the comparison of other sharings is exact
   fractions against round 48's band.
-- Round 50 (proposed axiom 8, under review): axiom 8 as proposed, one radian of turn per tick, assumed; that the exponential's
+- Round 50 (proposed axiom 8, withdrawn): axiom 8 as proposed, one radian of turn per tick, assumed; that the exponential's
   series and the compounded product (1 + i/n)ⁿ agree is standard and not proved here; no new Lean.
-- Section AT (round 51, proposed axiom 8, under review): whole numbers only, (64 + i)⁶⁴ computed exactly; the tick read as
+- Section AT (round 51, proposed axiom 8, withdrawn): whole numbers only, (64 + i)⁶⁴ computed exactly; the tick read as
   many equal small meetings at the quarter-turn whose sizes add to one arm (the reworded axiom 8, assumed); the turn's
   bounds n·arctan(1/n) ∈ [1 − 1/(3n²), 1] and the 270-meeting threshold are floating point; the forced-fit comparison
   uses exact fractions.
 - Section AU (round 52): whole numbers for the cone identity; the levels read as square roots of masses (Koide's
   reading); the tables' angles and the triplets' places are floating point; quark masses (Particle Data Group 2022,
   inferred through QCD) a check only.
-- Section AV (round 53, rests on proposed axiom 8, under review): whole numbers; the pairing of adding with the generations'
+- Section AV (round 53, rests on proposed axiom 8, withdrawn): whole numbers; the pairing of adding with the generations'
   state and compounding with the tick is a reading, not derived; the four pairings' numbers are floating point.
-- Section AW (round 54, rests on proposed axiom 8, under review): whole numbers; that the generations are alternatives (axiom
+- Section AW (round 54, rests on proposed axiom 8, withdrawn): whole numbers; that the generations are alternatives (axiom
   1b's side pick) is a reading; the quark masses are unproven (inferred through QCD, quoted at mixed scales); the
   angles and quotients in split.py are floating point.
 - Section AX (round 55): whole numbers; the quark values are MS-bar Yukawa couplings at the Z mass from Particle
   Data Group 2024 inputs (Antusch, Hinze and Saad 2025), inferred through QCD, so the comparison is unproven; that
   MS-bar running multiplies every quark mass by one common factor is taken from QCD, not derived here; quark_test.py
   is floating point.
-- Round 56 (rests on proposed axiom 8, under review; no new Lean): the four readings are the only ones tried; the quark ranges
+- Round 56 (rests on proposed axiom 8, withdrawn; no new Lean): the four readings are the only ones tried; the quark ranges
   are round 55's, so the comparison stays unproven; quark_count.py is floating point.
 - Section AY (round 57): whole numbers; that charge adds over the slots is assumed; a state as a filling of the three
   colour slots, and two filled slots as the anti-up-type quark, are readings; the electron's charge is the unit.
 - Round 58 (no new Lean): the four rules are the only ones tried; the ranges are round 55's, from masses inferred
   through QCD; charge_count.py works in exact fractions.
-- Section AZ (round 59, rests on proposed axiom 8, under review): whole numbers; the electron's tick read as the meeting of its
+- Section AZ (round 59, rests on proposed axiom 8, withdrawn): whole numbers; the electron's tick read as the meeting of its
   two quark-shaped pieces is a reading chosen with 2/9 known (forced fit); the walk reading is axiom 8's proposal;
   quark_phase.py works in exact fractions except the straight-step angle.
-- Round 60 (rests on proposed axiom 8, under review; no new Lean): the target |V_us| is the Particle Data Group's 2024 value,
+- Round 60 (rests on proposed axiom 8, withdrawn; no new Lean): the target |V_us| is the Particle Data Group's 2024 value,
   inferred through the Standard Model (unproven); the readings are the only ones counted; mixing.py is floating point.
-- Round 61 (rests on proposed axiom 8, under review; no new Lean): the quarter-turn dial is the tick's, from round 54; the walk
+- Round 61 (rests on proposed axiom 8, withdrawn; no new Lean): the quarter-turn dial is the tick's, from round 54; the walk
   reading is axiom 8's proposal; the electron's tick as the meeting of its quark-shaped pieces is round 59's forced
   fit; cross_term.py is floating point except the meeting.
-- Section BA (round 62, rests on proposed axiom 8, under review): whole numbers; the sorting in Q2 is a reading of known
+- Section BA (round 62, rests on proposed axiom 8, withdrawn): whole numbers; the sorting in Q2 is a reading of known
   numbers; two_gears.py is floating point for the phase.
-- Section BB (round 63, rests on proposed axiom 8, under review): whole numbers; that a state colour moves cannot be read alone
+- Section BB (round 63, rests on proposed axiom 8, withdrawn): whole numbers; that a state colour moves cannot be read alone
   is a reading of confinement; the quark ranges are round 55's (unproven); free_bound.py is floating point.
 
 ## Known vs new

@@ -47,7 +47,8 @@ within each group last. Changes to the axioms and core results have their own lo
   readable and testable in the open, not adopted, not counted, holding up nothing adopted, and passing its status on
   to every result that uses it. It is adopted or withdrawn only by the maintainer. Reason: proposals kept on branches
   are hard to find and build on, and a status that says plainly "not adopted" keeps them from being mistaken for
-  axioms. The first use is the proposed axiom 8.
+  axioms. The first use was the proposed axiom 8, withdrawn on Dec 28, 2026. A withdrawn proposal is
+  kept as it was in AXIOMS.md, section "Withdrawn proposals".
 - **An axiom change log** (Dec 2, 2026). Every change to the axioms or core results gets an entry in
   [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md): what changed, why, what it fixed, what it put at risk.
 - **Nothing added to the axioms or core results without the maintainer's approval** (Dec 1, 2026). A proved theorem

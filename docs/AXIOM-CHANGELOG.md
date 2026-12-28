@@ -15,6 +15,21 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 28, 2026: proposed axiom 8 and proposed wall inertia withdrawn
+
+- **What changed:** two proposals leave AXIOMS.md's "Under review" section by the maintainer's decision and move to a new section, "Withdrawn proposals, kept as history", word for word
+  as they stood: *proposed axiom 8*, a tick turns as much as it walks, and *proposed wall inertia*, a wall between cells has a mass of its own. Neither was ever adopted, so no
+  axiom, core result or adopted reading changes. The number 8 isn't used again.
+- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with both numbers fixed the muon misses by about one part in a hundred
+  thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
+- **What would bring them back:** for axiom 8, a reason for the turn. For wall inertia, a reason for what holds a wall together.
+- **What it fixed:** fewer open assumptions. The pages also say now what a wall is: the border between two neighbouring cells, and not the operation's own wall at −1/k, which is light speed.
+- **What it broke or put at risk:** nothing adopted. The rounds of page 4.4.29.32.1.4 that rest on either proposal are kept as history: 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 78
+  to 102, in whole or in part.
+- **Pages and claims affected:** docs/AXIOMS.md; page 4.4.29.32.1.4 (headings, labels, assumptions, the head of its scripts) and its Lean file's comments; page 6.3.1;
+  docs/supporting-claims.tsv (K603, K605, K609 to K611); docs/INTUITIONS.md; docs/PARKED-LEADS.md; docs/DECISIONS.md. No row in docs/claims.csv.
+- **Commit:** this push.
+
 ## Dec 28, 2026: two readings adopted, the log is made of events and each event has an action; the proposal behind them split
 
 - **What changed:** two pieces of the reading proposed on Dec 27 are adopted by the maintainer, as readings and not axioms. *Part one* moves from AXIOMS.md's "Under review" section to the named readings of
