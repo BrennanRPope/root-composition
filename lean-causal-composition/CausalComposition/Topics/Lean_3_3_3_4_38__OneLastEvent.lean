@@ -58,7 +58,7 @@ theorem arrowsAdded_cons (start weight : E → K) (link : E → E → K) (last :
   rw [← sumL_map_mul, ← sumL_map_mul]; rfl
 
 /-- **Every path has one last event.** Plain words: let an arrow go through a log from event to event, in every way it can. Sort the paths by the last event on them. Some paths have none:
-that is the arrow that came straight. Every other path has just one. So the total is the arrow that came straight, and for each event, once, the news of what it sends on. No path is counted
+that is the arrow that came straight. Every other path has just one. So the total is the arrow that came straight, and for each event the news of what it sends on. No path is counted
 twice, and nobody has to say so. How much of an event's news arrives is left open: that each counts just once takes news that arrives whole. Shape: a river's water at the mouth, sorted by the last bridge it went under. Formally: with ψ(news) the sum over all paths,
 ψ(news) = straight + Σₑ news(e)·weight(e)·ψ(link(·, e)), for any finite log in whose order no event has news of itself or of a later one. *Known:* a sum over paths taken apart at its
 last step. -/

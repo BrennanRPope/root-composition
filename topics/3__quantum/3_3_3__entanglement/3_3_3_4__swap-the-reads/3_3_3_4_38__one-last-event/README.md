@@ -34,7 +34,7 @@ What an event *sends on* is its weight times all the arrows that came in there. 
 
 [4.1.7.4](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) found that corner term for zigzags at light speed, where it is the mass at work. On an even log, with one event in every little square, the two are one (`zigzags_add_up_as_paths_through_little_squares`): the zigzags to a corner, with a weight for each turn back, add up as the paths through the events. **So the wave with mass is a total over the events behind, each once.** Summing over paths through events scattered at random on a line, and finding that wave on average, is known (Johnston 2008). That zigzags go round a little square is still 4.1.7.4's own count, and it is used here.
 
-**4. Relativity: the ticks, squared.** Give each event one. On an even log, a straight clock of whole ticks has then heard of as many events as its ticks, squared (`straight_clock_has_heard_of_its_ticks_squared`). The even log is put in by hand, like the tiles of 4.1.7.4, and one log isn't even on the grid of every observer's readings. The 36 events of the picture are the 36 places where that page's zigzags can turn back once. The count itself comes from the line of 3.3.3.4.37, and not from the last event.
+**4. Relativity: the ticks, squared.** Give each event one. On an even log, a straight clock of whole ticks has then heard of as many events as its ticks, squared (`straight_clock_has_heard_of_its_ticks_squared`). The even log is put in by hand, like the tiles of 4.1.7.4, and one log isn't even on the grid of every observer's readings. The 36 events of the picture are the 36 places where that page's zigzags can turn back once. The count is one of its own, from the line of 3.3.3.4.37 and not from the last event.
 
 The last event ties it to the arrow (`arrow_through_light_events_holds_ticks_squared`). Let events be so light that two of them together weigh nothing. Then a path through two events adds nothing, and the total arrow is **one, and the weight for each event heard of.**
 
@@ -51,15 +51,15 @@ The last event ties it to the arrow (`arrow_through_light_events_holds_ticks_squ
 
 ## A clock that doesn't count so
 
-Computing has two famous ways to keep time in a log. One counts events. The other takes the latest number it has heard and adds one (Lamport 1978). Call it the *latest-number clock*. Everyone agrees on it in whatever order the log was written. With an event at every crossing of the lines of light, as on 3.3.3.4.37, it even keeps a clock's tick, on its own page. **On the pages of a far clock it fails.** With one event in each little square, as on this page, it fails on its own page already (both in check W4). So a hidden order doesn't force the count.
+Computing has two famous ways to keep time in a log. One counts events. The other takes the latest number it has heard and adds one (Lamport 1978). Call it the *latest-number clock*. Everyone agrees on it in whatever order the log was written. With an event at every crossing of the lines of light, as on 3.3.3.4.37, it even keeps a clock's tick, on its own page. **On the pages of a far clock it fails.** With one event in each little square, as on this page, it fails on its own page already, for a tick with the same own at every event (both in check W4). So a hidden order doesn't force the count.
 
-What tells them apart: with a count, a new event adds its own. With the latest-number clock, what it adds depends on events that it can't have heard of. Only totals pass that test. *By hand:* write the events one at a time; each adds its own amount whatever else is there, so the whole is a start and one amount for each. (Check W5 finds nothing else on small logs.) *It isn't the reason looked for:* it says "total" again, one write at a time.
+What tells them apart: with a count, a new event adds its own. With the latest-number clock, what it adds depends on events that it can't have heard of. Only totals pass that test. *By hand:* every state of the log is reached from the empty one by writing single events, since taking the latest event off a state leaves a state. Each write adds its own amount whatever else is there, so the whole is a start and one amount for each. (Check W5 finds nothing else on small logs.) *It isn't the reason looked for:* it says "total" again, one write at a time.
 
 ## Why a line
 
 On a line news arrives whole. Let a line of clocks tick with a straight pull of strength one, and push one of them: every place that the news reaches gets exactly one. In a plane and in space the news thins out and leaves echoes (check W6). Step 1 still holds there, and each event counts by *how strongly its news arrives*, and no longer once.
 
-**The other end: one line of events.** If all news arrives whole from every earlier event to every later one, a path is any choice of events, and the total is (1 + weight) for each event, multiplied. That is the operation itself, on dial one ([3.1.3](../../../3_1__why-i/3_1_3__checkerboard-potential/README.md) has the sum over choices, `subsetSum_eq_prod`).
+**The other end: one line of events.** If all news arrives whole from every earlier event to every later one, a path is any choice of events, and the total is (1 + weight) for each event, multiplied. That is one plus the weights joined by the operation on dial one. *Known, and by hand here:* a product multiplied out ([3.1.3](../../../3_1__why-i/3_1_3__checkerboard-potential/README.md) has the sum over choices, `subsetSum_eq_prod`).
 
 ## What stays assumed
 
@@ -101,6 +101,7 @@ By numbers only: checks W4 to W6 and N1 to N3.
 |---|---|
 | A sum over paths, taken apart at its last step | known: a standard step in quantum theory; for events in a log, [Johnston 2008](https://arxiv.org/abs/0806.3083), read in extracts |
 | The wave with mass on a line, as the average of a sum over paths through scattered events, the news the same from every event behind | known: Johnston 2008 |
+| One line of events, all news whole: the total is a product of (1 + weight) | known: a product multiplied out; by hand here |
 | Zigzags at light speed, and the weight of a turn as the mass | known: Feynman's checkerboard |
 | The number of events as a power of the time, and the longest run of events as the time | known: causal sets |
 | The latest number heard, plus one; counters that merge without counting twice | known: Lamport 1978, and distributed computing |
