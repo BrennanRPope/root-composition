@@ -12,7 +12,7 @@
   4. `times_itself_shows`: the rule x ↦ x · x gives the order away.
   5. `adds_iff_carries_dial_zero`: adding is the operation at dial zero, entry by entry; `line_adds_iff`: of the lines y = m·x + b, those with b = 0 add.
 
-  Known: a rule that doesn't add would signal (Gisin 1990, Polchinski 1991); the equation of 2 is Fischer and Muszély's (1967). See the page's Known vs new.
+  Known: a rule that doesn't add can signal once things are tied (Gisin 1990; Polchinski 1991 on the price of keeping the signals out); the equation of 2 is Fischer and Muszély's (1967). See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford

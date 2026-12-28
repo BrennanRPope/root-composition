@@ -156,7 +156,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean
 | Piece | Status |
 |---|---|
 | f(ax + by) = a·f(x) + b·f(y) makes f a straight line, with a constant only when a + b = 1 | known: standard for functional equations (Aczél 1966) |
-| Steps that let no signal through must be linear | known: Gisin 1990; Polchinski 1991 |
+| Steps that aren't linear can signal once things are tied | known: Gisin 1990; Polchinski 1991 on the price of keeping the signals out |
 | Reading 2.11's two jobs as two totals of one far step, one that lets a rest stay and one that doesn't | ours as a statement and a Lean proof. Two web searches on Dec 26, 2026 (weighted functional equations; commuting updates and no signalling) didn't turn it up; result lists were read, not the papers. Not new physics |
 
 ## Sources

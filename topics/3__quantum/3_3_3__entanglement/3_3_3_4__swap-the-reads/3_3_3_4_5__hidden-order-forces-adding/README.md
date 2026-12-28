@@ -70,7 +70,7 @@ The operation on dial k is a ∘ₖ b = a + b + k·ab. **At dial zero it is addi
 |---|---|---|
 | A rule here, a sum and difference far away | passes only if the rule adds (Lean) | the steps of quantum theory add, so they pass (Lean, for whole-number arrows) |
 
-**The honest wording.** The physics is known: a quantum theory whose steps don't add would let far-apart people signal. The first two pieces don't rest on this one, because they hold no rules on arrows. What this one explains is *which* steps may trade places without a trace. It gives no odds yet.
+**The honest wording.** The physics is known: a quantum theory whose steps don't add can let far-apart people signal, and keeping the signals out has a price. The first two pieces don't rest on this one, because they hold no rules on arrows. What this one explains is *which* steps may trade places without a trace. It gives no odds yet.
 
 It is close to two results already here. `OwnZeroTick.noSignal_iff` ([4.4.29.32.1.4](../../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)) says that a pull on one number sends no signal exactly when it is a straight line; it compares totals, where
 this page sees only sizes, at both ends. `ProductForced.additive_of_units` ([3.3.3.3](../../3_3_3_3__product-forced/README.md)) gets adding from the operation plus halving.
@@ -91,7 +91,7 @@ this page sees only sizes, at both ends. `ProductForced.additive_of_units` ([3.3
 *Pass:* one Lean theorem with all three; part 1 stated as two write orders of two unrelated events in a log; one argument, with no cases on the arrows, no real numbers, no choice; about 150 lines.
 *Miss:* a rule that doesn't add and still hides on every table; a proof that needs adding, or squares, as a hypothesis; part 1 written as an equation about f.
 
-**Said beforehand.** That a rule which doesn't add would show the order is known physics (Gisin 1990, Polchinski 1991), and the equation behind it is known mathematics (Fischer and Muszély 1967). The first two pieces don't rest on this one: they hold no rules on arrows. Put in by hand: signed arrows, the joint table, "each branch by itself", and
+**Said beforehand.** That a rule which doesn't add would show the order is known physics once things are tied (Gisin 1990; Polchinski 1991 on the price of keeping the signals out), and the equation behind it is known mathematics (Fischer and Muszély 1967). The first two pieces don't rest on this one: they hold no rules on arrows. Put in by hand: signed arrows, the joint table, "each branch by itself", and
 one adding step far away. This doesn't close claim C105, since the joint product in the repo leans on adding itself.
 
 ## How the bars came out
@@ -109,7 +109,7 @@ All three parts are in one theorem, for any rule and any number of entries, with
 
 | Piece | Status |
 |---|---|
-| Steps that don't add would let entangled partners signal | known: Gisin 1990; Polchinski 1991; Simon, Bužek and Gisin 2001 |
+| Steps that don't add can let entangled partners signal | known: Gisin 1990; Simon, Bužek and Gisin 2001; Polchinski 1991 on the price of keeping the signals out |
 | If f(u + v) and f(u) + f(v) always have the same size, then f adds | known: Fischer and Muszély 1967 |
 | Maps that add trade places with maps on the other factor | known, textbook |
 | The three together for a log of two unrelated events, any rule on whole-number arrows, readings that hide at most a sign, in core Lean without choice | ours as a statement and a Lean proof; not new physics |
