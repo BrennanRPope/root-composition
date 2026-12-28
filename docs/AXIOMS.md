@@ -8,7 +8,7 @@ it.
 apart. [Part I](#part-i-root-composition-the-mathematics) is **Root Composition**, the mathematics: it stands on axiom 1
 alone and says nothing about nature. [Part II](#part-ii-causal-composition-the-physics-built-on-root-composition) is
 **Causal Composition**, the name here for the physics built on Root Composition: it adds the axioms about points,
-frames and agreement, and the two named readings. (Causal composition is also an ordinary phrase in some papers on the
+frames and agreement, and the named readings. (Causal composition is also an ordinary phrase in some papers on the
 foundations of quantum theory; here it is only this project's name.) Part II uses Part I, never the other way round, and
 a build check holds the Lean files to that. The mathematics is the wider of the two: much of it has no counterpart in
 nature. Nothing in the split changes an axiom, a number or a result, and each axiom and core result keeps the number it had. Which files, claims and
@@ -385,8 +385,9 @@ composable. Each part below does one job, and results cite only the parts they u
   2026); whether it settles to exact agreement stays open (section 5). A turn held
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
-**Named readings (not numbered).** Two readings sit beside the axioms. Each is assumed, not derived, and every core
-result that uses one says so. Named here since Dec 19, 2026; before, each was stated only under its core result.
+**Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
+result that uses one says so. The first two are named here since Dec 19, 2026; before, each was stated only under its core result. The last two say how to
+read the growing log, and no core result rests on them.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
   collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
@@ -394,6 +395,25 @@ result that uses one says so. Named here since Dec 19, 2026; before, each was st
 - **Ensemble additivity:** a tick adds member by member over the readings a far frame leaves on a shared record, as
   in Gisin's argument. Core result 2.11 rests on it. It is the same statement as no signalling on the pair
   (`OwnZeroTick.localPairTick_iff_steeredPairNoSignal`); it is read from axioms 1b and 3a, not derived from them.
+- **The log is made of events** (*adopted Dec 28, 2026; a reading, not an axiom*): the log is made of events. An event says what happened; who took part is a property
+  of it, and of those who took part none comes first. One participant's record is a view: the events it took part in, in order.
+  *What it is about:* how the growing log is read. That the universe is such a log is claim C25, which is still open. *What it gives:* on the quantum side a tie is
+  one event with two parties; on the relativity side there is no shared clock and no first party. *What changes:* for most pages nothing. The log of 4.4.38 is made of
+  births with parents, and on 3.3.3.4.13 a birth already names the paths it acts on.
+  *Beside axiom 2a:* the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and the reading
+  doesn't build points out of events. *Beside axiom 2b:* each point still reads its own view against its own zero.
+  *Beside axiom 3a:* an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one
+  update that changes two. No page works out yet what one event between two points writes at each.
+  *Still open:* what "take part" means. The pages here take it that a neighbour that is only read doesn't take part, since otherwise every tick would be a shared event. That is
+  what the pages do so far, and the adopted reading doesn't settle it. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
+- **Each event has an action** (*adopted Dec 28, 2026; a reading, not an axiom*): each event has an action, an amount.
+  *Which amounts are known:* one, a clock's tick, which counts as one mark. That is ordinary physics: the action of a particle left alone goes with its own clock's time
+  ([4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md)). *Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes
+  and signs alike. Nothing here derives them. That the amounts sit on single events, and not on pairs of events, is the reading's own choice.
+  *What isn't assumed:* that the action behind a reading is the total over the events behind it, each counted once. That is what adding up over events means, since a
+  collection holds each of its events once. Not everything is such a total. A clock's own time isn't, if each event counts one: on an even log a straight clock has heard
+  of its ticks squared ([3.3.3.4.38](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_38__one-last-event/README.md)). *What it doesn't say:* that the amount turns an arrow. That is a proposal of its own,
+  [under review](#under-review-proposed-axioms-not-adopted), and so is reading where and when as properties of an event.
 
 Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
 and 3 is unchanged except that its locality is now its own part, 3a (Dec 18, 2026), and its direction now follows
@@ -741,28 +761,26 @@ what core result 2.11 speaks of and rests on. 2.11's adopted text is in section 
   With (1) alone, 2.11 would have no proof that the pull is straight.
 - *What would follow:* let an update keep each clock's own zero and motion (2b, 2c), and let no clock read how another stood before. Then it keeps the squares exactly when
   next = 2·now − before + Σ over neighbours n·(neighbour − now), on any finite net. So the pull is straight, and equal and opposite on each link.
-  In Lean for whole numbers, strengths included. In three directions of space no whole-number strength has a floor (3c), so there it rests on the same algebra and on checks with fractions.
+  In Lean for whole numbers, strengths included. In three directions of space no whole-number strength but nought has a floor (3c), so there it rests on the same algebra and on checks with fractions.
 - *What it would trade:* the named reading *ensemble additivity* for (2), which is meant as a stepping stone until it is derived. Nothing is had for free: (2) is as strong as a straight, equal and opposite pull with no rest, in a total where every clock counts the same.
 - *Why:* today's proof gives the pull an average to act on (`OwnZeroTick.pairReading`), which no clock need show, while axioms 3b and 3c speak of what clocks show. If each way pulls for itself, no signalling allows
   bent pulls too (`HiddenOrderAndAverages.average_of_pulls_never_shows_far_frame`).
 - *How (2) could be derived:* it is the same as three things together: a hidden order, pushes that are equal and opposite, and nothing pulled when all clocks agree. What is missing there is a reason for the last two, why two far-apart
   clocks share a step, and why a clock ticks on every page of what it shares.
-- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends.
+- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends (by hand and by numbers, not in Lean).
 - *Proved in Lean, whatever becomes of the proposal:* `KeptSquares.update_keeps_squares_if_and_only_if_pull_is_rest_and_gaps` and `squares_kept_if_and_only_if_order_hidden_and_pushes_returned`.
   Page: [3.3.3.4.39](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_39__kept-squares/README.md).
 
-**Proposed reading, the log is made of events and holds their actions: proposed Dec 27, 2026; under review.** Not an axiom: a reading of the growing log that the pages build on.
-No adopted text changes.
+**The proposal on the growing log, Dec 27, 2026, and what is left of it.** Not axioms: readings of the growing log that the pages build on. They were proposed as one, in three
+parts. Part (1), the log is made of events, was adopted Dec 28, 2026. Part (2) was split the same day into two halves with one job each. Its first half, that each event has
+an action, was adopted the same day. Both stand with the named readings of [section 1](#1-the-physics-axioms). The second half of (2), and part (3), are the two entries below.
 
-- **Proposed reading (under review)**, in three parts, each to be taken or left by itself:
-  (1) the log is made of events. An event says what happened; who took part is a property of it, and of those who took part none comes first.
-  One participant's record is a view: the events it took part in, in order.
-  (2) it is a log of actions, in the physics sense. Each event has an action, and the action behind a reading is the total over the events behind it, each counted once.
-  (3) where and when are properties of an event too. Nothing on the page uses this part.
-- *What it replaces:* for most pages nothing. The log of 4.4.38 is made of births with parents, and on 3.3.3.4.13 a birth already names the paths it acts on. Pages
-  that start from each clock's own record would start from events that clocks share.
-- *What it would give:* on the quantum side a tie is one event with two parties; on the relativity side there is no shared clock and no first party. With (2), what
-  two readings share is the action of the events behind both.
+**Proposed reading, an event's action turns the arrow: proposed Dec 27, 2026; under review, kept so by the maintainer on Dec 28, 2026.**
+
+- **Proposed reading, the second half of (2) (under review):** an event's action turns the arrow that goes through it. This is quantum theory's own rule, put in and not derived.
+- *What it would give:* the work that an amount does. Without it, an action is only a number that an event carries. With it, an event that a pair shares ties their arrows,
+  unless its action is a whole turn.
+- *What would help earn it:* a reason why arrows add and cancel.
 - *Proved in Lean, whatever becomes of the proposal* (`LogOfEvents`): counted once, the action behind two readings is each one's own, less the action behind both
   (`jointAction_equal_own_add_own_minus_action_behind_both`). In one small log, where two shared events of actions −1 and +1 and the readings they lie behind are
   put in by hand, that is exactly one tied step, of opposite sign to the action behind both (`jointAction_of_smallLog_equal_oneTiedStep`). A turn w that only the
@@ -771,9 +789,15 @@ No adopted text changes.
   last met (`clocks_that_disagree_once_share_one_tied_step`).
 - *What it would not give:* 2.11's straight pull. A log of events hides the order for bent pulls too. For a straight one both clocks would have to tick on every page of
   what they share, which on a pull is ensemble additivity again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`), and which a tick that is
-  one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has. That the action sets an arrow's turn is part of the reading, not proved.
-- *What it puts at risk:* only (3) does: axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
+  one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has. That the action sets an arrow's turn is the proposal itself, not proved.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md). Its theorems don't rest on the proposal.
+
+**Proposed reading, where and when are properties of an event: proposed Dec 27, 2026; under review, kept so by the maintainer on Dec 28, 2026.**
+
+- **Proposed reading, part (3) (under review):** where and when are properties of an event too. Nothing on the page uses this part.
+- *What it puts at risk:* axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
+- *What would make it ready:* the points and their neighbours of axiom 2a rebuilt from events alone.
+- *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
 
 ## 2. Core results of the physics
 
@@ -1067,7 +1091,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026) (C82).
-- **The two named readings of section 1, where axioms 6, 7b and 7c stood: ensemble additivity (behind 2.11) and meetings are combined picks (behind 2.13 to 2.15)** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
+- **The two named readings that hold up core results, where axioms 6, 7b and 7c stood: ensemble additivity (behind 2.11) and meetings are combined picks (behind 2.13 to 2.15)** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
   Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, replacing "values are complex"); rounds 6 and 7 below derived both from
   the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
@@ -1146,6 +1170,10 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   Round 5 (Dec 4): a tick is a turn by a two-part value (C115's rule) exactly when it reads two entries (Lean),
   so axiom 5 would follow from axiom 6 if a frame's tick counts as one of axiom 6's turns. The fold was made the
   same day.
+- **The log is made of events, and each event has an action** (two named readings of section 1, adopted Dec 28, 2026). Assumed; no result rests on them. *The first might come from:* something that can be had
+  from events with parties and not from records kept one by one. The step that clocks share after they met and disagreed is a first small one
+  ([3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md)). *The second might come from:* a rule that gives the amount of a shared event from
+  the log itself; today it is known for a clock's tick only.
 - **Every mass slows its clock the same way.** Needed for the sync pull to attract every pair (4.4.29.18); opposite
   offsets repel. *Might come from:* a knot holding turns always lagging the sea (untested).
 - **The Riemann hypothesis, treated as proved:** mathematics, so it moved to Part I ([Taken from outside](#taken-from-outside-used-by-no-core-result)) on Dec 25, 2026.

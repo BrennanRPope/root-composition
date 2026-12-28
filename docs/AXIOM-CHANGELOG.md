@@ -15,6 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 28, 2026: two readings adopted, the log is made of events and each event has an action; the proposal behind them split
+
+- **What changed:** two pieces of the reading proposed on Dec 27 are adopted by the maintainer, as readings and not axioms. *Part one* moves from AXIOMS.md's "Under review" section to the named readings of
+  Part II, section 1, in the words it had: the log is made of events; an event says what happened, who took part is a property of it, and of those who took part none
+  comes first; one participant's record is a view. *Part two* is split into two halves. The first, *the amount*, is adopted too: each event has an action, an amount. The second, *the
+  turn*, that an event's action turns the arrow that goes through it, stays under review by the maintainer's decision and gets an entry of its own. It is quantum theory's own rule, not derived;
+  a reason why arrows add and cancel would help earn it. Part three, where and when are properties of an event, stays under review by the same decision, in an entry of its own; it would be ready once
+  axiom 2a's points and neighbours can be rebuilt from events alone. That the action
+  behind a reading counts each event once is no longer part of the proposal. It is stated as what adding up over events means. The axioms and the core results are what they were.
+- **Why:** most pages about the growing log read it this way already. The reading gives them one name for it, and pages about clocks can start from events that clocks share.
+  Part two did two jobs in one, and its older text had only the first in its main sentence. The turn is where quantum theory's rule comes in, and it isn't derived.
+- **What it fixed:** nothing in a proof. No theorem, claim or core result rests on either reading.
+- **What it broke or put at risk:** no clash was found with an adopted axiom or a core result. Three places to watch, now written beside the reading:
+  (2a) points and neighbours are still where the physics starts, and the reading doesn't build them out of events; (2b) each point still reads its own view against its
+  own zero; (3a) an update at a point changes no other point, so an event that two points take part in has to be read as an update at each of them. No page works
+  out yet what one event between two points writes at each. What "take part" means is still open: the pages take it that a neighbour that is only read doesn't, and the reading
+  doesn't settle it. The reading also speaks of a growing log, and that the universe is one is claim C25, still open.
+  With the amount, one amount is known, a clock's tick, which counts as one mark. The amounts of a collision and of a shared event, sizes and signs, are put in by hand,
+  and until the turn is adopted or derived the amount has no work to do in a proof.
+- **In the same push, wording only:** the proposal for 2.11 below says that no whole-number strength *but nought* has a floor in three directions, and that its line on
+  weight times strength is by hand and by numbers, not in Lean.
+- **Pages and claims affected:** docs/AXIOMS.md (Part II sections 1 and 4, Under review, and the picture axioms_map.png), page 3.3.3.4.35 and what quotes its status
+  and its parts (page 3.3.3.4.37, INDEX.md, docs/TREE.tsv, docs/INTUITIONS.md, docs/NAMING-COLLISIONS.md, docs/shared-pieces-files.tsv, the head of its Lean file). No row in docs/claims.csv.
+- **Commit:** this push.
+
 ## Dec 28, 2026: a proposal for core result 2.11, a pull on the time each clock shows, listed under review
 
 - **What changed:** AXIOMS.md's "Under review" section now holds a proposal for core result 2.11 in two parts, the second built on the first: (1) a pull acts on the time each clock shows, and not on an average; (2) an update keeps the
