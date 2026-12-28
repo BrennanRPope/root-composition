@@ -45,8 +45,9 @@ def gap : Read → Int
 def steps : Nat → Int
   | 0 => 2 | 1 => 3 | _ => 5
 #guard countIf true == 1 && countIf false == 0
-#guard ownAction [0, 1, 2] steps (fun e (_ : Unit) => e < 2) () == 5
-#guard ownAction [0, 1, 2] steps (fun e (_ : Unit) => 0 < e) () == 8
+#guard actionOf [0, 1, 2] steps (· < 2) == 5
+#guard actionOf [0, 1, 2] steps (0 < ·) == 8
+#guard actionOf [0, 1, 2] steps (fun _ => false) == 0
 #guard jointAction [0, 1, 2] steps (fun e (_ : Unit) => e < 2) (fun e (_ : Unit) => 0 < e) () () == 10
 #guard jointAction [] steps (fun e (_ : Unit) => e < 2) (fun e (_ : Unit) => 0 < e) () () == 0
 

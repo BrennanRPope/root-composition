@@ -224,8 +224,8 @@ def countIf (behind : Bool) : Int := if behind then 1 else 0
 def jointAction {ι κ : Type} (events : List E) (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : Int :=
   (events.map fun e => action e * CircleOp.circK (-1) (countIf (here e i)) (countIf (there e j))).sum
 
-/-- The action behind one reading alone. -/
-def ownAction {ι : Type} (events : List E) (action : E → Int) (here : E → ι → Bool) (i : ι) : Int := (events.map fun e => action e * countIf (here e i)).sum
+/-- The total action of the events that pass a test, each counted once: of those behind one reading, say, or behind two. -/
+def actionOf (events : List E) (action : E → Int) (test : E → Bool) : Int := (events.map fun e => action e * countIf (test e)).sum
 
 /-- **An event behind both is counted once,** by the operation on dial minus one: either, or both, is one. -/
 theorem behind_either_equal_circK_minus_one (a b : Bool) : countIf (a || b) = CircleOp.circK (-1) (countIf a) (countIf b) := by cases a <;> cases b <;> rfl
@@ -235,11 +235,11 @@ omit [DecidableEq E] in
 The events behind both have then been counted twice, so take them away once. That part belongs to the pair and to neither alone. Shape: two circles that overlap.
 Formally: joint(i, j) = own(i) + own(j) − Σ over events behind both, the pair term of a ∘₋₁ b = a + b − a·b. -/
 theorem jointAction_equal_own_add_own_minus_action_behind_both {ι κ : Type} (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) : ∀ events : List E,
-    jointAction events action here there i j = ownAction events action here i + ownAction events action there j - (events.map fun e => action e * countIf (here e i && there e j)).sum
+    jointAction events action here there i j = actionOf events action (here · i) + actionOf events action (there · j) - actionOf events action (fun e => here e i && there e j)
   | [] => rfl
   | e :: events => by
     have rest := jointAction_equal_own_add_own_minus_action_behind_both action here there i j events
-    unfold jointAction ownAction at rest ⊢
+    unfold jointAction actionOf at rest ⊢
     simp only [List.map_cons, List.sum_cons]
     rw [rest]
     cases here e i <;> cases there e j <;> (simp only [countIf, CircleOp.circK, Bool.and_true, Bool.and_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring)
@@ -302,8 +302,8 @@ theorem jointAction_of_smallLog_equal_oneTiedStep (x y : Read → Int) {near₀ 
   rw [tied, jointAction_equal_own_add_own_minus_action_behind_both]
   by_cases row : near = near₀
   · subst row
-    cases near <;> cases far <;> (simp [ownAction, smallLog, smallAction, pastHere, pastThere, ownPast, countIf]; try constructive_ring)
-  · cases near <;> cases far <;> (simp [ownAction, smallLog, smallAction, pastHere, pastThere, ownPast, countIf, row]; try constructive_ring)
+    cases near <;> cases far <;> (simp [actionOf, smallLog, smallAction, pastHere, pastThere, ownPast, countIf]; try constructive_ring)
+  · cases near <;> cases far <;> (simp [actionOf, smallLog, smallAction, pastHere, pastThere, ownPast, countIf, row]; try constructive_ring)
 
 /-- **For the pull, a log of actions asks the same as before.** Plain words: let both clocks tick page by page on the action behind their two readings, and let the same
 be written whichever ticks first, for every small log. A pull with its own zero does that exactly when it adds up member by member. So the shared action gives the

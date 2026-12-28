@@ -104,7 +104,7 @@ def solvable(dim, steps):
 unit = lambda d: [tuple(s * (i == k) for i in range(d)) for k in range(d) for s in (-1, 1)]
 corner = lambda d: list(itertools.product((-1, 1), repeat=d))
 found = {"line": solvable(1, unit(1)), "plane, four neighbours": solvable(2, unit(2)), "plane, four corners": solvable(2, corner(2)), "space, six neighbours": solvable(3, unit(3)), "space, eight corners": solvable(3, corner(3))}
-check("C7 only on a line", found == {k: k == "line" for k in found}, "; ".join(f"{k}: {'a tick' if v else 'no tick at any strengths'}" for k, v in found.items()))
+check("C7 of five neighborhoods, only the line has a tick", found == {k: k == "line" for k in found}, "; ".join(f"{k}: {'a tick' if v else 'no tick at any strengths'}" for k, v in found.items()))
 
 # A1. The same table for arrows: an event reaches each party in its own way. Whole complex numbers as pairs.
 mul = lambda u, v: (u[0] * v[0] - u[1] * v[1], u[0] * v[1] + u[1] * v[0]); add = lambda *u: (sum(a for a, _ in u), sum(b for _, b in u))

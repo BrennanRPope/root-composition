@@ -4,7 +4,7 @@ PASS  C3 a shared step is one event: between a reading's right edge here and a r
 PASS  C4 no order, and not one number: both orders write what is behind either new event; what the tick adds isn't one number for all pages in 60 of 60 logs
 PASS  C5 counting once fixes the strength: of 961 pairs of pulls from -2 to 3 in sixths only one to the left and one to the right fits; with three parents the rest is the actions of the new event and of the reading now
 PASS  C6 what is missed when the log isn't regular: 300 random logs: on every page the tick misses exactly the action of the events that stand behind both neighbours and not behind the reading before (here any event behind both); not nought in 81
-PASS  C7 only on a line: line: a tick; plane, four neighbours: no tick at any strengths; plane, four corners: no tick at any strengths; space, six neighbours: no tick at any strengths; space, eight corners: no tick at any strengths
+PASS  C7 of five neighborhoods, only the line has a tick: line: a tick; plane, four neighbours: no tick at any strengths; plane, four corners: no tick at any strengths; space, six neighbours: no tick at any strengths; space, eight corners: no tick at any strengths
 PASS  A1 arrows page by page: pairs born at four events, each going its own way with turns at corners: one side's step on each page of the other gives the sum over all paths of the longer log, in either order, and the pair is tied
 PASS  A2 one table for both: for clocks the shared part is (is it behind here) x action x (is it behind there), added over events; for arrows (paths to here) x arrow x (paths to there)
 PASS  B1 total isn't page by page: two pages missed by +2 and -2: moving the reading on all pages at once is balanced, moving it on one page isn't

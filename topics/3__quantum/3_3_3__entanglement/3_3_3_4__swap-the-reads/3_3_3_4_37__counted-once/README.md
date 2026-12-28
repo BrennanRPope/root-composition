@@ -26,7 +26,7 @@
 
 **next = left + right − before + own − extra.**
 
-*Own* is the new event's action, unless the far reading already has it. *Extra* is the actions of the events that stand behind both neighbors, and neither behind the reading before nor behind the far one. Nothing is asked of the log but that the reading before stands behind both neighbors.
+*Own* is the new event's action, unless the far reading already has it. *Extra* is the actions of the events that stand behind both neighbors, and neither behind the reading before nor behind the far one. Four things are asked of the log, and each is needed: behind the new event stands what is behind either parent, and itself; the new event is behind neither parent; what is behind the reading before is behind the left parent; and it is behind the right one.
 
 **3. On a line nothing is extra.** Read each place and time by its two light directions. The overlap of the two neighbors' pasts is then exactly the past of the reading before (`action_behind_next_reading_on_a_line`). So this is step 2 with nothing left over, and not a second proof.
 
@@ -34,7 +34,7 @@
 
 next = now + (now − before) + (left − now) + (right − now) + own.
 
-The clock goes on as it went, and is pulled straight, by one for each step of gap to either side. At this strength the reading now drops out. Nobody put in that a clock keeps its motion or feels its neighbors.
+The clock goes on as it went, and is pulled straight, by one for each step of gap to either side. At this strength the reading now drops out: it comes in twice from going on, and goes out once to each side. So any number may stand for it. The theorem speaks of left, right and before, and doesn't say what the reading now has to be. Nobody put in that a clock keeps its motion or feels its neighbors.
 
 **5. Arrows.** Let pairs be born at events, and let each half go its own way. What a pair holds here and there is
 
@@ -69,7 +69,7 @@ Every way to the next place comes through one of the places before. So one side'
 
 ## Where it stops, and what was tried besides
 
-- **More directions: a miss for clocks.** Of the neighborhoods tried, on a plane the four nearest places and the four corners, in space the six nearest and the eight corners, none has a tick at any strengths (check C7, five rows deep; not proved). The overlaps of the neighbors' pasts are no longer the past of one reading. For arrows step 5 holds in any number of directions. For clocks one would have to say how much an event counts by the way it reaches a reading, and that would be put in by hand.
+- **More directions: a miss for clocks.** Of the neighborhoods tried, on a plane the four nearest places and the four corners, in space the six nearest and the eight corners, none has a tick at any strengths. The check is exact for these four: it works in fractions, and a log five rows deep already rules out every strength (check C7). It says nothing of other neighborhoods, and it isn't a Lean proof. The overlaps of the neighbors' pasts are no longer the past of one reading. For arrows step 5 holds in any number of directions. For clocks one would have to say how much an event counts by the way it reaches a reading, and that would be put in by hand.
 - **The strength isn't free.** Of 961 pairs of strengths tried, only one to the left and one to the right can count events once (check C5).
 - **Balance of pushes: empty as a reason.** If the pushes balance for each reading, they balance over all pages together. Two pages may still miss by opposite amounts (check B1).
 - **A clock at rest.** It counts its mass times its time, which is an action too. But a clock that counts only its own events shares nothing with a far one (check C8). The clock of this page counts everything it has heard of.

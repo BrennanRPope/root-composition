@@ -44,18 +44,10 @@ theorem step_of_each_event_holds_on_every_page {K : Type} [Lean.Grind.CommRing K
 
 /-! ## 2. Clocks: each event counted once -/
 
-/-- A whole-number sum, in the words of the sum moves. -/
-theorem sum_eq_sumL : ∀ l : List Int, l.sum = sumL l
-  | [] => List.sum_nil
-  | a :: l => List.sum_cons.trans (congrArg (a + ·) (sum_eq_sumL l))
-
-/-- The total action of the events that pass a test. -/
-def actionOf (events : List E) (action : E → Int) (test : E → Bool) : Int := (events.map fun e => action e * countIf (test e)).sum
-
 /-- What a page of the far reading j counts: the events that aren't already behind j. -/
 theorem jointAction_equal_own_action_there_add_rest (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) (events : List E) :
-    jointAction events action here there i j = ownAction events action there j + sumL (events.map fun e => action e * countIf (!there e j) * countIf (here e i)) := by
-  rw [jointAction, ownAction, sum_eq_sumL, sum_eq_sumL, ← sumL_map_add]
+    jointAction events action here there i j = actionOf events action (there · j) + sumL (events.map fun e => action e * countIf (!there e j) * countIf (here e i)) := by
+  rw [jointAction, actionOf, sum_eq_sumL, sum_eq_sumL, ← sumL_map_add]
   refine congrArg sumL (List.map_congr_left fun e _ => ?_)
   cases here e i <;> cases there e j <;> (simp only [countIf, circK, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring)
 
@@ -184,9 +176,8 @@ theorem step_of_pair_arrow_on_every_page {K : Type} [Lean.Grind.CommRing K] {way
 /-- **What two clocks share is such a table too.** Plain words: for a clock an event counts one if it is behind the reading, and nought if not. The action behind either of two
 readings is each one's own, less a table of the same form as the arrows'. Formally: `jointAction` = own here + own there − `pairTable` of the actions with one and nought. -/
 theorem jointAction_equal_own_actions_minus_pairTable (events : List E) (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) :
-    jointAction events action here there i j = ownAction events action here i + ownAction events action there j - pairTable events action (fun e i => countIf (here e i)) (fun e j => countIf (there e j)) i j := by
-  rw [jointAction_equal_own_add_own_minus_action_behind_both]
-  rw [sum_eq_sumL]
+    jointAction events action here there i j = actionOf events action (here · i) + actionOf events action (there · j) - pairTable events action (fun e i => countIf (here e i)) (fun e j => countIf (there e j)) i j := by
+  rw [jointAction_equal_own_add_own_minus_action_behind_both, show actionOf events action (fun e => here e i && there e j) = sumL _ from sum_eq_sumL _]
   refine congrArg (_ - ·) (congrArg sumL (List.map_congr_left fun e _ => ?_))
   show action e * countIf (here e i && there e j) = action e * countIf (there e j) * countIf (here e i)
   cases here e i <;> cases there e j <;> (simp only [countIf, Bool.and_true, Bool.and_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring)

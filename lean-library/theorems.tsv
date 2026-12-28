@@ -3105,6 +3105,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.sumL_map_mul_right	prope
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.sumL_map_one	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.sumL_map_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.sumL_swap	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.sum_eq_sumL	
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.wpow_add_copies	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.wpow_mul_copies	propext
 FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves	Moves.wpow_of_composition	propext

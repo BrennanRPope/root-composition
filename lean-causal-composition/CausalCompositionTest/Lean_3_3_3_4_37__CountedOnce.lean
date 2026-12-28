@@ -1,15 +1,9 @@
 /-
-  Worked values for 3.3.3.4.37: actions behind a reading, what is behind what on a line, a pair's table. docs/TESTS.md.
+  Worked values for 3.3.3.4.37: what is behind what on a line, a pair's table. docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_37__CountedOnce
 
 open CountedOnce LogOfEvents
-
--- The actions 5, 7 and 11 of three events: all, those from the second on, none.
-def action (e : Nat) : Int := if e = 0 then 5 else if e = 1 then 7 else 11
-#guard actionOf [0, 1, 2] action (fun _ => true) == 23
-#guard actionOf [0, 1, 2] action (fun e => 1 ≤ e) == 18
-#guard actionOf [0, 1, 2] action (fun _ => false) == 0
 
 -- By light directions: (1, 2) is behind (3, 2) and behind itself. (4, 0) isn't behind (3, 2), and neither is (0, 3): both lie to the side.
 #guard behindOnLine (1, 2) (3, 2) && behindOnLine (3, 2) (3, 2)
