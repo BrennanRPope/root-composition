@@ -27,6 +27,10 @@ def newsAtReading (e : Nat) : Int := if e = 1 then 7 else 1
 -- An even log, two steps by two. It is written in order; read the other way round it isn't.
 def evenLog : List (Int × Int) := [(1, 1), (1, 0), (0, 1), (0, 0)]
 #guard decide (evenLog.Pairwise fun later earlier => squareBehind later earlier = false) && !decide (evenLog.reverse.Pairwise fun later earlier => squareBehind later earlier = false)
+-- The same log, row after row, and one that isn't square: three steps by two. Weight 3 there: 1 + 6 · 3 + 3 · 9 = 46, and six events heard of.
+#guard squaresInRows 2 2 == evenLog && squaresInRows 3 2 == [(2, 1), (2, 0), (1, 1), (1, 0), (0, 1), (0, 0)] && squaresInRows 0 2 == [] && squaresInRows 2 0 == []
+#guard arrowAtCorner (fun _ => (3 : Int)) (squaresInRows 3 2) (3, 2) == 46 && TurnsMakeTheTick.overZigzags 3 2 (fun turns => (3 : Int) ^ turns) == 46
+#guard LogOfEvents.actionOf (squaresInRows 3 2) (fun _ => (1 : Int)) (squareBehind · (3, 2)) == 6
 -- Weight 3: nothing, four single events, and one path through (0, 0) and (1, 1): 1 + 12 + 9. The zigzags of two steps each way give the same.
 #guard arrowAtCorner (fun _ => (3 : Int)) evenLog (2, 2) == 22 && TurnsMakeTheTick.overZigzags 2 2 (fun turns => (3 : Int) ^ turns) == 22
 -- Four events heard of after two ticks.

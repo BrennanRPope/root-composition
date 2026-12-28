@@ -7,14 +7,14 @@
 
   An arrow goes through a log from event to event. Each event has a weight, and so does the news from one event to another. A path's arrow is these weights, multiplied, and the
   arrows of all paths are added. That is quantum theory's own rule, and it is put in.
-  1. The piece. `every_path_has_one_last_event`: in any finite log, sort the paths by their last event. The total is the arrow that came straight, and for each event, once, what
-     that event sends on.
-  2. Any log in which news arrives whole. `arrows_added_equal_straight_add_action_behind`: the total is one of 3.3.3.4.37's totals, with what an event sends on as its action. So
+  1. The piece. `every_path_has_one_last_event`: in any finite log, sort the paths by their last event. The total is the arrow that came straight, and for each event the
+     news of what it sends on. No path is counted twice.
+  2. Any log in which news arrives whole. Then each event behind counts just once. `arrows_added_equal_straight_add_action_behind`: the total is one of 3.3.3.4.37's totals, with what an event sends on as its action. So
      `arrow_at_next_reading_on_every_page` is the theorem of that page.
   3. A line. `arrow_goes_round_little_square_of_events`: round a little square of light, what is left over is what the event inside sends on. On an even log these paths add up as the
      zigzags of 4.1.7.4 do: `zigzags_add_up_as_paths_through_little_squares`.
-  4. Relativity. `straight_clock_has_heard_of_its_ticks_squared`: on an even log a straight clock has heard of as many events as its ticks, squared. With events so light that two of
-     them weigh nothing, the total arrow is one and the weight for each of these.
+  4. Relativity. `straight_clock_has_heard_of_its_ticks_squared`: on an even log a straight clock has heard of as many events as its ticks, squared. That is a count of its own.
+     `arrow_through_light_events_holds_ticks_squared`, from the piece: with events so light that two of them weigh nothing, the total arrow is one and the weight for each of these.
 
   Assumed: that arrows of different paths add; that a path's arrow is a product; in 2 to 4, that news arrives whole from every event behind; and how much an event weighs. Nothing here
   says that a clock's reading is such a total, and nothing is said of clocks that pull each other.
@@ -58,8 +58,8 @@ theorem arrowsAdded_cons (start weight : E → K) (link : E → E → K) (last :
   rw [← sumL_map_mul, ← sumL_map_mul]; rfl
 
 /-- **Every path has one last event.** Plain words: let an arrow go through a log from event to event, in every way it can. Sort the paths by the last event on them. Some paths have none:
-that is the arrow that came straight. Every other path has just one. So the total is the arrow that came straight, and for each event, once, the news of what it sends on. Nothing has to
-be said about counting. Shape: a river's water at the mouth, sorted by the last bridge it went under. Formally: with ψ(news) the sum over all paths,
+that is the arrow that came straight. Every other path has just one. So the total is the arrow that came straight, and for each event, once, the news of what it sends on. No path is counted
+twice, and nobody has to say so. How much of an event's news arrives is left open: that each counts just once takes news that arrives whole. Shape: a river's water at the mouth, sorted by the last bridge it went under. Formally: with ψ(news) the sum over all paths,
 ψ(news) = straight + Σₑ news(e)·weight(e)·ψ(link(·, e)), for any finite log in whose order no event has news of itself or of a later one. *Known:* a sum over paths taken apart at its
 last step. -/
 theorem every_path_has_one_last_event (start weight : E → K) (link : E → E → K) {log : List E} (no_news_of_later : log.Pairwise fun later earlier => link later earlier = 0) (no_news_of_itself : ∀ e ∈ log, link e e = 0)
@@ -173,8 +173,81 @@ structure EvenLog (log : List (Int × Int)) (right left : Nat) : Prop where
   every_square : ∀ r < right, ∀ l < left, ((r : Int), (l : Int)) ∈ log
   after_start : ∀ e ∈ log, 0 ≤ e.1 ∧ 0 ≤ e.2
 
+/-- One row of little squares, all as many steps to the right, the latest first. -/
+def squaresInRow (right : Nat) : Nat → List (Int × Int)
+  | 0 => []
+  | left + 1 => ((right : Int), (left : Int)) :: squaresInRow right left
+
+/-- **The little squares of a grid, row after row**, the latest first: an even log of any size. -/
+def squaresInRows : Nat → Nat → List (Int × Int)
+  | 0, _ => []
+  | right + 1, left => squaresInRow right left ++ squaresInRows right left
+
+theorem mem_squaresInRow {r left : Nat} {e : Int × Int} : e ∈ squaresInRow r left ↔ ∃ l < left, e = ((r : Int), (l : Int)) := by
+  induction left with
+  | zero => exact ⟨fun h => (List.not_mem_nil h).elim, fun ⟨_, h, _⟩ => (Nat.not_lt_zero _ h).elim⟩
+  | succ left known =>
+    rw [squaresInRow, List.mem_cons, known]
+    constructor
+    · rintro (h | ⟨l, inside, h⟩)
+      · exact ⟨left, Nat.lt_succ_self left, h⟩
+      · exact ⟨l, Nat.lt_succ_of_lt inside, h⟩
+    · rintro ⟨l, inside, h⟩
+      by_cases last : l = left
+      · subst last; exact .inl h
+      · exact .inr ⟨l, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ inside) last, h⟩
+
+theorem mem_squaresInRows {right left : Nat} {e : Int × Int} : e ∈ squaresInRows right left ↔ ∃ r < right, ∃ l < left, e = ((r : Int), (l : Int)) := by
+  induction right with
+  | zero => exact ⟨fun h => (List.not_mem_nil h).elim, fun ⟨_, h, _⟩ => (Nat.not_lt_zero _ h).elim⟩
+  | succ right known =>
+    rw [squaresInRows, List.mem_append, mem_squaresInRow, known]
+    constructor
+    · rintro (h | ⟨r, inside, h⟩)
+      · exact ⟨right, Nat.lt_succ_self right, h⟩
+      · exact ⟨r, Nat.lt_succ_of_lt inside, h⟩
+    · rintro ⟨r, inside, h⟩
+      by_cases last : r = right
+      · subst last; exact .inl h
+      · exact .inr ⟨r, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ inside) last, h⟩
+
+/-- **There is an even log of every size**: the little squares written row after row. -/
+theorem squaresInRows_evenLog (right left : Nat) : EvenLog (squaresInRows right left) right left where
+  in_order := by
+    have never {later earlier : Int × Int} (le : earlier.1 ≤ later.1) : squareBehind later earlier = false := by
+      have not_below : ¬ later.1 ≤ earlier.1 - 1 := fun below => Int.lt_irrefl _ (Int.lt_of_le_of_lt (Int.le_trans le below) (Int.sub_one_lt_of_le (Int.le_refl _)))
+      simp only [squareBehind, behindOnLine, not_below, decide_false, Bool.false_and]
+    have row (r left : Nat) : WrittenInOrder (squaresInRow r left) := by
+      induction left with
+      | zero => exact List.Pairwise.nil
+      | succ left known => exact List.pairwise_cons.2 ⟨fun e among => by obtain ⟨_, _, same⟩ := mem_squaresInRow.1 among; exact never (same ▸ Int.le_refl _), known⟩
+    induction right with
+    | zero => exact List.Pairwise.nil
+    | succ right known =>
+      refine List.pairwise_append.2 ⟨row right left, known, fun later one earlier other => ?_⟩
+      obtain ⟨_, _, rfl⟩ := mem_squaresInRow.1 one
+      obtain ⟨r, inside, _, _, rfl⟩ := mem_squaresInRows.1 other
+      exact never (Int.ofNat_le.2 (Nat.le_of_lt inside))
+  once := by
+    have row (r left : Nat) : (squaresInRow r left).Nodup := by
+      induction left with
+      | zero => exact List.nodup_nil
+      | succ left known =>
+        refine List.nodup_cons.2 ⟨fun among => ?_, known⟩
+        obtain ⟨l, inside, same⟩ := mem_squaresInRow.1 among
+        exact Nat.lt_irrefl l ((Int.ofNat.inj (Prod.mk.inj same).2) ▸ inside)
+    induction right with
+    | zero => exact List.nodup_nil
+    | succ right known =>
+      refine List.nodup_append.2 ⟨row right left, known, fun one first other second same => ?_⟩
+      obtain ⟨_, _, rfl⟩ := mem_squaresInRow.1 first
+      obtain ⟨r, inside, _, _, again⟩ := mem_squaresInRows.1 second
+      exact Nat.lt_irrefl r ((Int.ofNat.inj (Prod.mk.inj (same.trans again)).1) ▸ inside)
+  every_square := fun r inside l within => mem_squaresInRows.2 ⟨r, inside, l, within, rfl⟩
+  after_start := fun _ among => by obtain ⟨r, _, l, _, rfl⟩ := mem_squaresInRows.1 among; exact ⟨Int.natCast_nonneg r, Int.natCast_nonneg l⟩
+
 /-- Two tables on the grid of light are one if they agree along both edges and go round every little square alike. -/
-theorem eq_of_zero_of_succ {right left : Nat} {F G : Nat → Nat → K} (left_edge : ∀ l, F 0 l = G 0 l) (right_edge : ∀ r, F r 0 = G r 0)
+theorem tables_with_same_edges_and_little_squares_are_equal {right left : Nat} {F G : Nat → Nat → K} (left_edge : ∀ l, F 0 l = G 0 l) (right_edge : ∀ r, F r 0 = G r 0)
     (square : ∀ r < right, ∀ l < left, F r l = G r l → F (r + 1) (l + 1) + F r l - F r (l + 1) - F (r + 1) l = G (r + 1) (l + 1) + G r l - G r (l + 1) - G (r + 1) l) :
     ∀ r ≤ right, ∀ l ≤ left, F r l = G r l := by
   intro r
@@ -211,7 +284,7 @@ a corner add up to the same as the paths through the events in those squares. So
 `arrowAtCorner` on an `EvenLog`. That zigzags go round a little square is 4.1.7.4's own count. -/
 theorem zigzags_add_up_as_paths_through_little_squares {log : List (Int × Int)} {right left : Nat} (even : EvenLog log right left) (weight : K) :
     TurnsMakeTheTick.overZigzags right left (fun turns => weight ^ turns) = arrowAtCorner (fun _ => weight) log (right, left) := by
-  refine (eq_of_zero_of_succ (right := right) (left := left) (F := fun r l => arrowAtCorner (fun _ => weight) log ((r : Int), (l : Int))) (G := fun r l => TurnsMakeTheTick.overZigzags r l fun turns => weight ^ turns)
+  refine (tables_with_same_edges_and_little_squares_are_equal (right := right) (left := left) (F := fun r l => arrowAtCorner (fun _ => weight) log ((r : Int), (l : Int))) (G := fun r l => TurnsMakeTheTick.overZigzags r l fun turns => weight ^ turns)
     (fun l => ?_) (fun r => ?_) (fun r inside l within near => ?_) right (Nat.le_refl _) left (Nat.le_refl _)).symm
   · show arrowAtCorner _ log _ = _
     rw [arrowAtCorner_eq_one_add_actionOf _ even.in_order, actionOf_edge even.after_start _ (.inl rfl), TurnsMakeTheTick.overZigzags_zero_left, Lean.Grind.Semiring.pow_zero]; constructive_ring
@@ -231,7 +304,7 @@ attribute [local instance] Lean.Grind.Semiring.natCast
 
 /-- How many events an even log has behind a corner: the steps to the right times the steps to the left. -/
 theorem number_heard_of_in_even_log {log : List (Int × Int)} {right left : Nat} (even : EvenLog log right left) : actionOf log (fun _ => (1 : K)) (squareBehind · (right, left)) = right * left := by
-  refine eq_of_zero_of_succ (right := right) (left := left) (F := fun r l => actionOf log (fun _ => (1 : K)) (squareBehind · ((r : Int), (l : Int)))) (G := fun r l => (r : K) * l)
+  refine tables_with_same_edges_and_little_squares_are_equal (right := right) (left := left) (F := fun r l => actionOf log (fun _ => (1 : K)) (squareBehind · ((r : Int), (l : Int)))) (G := fun r l => (r : K) * l)
     (fun l => ?_) (fun r => ?_) (fun r inside l within _ => ?_) right (Nat.le_refl _) left (Nat.le_refl _)
   · show actionOf _ _ _ = _
     rw [actionOf_edge even.after_start _ (.inl rfl), Lean.Grind.Semiring.natCast_zero]; constructive_ring
@@ -257,16 +330,19 @@ theorem arrow_through_light_events_counts_them {weight : K} (light : weight * we
   rw [actionOf, actionOf, sum_eq_sumL, sum_eq_sumL, ← sumL_map_mul]
   exact congrArg (fun rest => 1 + sumL rest) (List.map_congr_left fun e _ => by constructive_ring)
 
-/-- **A straight clock has heard of its ticks squared.** For relativity. Plain words: take a straight clock of whole ticks whose two light readings are whole numbers of steps, on an even log. The events it has heard
-of since its start are as many as its ticks, squared. So the count is not the clock's time, and it is tied to it, and every observer whose light readings are whole steps finds the same. And the arrow holds that
-number: with light events the total arrow at the clock's end is one, and the weight for each of them. Shape: the rectangle of 4.1.7.2, with an event in each of its little squares. -/
+/-- **A straight clock has heard of its ticks squared.** For relativity. Plain words: take a straight clock of whole ticks whose two light readings are whole numbers of steps, on a log that is even on the grid
+of those readings. The events it has heard of since its start are as many as its ticks, squared. So the count is not the clock's time, and it is tied to it. Shape: the rectangle of 4.1.7.2, with an event in
+each of its little squares, the places where 4.1.7.4's zigzags can turn back once. The even log is put in by hand, and one log isn't even on the grid of every observer. -/
 theorem straight_clock_has_heard_of_its_ticks_squared {c : Fraction} {step : SpeedRuler.V} {ticks right left : Nat} (whole : TicksAlongAPath.WholeTicks c step ticks) (forward : SpeedRuler.plus c step = right)
-    (backward : SpeedRuler.minus c step = left) {log : List (Int × Int)} (even : EvenLog log right left) :
-    actionOf log (fun _ => (1 : Fraction)) (squareBehind · (right, left)) = (ticks : Fraction) * ticks
-      ∧ ∀ {weight : K}, weight * weight = 0 → arrowAtCorner (fun _ => weight) log (right, left) = 1 + weight * (ticks * ticks) := by
+    (backward : SpeedRuler.minus c step = left) {log : List (Int × Int)} (even : EvenLog log right left) : actionOf log (fun _ => (1 : Fraction)) (squareBehind · (right, left)) = (ticks : Fraction) * ticks := by
+  rw [number_heard_of_in_even_log even, ← whole.2.2, forward, backward]
+
+/-- **With light events, the arrow at a straight clock's end holds its ticks squared.** For relativity, and from the last event. Plain words: give each event so little weight that two of them together weigh
+nothing. Then the total arrow at the clock's end is one, and the weight for each event it has heard of. Formally: ψ = 1 + w·ticks², for w·w = 0. -/
+theorem arrow_through_light_events_holds_ticks_squared {c : Fraction} {step : SpeedRuler.V} {ticks right left : Nat} (whole : TicksAlongAPath.WholeTicks c step ticks) (forward : SpeedRuler.plus c step = right)
+    (backward : SpeedRuler.minus c step = left) {log : List (Int × Int)} (even : EvenLog log right left) {weight : K} (light : weight * weight = 0) :
+    arrowAtCorner (fun _ => weight) log (right, left) = 1 + weight * (ticks * ticks) := by
   have squared : right * left = ticks * ticks := (OrderedFieldFacts.natCast_inj (α := Fraction)).1 (by rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_mul, ← whole.2.2, forward, backward])
-  refine ⟨?_, fun light => ?_⟩
-  · rw [number_heard_of_in_even_log even, ← whole.2.2, forward, backward]
-  · rw [arrow_through_light_events_counts_them light even.in_order, number_heard_of_in_even_log even, ← Lean.Grind.Semiring.natCast_mul, squared, Lean.Grind.Semiring.natCast_mul]
+  rw [arrow_through_light_events_counts_them light even.in_order, number_heard_of_in_even_log even, ← Lean.Grind.Semiring.natCast_mul, squared, Lean.Grind.Semiring.natCast_mul]
 
 end OneLastEvent

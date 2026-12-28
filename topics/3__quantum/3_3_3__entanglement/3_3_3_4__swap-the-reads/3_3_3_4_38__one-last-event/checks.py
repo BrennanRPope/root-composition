@@ -37,27 +37,30 @@ check("W1 sorted by the last event", ok == tried and wrong < tried // 5, f"{ok} 
 
 # W2. So the rule of 3.3.3.4.37 holds for arrows in any log and on every page: own is what the new event sends on.
 ok = tried = with_extra = 0
-def cut_arrow(cut, w):
-    come = {}
-    for e in cut_order(cut): come[e] = (1 + sum(w[f] * come[f] for f in cut[e])) % P
-    return come
-def cut_order(past): return sorted(past, key=lambda e: len(past[e]))
+def by_last_event(past, w):
+    """Every path through the log listed one by one, and its arrow put under its last event."""
+    sums = dict.fromkeys(past, 0)
+    for last in past:
+        stack = [(last, w[last])]
+        while stack:
+            e, arrow = stack.pop(); sums[last] += arrow; stack += [(f, arrow * w[f] % P) for f in past[e]]
+    return sums
 for _ in range(300):
     past = {}                                               # a grown log: each event has two earlier ones as parents, no places at all
-    for e in range(12):
+    for e in range(9):
         par = rng.sample(range(e), 2) if e > 1 else list(range(e))
         past[e] = set().union(*({q} | past[q] for q in par)) if par else set()
-    w = {e: rng.randrange(1, P) for e in past}; come = cut_arrow(past, w)
-    total = lambda cut: (1 + sum(w[e] * come[e] for e in cut)) % P
+    w = {e: rng.randrange(1, P) for e in past}; listed = by_last_event(past, w)
+    total = lambda cut: (1 + sum(listed[e] for e in cut)) % P
     down = lambda e: past[e] | {e}
     new = max(past); a, b = [q for q in past[new] if not any(q in past[x] for x in past[new])][:2] if len([q for q in past[new] if not any(q in past[x] for x in past[new])]) > 1 else (None, None)
     if a is None or not (past[a] & past[b]): continue
     before = rng.choice(sorted(past[a] & past[b]))
     for far in past:
-        extra = (down(a) & down(b)) - down(before) - down(far); own = 0 if new in down(far) else w[new] * come[new]
+        extra = (down(a) & down(b)) - down(before) - down(far); own = 0 if new in down(far) else w[new] * total(past[new])
         T = lambda r: total(down(r) | down(far))
-        ok += T(new) == (T(a) + T(b) - T(before) + own - sum(w[e] * come[e] for e in extra)) % P; tried += 1; with_extra += bool(extra)
-check("W2 the same rule for arrows, on every page", ok == tried and with_extra, f"{ok} of {tried} pages of grown logs without places; {with_extra} of them have something extra")
+        ok += T(new) == (T(a) + T(b) - T(before) + own - sum(w[e] * total(past[e]) for e in extra)) % P; tried += 1; with_extra += bool(extra)
+check("W2 the same rule for arrows, on every page", ok == tried and with_extra, f"{ok} of {tried} pages of grown logs without places, every path listed; {with_extra} of them have something extra")
 
 # W3. An even log: the rule of 4.1.7.4 is that rule. Squares are events, corners are readings.
 w0 = F(-1, 9); size = 9
@@ -66,17 +69,30 @@ words = lambda u, v: [[i in at for i in range(u + v)] for at in itertools.combin
 listed = all(arrow[u, v] == sum(w0 ** sum(a and not b for a, b in zip(z, z[1:])) for z in words(u, v)) for u in range(6) for v in range(6))
 last = all(arrow[u, v] == 1 + sum(w0 * arrow[a, b] for a in range(u) for b in range(v)) for u, v in arrow)
 square = all(arrow[u + 1, v + 1] + arrow[u, v] == arrow[u, v + 1] + arrow[u + 1, v] + w0 * arrow[u, v] for u in range(size) for v in range(size))
-one = all(sum(1 for a in range(u) for b in range(v)) == u * v == math.comb(u, 1) * math.comb(v, 1) for u, v in arrow)
+one = all(sum(sum(a and not b for a, b in zip(z, z[1:])) == 1 for z in words(u, v)) == len([(a, b) for a in range(u) for b in range(v)]) for u in range(6) for v in range(6))
 check("W3 zigzags are such a total", listed and last and square and one, "every zigzag listed, up to five steps each way; arrow = 1 + weight x arrow at the near corner of every little square behind; the zigzags with one turn back are u x v, the straight path's ticks squared")
 
-# W4. The count isn't the clock's time. Even log: count = ticks squared, and ticks don't step like it. The longest run of events does on its own page only.
-sq = lambda u, v: u * v
-even = all(sq(u + 1, v + 1) == sq(u, v + 1) + sq(u + 1, v) - sq(u, v) + 1 for u in range(8) for v in range(8))
-ticks = [math.sqrt((u + 1) * (v + 1)) + math.sqrt(u * v) - math.sqrt(u * (v + 1)) - math.sqrt((u + 1) * v) for u in range(1, 6) for v in range(1, 6)]
-run = lambda u, v: u + v
-own_page = all(run(u + 1, v + 1) + run(u, v) == run(u, v + 1) + run(u + 1, v) for u in range(8) for v in range(8))
-pages = {far: all(max(run(u + 1, v + 1), far) + max(run(u, v), far) == max(run(u, v + 1), far) + max(run(u + 1, v), far) for u in range(8) for v in range(8)) for far in range(0, 17)}
-check("W4 a clock that ticks alone and not on every page", even and own_page and max(ticks) - min(ticks) > .05 and not all(pages.values()) and pages[0], f"the longest run (latest heard, plus one) ticks on its own page and fails on {sum(not v for v in pages.values())} of {len(pages)} pages; the straight path's ticks fail on their own page already ({min(ticks):.2f} to {max(ticks):.2f} left over)")
+# W4. Two even logs on a line, and two ways to keep time: count the events behind, or take the longest run of them (the latest number heard, plus one). Both worked out from the events.
+S = 7
+def keep_time(events, behind, before):
+    """At each corner: how many events are behind, and the longest run of them."""
+    run = {}
+    for e in sorted(events, key=sum): run[e] = 1 + max((run[f] for f in run if before(f, e)), default=0)
+    corners = [(u, v) for u in range(S + 1) for v in range(S + 1)]
+    return {c: sum(behind(e, c) for e in events) for c in corners}, {c: max((run[e] for e in events if behind(e, c)), default=0) for c in corners}
+grid = [(a, b) for a in range(S + 1) for b in range(S + 1)]
+at_crossings = keep_time(grid, lambda e, c: e[0] <= c[0] and e[1] <= c[1], lambda f, e: f != e and f[0] <= e[0] and f[1] <= e[1])
+in_squares = keep_time(grid, lambda e, c: e[0] < c[0] and e[1] < c[1], lambda f, e: f[0] < e[0] and f[1] < e[1])
+squares = [(u, v) for u in range(S) for v in range(S)]
+def misses(t, own, far=0):
+    """Little squares round which the amount behind either of two readings, one of them a far one, doesn't tick."""
+    t = {c: max(x, far) for c, x in t.items()}
+    return sum(t[u + 1, v + 1] + t[u, v] != t[u, v + 1] + t[u + 1, v] + own for u, v in squares)
+counts = misses(at_crossings[0], 1) == 0 == misses(in_squares[0], 1) and all(x == u * v for (u, v), x in in_squares[0].items())
+fars = sorted(set(at_crossings[1].values())); far_misses = sum(misses(at_crossings[1], 0, far) > 0 for far in fars)
+home = misses(in_squares[1], 0); ticks = {c: math.sqrt(c[0] * c[1]) for c in in_squares[1]}
+left_over = [ticks[u + 1, v + 1] + ticks[u, v] - ticks[u, v + 1] - ticks[u + 1, v] for u, v in squares if u and v]
+check("W4 a clock that ticks alone and not on every page", counts and misses(at_crossings[1], 0) == 0 and far_misses > len(fars) // 2 and home > 0 and max(left_over) - min(left_over) > .05, f"with an event at every crossing, the longest run ticks on its own page and fails on {far_misses} of {len(fars)} pages of a far clock; with one event in each little square it fails on its own page already, at {home} of {len(squares)} squares. The count ticks on both. The straight path's own ticks don't ({min(left_over):.2f} to {max(left_over):.2f} left over)")
 
 # W5. One write at a time. An amount for each state of the log; each event changes it by the same whatever else is written out of its reach. How many such amounts are there?
 def rank(rows):

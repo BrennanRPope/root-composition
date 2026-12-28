@@ -1,10 +1,10 @@
 PASS  W1 sorted by the last event: 360 of 360 readings: all paths listed one by one (up to 124 of them), against each event behind counted once with what it sends on; counting a path at every event it passes gives something else
-PASS  W2 the same rule for arrows, on every page: 1068 of 1068 pages of grown logs without places; 184 of them have something extra
+PASS  W2 the same rule for arrows, on every page: 720 of 720 pages of grown logs without places, every path listed; 93 of them have something extra
 PASS  W3 zigzags are such a total: every zigzag listed, up to five steps each way; arrow = 1 + weight x arrow at the near corner of every little square behind; the zigzags with one turn back are u x v, the straight path's ticks squared
-PASS  W4 a clock that ticks alone and not on every page: the longest run (latest heard, plus one) ticks on its own page and fails on 15 of 17 pages; the straight path's ticks fail on their own page already (0.05 to 0.17 left over)
-PASS  W5 if an event can't know what it hasn't heard: 12 logs of 6 events, 11 to 36 states: only the totals fit, a start and one amount for each event. The count squared fits 0 of 12 and the longest run 0, though both are the same in every order
+PASS  W4 a clock that ticks alone and not on every page: with an event at every crossing, the longest run ticks on its own page and fails on 13 of 15 pages of a far clock; with one event in each little square it fails on its own page already, at 7 of 49 squares. The count ticks on both. The straight path's own ticks don't (0.04 to 0.17 left over)
+PASS  W5 if an event can't know what it hasn't heard: 12 logs of 6 events, 10 to 24 states: only the totals fit, a start and one amount for each event. The count squared fits 0 of 12 and the longest run 0, though both are the same in every order
 PASS  W6 whole news only on a line: line, strength one: every place reached gets 1. Line at other strengths, plane and space: many values (plane from 0 to 1/2, space from -1/3 to 1/3)
 PASS  N1 the arrow turns with the ticks: turn for each tick 0.19935, twice the angle whose slope is the weight's root: 0.19934
-PASS  N2 most ticks = twice the root of the count, nearly: 100 events: 1.70, 1000 events: 1.85, 10000 events: 1.92; known to close in on 2
-PASS  N3 scattered at random, on average: 10 events: +0.22 against +0.22; 30 events: -0.38 against -0.37; 50 events: -0.32 against -0.33
+PASS  N2 most ticks = twice the root of the count, nearly: 100 events: 1.71, 1000 events: 1.85, 10000 events: 1.93; known to close in on 2
+PASS  N3 scattered at random, on average: 10 events: +0.21 against +0.22; 30 events: -0.38 against -0.37; 50 events: -0.33 against -0.33
 9/9 pass

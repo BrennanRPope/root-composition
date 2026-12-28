@@ -91,7 +91,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_35__LogOfEvents` | 16 | 3 |
 | `CausalComposition.Topics.Lean_3_3_3_4_36__OneSharedAction` | 17 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_37__CountedOnce` | 7 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_38__OneLastEvent` | 19 | 4 |
+| `CausalComposition.Topics.Lean_3_3_3_4_38__OneLastEvent` | 23 | 4 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
