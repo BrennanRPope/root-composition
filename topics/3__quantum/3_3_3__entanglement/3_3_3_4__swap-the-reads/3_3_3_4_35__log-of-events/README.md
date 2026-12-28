@@ -1,8 +1,8 @@
 **Tree [3.3.3.4.35-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
 
-# A log of events, adopted as a reading, and of their actions, under review
+# A log of events, and of their actions: two readings adopted, two proposals under review
 
-**What this is.** How to read the theory's growing log: it is made of events, those who took part are properties of an event, and what each event adds is its *action*, in the physics sense. It was proposed in three parts. **Part 1, the log is made of events, was adopted on Dec 28, 2026, as a [named reading](../../../../../docs/AXIOMS.md#1-the-physics-axioms) and not an axiom. Parts 2 and 3 are [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on them.** No theorem or core result rests on part 1 either. The page also asks what such events give two clocks and two arrows, and proves how far that goes. Parent: [3.3.3.4](../README.md).
+**What this is.** How to read the theory's growing log: it is made of events, those who took part are properties of an event, and what each event adds is its *action*, in the physics sense. It was proposed in three parts. **On Dec 28, 2026, part 1, the log is made of events, and the first half of part 2, each event has an action, were adopted as [named readings](../../../../../docs/AXIOMS.md#1-the-physics-axioms) and not axioms. The other half of part 2, that the action turns an arrow, and part 3 are [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on them.** No theorem or core result rests on the adopted readings either. The page also asks what such events give two clocks and two arrows, and proves how far that goes. Parent: [3.3.3.4](../README.md).
 
 ![Left, a net of dots joined by three coloured lines; some dots lie on two or three lines. Right, two clocks' roads that part and meet three times, with ticks marked. They show 0 and 0, then 10 and 8, then 18 and 18](figures/le1_log_of_events.png)
 
@@ -10,9 +10,9 @@
 
 > **1. The log is made of events** *(adopted, a reading).* An event says what happened. Who took part is a property of it, and of those who took part none comes first.
 >
-> **2. It is a log of actions** *(under review, in two halves).*
-> - *The amount:* each event has an action, an amount.
-> - *The turn:* an event's action turns the arrow that goes through it.
+> **2. It is a log of actions,** in two halves.
+> - *The amount (adopted, a reading):* each event has an action, an amount.
+> - *The turn (under review):* an event's action turns the arrow that goes through it.
 >
 > **3. Where and when are properties of an event too** *(under review).* This part is by itself for a reason: axiom 2a starts from points and their neighbours, and the two aren't squared yet. Nothing on this page uses it.
 
@@ -20,7 +20,9 @@ One participant's record is then a **view**: the events it took part in, in orde
 
 *Picture:* a shop's log says "an order was placed". The order, the customer and the goods are named in that entry. The entry isn't kept in the customer's file and copied to the order's. Ask for one customer, and you get a view. So a collision of two particles is one entry with two names in it. And when the takings are added up, the order counts once, not once for the customer and once for the goods.
 
-**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount is only a number that an event carries.
+**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount is only a number that an event carries. What it would take to earn it is a reason why arrows add and cancel.
+
+**Which amounts are known, and which are put in by hand.** *Known:* one, a clock's tick, which counts as one mark. *Put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike.
 
 **Counted once.** The action behind a reading is the total over all the events that lie behind it, each counted once. That is no part of its own. It is what adding up over events means, since a collection holds each of its events once. *Not everything is such a total.* A clock's own time isn't, if each event counts one: on an even log a straight clock has heard of its ticks *squared* ([3.3.3.4.38](../3_3_3_4_38__one-last-event/README.md)).
 
@@ -115,8 +117,9 @@ So the open question has moved one step on. It was *where would two clocks get a
 - *For more than a reading:* a result that can be had from events with parties and not from records kept one by one. The shared step of clocks that met is a first small one. A proof that clocks made of paths tick page by page would be a strong one: then the straight pull would follow.
 - *Tried since:* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) puts one action that both share in place of the two events placed by hand. A step then comes out by itself, with its signs. That it can be as small as one is a condition there, and that clocks tick page by page is still assumed. [3.3.3.4.37](../3_3_3_4_37__counted-once/README.md) gets the tick on every page on a line, if a clock's reading is the total of the actions behind it, each event once, and assumes that.
 - *Against:* something in the theory that needs a participant's record to hold what no event says.
-- *Part 1 is adopted.* What it allows, and isn't done yet: 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them, and pages about clocks start from shared events. No proof changes.
-- *Parts 2 and 3:* if adopted by the maintainer, they join the named readings of [AXIOMS](../../../../../docs/AXIOMS.md). If withdrawn, the theorems here stay, since none of them rests on a part.
+- *Part 1 and the amount are adopted.* What they allow, and isn't done yet: 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them, and pages about clocks start from shared events. No proof changes.
+- *The turn* waits for a reason why arrows add and cancel. *Part 3* waits until the points and neighbours of axiom 2a can be rebuilt from events alone.
+- *The turn and part 3:* if adopted by the maintainer, they join the named readings of [AXIOMS](../../../../../docs/AXIOMS.md). If withdrawn, the theorems here stay, since none of them rests on a part.
 
 **What it leaves open in the axioms.** Axiom 2a starts from points and their neighbours. Part 3, places as properties of events, would have to be squared with that, and isn't here. Part 1 takes those points as given, and part 2 doesn't need part 3.
 

@@ -5,8 +5,8 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom, and nothing here rests on a reading of the log.
 
-  The page reads the growing log as made of events, with those who took part as properties (a named reading, adopted). That events have actions is a proposal, under review.
-  This file proves what needs neither.
+  The page reads the growing log as made of events, with those who took part as properties and each event with an action (two named readings, adopted).
+  That the action turns an arrow is a proposal, under review. This file proves what needs none of them.
   1. Any events, any parties. `events_leave_same_history_in_every_order`: a log of events has one history whoever takes part and whatever the rule, so bent pulls pass.
      `same_view_in_every_order`: what one of them took part in, in order, is the same in every order in which the log can grow.
   2. The shared step. `clocks_that_disagree_once_share_one_tied_step`: read two clocks since the last event they shared. If they disagree by one step at one meeting and agree
