@@ -1,0 +1,12 @@
+PASS  C1 the four pasts: on a line, what is behind the next reading is what is behind either neighbour, and itself; what is behind both neighbours is what is behind the reading before
+PASS  C2 the tick on every page: next = left + right - before + the new event's own action, on the clock's own count and on what it holds together with each of 12 far readings; 60 logs with actions drawn at random
+PASS  C3 a shared step is one event: between a reading's right edge here and a reading's left edge there one event lies behind both, and the shared step is its action, taken off; not nought in 57 of 60 logs. Counted twice, nothing is shared
+PASS  C4 no order, and not one number: both orders write what is behind either new event; what the tick adds isn't one number for all pages in 60 of 60 logs
+PASS  C5 counting once fixes the strength: of 961 pairs of pulls from -2 to 3 in sixths only one to the left and one to the right fits; with three parents the rest is the actions of the new event and of the reading now
+PASS  C6 what is missed when the log isn't regular: 300 random logs: on every page the tick misses exactly the action of the events that stand behind both neighbours and not behind the reading before (here any event behind both); not nought in 81
+PASS  C7 of five neighborhoods, only the line has a tick: line: a tick; plane, four neighbours: no tick at any strengths; plane, four corners: no tick at any strengths; space, six neighbours: no tick at any strengths; space, eight corners: no tick at any strengths
+PASS  A1 arrows page by page: pairs born at four events, each going its own way with turns at corners: one side's step on each page of the other gives the sum over all paths of the longer log, in either order, and the pair is tied
+PASS  A2 one table for both: for clocks the shared part is (is it behind here) x action x (is it behind there), added over events; for arrows (paths to here) x arrow x (paths to there)
+PASS  B1 total isn't page by page: two pages missed by +2 and -2: moving the reading on all pages at once is balanced, moving it on one page isn't
+PASS  C8 what a resting clock counts: its own events only: nothing shared. The first row only: it reads [1, 2, 3, 4, 5, 6, 7, 8, 9], one more each row
+11/11 pass

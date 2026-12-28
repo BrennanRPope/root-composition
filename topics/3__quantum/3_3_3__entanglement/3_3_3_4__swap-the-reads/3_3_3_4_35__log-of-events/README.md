@@ -105,7 +105,7 @@ So the open question has moved one step on. It was *where would two clocks get a
 ## What would settle it
 
 - *For adopting it:* a result that can be had from events with parties and not from records kept one by one. The shared step of clocks that met is a first small one. A proof that clocks made of paths tick page by page would be a strong one: then the straight pull would follow.
-- *Tried since:* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) puts one action that both share in place of the two events placed by hand. A step then comes out by itself, with its signs. That it can be as small as one is a condition there, and that clocks tick page by page is still assumed.
+- *Tried since:* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) puts one action that both share in place of the two events placed by hand. A step then comes out by itself, with its signs. That it can be as small as one is a condition there, and that clocks tick page by page is still assumed. [3.3.3.4.37](../3_3_3_4_37__counted-once/README.md) gets the tick on every page on a line, if a clock's reading is the total of the actions behind it, each event once, and assumes that.
 - *Against:* something in the theory that needs a participant's record to hold what no event says.
 - *If adopted,* by the maintainer, in any of its parts: the reading joins the named readings of [AXIOMS](../../../../../docs/AXIOMS.md); 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them; pages about clocks start from shared events. No proof changes. *If withdrawn:* the theorems here stay, since none of them rests on it.
 

@@ -268,8 +268,8 @@ theorem evenInStepsOf_sub_of_eq {Q : Int → Int} {c : Int} (even : EvenInStepsO
   constructive_linarith
 
 /-- **The full list of one-gap pulls that hide the order.** Plain words: let every step that two sides share be a multiple of g, and let some of two shared steps make g itself. A pull
-that reads one gap hides the order exactly when it is straight in strides of g and what it adds for such a stride is again a stride in which it is straight. Shape: a staircase whose
-risers fit its own treads. One argument for every g, nought and one included: for g nought every pull is on the list, for g one only the straight ones. Formally: with
+that reads one gap hides the order exactly when it is straight in strides of g and what it adds for such a stride is again a stride in which it is straight. Shape: a staircase, each
+of whose risers is itself a stride in which the stairs are straight. One argument for every g, nought and one included: for g nought every pull is on the list, for g one only the straight ones. Formally: with
 Q(u) the pull in steps, `OrderHiddenOnSharedAction D P P S` exactly when `EvenInStepsOf Q g` and, for every u, `EvenInStepsOf Q (Q(u + g) − Q(u))`. -/
 theorem one_gap_pull_hides_order_if_and_only_if_straight_in_strides_and_in_amounts {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) {Q : Int → Int}
     (one_gap : ∀ u v, pullInSteps D P (u, v) = Q u) {S : A → B → Int} {g : Int} (k : A → A → B → B → Int) (multiples : ∀ a a' b b', sharedStep S a a' b b' = g * k a a' b b')

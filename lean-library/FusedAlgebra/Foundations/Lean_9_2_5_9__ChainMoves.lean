@@ -404,6 +404,11 @@ theorem map_prodL {S : Type} [CommSemiring S] (f : R → S) (one : f 1 = 1) (mul
   rw [← aggregate_mul_eq_prodL, ← aggregate_mul_eq_prodL]
   exact map_aggregate_of_any_operation f one mul l
 
+/-- Core Lean's list sum is this sum. Plain words: adding a list up from the right, under either name, gives the same. Formal: `l.sum = sumL l`. -/
+theorem sum_eq_sumL : ∀ l : List R, l.sum = sumL l
+  | [] => List.sum_nil
+  | a :: l => List.sum_cons.trans (congrArg (a + ·) (sum_eq_sumL l))
+
 theorem sumL_map_add {α : Type} (f g : α → R) (l : List α) :
     sumL (l.map fun x => f x + g x) = sumL (l.map f) + sumL (l.map g) := by
   simp only [← aggregate_zero_eq_sumL]; exact aggregate_zero_map_add l f g

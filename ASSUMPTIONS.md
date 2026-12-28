@@ -90,6 +90,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_34__OneTiedStep` | 19 | 2 |
 | `CausalComposition.Topics.Lean_3_3_3_4_35__LogOfEvents` | 16 | 3 |
 | `CausalComposition.Topics.Lean_3_3_3_4_36__OneSharedAction` | 17 | 0 |
+| `CausalComposition.Topics.Lean_3_3_3_4_37__CountedOnce` | 7 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
@@ -304,7 +305,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1_8__LogFunctions` | 35 | 8 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__LayerAggregates` | 41 | 5 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_9_1__Vectors` | 7 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 47 | 13 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves` | 48 | 14 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery` | 11 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing` | 90 | 49 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples` | 3 | 0 |
