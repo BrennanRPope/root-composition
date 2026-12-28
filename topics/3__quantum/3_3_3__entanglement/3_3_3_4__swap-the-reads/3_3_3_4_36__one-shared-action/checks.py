@@ -114,6 +114,28 @@ for name, S in ACTIONS.items():
 check("A5 the shared step ties arrows", ok and all(ties[n, "half"] == (measure[n] % 2 != 0) and ties[n, "quarter"] == (measure[n] % 4 != 0) for n in ACTIONS),
       "300 squares for each action, with a half and a quarter turn for each step of action: the tie is the formula's, and there is none anywhere exactly when every shared step is a whole number of turns")
 
+# A6: a line of clocks that pull on their neighbours, as a balance of pushes. A step in time counts for, a stretch between neighbours against.
+def total(count, x, left=1, right=1):
+    steps = sum(count(x[t + 1][i] - x[t][i]) for t in range(2) for i in range(5))
+    return steps - sum((left if i == 1 else right if i == 2 else 1) * count(x[t][i + 1] - x[t][i]) for t in range(3) for i in range(4))
+
+
+def push(count, x, **strengths):  # Twice the push on the middle reading: a step up less a step down.
+    moved = lambda by: [[v + by * (t == 1 and i == 2) for i, v in enumerate(row)] for t, row in enumerate(x)]
+    return total(count, moved(1), **strengths) - total(count, moved(-1), **strengths)
+
+
+def missed(x, left=1, right=1):  # By how much the middle reading misses its tick.
+    return x[2][2] - (2 * x[1][2] - x[0][2] + left * (x[1][1] - x[1][2]) + right * (x[1][3] - x[1][2]))
+
+
+half, whole = (lambda d: d * (d + 1) // 2), (lambda d: d * d)
+runs = [[[rng.randrange(-9, 10) for _ in range(5)] for _ in range(3)] for _ in range(500)]
+fits = all(push(half, x) == -2 * missed(x) and push(whole, x) == -4 * missed(x) for x in runs)
+uneven = all(push(half, x, left=1, right=2) == -2 * missed(x, 1, 2) for x in runs)
+check("A6 the tick as a balance of pushes", fits and not uneven and shared(lambda x, y: -half(x - y), 0, 1, 0, 1) == 1 and shared(lambda x, y: -whole(x - y), 0, 1, 0, 1) == 2,
+      f"{len(runs)} runs of five clocks in a line, each link of strength one: squares and triangle numbers give the same balance, which is the tick; neighbours share two steps with the one, a single step with the other; with links of two strengths the triangle numbers no longer fit")
+
 out.append(f"{sum(results.values())}/{len(results)} pass")
 if __name__ == "__main__":
     print("\n".join(out))
