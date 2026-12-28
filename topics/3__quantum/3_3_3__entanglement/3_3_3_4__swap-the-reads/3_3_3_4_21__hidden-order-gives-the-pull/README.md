@@ -99,7 +99,7 @@ A pull P(x, l, r) takes a cell and its two neighbours, whole numbers with a sign
 | **From quantum theory** | a joint table of signed arrows |
 | **Put in by hand** | the joint table, "each branch by itself"; for A, one adding step far away; for B, that the pull feels a neighbour |
 
-**Said beforehand.** The physics of part A is known: rules that don't add would signal (Gisin 1990, Polchinski 1991). The equation behind part B is known too: an operation that trades places with itself is called medial or bisymmetric (Aczél 1946), and with cancelling it is a straight line over a commutative group (Toyoda 1941). A trial of every own-zero pull on the numbers 0, 1, 2, all 19,683, was run before this was written: 45 hide the order from themselves, 24 of those feel a neighbour, and all 24 are straight lines. The other 21 say that "feels a neighbour" is needed or that something else must do its job. No axiom page changes with this page.
+**Said beforehand.** The physics of part A is known: rules that don't add can signal once things are tied (Gisin 1990; Polchinski 1991 on the price of keeping the signals out). The equation behind part B is known too: an operation that trades places with itself is called medial or bisymmetric (Aczél 1946), and with cancelling it is a straight line over a commutative group (Toyoda 1941). A trial of every own-zero pull on the numbers 0, 1, 2, all 19,683, was run before this was written: 45 hide the order from themselves, 24 of those feel a neighbour, and all 24 are straight lines. The other 21 say that "feels a neighbour" is needed or that something else must do its job. No axiom page changes with this page.
 
 ## How the bars came out
 
@@ -151,7 +151,7 @@ The first proof is on whole numbers at dial zero, and it is about a step with it
 
 | Piece | Status |
 |---|---|
-| Rules that don't add would let far-apart partners signal | known: Gisin 1990; Polchinski 1991 |
+| Rules that don't add can let far-apart partners signal | known: Gisin 1990; Polchinski 1991 on the price of keeping the signals out |
 | Operations that trade places with themselves are straight lines, given enough to cancel | known: Aczél 1946; Toyoda 1941 |
 | Two ends with their own times need steps that trade places | known: Dirac 1932; Bloch 1934; for which many-time equations allow it, Petrat and Tumulka 2014 |
 | Midpoints make a straight line | known: Jensen's equation |

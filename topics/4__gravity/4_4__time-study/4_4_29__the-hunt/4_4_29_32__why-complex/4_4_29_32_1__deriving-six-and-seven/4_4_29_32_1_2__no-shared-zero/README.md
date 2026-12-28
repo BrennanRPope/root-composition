@@ -91,8 +91,8 @@ readings drop ([change log](../../../../../../../docs/AXIOM-CHANGELOG.md)). The 
 - Known: the maps of a group that commute with every left shift are exactly the right shifts (standard; the
   centralizer of the left regular action, Cayley). Covariance under a change of frame as the source of linear laws is
   the relativity principle's pattern. Conjugation as the antiunitary escape (Wigner 1931). Nonlinear phase-equivariant
-  evolutions such as z·e^{i g|z|²} (Kerr; Weinberg's nonlinear quantum mechanics, 1989) and the fact that they allow
-  signalling (Gisin 1990; Polchinski 1991).
+  evolutions such as z·e^{i g|z|²} (Kerr; Weinberg's nonlinear quantum mechanics, 1989) and the fact that they can
+  signal (Gisin 1990), with a price for keeping the signals out (Polchinski 1991).
 - Ours (reframing): reading axiom 2's own zero as a symmetry of turns, the Lean proof that it gives axiom 6 on any set
   with no smoothness, and the bound that it needs moves by size, not only by turn.
 

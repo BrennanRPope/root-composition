@@ -52,7 +52,7 @@ This rule isn't new. For each event it is the operation on dial minus one, a + b
 
 **Has it been said before?** The pieces, yes. That an event brings its own action has been supposed for causal sets. A rule of the same shape is known for functionals of fields, and so are pairs that are tied by an action they share. The thing not found is the step here: the action of a shared past as a step between two clocks' readings. See [known vs new](#known-vs-new).
 
-One warning comes from there. The usual action of a causal set belongs to *pairs* of events and not to single ones, and counting once fails for it when the two regions are any sets of events. It holds for pasts, though, and pasts are all this page uses: a past that holds the later event of a pair holds the earlier one too, so no pair is split between two pasts. So counting once doesn't tell whether the amounts sit on events or on pairs. That they sit on events is part 2's own choice.
+One warning comes from there. The usual action of a causal set belongs to *pairs* of events and not to single ones, and counting once fails for it when the two regions are any sets of events. It holds for pasts, though, and pasts are all this page uses (its Lean counting takes any set of events, with an amount on each): a past that holds the later event of a pair holds the earlier one too, so no pair is split between two pasts. So counting once doesn't tell whether the amounts sit on events or on pairs. That they sit on events is part 2's own choice.
 
 ## How much of the theory already reads this way? Most of it
 
@@ -98,7 +98,7 @@ So the open question has moved one step on. It was *where would two clocks get a
 | | |
 |---|---|
 | **Quantum theory** | *Part 1:* a tie is one event with two parties. Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`, 3.3.3.4.13's). *Part 2:* a turn that only the pair gets ties its arrows (`tie_of_shared_turn`, one line of algebra). *Gap:* which action a meeting has, and that it sets the turn |
-| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, one step apart at the second meeting and level at the third, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
+| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, with the same gap at the first and third meetings and one step more at the second, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
 
 `same_view_in_every_order` asks for one thing: of two events with the same participant, one lies behind the other. Take that away and views come in many orders (check E2).
 

@@ -6267,7 +6267,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5; [AXIOMS.md](../
   meeting, which makes it linear while keeping information and the wall don't, and the round 3 bound that the
   operation and the other axioms don't force that reading; round 4's link that the same reading picks rate sync over
   phase sync (that a pull added to a phase can't be linear is elementary).
-- Known (round 5): a nonlinear update would let entangled cells signal (Gisin 1990; Polchinski 1991); every
+- Known (round 5): a nonlinear update can let entangled cells signal (Gisin 1990;
+  Polchinski 1991 on the price of keeping the signals out); every
   decomposition of a mixed state can be steered (Schrödinger 1935; Hughston, Jozsa and Wootters 1993); functions that
   respect averages are affine (elementary). Ours: the core-Lean whole-number proof, with one comparison for every n and
   its mirror, and the reading that it does axiom 6's linearity job. Known (round 6): steering and the
@@ -6283,8 +6284,8 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5; [AXIOMS.md](../
   steering a correlated pair, Jensen's equation (midpoints) on ℤ² forcing an affine map (elementary). Ours: the
   core-Lean, choice-free proof that one shared record of two neighbours and a far cell gives all of no signal on the
   pair, and the miss that steering each neighbour alone lets the cross term through. Known (round 10): no signalling as
-a consequence of locality, the far frame not being an input to local physics (standard in quantum foundations; Gisin
-1990, Polchinski 1991). Ours: the core-Lean, choice-free statement that a tick of the local record summed by members is
+a consequence of locality, the far frame not being an input to local physics (standard in quantum foundations; for
+updates that aren't linear, Gisin 1990, and Polchinski 1991 on the price of keeping the signals out). Ours: the core-Lean, choice-free statement that a tick of the local record summed by members is
 exactly steered no signal, so the pull's meeting rests on own zero, locality and additivity. Known (round 11): the
 parallelogram law makes a form quadratic (Jordan and von Neumann 1935); every decomposition of a mixed state can be
 steered (Hughston, Jozsa and Wootters 1993). Ours: the core-Lean, choice-free route from one four-value shared record

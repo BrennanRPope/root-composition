@@ -13,7 +13,7 @@
   5. `hidden_order_gives_line`: against a far step that adds, sizes are enough, and nothing is left at rest (at dial zero).
 
   Nothing here assumes that a pull sends no signal, or ensemble additivity. Part 1 takes from 2.11's file the words of the condition and two facts of arithmetic: midpoints make a straight line (`midpoint_affine`), and straight lines send no signal and only they do (`affine_pairNoSignal`, `pairNoSignal_affine`). Part 2 then applies 2.11's own last step, `pull_is_meeting_on`, which asks for no signalling as a condition; part 1 supplies it.
-  Known: Gisin 1990 and Polchinski 1991 for 5; operations that trade places with themselves (Aczél 1946, Toyoda 1941) for the rest. See the page's Known vs new.
+  Known: Gisin 1990 for 5, and Polchinski 1991 on the price of keeping the signals out; operations that trade places with themselves (Aczél 1946, Toyoda 1941) for the rest. See the page's Known vs new.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding
 import CausalComposition.Topics.Lean_4_4_29_32_1_4__OwnZeroTick
