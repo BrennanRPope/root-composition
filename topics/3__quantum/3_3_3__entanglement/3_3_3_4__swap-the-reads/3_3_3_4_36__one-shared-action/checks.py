@@ -136,7 +136,7 @@ uneven = all(push(half, x, left=1, right=2) == -2 * missed(x, 1, 2) for x in run
 check("A6 the tick as a balance of pushes", fits and not uneven and shared(lambda x, y: -half(x - y), 0, 1, 0, 1) == 1 and shared(lambda x, y: -whole(x - y), 0, 1, 0, 1) == 2,
       f"{len(runs)} runs of five clocks in a line, each link of strength one: squares and triangle numbers give the same balance, which is the tick; neighbours share two steps with the one, a single step with the other; with links of two strengths the triangle numbers no longer fit")
 
-# A7: a guess at the full list of one-gap pulls, given that every shared step is a multiple of g: straight in strides of g, by amounts that are strides too.
+# A7: the condition of step 6, tried before its proof. Every shared step is a multiple of g; then a one-gap pull has to be straight in strides of g, by amounts that are strides too.
 def hides(pull, g, many=200):
     for _ in range(many):
         x, y = [rng.randrange(-9, 10) for _ in range(4)], [rng.randrange(-9, 10) for _ in range(4)]
