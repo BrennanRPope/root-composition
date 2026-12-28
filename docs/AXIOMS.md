@@ -403,7 +403,9 @@ read the growing log, and no core result rests on them.
   *Beside axiom 2a:* the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and the reading
   doesn't build points out of events. *Beside axiom 2b:* each point still reads its own view against its own zero.
   *Beside axiom 3a:* an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one
-  update that changes two. A neighbour that is only read doesn't take part. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
+  update that changes two. No page works out yet what one event between two points writes at each.
+  *Still open:* what "take part" means. The pages here take it that a neighbour that is only read doesn't take part, since otherwise every tick would be a shared event. That is
+  what the pages do so far, and the adopted reading doesn't settle it. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
 - **Each event has an action** (*adopted Dec 28, 2026; a reading, not an axiom*): each event has an action, an amount.
   *Which amounts are known:* one, a clock's tick, which counts as one mark. That is ordinary physics: the action of a particle left alone goes with its own clock's time
   ([4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md)). *Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes
@@ -778,7 +780,7 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 - **Proposed reading, the second half of (2) (under review):** an event's action turns the arrow that goes through it. This is quantum theory's own rule, put in and not derived.
 - *What it would give:* the work that an amount does. Without it, an action is only a number that an event carries. With it, an event that a pair shares ties their arrows,
   unless its action is a whole turn.
-- *What it would take to earn it:* a reason why arrows add and cancel. As long as that is put in, so is the turn.
+- *What would help earn it:* a reason why arrows add and cancel.
 - *Proved in Lean, whatever becomes of the proposal* (`LogOfEvents`): counted once, the action behind two readings is each one's own, less the action behind both
   (`jointAction_equal_own_add_own_minus_action_behind_both`). In one small log, where two shared events of actions −1 and +1 and the readings they lie behind are
   put in by hand, that is exactly one tied step, of opposite sign to the action behind both (`jointAction_of_smallLog_equal_oneTiedStep`). A turn w that only the

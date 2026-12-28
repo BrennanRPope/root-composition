@@ -20,7 +20,7 @@ One participant's record is then a **view**: the events it took part in, in orde
 
 *Picture:* a shop's log says "an order was placed". The order, the customer and the goods are named in that entry. The entry isn't kept in the customer's file and copied to the order's. Ask for one customer, and you get a view. So a collision of two particles is one entry with two names in it. And when the takings are added up, the order counts once, not once for the customer and once for the goods.
 
-**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount is only a number that an event carries. What it would take to earn it is a reason why arrows add and cancel.
+**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount is only a number that an event carries. What would help earn it is a reason why arrows add and cancel.
 
 **Which amounts are known, and which are put in by hand.** *Known:* one, a clock's tick, which counts as one mark. *Put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike.
 
@@ -30,7 +30,9 @@ One participant's record is then a **view**: the events it took part in, in orde
 
 Each part can be taken or left by itself. Of the two halves of part 2, the amount stands alone, and the turn needs the amount.
 
-**Part 1 beside the axioms.** Nothing in it clashes with them, and three things stay as they are. *Points* ([axiom 2a](../../../../../docs/AXIOMS.md#1-the-physics-axioms)): the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and part 1 doesn't build points out of events. *Own zero* (axiom 2b): each point reads its own view against its own zero. *Locality* (axiom 3a): an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one update that changes two. A neighbour that is only read doesn't take part. What one event between two points writes at each isn't worked out here.
+**Part 1 beside the axioms.** Nothing in it clashes with them, and three things stay as they are. *Points* ([axiom 2a](../../../../../docs/AXIOMS.md#1-the-physics-axioms)): the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and part 1 doesn't build points out of events. *Own zero* (axiom 2b): each point reads its own view against its own zero. *Locality* (axiom 3a): an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one update that changes two. What one event between two points writes at each isn't worked out here.
+
+**Still open: what "take part" means.** The pages here take it that a neighbour that is only read doesn't take part, since otherwise every tick would be a shared event. That is what the pages do so far, and the adopted reading doesn't settle it.
 
 ## The first test: does a shared event's action belong to both?
 
@@ -118,7 +120,7 @@ So the open question has moved one step on. It was *where would two clocks get a
 - *Tried since:* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) puts one action that both share in place of the two events placed by hand. A step then comes out by itself, with its signs. That it can be as small as one is a condition there, and that clocks tick page by page is still assumed. [3.3.3.4.37](../3_3_3_4_37__counted-once/README.md) gets the tick on every page on a line, if a clock's reading is the total of the actions behind it, each event once, and assumes that.
 - *Against:* something in the theory that needs a participant's record to hold what no event says.
 - *Part 1 and the amount are adopted.* What they allow, and isn't done yet: 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them, and pages about clocks start from shared events. No proof changes.
-- *The turn* waits for a reason why arrows add and cancel. *Part 3* waits until the points and neighbours of axiom 2a can be rebuilt from events alone.
+- *The turn:* a reason why arrows add and cancel would help earn it. *Part 3* waits until the points and neighbours of axiom 2a can be rebuilt from events alone.
 - *The turn and part 3:* if adopted by the maintainer, they join the named readings of [AXIOMS](../../../../../docs/AXIOMS.md). If withdrawn, the theorems here stay, since none of them rests on a part.
 
 **What it leaves open in the axioms.** Axiom 2a starts from points and their neighbours. Part 3, places as properties of events, would have to be squared with that, and isn't here. Part 1 takes those points as given, and part 2 doesn't need part 3.
