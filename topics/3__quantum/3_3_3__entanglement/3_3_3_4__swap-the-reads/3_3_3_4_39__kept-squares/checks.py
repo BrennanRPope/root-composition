@@ -1,4 +1,4 @@
-"""3.3.3.4.39, by numbers: which updates keep the squares, which hide their order, and what a kept total can't do. Whole numbers and fractions only."""
+"""3.3.3.4.39, by numbers: which updates keep the squares, which hide their order, what squares that weigh the clocks keep, and what a kept total can't do. Whole numbers and fractions only."""
 import json, os, random
 from fractions import Fraction as F
 
@@ -68,6 +68,19 @@ ok = all(keeps(s, r, lambda j, i, g: s[j][i] * g, r, 4) for s, r in ((net(4), so
 check("R1 with a rest", ok, "200 nets of four clocks, each with a rest: the total less rest x (now + before) is kept")
 low = [total([[0, F(1, 4)], [F(1, 4), 0]], [1, 0], [x, x], [x, x]) for x in (1, 10, 100, 1000)]
 check("R2 and no floor", low == [-4, -40, -400, -4000], f"two clocks at rest together, one of them with a rest of one: total {', '.join(map(str, low))} at 1, 10, 100, 1000")
+
+# W1. Squares that weigh the clocks: mass times strength equal at both ends.
+def weighed(m, s, now, before):
+    return total([[m[j] * k for k in row] for j, row in enumerate(s)], [0] * len(m), now, before) + 2 * sum((w - 1) * (a - b) ** 2 for w, a, b in zip(m, now, before))
+def tries(m, s):
+    n = len(m); b, x = some(n), some(n); y = go(lambda j, i, g: s[j][i] * g, [0] * n, b, x)
+    return weighed(m, s, y, x) == weighed(m, s, x, b), total(s, [0] * n, y, x) == total(s, [0] * n, x, b)
+two = [tries([1, 2], [[0, 2], [1, 0]]) for _ in range(500)]
+nets = []
+for _ in range(500):
+    n = rng.randint(2, 6); m = [rng.randint(1, 5) for _ in range(n)]; e = net(n)
+    nets.append(tries(m, [[F(e[j][i]) / m[j] for i in range(n)] for j in range(n)])[0])
+check("W1 squares that weigh the clocks", all(a for a, _ in two) and sum(b for _, b in two) < 100 and all(nets), f"two clocks of masses 1 and 2, pulled with strengths 2 and 1: the weighed total is kept from {sum(a for a, _ in two)} of 500 starts, the plain one from {sum(b for _, b in two)}; and from {sum(nets)} of 500 on random nets with mass times strength equal at both ends")
 
 # G1. A ring of three, each pulled by the next one only.
 b = x = [1, 0, 0]; size = []

@@ -737,16 +737,17 @@ what core result 2.11 speaks of and rests on. 2.11's adopted text is in section 
 
 - **Proposed 2.11 (under review)**, in two parts, the second built on the first:
   (1) *what a pull acts on:* the time each clock shows, in each way that the clocks can stand, and not an average over the ways.
-  (2) *the squares are kept:* an update leaves K = Σ over clocks (now − before)² + Σ over links n·(stretch now)·(stretch before) as it was, from every start. Each link has one strength n, the same from both ends.
+  (2) *the squares are kept:* an update leaves K = Σ over clocks (now − before)² + Σ over links n·(stretch now)·(stretch before) as it was, from every start. Each link has one strength n, the same from both ends, and every clock counts the same in K.
   With (1) alone, 2.11 would have no proof that the pull is straight.
 - *What would follow:* let an update keep each clock's own zero and motion (2b, 2c), and let no clock read how another stood before. Then it keeps the squares exactly when
-  next = 2·now − before + Σ over neighbours n·(neighbour − now), on any finite net (in Lean for whole numbers, strengths included). So the pull is straight, and equal and opposite on each link.
-- *What it would trade:* the named reading *ensemble additivity* for (2), which is meant as a stepping stone until it is derived. Nothing is had for free: (2) is as strong as a straight, equal and opposite pull with no rest.
+  next = 2·now − before + Σ over neighbours n·(neighbour − now), on any finite net. So the pull is straight, and equal and opposite on each link.
+  In Lean for whole numbers, strengths included. In three directions of space no whole-number strength has a floor (3c), so there it rests on the same algebra and on checks with fractions.
+- *What it would trade:* the named reading *ensemble additivity* for (2), which is meant as a stepping stone until it is derived. Nothing is had for free: (2) is as strong as a straight, equal and opposite pull with no rest, in a total where every clock counts the same.
 - *Why:* today's proof gives the pull an average to act on (`OwnZeroTick.pairReading`), which no clock need show, while axioms 3b and 3c speak of what clocks show. If each way pulls for itself, no signalling allows
   bent pulls too (`HiddenOrderAndAverages.average_of_pulls_never_shows_far_frame`).
 - *How (2) could be derived:* it is the same as three things together: a hidden order, pushes that are equal and opposite, and nothing pulled when all clocks agree. What is missing there is a reason for the last two, why two far-apart
   clocks share a step, and why a clock ticks on every page of what it shares.
-- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go. Strengths that differ at the two ends of a link go as well.
+- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends.
 - *Proved in Lean, whatever becomes of the proposal:* `KeptSquares.update_keeps_squares_if_and_only_if_pull_is_rest_and_gaps` and `squares_kept_if_and_only_if_order_hidden_and_pushes_returned`.
   Page: [3.3.3.4.39](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_39__kept-squares/README.md).
 

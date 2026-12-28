@@ -4,7 +4,7 @@
 
 **What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says that clocks pull on each other in a straight line: so much for each step of gap. Its proof lets the pull act on an *average* that a clock need never show, while axioms 3b and 3c speak of what clocks show. This page looks for a reason that speaks of the times shown. Parent: [3.3.3.4](../README.md). A [proposal under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) rests on this page; nothing here rests on the proposal.
 
-**The answer: if an update keeps the squares, the pull is straight.** Square how far each clock moved, and add each link's strength times its stretch now times its stretch before. An update that lets each clock go on as it went and adds a pull, read only from what the clocks show now, keeps that total, from every start, exactly when the pull is straight and equal and opposite on every link. Proved in Lean for any finite number of clocks and any links. **It is a trade, and it asks more than 2.11 gives today:** no rest, and equal strengths at both ends of a link. What it gains is that it speaks of shown times, and that it comes apart into simpler things.
+**The answer: if an update keeps the squares, the pull is straight.** Square how far each clock moved, and add each link's strength times its stretch now times its stretch before. An update that lets each clock go on as it went and adds a pull, read only from what the clocks show now, keeps that total, from every start, exactly when the pull is straight and equal and opposite on every link. Proved in Lean for any finite number of clocks and any links. **It is a trade, and it asks more than 2.11 gives today:** no rest, clocks that all count the same in the total, and equal strengths at both ends of a link. What it gains is that it speaks of shown times, and that it comes apart into simpler things.
 
 ## The picture
 
@@ -26,20 +26,22 @@ Every link is counted from both its ends, so the Lean total is twice K.
 
 **3. What the condition on *before* is for.** Two clocks can swap their motions, each going on as the *other* went. That keeps both zeros, the shared motion and the squares, and it is no pull (worked values in the test file).
 
-**4. The hidden order, for any number of neighbors** (`every_clock_hides_order_if_and_only_if_rest_and_gaps`). [3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md) has it for two: use one clock's update here and at a far end, on every shared table, and nobody can tell which end ticked first exactly when the pull is a rest and so much for each gap. The same holds for a clock of any net. Such a pull may still pull the two ends of a link unequally.
+**4. The hidden order, for any number of neighbors** (`every_clock_hides_order_if_and_only_if_rest_and_gaps`). [3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md) has it for two: use one clock's update here and at a far end, on every shared table, and nobody can tell which end ticked first exactly when the pull is a rest and so much for each gap. The same holds for a clock of any net whose update keeps its own zero and motion. Such a pull may still pull the two ends of a link unequally.
 
-**5. The two put together** (`squares_kept_if_and_only_if_order_hidden_and_pushes_returned`):
+**5. The two put together** (`squares_kept_if_and_only_if_order_hidden_and_pushes_returned`), for an update that keeps its own zero and motion:
 
 > **The squares are kept, with no rest and for some strengths equal from both ends, exactly when three things hold: every clock hides its order, every push is returned, and nothing is pulled when all clocks agree.**
 
-*Returned* says: a clock's pull is made of pushes, one for each other clock. Each goes by the gap between the two, and what the one gives the other gives back, equal and opposite. The hidden order makes the pull straight. The returned pushes make what is straight equal from both ends.
+*Returned* says: a clock's pull is made of pushes, one for each other clock. Each goes by the gap between the two, and what the one gives the other gives back, equal and opposite. It is the pull itself that is returned here, not a mass times the pull as on [3.4.2.2](../../../3_4_2__quantum-action/3_4_2_2__balance-of-pushes/README.md). The hidden order makes the pull straight. The returned pushes make what is straight equal from both ends.
 
 **6. Each part is needed** (checks and worked values).
-- *Straight, with a link that pulls its ends unequally:* the order is hidden, and the squares aren't kept. Three clocks in a ring, each pulled only by the next, run away from each other.
+- *Straight, with a link that pulls its ends unequally:* the order is hidden, and the squares aren't kept, since they count every clock the same (step 8). Three clocks in a ring, each pulled only by the next, run away from each other.
 - *Bent, with every push returned:* neither.
 - *Equal and opposite pushes that stay on when all clocks agree:* the order is hidden, and the squares aren't kept. This one was missed on paper and found by the proof.
 
-**7. With a rest.** A clock's rest is what pulls it when all agree. Take twice each rest times (now + before) off the Lean total, and put the rest into the tick: steps 1 and 2 hold with the rest in both. The price is the floor of axiom 3c: with a rest, the total can go below any number (check R2).
+**7. With a rest.** A clock's rest is what pulls it when all agree. Take twice each rest times (now + before) off the Lean total, and put the rest into the tick: steps 1 and 2 hold with the rest in both. The price is the floor of axiom 3c: when the rests don't add up to nought, the total can go below any number (check R2).
+
+**8. Squares that weigh the clocks.** Give each clock a mass, and count its motion, and its strength on each link, that many times over. Then a straight pull keeps the total when *mass times strength* is equal at both ends of every link. Two clocks of masses 1 and 2, pulled with strengths 2 and 1, keep such a total, and not the squares above (check W1, by numbers only). So what rules out unequal strengths on this page is that every clock counts the same, and not that some square total is kept.
 
 ## Both sides
 
@@ -57,18 +59,19 @@ Every link is counted from both its ends, so the Lean total is twice K.
 ## What stays assumed
 
 - **The squares themselves.** Step 5 says what would earn them.
-- **Returned pushes.** For straight pulls, one action stands behind the ticks only if the strengths are equal at both ends ([3.4.2.2](../../../3_4_2__quantum-action/3_4_2_2__balance-of-pushes/README.md)). That nothing is pulled when all agree is asked besides.
+- **Returned pushes.** For straight pulls, one action stands behind the ticks exactly when *mass times strength* is equal at both ends ([3.4.2.2](../../../3_4_2__quantum-action/3_4_2_2__balance-of-pushes/README.md)). For clocks of one mass, that is returned pushes. That nothing is pulled when all agree is asked besides.
 - **For the hidden order, a shared step.** Where each clock keeps only its own readings, any pull hides the order, bent ones too ([3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md)). Why two far clocks would share a step, and tick on every page of what they share, stays open.
 - **How strong the pull is.** The floor only bounds it.
 
 ## Assumptions
 
-- Finitely many clocks. Values and strengths are whole numbers; fractions only in checks K1, K2 and R1. Other dials aren't in Lean here.
+- Finitely many clocks. Values and strengths are whole numbers; fractions only in checks K1, K2, R1 and W1. Other dials aren't in Lean here.
 - An update reads the clock's own value before and what all clocks show now. It may read clocks that aren't linked; that it doesn't comes out.
+- Every clock counts the same in the squares. That is what rules out strengths that differ at the two ends of a link (step 8).
 - Strengths equal from both ends of every link are part of the total. Steps 4 and 5 don't start from them.
 - Not used in steps 1 to 3: a far cell. Not used anywhere: an average, no signalling, ensemble additivity, core result 2.11.
 
-By numbers only: checks R2, S1 and S2, and the ring that runs away.
+By numbers only: checks R2, W1, S1 and S2, and the ring that runs away.
 
 ## Known vs new
 
@@ -87,6 +90,7 @@ Names and years are from general knowledge, not reread for this page.
 
 - Earn the squares: find where two far clocks get the step they share.
 - Say what gives back the push that content makes on a clock ([4.4.36](../../../../4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md) puts content in as a rest).
+- Try squares that weigh each clock by a mass: they allow strengths that differ at the two ends of a link. Is that a way in for content?
 
 ## Files
 

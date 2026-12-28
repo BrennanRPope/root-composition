@@ -27,7 +27,7 @@ variable {I : Type} [Entries I]
 /-! ## 1. The total that is kept -/
 
 /-- **The kept squares,** counted from both ends of every link, so twice. Plain words: how far each clock moved, squared; and for each link its strength times its stretch now times its stretch before; less each
-clock's rest times what it shows now and before. Formally: 2·Σⱼ (nowⱼ − beforeⱼ)² + Σⱼ Σᵢ strength j i · (nowᵢ − nowⱼ)·(beforeᵢ − beforeⱼ) − 2·Σⱼ restⱼ·(nowⱼ + beforeⱼ). -/
+clock's rest times what it shows now and before. Every clock counts the same. Formally: 2·Σⱼ (nowⱼ − beforeⱼ)² + Σⱼ Σᵢ strength j i · (nowᵢ − nowⱼ)·(beforeᵢ − beforeⱼ) − 2·Σⱼ restⱼ·(nowⱼ + beforeⱼ). -/
 def keptSquares (strength : I → I → Int) (rest now before : I → Int) : Int :=
   2 * (total fun j => (now j - before j) * (now j - before j)) + (total fun j => total fun i => strength j i * ((now i - now j) * (before i - before j)))
     - 2 * total fun j => rest j * (now j + before j)
@@ -186,10 +186,13 @@ theorem every_clock_hides_order_if_and_only_if_rest_and_gaps [DecidableEq I] {up
 
 /-! ## 4. The two put together -/
 
-/-- **Every push is returned.** Plain words: a clock's pull is made of pushes, one for each other clock, and each push goes by the gap between the two. What the one gives, the other gives back, equal and opposite.
-Formally: next = 2·now − before + Σᵢ push j i (nowᵢ − nowⱼ), with push i j (−gap) = −push j i gap. -/
-def EveryPushReturned (update : Int → (I → Int) → I → Int) : Prop :=
-  ∃ push : I → I → Int → Int, (∀ j i gap, push i j (-gap) = -push j i gap) ∧ ∀ before now j, update before now j = 2 * now j - before + total fun i => push j i (now i - now j)
+/-- **The pull is made of pushes.** Plain words: a clock goes on as it went and gets one push for each other clock, and each push goes by the gap between the two.
+Formally: next = 2·now − before + Σᵢ push j i (nowᵢ − nowⱼ). -/
+def PullMadeOfPushes (push : I → I → Int → Int) (update : Int → (I → Int) → I → Int) : Prop := ∀ before now j, update before now j = 2 * now j - before + total fun i => push j i (now i - now j)
+
+/-- **Every push is returned.** Plain words: what the one clock gives, the other gives back, equal and opposite. It is the pull itself that is returned, and not a mass times the pull as in
+`BalanceOfPushes.clocks_have_one_action_if_and_only_if_pushes_returned`. Formally: push i j (−gap) = −push j i gap. -/
+def EveryPushReturned (push : I → I → Int → Int) : Prop := ∀ j i gap, push i j (-gap) = -push j i gap
 
 /-- **Nothing is pulled when all clocks agree.** Plain words: no clock has a rest. -/
 def NoPullWhenAllAgree (update : Int → (I → Int) → I → Int) : Prop := ∀ j, pullOf update (fun _ => 0) j = 0
@@ -197,18 +200,19 @@ def NoPullWhenAllAgree (update : Int → (I → Int) → I → Int) : Prop := �
 /-- **Kept squares are a hidden order, returned pushes and no rest, together.** Plain words: let an update keep each clock's own zero and motion. It keeps the squares, for some strengths equal from both ends of every
 link and with no rest, exactly when three things hold: no clock shows which of two far ends ticked first, every push is returned, and nothing is pulled when all clocks agree. The hidden order makes the pull straight.
 The returned pushes make what is straight equal from both ends.
-Formally: (∃ equal strengths, K(next, now) = K(now, before) from every start) ↔ (∀ j, `HidesItsOrder`) ∧ `EveryPushReturned` ∧ `NoPullWhenAllAgree`. -/
+Formally: (∃ equal strengths, K(next, now) = K(now, before) from every start) ↔ (∀ j, `HidesItsOrder`) ∧ (∃ push, `PullMadeOfPushes` ∧ `EveryPushReturned`) ∧ `NoPullWhenAllAgree`. -/
 theorem squares_kept_if_and_only_if_order_hidden_and_pushes_returned [DecidableEq I] {update : Int → (I → Int) → I → Int} (keeps : KeepsZeroAndMotionOnNet update) :
-    (∃ strength : I → I → Int, (∀ i j, strength i j = strength j i) ∧ KeepsSquares strength (fun _ => 0) update) ↔ (∀ j, HidesItsOrder (readsOf update j)) ∧ EveryPushReturned update ∧ NoPullWhenAllAgree update := by
+    (∃ strength : I → I → Int, (∀ i j, strength i j = strength j i) ∧ KeepsSquares strength (fun _ => 0) update) ↔
+      (∀ j, HidesItsOrder (readsOf update j)) ∧ (∃ push, PullMadeOfPushes push update ∧ EveryPushReturned push) ∧ NoPullWhenAllAgree update := by
   constructor
   · rintro ⟨strength, equal_both_sides, kept⟩
     have straight := (update_keeps_squares_if_and_only_if_pull_is_rest_and_gaps equal_both_sides _ keeps).1 kept
-    refine ⟨(every_clock_hides_order_if_and_only_if_rest_and_gaps keeps).2 ⟨strength, _, straight⟩, ⟨fun j i gap => strength j i * gap, fun j i gap => ?_, fun before now j => ?_⟩, fun j => ?_⟩
-    · show strength i j * -gap = -(strength j i * gap); rw [equal_both_sides i j]; constructive_ring
+    refine ⟨(every_clock_hides_order_if_and_only_if_rest_and_gaps keeps).2 ⟨strength, _, straight⟩, ⟨fun j i gap => strength j i * gap, fun before now j => ?_, fun j i gap => ?_⟩, fun j => ?_⟩
     · rw [straight, Int.add_zero]; rfl
+    · show strength i j * -gap = -(strength j i * gap); rw [equal_both_sides i j]; constructive_ring
     · have level : pullOn strength (fun _ => 0) j = 0 := (total_congr fun i => by rw [Int.sub_self, Int.mul_zero]).trans total_zero
       unfold pullOf; rw [straight, level]; rfl
-  · rintro ⟨hidden, ⟨push, returned, made⟩, quiet⟩
+  · rintro ⟨hidden, ⟨push, made, returned⟩, quiet⟩
     have pulled (now : I → Int) (j : I) : pullOf update now j = total fun i => push j i (now i - now j) := by unfold pullOf; rw [made]; constructive_ring
     have straight (now : I → Int) (j : I) : pullOf update now j = pullOn (stepAdds update) now j := by rw [pull_of_update_is_rest_and_gaps_when_order_hidden keeps (hidden j), quiet j, Int.zero_add]
     -- a step of `size` by the clock i alone, felt at j: the pushes say what it is, and the straight pull says what it is

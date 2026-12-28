@@ -20,7 +20,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What changed:** AXIOMS.md's "Under review" section now holds a proposal for core result 2.11 in two parts, the second built on the first: (1) a pull acts on the time each clock shows, and not on an average; (2) an update keeps the
   squares, the motions squared plus strength times stretch now times stretch before. No axiom, core result or adopted reading changes.
 - **Why:** 2.11's proof lets the pull act on an average that no clock need show, and axioms 3b and 3c speak of what clocks show.
-- **What it fixed:** nothing yet, being a proposal. If adopted, (2) would stand in for the named reading *ensemble additivity* until it is derived, and it asks more: no rest, and equal strengths at both ends of a link.
+- **What it fixed:** nothing yet, being a proposal. If adopted, (2) would stand in for the named reading *ensemble additivity* until it is derived, and it asks more: no rest, every clock counted the same in the total, and equal strengths at both ends of a link.
 - **What it broke or put at risk:** nothing yet. If adopted, 2.11 would lose its rest, which the size tick uses for content, and strengths that differ at the two ends of a link.
 - **Pages and claims affected:** docs/AXIOMS.md (Under review), page 3.3.3.4.39 (new). No row in docs/claims.csv, since none may rest on a proposal.
 - **Commit:** this push.
