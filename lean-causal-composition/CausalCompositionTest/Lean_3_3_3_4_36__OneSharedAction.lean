@@ -5,7 +5,7 @@ import CausalComposition.Topics.Lean_3_3_3_4_36__OneSharedAction
 
 open OneSharedAction HiddenOrderGivesThePull OwnZeroTick
 
--- An action that isn't by the gap: ten times the place here, plus the product of the two places. From (1, 2) to (4, 7): 10 + 2 = 12, 47 with here moved it is 40 + 8 = 48,
+-- An action that isn't by the gap: ten times the place here, plus the product of the two places. From (1, 2) to (4, 7): 10 + 2 = 12, with here moved 40 + 8 = 48,
 -- with there moved 10 + 7 = 17, with both 40 + 28 = 68. So own parts 36 and 5, and 68 - 12 - 36 - 5 = 15 shared.
 def mixed (x y : Int) : Int := 10 * x + x * y
 #guard sharedStep mixed 1 4 2 7 == 15
