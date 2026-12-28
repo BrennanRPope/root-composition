@@ -1,0 +1,9 @@
+PASS  K1 how the total moves: 1500 random nets of one to six clocks, next values drawn at random
+PASS  K2 which pulls keep the squares: straight and returned 200 of 200; one link pulls its ends unequally 0 of 200; one lone rest 0 of 200; bent and returned 0 of 200; steady and returned 0 of 200
+PASS  K3 which hide the order: straight, unequal, with a rest: shown on 0 of 300 tables; straight: shown on 0 of 300 tables; cubes: shown on 300 of 300 tables
+PASS  R1 with a rest: 200 nets of four clocks, each with a rest: the total less rest x (now + before) is kept
+PASS  R2 and no floor: two clocks at rest together, one of them with a rest of one: total -4, -40, -400, -4000 at 1, 10, 100, 1000
+PASS  G1 straight and unequal can run away: three clocks in a ring: farthest apart 64, 4439, 337931 after 10, 20, 30 ticks
+PASS  S1 a bent pull that comes home: next = |now| - before: all 3721 starts are back after nine ticks; the pull at gaps -2 to 2 is [6, 3, 0, -1, -2]
+PASS  S2 a bent pull that keeps a bent total: 500 starts of two clocks: the squares and a small extra term are kept, by a pull that isn't straight at 483 of them
+8/8 pass

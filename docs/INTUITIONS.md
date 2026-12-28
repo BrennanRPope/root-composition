@@ -122,6 +122,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   each leg isn't yet balance at an event, and balanced is least only where the action bends up. *Known math:* discrete mechanics and Helmholtz's condition.
   For slow clocks and straight pulls the balance at later events then comes out for the middle of a crowd of arrows, if the crowd starts even; that is a trade, not one assumption less ([3.4.2.3](../topics/3__quantum/3_4_2__quantum-action/3_4_2_3__middle-of-a-crowd/README.md)). *Misses there:* the largest sum through a
   place picks nothing, and paths near one path give the whole only nearly.
+- *Tried:* [3.3.3.4.39](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_39__kept-squares/README.md), for the hunch that a hidden order and equal and opposite pairs give the squares that an update keeps. They do, both ways round, for clocks without a rest. *A miss on the way:* one condition more
+  was needed, that nothing is pulled when all clocks agree. *Still open:* the step that two far clocks share.
 - *Known math?* In good part: Newton's third law from the sameness of space, direct action between charges, the controlled phase. What the shared step does to a clock's pull, on whole numbers, was not found in the search made for 3.3.3.4.35.
 
 ### A clock's value now and before is the arrow
