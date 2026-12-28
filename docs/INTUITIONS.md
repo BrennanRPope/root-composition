@@ -95,6 +95,18 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* partly. One step shared by two far-apart clocks makes the pull straight again, and to assume it is worth as much as ensemble additivity. Where they would get it is open; the paths' ties are the place to look.
 - *Known math?* The log's half is confluence. That bent steps are harmless until things are tied is known from quantum theory (Weinberg, Gisin; Polchinski for what it costs to keep the signals out).
 
+### The log is a log of actions: made of events, with particles as properties of them
+
+- *The conjecture (not a result):* the entries of the growing log are events, things that happened. The particles in a collision are named in one entry and equal in
+  it, as an order's entry names both the order and the customer. A particle's own record is a view.
+  What each event adds is its action, the one in physics: the quantity a path adds up, that turns its arrow.
+- *Context:* the step that two far-apart clocks would have to share ([3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)), and event logs in software.
+- *Tried:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md), a proposal under review. In one small log, with the shared events' sizes, signs and places put in by hand, their action, counted once, is such a step for clocks. A given turn for the pair ties arrows. Clocks that share events have a step from their ticks alone, if they were one step apart at one meeting and level at the next. *Miss:* it doesn't
+  bind the pull unless clocks tick on every page of what they share. And which action an event has, and that it sets an arrow's turn, is put in by hand.
+- *Known math?* As a picture, yes: object-centric event logs, causal sets with events that carry energy and momentum or an action each, relational quantum theory. Pairs tied by an action they share are in print too, and a rule of the same shape as counting once, for functionals of fields. The action of a shared past as a step between two clocks was not found in a search on Dec 27, 2026.
+- *A thought beside it, not tested:* something made with no shared history at all might be pulled in a bent way. In a crowded space it would meet a neighbour almost
+  at once, and stop being different.
+
 ### A clock's value now and before is the arrow
 
 - *The conjecture (not a result):* a clock and an arrow are one thing seen two ways. The arrow of a path through time is what neighbouring clocks show now
