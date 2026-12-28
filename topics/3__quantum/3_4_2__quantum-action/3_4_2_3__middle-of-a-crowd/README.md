@@ -52,7 +52,10 @@ Nothing in the start speaks of later events. That no push is left over *there* c
 ## 3. What a middle is not
 
 - **It isn't yet where the clock is found when someone looks.** Two hills, one on either side, have a middle with nothing in it. "The clock is there" also takes a narrow crowd, and a rule for what is found, which isn't given here.
-- **It isn't always one place.** A crowd that sits on one single place is even about it with any slant at all. So every ticking path that starts there is its middle. From one place alone no path is picked out, as [4.1.7.5](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_5__near-zigzags-decide/README.md) found too.
+- **It isn't always one place.** A crowd that sits on one single place is even about it with any slant at all. So every ticking path that starts there is its middle. From one place alone no path is picked out, as [4.1.7.5](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_5__near-zigzags-decide/README.md) found too. A crowd that is the same everywhere is even about every place.
+- **On some rings it says little, because crowds can vanish there.** A crowd that is nought everywhere is even about every place too. On two places, with half a turn for each unit of action, the crowd 1, 1 is gone after one tick (worked in the test file). On a ring with an even number of places a tick takes half of all kinds of crowd to nought, and every middle has a second one half way round, since a mirror cuts such a ring at two places (E6).
+
+**When it can't vanish:** the ring has an odd number of places, the turn comes home for the first time after all of them, and arrows are of the usual kind. Then a tick can be undone. So no crowd vanishes, and it has as many middles after a tick as before. *Why, by hand:* go back over the same tick with every turn the other way round. The arrows from any other place add up along an even surface, with a push that is no whole turn, so they cancel (step 9 of 3.4.2.2), and what is left is the crowd one began with, times the number of places for each clock. For one clock E6 tries it exactly. It isn't in Lean.
 
 ## 4. Where it is only near, and what is put in
 
@@ -79,7 +82,8 @@ Nothing in the start speaks of later events. That no push is left over *there* c
 - **Straight pulls:** each clock is pulled by strength times gap, equally from both ends, and may have a rest. All clocks have the same mass.
 - What clocks show are whole numbers on a ring of places, and as many units of action as the ring has places turn an arrow once round. A crowd goes round the ring as well.
 - In section 1 a history with its pushes balanced at the free events has to exist. If there are several, it holds for each. The fixed number may be nought.
-- The checks E1 to E3 also have a tie to a partner that never moves. That isn't one of the clocks in the Lean statement.
+- That the ring has an odd number of places isn't needed for the statements. Without it they may speak of a crowd that has vanished ([section 3](#3-what-a-middle-is-not)).
+- The checks E1 to E3 and E6 also have a tie to a partner that never moves. That isn't one of the clocks in the Lean statement.
 - Nothing is added to [the axioms](../../../../docs/AXIOMS.md).
 
 ## Known vs new
@@ -102,4 +106,4 @@ Sources without a link are cited from general knowledge.
 
 ## Files
 
-Lean, with no real numbers and no choice: [`Lean_3_4_2_3__MiddleOfACrowd.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2_3__MiddleOfACrowd.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_3_4_2_3__MiddleOfACrowd.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), about 20 seconds. E1 to E5 are exact, on rings of places, with arrows as numbers modulo a prime. E1 and E4 try the Lean statements from their plain words. N1 to N5 use ordinary computer numbers. Picture: [`figures.py`](figures.py) → [`figures/`](figures/) mc1. Its right half shows the arrows as seen by someone who rides along with the middle.
+Lean, with no real numbers and no choice: [`Lean_3_4_2_3__MiddleOfACrowd.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2_3__MiddleOfACrowd.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_3_4_2_3__MiddleOfACrowd.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), about 20 seconds. E1 to E6 are exact, on rings of places, with arrows as numbers modulo a prime. E1 and E4 try the Lean statements from their plain words. N1 to N5 use ordinary computer numbers. Picture: [`figures.py`](figures.py) → [`figures/`](figures/) mc1. Its right half shows the arrows as seen by someone who rides along with the middle.

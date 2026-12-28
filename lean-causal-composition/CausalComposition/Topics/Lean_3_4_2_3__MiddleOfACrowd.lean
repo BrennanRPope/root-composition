@@ -290,7 +290,7 @@ theorem crowd_set_off_is_crowd_at_rest_carried_by_tick {turn : Int → K} (toget
 
 /-- **A crowd with a middle.** Plain words: a crowd is even about a place, and goes on by a step, if, once its slant is taken off, it is the same on both sides: an arrow so far one way is the arrow
 as far the other way. Shape: a hill seen in a mirror that stands at the middle. It says where the crowd's mirror is. It doesn't say that much of the crowd is there: two hills, one on either side,
-have a middle too. -/
+have a middle too. Nor that there is one middle only: a crowd that is the same everywhere, or nought everywhere, is even about every place. -/
 def IsEvenAbout (turn : Int → K) (places : Nat) (crowd : (I → Int) → K) (middle step : I → Int) : Prop :=
   ∃ still : (I → Int) → K, (∀ change, still (fun i => -change i) = still change) ∧ GoesRound places still ∧ ∀ change, crowd (fun i => middle i + change i) = still change * turn (slant step change)
 
@@ -317,7 +317,8 @@ def afterTicks (turn : Int → K) (places : Nat) (strength : I → I → Int) (r
 /-- **The middle of a crowd of arrows keeps the tick.** Plain words: take any net of clocks that pull each other equally, each with its rest, and let them tick. Take a crowd of arrows that is even
 about what they show at the start, and goes on by their first step. After any number of ticks it is even about what the clocks show then, and goes on by the step they have just made. So
 nobody has to tell the crowd's middle to leave no push over. It holds for every crowd with a middle, wide or narrow, and for a turn of any size. The turn sets how sharp the crowd is, and not
-where its middle goes. Formally, with x(t) for the clocks: even about x(1) with step x(1) − x(0) → after t ticks even about x(t + 1) with step x(t + 1) − x(t). -/
+where its middle goes. On a ring with an even number of places a crowd can vanish in a tick, and then the statement is empty; on an odd one, with a turn that first comes home after all the places, it
+can't (by hand, on the page). Formally, with x(t) for the clocks: even about x(1) with step x(1) − x(0) → after t ticks even about x(t + 1) with step x(t + 1) − x(t). -/
 theorem middle_of_crowd_keeps_tick {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) {places : Nat} (once_round : turn places = 1) {strength : I → I → Int}
     (equal_both_sides : ∀ i j, strength i j = strength j i) {rest : I → Int} {shown : Nat → I → Int} (kept : ∀ t, ClocksTick strength rest (shown t) (shown (t + 1)) (shown (t + 2))) {crowd : (I → Int) → K}
     (even : IsEvenAbout turn places crowd (shown 1) fun i => shown 1 i - shown 0 i) :

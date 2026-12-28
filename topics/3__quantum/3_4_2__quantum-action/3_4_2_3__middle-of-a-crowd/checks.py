@@ -1,4 +1,4 @@
-"""3.4.2.3: does a clock go where its arrows line up? Three meanings of "goes", tried in numbers, and the Lean statements from their plain words. Checks E1 to E5 are exact: whole numbers, and arrows as numbers modulo a prime, where u comes home after N turns.
+"""3.4.2.3: does a clock go where its arrows line up? Three meanings of "goes", tried in numbers, and the Lean statements from their plain words. Checks E1 to E6 are exact: whole numbers, and arrows as numbers modulo a prime, where u comes home after N turns.
 N1 to N4 use ordinary computer numbers."""
 import cmath, json, math, os, random
 from itertools import product
@@ -108,6 +108,34 @@ for _ in range(200):
     K = rng.randint(2, 6); d = [rng.randint(-9, 9) for _ in range(K)]
     parts &= K * sum(a * a for a in d) == sum(d) ** 2 + sum((d[i] - d[j]) ** 2 for i in range(K) for j in range(i))
 check("E5 a thrown ball, and many parts", least and parts, f"ball at {x}: each of {18 ** 3} other whole paths costs more, by just what the change costs by itself; K times the steps squared of K parts is the square of their steps added, and the gaps between them")
+
+# E6. Can a crowd vanish, or have more than one middle? One clock with a tie s, on rings of an odd and an even number of places.
+def lost(N, p, u, s):  # how many kinds of crowd a tick takes to nought: places less the rank of the tick, modulo p
+    A = [[pow(u, ((y - x) ** 2 - s * x * x) % N, p) for x in range(N)] for y in range(N)]; rank = 0
+    for c in range(N):
+        k = next((r for r in range(rank, N) if A[r][c]), None)
+        if k is None: continue
+        A[rank], A[k] = A[k], A[rank]; inv = pow(A[rank][c], -1, p)
+        for r in range(rank + 1, N): A[r] = [(a - A[r][c] * inv * b) % p for a, b in zip(A[r], A[rank])]
+        rank += 1
+    return N - rank
+def middles(psi, N, p, u):  # places about which the crowd is even, with some slant
+    return {m for m in range(N) for step in range(N) if all((psi[(m + h) % N] * pow(u, -2 * step * h % N, p) - psi[(m - h) % N] * pow(u, 2 * step * h % N, p)) % p == 0 for h in range(N))}
+odd, even_ring = ((7, 29), (9, 19), (15, 31)), ((6, 7), (8, 17), (12, 13))
+keeps = all(lost(N, p, ring(N, p), s) == 0 for N, p in odd for s in (0, 1, 2)); halves = all(lost(N, p, ring(N, p), s) == N // 2 for N, p in even_ring for s in (0, 1, 2))
+slow = lost(9, 19, pow(ring(9, 19), 3, 19), 0)  # a turn that comes home three times on nine places
+one = two = 0
+for (N, p), many in [(q, False) for q in odd] + [(q, True) for q in even_ring]:
+    u = ring(N, p)
+    for _ in range(20):
+        half = [rng.randrange(1, p) for _ in range(N // 2 + 1)]; m, step = rng.randrange(N), rng.randrange(N); psi = [0] * N
+        for h in range(N): psi[(m + h) % N] = half[min(h, N - h)] * pow(u, 2 * step * h % N, p) % p
+        now, then = middles(psi, N, p, u), middles(on(psi, 0, 0, N, p, u, True), N, p, u)
+        if many: two += len(now) >= 2 and {(q + N // 2) % N for q in now} == now and len(then) >= 2
+        else: one += len(now) == len(then)
+nothing = on([1, 1], 0, 0, 2, 3, 2, True) == [0, 0]
+check("E6 can the crowd vanish", keeps and halves and slow and one == two == 60 and nothing, "on 7, 9 and 15 places no crowd vanishes, and there are as many middles after a tick as before. On 6, 8 and 12 places a tick takes half of all kinds of crowd to nought, and a crowd with a middle always has a second one, half way round. "
+      f"On 9 places with a turn that comes home after 3, a tick loses {slow} of 9 kinds")
 
 # N1. Meaning G2: how wide is the crowd that gives the whole sum? One event between two still ones, M steps of action to a whole turn. A window fades out, so that it has no edge.
 def window(arrow, centre, width, reach):
