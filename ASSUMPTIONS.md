@@ -95,11 +95,12 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_6__AnyNumberOfSteps` | 6 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere` | 36 | 10 |
-| `CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere` | 24 | 1 |
+| `CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere` | 25 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_9__HeightNotArc` | 10 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4__SwapTheReads` | 16 | 7 |
 | `CausalComposition.Topics.Lean_3_3_3__Entanglement` | 14 | 4 |
 | `CausalComposition.Topics.Lean_3_4_2_1__CutIndependence` | 14 | 7 |
+| `CausalComposition.Topics.Lean_3_4_2_2__BalanceOfPushes` | 23 | 0 |
 | `CausalComposition.Topics.Lean_3_4_2__QuantumAction` | 20 | 0 |
 | `CausalComposition.Topics.Lean_3_5_1__QuantumNoise` | 19 | 0 |
 | `CausalComposition.Topics.Lean_3_5_2__EntropyNoise` | 35 | 2 |

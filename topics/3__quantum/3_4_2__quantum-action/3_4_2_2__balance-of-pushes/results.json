@@ -1,0 +1,12 @@
+{
+ "B1 the angle of refracted light": true,
+ "B2 matching pushes and least cost": true,
+ "B3 three mirrors, one balance": true,
+ "B4 miss: balance on each leg": true,
+ "B5 miss: no single event can do better": true,
+ "B6 the tick on nets drawn at random": true,
+ "B7 an action only for returned pushes": true,
+ "B8 balanced, and when least": true,
+ "B9 arrows, on the whole sum": true,
+ "B10 arrows over all crossings": true
+}
