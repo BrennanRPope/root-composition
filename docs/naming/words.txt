@@ -1171,6 +1171,7 @@ size
 sizes
 skew
 slack
+slant
 slice
 slide
 slides

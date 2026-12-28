@@ -79,13 +79,13 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 
 ## What stays assumed
 
-- **That a path of its own leaves nothing over at its events.** The tick is about what a clock shows. That the *place* of a thing ticks like that isn't shown, here or on [4.1.7.2](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md), which left the same question open.
+- **That a path of its own leaves nothing over at its events.** The tick is about what a clock shows. That the *place* of a thing ticks like that isn't shown here. For slow clocks and straight pulls it is now a result: the middle of a crowd of arrows leaves nothing over ([3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md)). It stays assumed for light, for clocks near light speed ([4.1.7.2](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md) left the same question open) and where a pull isn't straight.
 - **That the action turns the arrow, and that arrows add.** This is quantum theory's own rule.
 - **What a step costs in water.** The checks use four thirds of a step in air. Light that meets matter many times on its way would give a cost that grows with the length of the way, the form that refraction needs. The number isn't derived.
 
 ## What it could become
 
-- **A clock's path from its arrows.** If a clock went where its arrows line up, the first assumption would go, since arrows have the balance for nothing. It takes a weight for each turn of a path; [4.1.7.4](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) has a first one.
+- **A clock's path from its arrows, near light speed.** For slow clocks [3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md) has it. For fast ones it takes a weight for each turn of a path; [4.1.7.4](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) has a first one.
 - **Least on whole numbers.** Step 3 has a repair: if one and the same push fits every leg of a path, the path is least among all with its ends, where the legs' actions bend up. It has a short argument by hand and trials, and isn't proved in Lean.
 - **A reason for returned pushes.** Step 8 says what they are worth. That interactions are always shared by two would give them.
 
@@ -94,7 +94,7 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 - A finite net of events, whole numbers, any weights on the legs. The action of a leg is the triangle or the square of its gap. For other actions step 4 doesn't hold as it stands, and step 9 does in its first form.
 - The clocks tick as in core result 2.11, on any links, the first and the last moment held. A rest is allowed in step 6, and none in step 7 and in the statement in squares.
 - In step 8 there is at least one inner moment. The changes are asked for there, for steps of one: each is minus twice the mass times the push, up to an amount for each event that is always the same.
-- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them. The first is enough for an odd number of places, or with every leg counted both ways: that is worked out by hand and tried with numbers, and not proved in Lean. That the arrows of an even surface cancel unless the push is a whole turn also needs numbers in which a product is nought only if one of its parts is. In pairs of numbers it can fail (the test file has such a pair).
+- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them. The first is enough for an odd number of places, by hand, and with every leg counted both ways, where whole rounds are proved to turn no arrow (`goesRound_legAction` on [3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md)). B9 tries both. That the arrows of an even surface cancel unless the push is a whole turn also needs numbers in which a product is nought only if one of its parts is. In pairs of numbers it can fail (the test file has such a pair).
 - No axiom is added or changed.
 
 ## Known vs new

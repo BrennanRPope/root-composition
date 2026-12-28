@@ -69,6 +69,7 @@ import CausalComposition.Topics.Lean_3_1_8__Unseen
 import CausalComposition.Topics.Lean_3_1_8__Averages
 import CausalComposition.Topics.Lean_3_1_8__AveragesPE
 import CausalComposition.Topics.Lean_3_4_2_2__BalanceOfPushes
+import CausalComposition.Topics.Lean_3_4_2_3__MiddleOfACrowd
 import CausalComposition.Topics.Lean_3_4_2__QuantumAction
 import CausalComposition.Topics.Lean_4_4_20__GrownHelix
 import CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix
