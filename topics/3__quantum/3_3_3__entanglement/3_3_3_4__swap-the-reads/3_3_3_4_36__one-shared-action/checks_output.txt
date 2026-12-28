@@ -4,4 +4,5 @@ PASS  A3 the common measure of the shared steps decides: straight (measure 0): a
 PASS  A4 straight in strides isn't enough: half the gap, rounded down, is straight in strides of two, and still shows its order on the square of the gap
 PASS  A5 the shared step ties arrows: 300 squares for each action, with a half and a quarter turn for each step of action: the tie is the formula's, and there is none anywhere exactly when every shared step is a whole number of turns
 PASS  A6 the tick as a balance of pushes: 500 runs of five clocks in a line, each link of strength one: squares and triangle numbers give the same balance, which is the tick; neighbours share two steps with the one, a single step with the other; with links of two strengths the triangle numbers no longer fit
-6/6 pass
+PASS  A7 the strides and the amounts: 300 pulls straight in strides, drawn at random for each of the measures 2, 3, 4 and 6: the ones that hide their order are the ones that change by strides in which they are straight; some do and some don't
+7/7 pass

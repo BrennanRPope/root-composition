@@ -163,7 +163,7 @@ theorem pull_has_no_signal_when_order_hidden_on_sharedAction {D : StepCoords X} 
     rw [h]; constructive_ring
   rw [flat]; exact affine_pairNoSignal _ _ _
 
-/-- **It is ensemble additivity again, seen from the action.** Plain words: take any action whose shared steps have no common measure but one. Two clocks that tick page by page on what
+/-- **It is ensemble additivity again, seen from the action.** Plain words: take any action with two shared steps that have no common measure but one. Two clocks that tick page by page on what
 it gives hide their order exactly when their pull adds up member by member, which is what core result 2.11 assumes. So the shared action takes out what was placed by hand, and asks no
 less of the pull. Formally: `OrderHiddenOnSharedAction D P P S` exactly when `LocalPairTick (pullInSteps D P)`. -/
 theorem order_hidden_on_sharedAction_if_and_only_if_pair_tick_local {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) {S : A → B → Int} {a a' d d' : A} {b b' e e' : B} {m n : Int}
@@ -206,6 +206,8 @@ theorem periodic_pull_hides_order_when_sharedSteps_are_multiples {D : StepCoords
     exact same (-apart .left .before) (-apart .right .before) (by constructive_ring) (by constructive_ring)
   rw [far_last, near_last]; constructive_ring
 
+/-- **The square of the gap shares even steps only.** Plain words: move the one side and the other, and what the squares share is twice the product of the two moves, taken away.
+Formally: for S(x, y) = (x − y)², the shared step is −2(a′ − a)(b′ − b). -/
 theorem sharedStep_of_squared_gap (a a' b b' : Int) : sharedStep (byGap fun d => d * d) a a' b b' = 2 * -((a' - a) * (b' - b)) := by
   show (a' - b') * (a' - b') - (a - b') * (a - b') - ((a' - b) * (a' - b) - (a - b) * (a - b)) = _; constructive_ring
 

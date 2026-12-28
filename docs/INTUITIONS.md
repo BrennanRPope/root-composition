@@ -115,7 +115,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Tried:* [3.3.3.4.36](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_36__one-shared-action/README.md). Read as one action that both share, it works: if only the gap counts, the two pushes come out equal and opposite, and
   how the push changes from place to place is the step that two clocks need, and what ties two arrows. *Misses:* two halves that cancel on the spot share nothing. A steady push shares nothing. If the shared steps are all
   even, a zigzag pull gets through. And that a lone tick has a partner, perhaps its own other end, isn't shown.
-- *Known math?* In good part: Newton's third rule from the sameness of space, direct action between charges, the controlled phase. What the shared step does to a clock's pull, on whole numbers, was not found in the search made for 3.3.3.4.35.
+- *Known math?* In good part: Newton's third law from the sameness of space, direct action between charges, the controlled phase. What the shared step does to a clock's pull, on whole numbers, was not found in the search made for 3.3.3.4.35.
 
 ### A clock's value now and before is the arrow
 

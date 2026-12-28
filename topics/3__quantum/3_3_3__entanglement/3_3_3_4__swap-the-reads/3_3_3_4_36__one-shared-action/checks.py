@@ -136,6 +136,33 @@ uneven = all(push(half, x, left=1, right=2) == -2 * missed(x, 1, 2) for x in run
 check("A6 the tick as a balance of pushes", fits and not uneven and shared(lambda x, y: -half(x - y), 0, 1, 0, 1) == 1 and shared(lambda x, y: -whole(x - y), 0, 1, 0, 1) == 2,
       f"{len(runs)} runs of five clocks in a line, each link of strength one: squares and triangle numbers give the same balance, which is the tick; neighbours share two steps with the one, a single step with the other; with links of two strengths the triangle numbers no longer fit")
 
+# A7: a guess at the full list of one-gap pulls, given that every shared step is a multiple of g: straight in strides of g, by amounts that are strides too.
+def hides(pull, g, many=200):
+    for _ in range(many):
+        x, y = [rng.randrange(-9, 10) for _ in range(4)], [rng.randrange(-9, 10) for _ in range(4)]
+        table = [[x[i] + y[j] + g * rng.randrange(-3, 4) for j in range(4)] for i in range(4)]
+        if here_first(tick(pull), table) != there_first(tick(pull), table): return False
+    return True
+
+
+def straight_in_strides(pull, c): return all(pull(d + c, 0) + pull(d - c, 0) == 2 * pull(d, 0) for d in range(-24, 25))
+def strides_too(pull, g): return all(straight_in_strides(pull, pull(d + g, 0) - pull(d, 0)) for d in range(g))
+def drawn_pull(g):  # Straight in strides of g: from each place within g it changes by its own amount for each stride.
+    amounts = [rng.randrange(-6, 7) for _ in range(g)] if rng.random() < 0.5 else [g * rng.randrange(-2, 3) for _ in range(g)]
+    level = [0] + [rng.randrange(-5, 6) for _ in range(g - 1)]
+    return lambda d, e: amounts[d % g] * (d // g) + level[d % g]
+
+
+agree, said = True, {}
+for g in (2, 3, 4, 6):
+    drawn = [drawn_pull(g) for _ in range(300)]
+    agree &= all(straight_in_strides(p, g) for p in drawn) and all(hides(p, g) == strides_too(p, g) for p in drawn)
+    said[g] = sum(strides_too(p, g) for p in drawn)
+thrice_where_odd, rounded = (lambda d, e: d if d % 2 == 0 else 3 * d), PULLS["half, rounded down"]
+check("A7 the strides and the amounts", agree and all(30 < n < 270 for n in said.values()) and hides(thrice_where_odd, 2) and strides_too(thrice_where_odd, 2)
+      and (hides(rounded, 2), strides_too(rounded, 2), hides(rounded, 4), strides_too(rounded, 4)) == (False, False, True, True),
+      "300 pulls straight in strides, drawn at random for each of the measures 2, 3, 4 and 6: the ones that hide their order are the ones that change by strides in which they are straight; some do and some don't")
+
 out.append(f"{sum(results.values())}/{len(results)} pass")
 if __name__ == "__main__":
     print("\n".join(out))
