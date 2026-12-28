@@ -17,6 +17,15 @@ def behind (far : Int × Int → Unit → Bool) (reading : Int × Int) : Int := 
 -- The far reading has the right one behind it: 4 is there from the start, and 5 + 6 - 2 + 10 = 19 becomes 9 + 6 - 6 + 10 = 19.
 #guard [behind (fun e _ => e == (1, 0)) (0, 0), behind (fun e _ => e == (1, 0)) (0, 1), behind (fun e _ => e == (1, 0)) (1, 0), behind (fun e _ => e == (1, 0)) (1, 1)] == [6, 9, 6, 19]
 
+-- The far reading has only the new one behind it: 10 is there from the start, and nothing of its own comes on top: 15 + 16 - 12 = 19.
+#guard [behind (fun e _ => e == (1, 1)) (0, 0), behind (fun e _ => e == (1, 1)) (0, 1), behind (fun e _ => e == (1, 1)) (1, 0), behind (fun e _ => e == (1, 1)) (1, 1)] == [12, 15, 16, 19]
+
+-- An uneven log: event 1 stands behind both neighbours and not behind the reading before. Actions 2, 7, 3, 4, 10; readings 0 before, 1 left, 2 right, 3 next: 12 + 13 - 2 + 10 - 7 = 26.
+def unevenAction (e : Nat) : Int := [2, 7, 3, 4, 10].getD e 0
+def unevenPast (e reading : Nat) : Bool := ([[0], [0, 1, 2], [0, 1, 3], [0, 1, 2, 3, 4]].getD reading []).contains e
+#guard [0, 1, 2, 3].map (fun reading => jointAction (List.range 5) unevenAction unevenPast (fun _ (_ : Unit) => false) reading ()) == [2, 12, 13, 26]
+#guard LogOfEvents.actionOf (List.range 5) unevenAction (fun e => unevenPast e 1 && unevenPast e 2 && !unevenPast e 0) == 7
+
 -- A clock at 10 with neighbours at 12 and 7, and a rest of 3: 2 - 3 + 3.
 #guard unitPull 3 10 12 7 == 2
 #guard unitPull 0 4 4 4 == 0

@@ -32,7 +32,7 @@ ax = axs[1]
 def page(e): return GREEN if e == N else GRID if e not in cone(*N) and e not in shared else "#8b909c" if e in shared else side(e)
 dots(ax, (-7, 16), page, 120)
 ax.scatter(*cross, s=420, facecolor="none", edgecolor=INK, linewidth=2, zorder=4)
-ax.annotate("one event behind both:\nthis is the step they share", cross, xytext=(7.2, -.95), fontsize=12, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=1.2, shrinkB=11))
+ax.annotate("the one event where the edges meet:\nthis is the step they share", cross, xytext=(7.2, -.95), fontsize=12, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=1.2, shrinkB=11))
 ax.text(F[0] + .5, F[1] + .1, "a far clock's\nreading", fontsize=13, weight="bold", color=INK, va="center"); ax.text(.5, 6.05, "next", fontsize=13, weight="bold", color=INK, va="center")
 ax.set_title("The same, on the page of a far reading", fontsize=15, color=INK, loc="left", pad=26)
 ax.text(-7, 6.75, "what the far one already has (gray) is left out, and the rest adds up as before", fontsize=12, color=SOFT)

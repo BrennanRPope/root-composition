@@ -61,6 +61,9 @@ theorem total_sigma {B : A → Type} [Entries A] [∀ a, Entries (B a)] (f : ((a
 theorem total_unit [Entries A] [DecidableEq A] (f : A → Int) (c : A) : total (fun a => f a * unit c a) = f c := by
   have := congrFun (congrFun (times_still fun (_ : Unit) a => f a) ()) c; exact this
 
+/-- Weighing by a single live entry picks it out. -/
+theorem total_unit_mul [Entries A] [DecidableEq A] (c : A) (f : A → Int) : (total fun a => unit c a * f a) = f c := (total_congr fun _ => Int.mul_comm _ _).trans (total_unit f c)
+
 /-- A sum that never changes. -/
 theorem total_const {n : Nat} (c : Int) : total (fun _ : Fin n => c) = n * c := by
   have : ∀ l : List (Fin n), (l.map fun _ => c).sum = l.length * c := fun l => by

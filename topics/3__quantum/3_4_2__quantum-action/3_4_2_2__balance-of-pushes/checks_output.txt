@@ -1,0 +1,11 @@
+PASS  B1 the angle of refracted light: crossing at 4: push along the surface 12/5 before and 12/5 after, cost 35; 540 other crossings all cost more
+PASS  B2 matching pushes and least cost: 60 surfaces drawn at random: the same crossing, to 25 digits
+PASS  B3 three mirrors, one balance: one flat, one oval, one tight, each level where they touch and the same on both sides, so the angles are equal; the route is the shortest nearby on the flat one, one of many equal ones on the oval, the longest nearby on the tight one
+PASS  B4 miss: balance on each leg: legs of 1 and 3, gap squared, a step up against a step down: each leg's two ends cancel, and 8 is left over at the event between them, toward the longer leg
+PASS  B5 miss: no single event can do better: gaps 0, 1, 2: moving one event by a step never costs less, yet 1, 1, 1 costs 3 and not 5
+PASS  B6 the tick on nets drawn at random: 300 nets of four clocks over five moments: with the tick kept, any change and its opposite cost the same in squares, and any change costs its own action in halves, each link listed in either direction; with a miss, the difference is minus four times the miss, or minus the miss
+PASS  B7 an action only for returned pushes: 300 nets of four clocks with masses, drawn at random, 150 with a pull that isn't returned: moving two events in both orders gives the same exactly on the other 150, where mass times pull is equal at both ends, and there the action written out changes by the pushes of the ticks
+PASS  B8 balanced, and when least: a clock that swings against a still partner comes round after 6 ticks; with changes of up to 3 tried, over 2 ticks the balanced run is least, over 3 it ties, over 4 some changes cost less
+PASS  B9 arrows, on the whole sum: on a ring of places, for any action and for that of nets drawn at random: arrow times (turn by the push left over, less one) adds to nought; on a net with legs listed one way and an even number of places it can fail if a triangle of places doesn't close; a steady push along a surface leaves nothing of the arrows unless it is a whole number of turns
+PASS  B10 arrows over all crossings: the crossings near the balanced one carry the sum: at 10 turns a unit those within 1.11, at 40 turns a unit those within 0.56, at 160 turns a unit those within 0.28
+10/10 pass

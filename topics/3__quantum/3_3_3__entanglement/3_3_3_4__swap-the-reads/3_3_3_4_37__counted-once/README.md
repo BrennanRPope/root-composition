@@ -34,7 +34,7 @@
 
 next = now + (now − before) + (left − now) + (right − now) + own.
 
-The clock goes on as it went, and is pulled straight, by one for each step of gap to either side. At this strength the reading now drops out: it comes in twice from going on, and goes out once to each side. So any number may stand for it. The theorem speaks of left, right and before, and doesn't say what the reading now has to be. Nobody put in that a clock keeps its motion or feels its neighbors.
+The clock goes on as it went, and is pulled straight, by one for each step of gap to either side. At this strength the reading now drops out: it comes in twice from going on, and goes out once to each side. So any number may stand for it. That suits this net, where a clock has no reading at its neighbors' moment. What the tick comes to is next = left + right − before + own. Nobody put in that a clock keeps its motion or feels its neighbors.
 
 **5. Arrows.** Let pairs be born at events, and let each half go its own way. What a pair holds here and there is
 
@@ -69,7 +69,7 @@ Every way to the next place comes through one of the places before. So one side'
 
 ## Where it stops, and what was tried besides
 
-- **More directions: a miss for clocks.** Of the neighborhoods tried, on a plane the four nearest places and the four corners, in space the six nearest and the eight corners, none has a tick at any strengths. The check is exact for these four: it works in fractions, and a log five rows deep already rules out every strength (check C7). It says nothing of other neighborhoods, and it isn't a Lean proof. The overlaps of the neighbors' pasts are no longer the past of one reading. For arrows step 5 holds in any number of directions. For clocks one would have to say how much an event counts by the way it reaches a reading, and that would be put in by hand.
+- **More directions: a miss for clocks.** Of the neighborhoods tried, on a plane the four nearest places and the four corners, in space the six nearest and the eight corners, none has a tick at any strengths. The check is exact for these four: it works in fractions, and a log five rows deep already rules out every strength (check C7). Not tried: readings further off, both sets of neighbors together, other nets, and rules that aren't a fixed mix. It isn't a Lean proof. The overlaps of the neighbors' pasts are no longer the past of one reading. For arrows step 5 holds in any number of directions. For clocks one would have to say how much an event counts by the way it reaches a reading, and that would be put in by hand.
 - **The strength isn't free.** Of 961 pairs of strengths tried, only one to the left and one to the right can count events once (check C5).
 - **Balance of pushes: empty as a reason.** If the pushes balance for each reading, they balance over all pages together. Two pages may still miss by opposite amounts (check B1).
 - **A clock at rest.** It counts its mass times its time, which is an action too. But a clock that counts only its own events shares nothing with a far one (check C8). The clock of this page counts everything it has heard of.
@@ -96,6 +96,7 @@ By numbers only: checks C3 to C5, C7, C8 and B1.
 
 | Piece | Status |
 |---|---|
+| On a line, a reading is a running total in two directions, and its step is the four-corner rule of such a table | known: in computing, a summed-area table |
 | Either or both, counted once | known: inclusion and exclusion; in the repo as `jointAction_equal_own_add_own_minus_action_behind_both` |
 | A mix that holds in each row holds for the column sums | known: linear algebra |
 | In one direction of space, a wave with a source is the total of the source over the triangle behind each point | known: textbook, from general knowledge |
