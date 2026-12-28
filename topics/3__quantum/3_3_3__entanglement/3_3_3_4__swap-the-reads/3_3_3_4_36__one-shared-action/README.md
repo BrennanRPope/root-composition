@@ -4,7 +4,7 @@
 
 **What this is.** [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) found that two far-apart clocks need one step that belongs to both, or a bent pull gets through. [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) got such a step from two events placed by hand. This page tries to do without the hand: let the two share **one action**, like two bodies that push on each other, and see which pulls are left. Parent: [3.3.3.4](../README.md).
 
-**The answer: yes, with one condition.** Let both clocks tick on what the action gives, page by page. If two of the steps they share have no common measure but one, only a straight pull hides the order of the ticks. If they are all even, a zigzag pull gets through as well, and for pulls that read one gap the full list is known. All of this is proved in Lean. **The same shared step ties two arrows.** What is not gained: that ticking page by page is still assumed, and with it the demand on the pull is worth exactly ensemble additivity, as before.
+**The answer: yes, with one condition.** Let both clocks tick on what the action gives, page by page. If two of the steps they share have no common measure but one, only a straight pull hides the order of the ticks. If they are all even, a zigzag pull gets through as well, and for pulls that read one gap the full list is proved. All of this is proved in Lean. **The same shared step ties two arrows.** What is not gained: that ticking page by page is still assumed, and with it the demand on the pull is worth exactly ensemble additivity, as before.
 
 ## The picture
 
@@ -48,15 +48,15 @@ One shared step of one is enough by itself.
 
 **6. The full list, for a pull that reads one gap.** What gets through between the strides? Being straight in strides isn't enough. Half the gap, rounded down, is straight in strides of two, and it still shows its order on the square of the gap (checks A3, A4). What it adds for a stride of two is one, and it isn't straight in strides of one.
 
-Let g be the common measure of the shared steps, and s(d) what the pull adds when the gap goes from d to d + g. Now let both clocks move at their left readings. With one order the far gap is changed by what the pull here gained, with the other order it is the other way round. The two have to come out the same:
+Let c be one shared step, and s(d) what the pull adds when the gap goes from d to d + c. Now let both clocks move at their left readings. With one order the far gap is changed by what the pull here gained, with the other order it is the other way round. The two have to come out the same:
 
 P(e + s(d)) − P(e) = P(d + s(e)) − P(d).
 
-From this it follows that the pull is straight in strides of s(d) as well. The other way round, a pull that is straight in both gives g times either side as s(d) times s(e), and that doesn't care which is which. So:
+From this it follows that the pull is straight in strides of s(d) as well. Two shared steps carry this over to any stride g that can be walked with them, as in step 5. The other way round, take s(d) for a stride of g: a pull that is straight in both gives g times either side as s(d) times s(e), and that doesn't care which is which. So:
 
-> Let g be the common measure of the shared steps. A pull that reads one gap hides the order exactly when it is straight in strides of g, and also in strides of whatever it adds for one of them (`one_gap_pull_hides_order_if_and_only_if_straight_in_strides_and_in_amounts`).
+> Let every shared step be a multiple of g, and let two of them make g between them. A pull that reads one gap hides the order exactly when it is straight in strides of g, and also in strides of whatever it adds for one of them (`one_gap_pull_hides_order_if_and_only_if_straight_in_strides_and_in_amounts`).
 
-*Shape:* the risers of the staircase have to fit its treads. It is one argument for every g. With g = 1 only the straight pulls are left, with g = 0 all of them pass. *In between:* on the square of the gap, a pull that gives the gap itself where it is even and three times the gap where it is odd gets through. It neither repeats nor is straight, and it adds two or six for a stride of two. Before the proof the condition was tried on pulls drawn at random (check A7), and none broke it.
+*Shape:* each riser of the staircase is itself a stride in which the stairs are straight. It is one argument for every g. With g = 1 only the straight pulls are left, with g = 0 all of them pass. *In between:* on the square of the gap, a pull that gives the gap itself where it is even and three times the gap where it is odd gets through. It neither repeats nor is straight, and it adds two or six for a stride of two. The first half of the condition was tried in checks A3 and A4. For the second half, pulls that are straight in strides of g were drawn at random (check A7), and none broke it.
 
 **7. Arrows.** Turn a pair's arrow by the action the two share. The parts for each side turn each one's own arrow and tie nothing. What is left ties the pair (`tie_of_shared_action`):
 
@@ -106,7 +106,7 @@ What comes in instead: that two clocks' readings share an action of their places
 - S is any whole-number rule on pairs of places. "By the gap" is used in step 1 only.
 - Each pull keeps its own zero (axiom 2b), and each clock goes on as it went. The far clock may pull by another rule than the one here, except in the two-way result and in the miss, which are for one pull on both clocks.
 - Both clocks tick on that table page by page, and the order is hidden for all places and own amounts. **Assumed, not derived.**
-- Step 6 is for a pull that reads one of its two gaps, the same pull on both clocks, and for shared steps two of which make g between them.
+- Step 6 is for a pull that reads the gap to one neighbour, the same pull and the same side on both clocks, and for shared steps two of which make g between them.
 - In step 7 the action turns the pair's arrow, by a turn that takes sums to products. Put in by hand. "Tied" is for arrows whose product is nought only if one of them is, as for the usual ones.
 - Not used: core result 2.11, ensemble additivity, no signalling. No axiom is added or changed.
 
@@ -131,7 +131,7 @@ The classical papers are cited from general knowledge, not reread.
 
 **Yes:** for every action that is bent anywhere, only straight pulls hide their order. **No:** some bent action lets a bent pull through, and nothing repairs it. **Miss:** it holds with one more condition; then say the condition and show that it is needed. **Circles to look for:** the three above.
 
-*How it came out:* the yes as first worded is false. With the condition of step 5 it holds, and step 4 shows that a condition is needed. Step 6 came later, from the review of the first five.
+*How it came out:* the yes as first worded is false. With the condition of step 5 it holds, and step 4 shows that a condition is needed.
 
 ## Files
 
