@@ -120,6 +120,8 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Tried:* [3.4.2.2](../topics/3__quantum/3_4_2__quantum-action/3_4_2_2__balance-of-pushes/README.md), for the hunch that least action comes out of such interactions, with the angle of refracted light as the test. What comes out is
   *balanced*: a clock's tick is a balance of pushes, its own readings before and after among them, and one action stands behind the ticks exactly when each push is returned. *Misses:* equal and opposite at the two ends of
   each leg isn't yet balance at an event, and balanced is least only where the action bends up. *Known math:* discrete mechanics and Helmholtz's condition.
+  For slow clocks and straight pulls the balance at later events then comes out for the middle of a crowd of arrows, if the crowd starts even; that is a trade, not one assumption less ([3.4.2.3](../topics/3__quantum/3_4_2__quantum-action/3_4_2_3__middle-of-a-crowd/README.md)). *Misses there:* the largest sum through a
+  place picks nothing, and paths near one path give the whole only nearly.
 - *Known math?* In good part: Newton's third law from the sameness of space, direct action between charges, the controlled phase. What the shared step does to a clock's pull, on whole numbers, was not found in the search made for 3.3.3.4.35.
 
 ### A clock's value now and before is the arrow

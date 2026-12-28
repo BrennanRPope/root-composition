@@ -273,6 +273,42 @@ theorem rsum_congr {f g : Nat → α} : ∀ m, (∀ k, k < m → f k = g k) → 
   rw [← aggregate_zero_range_eq_rsum, ← aggregate_zero_range_eq_rsum]
   exact Moves.aggregate_map_congr 0 fun k hk => h k (List.mem_range.mp hk)
 
+/-- **Going round a ring, it makes no difference where one begins.** Plain words: add up one full round of something that repeats after `places` steps. Any start gives the same.
+    Formally: if f(n + N) = f(n) for all whole n, then Σ_{b<N} f(c + b) = Σ_{b<N} f(b). Shape: a wheel turned by c. -/
+theorem rsum_add_left {places : Nat} {arrow : Int → α} (round : ∀ n, arrow (n + places) = arrow n) (first : Int) :
+    rsum (fun b => arrow (first + b)) places = rsum (fun b => arrow b) places := by
+  have one_on (c : Int) : rsum (fun b => arrow (c + 1 + b)) places = rsum (fun b => arrow (c + b)) places := by
+    have front : rsum (fun b : Nat => arrow (c + b)) (places + 1) = _ := rsum_shift _ places
+    have back : rsum (fun b : Nat => arrow (c + b)) (places + 1) = rsum (fun b : Nat => arrow (c + b)) places + arrow (c + places) := rfl
+    rw [back, round, show arrow (c + ((0 : Nat) : Int)) = arrow c from congrArg arrow (Int.add_zero c)] at front
+    rw [show (fun b : Nat => arrow (c + 1 + b)) = fun b : Nat => arrow (c + ((b + 1 : Nat) : Int)) from funext fun b => congrArg arrow (by rw [Int.natCast_succ]; constructive_ring)]
+    rw [show rsum (fun b : Nat => arrow (c + ((b + 1 : Nat) : Int))) places = (arrow c + rsum (fun b : Nat => arrow (c + ((b + 1 : Nat) : Int))) places) - arrow c by constructive_ring, ← front]; constructive_ring
+  have nought : rsum (fun b : Nat => arrow (0 + b)) places = rsum (fun b => arrow b) places := rsum_congr _ fun b _ => congrArg arrow (Int.zero_add _)
+  have up (n : Nat) : rsum (fun b => arrow ((n : Int) + b)) places = rsum (fun b => arrow b) places := by
+    induction n with
+    | zero => exact nought
+    | succ n ih => rw [Int.natCast_succ, one_on, ih]
+  have down (n : Nat) : rsum (fun b => arrow (-(n : Int) + b)) places = rsum (fun b => arrow b) places := by
+    induction n with
+    | zero => exact nought
+    | succ n ih => rw [← one_on, show -((n + 1 : Nat) : Int) + 1 = -(n : Int) by rw [Int.natCast_succ]; constructive_ring, ih]
+  cases first with
+  | ofNat n => exact up n
+  | negSucc n => exact down (n + 1)
+
+/-- **Nor does it matter which way one goes.** Formally: if f(n + N) = f(n) for all whole n, then Σ_{b<N} f(−b) = Σ_{b<N} f(b). Shape: a wheel seen in a mirror. -/
+theorem rsum_neg {places : Nat} {arrow : Int → α} (round : ∀ n, arrow (n + places) = arrow n) : rsum (fun b => arrow (-b)) places = rsum (fun b => arrow b) places := by
+  have back : ∀ n : Nat, rsum (fun b : Nat => arrow (-b)) n = rsum (fun b : Nat => arrow (1 - n + b)) n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      show rsum (fun b : Nat => arrow (-b)) n + arrow (-n) = _
+      rw [ih, rsum_shift, show arrow (1 - ((n + 1 : Nat) : Int) + ((0 : Nat) : Int)) = arrow (-n) from congrArg arrow (by rw [Int.natCast_succ, Int.natCast_zero]; constructive_ring),
+        rsum_congr (f := fun b : Nat => arrow (1 - ((n + 1 : Nat) : Int) + ((b + 1 : Nat) : Int))) n fun b _ => congrArg arrow (show _ = 1 - (n : Int) + b by rw [Int.natCast_succ, Int.natCast_succ]; constructive_ring)]
+      constructive_ring
+  rw [back, rsum_add_left round]
+
 theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : α)) m = 0 :=
   (aggregate_zero_range_eq_rsum _ m).symm.trans (Moves.LevelSets.aggregate_map_zero 0 (List.range m))
 

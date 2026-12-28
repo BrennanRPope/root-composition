@@ -1,0 +1,13 @@
+{
+ "E1 all paths together": true,
+ "E2 miss: the largest sum through a place": true,
+ "E3 a crowd with a middle": true,
+ "E4 two clocks that pull each other": true,
+ "E5 a thrown ball, and many parts": true,
+ "E6 can the crowd vanish": true,
+ "N1 how near is near": true,
+ "N2 miss: other places line up too": true,
+ "N3 bends, for 10, 40 and 160 turns to a unit": true,
+ "N4 a pull that isn't straight: near, not exact": true,
+ "N5 miss: the largest sum on the tiles": true
+}

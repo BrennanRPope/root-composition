@@ -169,8 +169,9 @@ for places, p, u in rounds():
         matched &= s == (places % p if push % places == 0 else 0)
 # The same with the action of a net, in halves, each leg listed in any direction. One event is moved round the places, and its push is added up from its legs. The sum has to close:
 # after all the places, and after a triangle of them. For an odd number of places the first gives the second.
-def on_a_net(places, p, u):
+def on_a_net(places, p, u, both_ways=False):
     legs = [(a, b, rng.randint(-3, 3)) for a in range(5) for b in range(5) if a != b and rng.random() < .5]
+    if both_ways: legs += [(b, a, w) for a, b, w in legs]
     x = [rng.randint(-6, 6) for _ in range(5)]
     costs_of = lambda x: sum(w * half(x[b] - x[a]) for a, b, w in legs)
     e = rng.randrange(5)
@@ -185,8 +186,9 @@ closing = [(15, 31, 1), (21, 43, 1), (12, 13, 2), (28, 29, 2)]  # places, prime,
 def turn_of(places, p): return pow(next(g for g in range(2, p) if len({pow(g, k, p) for k in range(p - 1)}) == p - 1), (p - 1) // places, p)
 on_nets = all(on_a_net(places, p, pow(turn_of(places, p), quick, p)) for places, p, quick in closing for _ in range(100))
 needed = not all(on_a_net(12, 13, turn_of(12, 13)) for _ in range(100))
-check("B9 arrows, on the whole sum", on_the_whole and matched and on_nets and needed,
-      "on a ring of places, for any action and for that of nets drawn at random: arrow times (turn by the push left over, less one) adds to nought; on a net with legs listed one way and an even number of places it can fail if a triangle of places doesn't close; "
+enough = all(on_a_net(places, p, turn_of(places, p), True) for places, p, _ in closing for _ in range(100))  # with every leg counted both ways the first is enough
+check("B9 arrows, on the whole sum", on_the_whole and matched and on_nets and needed and enough,
+      "on a ring of places, for any action and for that of nets drawn at random: arrow times (turn by the push left over, less one) adds to nought; on a net with legs listed one way and an even number of places it can fail if a triangle of places doesn't close, and with every leg counted both ways it never does; "
       "a steady push along a surface leaves nothing of the arrows unless it is a whole number of turns")
 
 # B10. All crossings of B1 at once, k turns for each unit of cost, faded out far away.
