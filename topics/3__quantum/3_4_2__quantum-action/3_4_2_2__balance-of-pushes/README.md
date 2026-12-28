@@ -4,7 +4,7 @@
 
 **What this is.** Does the principle of least action come out of the theory, or does it have to be put in? This page follows one idea from the light in a glass of water to the clocks of the theory: what is left over at an event, when all the pushes on it are added up? Parent: [3.4.2](../README.md).
 
-**The answer.** *Balanced* comes out, and *least* only sometimes. A clock's tick is a balance of pushes, exactly and on whole numbers. There is an action behind the tick only if each push is returned, equal and opposite. Balanced is also least only where the action bends up. Arrows that the same action turns have the balance too, on their whole sum, with nothing put in for it. All of this is proved in Lean. The physics is known. What stays assumed is [below](#what-stays-assumed).
+**The answer.** *Balanced* comes out, and *least* only sometimes. A clock's tick is a balance of pushes, exactly and on whole numbers. There is an action behind the tick only if each push is returned, equal and opposite. Balanced is also least only where the action bends up. Arrows that the same action turns have the balance too, on their whole sum, with nothing put in for it. These statements are proved in Lean; the angle of the light and the mirrors are worked out in the checks. The physics is known. What stays assumed is [below](#what-stays-assumed).
 
 ![Left, light goes from air into water; two equal arrows along the surface, before and after; two dashed routes cost more; below, a row of small arrows that line up near the crossing. Right, a flat line, an oval and a tight circle touch at one point where a route bounces](figures/bp1_refraction.png)
 
@@ -18,7 +18,7 @@
 
 That is the known rule of refraction, and no route was compared with another. The route of least cost, worked out separately, crosses at the same place ([checks B1, B2](checks_output.txt)). Across the surface the pushes differ. There the surface is a partner, and takes the rest.
 
-**2. A first miss: balance on each leg isn't balance at an event.** If the action goes by the gap, the pushes at the two ends of a leg are equal and opposite ([3.3.3.4.36](../../3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_36__one-shared-action/README.md)). It is tempting to stop here. But take legs of 1 and 3, with the square of the gap for an action. Each leg's two ends cancel, and 8 is left over at the event between them (B4). *A leg is one push with two ends. An event is where legs meet.* So balance at an event is a second question.
+**2. A first miss: balance on each leg isn't balance at an event.** If the action goes by the gap, the pushes at the two ends of a leg are equal and opposite ([3.3.3.4.36](../../3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_36__one-shared-action/README.md)). It is tempting to stop here. But take legs of 1 and 3, with the square of the gap for an action. Move an event a step up and a step down, and compare. Each leg's two ends cancel, and 8 is left over at the event between them, toward the longer leg (B4). *A leg is one push with two ends. An event is where legs meet.* So balance at an event is a second question.
 
 **3. A second miss: "no single event can do better" is too weak for least.** Gaps of 0, 1 and 2 pass that test and cost 5, while 1, 1 and 1 cost 3 (B5). Every event is off by a step at most, and it adds up along the path. So a statement about least has to speak of all changes at once.
 
@@ -43,7 +43,7 @@ The tick is the one of [core result 2.11](../../../../docs/AXIOMS.md), on any ne
 
 **8. An action only for pushes that are returned.** Is there always one number behind the ticks? Move clock i and look at the push on j, or move j and look at the push on i. One number has to answer both the same, because it is the same corner of the same little square. So:
 
-> There is one action whose changes are the pushes of the ticks exactly when mass times pull is equal at both ends of every link (`clocks_have_one_action_if_and_only_if_pushes_returned`).
+> There is one action whose changes are the pushes of the ticks exactly when mass times pull is equal at both ends of every link (`clocks_have_one_action_if_and_only_if_pushes_returned`, and trials in B7).
 
 With a pull that isn't returned the clocks still tick, but no action stands behind them. So *equal and opposite* isn't an ornament: it is what turns a tick into a balance of one action. The masses may be any whole numbers. They let the pulls differ as long as the pushes agree.
 
@@ -52,7 +52,7 @@ With a pull that isn't returned the clocks still tick, but no action stands behi
 > Σ over places of (arrow) · (turn by the push left over − 1) = 0
 > (`any_arrows_times_turn_by_push_less_one_add_to_nought` for any action, `arrows_times_turn_by_push_less_one_add_to_nought` for that of a net, with the very push of step 4)
 
-No balance was put in. *Picture:* a closed walk of arrows. For a surface that is the same all along, the push left over is the same at each place, and then the arrows cancel altogether unless that push is a whole turn (`arrows_along_even_surface_cancel_unless_push_is_whole_turn`). With no push left over that is the angle of refracted light again. With one whole turn for each place, or two, it is how a grating sends light off to the side.
+No balance was put in. *Picture:* a closed walk of arrows. For a surface that is the same all along, the push left over is the same at each place, and then the arrows cancel altogether unless that push is a whole turn (`arrows_along_even_surface_cancel_unless_push_is_whole_turn`). This needs numbers in which a product is nought only if one of its parts is, as the usual arrows have. Lean proves the cancelling, and the angles are read from it. No push left over is the angle of refracted light again. With one whole turn for each place, or two, it is how a grating sends light off to the side.
 
 ## Smallest, largest, or only balanced?
 
@@ -64,7 +64,7 @@ For the clocks, a balanced history is least exactly when no change of the free e
 
 | | What the balance does | Proved |
 |---|---|---|
-| **Clocks (relativity)** | each clock, with its own rate and pulled only by gaps, keeps its tick exactly where a change and its opposite cost the same | `tick_kept_if_and_only_if_opposite_changes_cost_the_same` |
+| **Clocks (relativity)** | each clock, without a rest and pulled by gaps, equally from both ends, keeps its tick exactly where a change and its opposite cost the same | `tick_kept_if_and_only_if_opposite_changes_cost_the_same` |
 | **Arrows (quantum)** | the turn by the push left over is no turn on the whole sum | `arrows_times_turn_by_push_less_one_add_to_nought` |
 
 Both rest on the line of step 4, and the build checks that they do ([both sides](../../../../docs/BOTH-SIDES.md)).
@@ -93,23 +93,23 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 
 - A finite net of events, whole numbers, any weights on the legs. The action of a leg is the triangle or the square of its gap. For other actions step 4 doesn't hold as it stands, and step 9 does in its first form.
 - The clocks tick as in core result 2.11, on any links, the first and the last moment held. A rest is allowed in step 6, and none in step 7 and in the statement in squares.
-- In step 8 the changes are asked for at inner moments, for steps of one, up to an amount for each event that is always the same.
-- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them.
-- No axiom is added or changed, and nothing here is a new reading.
+- In step 8 there is at least one inner moment. The changes are asked for there, for steps of one: each is minus twice the mass times the push, up to an amount for each event that is always the same.
+- In step 9 a turn takes sums to products, and comes home after all the places and after a triangle of them. The first is enough for an odd number of places, or with every leg counted both ways. That the arrows of an even surface cancel unless the push is a whole turn also needs numbers in which a product is nought only if one of its parts is. In pairs of numbers it can fail (the test file has such a pair).
+- No axiom is added or changed.
 
 ## Known vs new
 
 | Piece | Status |
 |---|---|
 | The rule of refraction, from least time or from the push along the surface | known: textbook optics. The second is Descartes's and Newton's way, who took light to be faster in water; with the push as the slope of the cost it comes out slower, as measured ([arXiv 2503.04206](https://arxiv.org/abs/2503.04206), read in extracts) |
-| On whole steps, balance is "push in = push out" at every event | known: discrete mechanics (Marsden and West 2001; in these words in [arXiv 0911.2258](https://arxiv.org/abs/0911.2258), read in extracts) |
+| On whole steps, balance is "push in = push out" at every event | known: discrete mechanics (Marsden and West 2001; see also [arXiv 0911.2258](https://arxiv.org/abs/0911.2258), read in extracts) |
 | A quadratic form is level at x exactly when it is even about x, and there A(x + h) = A(x) + A(h) | known: textbook algebra |
 | The leapfrog tick on a line or a net is the balance of steps squared less stretches squared | known: discrete mechanics |
 | An action exists only for returned pushes | known: Helmholtz 1887; for whole steps [arXiv 1203.1209](https://arxiv.org/abs/1203.1209), read in extracts |
 | Least for short times and then only balanced | known: Jacobi; [Gray and Taylor 2007](https://eftaylor.com/leastaction.html) |
 | The balance on the whole sum of arrows | known: the equations of Schwinger and Dyson; here the telescoping of a round sum |
 | A steady push and a surface with even marks: arrows cancel except at whole turns | known: the grating; a geometric sum |
-| Reading core result 2.11's tick as a balance of pushes, the rest as a push that nobody returns, and one exact line on whole numbers under both the clocks' balance and the arrows', in Lean without real numbers or choice | ours as statements and proofs, short. Not searched for in print beyond the sources above. Not new physics |
+| Core result 2.11's tick put as a balance of pushes, with the rest as what they leave over, and one exact line on whole numbers under both the clocks' balance and the arrows', in Lean without real numbers or choice | ours as statements and proofs, short. Not searched for in print beyond the sources above. Not new physics |
 
 Sources without a link are cited from general knowledge.
 
@@ -121,4 +121,4 @@ Sources without a link are cited from general knowledge.
 
 ## Files
 
-Lean, with no real numbers and no choice: [`Lean_3_4_2_2__BalanceOfPushes.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2_2__BalanceOfPushes.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_3_4_2_2__BalanceOfPushes.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a few seconds. B6, B7 and B9 try the Lean statements from their plain words, on nets drawn at random. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) bp1 and bp2.
+Lean, with no real numbers and no choice: [`Lean_3_4_2_2__BalanceOfPushes.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_4_2_2__BalanceOfPushes.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_3_4_2_2__BalanceOfPushes.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a few seconds. B6 and B7 try the clocks' statements from their plain words on nets drawn at random, with the ticks and the action counted apart. B9 tries the arrows' on rings of places: for any action, for the action of nets drawn at random, and for a steady push. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) bp1 and bp2.

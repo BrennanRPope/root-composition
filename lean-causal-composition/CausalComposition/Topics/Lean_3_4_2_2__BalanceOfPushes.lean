@@ -15,9 +15,11 @@
      `tick_kept_if_and_only_if_opposite_changes_cost_the_same` has it for squares, `tick_kept_if_and_only_if_change_costs_only_its_own_action` for the action counted in halves.
   4. `clocks_have_one_action_if_and_only_if_pushes_returned`: there is such an action at all only if each push is returned, equal and opposite.
   5. Arrows. `arrows_times_turn_by_push_less_one_add_to_nought`: add the arrows of one event over all it could show, each turned by the action. Then the turn by the push left over
-     is, on the whole sum, no turn. No balance is put in. `arrows_along_even_surface_cancel_unless_push_is_whole_turn` is the angle of refracted light.
+     is, on the whole sum, no turn. No balance is put in. Along an even surface the arrows cancel unless the
+     push left over is a whole turn (`arrows_along_even_surface_cancel_unless_push_is_whole_turn`). The angle of refracted light is read from that, with no push left over, and
+     a grating's angles with whole turns.
 
-  Assumed in 5, and not derived: that the action turns the arrow and that arrows add. Known: the balance on whole steps is discrete mechanics, and 5 is the rule behind the
+  Assumed in 5, and not derived: that the action turns the arrow and that arrows add. The angle itself, with its sines and the cost of a step in water, is in checks.py and not here. Known: the balance on whole steps is discrete mechanics, and 5 is the rule behind the
   equations of motion of a sum over paths.
 -/
 import CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks
@@ -27,9 +29,6 @@ namespace BalanceOfPushes
 open EvenHere SquaresHere AnyNumberOfSteps TotalOfClocks
 
 variable {E I : Type} [Entries E] [Entries I]
-
-/-- Weighing by a single live entry picks it out. -/
-theorem total_unit_mul [DecidableEq E] (e : E) (w : E → Int) : (total fun f => unit e f * w f) = w e := (total_congr fun _ => Int.mul_comm _ _).trans (total_unit w e)
 
 /-! ## 1. The piece: what a change does to the action -/
 
@@ -312,15 +311,24 @@ theorem any_arrows_times_turn_by_push_less_one_add_to_nought {K : Type} [Lean.Gr
   rw [rsum_telescope fun b => turn (action b), home]; constructive_ring
 
 open CircleOp.E in
-/-- **A surface that is the same all along lets arrows through only where the pushes along it match.** Plain words: light may cross at any place of a round, and the push along the surface leaves the same bit over
-at each. Then either that bit is a whole turn, nought included, or all the arrows together come to nothing. Shape: equal arrows, each turned on by the same angle, close a ring.
-This is the angle of refracted light, up to whole turns for each place, which is how a grating sends light. Formally: (turn(p) − 1)·Σ_b turn(p·b) = 0. -/
-theorem arrows_along_even_surface_cancel_unless_push_is_whole_turn {K : Type} [Lean.Grind.CommRing K] {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) (push : Int) {places : Nat}
+/-- **A steady push.** Plain words: on a surface that is the same all along, the push along it leaves the same bit over at each place of a round. Turn the sum of all the arrows on by that bit:
+it is the same sum as before. Shape: equal arrows, each turned on by the same angle, close a ring. Formally: (turn(p) − 1)·Σ_b turn(p·b) = 0, in any number system. -/
+theorem arrows_along_even_surface_times_turn_by_push_less_one_add_to_nought {K : Type} [Lean.Grind.CommRing K] {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) (push : Int) {places : Nat}
     (home : turn (push * places) = turn 0) : (turn push - 1) * rsum (fun b => turn (push * b)) places = 0 := by
   have h := any_arrows_times_turn_by_push_less_one_add_to_nought together (fun b => push * b) (places := places) (home.trans (congrArg turn (Int.mul_zero _).symm))
   rw [show (fun b : Nat => turn (push * b) * (turn (push * ((b + 1 : Nat) : Int) - push * b) - 1)) = fun b : Nat => turn (push * b) * (turn push - 1) from
     funext fun b => by rw [show push * ((b + 1 : Nat) : Int) - push * b = push by rw [Int.natCast_succ]; constructive_ring], rsum_mul_right] at h
   rw [← h]; constructive_ring
+
+open CircleOp.E in
+/-- **A surface that is the same all along lets arrows through only where the pushes along it match.** Plain words: light may cross at any place of a round, and the push along the surface leaves the same bit over
+at each. Then either that bit is a whole turn, nought included, or all the arrows together come to nothing. It needs arrows in numbers where a product is nought only if one of its parts is,
+as the usual arrows are. In pairs of numbers it can fail. With no push left over this is read as the angle of refracted light, and with whole turns for each place as the angles of a grating.
+Formally: turn(p) = 1 or Σ_b turn(p·b) = 0. -/
+theorem arrows_along_even_surface_cancel_unless_push_is_whole_turn {K : Type} [Lean.Grind.CommRing K] (product_nought : ∀ a b : K, a * b = 0 → a = 0 ∨ b = 0) {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b)
+    (push : Int) {places : Nat} (home : turn (push * places) = turn 0) : turn push = 1 ∨ rsum (fun b => turn (push * b)) places = 0 :=
+  (product_nought _ _ (arrows_along_even_surface_times_turn_by_push_less_one_add_to_nought together push home)).imp_left fun h => by
+    rw [show turn push = (turn push - 1) + 1 by constructive_ring, h]; constructive_ring
 
 /-- If a turns an arrow all the way round, so does any whole number of a. -/
 theorem turn_home_after_any_number_of_turns {K : Type} [Lean.Grind.CommRing K] {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) {a : Int} (home : turn a = 1) (c : Int) : turn (a * c) = 1 := by

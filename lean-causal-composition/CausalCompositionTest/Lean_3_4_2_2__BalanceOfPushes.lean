@@ -55,4 +55,19 @@ example : ¬ ∃ (action : (Fin 3 × Fin 3 → Int) → Int) (own : Fin 3 × Fin
 private def halfTurns (a : Int) : Int := if a % 2 = 0 then 1 else -1
 #guard (List.range 4).map (fun b : Nat => halfTurns (triangle b) * (halfTurns (triangle ((b : Int) + 1) - triangle b) - 1)) = [-2, 0, 2, 0]
 
+-- Why the either-or needs numbers where a product is nought only if a part is. Take pairs of numbers, and let a step turn the second by a half and leave the first alone.
+-- Over four places a push of one leaves (4, 0), the turn less one is (0, −2), and the round closes. The product is (0, 0), and neither part is.
+private def pairTurn (a : Int) : Int × Int := (1, halfTurns a)
+#guard pairTurn 4 = pairTurn 0
+#guard (((List.range 4).map fun b : Nat => (pairTurn b).1).sum, ((List.range 4).map fun b : Nat => (pairTurn b).2).sum) = (4, 0)
+#guard ((pairTurn 1).1 - 1, (pairTurn 1).2 - 1) = (0, -2)
+
+-- Balanced and not least. One clock over four ticks, tied to a still partner with strength one, both at rest at nought, so every push is nought. Let it go 1, 2, 1 and back.
+-- Steps: 1 + 1 + 1 + 1. Stretches: 1 + 4 + 1. 4 − 6 = −2, below the 0 of staying put.
+private def tied (i j : Fin 2) : Int := if i = j then 0 else 1
+private def awayAndBack (e : Fin 5 × Fin 2) : Int := if e.2 = 0 then [0, 1, 2, 1, 0].getD e.1.val 0 else 0
+#guard ∀ t : Fin 5, ∀ j : Fin 2, pullOn (eventStrength tied) (fun _ => 0) (t, j) = 0
+#guard legAction (eventStrength tied) (fun _ : Fin 5 × Fin 2 => 0) = 0
+#guard legAction (eventStrength tied) awayAndBack = -2
+
 end BalanceOfPushes
