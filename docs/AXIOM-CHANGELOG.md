@@ -48,9 +48,9 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   out yet what one event between two points writes at each. What "take part" means is still open: the pages take it that a neighbour that is only read doesn't, and the reading
   doesn't settle it. The reading also speaks of a growing log, and that the universe is one is claim C25, still open.
   With the amount, one amount is known, a clock's tick, which counts as one mark. The amounts of a collision and of a shared event, sizes and signs, are put in by hand,
-  and until the turn is adopted or derived the amount has no work to do in a proof.
+  and until the turn is adopted or derived the amount has no work to do for arrows.
 - **In the same push, wording only:** the proposal for 2.11 below says that no whole-number strength *but nought* has a floor in three directions, and that its line on
-  weight times strength is by hand and by numbers, not in Lean.
+  weight times strength is by numbers, not in Lean.
 - **Pages and claims affected:** docs/AXIOMS.md (Part II sections 1 and 4, Under review, and the picture axioms_map.png), page 3.3.3.4.35 and what quotes its status
   and its parts (page 3.3.3.4.37, INDEX.md, docs/TREE.tsv, docs/INTUITIONS.md, docs/NAMING-COLLISIONS.md, docs/shared-pieces-files.tsv, the head of its Lean file). No row in docs/claims.csv.
 - **Commit:** this push.

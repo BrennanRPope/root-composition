@@ -20,7 +20,7 @@ One participant's record is then a **view**: the events it took part in, in orde
 
 *Picture:* a shop's log says "an order was placed". The order, the customer and the goods are named in that entry. The entry isn't kept in the customer's file and copied to the order's. Ask for one customer, and you get a view. So a collision of two particles is one entry with two names in it. And when the takings are added up, the order counts once, not once for the customer and once for the goods.
 
-**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount is only a number that an event carries. What would help earn it is a reason why arrows add and cancel.
+**Two halves, because they do two jobs.** Part 2 was one part until Dec 28, 2026. *The turn* is the real assumption: it is quantum theory's own rule, put in here and not derived. Without it, the amount does nothing to an arrow. What would help earn it is a reason why arrows add and cancel.
 
 **Which amounts are known, and which are put in by hand.** *Known:* one, a clock's tick, which counts as one mark. *Put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike.
 

@@ -386,7 +386,7 @@ composable. Each part below does one job, and results cite only the parts they u
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 **Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
-result that uses one says so. The first two are named here since Dec 19, 2026; before, each was stated only under its core result. The last two say how to
+result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *The log is made of events* and *each event has an action* say how to
 read the growing log, and no core result rests on them.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
@@ -404,10 +404,11 @@ read the growing log, and no core result rests on them.
   doesn't build points out of events. *Beside axiom 2b:* each point still reads its own view against its own zero.
   *Beside axiom 3a:* an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one
   update that changes two. No page works out yet what one event between two points writes at each.
-  *Still open:* what "take part" means. The pages here take it that a neighbour that is only read doesn't take part, since otherwise every tick would be a shared event. That is
+  *Still open:* what "take part" means. The pages here take it that a neighbour that is only read doesn't take part, since by axiom 3b every tick reads its neighbours, and
+  would otherwise be a shared event. That is
   what the pages do so far, and the adopted reading doesn't settle it. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
 - **Each event has an action** (*adopted Dec 28, 2026; a reading, not an axiom*): each event has an action, an amount.
-  *Which amounts are known:* one, a clock's tick, which counts as one mark. That is ordinary physics: the action of a particle left alone goes with its own clock's time
+  *Which amounts are known:* one, a clock's tick, which counts as one mark. The mark is the unit; how big it is as a turn is put in. That is ordinary physics: the action of a particle left alone goes with its own clock's time
   ([4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md)). *Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes
   and signs alike. Nothing here derives them. That the amounts sit on single events, and not on pairs of events, is the reading's own choice.
   *What isn't assumed:* that the action behind a reading is the total over the events behind it, each counted once. That is what adding up over events means, since a
@@ -718,7 +719,7 @@ what core result 2.11 speaks of and rests on. 2.11's adopted text is in section 
   bent pulls too (`HiddenOrderAndAverages.average_of_pulls_never_shows_far_frame`).
 - *How (2) could be derived:* it is the same as three things together: a hidden order, pushes that are equal and opposite, and nothing pulled when all clocks agree. What is missing there is a reason for the last two, why two far-apart
   clocks share a step, and why a clock ticks on every page of what it shares.
-- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends (by hand and by numbers, not in Lean).
+- *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends (by numbers, not in Lean).
 - *Proved in Lean, whatever becomes of the proposal:* `KeptSquares.update_keeps_squares_if_and_only_if_pull_is_rest_and_gaps` and `squares_kept_if_and_only_if_order_hidden_and_pushes_returned`.
   Page: [3.3.3.4.39](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_39__kept-squares/README.md).
 
@@ -729,8 +730,8 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 **Proposed reading, an event's action turns the arrow: proposed Dec 27, 2026; under review, kept so by the maintainer on Dec 28, 2026.**
 
 - **Proposed reading, the second half of (2) (under review):** an event's action turns the arrow that goes through it. This is quantum theory's own rule, put in and not derived.
-- *What it would give:* the work that an amount does. Without it, an action is only a number that an event carries. With it, an event that a pair shares ties their arrows,
-  unless its action is a whole turn.
+- *What it would give:* the work that an amount does. Without it, an action does nothing to an arrow. With it, an event that a pair shares ties their arrows,
+  unless its action is a whole number of turns or one of their own arrows is nought.
 - *What would help earn it:* a reason why arrows add and cancel.
 - *Proved in Lean, whatever becomes of the proposal* (`LogOfEvents`): counted once, the action behind two readings is each one's own, less the action behind both
   (`jointAction_equal_own_add_own_minus_action_behind_both`). In one small log, where two shared events of actions −1 and +1 and the readings they lie behind are
