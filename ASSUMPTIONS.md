@@ -103,6 +103,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3__Entanglement` | 14 | 4 |
 | `CausalComposition.Topics.Lean_3_4_2_1__CutIndependence` | 14 | 7 |
 | `CausalComposition.Topics.Lean_3_4_2_2__BalanceOfPushes` | 23 | 0 |
+| `CausalComposition.Topics.Lean_3_4_2_3__MiddleOfACrowd` | 19 | 0 |
 | `CausalComposition.Topics.Lean_3_4_2__QuantumAction` | 20 | 0 |
 | `CausalComposition.Topics.Lean_3_5_1__QuantumNoise` | 19 | 0 |
 | `CausalComposition.Topics.Lean_3_5_2__EntropyNoise` | 35 | 2 |
@@ -335,7 +336,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_0_2_3__RungShape` | 18 | 3 |
 | `FusedAlgebra.Topics.Lean_0_2_6__ConstantForceCurves` | 40 | 5 |
 | `FusedAlgebra.Topics.Lean_0_2_6__DecrementPaths` | 31 | 16 |
-| `FusedAlgebra.Topics.Lean_0_3_1__E` | 58 | 3 |
+| `FusedAlgebra.Topics.Lean_0_3_1__E` | 60 | 3 |
 | `FusedAlgebra.Topics.Lean_0_3_2__Pi` | 35 | 4 |
 | `FusedAlgebra.Topics.Lean_0_3_3__ClosingRate` | 13 | 6 |
 | `FusedAlgebra.Topics.Lean_0_3_3__FusedConstants` | 19 | 5 |
