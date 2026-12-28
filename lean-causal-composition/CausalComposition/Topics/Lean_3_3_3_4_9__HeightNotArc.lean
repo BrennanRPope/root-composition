@@ -9,7 +9,7 @@
   B. `one_equation`: an order that never shows gives one equation for each question here.
   C. `height_not_arc`: so shares follow the height of a turning point, h(k + j) + h(k − j) = 2·h(j)·h(k). `doubled_tilt_is_a_square`: f(2k) = h(k)². `misses_never_add_up`: two tilts miss more than twice as often as one.
 
-  Known: d'Alembert's functional equation; nonlinear rules signal (Gisin 1990; Simon, Bužek and Gisin 2001). See the page's Known vs new.
+  Known: d'Alembert's functional equation; nonlinear rules can signal (Gisin 1990; Simon, Bužek and Gisin 2001). See the page's Known vs new.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import CausalComposition.Topics.Lean_3_3_3_4_1__WriteOrder

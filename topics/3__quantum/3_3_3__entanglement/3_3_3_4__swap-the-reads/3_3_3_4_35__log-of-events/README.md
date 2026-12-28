@@ -98,13 +98,14 @@ So the open question has moved one step on. It was *where would two clocks get a
 | | |
 |---|---|
 | **Quantum theory** | *Part 1:* a tie is one event with two parties. Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`, 3.3.3.4.13's). *Part 2:* a turn that only the pair gets ties its arrows (`tie_of_shared_turn`, one line of algebra). *Gap:* which action a meeting has, and that it sets the turn |
-| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, with the same gap at the first and third meetings and one step more at the second, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
+| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, with the far one's lead the same at the first and third meetings and one step more at the second, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
 
 `same_view_in_every_order` asks for one thing: of two events with the same participant, one lies behind the other. Take that away and views come in many orders (check E2).
 
 ## What would settle it
 
 - *For adopting it:* a result that can be had from events with parties and not from records kept one by one. The shared step of clocks that met is a first small one. A proof that clocks made of paths tick page by page would be a strong one: then the straight pull would follow.
+- *Tried since:* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) puts one action that both share in place of the two events placed by hand. The step then comes out by itself, and so do the opposite signs. That clocks tick page by page is still assumed.
 - *Against:* something in the theory that needs a participant's record to hold what no event says.
 - *If adopted,* by the maintainer, in any of its parts: the reading joins the named readings of [AXIOMS](../../../../../docs/AXIOMS.md); 4.4.38's log gets its participants written in, as 3.3.3.4.13's has them; pages about clocks start from shared events. No proof changes. *If withdrawn:* the theorems here stay, since none of them rests on it.
 

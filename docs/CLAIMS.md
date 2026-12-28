@@ -2160,7 +2160,7 @@ If a pair is one cell in two places (reading either end settles both) and no acc
 - **Importance 2 (unifies):** Base 2 (unifies the Born chance C44 with Bell's cap: the same half turn that gives the chance caps the correlation). *Hinges on:* Used axiom 4, added flagged as a patch on Dec 1 and retired on Dec 2, 2026, when its parts were derived from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (C95, C98); rises to 3 if axioms 6 and 7 are derived instead of added.
 - **Forced fit:** Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, once its parts followed from axioms 6 and 7, now turns as multiplications (C119, from 2b) and core results 2.13 to 2.15 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms.
 - **Uses:** C44, C71
-- **Sources and notes:** Tsirelson 1980; Gisin 1990, 1991; Simon, Bužek and Gisin 2001 (nonlinear rules signal); Popescu and Rohrlich 1994; Toner and Verstraete 2006; Horodecki 1995. New here is the one-cell reading and the axioms' half turn as the forced rule.
+- **Sources and notes:** Tsirelson 1980; Gisin 1990, 1991; Simon, Bužek and Gisin 2001 (nonlinear rules can signal); Popescu and Rohrlich 1994; Toner and Verstraete 2006; Horodecki 1995. New here is the one-cell reading and the axioms' half turn as the forced rule.
 
 ### C73 · checked result · reframing · bound
 

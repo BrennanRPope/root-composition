@@ -217,7 +217,7 @@ thread, E7; what's left is why sync can't run along it once the ends part, and w
 
 Known: Bell 1964; CHSH 1969; Tsirelson 1980 (2√2); Popescu–Rohrlich 1994 (4 without signalling); Mermin 1990 (GHZ);
 Horodecki 1995 (best CHSH of a state); Gisin 1991 (every pure entangled state violates); Gisin 1990 and Simon–Bužek–Gisin
-2001 (a nonlinear reading rule signals, which is section 3's argument in its known form); Toner–Verstraete 2006
+2001 (a nonlinear reading rule can signal, which is section 3's argument in its known form); Toner–Verstraete 2006
 (monogamy); Garg–Mermin 1987, Eberhard 1993, Gisin–Gisin 1999 (detection loophole); Hall 2010 (0.046 bits); Wood–Spekkens
 2015 (fine-tuning); Van Raamsdonk 2010, Maldacena–Susskind 2013 (ER = EPR) and Jacobson 2016 (entanglement equilibrium): entanglement
 as geometry, a comparison only; Wheeler's one-electron idea (comparison only); Yukawa 1935; the QCD string.

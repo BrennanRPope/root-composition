@@ -101,11 +101,21 @@ the idea was already in print, so that nobody reads a match with the literature 
   it, as an order's entry names both the order and the customer. A particle's own record is a view.
   What each event adds is its action, the one in physics: the quantity a path adds up, that turns its arrow.
 - *Context:* the step that two far-apart clocks would have to share ([3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)), and event logs in software.
-- *Tried:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md), a proposal under review. In one small log, with the shared events' sizes, signs and places put in by hand, their action, counted once, is such a step for clocks. A given turn for the pair ties arrows. Clocks that share events have a step from their ticks alone, if the gap between them is one step more at one meeting and back to what it was at the next. *Miss:* it doesn't
+- *Tried:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md), a proposal under review. In one small log, with the shared events' sizes, signs and places put in by hand, their action, counted once, is such a step for clocks. A given turn for the pair ties arrows. Clocks that share events have a step from their ticks alone, if the far one's lead is one step more at one meeting and back to what it was at the next. *Miss:* it doesn't
   bind the pull unless clocks tick on every page of what they share. And which action an event has, and that it sets an arrow's turn, is put in by hand.
 - *Known math?* As a picture, yes: object-centric event logs, causal sets with events that carry energy and momentum or an action each, relational quantum theory. Pairs tied by an action they share are in print too, and a rule of the same shape as counting once, for functionals of fields. The action of a shared past as a step between two clocks was not found in a search on Dec 27, 2026.
 - *A thought beside it, not tested:* something made with no shared history at all might be pulled in a bent way. In a crowded space it would meet a neighbour almost
   at once, and stop being different.
+
+### An interaction is one action with two opposite sides
+
+- *The conjecture (not a result):* what the growing log is made of are interactions, each of them two actions, equal and opposite, and there are no lone actions. A decay
+  is one too: what flies off, and the place it came from.
+- *Context:* the shared events of [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md), whose opposite signs were put in by hand; collisions in mechanics, and in the physics of games.
+- *Tried:* [3.3.3.4.36](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_36__one-shared-action/README.md). Read as one action that both share, it works: if only the gap counts, the two pushes come out equal and opposite, and
+  how the push changes from place to place is the step that two clocks need, and what ties two arrows. *Misses:* two halves that cancel on the spot share nothing. A steady push shares nothing. If the shared steps are all
+  even, a zigzag pull gets through. And that a lone tick has a partner, perhaps its own other end, isn't shown.
+- *Known math?* In good part: Newton's third rule from the sameness of space, direct action between charges, the controlled phase. What the shared step does to a clock's pull, on whole numbers, was not found in the search made for 3.3.3.4.35.
 
 ### A clock's value now and before is the arrow
 
@@ -1400,7 +1410,7 @@ thread carries by length**
   became next-door neighbors". Came out: no extra bend; the field between two bodies joined by threads is exactly
   unchanged, and only the energy spent weighs, as any energy does. Even a variant where each thread uses up a short link
   gives about 10⁻⁷⁵ of the body's pull for 1 kg against 1 kg.
-- *Known:* Bell, CHSH, Tsirelson; nonlinear rules signal (Gisin 1990); monogamy (Toner and Verstraete 2006);
+- *Known:* Bell, CHSH, Tsirelson; nonlinear rules can signal (Gisin 1990); monogamy (Toner and Verstraete 2006);
   superdeterminism's cost (Hall 2010); ER = EPR (threads of entanglement as geometry) and Wheeler's one electron are
   nearby ideas; Yukawa 1935. The one-cell reading with the axioms' half turn is ours.
 **"The game being the field, and the particles being the players": find a price, local prices, neighbours only**
