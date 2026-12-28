@@ -26,6 +26,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What it fixed:** fewer open assumptions. The pages also say now what a wall is: the border between two neighbouring cells, and not the operation's own wall at −1/k, which is light speed.
 - **What it broke or put at risk:** nothing adopted. The rounds of page 4.4.29.32.1.4 that rest on either proposal are kept as history: 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 78
   to 102, in whole or in part.
+- **In the same push, wording only:** what is said around the two readings of the event log and the turn is more exact (a clock's mark is the unit, and how big it is as a turn is put in;
+  without the turn an amount does nothing to an arrow; a whole number of turns, or an arrow that is nought, gives no tie). What was adopted and what is under review stay as they were.
 - **Pages and claims affected:** docs/AXIOMS.md; page 4.4.29.32.1.4 (headings, labels, assumptions, the head of its scripts) and its Lean file's comments; page 6.3.1;
   docs/supporting-claims.tsv (K603, K605, K609 to K611); docs/INTUITIONS.md; docs/PARKED-LEADS.md; docs/DECISIONS.md. No row in docs/claims.csv.
 - **Commit:** this push.
