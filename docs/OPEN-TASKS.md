@@ -197,6 +197,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.4.1](../topics/3__quantum/3_4_1__quantum-to-classical/README.md) How quantum paths add up to everyday laws, and path sums as database aggregates
 - [3.4.2](../topics/3__quantum/3_4_2__quantum-action/README.md) Quantum action: what action really is, seen through our shapes, dials and swap rule
 - [3.4.2.1](../topics/3__quantum/3_4_2__quantum-action/3_4_2_1__cut-independence/README.md) Cut-independence from the swap rule's q weights (Nov 26 2026)
+- [3.4.2.2](../topics/3__quantum/3_4_2__quantum-action/3_4_2_2__balance-of-pushes/README.md) The tick is a balance of pushes: on any finite net a clock keeps its tick exactly where the pushes from its own readings before and after and from its neighbours leave nothing over but its rest, which is where any change and its opposite cost the same action; there is one action behind the ticks only if each push is returned; the turn by the push left over is no turn on the whole sum of arrows, and gives the angle of refracted light (Lean)
 - [3.5.3](../topics/3__quantum/3_5_3__tunnelling/README.md) Tunnelling, worked up with our own tools
 
 </details>

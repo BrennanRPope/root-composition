@@ -14,6 +14,7 @@ accounts
 across
 act
 action
+actions
 add
 added
 adding
@@ -997,6 +998,7 @@ pulled
 pulls
 pure
 push
+pushes
 put
 quadratic
 quantum
@@ -1062,6 +1064,7 @@ resting
 restrict
 restriction
 rests
+returned
 returns
 reverse
 reversed
@@ -1380,6 +1383,7 @@ union
 unique
 unit
 units
+unless
 unlinked
 unread
 unrelated
