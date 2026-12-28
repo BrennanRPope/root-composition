@@ -13,6 +13,7 @@
   3. One tick of a crowd. `crowd_set_off_is_crowd_at_rest_carried_by_tick`: clocks that pull each other by gaps, and a crowd of arrows over all they could show. Set the crowd off with a
      step. After a tick it is the crowd at rest, carried to where the clocks' tick goes.
   4. `middle_of_crowd_keeps_tick`: so if a crowd is even about a place, then after any number of ticks it is even about the place that the clocks' ticks lead to.
+     It may be even about others too, and it may have come to nought.
 
   Assumed, and not derived: that the action turns the arrow, that arrows add, that a step counts by its square, and how far one unit of action turns the arrow. Known: the sum over
   paths, that for squares it is the arrow of one path times a fixed number, and that the middle of a crowd moves like a thrown thing.
@@ -67,41 +68,6 @@ theorem addedOver_goesRound {places : Nat} {arrow : (E → Int) → K} (round : 
   | e :: free => fun shown g => rsum_congr _ fun b _ => by
       rw [show (fun f => shown f + places * unit g f + b * unit e f) = fun f => (shown f + b * unit e f) + places * unit g f from funext fun f => by constructive_ring]
       exact addedOver_goesRound round free _ g
-
-/-- Going round a ring, it makes no difference where one begins. -/
-theorem rsum_add_left {places : Nat} {arrow : Int → K} (round : ∀ n, arrow (n + places) = arrow n) (first : Int) :
-    rsum (fun b => arrow (first + b)) places = rsum (fun b => arrow b) places := by
-  have one_on (c : Int) : rsum (fun b => arrow (c + 1 + b)) places = rsum (fun b => arrow (c + b)) places := by
-    have front : rsum (fun b : Nat => arrow (c + b)) (places + 1) = _ := rsum_shift _ places
-    have back : rsum (fun b : Nat => arrow (c + b)) (places + 1) = rsum (fun b : Nat => arrow (c + b)) places + arrow (c + places) := rfl
-    rw [back, round, show arrow (c + ((0 : Nat) : Int)) = arrow c from congrArg arrow (Int.add_zero c)] at front
-    rw [show (fun b : Nat => arrow (c + 1 + b)) = fun b : Nat => arrow (c + ((b + 1 : Nat) : Int)) from funext fun b => congrArg arrow (by rw [Int.natCast_succ]; constructive_ring)]
-    rw [show rsum (fun b : Nat => arrow (c + ((b + 1 : Nat) : Int))) places = (arrow c + rsum (fun b : Nat => arrow (c + ((b + 1 : Nat) : Int))) places) - arrow c by constructive_ring, ← front]; constructive_ring
-  have nought : rsum (fun b : Nat => arrow (0 + b)) places = rsum (fun b => arrow b) places := rsum_congr _ fun b _ => congrArg arrow (Int.zero_add _)
-  have up (n : Nat) : rsum (fun b => arrow ((n : Int) + b)) places = rsum (fun b => arrow b) places := by
-    induction n with
-    | zero => exact nought
-    | succ n ih => rw [Int.natCast_succ, one_on, ih]
-  have down (n : Nat) : rsum (fun b => arrow (-(n : Int) + b)) places = rsum (fun b => arrow b) places := by
-    induction n with
-    | zero => exact nought
-    | succ n ih => rw [← one_on, show -((n + 1 : Nat) : Int) + 1 = -(n : Int) by rw [Int.natCast_succ]; constructive_ring, ih]
-  cases first with
-  | ofNat n => exact up n
-  | negSucc n => exact down (n + 1)
-
-/-- Nor does it which way one goes. -/
-theorem rsum_neg {places : Nat} {arrow : Int → K} (round : ∀ n, arrow (n + places) = arrow n) : rsum (fun b => arrow (-b)) places = rsum (fun b => arrow b) places := by
-  have back : ∀ n : Nat, rsum (fun b : Nat => arrow (-b)) n = rsum (fun b : Nat => arrow (1 - n + b)) n := by
-    intro n
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      show rsum (fun b : Nat => arrow (-b)) n + arrow (-n) = _
-      rw [ih, rsum_shift, show arrow (1 - ((n + 1 : Nat) : Int) + ((0 : Nat) : Int)) = arrow (-n) from congrArg arrow (by rw [Int.natCast_succ, Int.natCast_zero]; constructive_ring),
-        rsum_congr (f := fun b : Nat => arrow (1 - ((n + 1 : Nat) : Int) + ((b + 1 : Nat) : Int))) n fun b _ => congrArg arrow (show _ = 1 - (n : Int) + b by rw [Int.natCast_succ, Int.natCast_succ]; constructive_ring)]
-      constructive_ring
-  rw [back, rsum_add_left round]
 
 omit [Entries E] in
 /-- **On a ring only the held events matter.** Plain words: two histories that agree at the held events have the same crowd of histories, so their arrows add to the same. -/
@@ -168,23 +134,23 @@ theorem goesRound_legAction {turn : Int → K} (together : ∀ a b, turn (a + b)
     (total_congr fun f => Int.mul_assoc _ _ _).trans ((total_times _ _).trans (congrArg _ (total_unit_mul e _))), map_add_mul_eq_map together once_round, map_add_mul_eq_map together once_round]
 
 /-- **All histories together turn as the balanced one does.** Plain words: hold some events of a net and let the others go round all the places. Give each history an arrow, turned by its action,
-and add them all. If the pushes at the free events of one history leave over only what is given there, then the whole sum is that history's own arrow, times one number. The number is
+and add them all. If the pushes at the free events of one history leave over only what is given there, up to whole rounds (`rounds`, nought where they balance outright), then the whole sum is that history's own arrow, times one number. The number is
 the same sum with nothing shown at the held events and nothing given. So it knows neither the ends nor the history. No turn has to be large, and nothing is left out.
 Shape: the crowd of histories is one and the same hill of arrows, set down at the balanced one. Formally: Σ_y turn(A(y)) = turn(A(x))·Σ_h turn(A₀(h)), over all y that agree with x where events
 are held, with A(y) = `legAction` y + Σₑ y(e)·given(e) and A₀ the same with nothing given. -/
 theorem all_histories_together_turn_as_the_balanced_one {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) {places : Nat} (once_round : turn places = 1)
-    {leg : E → E → Int} (same_both_ways : ∀ e f, leg e f = leg f e) {given shown start : E → Int} {free : List E}
-    (balanced : ∀ e, e ∈ free → pullOn (bothWays leg) shown e = given e) (held : ∀ e, e ∉ free → start e = shown e) :
+    {leg : E → E → Int} (same_both_ways : ∀ e f, leg e f = leg f e) {given shown start rounds : E → Int} {free : List E}
+    (balanced : ∀ e, e ∈ free → pullOn (bothWays leg) shown e = given e + places * rounds e) (held : ∀ e, e ∉ free → start e = shown e) :
     addedOver places free (fun history => turn (legAction leg history + total fun e => history e * given e)) start =
       turn (legAction leg shown + total fun e => shown e * given e) * addedOver places free (fun change => turn (legAction leg change)) fun _ => 0 := by
   rw [addedOver_eq_addedOver_of_goesRound (goesRound_legAction together once_round same_both_ways given) free (other := fun e => shown e + 0) fun e out => (held e out).trans (Int.add_zero _).symm,
     ← addedOver_add_left _ shown free fun _ => 0, ← addedOver_mul]
   refine addedOver_congr free _ fun change zero => ?_
   show turn _ = _
-  rw [legAction_add_add_total, show (total fun e => change e * (given e - pullOn (bothWays leg) shown e)) = 0 from (total_congr fun e => by
+  rw [legAction_add_add_total, show (total fun e => change e * (given e - pullOn (bothWays leg) shown e)) = places * total fun e => -(change e * rounds e) from (total_congr fun e => by
     by_cases on_list : e ∈ free
     · rw [balanced e on_list]; constructive_ring
-    · rw [zero e on_list]; constructive_ring).trans total_zero, Int.add_zero, together]
+    · rw [zero e on_list]; constructive_ring).trans (total_times _ _), map_add_mul_eq_map together once_round, together]
 
 /-! ## 3. One tick of a crowd -/
 
@@ -315,10 +281,10 @@ def afterTicks (turn : Int → K) (places : Nat) (strength : I → I → Int) (r
   | ticks + 1 => afterTick turn places strength rest (afterTicks turn places strength rest crowd ticks)
 
 /-- **The middle of a crowd of arrows keeps the tick.** Plain words: take any net of clocks that pull each other equally, each with its rest, and let them tick. Take a crowd of arrows that is even
-about what they show at the start, and goes on by their first step. After any number of ticks it is even about what the clocks show then, and goes on by the step they have just made. So
-nobody has to tell the crowd's middle to leave no push over. It holds for every crowd with a middle, wide or narrow, and for a turn of any size. The turn sets how sharp the crowd is, and not
-where its middle goes. On a ring with an even number of places a crowd can vanish in a tick, and then the statement is empty; on an odd one, with a turn that first comes home after all the places, it
-can't (by hand, on the page). Formally, with x(t) for the clocks: even about x(1) with step x(1) − x(0) → after t ticks even about x(t + 1) with step x(t + 1) − x(t). -/
+about what they show at the start, and goes on by their first step. After any number of ticks it is even about what the clocks show then, and goes on by the step they have just made. The start
+speaks of no later event. What is proved is that the clocks lead to *a* middle of the crowd. It may have others, or have come to nought, which is even about every place. On an even number of
+places there is always a second middle half the ring away, and a tick can take a crowd to nought. With a turn that comes home sooner than after all the places, every place can be a middle. On an odd
+number of places, with a turn that first comes home after all of them, trials show one middle and no loss (the page, E3, E4 and E6). Formally, with x(t) for the clocks: even about x(1) with step x(1) − x(0) → after t ticks even about x(t + 1) with step x(t + 1) − x(t). -/
 theorem middle_of_crowd_keeps_tick {turn : Int → K} (together : ∀ a b, turn (a + b) = turn a * turn b) {places : Nat} (once_round : turn places = 1) {strength : I → I → Int}
     (equal_both_sides : ∀ i j, strength i j = strength j i) {rest : I → Int} {shown : Nat → I → Int} (kept : ∀ t, ClocksTick strength rest (shown t) (shown (t + 1)) (shown (t + 2))) {crowd : (I → Int) → K}
     (even : IsEvenAbout turn places crowd (shown 1) fun i => shown 1 i - shown 0 i) :

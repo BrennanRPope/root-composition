@@ -32,5 +32,7 @@ private def next (place : Int) (_ : Fin 1) : Int := place
 
 -- A crowd can vanish. The same arrow at both of two places: 1 − 1 at each place after a tick.
 #guard [0, 1].map (fun place => afterTick halfTurns 2 (fun _ _ => 0) (fun _ => 0) (fun _ : Fin 1 → Int => 1) (next place)) = [0, 0]
+-- With a turn that is one everywhere every place is a middle after a tick: all arrows come out as the whole crowd, 3 + 5.
+#guard [0, 1].map (fun place => afterTick (fun _ => 1) 2 (fun _ _ => 0) (fun _ => 0) threeOrFive (next place)) = [8, 8]
 
 end MiddleOfACrowd

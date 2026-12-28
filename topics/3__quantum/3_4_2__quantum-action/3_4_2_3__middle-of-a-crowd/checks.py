@@ -99,15 +99,15 @@ for _ in range(25):
         ok += is_even(psi, m, step); fooled += is_even(psi, [m[0] + 1, m[1]], step) or is_even(psi, m, [step[0], step[1] + 1])
 check("E4 two clocks that pull each other", ok == runs and fooled == 0, f"{runs} ticks of crowds drawn at random over both readings, each clock with a rest: even about what the clocks show, slanted by the step just made. A middle one place off, or a step one off, fails every time")
 
-# E5. Most ticks, on the same line: for steps squared with a steady pull, every whole path between the same ends costs at least the balanced one. And many parts: the middle of K parts.
+# E5. Least action, on the same line, for a thrown ball: what a whole path between the same ends costs more than the balanced one is what the change costs by itself, a sum of squares. And many parts: the middle of K parts.
 x = [0]; v = 6
 for _ in range(4): x.append(x[-1] + v); v -= 3   # a ball thrown up, pull -3
-least = all(cost([0, *h, x[4]], 0, -3) - cost(x, 0, -3) == cost([a - b for a, b in zip([0, *h, x[4]], x)], 0, 0) >= 0 for h in product(range(-4, 14), repeat=3))
+least = all(cost([0, *h, x[4]], 0, -3) - cost(x, 0, -3) == cost([a - b for a, b in zip([0, *h, x[4]], x)], 0, 0) for h in product(range(-4, 14), repeat=3))
 parts = True
 for _ in range(200):
     K = rng.randint(2, 6); d = [rng.randint(-9, 9) for _ in range(K)]
     parts &= K * sum(a * a for a in d) == sum(d) ** 2 + sum((d[i] - d[j]) ** 2 for i in range(K) for j in range(i))
-check("E5 a thrown ball, and many parts", least and parts, f"ball at {x}: each of {18 ** 3} other whole paths costs more, by just what the change costs by itself; K times the steps squared of K parts is the square of their steps added, and the gaps between them")
+check("E5 a thrown ball, and many parts", least and parts, f"ball at {x}: each of {18 ** 3 - 1} other whole paths costs more, by just what the change costs by itself, which is a sum of squares; K times the steps squared of K parts is the square of their steps added, and the gaps between them")
 
 # E6. Can a crowd vanish, or have more than one middle? One clock with a tie s, on rings of an odd and an even number of places.
 def lost(N, p, u, s):  # how many kinds of crowd a tick takes to nought: places less the rank of the tick, modulo p

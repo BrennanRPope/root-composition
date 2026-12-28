@@ -4132,6 +4132,7 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.lt_of_mul_lt_mul_right
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.map_rsum	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.pow2_le_fact	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_add	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_add_left	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_congr	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_cut	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_eq_of_closed_loop	propext, Quot.sound
@@ -4140,6 +4141,7 @@ FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_le	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mono	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul_right	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_neg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_nonneg	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_of_constant	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_property	propext, Quot.sound

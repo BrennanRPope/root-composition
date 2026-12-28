@@ -79,7 +79,7 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 
 ## What stays assumed
 
-- **That a path of its own leaves nothing over at its events.** The tick is about what a clock shows. That the *place* of a thing ticks like that isn't shown here. For slow clocks and straight pulls it is now a result: the middle of a crowd of arrows leaves nothing over ([3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md)). It stays assumed for light, for clocks near light speed ([4.1.7.2](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md) left the same question open) and where a pull isn't straight.
+- **That a path of its own leaves nothing over at its events.** The tick is about what a clock shows. That the *place* of a thing ticks like that isn't shown here. For slow clocks of one mass, pulled equally from both ends, it can be traded: if a thing's place is read as the middle of a crowd of arrows, and the crowd starts even about it, then nothing is left over at the later events ([3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md)). It stays assumed for light, for clocks near light speed ([4.1.7.2](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_2__straight-path-has-most-ticks/README.md) left the same question open) and where a pull isn't straight.
 - **That the action turns the arrow, and that arrows add.** This is quantum theory's own rule.
 - **What a step costs in water.** The checks use four thirds of a step in air. Light that meets matter many times on its way would give a cost that grows with the length of the way, the form that refraction needs. The number isn't derived.
 
