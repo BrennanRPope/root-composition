@@ -1,0 +1,120 @@
+**Tree [3.3.3.4.36-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
+
+# Does one shared action make the pull straight?
+
+**What this is.** [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) found that two far-apart clocks need one step that belongs to both, or a bent pull gets through. [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) got such a step from two events placed by hand. This page tries to do without the hand: let the two share **one action**, like two bodies that push on each other, and see which pulls are left. Parent: [3.3.3.4](../README.md).
+
+**The answer: yes, with one condition.** Let both clocks tick on what the action gives, page by page. If the steps that the two share have no common measure but one, only a straight pull hides the order of the ticks. If they are all even, a zigzag pull gets through as well. Both are proved in Lean. **The same shared step ties two arrows.** What is not gained: that ticking page by page is still assumed, and with it the demand on the pull is worth exactly ensemble additivity, as before.
+
+## The picture
+
+![Two columns. On the left the push grows by one for each step of the gap, and below it a pull whose dots lie on one straight line, with an arrow for each stride of one. On the right the push grows by two, and below it a zigzag pull: even dots on one line, odd dots on another, with an arrow for each stride of two](figures/sa1_shared_step.png)
+
+Two things stand a gap apart, and between them there is one action, one number for each gap. **The push** is how much that number changes when one of them takes a step. (In physics: momentum is how the action changes from place to place.)
+
+*Above:* the push itself changes as the gap grows. The height of a stair is **the shared step**: how much the push here changes because the *other* one moved. It belongs to both.
+
+*Below:* a pull that hides the order must add the same for every stride of one shared step. With strides of one, all dots lie on one line. With strides of two, the odd dots may lie on a line of their own.
+
+## The steps
+
+**1. One action, two pushes.** If only the gap counts, move one side by a step and then the other. The gap is what it was, so the action is too. What the one step gave, the other takes back:
+
+(S(x + s, y) − S(x, y)) + (S(x + s, y + s) − S(x + s, y)) = 0.
+
+So the two pushes are **equal and opposite**, and that needn't be put in (`opposite_push_on_each_side_of_gap_action`). This is known: it is how Newton's third rule comes from the sameness of space.
+
+**2. What is shared.** Let each side stand at one of two places. The action is then a part for this side, a part for the other, and one thing more if both have moved (`sharedAction_equal_own_parts_add_sharedStep`):
+
+shared step = S(a′, b′) − S(a, b′) − S(a′, b) + S(a, b).
+
+*Shape:* three corners of a square lay a flat sheet, and the shared step is how high the fourth corner stands over it. By the gap, it is minus the bend of the curve. A steady push shares nothing.
+
+**3. One line for every action.** Let the far clock have stood elsewhere at its reading before. A clock that goes on as it went counts "before" backwards. So if the clock here ticks first, the shared step is added to its readings, and if the far clock ticks first, it is taken away. The two orders write the same only if
+
+P(gap + shared step) − P(gap) = P(gap) − P(gap − shared step).
+
+That is the whole argument (`pull_changes_equal_up_and_down_by_sharedStep`). It asks nothing of the action, not even that it goes by the gap.
+
+**4. The first hope fails.** It was: *any* bent action leaves only straight pulls. A first trial, counting by fives, had said so. For whole numbers it is false. The square of the gap is bent everywhere, and by two, so all its shared steps are even. A pull that asks only whether a gap is odd or even hides its order there, and is not straight (`odd_or_even_pull_hides_order_on_squared_gap`). Counting by fives couldn't see it, because there two is as good as one.
+
+**5. What holds instead.** A pull is straight **in strides of a shared step** (`pull_straight_in_steps_of_sharedStep`). And two strides make every stride that can be walked with them: whoever can walk in twos and in threes can go a single step (`evenInStepsOf_combination`). So:
+
+> Let both clocks tick page by page on what the action gives, and let the order be hidden for all places and own amounts. If two of the shared steps have no common measure but one, only a straight pull hides the order (`pull_has_no_signal_when_order_hidden_on_sharedAction`). If all of them are multiples of g, any pull that repeats every g hides it too (`periodic_pull_hides_order_when_sharedSteps_are_multiples`).
+
+One shared step of one is enough by itself.
+
+**6. Arrows.** Turn a pair's arrow by the action the two share. The parts for each side turn each one's own arrow and tie nothing. What is left ties the pair (`tie_of_shared_action`):
+
+tie = (all four arrows) × (the turn of the own parts) × (the turn of the shared step − 1).
+
+So a pair with no arrow at nought is tied unless the shared step makes a whole number of turns. *It is the same condition again:* with half a turn for each step of action, the square of the gap never ties a pair, since its steps are even.
+
+## Both sides
+
+| | What one shared step does | Proved |
+|---|---|---|
+| **Clocks (relativity)** | with a step of one, or two with no common measure but one, a pull that hides which clock ticked first is straight | `pull_has_no_signal_when_order_hidden_on_sharedAction` |
+| **Arrows (quantum)** | it ties a pair, unless it is a whole number of turns | `tie_of_shared_action` |
+
+*Missing on the clocks' side:* why a clock ticks on every page of what it shares. *Missing on the arrows' side:* that a step on such tied arrows has to add, which 3.3.3.4.34 has for a tie of one; and why the action sets the arrow's turn, which is quantum theory's own rule and is put in here.
+
+## Was it a circle?
+
+- **Is the straight pull put in?** No. With a straight action every pull with its own zero passes (check A3), so nothing else in the setup asks for a straight one.
+- **Is it ensemble additivity in other words?** On a pull, yes. Where the shared steps have no common measure but one, each gives the other (`order_hidden_on_sharedAction_if_and_only_if_pair_tick_local`). That was to be expected, as on 3.3.3.4.34: whatever holds for the straight pulls and no others says the same of a pull.
+- **Does "by the gap" do any work?** Not for the pull or the tie. It gives the equal and opposite pushes, and nothing else on this page.
+
+## Can it stand in for the log built by hand?
+
+Yes, for what that log was built to show. In [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) two shared events were placed by hand.
+
+| Put in by hand there | Here |
+|---|---|
+| two shared events | one action |
+| their opposite signs | gone: the two pushes come out opposite, if only the gap counts |
+| which readings they lie behind | gone: every reading has a place, and the result asks for all places |
+| their size, one step | still a condition: the shared steps have no common measure but one |
+| both clocks tick on every page of what they share | still assumed |
+
+What comes in instead: that two clocks' readings share an action of their places at all, and that each reading may have any amount of its own.
+
+## What it could become
+
+- **A reason for the step of one.** The condition says that the two share action in the same smallest step in which they count. If a clock's reading and the shared action are the same kind of thing, that would follow. It would take a reason why a clock counts action. [4.1.7](../../../../4__gravity/4_1_7__ticks-along-a-path/README.md) has the known half: a clock at rest counts its mass times its time.
+- **A partner for a clock's own tick.** If every action is shared by two, a lone tick needs a partner. The likeliest one is its own other end: the reading before. Nothing here shows it.
+- **Page by page.** This is the piece that is still assumed on 3.3.3.4.34, 3.3.3.4.35 and here. A result that gives it from something other than the pull would make all three pages count.
+
+## Assumptions
+
+- Two clocks, four readings each: now, before, and the two neighbours. Each reading has a place and any amount of its own. Together they hold: own ∘ own ∘ S(place here, place there).
+- S is any whole-number rule on pairs of places. "By the gap" is used in step 1 only.
+- Each pull keeps its own zero (axiom 2b), and each clock goes on as it went. The far clock may pull by another rule than the one here.
+- Both clocks tick on that table page by page, and the order is hidden for all places and own amounts. **Assumed, not derived.**
+- In step 6 the action turns the pair's arrow, by a turn that takes sums to products. Put in by hand.
+- Not used: core result 2.11, ensemble additivity, no signalling. No axiom is added or changed.
+
+Checked and not proved: that a pull which is straight in strides isn't always enough. Half the gap, rounded down, is straight in strides of two and shows its order on the square of the gap, yet hides it on an action whose shared steps are multiples of four (checks A3, A4). So for shared steps with a common measure over one, the full list of pulls that pass is open.
+
+## Known vs new
+
+| Piece | Status |
+|---|---|
+| Momentum is how the action changes from place to place; an action by the gap gives equal and opposite pushes | known: textbook mechanics |
+| One action for two bodies, with the ends at different times | known: direct action between charges (Schwarzschild, Tetrode, Fokker; Wheeler and Feynman 1945, 1949) |
+| A steady push ties no arrows; a tie needs a push that changes from place to place | known: [arXiv 2206.12897](https://arxiv.org/abs/2206.12897), read in extracts, for two masses |
+| A phase that only the pair gets ties it, unless it is a whole turn | known: the controlled phase of quantum computing |
+| Equal changes up and down make a straight line, in strides of c; strides of two sizes with no common measure make a stride of one | known: Jensen's equation; Bézout |
+| That a shared action's step decides which pulls hide the order of two clocks' ticks, the sharp condition on whole numbers with its miss, and that one shared step does this for clocks and ties arrows | ours as statements and Lean proofs. Not searched for in print beyond the search on 3.3.3.4.35. Not new physics |
+
+The classical papers are cited from general knowledge, not reread.
+
+## Set down before the proof
+
+**Yes:** for every action that is bent anywhere, only straight pulls hide their order. **No:** some bent action lets a bent pull through, and nothing repairs it. **Miss:** it holds with one more condition; then say the condition and show that it is needed. **Circles to look for:** the three above.
+
+*How it came out:* the yes as first worded is false. With the condition of step 5 it holds, and step 4 shows that a condition is needed.
+
+## Files
+
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_36__OneSharedAction.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_36__OneSharedAction.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_36__OneSharedAction.lean). The clocks' results hold for values on any dial, through the operation and its steps. Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), under a second: seven actions against ten pulls, on tables drawn at random. The list of what passes on the product 4·x·y was corrected after the first run: half the gap, rounded down, wasn't expected there. Picture: [`figures.py`](figures.py) → [`figures/`](figures/) sa1.

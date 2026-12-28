@@ -1,0 +1,6 @@
+PASS  A1 a part for each side and one shared step: 400 squares of an action drawn at random; without the shared step it fails
+PASS  A2 equal and opposite: 6 actions by the gap have equal and opposite pushes; the one that isn't by the gap doesn't
+PASS  A3 the common measure of the shared steps decides: straight (measure 0): all pulls; square of the gap (measure 2): straight, odd or even, straight and odd or even; cube of the gap (measure 6): straight, odd or even, straight and odd or even, in threes, in sixes; triangle numbers of the gap (measure 1): straight; only when level (measure 1): straight; push changing by 2 and by 3 (measure 1): straight; product, not by the gap (measure 4): straight, odd or even, straight and odd or even, in fours, half, rounded down
+PASS  A4 straight in strides isn't enough: half the gap, rounded down, is straight in strides of two, and still shows its order on the square of the gap
+PASS  A5 the shared step ties arrows: 300 squares for each action, with a half and a quarter turn for each step of action: the tie is the formula's, and there is none anywhere exactly when every shared step is a whole number of turns
+5/5 pass
