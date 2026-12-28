@@ -1,0 +1,11 @@
+{
+ "W1 sorted by the last event": true,
+ "W2 the same rule for arrows, on every page": true,
+ "W3 zigzags are such a total": true,
+ "W4 a clock that ticks alone and not on every page": true,
+ "W5 if an event can't know what it hasn't heard": true,
+ "W6 whole news only on a line": true,
+ "N1 the arrow turns with the ticks": true,
+ "N2 most ticks = twice the root of the count, nearly": true,
+ "N3 scattered at random, on average": true
+}

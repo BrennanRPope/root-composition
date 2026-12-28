@@ -584,6 +584,7 @@ has
 have
 head
 heads
+heard
 heat
 height
 heights
@@ -840,6 +841,7 @@ nested
 net
 never
 new
+news
 next
 nilpotent
 ninth
@@ -1295,6 +1297,7 @@ tetrahedron
 than
 that
 the
+them
 then
 there
 these

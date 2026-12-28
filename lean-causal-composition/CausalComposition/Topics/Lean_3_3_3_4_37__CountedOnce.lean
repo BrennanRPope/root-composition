@@ -45,7 +45,7 @@ theorem step_of_each_event_holds_on_every_page {K : Type} [Lean.Grind.CommRing K
 /-! ## 2. Clocks: each event counted once -/
 
 /-- What a page of the far reading j counts: the events that aren't already behind j. -/
-theorem jointAction_equal_own_action_there_add_rest (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) (events : List E) :
+theorem jointAction_equal_own_action_there_add_rest {K : Type} [Lean.Grind.CommRing K] (action : E → K) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) (events : List E) :
     jointAction events action here there i j = actionOf events action (there · j) + sumL (events.map fun e => action e * countIf (!there e j) * countIf (here e i)) := by
   rw [jointAction, actionOf, sum_eq_sumL, sum_eq_sumL, ← sumL_map_add]
   refine congrArg sumL (List.map_congr_left fun e _ => ?_)
@@ -56,12 +56,12 @@ event once. Left and right together count twice what is behind both, so take off
 events behind both that the reading before didn't have, and they come off as well. All this holds as it stands on the page of any far reading, where the events that the far
 one already has are left out. Shape: two triangles that overlap, less the overlap. Formally: with T(i, j) the action behind either of i and j,
 T(next, j) = T(left, j) + T(right, j) − T(before, j) + (new, if not behind j) − (behind left and right, not before, not j). -/
-theorem action_behind_next_reading_on_every_page [DecidableEq E] {here : E → ι → Bool} {new : E} {before left right next : ι} (grown : ∀ e, here e next = (decide (e = new) || (here e left || here e right)))
+theorem action_behind_next_reading_on_every_page {K : Type} [Lean.Grind.CommRing K] [DecidableEq E] {here : E → ι → Bool} {new : E} {before left right next : ι} (grown : ∀ e, here e next = (decide (e = new) || (here e left || here e right)))
     (fresh_left : here new left = false) (fresh_right : here new right = false) (past_of_before_in_left : ∀ e, here e before = true → here e left = true) (past_of_before_in_right : ∀ e, here e before = true → here e right = true)
-    (events : List E) (action : E → Int) (there : E → κ → Bool) (j : κ) :
+    (events : List E) (action : E → K) (there : E → κ → Bool) (j : κ) :
     jointAction events action here there next j = jointAction events action here there left j + jointAction events action here there right j - jointAction events action here there before j
       + actionOf events action (fun e => decide (e = new) && !there e j) - actionOf events action (fun e => here e left && here e right && !here e before && !there e j) := by
-  have single (e : E) : countIf (here e next) = sumL ([(1, left), (1, right), (-1, before)].map fun s : Int × ι => s.1 * countIf (here e s.2))
+  have single (e : E) : countIf (here e next) = sumL ([(1, left), (1, right), (-1, before)].map fun s : K × ι => s.1 * countIf (here e s.2))
       + (countIf (decide (e = new)) - countIf (here e left && here e right && !here e before)) := by
     show _ = 1 * _ + (1 * _ + (-1 * _ + 0)) + _
     rw [grown]
@@ -70,11 +70,17 @@ theorem action_behind_next_reading_on_every_page [DecidableEq E] {here : E → �
         cases was : here e before with
         | false => rfl
         | true => have h := past_of_before_in_left e was; rw [is_new, fresh_left] at h; exact h.symm
-      rw [old, is_new, fresh_left, fresh_right, decide_eq_true rfl]; rfl
+      rw [old, is_new, fresh_left, fresh_right, decide_eq_true rfl]
+      simp only [countIf, Bool.or_true, Bool.true_or, Bool.or_false, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring
     · rw [decide_eq_false is_new]
       have from_left := past_of_before_in_left e; have from_right := past_of_before_in_right e
-      revert from_left from_right
-      cases here e before <;> cases here e left <;> cases here e right <;> decide
+      cases was : here e before with
+      | true =>
+        rw [from_left was, from_right was]
+        simp only [countIf, Bool.or_true, Bool.true_or, Bool.or_false, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring
+      | false =>
+        cases here e left <;> cases here e right <;>
+          (simp only [countIf, Bool.or_true, Bool.true_or, Bool.or_false, Bool.and_true, Bool.and_false, Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false]; constructive_ring)
   have page := step_of_each_event_holds_on_every_page (reach := fun e i => countIf (here e i)) single (fun e => action e * countIf (!there e j)) events
   have rest : sumL (events.map fun e => action e * countIf (!there e j) * (countIf (decide (e = new)) - countIf (here e left && here e right && !here e before)))
       = actionOf events action (fun e => decide (e = new) && !there e j) + -1 * actionOf events action (fun e => here e left && here e right && !here e before && !there e j) := by
@@ -94,7 +100,7 @@ def behindOnLine (e reading : Int × Int) : Bool := decide (e.1 ≤ reading.1) &
 and (u + 1, v), and the reading before at (u, v). What is behind both neighbours is exactly what is behind the reading before. So on every page the next reading is left plus
 right, less before, and the new event's own action. Shape: the overlap of two triangles side by side is the triangle just below. Formally: the leftover of
 `action_behind_next_reading_on_every_page` is nought for `behindOnLine`. -/
-theorem action_behind_next_reading_on_a_line (u v : Int) (events : List (Int × Int)) (action : Int × Int → Int) (there : Int × Int → κ → Bool) (j : κ) :
+theorem action_behind_next_reading_on_a_line {K : Type} [Lean.Grind.CommRing K] (u v : Int) (events : List (Int × Int)) (action : Int × Int → K) (there : Int × Int → κ → Bool) (j : κ) :
     let T := fun reading => jointAction events action behindOnLine there reading j
     T (u + 1, v + 1) = T (u, v + 1) + T (u + 1, v) - T (u, v) + actionOf events action (fun e => decide (e = (u + 1, v + 1)) && !there e j) := by
   intro T
@@ -130,9 +136,9 @@ theorem action_behind_next_reading_on_a_line (u v : Int) (events : List (Int × 
     | true => rw [both left]; rfl
   have nought : actionOf events action (fun _ => false) = 0 := by
     rw [actionOf, sum_eq_sumL]
-    exact (congrArg sumL (List.map_congr_left fun e _ => Int.mul_zero (action e))).trans (sumL_map_zero events)
-  rw [none, nought, Int.sub_zero] at any
-  exact any
+    exact (congrArg sumL (List.map_congr_left fun e _ => Lean.Grind.Semiring.mul_zero (action e))).trans (sumL_map_zero events)
+  rw [none, nought] at any
+  exact any.trans (by constructive_ring)
 
 /-- A straight pull of strength one to each side, and a rest. -/
 def unitPull (rest : Int) (now left right : Int) : Int := (left - now) + (right - now) + rest
@@ -175,7 +181,7 @@ theorem step_of_pair_arrow_on_every_page {K : Type} [Lean.Grind.CommRing K] {way
 
 /-- **What two clocks share is such a table too.** Plain words: for a clock an event counts one if it is behind the reading, and nought if not. The action behind either of two
 readings is each one's own, less a table of the same form as the arrows'. Formally: `jointAction` = own here + own there − `pairTable` of the actions with one and nought. -/
-theorem jointAction_equal_own_actions_minus_pairTable (events : List E) (action : E → Int) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) :
+theorem jointAction_equal_own_actions_minus_pairTable {K : Type} [Lean.Grind.CommRing K] (events : List E) (action : E → K) (here : E → ι → Bool) (there : E → κ → Bool) (i : ι) (j : κ) :
     jointAction events action here there i j = actionOf events action (here · i) + actionOf events action (there · j) - pairTable events action (fun e i => countIf (here e i)) (fun e j => countIf (there e j)) i j := by
   rw [jointAction_equal_own_add_own_minus_action_behind_both, show actionOf events action (fun e => here e i && there e j) = sumL _ from sum_eq_sumL _]
   refine congrArg (_ - ·) (congrArg sumL (List.map_congr_left fun e _ => ?_))

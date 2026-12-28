@@ -85,7 +85,7 @@ Both rest on the line of step 4, and the build checks that they do ([both sides]
 
 ## What it could become
 
-- **A clock's path from its arrows, near light speed.** For slow clocks [3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md) has it. For fast ones it takes a weight for each turn of a path; [4.1.7.4](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) has a first one.
+- **A clock's path from its arrows, near light speed.** For slow clocks [3.4.2.3](../3_4_2_3__middle-of-a-crowd/README.md) has it for the middle of a crowd that starts even. For fast ones it takes a weight for each turn of a path; [4.1.7.4](../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md) has a first one.
 - **Least on whole numbers.** Step 3 has a repair: if one and the same push fits every leg of a path, the path is least among all with its ends, where the legs' actions bend up. It has a short argument by hand and trials, and isn't proved in Lean.
 - **A reason for returned pushes.** Step 8 says what they are worth. That interactions are always shared by two would give them.
 
