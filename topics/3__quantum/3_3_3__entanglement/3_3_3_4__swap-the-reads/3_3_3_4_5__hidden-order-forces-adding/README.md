@@ -91,7 +91,7 @@ this page sees only sizes, at both ends. `ProductForced.additive_of_units` ([3.3
 *Pass:* one Lean theorem with all three; part 1 stated as two write orders of two unrelated events in a log; one argument, with no cases on the arrows, no real numbers, no choice; about 150 lines.
 *Miss:* a rule that doesn't add and still hides on every table; a proof that needs adding, or squares, as a hypothesis; part 1 written as an equation about f.
 
-**Said beforehand.** That a rule which doesn't add would show the order is known physics once things are tied (Gisin 1990; Polchinski 1991 on the price of keeping the signals out), and the equation behind it is known mathematics (Fischer and Muszély 1967). The first two pieces don't rest on this one: they hold no rules on arrows. Put in by hand: signed arrows, the joint table, "each branch by itself", and
+**Said beforehand.** That a rule which doesn't add can show the order is known physics once things are tied (Gisin 1990; Polchinski 1991 on the price of keeping the signals out), and the equation behind it is known mathematics (Fischer and Muszély 1967). The first two pieces don't rest on this one: they hold no rules on arrows. Put in by hand: signed arrows, the joint table, "each branch by itself", and
 one adding step far away. This doesn't close claim C105, since the joint product in the repo leans on adding itself.
 
 ## How the bars came out

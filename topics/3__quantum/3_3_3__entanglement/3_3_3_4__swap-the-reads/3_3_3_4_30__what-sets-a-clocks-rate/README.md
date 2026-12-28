@@ -125,7 +125,7 @@ Known before the start: two superconductors with a thin gap do this (Josephson 1
 | What moves is the sideways part of the two hands | known: the flow of a wave |
 | A wave whose own square turns it, on a ring of cells | known: the discrete nonlinear Schrödinger equation. Many paths with a turn for each pair in a cell: the Bose–Hubbard model (Gersch and Knollman 1963); in two cells, Milburn, Corney, Wright and Walls 1997. For the wave's own square in two cells: Smerzi, Fantoni, Giovanazzi and Shenoy 1997 |
 | Many paths' average hand follows the clocks' rule and then fades | known: rotors as the limit, and collapse of the phase; its fading and return were seen in cells cut off from each other by Greiner, Mandel, Hänsch and Bloch 2002 |
-| A turn by the hand's own square can't be hidden from a far step | known in substance: nonlinear quantum theories send signals (Gisin 1990). Ours: from a hidden order alone, over whole numbers, in a few lines |
+| A turn by the hand's own square can't be hidden from a far step | known in substance: nonlinear quantum theories can send signals (Gisin 1990). Ours: from a hidden order alone, over whole numbers, in a few lines |
 | "Nothing moves without a gap" as the whole reason for the quarter turn, and so for the sine | known: with the same weights both ways it is the condition for holding the total, the quarter turn of a lossless mirror or beam splitter that treats both sides alike (Degiorgio 1980; Zeilinger 1981). Ours: said from equal hands alone, over whole numbers, in Lean |
 | The clock net of this repo as the average of paths that count each other | ours as a reading |
 | All the Lean, for finite numbers and without choice | ours |

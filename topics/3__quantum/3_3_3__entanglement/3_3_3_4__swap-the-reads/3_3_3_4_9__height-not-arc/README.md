@@ -61,7 +61,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_9__HeightNotArc.lean`](
 
 **What each side supplies.** Relativity: the two readings have no order, so the share of yes here can't tell which question was asked there. Quantum theory: a lopsided tie where both far questions leave a sure answer here.
 
-**Said beforehand.** The rule for heights is d'Alembert's functional equation, and that nonlinear rules signal is known (Gisin 1990; Simon, Bužek and Gisin 2001). The lopsided tie, and that shares depend on the tilt only, are put in by hand.
+**Said beforehand.** The rule for heights is d'Alembert's functional equation, and that nonlinear rules can signal is known (Gisin 1990; Simon, Bužek and Gisin 2001). The lopsided tie, and that shares depend on the tilt only, are put in by hand.
 
 ## How the bars came out
 
@@ -78,7 +78,7 @@ A pass. The first plan had one doubling only; asking at every whole tilt turned 
 | Piece | Status |
 |---|---|
 | h(k + j) + h(k − j) = 2·h(j)·h(k) | known: d'Alembert's functional equation, the Chebyshev recursion |
-| A rule other than quantum theory's signals on a lopsided tie | known: Gisin 1990; Simon, Bužek and Gisin 2001; checked by numbers in claim C72 on [3.3.3](../../README.md) |
+| A rule other than quantum theory's signals on a lopsided tie | known in kind, that such rules can signal: Gisin 1990; Simon, Bužek and Gisin 2001; checked by numbers in claim C72 on [3.3.3](../../README.md) |
 | The heights and the squares agree | known: the double-angle formula |
 | The rule for every whole tilt from the write order of finite logs, in core Lean without choice | ours as a statement and a Lean proof |
 

@@ -98,7 +98,7 @@ So the open question has moved one step on. It was *where would two clocks get a
 | | |
 |---|---|
 | **Quantum theory** | *Part 1:* a tie is one event with two parties. Two paths at rest that meet once are tied, and no answers fixed beforehand fit (`OneRecord.a_tie_nobody_put_in`, 3.3.3.4.13's). *Part 2:* a turn that only the pair gets ties its arrows (`tie_of_shared_turn`, one line of algebra). *Gap:* which action a meeting has, and that it sets the turn |
-| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, with the same gap at the first and third meetings and one step more at the second, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
+| **Relativity** | *Part 1:* no shared clock and no first party. What each one went through comes in one order, however the log was written (`same_view_in_every_order`). And two clocks that meet three times, with the far one's lead the same at the first and third meetings and one step more at the second, share a step (`clocks_that_disagree_once_share_one_tied_step`). *Part 2:* only the one small log built by hand (`jointAction_of_smallLog_equal_oneTiedStep`). *Gap:* that clocks tick on every page of what they share, and where shared events lie |
 
 `same_view_in_every_order` asks for one thing: of two events with the same participant, one lies behind the other. Take that away and views come in many orders (check E2).
 
