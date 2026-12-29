@@ -17,6 +17,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* it goes with the entries here on [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) and on [less dense space](#where-events-lie-less-dense-things-should-behave-differently).
 - *Beside it, our notes:* the trial on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) takes them as real, since there the density changes what a wave does on one scatter. Nothing in the axioms settles it.
 - *The test it has to pass:* if they are only markers, adding more of them must change nothing.
+- *See also (Dec 28):* the reading that a point is a unit of the grid and not a particle, [under review](AXIOMS.md#under-review-proposed-axioms-not-adopted) and worked out on [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md).
 - *With it, a hunch:* if the points started out even, they would be packed closer where space has become compact, and light would take longer to cross there.
 - *What to compare that with:* the known late radar echo past the Sun (I. I. Shapiro, "Fourth test of general relativity", Physical Review Letters 13, 789, 1964). It also has to leave the speed of light alone in empty space, where that is checked very tightly.
 - *Tried:* nothing yet; untested. *Known:* in the study of causal sets the points are taken as real, and their number gives the volume. Whether the hunch is in print was not searched for.
