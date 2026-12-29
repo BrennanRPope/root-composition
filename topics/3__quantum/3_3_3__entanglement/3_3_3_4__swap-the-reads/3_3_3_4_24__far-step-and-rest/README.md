@@ -1,8 +1,8 @@
 **Tree [3.3.3.4.24-O](../../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3.4 swap the reads](../README.md)
 
-# One result under the pull: a proposal for core result 2.11, under review
+# One result under the pull and under steps on arrows
 
-**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. This page proves a short result that sits under it, and under steps that add arrows too, and proposes that 2.11 become that one result with two halves. The proofs stand by themselves. **The proposal is [under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted): not adopted, and nothing rests on it.** 2.11 reads today as it did before. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
+**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. Core result 2.16 says how a step on arrows adds. This page proves a short result that sits under both. **Adopted Dec 29, 2026, as two core results:** 2.11 rests on the named reading *a hidden order* since then, and 2.16 is new, on the same reading and on *a far step that adds*, which is put in by hand. The page first proposed one result with two halves; [why it became two](#what-was-adopted-and-why-as-two) is below. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 ## The picture
 
@@ -16,56 +16,56 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 **Are they really two halves?** Of the rule, yes: the far parts make one whole or they don't, there is no third case, and that alone settles whether a rest may stay. Clocks and arrows are one example of each, and other far steps could join either side. Whether a clock and an arrow are one thing seen two ways is another matter: [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md) finds that on a line they are, with two readings put in and not adopted, and that a far look is what tells the two halves apart.
 
-## 2.11 now, and as proposed
+## What changed on Dec 29, 2026
 
-| | Now | As proposed |
+| | 2.11 until then | The one result, and its two uses |
 |---|---|---|
 | **In plain words** | A pull that keeps each clock's own zero, and adds up member by member, is the clock's rest plus so much for each neighbour's gap. | A rule whose order is hidden from a far step that mixes at least two pages is a rest plus fixed shares, and the rest stays only where the far parts make one whole. |
 | **The one statement** | For a pull P with own zero (2b) and ensemble additivity: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), t built by ∘, ⊖ and e. | Let a far step add up pages of a shared table with whole-number weights, at least two of them not nought. A rule f here trades places with it exactly when f(w) = f(0) + Σ shareᵢ·wᵢ and (total weight − 1)·f(0) = 0. |
-| **Readings half** | the statement itself | A step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two ends of a shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r). On every dial. |
-| **Arrows half** | not there | A step that hides its order from two far pages added and subtracted is a table of fixed shares with no rest. If it also keeps the total of the squares, its columns stand at right angles and are equally long. |
+| **Readings half: 2.11 now** | the statement itself | A step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two ends of a shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r). On every dial. |
+| **Arrows half: 2.16** | not there | A step that hides its order from two far pages added and subtracted is a table of fixed shares with no rest. If it also keeps the total of the squares, its columns stand at right angles and are equally long. |
 | **In Lean** | `OwnZeroTick.pull_is_meeting_local_on` | `trades_with_far_row_if_and_only_if_rest_and_shares`; `step_hides_order_if_and_only_if_tick_of_rest_and_gaps`; `order_hidden_if_and_only_if_shares` |
 
-**The pull keeps its form, word for word.** What changes is what it is drawn from, and that arrows get a half of their own.
+**The pull keeps its form, word for word.** What changed is what it is drawn from, and that arrows have a core result of their own.
 
 ## What is assumed, before and after
 
-| | Now | Proposed, readings half | Proposed, arrows half |
+| | 2.11 until Dec 29, 2026 | 2.11 now (readings half) | 2.16 (arrows half) |
 |---|---|---|---|
 | **Axioms** | own zero (2b) | own zero (2b), own motion (2c) | none of the numbered ones directly |
-| **Named readings** | ensemble additivity: a tick adds up member by member | a hidden order: the same step at two far ends of one shared table never shows which went first | the same hidden order, against a far step that adds and subtracts two pages; arrows with a plus and a minus part |
+| **Named readings** | ensemble additivity: a tick adds up member by member | a hidden order: the same step at two far ends of one shared table never shows which went first | the same hidden order, and *a far step that adds*: two pages turn into their sum and their difference, put in by hand |
 
-**For readings this is a trade, one for one.** Ensemble additivity goes out and the hidden order comes in. For the tick of a pull the two are the same condition ([3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md)), so nothing is had for free. What the trade buys: the hidden order is the premise that the arrows half needs anyway, so one reading serves both, and it is one that the log's births are already proved to have ([4.4.38](../../../../4__gravity/4_4__time-study/4_4_38__one-hidden-order/README.md)).
+**For readings this is a trade, one for one.** Ensemble additivity went out and the hidden order came in. For the tick of a pull the two are the same condition ([3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md)), so nothing is had for free. What the trade buys: the hidden order is the premise that the arrows half needs anyway, so one reading serves both, and it is one that the log's births are already proved to have ([4.4.38](../../../../4__gravity/4_4__time-study/4_4_38__one-hidden-order/README.md)).
 
 **"A clock goes on as it went" is not a third assumption.** It comes out of own zero and own motion, which are axioms.
 
-**What the trade gives up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves that bridge for a clock's tick, with one condition: the order has to be hidden on the averages themselves, since they are the numbers the pull acts on. The averages are taken over counts of steps. Hidden on single readings only, it leaves the averages free.
+**What the trade gave up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves that bridge for a clock's tick, with one condition: the order has to be hidden on the averages themselves, since they are the numbers the pull acts on. The averages are taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 
 **Two readings hold up the arrows half, so what would it take to derive one?**
 - *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far path takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
   **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look closes that: with it, no far step that adds up weighted pages leaves a rest, at least two of the weights not nought (proved on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md)). *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. That a path's whole tick is such a far step is [future work](#future-work).
-- *The hidden order* is proved for the births of the growing log (4.4.38), and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). Could the shared table of values come from such a log, so that axiom 3a gives the hidden order? [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) tried it. **Partly:** where each clock keeps its own readings, the log and the axioms do hide the order, but for any pull with its own zero, bent ones too. For a straight pull two far-apart clocks have to share a step, and one shared step is enough. On a pull that is the same demand as ensemble additivity, so one thing is still assumed in the readings half, and the open question is where two clocks would get that step.
+- *The hidden order* is proved for the births of the growing log (4.4.38), and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). Could the shared table of values come from such a log, so that axiom 3a gives the hidden order? [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) tried it. **Partly:** where each clock keeps its own readings, the log and the axioms do hide the order, but for any pull with its own zero, bent ones too. For a straight pull two far-apart clocks have to share a step. One shared step at a time is enough, if the order stays hidden with it at each of three places in turn: left, right and now here, each against before there. On a pull that is the same demand as ensemble additivity, so one thing is still assumed in the readings half, and the open question is where two clocks would get that step.
 
 ## Does it serve both sides?
 
-![Two bridges. As it stands, a road reaches 2.11 from the relativity bank, and on the quantum bank nothing rests on it yet. As proposed, a road rests on it from each bank](figures/fr2_a_road_from_each_bank.png)
+![Two bridges. On 2.11 a road rests from the relativity bank, and from the quantum bank nothing yet. On the one result under 2.11 and 2.16 a road rests from each bank](figures/fr2_a_road_from_each_bank.png)
 
 The build's [both-sides check](../../../../../docs/BOTH-SIDES.md) asks for one proved result on each side that rests on a shared piece.
 
 | | Relativity | Quantum | Sides |
 |---|---|---|---|
-| **2.11 now** | how the gap between clocks moves, which axiom 3c's floor turns into a bound on their strength (`OwnZeroTick.checker_gap_of_pull`) | missing | 1 of 2 |
+| **2.11 by itself** | how the gap between clocks moves, which axiom 3c's floor turns into a bound on their strength (`OwnZeroTick.checker_gap_of_pull`) | missing | 1 of 2 |
 | **The one result** | how that gap moves, from the hidden order (`checker_gap_when_order_hidden`); the bound isn't drawn from it yet | a step that keeps squares has columns at right angles, equally long, once it and a far path taking half a tick write the same in either order (`step_is_table_of_orthogonal_columns_of_equal_length_when_trades_with_far_mirror_and_squares_kept`) | 2 of 2 |
 | *Readings half alone* | yes | missing | 1 of 2 |
 | *Arrows half alone* | missing | yes | 1 of 2 |
 
 *Why the far mirror and not the far sum on the quantum side:* against a far step that adds, [3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md) already gives the shares, and the one result would only be passing by. Against a mirror nothing adds, and the one result does the work.
 
-So two separate core results would each stand on one side only. That is why the proposal keeps one.
+So 2.11 and 2.16 each stand on one side only, and the shared piece is the one result under both. That is the piece on the both-sides list. It is a theorem, so nobody has to adopt it.
 
 **Known gaps**
 - *Each half still leans on the other for its second side.* The readings half would fill its own with a path's average reading, taken from its arrows, shown to tick by this pull. The arrows half would fill its own with a light cone for every step that hides its order.
-- *Reality Check:* no target is met through 2.11 on either side, before or after. The [score](../../../../../docs/BOTH-SIDES.md#the-score-beside-it-reality-check) stays empty for this piece.
+- *Reality Check:* no target is met through 2.11 or 2.16 on either side. The [score](../../../../../docs/BOTH-SIDES.md#the-score-beside-it-reality-check) stays empty for this piece.
 - *3.3.3.4.21's piece still has both sides open.* The clocks' gap was meant to fill one of them. The shorter proof here goes round it.
 
 ## The relativity side is clocks, not gravity yet
@@ -85,9 +85,9 @@ Both are open. The second is where quantum theory and gravity would really meet.
 | Complex values (C82) | turns are multiplications (C119, from axiom 2b) and core results 2.13 to 2.15 |
 | Threads, the ties between paths (C98) | the same |
 | Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. Its wording still names 2.11, and would need a second look |
-| The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, now and as proposed. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
+| The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, before the change and after. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
 
-The first three never needed 2.11, so the proposal doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
+The first three never needed 2.11, so the change doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
 
 ## How it was found
 
@@ -115,9 +115,15 @@ f(a·u + b·v) − f(0) = a·(f(u) − f(0)) + b·(f(v) − f(0)).
 
 Two weights have to count. With a single far page of weight −1, bent rules slip through ([`checks.py`](checks.py), W4).
 
-## If it is adopted, and if not
+## What was adopted, and why as two
 
-*Adopted,* by the maintainer: 2.11's text in AXIOMS.md becomes the right-hand column above; the named reading *ensemble additivity* gives way to *the hidden order*; C121 is reworded; the longer of the two proofs of the readings half can go (step 4 above); where 2.11 is used for averages, the order has to be hidden on those averages (3.3.3.4.22). *Withdrawn:* the theorems and this page stay as they are, as a fact about hidden orders.
+On Dec 29, 2026 the maintainer adopted both halves, each as a core result: 2.11 on the hidden order, and 2.16 for arrows. The hidden order went onto the [axioms page](../../../../../docs/AXIOMS.md) as a named reading in three parts, and the far adding as a named reading of its own. They are two core results because
+
+- *they stand on different things:* the pull needs own zero and own motion, and no adding put in. The arrows need the adding;
+- *each does one job:* 2.11 says how clocks pull, and 2.16 how a step on arrows adds;
+- *it keeps a circle out:* half a clock's tick could become the reason for the far adding, and that tick ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)) rests on 2.11. In one result, 2.11 would then rest on itself.
+
+Where 2.11 is used for averages, the order has to be hidden on those averages (3.3.3.4.22). The older proof from ensemble additivity stays, as a fact about averages.
 
 ## Future work
 

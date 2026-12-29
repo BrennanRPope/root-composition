@@ -262,7 +262,7 @@ theorem tick_hides_order_if_and_only_if_hidden_with_one_tied_step {D : StepCoord
   ⟨fun hidden x y near₀ far₀ => hidden (oneTiedStep D x y near₀ far₀),
     fun hidden => (tick_hides_order_if_and_only_if_pull_has_no_signal zero).2 (pull_has_no_signal_when_order_hidden_with_one_tied_step zero zero fun x y near₀ _ => hidden x y near₀ .before)⟩
 
-/-- **As a condition on a pull this is ensemble additivity, no more and no less.** Plain words: today core result 2.11 assumes that a tick adds up member by member over
+/-- **As a condition on a pull this is ensemble additivity, no more and no less.** Plain words: until Dec 29, 2026 core result 2.11 assumed that a tick adds up member by member over
 the readings a far frame leaves. A pull with its own zero does that exactly when it hides its order with one tied step. Each gives the other, so the tied step asks
 nothing less of the pull. Formally: the two routes agree for all x, y and all places of the tie exactly when `LocalPairTick (pullInSteps D P)`. -/
 theorem hidden_with_one_tied_step_if_and_only_if_pair_tick_local {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) :

@@ -47,6 +47,7 @@ python3 tools/precheck.py --lean  # builds both packages and refreshes every lis
 
 - **2.7, how the log writes itself: physics.** The rule needs neighbours, and the log is nature's record. Its purely
   mathematical part, undoing a step, is core result 2.12, on the math side.
+- **2.16, steps on arrows: physics.** The theorem under it is mathematics, but it starts from two named readings about far-apart steps.
 - **2.13 to 2.15, meetings: physics.** The counting inside them is mathematics, but all three start from the named reading that
   a meeting in nature is one combined pick.
 

@@ -1568,7 +1568,7 @@ theorem pull_is_meeting_on {X : Type} (D : StepCoords X) (P : X → X → X → 
   have b : -D.toSteps x + D.toSteps r = D.toSteps r - D.toSteps x := by constructive_ring
   rw [a, b]
 
-/-- **A pull is a meeting with the neighbours, on every dial (core result 2.11).** Plain words: on any values
+/-- **A pull is a meeting with the neighbours, on every dial (core result 2.11 as it stood until Dec 29, 2026; it rests on a hidden order now, `FarStepAndRest.step_hides_order_if_and_only_if_tick_of_rest_and_gaps`).** Here the pull acts on each run's average. Plain words: on any values
 counted in steps, a dial's whole numbers along a step among them, a pull that keeps the frame's own zero (axiom 2b)
 and whose tick, in steps, is local (axiom 3a) and counted member by member (axiom 1b) is the rest met with a meeting of
 the two differences. Formally: for D : StepCoords X and P : X → X → X → X with

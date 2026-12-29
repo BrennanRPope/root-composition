@@ -29,7 +29,7 @@ rings=[  # (inner radius, outer radius, colour, label, items as (text, is a head
  (7.9,9.5,'#5b6573','limits: where the theory stops',order([(l['label'] + tag([l['id']]), False, l['side']) for l in limits])),
 ]
 # Outside the rings, from AXIOMS.md sections 4 to 6 (kept here by hand: their entries are long and change rarely).
-outer=[('#e08a1e','unproven',['two stiffnesses (8, 1/4)','width cost (w² − 1)²','loose coil with\nno own spring','named readings: ensemble\nadditivity, meetings are\ncombined picks, the log is made\nof events, each has an action','the sizes ħ and G (C53)','masses slow\nclocks alike',"Newton's static pull\n(frame dragging)",'Riemann hypothesis,\ntreated as proved']),
+outer=[('#e08a1e','unproven',['two stiffnesses (8, 1/4)','width cost (w² − 1)²','loose coil with\nno own spring','named readings: a hidden order, a\nfar step that adds, meetings are\ncombined picks, the log is made\nof events, each has an action','the sizes ħ and G (C53)','masses slow\nclocks alike',"Newton's static pull\n(frame dragging)",'Riemann hypothesis,\ntreated as proved']),
        ('#8a5cc2','open, asked',['frame sync gives\nEinstein, so Kerr\n(C80): core result?','Kerr from\na shift (C26)','sync form:\nrates or phases?','does sync settle\nexactly?','longer memory\n(x ≥ 3)?',"what puts the net\nat its critical point?",'what sets\na mass?',"what sets a\nbody's pull?",'where quark\ncolour comes from','derive the\nnamed readings','append-only log (C25)']),
        ('#c94a4a','ruled out',['exponential clock\nand rulers (C79)','rate sync\nstretches (4.4.29.21)','slack curves\nspace (4.4.29.20)','clocks alone\nas gravity (γ = 0)','a shared clock\n(screens)','masses as squared\nturn counts (C89)','quark colour from\nrulers or grid (C83, C85)','quark binding from\ntwo coils (C92)','entanglement from\na shared start (C71)','long threads that\nsync (C73, C95)','plain spring net pulls','coils on links alone','sources from\nbare masses (4.4.29.27)','negative energy,\nread literally (C76)','the throat returns\nthe record (C77)'])]
 fig,ax=plt.subplots(figsize=(16,20.2)); ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-13.4,13.4); ax.set_ylim(-18.0,14.2)
@@ -47,7 +47,7 @@ for r0,r1,col,lab,items in rings:
         a=np.pi/2-2*np.pi*cutline/n
         ax.plot([r0*np.cos(a),r1*np.cos(a)],[r0*np.sin(a),r1*np.sin(a)],color='#1f2a36',lw=1.6,ls=(0,(4,3)),alpha=0.8)
     for i,(t,head,sd) in enumerate(items):
-        a=np.pi/2-2*np.pi*(i+0.5)/n; rr=radii[i%len(radii)]
+        a=np.pi/2-2*np.pi*(i+0.5)/n; rr=radii[1 if i==n-1 and i and i%len(radii)==0 and len(radii)>1 else i%len(radii)]   # the last mark never sits level with the first beside it
         x,y=rr*np.cos(a),rr*np.sin(a)
         ax.text(x,y,t,ha='center',va='center',fontsize=7.9 if r0<1.7 else 8.6,color='#1f2a36' if sd=='math' else '#5b2f8f',weight='bold' if head else 'normal',path_effects=[pe.withStroke(linewidth=3,foreground='#eef3f1')])
 # outer marks as three arcs of boxes

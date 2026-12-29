@@ -130,7 +130,7 @@ its total nearly, not exactly. And with three directions of space the known theo
 ## Assumptions
 
 - One direction of space, a grid of light rays with an event at every crossing. The size says how much an event counts for; on 4.4.35 the same thing was done by making more events. That the two agree is known geometry in the smooth limit, checked there, not proved.
-- *Readings, not derived:* that the size of a place ticks by 2.11 at all, with 2.11's own reading (ensemble additivity), and that it keeps its motion from tick to tick as in axiom 3c.
+- *Readings, not derived:* that the size of a place ticks by 2.11 at all, with 2.11's own reading (*a hidden order*, since Dec 29, 2026; *ensemble additivity* before), and that it keeps its motion from tick to tick as in axiom 3c.
 - *Added:* a content turn enters the rest as −c; or, in its place, the two statements of step 7. How content moves is not set.
 - Strength 1 is the marginal edge of axiom 3c, where the floor holds but isn't strict.
 - "Emptiness can't bend" is a statement about this reading. Our own universe's growth is speeding up, so with more directions of space something else must enter.

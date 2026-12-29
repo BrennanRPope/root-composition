@@ -4,7 +4,7 @@
 
 **What this is.** Two far-apart clocks share something. Fix one reading of the far clock: what each reading here holds together with it is one *page*. [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md), [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) and [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) all assume that a clock's tick holds on every page. This page looks for a reason. Parent: [3.3.3.4](../README.md).
 
-**The answer: counting is a reason, for clocks on a line.** Say that a clock's reading is *the total of the actions that stand behind it, each event counted once*. Then on a line the tick isn't assumed. It comes out, on every page, with a straight pull of strength one to each side. Arrows follow from the same piece. Both are proved in Lean. **What is still assumed is what a reading is.** That is another assumption than today's ensemble additivity, and not a weaker one. In a plane and in space, no tick was found for clocks, in the neighborhoods tried.
+**The answer: counting is a reason, for clocks on a line.** Say that a clock's reading is *the total of the actions that stand behind it, each event counted once*. Then on a line the tick isn't assumed. It comes out, on every page, with a straight pull of strength one to each side. Arrows follow from the same piece. Both are proved in Lean. **What is still assumed is what a reading is.** That is another assumption than ensemble additivity (under core result 2.11 until Dec 29, 2026, and worth as much as the hidden order under it now), and not a weaker one. In a plane and in space, no tick was found for clocks, in the neighborhoods tried.
 
 ## The picture
 
@@ -55,7 +55,7 @@ Every way to the next place comes through one of the places before. So one side'
 
 ## What stays assumed, and is it less?
 
-| | Ensemble additivity, today | Counted once, here |
+| | Ensemble additivity | Counted once, here |
 |---|---|---|
 | **Speaks of** | the pull: a tick adds up member by member over many runs | a reading: it is the total of the actions behind it, each event once |
 | **Also needs** | own zero and own motion | two parents for each event, and a regular log on a line |

@@ -63,7 +63,7 @@ The fact is short: each value is added once and taken away once. What it says on
 
 ![Two panels. A far gap that ticks takes the old gap, adds one motion and takes the other away: the parts make one whole, and shares and any rest are left here. If someone may look, the far pages can be wiped, and only shares are left](figures/gc2_a_far_look_takes_the_rest.png)
 
-[3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md) has one result for clocks and arrows: if nobody can tell whether a rule here or a far step came first, the rule is a rest plus fixed shares, and the rest stays only where the far step's parts make one whole. (Clocks and arrows as the two halves of one result is the wording of a proposal for core result 2.11, on that page. It is under review and not adopted.) Two far steps, taken in turn:
+[3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md) has one result for clocks and arrows: if nobody can tell whether a rule here or a far step came first, the rule is a rest plus fixed shares, and the rest stays only where the far step's parts make one whole. (Clocks and arrows are its two uses, core results 2.11 and 2.16.) Two far steps, taken in turn:
 
 | Far away | The rule here is | Whose rule |
 |---|---|---|

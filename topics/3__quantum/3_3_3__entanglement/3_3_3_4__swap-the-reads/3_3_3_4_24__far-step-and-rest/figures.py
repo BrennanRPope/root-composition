@@ -1,4 +1,4 @@
-"""3.3.3.4.24 figures. fr1: one result with two halves, each far step drawn with its weights and what it leaves of a rest. fr2: what each half carries today for relativity and for quantum theory."""
+"""3.3.3.4.24 figures. fr1: one result with two halves, each far step drawn with its weights and what it leaves of a rest. fr2: what rests on 2.11 by itself, and on the one result under 2.11 and 2.16, for relativity and for quantum theory."""
 import os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -34,11 +34,11 @@ words(c, 5, 2.35, "Nobody can tell which end went first:"); words(c, 5, 1.65, "t
 assert not (bad := overlapping_words(fig)), bad
 save_small(fig, os.path.join(here, "figures", "fr1_one_result_two_halves.png"), dpi=105); plt.close(fig)
 
-# fr2: the pier and its two banks, now and as proposed
+# fr2: the pier and its two banks, for 2.11 by itself and for the one result
 fig, axes = plt.subplots(2, 1, figsize=(8.4, 9.2)); fig.subplots_adjust(left=.02, right=.98, top=.93, bottom=.02, hspace=.2)
-for ax, title, left, right in ((axes[0], "2.11 as it stands", ("Relativity", "how the clocks' gap moves"), None), (axes[1], "2.11 as proposed", ("Relativity", "how the clocks' gap moves"), ("Quantum", "steps keep right angles"))):
+for ax, title, pier, left, right in ((axes[0], "2.11 by itself", "2.11", ("Relativity", "how the clocks' gap moves"), None), (axes[1], "The one result under 2.11 and 2.16", "the one\nresult", ("Relativity", "how the clocks' gap moves"), ("Quantum", "steps keep right angles"))):
     ax.set_xlim(0, 10); ax.set_ylim(0, 4.6); ax.axis("off"); ax.set_title(title, loc="left", fontsize=20)
-    ax.add_patch(FancyBboxPatch((3.9, .5), 2.2, 1.9, boxstyle="round,pad=.05,rounding_size=.15", fc=SOFT, ec=INK, lw=2)); words(ax, 5, 1.45, "2.11", fontsize=22)
+    ax.add_patch(FancyBboxPatch((3.9, .5), 2.2, 1.9, boxstyle="round,pad=.05,rounding_size=.15", fc=SOFT, ec=INK, lw=2)); words(ax, 5, 1.45, pier, fontsize=22)
     ax.plot([.2, 5], [2.75, 2.75], color=BLUE, lw=8, solid_capstyle="butt"); words(ax, .2, 3.85, left[0], ha="left", fontweight="bold", color=BLUE); words(ax, .2, 3.25, left[1], ha="left")
     if right:
         ax.plot([5, 9.8], [2.75, 2.75], color=ORANGE, lw=8, solid_capstyle="butt"); words(ax, 9.8, 3.85, right[0], ha="right", fontweight="bold", color=ORANGE); words(ax, 9.8, 3.25, right[1], ha="right")

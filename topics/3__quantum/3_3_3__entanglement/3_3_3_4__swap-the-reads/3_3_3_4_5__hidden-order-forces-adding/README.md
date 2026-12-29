@@ -5,6 +5,8 @@
 **What this is.** The third piece that relativity and quantum theory share. The first two ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md), [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md)) are about what is read at the ends of a pair. This one is about what may be *done* there: if nobody can ever tell which
 of two far-apart steps was written first, the step must treat a sum as the sum of its parts.
 
+**Core result 2.16 since Dec 29, 2026** ([AXIOMS](../../../../../docs/AXIOMS.md)), on two named readings: *a hidden order*, and *a far step that adds*, which is put in by hand.
+
 **Dec 25, 2026. Proved, in Lean, for any rule at all.** Two pages of whole numbers are shared by two far-apart writers. Far away, the pages are replaced by their sum and their difference. Here, a rule is applied to each page by itself. An inspector sees only sizes, never signs. If the inspector can never tell which writer went first, the rule adds.
 
 ![Two pages, 1 and 2, written on in both orders. Doubling gives the sizes 6 and 2 either way. Times itself gives 9 and 1 one way and 5 and 3 the other](figures/hf1_two_orders.png)

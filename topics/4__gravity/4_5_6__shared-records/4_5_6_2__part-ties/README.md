@@ -109,7 +109,7 @@ side is always zero.
 | **Energy slows clocks,** so fewer layers pass there ([core result 2.8](../../../../docs/AXIOMS.md), C70) | that energy has weight, and that every mass slows its clock the same way | both already listed as unproven; no new axiom |
 
 **A bound on the second way.** A rule can't look up the tie: a tie isn't a reading that any one place can make, and it belongs to the edge of a chosen stretch. It can't use the *average* energy
-either. Core result 2.11 rests on ticks adding up member by member over what a far reading leaves; a count that follows an average breaks that, and a far
+either. The named reading *ensemble additivity* ([AXIOMS](../../../../docs/AXIOMS.md)) says that ticks add up member by member over what a far reading leaves; core result 2.11 rested on it until Dec 29, 2026, and since then nothing adopted does. A count that follows an average breaks it, and a far
 reader could signal (the known trouble with gravity sourced by an average: Eppley and Hannah 1977; Gisin's argument). What is left: the count follows an entry already written at that place, or the count is itself part of the shared record. So
 of the three, the clock route asks for the least that is new.
 

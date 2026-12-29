@@ -6,7 +6,7 @@
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
   A pull P x l r takes a cell x and its neighbours l and r. Its values are counted in steps (`StepCoords`), which covers every dial at once: `OwnZeroTick.valuesWithCountsOnDial` gives such values on any dial, each kept with its count. A rule hides its order when the same rule, used here and far away on one shared table, writes the same value whichever end goes first (`HidesItsOrder`).
-  1. `tick_hides_order_if_and_only_if_pull_has_no_signal`: for any pull with its own zero, the tick now ∘ (now ∘ ⊖before) ∘ P hides its order exactly when the pull sends no signal through a pair, core result 2.11's second condition.
+  1. `tick_hides_order_if_and_only_if_pull_has_no_signal`: for any pull with its own zero, the tick now ∘ (now ∘ ⊖before) ∘ P hides its order exactly when the pull sends no signal through a pair, core result 2.11's second condition until Dec 29, 2026.
   2. `tick_hides_order_if_and_only_if_pull_built_from_gaps`: and exactly when the pull is its rest composed with a value built from the two gaps, 2.11's conclusion.
   3. `step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`: a step keeps its own zero and motion exactly when it is the tick of such a pull. So own motion asks nothing more of the pull.
   4. The bounds, where no clock coasts. `pull_alone_has_no_signal_when_order_hidden`: the bare pull as the step has to tell the gaps on one side apart, and odd or even slips through without that (`hidesItsOrder_oddOrEven_and_not_pairNoSignal`), though a tick shows it (`not_hidesItsOrder_tick_oddOrEven`). `larger_clock_hides`: a step that forgets how the clock was moving can hide its order and be bent.
@@ -109,7 +109,7 @@ theorem coasting_gives_midpoints {D : StepCoords X} {P : X → X → X → X} (z
   rw [show 2 * z - u + q - (2 * 0 + q) = 2 * z - u by constructive_ring, show 2 * z' - u' + q - (2 * 0 + q) = 2 * z' - u' by constructive_ring] at h
   constructive_linarith
 
-/-- **A tick hides its order exactly when its pull sends no signal.** Plain words: take any pull with its own zero, on any values counted in steps, so on every dial at once. Use its tick here and far away. Nobody can tell which end ticked first exactly when a far reading can't be seen through a pair of neighbours. The two demands are one. Formally: `HidesItsOrder (tick D P) ↔ PairNoSignal (s ∘ P e ∘ s⁻¹)`, the second being the condition of core result 2.11. -/
+/-- **A tick hides its order exactly when its pull sends no signal.** Plain words: take any pull with its own zero, on any values counted in steps, so on every dial at once. Use its tick here and far away. Nobody can tell which end ticked first exactly when a far reading can't be seen through a pair of neighbours. The two demands are one. Formally: `HidesItsOrder (tick D P) ↔ PairNoSignal (s ∘ P e ∘ s⁻¹)`, the second being the condition that core result 2.11 rested on until Dec 29, 2026. -/
 theorem tick_hides_order_if_and_only_if_pull_has_no_signal {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) : HidesItsOrder (tick D P) ↔ PairNoSignal (pullInSteps D P) := by
   constructor
   · intro hidden
@@ -122,7 +122,7 @@ theorem tick_hides_order_if_and_only_if_pull_has_no_signal {D : StepCoords X} {P
     simp only [toSteps_tick zero, line]
     constructive_ring
 
-/-- **A tick hides its order exactly when its pull is built from the two gaps.** This is core result 2.11's conclusion, on the same values and for the same pulls, with the hidden order in place of its second condition: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), for a value t built with the composition, the undo and the zero alone. -/
+/-- **A tick hides its order exactly when its pull is built from the two gaps.** This is core result 2.11's conclusion, on the same values and for the same pulls, with the hidden order in place of the condition it rested on until Dec 29, 2026: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), for a value t built with the composition, the undo and the zero alone. -/
 theorem tick_hides_order_if_and_only_if_pull_built_from_gaps {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) :
     HidesItsOrder (tick D P) ↔ ∃ t : Built, ∀ x l r, P x l r = D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) := by
   refine (tick_hides_order_if_and_only_if_pull_has_no_signal zero).trans ⟨pull_is_meeting_on D P zero, fun ⟨t, built⟩ => ?_⟩
