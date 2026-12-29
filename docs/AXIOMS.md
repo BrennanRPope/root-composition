@@ -805,6 +805,38 @@ one is. No adopted text changes.
 
 Sentences 2, 3 and 4 would be new lines among the axioms.
 
+**Proposed: what a point is, and what a particle does. Proposed Dec 28, 2026; under review.** The axioms start from points and don't say whether a point is a particle. No
+adopted text changes.
+
+- **The proposal (under review)**, in two parts. Each can be taken or left by itself:
+  1. **Point:** a point is a unit of the grid and not a particle.
+  2. **Particle:** a particle passes from point to neighbour, and the points stay.
+- *How to read them:* the *grid* is axiom 2a's points and their links, and nothing here fixes its shape. A particle is then a pattern on the points, as a wave in a stadium is
+  one on the people, who stay in their seats. Neither part says what holds such a pattern together.
+- *What it would give:* one meaning for a word. The pages that look for particles mostly read it so already. *Quantum side:* one particle that may be here or there is two points tied, and particles
+  can come and go while the points stay. *Relativity side:* clocks that run slow near a mass (2.8) are clocks at places.
+- *What it costs, and what is open:*
+  - **A particle's own time.** It can't be one point's time. Nor is it the counts of the points it passes, added up: where all points count at one rate and it is at one point at each
+    update, that is the same at every speed, and in known physics the traveller ages less. On one line of space, the average of its turns back, weighed by the arrows' lengths,
+    comes near the known slowing, nearer the less a turn weighs. That is known (the checkerboard), and the grid there and the weight of a turn are put in by hand.
+  - **A grid at rest.** 2c says that no point can tell it is moving, and a grid that stands still picks out who moves over it. One way out is that places share no
+    rest ([4.4.33](../topics/4__gravity/4_4__time-study/4_4_33__paths-and-frames/README.md), in one line of space). How a grid comes to that is open.
+  - **What holds a pattern together.** The rings and the knot tried on the clock grid in three directions shrink away (C101, C103).
+  - **New points.** Where space grows, new points are needed, and 2a doesn't speak of them.
+- *Beside the clock proposal above:* its *Time* is a point's time, so with part 1 it isn't a particle's age. Its events are shared by points, so with part 2 a particle takes part
+  only through the points on its path, unless that proposal's sentence 1 takes in paths. Its costs depend on the grid's shape, which this proposal leaves open.
+- *Page:* [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md), by hand and by small checks, not in Lean. Nothing on it is adopted.
+
+**What would change in adopted text, if it were adopted**
+
+| Where | Now | Then |
+|---|---|---|
+| **2c** (by 1) | "a point's zero also covers its state of motion, so no point can tell it is moving (the relativity principle)" | "a point's zero also covers the state of motion of its frame, so nothing at a point can tell how its frame moves (the relativity principle)" |
+| **The picture of axioms 2 and 3** (by 1) | "2c the same clocks with two points moving, which no point can tell" | The picture and its words show two frames in motion at points that stay. |
+| **The log is made of events** (by 2) | "Those who take part are such points, or paths through them" | The words stay. A particle takes part by the paths. The clock proposal leaves open whether they stay. |
+
+Parts 1 and 2 would be new lines beside axiom 2a.
+
 ## Withdrawn proposals, kept as history
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it

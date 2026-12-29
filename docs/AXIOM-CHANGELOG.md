@@ -15,6 +15,17 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: what a point is and what a particle does, under review
+
+- **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in two parts: a point is a unit of the grid and not a particle; and a particle passes from point
+  to neighbour, and the points stay. Nothing is adopted, and no axiom, core result or adopted reading changes.
+- **Why:** the axioms start from points and don't say whether a point is a particle, and the word *clock* is used for things at places and for things that travel.
+- **What it would fix:** *point* gets one meaning, the one that the pages that look for particles mostly use.
+- **What it would break or put at risk, if adopted:** nothing proved. It would leave a particle without a time of its own until one is worked out, and it sharpens the open question of a grid at rest
+  beside axiom 2c. The words and the picture of 2c would change. The entry sets old and new side by side.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review), page 4.1.7.7 (new). No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Dec 29, 2026: four sentences on event, time and pull, under review
 
 - **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in four sentences: an event is shared by two or more points and is the same for each; a point's time is
