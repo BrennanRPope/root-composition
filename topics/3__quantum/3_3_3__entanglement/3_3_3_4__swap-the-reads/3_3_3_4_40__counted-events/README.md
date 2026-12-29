@@ -2,7 +2,7 @@
 
 # What a clock does if its time is a count of shared events
 
-**What this is.** The axioms ([AXIOMS](../../../../../docs/AXIOMS.md)) use the word *clock* and don't say what one is. This page tries one answer: a point's time is how many events it has shared in. It works out what that does to the pull between clocks. Status: working, by hand and by exact checks, nothing in Lean. Parent: [3.3.3.4](../README.md). A [proposal under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) rests on this page; nothing here is adopted.
+**What this is.** The axioms ([AXIOMS](../../../../../docs/AXIOMS.md)) use the word *clock* and don't say what one is. This page tries one answer: a point's time is how many events it has shared in. It works out what that does to the pull between clocks. Status: working, by hand and by exact checks, nothing in Lean. Parent: [3.3.3.4](../README.md). That an event is shared by two or more neighboring points, and is the same event for each, was adopted Dec 29, 2026, as the reading [*what an event is*](../../../../../docs/AXIOMS.md#1-the-physics-axioms). The rest is a [proposal under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) that rests on this page: that time is the count, and that a pull changes how often.
 
 **The answer: such clocks can pull on each other, but it takes three.** A shared event adds the same to each of its clocks, and a pull has to move two clocks opposite ways. So two clocks alone never close a gap. With a third, the two that are behind can share more events with each other. Then the pull is a matter of *how often*, and for three linked clocks it is core result 2.11's straight pull, exactly.
 

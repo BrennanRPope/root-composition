@@ -15,6 +15,21 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: what an event is, adopted as a reading
+
+- **What changed:** sentence 1 of the clock proposal is adopted by the maintainer, by itself and in the words it had: an event is shared by two or more points, each a neighbour of the others, and it is the same event for each of them. It stands with the
+  named readings of Part II, section 1, as *what an event is*. The proposal keeps sentences 2 (time) and 4 (pull) under review, and its costs now say which sentence brings them.
+- **Adopted text around it:** the wording of *the log is made of events* and of *each event has an action* stays. Notes beside them get one sentence each: it takes two or more points, and how a path takes part is open; a tick that no neighbour takes part in isn't an
+  event; and a tick, the one known amount, is an event only with a second point.
+- **Why:** the log is read as made of events, and nothing said how many take part in one. It is a reading and not an axiom, since the axioms speak of updates and nothing rests on it.
+- **What it fixed:** *event* has one meaning where the growing log is read. No theorem, claim or core result rests on it.
+- **What it broke or put at risk:** no clash with an axiom, a core result or another adopted reading as they are worded. *A cost, weighed by the maintainer before this went in:* on a line, a square grid or a cubic grid every event is between exactly two points, since no two
+  neighbours of a point are neighbours of each other there. A tick that takes in all of a clock's neighbours is then several events and not one. *Open:* how a particle takes part beyond the points it is on; whether a clock's tick is an event; and the pages with an event of one party, listed beside the reading. Reading places as properties of events (under review) gets harder, since an event is said
+  by its points now.
+- **Pages and claims affected:** docs/AXIOMS.md (Part II sections 1 and 4, the audit, Under review, and the picture axioms_map.png); pages 3.3.3.4.13, 3.3.3.4.35 and 3.3.3.4.40 (notes on status, no result changes); docs/DECISIONS.md, INDEX.md, docs/TREE.tsv,
+  docs/INTUITIONS.md, docs/NAMING-COLLISIONS.md. No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Dec 29, 2026: "no last event" withdrawn from the clock proposal, and a correction to points that come and go
 
 - **What changed:** two proposals under review. Nothing adopted changes.
@@ -25,7 +40,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What it fixed:** the clash. That no point is without neighbours is axiom 2a's and needs no new sentence. That each point shares an event with one is no longer said, and is listed as open.
 - **What it broke or put at risk:** nothing proved. A guard is lost: clocks can stall again, as three linked clocks that agree do if events happen only where clocks differ. Which events come next is listed as open. For the free points, a point
   with two or more events has a motion of its own, so such points, where they are the same everywhere and finitely many to a region on average, favour some motion, which is a rest. No axiom gives that condition, and two ways out without
-  it are named there. Points with one event each escape it too, but links between them bring a direction back if each has finitely many (known).
+  it are named on docs/AXIOMS.md (*no wind*). Points with one event each escape it too, but links between them bring a direction back if each has finitely many (known).
 - **Pages and claims affected:** docs/AXIOMS.md (Under review, Withdrawn). No row in docs/claims.csv, and no Lean.
 - **Commit:** this push.
 
