@@ -64,7 +64,7 @@ Names and years are from general knowledge, not reread for this page.
 
 ## Next steps
 
-- Say what a traveling particle's own time counts. [4.1.7.7](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md) takes a first look.
+- Say what a traveling particle's own time counts. [4.1.7.7](../../../../4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__a-particles-age/README.md) takes a first look.
 - More than three clocks with no shared now. Events that share no point have no order there.
 - Say what an *update* is in 2.11 and 3c when one event moves each of its clocks by one.
 

@@ -17,7 +17,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* it goes with the entries here on [brief events](#brief-events-that-come-and-go-are-what-a-clock-counts) and on [less dense space](#where-events-lie-less-dense-things-should-behave-differently).
 - *Beside it, our notes:* the trial on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md) takes them as real, since there the density changes what a wave does on one scatter. Nothing in the axioms settles it.
 - *The test it has to pass:* if they are only markers, adding more of them must change nothing.
-- *See also (Dec 28):* the reading that a point is a unit of the grid and not a particle, [under review](AXIOMS.md#under-review-proposed-axioms-not-adopted) and worked out on [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md).
+- *See also (Dec 29):* the reading that [a point is a unit of the grid and not a particle](AXIOMS.md), adopted beside axiom 2a, with [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__a-particles-age/README.md) behind it. It doesn't settle this question.
 - *With it, a hunch:* if the points started out even, they would be packed closer where space has become compact, and light would take longer to cross there.
 - *What to compare that with:* the known late radar echo past the Sun (I. I. Shapiro, "Fourth test of general relativity", Physical Review Letters 13, 789, 1964). It also has to leave the speed of light alone in empty space, where that is checked very tightly.
 - *Tried:* nothing yet; untested. *Known:* in the study of causal sets the points are taken as real, and their number gives the volume. Whether the hunch is in print was not searched for.
@@ -42,6 +42,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *A guess of ours, untested too:* a particle that brings its own dense patch might not smear where events lie thin. That would bear on the proton's time on [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md), which comes out too short at an even density. Nothing shows this yet.
 - *The test it has to pass:* no drag. A particle in steady motion must not slow down by catching events, nor single out a state of rest.
 - *Tried:* nothing yet. *Known:* not searched for in print.
+- *Where it went (Dec 29):* part 3 of a [proposal under review](AXIOMS.md#under-review-proposed-axioms-not-adopted), "a particle takes some points with it". The entry there lists the tests it has to pass, no drag among them, and what it touches in the axioms.
 
 ### Brief events that come and go are what a clock counts
 
@@ -57,6 +58,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   breaking: a theorem", [arXiv:gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006), 2009). The same paper says that such a scatter can't be joined up into a net with finitely many links at each point without picking a direction. So a clock can't simply count along the
   links of such a net.
 - *See also:* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along) (untested).
+- *Where it went (Dec 29):* part 1 of a [proposal under review](AXIOMS.md#under-review-proposed-axioms-not-adopted), "free points come and go". It speaks of points, which have events, and not of the events themselves.
 
 ## Dec 26, 2026
 
@@ -1235,7 +1237,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   ended on the need for two values per cell and something that sets a size. *(guess)* The soup picture moves the knot off
   the grid so its size can come from the field's own tensions.
 - *Tried:* [4.4.29.37](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md).
-- *See also (Dec 27):* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along), an untested idea for what could hold a knot open without the added twist cost.
+- *See also (Dec 27):* [a particle might catch some of the events around it](#a-particle-might-catch-some-of-the-events-around-it-and-carry-them-along), an untested idea for what could hold a knot open without the added twist cost. *(Dec 29)* A [proposal under review](AXIOMS.md#under-review-proposed-axioms-not-adopted) has a particle as a knot in the points, not in a smooth field.
 - *Came out:* **his "spring tensions" are there, two of them, if the operation's order gap is charged.** The stretch
   cost is sync; the twist cost is the order gap squared, the Skyrme term. With both a Hopf knot holds one size; without
   the twist cost it shrinks. The heat-and-pressure idea **misses**: pressure squeezes. The decay-as-hits idea **fits**,

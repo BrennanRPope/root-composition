@@ -335,6 +335,34 @@ composable. Each part below does one job, and results cite only the parts they u
   limit of finite ones. *Finiteness kept, Dec 15, 2026*, after a check of the pages that use
   space: two results took a continuum as given and now read as limits, the ruler check (C80) and the smooth-soup knots (C110), both now
   restated and checked as grid limits (Dec 15, 4.4.29.30, 4.4.29.37); see the change log.
+- **Point, what the word means** (*adopted Dec 29, 2026; a reading of axiom 2a, not an axiom*)**:** a point is a unit of the grid and not a particle. The *grid* is 2a's points and their links, and nothing here
+  fixes its shape.
+  *What it is for:* one meaning for the word that 2a starts from. No axiom, core result or claim rests on it, and the wording of the axioms is what it was.
+  *What is open with it:*
+  - **A particle's own time.** A point isn't a particle, so a point's clock isn't a particle's, and there is no time for a particle yet. The counts of the points it passes, added up, don't give it where every
+    path has one point at each update, all points count at one rate and none is carried along: that is the same at every speed, and in known physics the traveller ages less ([4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__a-particles-age/README.md)).
+    In the reading *each event has an action*, below, "a particle left alone" and "its own clock's time" are said of a particle, so what that clock is, is open too.
+  - **New points.** Where space grows, new points are needed, and 2a doesn't speak of them.
+
+  *What it doesn't say:* whether points stay, or come and go. A [proposal under review](#under-review-proposed-axioms-not-adopted) says that free ones come and go.
+- **Particle, what one does** (*adopted Dec 29, 2026; a reading, not an axiom*)**:** a particle passes from point to neighbour.
+  *Beside locality (3a, below):* where the points and links it passes don't change, this follows from 3a with two conditions. Call a point *quiet* when it holds what it would hold with no particle anywhere, and
+  take a particle, for this, to be where points aren't quiet. A point changes only at its own update, and that reads only the point and its neighbours. The two conditions:
+  - *Same readings, same step:* where a point and its neighbours hold the same, before and now, an update gives the same.
+  - *Same order:* the updates come in the same order with the particle and without.
+
+  Then a quiet point among quiet neighbours stays quiet, so a point stops being quiet only where it or a neighbour already wasn't, whatever that order is (by hand, not in Lean). Neither condition is in 3a. The first is
+  how core result 2.11 writes a step, and the second is put in. Quiet doesn't mean that nothing happens, since 2.11 allows a rest.
+  *Where links change:* points may come and go, or some may travel along, and 3a doesn't say how links change then. There the reading says something of its own.
+  *How it is read here:* it speaks of updates. What a reading far away tells about where a particle is isn't counted as passing, and neither is what two far clocks share (*a hidden order*, below).
+  *What is open with it:*
+  - **What holds a particle together on its way.** The rings and the knot tried on the clock net in three directions shrink away (C101, C103). In a smooth field a knot kept its size with a cost that was added (C110).
+  - **What a particle's own time counts,** as above. Core result 2.6 has a moving clock run slow, for a frame in motion (C122). If a particle has a frame of its own, 2.6 would give its time, and what is open is
+    how it carries a frame.
+
+  *What it doesn't say:* what a particle is, or whether it takes points with it.
+  *Beside "the log is made of events", below:* those who take part are "such points, or paths through them". One way to read that log is to take the paths as the ones that particles take. That is a
+  note and not part of what was adopted, and neither reading settles it. No axiom, core result or claim rests on this reading.
 - **Axiom 2b, own zero:** each point reads everything against its own zero, a turn and a size together (its clock and
   rulers, one frame). There is no shared zero, and re-zeroing every point changes nothing that can be compared
   (`ClockSync.LocalClocks`, `relink_covariant`, `loop_invariant`). Axiom 6's turns come from this part alone (C119,
@@ -387,7 +415,7 @@ composable. Each part below does one job, and results cite only the parts they u
 
 **Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
 result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *A hidden order*, *a far step that adds* and
-*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*.
+*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*. Two more readings stand beside axiom 2a, what the word *point* means and what a particle does, and nothing rests on them.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
   collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
@@ -808,10 +836,71 @@ one is. No adopted text changes.
 |---|---|---|
 | **2b** (by 2) | "each point reads everything against its own zero, a turn and a size together (its clock and rulers, one frame)" | "each point reads its values against its own zero, a turn and a size together (its rulers)" |
 | **3b** (by 4) | "neighbouring zeros pull on each other: an update moves a point's zero by a pull from its neighbours that is not zero" | The same words, said of the zeros of values only. What a pull on time does is sentence 4; that there is one would have to be said too. 2.9 still needs the values' part. |
-| **The log is made of events** (by 1) | "who took part is a property of it, and of those who took part none comes first" | "who took part is a property of it: two or more points, each a neighbour of the others, and none of them first". Open: beside 2a, "or paths through them" goes, or sentence 1 takes in paths. If points are units of a grid, those paths are the particles. |
+| **The log is made of events** (by 1) | "who took part is a property of it, and of those who took part none comes first" | "who took part is a property of it: two or more points, each a neighbour of the others, and none of them first". Open: beside 2a, "or paths through them" goes, or sentence 1 takes in paths. One way to read them is as the paths that particles take, which nothing adopted settles. |
 | **Each event has an action** (by 1 and 2) | "*Which amounts are known:* one, a clock's tick, which counts as one mark." and "*Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike." | "*Which amounts are known:* none. A clock's tick is an event it shares. It adds one to each count, and that one isn't the event's amount. *Which are put in by hand:* all of them, sizes and signs alike." What stands between the two, on the mark and on a particle left alone, goes. |
 
 Sentences 2, 3 and 4 would be new lines among the axioms.
+
+**Proposed: free points come and go, and a particle is a knot that takes some with it. Proposed Dec 29, 2026; under review.** A picture, not tried yet: no proof and no check stands behind it. No adopted text
+changes.
+
+- **The proposal (under review)**, in three parts. Each can be taken or left by itself:
+  1. **Free points:** free points come and go.
+  2. **Knot:** a particle is a knot in the points.
+  3. **Carried points:** a particle takes some points with it.
+- *How to read them:* as foam. Bubbles come and go, and a knot in the foam holds on to some of them. A *free* point is one that no particle holds. Beside the adopted readings of section 1: a point is still not a
+  particle, and the knot passes from point to neighbour while some points travel along.
+- *What it could give,* none of it shown:
+  - No fixed grid that could be at rest (1).
+  - A source for new points where space grows (1).
+  - A clock of a particle's own, the points it carries (3).
+  - What keeps a knot open, the points it holds (2 and 3).
+- *The tests it has to pass:*
+  - **No drag** (by 3). A particle in steady motion mustn't slow down from catching points, nor show who is at rest.
+  - **No wind** (by 1). Points that stream have an average motion, and that is a rest again. Events scattered at random through space and time have none (known: Bombelli, Henson and Sorkin 2009).
+  - **No trace** (by 3). Two ways to one place add as arrows only if nothing on record tells them apart. Points caught or let go on one way would tell, unless both
+    ways leave the same entries in the log. So would a carried clock whose count differed on the two ways. By known physics such a clock cuts the adding as far as its two counts can be told apart (worked out by
+    Zych, Costa, Pikovski and Brukner 2011). Neutrons on two ways at different heights do add, and gravity shows as a turn between the arrows (Colella, Overhauser and Werner 1975). So what a particle carries
+    mustn't be a record of its way.
+- *What it touches:*
+  - **2a, points and neighbours.** Its words don't say that the points or links are fixed, though many pages take them so. With no shared now, "the points there are now" means nothing, so the finite collection of 1a
+    could be all the points that the log has had so far. That leans on the growing log (C25, open). Another choice is the points behind one event.
+    A point that comes has to come with neighbours, and one that goes mustn't leave a neighbour with none.
+  - **3a, locality.** An update "changes no other point". When a point comes, goes or is carried off, its neighbours lose or gain a link. Either that is an update at each of them, or it clashes. It has to be said.
+  - **3c, a floor.** The quantity that an update keeps has a part for each link. A link that comes or goes changes it, unless something is said.
+  - **Core result 2.11.** A step reads a clock's value before and its value now. A point that has just come has no value before.
+  - **A carried point's neighbours.** Links inside the bunch may stay. Those to points outside can't all stay, or the particle wouldn't pass. And a turn held round a loop is safe from the pull only while the
+    loop's links hold (`ClockSync.loop_invariant` speaks of links that are there). So what protects a knot on links that change is open.
+  - **The growing log.** No clash found. When a point goes, its entries stay, and so does the one that it went. *To go* means that it has no further event.
+  - **A hidden order, a far step that adds, and any two pages can share a table.** All three speak of two ends far apart, one step at each. No clash found while the two are apart. But a point that is carried changes
+    who is far from whom, so two clocks that share a table can become neighbours, and then the readings no longer speak of them. And when a point goes, its end of a shared table takes no further step. Its entries
+    stay in the log, but whether the other end goes on as before isn't said.
+  - **The clock proposal above, its sentence 3.** A plain clash with part 1: "every point has an event, and after each another" leaves no point that goes for good. As they are worded the two can't both be adopted.
+    That no point is alone, which that proposal draws from its sentences 1 and 3, would then need another ground.
+  - **The clock proposal, its costs.** It says that ways add only if the count isn't something the thing carries along. A particle that carries its clock meets that head on (*no trace*, above).
+  - **The proposal on where and when, above.** Points that come and go are nearer to events, which that proposal wants to build points from.
+- *Known beside it,* from general knowledge:
+  - Causal sets have a finite scatter of events for spacetime (Bombelli, Lee, Meyer and Sorkin 1987). There a point is one event. Here it has events, and comes and goes.
+  - Quantum foam (Wheeler 1955) and spin foams, where a net of links changes step by step. The likeness is in part 1. There, histories are added up as arrows. Here nothing of the kind is said yet.
+  - Particles as braids in such a net (Bilson-Thompson, Markopoulou and Smolin 2007; [4.4.29.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_3__braided-ribbons/README.md)), and knots as particles since Kelvin 1867. That is close to
+    part 2.
+  - A smoke ring takes its air along, which is close to part 3. So was the ether that bodies drag with them, tried in the 19th century and given up: light from the stars and light in moving water didn't fit a
+    full drag. Part 3 has to say why it isn't that.
+- *Hunches behind it:* [INTUITIONS.md](INTUITIONS.md), on brief events, on caught events and on knots in a soup.
+
+**What would change in adopted text, if it were adopted:** 2a would have to say that points come and go (by 1), and 3a what an update does to links (by 1 and 3). The new wording isn't worked out.
+
+## Withdrawn proposals, kept as history
+
+Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
+back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
+
+**Withdrawn Dec 29, 2026: that the points stay.** *Why:* the maintainer doesn't hold it. It also asked for a grid that stands still, which picks out who moves over it, and axiom 2c says that no point can tell
+it is moving. *What would bring it back:* a way for points to stay without a rest that all of them share. *What rests on it:* nothing. The page behind the proposal,
+[4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__a-particles-age/README.md), says what its results need in its place. The other half of the sentence was adopted the same day. The proposal on where and when asks for
+points rebuilt from events, and that sits badly with points that last too.
+
+*As it stood,* both parts, proposed Dec 28, 2026. Part 1 and the first half of part 2 were adopted on Dec 29, 2026 and stand in section 1. What is withdrawn is "and the points stay", and what hangs on it.
 
 **Proposed: what a point is, and what a particle does. Proposed Dec 28, 2026; under review.** The axioms start from points and don't say whether a point is a particle. No
 adopted text changes.
@@ -840,7 +929,7 @@ adopted text changes.
 - *Beside the clock proposal above:* its *Time* is a point's time, so with part 1 it isn't a particle's age. Its events are shared by points, so with part 2 a particle takes
   part only through the points on its path, unless that proposal's sentence 1 takes in paths. Its costs depend on the grid's shape, which this proposal leaves open.
 - *Beside the proposal on where and when, above:* that one asks for points rebuilt from events, and this one takes points as what lasts. The two aren't squared.
-- *Page:* [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md), by hand and by small checks, not in Lean. Nothing on it is adopted.
+- *Page:* [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__a-particles-age/README.md), by hand and by small checks, not in Lean. Nothing on it is adopted.
 
 **What would change in adopted text, if it were adopted**
 
@@ -852,11 +941,6 @@ adopted text changes.
 | **Each event has an action** (by 1) | "the action of a particle left alone goes with its own clock's time" | The words stay. What that clock is, if it isn't a point's, is the first cost above. |
 
 Parts 1 and 2 would be new lines beside axiom 2a.
-
-## Withdrawn proposals, kept as history
-
-Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
-back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
 
 **Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with the
 quotient at two thirds and the phase at two ninths the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't
@@ -1225,6 +1309,8 @@ The rows of [Part I's audit](#one-job-each-what-holds-up-the-math-axioms-and-cor
 | any two pages can share a table | named reading, put in by hand for longer pages | yes | Adopted Dec 29, 2026. Says which shared tables there can be. Proved for pages of two whole numbers each. For longer ones it could be earned from one meeting, which may make every table up to a common scale, with a reason why a rule treats a scaled table alike. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
 | 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
+| what a point is | reading beside 2a | yes | Adopted Dec 29, 2026. Says what the word in 2a means. Points rebuilt from events, as the proposal on where and when asks, would put a reason in its place. |
+| what a particle does | reading beside 2a | yes | Adopted Dec 29, 2026. For a pattern on points and links that don't change it follows from 3a with two conditions, named beside the reading, by hand; a proof in Lean, with the conditions as hypotheses, would make that case a result. Where links change it needs a rule for how they do. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 
 The second of the axiom rewordings made Dec 17, 2026:
@@ -1351,6 +1437,9 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   Round 5 (Dec 4): a tick is a turn by a two-part value (C115's rule) exactly when it reads two entries (Lean),
   so axiom 5 would follow from axiom 6 if a frame's tick counts as one of axiom 6's turns. The fold was made the
   same day.
+- **A point is a unit of the grid and not a particle, and a particle passes from point to neighbour** (two readings beside axiom 2a, adopted Dec 29, 2026). Assumed; no result rests on them. *The first might come from:* points and
+  their neighbours rebuilt from events alone, which the proposal on where and when asks for. *The second might come from:* axiom 3a, as it does already, with two conditions named in
+  section 1, for a pattern on links that don't change. Where they change, a rule has to say how.
 - **The log is made of events, and each event has an action** (two named readings of section 1, adopted Dec 28, 2026). Assumed; no result rests on them. *The first might come from:* something that can be had
   from events with parties and not from records kept one by one. The step that clocks share after they met and disagreed is a first small one
   ([3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md)). *The second might come from:* a rule that gives the amount of a shared event from
