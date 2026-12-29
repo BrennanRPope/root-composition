@@ -17,7 +17,7 @@
 ## What the axioms and the pages say
 
 - Axiom 2a has points with neighbors, 2b gives each its own zero, and 3a speaks of an update *at* a point. So things happen *at* a point, more than once. That doesn't say that a point lasts for good.
-- The reading *the log is made of events* names as those who take part "such points, or paths through them". The paths are the ones that particles take.
+- The reading *the log is made of events* names as those who take part "such points, or paths through them". One way to read that is to take the paths as the ones that particles take. The adopted readings don't settle it.
 - On the hunt's pages on kept turns, waves and knots, a particle is a pattern over many points ([the hunt](../../4_4__time-study/4_4_29__the-hunt/README.md)). On [4.1.7.4](../4_1_7_4__turns-make-the-tick/README.md) it is a crowd of paths from place to place.
 - *Clock* is used both ways. In core result 2.8 clocks stand at places. In 2.6 a moving clock runs slow, for a frame in motion (C122), and on 4.1.7 a clock travels.
 
@@ -78,6 +78,8 @@ No.
 - **The shape of the grid.** Nothing here fixes it. The [clock proposal](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) has a reason to want triangles, where its counts are to give 2.11's pull ([3.3.3.4.40](../../../3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md)).
 
 **What only the withdrawn half asked for: a grid at rest.** Axiom 2c says that no point can tell it is moving, and a grid that stands still picks out who moves over it. In one line of space, a history that is alike everywhere, with finitely many paths at each event, has one rest ([4.4.33](../../4_4__time-study/4_4_33__paths-and-frames/README.md)). The way out found there is a history with a beginning, where each place has a rest of its own and none is shared.
+
+The question hasn't gone with it. The ages on this page use rows of updates that every path shares, and even tiles. Those pick a rest too, and they are put in by hand.
 
 ## Assumptions
 

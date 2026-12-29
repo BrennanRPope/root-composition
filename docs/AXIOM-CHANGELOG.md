@@ -20,13 +20,13 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What changed:** the proposal in two parts of Dec 28, 2026 leaves "Under review" by the maintainer's decision, and a new one enters.
   1. *What a point is, adopted:* a point is a unit of the grid and not a particle.
   2. *What a particle does, adopted:* a particle passes from point to neighbour.
-  3. *That the points stay, withdrawn.* It was the second half of part 2. It moves to "Withdrawn proposals, kept as history", with the costs and the change to 2c's words that came with it.
+  3. *That the points stay, withdrawn.* It was the second half of part 2. It moves to "Withdrawn proposals, kept as history", with the whole two-part entry as it stood.
   4. *New, under review,* in three parts: free points come and go; a particle is a knot in the points; a particle takes some points with it. Nothing of it is adopted or tried.
 
   The two adopted ones stand beside axiom 2a as readings and not axioms. The axioms and the core results are what they were, and 2c's words don't change.
 - **Why:** the axioms start from points and didn't say whether a point is a particle, or what a particle does on them. That the points stay isn't held, and it asked for a grid that stands still, which sits badly with 2c. The
   new proposal says what is held in its place.
-- **What it fixed:** *point* has one meaning. That a particle passes only from point to neighbour follows from locality (3a), by hand, for a pattern on points and links that don't change; where they change, it says something of its own. No
+- **What it fixed:** *point* has one meaning. That a particle passes only from point to neighbour follows from locality (3a) with two conditions named there, by hand, for a pattern on points and links that don't change; where they change, it says something of its own. No
   proof, claim or core result rests on either reading.
 - **What it broke or put at risk:** nothing proved. Open with the two readings: what a particle's own time counts, what holds a particle together on its way, and where new points come from when space grows. The new proposal clashes with
   sentence 3 of the clock proposal (no last event), and asks 2a and 3a to say how points and links change. Its entry lists the tests it has to pass.

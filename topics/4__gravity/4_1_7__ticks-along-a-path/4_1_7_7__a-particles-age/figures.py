@@ -1,4 +1,4 @@
-"""The picture of 4.1.7.7: a patch of grid at three moments, and a bump that passes from point to neighbour."""
+"""The picture of 4.1.7.7: a patch of grid at three moments, and a bump that passes from point to neighbor."""
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +25,7 @@ for ax, middle, name in zip(moments, (1.3, 4.5, 7.4), ("first", "then", "later")
         ax.scatter(x, y, s=120 + 330 * near, color=[a * (1 - near) + b * near for a, b in zip(QUIET, BUMP)], zorder=2)
     ax.text(-.75, 1.3, name, fontsize=17, ha="right", va="center", color=INK)
     ax.set_xlim(-2.1, 9), ax.set_ylim(-.5, 3.1), ax.set_aspect("equal"), ax.axis("off")
-fig.suptitle("A particle passes from point to neighbour", fontsize=20, y=.985, color=INK)
+fig.suptitle("A particle passes from point to neighbor", fontsize=20, y=.985, color=INK)
 fig.text(.5, .02, "grey: points of the grid     orange: the particle", ha="center", fontsize=14, color=INK)
 fig.subplots_adjust(left=.01, right=.99, top=.93, bottom=.06, hspace=.02)
 save_small(fig, os.path.join(HERE, "figures", "pa1_particle_passes.png"), dpi=120)
