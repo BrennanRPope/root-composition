@@ -917,10 +917,14 @@ changes.
 - *What it puts at risk, and what is open:*
   - A crowd at every place has no end and one exact speed. A real thing's crowd is bounded, with a small spread of speeds. How near the result then holds isn't worked out.
   - The adopted reading that a particle passes from point to neighbour. How a crowd with an arrow at every place goes with it isn't worked out.
+  - Axiom 2b, no shared zero. *All alike* compares arrows at different places, and by 2b re-zeroing every point changes nothing that can be compared. So the rule says something only once it is said how an arrow at one place is
+    compared with one at another. That isn't given yet. In Lean they are compared outright, as numbers of one kind. 2b does give each point a turn and a size of its own, but those are a point's, and a point isn't a particle, so a thing doesn't
+    get an arrow at each place from it.
+  - Axiom 2a with 1a, finitely many points. The rule, and its Lean, have an arrow at every place of a level, so on the grid it can hold only as a limit.
 - *What would help earn it:* a reason why the arrows of a thing left alone come to be alike.
 - *Known beside it:* this is the wave that de Broglie gave to a moving thing (1923 and 1924), and what follows here is known physics. Page 4.1.7.5 starts from a smooth crowd and page 3.4.2.3 from an even one, both put in there too.
 - *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The rule is
-  `AllAlikeForWhoRunsAlong` there, and that a tick turns the arrow is `TurnsWithTheTicks`, a hypothesis of its own. The second theorem also puts in that a
+  `AllAlikeForWhoRunsAlong` there, and that a tick turns the arrow is `TurnsWithTheTicks`, a hypothesis of its own. That neither rests on the other is seen by hand, from what each takes, and isn't a theorem. The second theorem also puts in that a
   neutron's arrow counts ticks as a clock does, which is disputed.
   Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
   [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.

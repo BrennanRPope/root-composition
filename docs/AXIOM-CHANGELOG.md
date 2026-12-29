@@ -21,7 +21,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Why:** the two-target acceptance test rests on it. The test asks one count of ticks for two measured numbers, the gain of a higher clock and the phase of a neutron on a high and a low road. The count on main didn't hear the
   height and failed both. First a sentence was let in on trial, that a thing left to run takes the road on which it counts the most ticks. Then that sentence was shown to follow, for the roads of the test, from the crowd rule, and the rule took its place.
 - **What it fixed:** nothing adopted. The test is passed in part: both numbers come out, but only with this rule, which wasn't among the pieces allowed at the start.
-- **What it broke or put at risk:** nothing proved. How the rule goes with the adopted reading that a particle passes from point to neighbour is open, and so is a crowd that is bounded.
+- **What it broke or put at risk:** nothing proved. How the rule goes with the adopted reading that a particle passes from point to neighbour is open, and so is a crowd that is bounded. Open too: how arrows at different places are compared, since by axiom 2b no zero is shared, and how an arrow at every place goes with finitely many points (axioms 1a and 2a), where it can hold only as a limit.
 - **Pages and claims affected:** docs/AXIOMS.md (Under review); new pages 4.1.7.8, 4.1.7.8.1 and 4.1.7.8.2, in Lean. No row in docs/claims.csv and no Reality Check score rests on it.
 - **Commit:** this push.
 

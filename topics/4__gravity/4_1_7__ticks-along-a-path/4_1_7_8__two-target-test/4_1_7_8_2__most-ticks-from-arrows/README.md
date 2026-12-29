@@ -25,7 +25,7 @@ It is not an axiom, and nothing adopted rests on it. The physics is known. The m
 | First, side by side | **A tick turns the arrow** | `TurnsAnArrow` and `TurnsWithTheTicks`, which take the turn and the count, and don't ask that arrows be alike |
 | Second, on both | **A thing runs only balanced roads,** and so the most ticks and the two targets | `arrows_run_only_balanced_roads`, which takes both, and with them that the arrows of all roads down the ramp add |
 
-Both pieces on the first floor need arrows, and neither needs the other. Arrows that all point one way and never turn keep the crowd rule and not the other. Arrows that turn with the ticks, but start out pointing every which way from place to place, do the reverse (both by hand). The ground floor is put in too, and is under review with the rule. The nearest adopted text is [core result 2.9](../../../../../docs/AXIOMS.md), that values are complex: an arrow is such a value, but that doesn't give a thing one at each place. A proposal under review, *an event's action turns the arrow*, is close to *a tick turns the arrow*. For whole ticks it would give it. For shares of a tick it wouldn't, so the two are kept apart.
+Both pieces on the first floor need arrows, and neither needs the other. Arrows that all point one way and never turn keep the crowd rule and not the other. Arrows that turn with the ticks, but start out pointing every which way from place to place, do the reverse (both by hand). The ground floor is put in too, and is under review with the rule. No adopted text on [the axioms page](../../../../../docs/AXIOMS.md) gives a thing arrows. The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. A proposal under review, *an event's action turns the arrow*, is close to *a tick turns the arrow*. For whole ticks it would give it. For shares of a tick it wouldn't, so the two are kept apart.
 
 | Step | Picture | Equation | Standing |
 |---|---|---|---|
@@ -101,6 +101,8 @@ Set down beforehand: a pass needed the allowed pieces alone; a part pass, one mo
 - A reason why the arrows of a thing left alone come to be alike.
 - Which rule takes one from the turning at posts to where a thing is found.
 - How the rule goes with the adopted reading that a particle passes from point to neighbour.
+- How an arrow at one place is compared with one at another. By axiom 2b no zero is shared, so *all alike* says something only once that is given.
+- How the rule goes with finitely many points (axioms 1a and 2a). With an arrow at every place it can hold only as a limit.
 
 ## Files
 
