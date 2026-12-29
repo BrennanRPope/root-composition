@@ -751,6 +751,60 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 - *What would make it ready:* the points and their neighbours of axiom 2a rebuilt from events alone.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
 
+**Proposed: what an event is, what a point's time is, and what a pull changes. Proposed Dec 28, 2026; under review.** The axioms use the word *clock* and don't say what
+one is. No adopted text changes.
+
+- **The proposal (under review)**, four sentences. The last three use the first; otherwise each can be taken or left by itself:
+  1. **Event:** an event is shared by two or more points, each a neighbour of the others, and it is the same event for each of them.
+  2. **Time:** at each of its events, a point's time is how many events it has shared in up to that one, counted from its own zero.
+  3. **No last event:** every point has an event, and after each another.
+  4. **Pull:** a pull changes how often a point's events happen, counted against a neighbour's events.
+- *How to read them:* a *clock* is whatever shows the number in 2. A neighbour that is only read doesn't share in the event. The order of a point's own events comes from
+  the log, taken to have no loops. That no point is alone follows from 1 and 3. *How often* needs no shared now: between two events that a point shares with a neighbour,
+  count what each of them shared with others, and compare the two numbers. Where the two never share an event again, 4 says nothing. Nor does 4 say that there is a pull
+  on time, only what one does.
+- *What it costs:*
+  - **On many nets, no straight pull on time from every start.** With events between pairs, two clocks alone never pull on each other, since each event adds one to both. On a line, a
+    square grid or a cubic grid, 2.11's pull can't hold for counts from every start: the black points' total less the white points' never changes. 3c's worked cases use
+    those nets, and the kept squares (the proposal above) can't hold for counts there either.
+  - **No clock has a rate all its own.** Each event of a point is a neighbour's too. Two clocks alone count at one rate. With events between pairs on a line, a square grid
+    or a cubic grid, the black points together gain as much as the white ones.
+  - **A count never falls.** A straight pull can ask for that. So 2c, own motion, holds for counts only at rates of nought and up, and 3c's floor bounds the strength less
+    tightly.
+  - **Whole events pull hard.** On three clocks strength one works. On a flat net of triangles the one rule tried has strength two, and 3c allows at most four ninths
+    there, if counts could fall.
+  - **A count doesn't turn.** 2.9's quarter turn would need a source other than the clock.
+  - **One frame becomes two things.** 2.6 and 2.8 treat a clock and its rulers as one frame with one size. A count has its own size, one event. Until it is worked out how
+    a frame's clock part comes from counts, both lose their support.
+  - **Two conditions from the quantum side.** Ways add only if the neighbours' counts don't tell which way was taken, and only if the count isn't something the thing
+    carries along.
+  - **The page's one known amount goes,** a clock's tick as one mark. Events with one party (a reading of one path, 3.3.3.4.13) would need a second.
+- *What works, by hand and by exact checks, not in Lean:* three clocks, each linked to each. Any two of their events have a clock in common, so the log puts all of them
+  in order, with no shared now. Take the counts at events a fixed number apart. For patterns and starting gaps that fit, the straight pull of strength one holds at every
+  event, exactly. In most of those runs the comparison in 4 changes along the way.
+- *What is open:*
+  - More than three clocks with no shared now. Far events have no order there.
+  - The straight pull is exact when all three clocks' events are counted. Against one neighbour's count alone it isn't. In one run, made
+    in shared updates and read against one neighbour's count, the gap between the two came nearer to a straight pull of its own, three times the gap, the more events a
+    stretch had.
+  - 2.11 and 3c speak of an *update*. If an update is one event, each clock in it moves by one, whatever the gaps. They need a stretch of events instead.
+  - What it means to take part in an event. The line on reading, above, is this proposal's choice.
+  - Whether clocks near a mass count fewer events, and by the right amount.
+  - A travelling particle's own time. The four sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
+    gives it the same age at every speed, and in known physics the traveller ages less.
+- *Page:* [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), with the arguments and the checks. Nothing on it is adopted.
+
+**What would change in adopted text, if it were adopted**
+
+| Where | Now | Then |
+|---|---|---|
+| **2b** (by 2) | "each point reads everything against its own zero, a turn and a size together (its clock and rulers, one frame)" | "each point reads its values against its own zero, a turn and a size together (its rulers)" |
+| **3b** (by 4) | "neighbouring zeros pull on each other: an update moves a point's zero by a pull from its neighbours that is not zero" | The same words, said of the zeros of values only. What a pull on time does is sentence 4; that there is one would have to be said too. 2.9 still needs the values' part. |
+| **The log is made of events** (by 1) | "who took part is a property of it, and of those who took part none comes first" | "who took part is a property of it: two or more points, each a neighbour of the others, and none of them first". Open: beside 2a, "or paths through them" goes, or sentence 1 takes in paths. If points are units of a grid, those paths are the particles. |
+| **Each event has an action** (by 1 and 2) | "*Which amounts are known:* one, a clock's tick, which counts as one mark." and "*Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike." | "*Which amounts are known:* none. A clock's tick is an event it shares. It adds one to each count, and that one isn't the event's amount. *Which are put in by hand:* all of them, sizes and signs alike." What stands between the two, on the mark and on a particle left alone, goes. |
+
+Sentences 2, 3 and 4 would be new lines among the axioms.
+
 ## Withdrawn proposals, kept as history
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it

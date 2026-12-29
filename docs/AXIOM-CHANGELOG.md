@@ -15,11 +15,24 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: four sentences on event, time and pull, under review
+
+- **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in four sentences: an event is shared by two or more points and is the same for each; a point's time is
+  how many events it has shared in; no event of a point is its last; and a pull changes how often a point's events happen, counted against a neighbour's events. Nothing is adopted, and no
+  axiom, core result or adopted reading changes.
+- **Why:** the axioms use the word *clock* and don't say what one is. The proposal says what a point's time counts, and leaves *clock* as whatever shows that number.
+- **What it would fix:** time gets a meaning that needs no clock beforehand and no shared now. That no point is alone would follow from the first and third sentences.
+- **What it would break or put at risk, if adopted:** 2.11's straight pull on time from every start, for events between pairs, on two clocks alone, a line, a square grid and a cubic grid; a rate that is a clock's own; the clock as the source of
+  2.9's quarter turn; 2.6 and 2.8, until a frame's clock part is worked out from counts; the one amount that is known, a clock's tick as one mark. The wording of 2b, 3b and both readings of the event
+  log would change. The entry sets old and new side by side.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review), page 3.3.3.4.40 (new). No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Dec 28, 2026: proposed axiom 8 and proposed wall inertia withdrawn
 
 - **What changed:** two proposals leave AXIOMS.md's "Under review" section by the maintainer's decision and move to a new section, "Withdrawn proposals, kept as history", word for word
   as they stood: *proposed axiom 8*, a tick turns as much as it walks, and *proposed wall inertia*, a wall between cells has a mass of its own. Neither was ever adopted, so no
-  axiom, core result or adopted reading changes. The number 8 isn't used again.
+  axiom, core result or adopted reading changes. The number 8 isn't used again. The rule for proposals under review on AXIOMS.md says now where a withdrawn one is kept and that results resting on it are marked "withdrawn".
 - **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with both numbers fixed the muon misses by about one part in a hundred
   thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
 - **What would bring them back:** for axiom 8, a reason for the turn. For wall inertia, a reason for what holds a wall together.

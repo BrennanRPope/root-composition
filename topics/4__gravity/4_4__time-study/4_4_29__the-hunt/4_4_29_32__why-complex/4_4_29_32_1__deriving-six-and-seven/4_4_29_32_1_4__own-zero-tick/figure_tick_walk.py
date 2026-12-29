@@ -1,4 +1,4 @@
-"""Round 51 (a proposal, on a branch): a tick that turns as much as it walks. Left: the hand's tip walks across in 8
+"""Round 51 (rests on proposed axiom 8, withdrawn): a tick that turns as much as it walks. Left: the hand's tip walks across in 8
 small steps whose lengths add to one arm's length; the hand ends near one radian, and finer steps close in on it.
 Middle: the turn after n steps, n arctan(1/n), closing in on one radian; the leptons' phase stays in its band from 270
 steps on. Right: other walk-to-arm ratios: only a walk of one arm gives the leptons' phase."""

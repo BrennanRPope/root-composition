@@ -1,4 +1,4 @@
-"""Round 51 (a proposal, on a branch): a tick that turns as much as it walks. The tip of a cell's hand walks, in one
+"""Round 51 (rests on proposed axiom 8, withdrawn): a tick that turns as much as it walks. The tip of a cell's hand walks, in one
 tick, a distance equal to the hand's length, made of n small meetings at the quarter-turn (each moving the tip across
 by 1/n of the arm). This script shows the turn closing in on one radian, rechecks rounds 48 and 49 with it, finds the
 least n that keeps the leptons' phase in its band, and compares other walk-to-arm ratios."""
