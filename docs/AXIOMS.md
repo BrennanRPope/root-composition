@@ -842,9 +842,10 @@ Parts 1 and 2 would be new lines beside axiom 2a.
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
 back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
 
-**Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with both numbers
-fixed the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't found by aiming at the leptons. *What rests on it:*
-rounds 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 82 to 102 of 4.4.29.32.1.4, in whole or in part, as each heading says. The number 8 isn't used again.
+**Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with the
+quotient at two thirds and the phase at two ninths the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't
+found by aiming at the leptons. *What rests on it:* rounds 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 82 to 102 of 4.4.29.32.1.4, in whole or in part, as each heading says.
+Rounds 47 and 48 led to the proposal and don't assume it. The number 8 isn't used again.
 
 *As it stood:*
 

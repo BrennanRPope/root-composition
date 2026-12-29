@@ -44,8 +44,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What changed:** two proposals leave AXIOMS.md's "Under review" section by the maintainer's decision and move to a new section, "Withdrawn proposals, kept as history", word for word
   as they stood: *proposed axiom 8*, a tick turns as much as it walks, and *proposed wall inertia*, a wall between cells has a mass of its own. Neither was ever adopted, so no
   axiom, core result or adopted reading changes. The number 8 isn't used again. The rule for proposals under review on AXIOMS.md says now where a withdrawn one is kept and that results resting on it are marked "withdrawn".
-- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with both numbers fixed the muon misses by about one part in a hundred
-  thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
+- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with the quotient at two thirds and the phase at two ninths the muon
+  misses by about one part in a hundred thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
 - **What would bring them back:** for axiom 8, a reason for the turn. For wall inertia, a reason for what holds a wall together.
 - **What it fixed:** fewer open assumptions. The pages also say now what a wall is: the border between two neighbouring cells, and not the operation's own wall at −1/k, which is light speed.
 - **What it broke or put at risk:** nothing adopted. The rounds of page 4.4.29.32.1.4 that rest on either proposal are kept as history: 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 78
