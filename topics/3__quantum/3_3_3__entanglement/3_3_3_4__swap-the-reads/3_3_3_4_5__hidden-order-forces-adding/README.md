@@ -104,13 +104,13 @@ All three parts are in one theorem, for any rule and any number of entries, with
 
 - Numbers are whole numbers with a sign. Fractions come along when the bottom numbers are fixed beforehand, by counting in those units; limits don't.
 - "Each branch by itself" is a real assumption: the rule here doesn't look at the other branch, and there is a joint table to begin with.
-- **Any two pages can share a table.** The proof tries the rule on every two arrows u and v, as the two pages of one table. For arrows of two whole numbers each, one meeting makes every such table (`SharedTimePath.every_tie_from_one_meeting`, [3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For longer ones, and for complex arrows, nothing here makes them, so it is put in by hand.
+- **Any two pages can share a table.** The proof tries the rule on every two arrows u and v, as the two pages of one table. For arrows of two whole numbers each, one meeting makes every such table (`SharedTimePath.every_tie_from_one_meeting`, [3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For longer ones, such as pages of two or more complex arrows, nothing here makes them, so it is put in by hand.
 - The inspector may compare every entry on every branch, at both ends together. Someone at one end alone sees less, and a rule could then hide more easily.
 - One far step, the sum and difference, is available. It is quantum theory's plainest one-cell step without its fixed scale.
 
 ## Future work
 
-**Does one meeting make every table?** If so, *any two pages can share a table* would no longer have to be put in by hand. *Worked by hand, not proved and not checked:* it may, up to a common scale. Add spare places until the number of cells divides by four. Write the total of the table's squares as four squares, put that block of four by four down the diagonal, and carry its first column to the table by a reflection. *What is missing:* a proof, and a reason why a rule would treat a scaled table like the table itself. *A bound to keep:* without spare places it can't always be done. For six cells the total of the squares would have to be a sum of two squares, and three isn't one.
+**Does one meeting make every table?** If so, *any two pages can share a table* would no longer have to be put in by hand. *Worked by hand, not proved, and with no check on this page:* it may, up to a common scale. Add spare places until the number of cells divides by four. Write the total of the table's squares as four squares, put that block of four by four down the diagonal, and carry its first column to the table by a reflection. *What is missing:* a proof, and a reason why a rule would treat a scaled table like the table itself. *A bound to keep, known mathematics:* without spare places it can't always be done, at any scale. For six cells the total of the table's squares would have to be a sum of two squares, up to a square factor, and three times a square never is one.
 
 ## Known vs new
 

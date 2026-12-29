@@ -414,8 +414,8 @@ result that uses one says so. *Meetings are combined picks* and *ensemble additi
 - **Any two pages can share a table** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand for longer pages*)**:** any two pages of arrows, of any length, can stand in one table that two far ends share.
   *What it is for:* core result 2.16 tries its rule on every two pages, so every two have to be possible. Nothing else rests on it.
   *What is proved already:* for pages of two whole numbers each, one meeting between two paths of two values each can leave any two pages (`SharedTimePath.every_tie_from_one_meeting`), so there nothing is put in. Two blank pages
-  are left out, and 2.16's proof can do without them.
-  *What is missing:* the same for longer pages, and for complex arrows, which that proof doesn't treat.
+  are left out; by hand, 2.16 can do without them, since the same page twice already gives f(0) = 0.
+  *What is missing:* the same for longer pages. A complex arrow counts as two whole numbers, so two or more of them make a longer page.
   *What could supply it:* one meeting may make every longer table too, up to a common scale (worked by hand, not proved). A reason why a rule would treat a scaled table like the table itself is needed besides
   ([3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md#future-work)).
   *What would count against it:* two pages that no meeting can leave, at any scale. Ordinary quantum theory has none: it allows every shared table, up to scale.
@@ -1188,11 +1188,12 @@ Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_
   (`OneTiedStep.bent_step_hides_order_on_own_arrows`, [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)).
 - *Signed whole numbers:* the sign comes with the undo (2.12), and the proof covers arrows made of whole numbers. A complex arrow counts as two of them, one for each part. The shares are then shares of the parts: nothing here makes the rule treat a complex arrow as one number.
 
-*What it speaks of:* arrows, neither averages nor the times that clocks show. *What it doesn't give:* that a step keeps the total of the squares, which stays an *if*, nor how a path's arrow is made from clocks.
+*What it speaks of:* arrows, neither averages nor the times that clocks show. *What it doesn't give:* that a step keeps the total of the squares, which stays an *if*; how a path's arrow is made from clocks; or a reason for
+the joint product: 2.10's own table leans on records that add (C105), and this result doesn't close that.
 
 *The theorem under it* is 2.11's too: whatever trades places with a far step that adds up weighted pages, at least two of the weights not nought, is a rest plus fixed shares, and the rest stays only where the weights total one
 (`FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`). A clock that coasts has weights 2 and −1, so a clock can keep a rest. Two added pages have 1 and 1, so arrows can't. That is why these are two results: the
-pull needs own zero and own motion and no adding put in, and the arrows need the adding.
+pull needs own zero and own motion and no adding put in, and the arrows need the adding and a table for every two pages.
 
 *Originally from* steps that don't add being able to signal (Gisin 1990; Simon, Bužek and Gisin 2001; Polchinski 1991 on the price of keeping the signals out) and the functional equation of Fischer and Muszély (1967); ours one
 statement about two orders of two far steps, for any rule, in core Lean, free of choice. Pages: [3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md),
