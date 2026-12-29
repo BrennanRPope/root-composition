@@ -764,9 +764,11 @@ one is. No adopted text changes.
   count what each of them shared with others, and compare the two numbers. Where the two never share an event again, 4 says nothing. Nor does 4 say that there is a pull
   on time, only what one does.
 - *What it costs:*
-  - **No straight pull on time on many nets.** With events between pairs, two clocks alone never pull on each other, since each event adds one to both. On a line, a
+  - **On many nets, no straight pull on time from every start.** With events between pairs, two clocks alone never pull on each other, since each event adds one to both. On a line, a
     square grid or a cubic grid, 2.11's pull can't hold for counts from every start: the black points' total less the white points' never changes. 3c's worked cases use
     those nets, and the kept squares (the proposal above) can't hold for counts there either.
+  - **No clock has a rate all its own.** Each event of a point is a neighbour's too. Two clocks alone count at one rate. With events between pairs on a line, a square grid
+    or a cubic grid, the black points together gain as much as the white ones.
   - **A count never falls.** A straight pull can ask for that. So 2c, own motion, holds for counts only at rates of nought and up, and 3c's floor bounds the strength less
     tightly.
   - **Whole events pull hard.** On three clocks strength one works. On a flat net of triangles the one rule tried has strength two, and 3c allows at most four ninths

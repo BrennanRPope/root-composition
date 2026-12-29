@@ -22,7 +22,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   axiom, core result or adopted reading changes.
 - **Why:** the axioms use the word *clock* and don't say what one is. The proposal says what a point's time counts, and leaves *clock* as whatever shows that number.
 - **What it would fix:** time gets a meaning that needs no clock beforehand and no shared now. That no point is alone would follow from the first and third sentences.
-- **What it would break or put at risk, if adopted:** 2.11's straight pull on time, for events between pairs, on two clocks alone, a line, a square grid and a cubic grid; the clock as the source of
+- **What it would break or put at risk, if adopted:** 2.11's straight pull on time from every start, for events between pairs, on two clocks alone, a line, a square grid and a cubic grid; a rate that is a clock's own; the clock as the source of
   2.9's quarter turn; 2.6 and 2.8, until a frame's clock part is worked out from counts; the one amount that is known, a clock's tick as one mark. The wording of 2b, 3b and both readings of the event
   log would change. The entry sets old and new side by side.
 - **Pages and claims affected:** docs/AXIOMS.md (Under review), page 3.3.3.4.40 (new). No row in docs/claims.csv, and no Lean.
