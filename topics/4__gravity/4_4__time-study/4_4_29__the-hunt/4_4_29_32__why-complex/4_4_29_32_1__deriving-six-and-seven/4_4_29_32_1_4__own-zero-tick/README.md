@@ -4,7 +4,7 @@
 
 *Started Dec 4, 2026, under the project's practice of working on a central, unproven piece until it is settled.*
 
-**Withdrawn proposals (Dec 28, 2026).** Two proposals that some rounds of this page rest on were withdrawn: axiom 8, the tick's unit (round 50 on), and wall inertia (round 79 on).
+**Withdrawn proposals (Dec 28, 2026).** Two proposals that some rounds of this page rest on were withdrawn: axiom 8, the tick's unit (from round 49), and wall inertia (from round 78).
 The rounds stay, as history, and each is marked. No axiom, core result or claim rests on either. Lean statements that don't assume them stand as before.
 
 **Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**

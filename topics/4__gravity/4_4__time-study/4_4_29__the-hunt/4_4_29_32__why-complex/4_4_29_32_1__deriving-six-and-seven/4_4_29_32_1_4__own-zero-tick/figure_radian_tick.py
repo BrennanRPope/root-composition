@@ -1,4 +1,4 @@
-"""Round 50 (proposal): the radian tick. Left: one radian is the turn whose arc along the circle equals the radius;
+"""Round 50 (rests on proposed axiom 8, withdrawn): the radian tick. Left: one radian is the turn whose arc along the circle equals the radius;
 the proposed axiom says one tick turns a whole cell's clock hand by that much. Middle: the same turn as the operation
 compounded: n meetings of size i/n (a quarter-turn's direction, a 1/n step) land on (1 + i/n)^n, which closes in on
 the one-radian point as n grows (n = 1, 2, 3, 6, 12, 48). Right: what follows with the rounds before it: the radian

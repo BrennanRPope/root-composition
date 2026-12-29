@@ -120,7 +120,7 @@ Open: the full list for a pull that reads both gaps. The same argument should ca
 | One action for two bodies, with the ends at different times | known: direct action between charges (Schwarzschild, Tetrode, Fokker; Wheeler and Feynman 1945, 1949) |
 | A steady push ties no arrows; a tie needs a push that changes from place to place | known: [arXiv 2206.12897](https://arxiv.org/abs/2206.12897), read in extracts, for two masses |
 | The tick of a wave on a line of whole steps is a balance of pushes, from one action | known: discrete mechanics (Marsden and West 2001) |
-| A phase that only the pair gets ties it, unless it is a whole turn | known: the controlled phase of quantum computing |
+| A phase that only the pair gets ties it, unless it is a whole number of turns or one of their arrows is nought | known: the controlled phase of quantum computing |
 | Equal changes up and down make a straight line, in strides of c; strides of two sizes with no common measure make a stride of one | known: Jensen's equation; Bézout |
 | Which pulls that read one gap hide the order, for any common measure (step 6) | ours as a statement and Lean proof, short. Not searched for in print |
 | That a shared action's step decides which pulls hide the order of two clocks' ticks, the sharp condition on whole numbers with its miss, and that one shared step does this for clocks and ties arrows | ours as statements and Lean proofs. Not searched for in print beyond the search on 3.3.3.4.35. Not new physics |
