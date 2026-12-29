@@ -179,7 +179,7 @@ for many in (30, 300, 3000):
 
     misses.append(float(max(abs(a_when_b(run[k][1] + many) - 2 * run[k][0] + a_when_b(run[k][1] - many) + 3 * (run[k][0] - run[k][1]))
                             for k in range(2, 11))))
-say("N1", misses[0] > misses[1] > misses[2], "with 30, 300, 3000 events in a stretch and gaps up to five, the farthest miss from a straight pull on the gap is "
+say("N1", misses[0] > misses[1] > misses[2], "with 30, 300, 3000 events in a stretch, a run in shared updates read by b's count: the farthest the gap between a and b misses a pull of three times itself is "
     + ", ".join(f"{m:.3f}" for m in misses))
 
 # G: bigger nets, and the floor

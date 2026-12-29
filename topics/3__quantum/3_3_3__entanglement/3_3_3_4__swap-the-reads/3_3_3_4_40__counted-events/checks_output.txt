@@ -7,7 +7,7 @@ C3: ok - if the straight pull holds at one event, it holds at the next exactly w
 C4: ok - patterns with whole starting gaps that fit, by how far apart: {1: (0, 6), 2: (18, 36), 3: (54, 216), 4: (486, 1296)}; there the pull is straight at every event, and one more for b breaks it
 C5: ok - in 432 of those 558 runs the comparison of a with b, between two events they share, changes along the way
 N0: ok - measured by b's count alone, the same gaps and last steps can be followed by different steps
-N1: ok - with 30, 300, 3000 events in a stretch and gaps up to five, the farthest miss from a straight pull on the gap is 1.111, 0.146, 0.015
+N1: ok - with 30, 300, 3000 events in a stretch, a run in shared updates read by b's count: the farthest the gap between a and b misses a pull of three times itself is 1.111, 0.146, 0.015
 G1: ok - the rule of C1 added over common neighbors, on a flat net of triangles: the straight pull of strength two, from 50 random starts
 G2: ok - on that net a pattern in three classes is stretched 9 times its size, so 3c, which asks strength times this to be at most 4, allows at most four ninths
 G3: ok - three clocks at 9, 0, 0 and at rest: the straight pull asks for steps of [-18, 9, 9], and a count can't fall

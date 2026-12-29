@@ -24,9 +24,9 @@
 
 which is the straight pull of strength one (C1). The two clocks that are behind the third share more events.
 
-**4. No shared now is needed.** Step 3 counts events "from one update to the next". What is an update, if nobody shares a now? For three linked clocks the log says it. Any two events have a clock in common, so one comes before the other, and the two clocks in an event have together heard of every earlier one (C2). So take the counts at events a fixed number apart. If the straight pull holds at one event, it holds at the next exactly when the events that stand that far apart are *ab*, *ac* and *bc* in some order (C3). For each such pattern at most one choice of starting gaps fits in whole numbers, and with it the straight pull holds at every event (C4).
+**4. No shared now is needed.** Step 3 counts events "from one update to the next". What is an update, if nobody shares a now? For three linked clocks the log says it. Any two events have a clock in common, so one comes before the other, and the two clocks in an event have together heard of every earlier one (C2). So take the counts at events a fixed number apart. If the straight pull holds at one event, it holds at the next exactly when the events that stand that far apart are *ab*, *ac* and *bc* in some order (C3). The reason: from one event to the next the pull keeps holding exactly when the three events together add two to each clock, and only *ab*, *ac* and *bc* do that. For each such pattern at most one choice of starting gaps fits in whole numbers, and with it the straight pull holds at every event (C4).
 
-**5. How often, against a neighbor.** On any net, take two events that a point shares with a neighbor, one after the other, and count what each of the two shared with others in between. Those two numbers don't depend on the order in which far events are written (B1). In most runs of step 4 they change along the way (C5). But they don't carry the straight pull by themselves: measured by one neighbor's count, the same gaps and last steps can be followed by different steps (N0). For small gaps the miss shrinks as the events get more (N1).
+**5. How often, against a neighbor.** On any net, take two events that a point shares with a neighbor, one after the other, and count what each of the two shared with others in between. Those two numbers don't depend on the order in which far events are written (B1). In most runs of step 4 they change along the way (C5). But they don't carry the straight pull by themselves: measured by one neighbor's count, the same gaps and last steps can be followed by different steps (N0). In one run of 2.11's pull in shared updates, read by one neighbor's count, the gap between the two comes nearer to a straight pull of three times the gap as the events get more (N1). That is a pull on the gap of two clocks, and not 2.11's pull on one.
 
 ## What doesn't work
 
@@ -47,7 +47,8 @@ Not offered as a [shared piece](../../../../../docs/BOTH-SIDES.md).
 - Finitely many points, with links that don't change. An event is shared by two linked points and adds one to each of the two counts. Events among three or more points aren't tried.
 - A neighbor that is only read doesn't share in the event.
 - The log has no loops: no event comes before itself.
-- Steps 1 to 3 are short arguments by hand, for any numbers. Steps 4 and 5 and the list of what doesn't work are exact checks on small cases; N1 is one run at three sizes.
+- The rule of step 3 and the pattern of step 4 are put in, chosen to give 2.11's pull. Nothing says that events come so; the page shows only that they can.
+- Steps 1 to 4 are short arguments by hand, and the checks agree on small cases. Step 5 and the list of what doesn't work are exact checks on small cases; N1 is one run at three sizes.
 
 ## Known vs new
 
@@ -55,7 +56,7 @@ Not offered as a [shared piece](../../../../../docs/BOTH-SIDES.md).
 |---|---|
 | Each event between two adds one to both, so counts add up to twice the events | known: the handshake lemma of graph theory (Euler 1736) |
 | On a net in two colors, pair events keep black less white | known in kind: a conserved quantity of a two-colored graph |
-| Clocks as counts of events, with an order and no shared now | known in kind: Lamport 1978 in computing; causal sets in physics |
+| Clocks as counts of events, with an order and no shared now | known in kind: Lamport 1978 in computing; causal sets in physics (Bombelli, Lee, Meyer and Sorkin 1987) |
 | Ways add only if no record tells them apart | known: standard quantum theory |
 | The straight pull on three clocks from how often pairs share events, and the pattern of step 4 | ours as a statement. Not searched for in print, so it may be known in other words. Not new physics |
 

@@ -782,8 +782,9 @@ one is. No adopted text changes.
   event, exactly. In most of those runs the comparison in 4 changes along the way.
 - *What is open:*
   - More than three clocks with no shared now. Far events have no order there.
-  - The straight pull is exact when all three clocks' events are counted. Against one neighbour's count alone it isn't. For small gaps it came nearer the more events
-    there were.
+  - The straight pull is exact when all three clocks' events are counted. Against one neighbour's count alone it isn't. In one run, made
+    in shared updates and read against one neighbour's count, the gap between the two came nearer to a straight pull of its own, three times the gap, the more events a
+    stretch had.
   - 2.11 and 3c speak of an *update*. If an update is one event, each clock in it moves by one, whatever the gaps. They need a stretch of events instead.
   - What it means to take part in an event. The line on reading, above, is this proposal's choice.
   - Whether clocks near a mass count fewer events, and by the right amount.
