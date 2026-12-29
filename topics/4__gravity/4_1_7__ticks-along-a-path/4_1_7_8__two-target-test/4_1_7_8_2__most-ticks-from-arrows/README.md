@@ -16,6 +16,17 @@ It is not an axiom, and nothing adopted rests on it. The physics is known. The m
 
 ## 1. How it works
 
+**What rests on what.** The pieces stand on three floors:
+
+| Floor | Piece | In Lean |
+|---|---|---|
+| Ground | **There are arrows:** a thing has an arrow at each place and each moment | the crowd itself, `crowd : V → K` |
+| First, side by side | **The crowd rule:** all alike for whoever goes along | `AllAlikeForWhoRunsAlong`, which takes a crowd and a leg, no count and no turn |
+| First, side by side | **A tick turns the arrow** | `TurnsAnArrow` and `TurnsWithTheTicks`, which take the turn and the count, and don't ask that arrows be alike |
+| Second, on both | **A thing runs only balanced roads,** and so the most ticks and the two targets | `arrows_run_only_balanced_roads`, which takes both, and with them that the arrows of all roads down the ramp add |
+
+Both pieces on the first floor need arrows, and neither needs the other. Arrows that all point one way and never turn keep the crowd rule and not the other. Arrows that turn with the ticks, but start out pointing every which way from place to place, do the reverse (both by hand). The ground floor is put in too, and is under review with the rule. The nearest adopted text is [core result 2.9](../../../../../docs/AXIOMS.md), that values are complex: an arrow is such a value, but that doesn't give a thing one at each place. A proposal under review, *an event's action turns the arrow*, is close to *a tick turns the arrow*. For whole ticks it would give it. For shares of a tick it wouldn't, so the two are kept apart.
+
 | Step | Picture | Equation | Standing |
 |---|---|---|---|
 | All arrows alike for whoever goes along | a field of clocks set alike; seen from the ground, if it runs, they are staggered | crowd(event + step) = crowd(event) for a step that takes the runner no time | **the crowd rule, under review** (`AllAlikeForWhoRunsAlong`) |
@@ -75,6 +86,7 @@ Set down beforehand: a pass needed the allowed pieces alone; a part pass, one mo
 
 ## Assumptions
 
+- **There are arrows:** a thing has one at each place and each moment. Everything below rests on it.
 - **The crowd rule, proposed and under review:** all arrows alike for whoever goes along. Relatives are put in elsewhere as well: the smooth start of [4.1.7.5](../../4_1_7_5__near-zigzags-decide/README.md), and the even crowd of [3.4.2.3](../../../../3__quantum/3_4_2__quantum-action/3_4_2_3__middle-of-a-crowd/README.md) (for slow things and straight pulls). *An idealization:* a crowd over all places has one exact speed. A real thing's crowd is wide but bounded, with a small spread of speeds.
 - **Allowed in the test:** a tick turns the arrow by a set amount, here also by shares of a tick; arrows from different roads add.
 - **From 4.1.7:** its four assumptions.

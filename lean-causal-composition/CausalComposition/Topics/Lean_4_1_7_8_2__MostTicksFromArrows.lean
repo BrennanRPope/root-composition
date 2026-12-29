@@ -14,6 +14,13 @@
   every place, all alike for whoever goes along with it. Here it is a hypothesis, `AllAlikeForWhoRunsAlong`, and it says that
   one thing. That the arrow turns with the ticks is another hypothesis, `TurnsWithTheTicks`, which the test already allows.
 
+  What rests on what:
+    ground floor    there are arrows, one at each place and moment: the crowd itself, `crowd : V → K`
+    on it           the crowd rule, `AllAlikeForWhoRunsAlong` (no count, no turn)
+                    a tick turns the arrow, `TurnsAnArrow` and `TurnsWithTheTicks` (doesn't ask that arrows be alike)
+                    These two stand side by side. Neither takes the other as a hypothesis.
+    on both         `arrows_run_only_balanced_roads`, which also has the arrows add down the ramp
+
   1. `crowd_turns_at_a_post`: how fast such a crowd turns at a post.
      `alike_for_who_runs_of_alike_at_rest`: for a thing at rest the rule says that all arrows are alike, seen by who moves.
   2. `turning_is_kept_down_the_ramp`: adding over the roads down the ramp keeps the turning, whatever the roads.

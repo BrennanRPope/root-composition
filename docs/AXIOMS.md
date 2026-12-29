@@ -901,6 +901,13 @@ changes.
 - **The proposal (under review)**, one sentence: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it.
 - *How to read it:* an *arrow* is quantum theory's phase, and a *level* is one height. *All alike* means that whoever goes along finds, at each moment of theirs, the same arrow at every place. For someone
   who stands still, the arrows of a running thing are staggered. That a tick turns the arrow isn't part of the rule. The page puts it in beside it.
+- *What rests on what:*
+  1. *The ground floor, there are arrows:* a thing has an arrow at each place and each moment. The rule's words "one at every place" lean on this, and what the rule adds is "all alike". No adopted text says it. The nearest is
+     core result 2.9, that values are complex: an arrow is such a value, but 2.9 doesn't say that a thing has one at each place. How a path's arrow is made from clocks is open. So it is put in here, under review with the rule.
+  2. *On it, side by side:* the crowd rule, and *a tick turns the arrow*. Neither rests on the other. The rule names no tick and no turn, and the other doesn't ask that arrows be alike.
+  3. *On both:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall.
+- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *a tick turns the arrow* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
+  give the turn for a share of a tick, which is used here too, nor how big a turn is. They stay two.
 - *What it would give:* let a thing go from one level down a ramp to a lower one, and let the arrows of all roads down the ramp add. The ramp is the same at every moment, so it can't add or lose a turn. Then what
   a clock counts at a level, times how long one of the thing's own ticks takes there, is the same above and below. So a thing speeds up where clocks run slower. With how fast things fall, which is measured, one
   count of ticks then gives both numbers of an acceptance test: how much faster a higher clock runs, and how far a neutron's two arrows come back out of line. For these roads it also gives that
@@ -912,7 +919,8 @@ changes.
   - The adopted reading that a particle passes from point to neighbour. How a crowd with an arrow at every place goes with it isn't worked out.
 - *What would help earn it:* a reason why the arrows of a thing left alone come to be alike.
 - *Known beside it:* this is the wave that de Broglie gave to a moving thing (1923 and 1924), and what follows here is known physics. Page 4.1.7.5 starts from a smooth crowd and page 3.4.2.3 from an even one, both put in there too.
-- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The second also puts in that a
+- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The rule is
+  `AllAlikeForWhoRunsAlong` there, and that a tick turns the arrow is `TurnsWithTheTicks`, a hypothesis of its own. The second theorem also puts in that a
   neutron's arrow counts ticks as a clock does, which is disputed.
   Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
   [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.

@@ -49,6 +49,7 @@ The proofs that meet the targets ([4.1.7.8.1](4_1_7_8_1__height-in-the-count/REA
 
 | Piece, added later | Standing |
 |---|---|
+| There are arrows: a thing has an arrow at each place and each moment | put in, under review with the crowd rule. Both the crowd rule and *a tick turns the arrow* rest on it, and neither on the other |
 | **The crowd rule:** a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it | **proposed, under review** ([section 5](#5-how-it-went)) |
 | How things fall: through every drop to or from level nought, some thing speeds up as g says, to first order, with an even pull at every height (`ThingsFall`) | put in, as measured. The first table has only the number g |
 | Such a thing goes along a level, down a ramp and along a lower level | put in: the kind of road the proofs speak of |
