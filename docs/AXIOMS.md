@@ -805,14 +805,55 @@ one is. No adopted text changes.
 
 Sentences 2, 3 and 4 would be new lines among the axioms.
 
+**Proposed: what a point is, and what a particle does. Proposed Dec 28, 2026; under review.** The axioms start from points and don't say whether a point is a particle. No
+adopted text changes.
+
+- **The proposal (under review)**, in two parts. Each can be taken or left by itself:
+  1. **Point:** a point is a unit of the grid and not a particle.
+  2. **Particle:** a particle passes from point to neighbour, and the points stay.
+- *How to read them:* the *grid* is axiom 2a's points and their links, and nothing here fixes its shape. A particle is then a pattern on the points, as a wave in a stadium is
+  one on the people, who stay in their seats. Neither part says what holds such a pattern together.
+- *What it would give:* one meaning for a word. The hunt's pages on kept turns, waves and knots ([4.4.29](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/README.md)) read
+  it so already. *Quantum side:* one particle that may be here or there is two points tied, and particles can come and go while the points stay. *Relativity side:* clocks that
+  run slow near a mass (2.8) are clocks at places.
+- *What it costs, and what is open:*
+  - **A particle's own time** (by 1). For a particle that moves it isn't one point's time, since no point goes with it. Nor is it the counts of the points it passes, added up:
+    where all points count at one rate and it is at one point at each update, that is the same at every speed, and in known physics the traveller ages less. On one line of
+    space, the average of its turns back, weighed by the arrows' lengths, comes near the known slowing, nearer the less a turn weighs. That is known (the checkerboard), and the
+    grid there and the weight of a turn are put in by hand.
+  - **A moving frame** (by 2). Core result 2.6 has a moving clock run slow, for a frame in motion (C122). With points that stay, it is open what a frame in motion at a point
+    is, and whether a particle has a frame of its own. If it has, 2.6 would give its time, and what is open is how a pattern carries a frame.
+  - **A grid at rest** (by 2). 2c says that no point can tell it is moving, and a grid that stands still picks out who moves over it. One way out is that places share no rest
+    ([4.4.33](../topics/4__gravity/4_4__time-study/4_4_33__paths-and-frames/README.md), in one line of space). That is about a history of events, and how a grid of points that
+    stay could come to it is open.
+  - **What holds a pattern together** (by 2). The rings and the knot tried on the clock net in three directions shrink away (C101, C103). In a smooth field a knot kept its size
+    with a cost that was added (C110).
+  - **New points** (by 1). Where space grows, new points are needed, and 2a doesn't speak of them.
+- *Beside the clock proposal above:* its *Time* is a point's time, so with part 1 it isn't a particle's age. Its events are shared by points, so with part 2 a particle takes
+  part only through the points on its path, unless that proposal's sentence 1 takes in paths. Its costs depend on the grid's shape, which this proposal leaves open.
+- *Beside the proposal on where and when, above:* that one asks for points rebuilt from events, and this one takes points as what lasts. The two aren't squared.
+- *Page:* [4.1.7.7](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_7__points-stay/README.md), by hand and by small checks, not in Lean. Nothing on it is adopted.
+
+**What would change in adopted text, if it were adopted**
+
+| Where | Now | Then |
+|---|---|---|
+| **2c** (by 2) | "a point's zero also covers its state of motion, so no point can tell it is moving (the relativity principle)" | "a point's zero also covers the state of motion of its frame, so nothing at a point can tell how its frame moves (the relativity principle)" |
+| **The picture of axioms 2 and 3** (by 2) | "2c the same clocks with two points moving, which no point can tell" | The picture and its words show two frames in motion at points that stay. |
+| **The log is made of events** (by 2) | "Those who take part are such points, or paths through them" | The words stay. A particle takes part by the paths. The clock proposal leaves open whether they stay. |
+| **Each event has an action** (by 1) | "the action of a particle left alone goes with its own clock's time" | The words stay. What that clock is, if it isn't a point's, is the first cost above. |
+
+Parts 1 and 2 would be new lines beside axiom 2a.
+
 ## Withdrawn proposals, kept as history
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
 back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
 
-**Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with both numbers
-fixed the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't found by aiming at the leptons. *What rests on it:*
-rounds 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 82 to 102 of 4.4.29.32.1.4, in whole or in part, as each heading says. The number 8 isn't used again.
+**Withdrawn Dec 28, 2026: proposed axiom 8, the tick's unit.** *Why:* it fits only the charged leptons it was built on. Both quark families and the neutrinos miss, and with the
+quotient at two thirds and the phase at two ninths the muon misses by about one part in a hundred thousand. *What would bring it back:* a reason for the turn, one that wasn't
+found by aiming at the leptons. *What rests on it:* rounds 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 82 to 102 of 4.4.29.32.1.4, in whole or in part, as each heading says.
+Rounds 47 and 48 led to the proposal and don't assume it. The number 8 isn't used again.
 
 *As it stood:*
 

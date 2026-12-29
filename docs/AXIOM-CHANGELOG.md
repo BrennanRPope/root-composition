@@ -15,6 +15,17 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: what a point is and what a particle does, under review
+
+- **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in two parts: a point is a unit of the grid and not a particle; and a particle passes from point
+  to neighbour, and the points stay. Nothing is adopted, and no axiom, core result or adopted reading changes.
+- **Why:** the axioms start from points and don't say whether a point is a particle, and the word *clock* is used for things at places and for things that travel.
+- **What it would fix:** *point* gets one meaning, the one that the hunt's pages on kept turns, waves and knots already use.
+- **What it would break or put at risk, if adopted:** nothing proved. It would leave open whether a particle has a frame of its own, and so whether core result 2.6's moving clock gives its time, and it sharpens the open question of a grid at rest
+  beside axiom 2c. The words and the picture of 2c would change. The entry sets old and new side by side.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review), page 4.1.7.7 (new). No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Dec 29, 2026: four sentences on event, time and pull, under review
 
 - **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in four sentences: an event is shared by two or more points and is the same for each; a point's time is
@@ -33,8 +44,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What changed:** two proposals leave AXIOMS.md's "Under review" section by the maintainer's decision and move to a new section, "Withdrawn proposals, kept as history", word for word
   as they stood: *proposed axiom 8*, a tick turns as much as it walks, and *proposed wall inertia*, a wall between cells has a mass of its own. Neither was ever adopted, so no
   axiom, core result or adopted reading changes. The number 8 isn't used again. The rule for proposals under review on AXIOMS.md says now where a withdrawn one is kept and that results resting on it are marked "withdrawn".
-- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with both numbers fixed the muon misses by about one part in a hundred
-  thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
+- **Why:** axiom 8 fits only the charged leptons it was built on; both quark families and the neutrinos miss, and with the quotient at two thirds and the phase at two ninths the muon
+  misses by about one part in a hundred thousand. Wall inertia is one number for each wall, chosen by hand and derived from nothing yet.
 - **What would bring them back:** for axiom 8, a reason for the turn. For wall inertia, a reason for what holds a wall together.
 - **What it fixed:** fewer open assumptions. The pages also say now what a wall is: the border between two neighbouring cells, and not the operation's own wall at −1/k, which is light speed.
 - **What it broke or put at risk:** nothing adopted. The rounds of page 4.4.29.32.1.4 that rest on either proposal are kept as history: 49 to 51, 53, 54, 56, 59 to 64, 67 to 69 and 78

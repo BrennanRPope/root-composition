@@ -1,0 +1,6 @@
+M1: ok - core result 2.11's tick of strength one on a ring of twelve points: one bump goes one point at each update, whole, and no link changes
+T1: ok - one particle with arrows 3/5 here and 4/5 there: the table of the two points, empty or full, doesn't split into one for each (cross difference -12/25)
+A1: ok - the rule for counting zigzags by their turns back agrees with a list of all of them, for three ends
+A2: ok - each point passed adds one: eight steps give eight, for the end straight above and for one at half the speed of light
+A3: ok - turns back only, a turn weighing a fiftieth: at nought, three fifths and four fifths of light speed 100.0, 79.7, 59.5 and 100.0, 79.6, 59.3 where 100, 80, 60 is wanted; a longer run doesn't mend it
+A4: ok - the same three speeds, as many turns back, on finer grids: a turn weighing 1/50: 100.00, 79.63, 59.27; a turn weighing 1/200: 100.00, 79.93, 59.86; a turn weighing 1/800: 100.00, 80.01, 60.01
