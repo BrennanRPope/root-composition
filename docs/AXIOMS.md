@@ -896,6 +896,29 @@ changes.
 
 **What would change in adopted text, if it were adopted:** 2a would have to say that points come and go (by 1), and 3a what an update does to links (by 1 and 3). The new wording isn't worked out.
 
+**Proposed: the crowd rule, what a thing left to run is. Proposed Dec 29, 2026; under review.** A rule of quantum theory's kind, put in and not derived. No adopted text changes.
+
+- **The proposal (under review)**, one sentence: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it.
+- *How to read it:* an *arrow* is quantum theory's phase, and a *level* is one height. *All alike* means that whoever goes along finds, at each moment of theirs, the same arrow at every place. For someone
+  who stands still, the arrows of a running thing are staggered. That a tick turns the arrow isn't part of the rule. The page puts it in beside it.
+- *What it would give:* let a thing go from one level down a ramp to a lower one, and let the arrows of all roads down the ramp add. The ramp is the same at every moment, so it can't add or lose a turn. Then what
+  a clock counts at a level, times how long one of the thing's own ticks takes there, is the same above and below. So a thing speeds up where clocks run slower. With how fast things fall, which is measured, one
+  count of ticks then gives both numbers of an acceptance test: how much faster a higher clock runs, and how far a neutron's two arrows come back out of line. For these roads it also gives that
+  the thing takes the road on which it counts the most ticks.
+- *What it would not give:* why things fall, or why clocks run slower lower down. It ties the two together, and one of them is still measured. Nor does it say where a thing is found, or settle roads other than
+  level, ramp and level.
+- *What it puts at risk, and what is open:*
+  - A crowd at every place has no end and one exact speed. A real thing's crowd is bounded, with a small spread of speeds. How near the result then holds isn't worked out.
+  - The adopted reading that a particle passes from point to neighbour. How a crowd with an arrow at every place goes with it isn't worked out.
+- *What would help earn it:* a reason why the arrows of a thing left alone come to be alike.
+- *Known beside it:* this is the wave that de Broglie gave to a moving thing (1923 and 1924), and what follows here is known physics. Page 4.1.7.5 starts from a smooth crowd and page 3.4.2.3 from an even one, both put in there too.
+- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The second also puts in that a
+  neutron's arrow counts ticks as a clock does, which is disputed.
+  Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
+  [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.
+
+**What would change in adopted text, if it were adopted:** one more named reading in section 1. No axiom's words change.
+
 ## Withdrawn proposals, kept as history
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it

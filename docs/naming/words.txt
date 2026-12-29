@@ -65,11 +65,13 @@ are
 area
 areas
 argument
+arrives
 arrow
 arrows
 as
 aside
 associative
+assumptions
 astray
 at
 atom
@@ -137,6 +139,7 @@ built
 bump
 but
 by
+calibration
 calm
 came
 cancel
@@ -281,6 +284,7 @@ cross
 crossed
 crossing
 crowd
+crowds
 cube
 cubed
 cubes
@@ -420,6 +424,7 @@ expect
 expectation
 expectations
 expected
+experiment
 expert
 exponent
 exponential
@@ -436,6 +441,7 @@ factorial
 factors
 facts
 fades
+fails
 fair
 faithful
 fall
@@ -444,6 +450,7 @@ falls
 false
 fan
 far
+faster
 fermion
 fewer
 fiber
@@ -461,6 +468,7 @@ fills
 filter
 final
 find
+finds
 fine
 finer
 finish
@@ -584,6 +592,7 @@ has
 have
 head
 heads
+hear
 heard
 heat
 height
@@ -610,6 +619,7 @@ horizon
 huge
 hull
 hump
+hundredths
 hyperbola
 hyperbolic
 identity
@@ -780,6 +790,7 @@ members
 menu
 merge
 met
+meters
 metric
 middle
 midpoint
@@ -839,6 +850,7 @@ neighbor
 neighboring
 nested
 net
+neutron
 never
 new
 news
@@ -940,6 +952,7 @@ paths
 patterns
 peaked
 per
+percent
 perfect
 perihelion
 period
@@ -974,6 +987,7 @@ polynomial
 polynomials
 position
 positive
+post
 potential
 power
 powers
@@ -1011,6 +1025,7 @@ quasi
 quaternion
 quotient
 radial
+radian
 radius
 raise
 raised
@@ -1026,6 +1041,7 @@ ray
 re
 reach
 reaches
+reactor
 read
 reading
 readings
@@ -1079,11 +1095,14 @@ rise
 rises
 rising
 river
+road
+roads
 room
 root
 roots
 rotation
 round
+rounding
 row
 rows
 rule
@@ -1175,13 +1194,17 @@ skew
 slack
 slant
 slice
+slid
 slide
 slides
 slight
 slope
 slopes
 slot
+slow
+slower
 slowest
+slowly
 small
 smaller
 smallest
@@ -1198,6 +1221,7 @@ spaced
 spacing
 special
 speed
+speeds
 sphere
 spin
 split
@@ -1280,6 +1304,8 @@ tan
 tangent
 tangle
 tanh
+target
+targets
 tau
 tear
 telescope
@@ -1302,6 +1328,7 @@ then
 there
 these
 theta
+things
 third
 thirds
 three
@@ -1363,6 +1390,7 @@ try
 turn
 turned
 turning
+turnings
 turns
 twelfth
 twelve
@@ -1370,6 +1398,7 @@ twice
 twist
 twists
 two
+typed
 unbounded
 unchanged
 under
@@ -1420,6 +1449,7 @@ wall
 walls
 warning
 wave
+wavelength
 waves
 way
 ways
@@ -1437,7 +1467,9 @@ wheel
 when
 where
 while
+who
 whole
+wholes
 wider
 widest
 width
@@ -1468,6 +1500,7 @@ writes
 writhe
 writing
 written
+wrong
 yes
 yield
 zero
