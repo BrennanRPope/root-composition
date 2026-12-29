@@ -26,7 +26,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 **Then these are the same:**
 1. **the order is hidden** (`HidesItsOrder`): on every table with a value for each thing read here and each thing read there, the tick here and then there writes the same value as the tick there and then here;
-2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_if_and_only_if_pull_has_no_signal`), with its totals counted in steps, as 2.11 has them. In the dial's own values a pull can signal off dial zero (`OwnZeroTick.dialMeet_noSignal_iff`);
+2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rested on until Dec 29, 2026 (`tick_hides_order_if_and_only_if_pull_has_no_signal`), with its totals counted in steps, as 2.11 has them. In the dial's own values a pull can signal off dial zero (`OwnZeroTick.dialMeet_noSignal_iff`);
 3. **the straight line**: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), with t built by ∘, ⊖ and e alone, 2.11's conclusion (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). At dial zero: P(x, l, r) = q + n·(l − x) + m·(r − x).
 
 **Own motion is not a condition on the pull.** A step keeps its own zero and its own motion (axioms 2b and 2c) exactly when it is the tick of a pull with its own zero (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`).

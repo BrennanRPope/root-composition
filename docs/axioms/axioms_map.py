@@ -41,7 +41,7 @@ for r0,r1,col,lab,items in rings:
     ax.add_patch(Wedge((0,0),r1,0,360,width=r1-r0,color=col,alpha=0.18))
     ax.add_patch(Circle((0,0),r1,fill=False,color=col,lw=1.5))
     n=len(items)
-    radii=[2.75,4.95,3.85] if r0<1.7 else [6.35,7.3] if r0<7.0 else [8.7]   # stagger crowded rings
+    radii=[2.75,5.1,4.0] if r0<1.7 else [6.35,7.3] if r0<7.0 else [8.7]   # stagger crowded rings
     m=sum(1 for x in items if x[-1]=='math')
     for cutline in (0,m):   # where the mathematics starts and where the physics does
         a=np.pi/2-2*np.pi*cutline/n

@@ -410,7 +410,7 @@ adopted Dec 29, 2026. *The log is made of events* and *each event has an action*
 - **A far step that adds** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand*)**:** far away, a step can turn two pages of arrows into their sum and their difference.
   *What it is for:* it is the far step in core result 2.16. The hidden order says that a step here and a step far away trade places, and this says what one far step does. Nothing else rests on it.
   *What is missing:* any reason for it. *What could become one:* half a clock's tick, the mirror inside a cell ([3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md)),
-  is enough in its place (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+  is enough in its place where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
 - **Ensemble additivity:** a tick adds member by member over the readings a far frame leaves on a shared record, as
   in Gisin's argument. Core result 2.11 rested on it until Dec 29, 2026; none does now. It stays named because 3a's note on the form of a reading and two working pages use it
   ([3.3.3.4.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md) and [4.5.6.2](../topics/4__gravity/4_5_6__shared-records/4_5_6_2__part-ties/README.md)). It is the same statement as no signalling on the pair
@@ -1174,11 +1174,11 @@ Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_
 *What it stands on:*
 
 - *A hidden order,* parts (b) and (c): the rule acts on each page by itself, and the table shows no first. What the table shows is each arrow with its sign. Less is enough: it still holds if only the size of each number can be read.
-- *A far step that adds,* put in by hand. Half a clock's tick on the far path would do in its place (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
+- *A far step that adds,* put in by hand. Half a clock's tick on the far path would do in its place, where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
 - *The table:* two far cells of arrows share one table by 2.10, and it may be tied: one meeting can leave any tie between two paths of two values each (`SharedTimePath.every_tie_from_one_meeting`; 2.10's corollary on
   entanglement). The ties are needed. On a table made of the two ends' own arrows alone, some bent steps hide their order too
   (`OneTiedStep.bent_step_hides_order_on_own_arrows`, [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)).
-- *Signed whole numbers:* the sign comes with the undo (2.12), and the proof covers arrows made of whole numbers. A complex arrow counts as two of them, one for each part.
+- *Signed whole numbers:* the sign comes with the undo (2.12), and the proof covers arrows made of whole numbers. A complex arrow counts as two of them, one for each part. The shares are then shares of the parts: nothing here makes the rule treat a complex arrow as one number.
 
 *What it speaks of:* arrows, neither averages nor the times that clocks show. *What it doesn't give:* that a step keeps the total of the squares, which stays an *if*, nor how a path's arrow is made from clocks.
 
