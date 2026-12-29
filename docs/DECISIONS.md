@@ -78,7 +78,11 @@ within each group last. Changes to the axioms and core results have their own lo
   different dial settings, so it gets one name with the dial as a qualifier; three nouns suggested three operations, and
   "boost" read as a Lorentz boost where the chain composes no frames (4.4.31). See NAMING-COLLISIONS.md.
 
-- **An entangled pair is written in a hidden order** (Dec 25, 2026). Of the four ways out on page
+- **Core result 2.11 rests on a hidden order, and steps on arrows are a core result of their own, 2.16** (Dec 29, 2026). Three named readings are adopted in [AXIOMS.md](AXIOMS.md#1-the-physics-axioms):
+  *a hidden order*, in three parts; *a far step that adds*, put in by hand; and *any two pages can share a table*, proved for pages of two whole numbers each and put in by hand for longer ones. The last is named and not held back
+  because ordinary quantum theory works that way and there is a way it might be proved. Reason for the change as a whole: it is the likeliest picture of what the theory is after, one root under both the quantum and the relativity side. It is
+  adopted as that, not as something derived. Two results and not one with two halves, because the arrows need the last two readings and the pull doesn't, and because a reason for that adding may come from the pull.
+- **An entangled pair is written in a hidden order** (Dec 25, 2026; a weaker thing than the named reading above: here the log does write one end first, and no answer shows which). Of the four ways out on page
   [3.3.3.4](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md), the work builds on the first: the log
   writes one end first, and no answer shows which. A working choice, not an axiom, and open to change. Reason: it keeps one
   value per reading and an append-only log and holds determinism as a principle; all chance moves to the start.

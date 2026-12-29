@@ -130,14 +130,14 @@ reading, not a further assumption.
 Each numbered heading below is a **core result**: something many other results build on, or a piece of mathematics or
 physics rebuilt from the axioms in a new way. Quicker follow-ons sit under it as **corollaries**, each under the core
 result it leans on (Dec 4, 2026). The sort aims to tell the story clearly. The headings run from the lowest, most central result up: first the operation itself (2.1, 2.2), then the
-mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11; 2.11, added later, sits under 2.8 to 2.10 in the story, since 2.9 and 2.10's corollary rest on it). 2.12, the undo, was added last and belongs with 2.1 and 2.2 in the story: it is the operation itself, run backwards. A corollary is as much in the theory as a
+mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11 and 2.13 to 2.16; the number says when a heading was added, not what it rests on, and neither 2.9 nor 2.10 rests on 2.11). 2.12, the undo, was added last and belongs with 2.1 and 2.2 in the story: it is the operation itself, run backwards. A corollary is as much in the theory as a
 heading; it just isn't one of the load-bearing steps. Every item keeps its claim id and says how it stands: **Lean**
 (proved in Lean) or **checked** (checked numerically only). "Lean" means the item's ingredients are proved in Lean;
 the step from the axioms to the item is argued on its page, and is not yet one Lean theorem of the form "axioms imply
 result" (a Dec 8, 2026 review asked that this be said plainly). Until Dec 4, 2026 this section held the Lean results and
 section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md).
 
-*In this part:* 2.1 to 2.5 and 2.12. The physics headings, 2.6 to 2.11 and 2.13 to 2.15, are in Part II's section 2, and
+*In this part:* 2.1 to 2.5 and 2.12. The physics headings, 2.6 to 2.11 and 2.13 to 2.16, are in Part II's section 2, and
 so are the four corollaries that read 2.1 and 2.3 as physics.
 
 ### 2.1 The lift: the operation is multiplication in disguise (C01, C02 · Lean)
@@ -348,12 +348,12 @@ composable. Each part below does one job, and results cite only the parts they u
   twice: a pull reads only the cell and its two neighbours, and a far reading leaves an unlinked near cell as it was
   (`OwnZeroTick.far_update_is_contraction`'s locality input). It is not the wall: the wall is how fast an update's
   effects can travel, while locality says what one update may touch. **Read on records** (Dec 18, 2026): what this point reads is its own record, so neither the frame a far cell was read in nor the
-  far cell's values that share nothing with this point are inputs; an empty slot reads nothing. Read this way it
-  gives no signalling for the pull and for the form of a reading (`OwnZeroTick.pull_is_meeting_local`,
-  `localReading_iff_readingNoSignal`, `unlinked_far_values_read_nothing`). The wording is unchanged.
+  far cell's values that share nothing with this point are inputs; an empty slot reads nothing. Read this way, and
+  counted member by member (the named reading *ensemble additivity*, below), it gives no signalling for the form of a reading and for a pull on averages (`OwnZeroTick.pull_is_meeting_local`,
+  `localReading_iff_readingNoSignal`, `unlinked_far_values_read_nothing`). Since Dec 29, 2026 core result 2.11 speaks of single numbers and rests on *a hidden order* there instead. The wording is unchanged.
 - **Axiom 3b, agreement:** neighbouring zeros pull on each other: an update moves a point's zero by a pull from its
   neighbours that is not zero. They tend to be the same, not shared. *Since Dec 19, 2026* this part no longer says
-  which way the pull points; toward, not away, follows from 3c. The form of the pull is settled by core result 2.11
+  which way the pull points; toward, not away, follows from 3c. The form of the pull is settled by core result 2.11, on the named reading *a hidden order*
   (a straight line in the displacement, built from meetings with the neighbours); whether it settles to exact
   agreement stays open (section 5). A turn held round a loop of neighbours can't be synced away
   (`ClockSync.loop_invariant`).
@@ -386,14 +386,42 @@ composable. Each part below does one job, and results cite only the parts they u
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 **Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
-result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *The log is made of events* and *each event has an action* say how to
-read the growing log, and no core result rests on them.
+result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *A hidden order*, *a far step that adds* and
+*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
   collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
   2026): three axioms became this one reading plus a definition.
+- **A hidden order** (*adopted Dec 29, 2026; a reading, not an axiom*)**:** of two steps far apart, neither is first, not even in what the two share. In three parts:
+  - **(a) a shared step:** two clocks far apart can share one table, with a row for each reading here, a column for each reading there, and a whole number in each cell. Any one cell may hold one
+    step more than the two clocks' own parts make together.
+  - **(b) every page:** a step at one end acts by one rule on each page of a shared table, one page for each reading at the other end.
+  - **(c) no first:** what a shared table shows after both steps is the same, whichever end stepped first.
+
+  *What rests on it:* core result 2.11, on all three parts, and core result 2.16, on (b) and (c).
+  *Why adopted:* it is the likeliest picture of what the theory is after, one root under both sides: the straight pull between clocks on the relativity side, and steps that add arrows on the
+  quantum side. It is not adopted because it is derived. It isn't.
+  *What is missing:* for clocks, a reason for (a) and (b): why two far-apart clocks would share a step, and why each would tick on every page of what they share.
+  *What would count against it:* two far steps whose order shows in what they share.
+  *What isn't assumed:* that no order shows in what each clock writes from its own readings (from axiom 3a, read on the growing log, `OneHiddenOrder.same_history_in_every_order`), or in a table
+  made of the two clocks' own parts alone (with axiom 2b, for any pull, `OneTiedStep.log_of_own_readings_hides_order`).
+  *How strong it is:* for a clock's tick, the three parts together are exactly as strong as ensemble additivity (C165). It asks more than ordinary quantum theory does, which allows bent pulls that
+  nobody far away can notice; so did ensemble additivity.
+- **A far step that adds** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand*)**:** far away, a step can turn two pages of arrows into their sum and their difference.
+  *What it is for:* it is the far step in core result 2.16. The hidden order says that a step here and a step far away trade places, and this says what one far step does. Nothing else rests on it.
+  *What is missing:* any reason for it. *What could become one:* half a clock's tick, the mirror inside a cell ([3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md)),
+  is enough in its place where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+- **Any two pages can share a table** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand for longer pages*)**:** any two pages of arrows, of any length, can stand in one table that two far ends share.
+  *What it is for:* core result 2.16 tries its rule on every two pages, so every two have to be possible. Nothing else rests on it.
+  *What is proved already:* for pages of two whole numbers each, one meeting between two paths of two values each can leave any two pages (`SharedTimePath.every_tie_from_one_meeting`), so there nothing is put in. Two blank pages
+  are left out; by hand, 2.16 can do without them, since the same page twice already gives f(0) = 0.
+  *What is missing:* the same for longer pages. A complex arrow counts as two whole numbers, so two or more of them make a longer page.
+  *What could supply it:* one meeting may make every longer table too, up to a common scale (worked by hand, not proved). A reason why a rule would treat a scaled table like the table itself is needed besides
+  ([3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md#future-work)).
+  *What would count against it:* two pages that no meeting can leave, at any scale. Ordinary quantum theory has none: it allows every shared table, up to scale.
 - **Ensemble additivity:** a tick adds member by member over the readings a far frame leaves on a shared record, as
-  in Gisin's argument. Core result 2.11 rests on it. It is the same statement as no signalling on the pair
+  in Gisin's argument. Core result 2.11 rested on it until Dec 29, 2026; none does now. It stays named because 3a's note on the form of a reading and two working pages use it
+  ([3.3.3.4.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md) and [4.5.6.2](../topics/4__gravity/4_5_6__shared-records/4_5_6_2__part-ties/README.md)). It is the same statement as no signalling on the pair
   (`OwnZeroTick.localPairTick_iff_steeredPairNoSignal`); it is read from axioms 1b and 3a, not derived from them.
 - **The log is made of events** (*adopted Dec 28, 2026; a reading, not an axiom*): the log is made of events. An event says what happened; who took part is a property
   of it, and of those who took part none comes first. One participant's record is a view: the events it took part in, in order.
@@ -500,8 +528,8 @@ the core results it already is.
 
 - **Axiom 6, a pull is a meeting: moved to the core results (2.11), Dec 18, 2026** (the formal wording
   reviewed and merged). It is no longer an axiom of its own: it
-  follows from own zero (2b), locality read on records (3a) and counting by members (1b), by one argument on every dial
-  ([2.11](#211-a-pull-is-a-meeting-with-the-neighbours-c121--lean-from-axioms-1b-2b-and-3a)). The number stays empty,
+  followed from own zero (2b), locality read on records (3a) and counting by members (1b), by one argument on every dial, and since Dec 29, 2026 it rests on own zero, own motion (2c), locality and the named
+  reading *a hidden order* ([2.11](#211-a-pull-is-a-meeting-with-the-neighbours-c121--lean-from-axioms-2b-2c-and-3a-and-the-named-reading-a-hidden-order)). The number stays empty,
   as axiom 5's did, and axiom 7 keeps its. Pages and claims written before then that cite axiom 6 mean this
   result. *Before the move, kept as it was:* the pull on a cell is that cell meeting its neighbours. *Unflagged Dec 18, 2026*
   (the flag first narrowed, then taken off in two steps). **Its straight-line part is
@@ -683,29 +711,9 @@ open, but has not been adopted (status set Dec 21, 2026; docs/DECISIONS.md). A p
 
 The same status serves any drafted proposal from now on, an axiom, a core result or a rule.
 
-**Proposed core result 2.11, one result with two halves: proposed Dec 26, 2026; under review.** Not an axiom: a change to
-what core result 2.11 says and rests on. 2.11's adopted text is in section 2 and is unchanged.
-
-- **Proposed 2.11, a far step leaves only shares and a rest (under review)**: far away, a step adds up pages of a shared
-  table with whole-number weights, at least two of them not nought. A rule here trades places with it exactly when the
-  rule is a rest plus fixed shares, f(w) = f(0) + Σ shareᵢ·wᵢ, and (total weight − 1)·f(0) = 0.
-  *Readings half:* a step that keeps its own zero and motion (2b, 2c) hides its order from itself, at two far ends of one
-  shared table, exactly when it goes on as it went and adds P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), today's form of
-  the pull, on every dial. *Arrows half:* a step that hides its order from two far pages added and subtracted is a table of
-  fixed shares with no rest; if it also keeps the total of the squares, its columns stand at right angles and are equally long.
-- *What it would give:* one proof under the pull between clocks and under steps that add arrows, with a proved result on
-  the relativity side and one on the quantum side ([BOTH-SIDES.md](BOTH-SIDES.md)); today 2.11 has the first only.
-- *What it would trade:* the named reading *ensemble additivity* for another, *a hidden order*: the same step at two far
-  ends of one shared table never shows which went first. For a clock's tick the two are one condition (C165), so nothing is
-  had for free.
-- *What it puts at risk:* averages over many runs, which ensemble additivity speaks of and the hidden order of single
-  values doesn't. The relativity side is about clocks that pull on each other, not gravity yet.
-- *Proved in Lean, whatever becomes of the proposal:* `FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares` and
-  the theorems for the two halves. Side by side with today's text, what is assumed, and what would take a reading off the
-  list: [3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md).
-
 **Proposed core result 2.11, a pull on the time each clock shows: proposed Dec 28, 2026; under review.** Not an axiom: a change to
-what core result 2.11 speaks of and rests on. 2.11's adopted text is in section 2 and is unchanged. It stands beside the proposal above, and either can be taken without the other.
+what core result 2.11 speaks of and rests on. It was proposed while 2.11 rested on ensemble additivity. Since Dec 29, 2026 the adopted 2.11 rests on *a hidden order* and speaks of single numbers, so most of
+(1) is in; what is left to decide is (2).
 
 - **Proposed 2.11 (under review)**, in two parts, the second built on the first:
   (1) *what a pull acts on:* the time each clock shows, in each way that the clocks can stand, and not an average over the ways.
@@ -714,11 +722,11 @@ what core result 2.11 speaks of and rests on. 2.11's adopted text is in section 
 - *What would follow:* let an update keep each clock's own zero and motion (2b, 2c), and let no clock read how another stood before. Then it keeps the squares exactly when
   next = 2·now − before + Σ over neighbours n·(neighbour − now), on any finite net. So the pull is straight, and equal and opposite on each link.
   In Lean for whole numbers, strengths included. In three directions of space no whole-number strength but nought has a floor (3c), so there it rests on the same algebra and on checks with fractions.
-- *What it would trade:* the named reading *ensemble additivity* for (2), which is meant as a stepping stone until it is derived. Nothing is had for free: (2) is as strong as a straight, equal and opposite pull with no rest, in a total where every clock counts the same.
-- *Why:* today's proof gives the pull an average to act on (`OwnZeroTick.pairReading`), which no clock need show, while axioms 3b and 3c speak of what clocks show. If each way pulls for itself, no signalling allows
-  bent pulls too (`HiddenOrderAndAverages.average_of_pulls_never_shows_far_frame`).
-- *How (2) could be derived:* it is the same as three things together: a hidden order, pushes that are equal and opposite, and nothing pulled when all clocks agree. What is missing there is a reason for the last two, why two far-apart
-  clocks share a step, and why a clock ticks on every page of what it shares.
+- *What it would trade:* the named reading *a hidden order*, as 2.11 uses it, for (2), which is meant as a stepping stone until it is derived. Nothing is had for free: (2) is as strong as a straight, equal and opposite pull with no rest, in a total where every clock counts the same.
+- *Why:* (2) speaks only of what clocks show. It needs no shared table, so neither a reason for two far-apart clocks to share a step nor one for ticking on every page. It also gives pushes that are equal and
+  opposite, which 2.11 doesn't. When it was proposed, 2.11's proof gave the pull an average to act on (`OwnZeroTick.pairReading`), which no clock need show; that reason has gone.
+- *How (2) could be derived:* it is the same as three things together: a hidden order, now adopted, pushes that are equal and opposite, and nothing pulled when all clocks agree. What is missing is a reason for the last two.
+  The hidden order has its own missing reasons, for its parts (a) and (b).
 - *What it puts at risk:* a rest, which 2.11 allows today and the size tick ([4.4.36](../topics/4__gravity/4_4__time-study/4_4_36__content-in-the-tick/README.md)) uses for content. With one more term K is kept with a rest too, but then the floor of 3c can go; today's 2.11 meets the same trouble. Strengths that differ at the two ends of a link go as well, because every clock counts the same: in a total that weighs the clocks, it is weight times strength that has to be equal at both ends (by numbers, not in Lean).
 - *Proved in Lean, whatever becomes of the proposal:* `KeptSquares.update_keeps_squares_if_and_only_if_pull_is_rest_and_gaps` and `squares_kept_if_and_only_if_order_hidden_and_pushes_returned`.
   Page: [3.3.3.4.39](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_39__kept-squares/README.md).
@@ -740,7 +748,7 @@ an action, was adopted the same day. Both stand with the named readings of [sect
   times, at places put in by hand, with one step more between them at the second meeting than at the first and the third, share one tied step when read since they
   last met (`clocks_that_disagree_once_share_one_tied_step`).
 - *What it would not give:* 2.11's straight pull. A log of events hides the order for bent pulls too. For a straight one both clocks would have to tick on every page of
-  what they share, which on a pull is ensemble additivity again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`), and which a tick that is
+  what they share, which on a pull is the hidden order again (`page_ticks_on_shared_action_hide_order_if_and_only_if_pair_tick_local`), and which a tick that is
   one number can't do (`no_pull_ticks_as_one_number_on_every_page`). Nor does it say which action an event has. That the action sets an arrow's turn is the proposal itself, not proved.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md). Its theorems don't rest on the proposal.
 
@@ -957,42 +965,56 @@ A core result since Dec 3. For finite cells, the product is forced once the join
 
 - **Entanglement from turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026)** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2); the algebra is in Lean. The tensor product (from axiom 2b and core results 2.13 to 2.15, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
-### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axiom 2b and ensemble additivity, read from axioms 1b and 3a)
+### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axioms 2b, 2c and 3a, and the named reading *a hidden order*)
 
-A core result since Dec 18, 2026, once it was formalized and the formal statement reviewed and merged; it was axiom 6
-from Dec 15 to Dec 18.
+*In plain words:* two clocks far apart each take a step on a table they share, and one cell of it may hold a step that belongs to both. If the table comes out the same whichever clock stepped first, wherever that
+shared step stands, the pull between a clock and its neighbours is straight: the clock's rest, and so much for each step of gap.
+
+A core result since Dec 18, 2026; it was axiom 6 from Dec 15 to Dec 18. Until Dec 29, 2026 it rested on *ensemble additivity*.
 
 **Setting.** *Values counted in steps:* a set X with an operation ∘ and a bijection s : X → ℤ such that
 s(a ∘ b) = s(a) + s(b) for all a, b ∈ X (`StepCoords`). Its zero is e = s⁻¹(0) and the undo of a is
 ⊖a = s⁻¹(−s(a)). On every dial k, the multiples of a step g, a₀ = 0 and aₙ₊₁ = aₙ ∘ₖ g, are such a set, since
-aₙ ∘ₖ aₘ = aₙ₊ₘ for all k, g, n, m (`dialMultiple_meet`); on dial 0 they are ng (`dialMultiple_zero`). A *pull* is a
-map P : X × X × X → X, the next value of a cell x with neighbours l and r. A *built value* t(d₁, d₂) is any
+aₙ ∘ₖ aₘ = aₙ₊ₘ for all k, g, n, m (`dialMultiple_meet`); on dial 0 they are ng (`dialMultiple_zero`). A *step* is a
+map N : X × X × X × X → X, a clock's next value from its value before, its value now, and what its two neighbours show now (it reads nothing else, axiom 3a): N(b, x, l, r). A *built value* t(d₁, d₂) is any
 expression in d₁, d₂ made with ∘, ⊖ and e alone (`Built`).
 
-**Statement.** For every set X of values counted in steps and every pull P on it, if
+**Statement.** For every set X of values counted in steps and every step N on it, if
 
-- (axiom 2b, own zero) P(c ∘ x, c ∘ l, c ∘ r) = P(x, l, r) for all c, x, l, r ∈ X, and
-- (ensemble additivity, read from axioms 3a and 1b: a local tick counted by members) Q(d₁, d₂) = s(P(e, s⁻¹(d₁), s⁻¹(d₂))), summed member by member
-  over the readings that a far frame leaves on one shared record of the two neighbours and a far cell, has the same
-  total in the flat and the joined far frame, for all rests c₁, c₂ ∈ ℤ and steps a, b ∈ ℤ (`LocalPairTick Q`),
+- (axioms 2b and 2c, own zero and own motion) N(c ∘ ⊖v ∘ b, c ∘ x, c ∘ l, c ∘ r) = c ∘ v ∘ N(b, x, l, r) for all c, v, b, x, l, r ∈ X, and
+- (a hidden order) on every table with a row for each of the four values read here and a column for each of the four read at a far clock, the step N used here and then there writes the same value as there
+  and then here (`HidesItsOrder`),
 
-then there is a built value t such that, for all x, l, r ∈ X,
+then the clock goes on as it went and adds a pull, N(b, x, l, r) = x ∘ (x ∘ ⊖b) ∘ P(x, l, r), and there is a built value t such that, for all x, l, r ∈ X,
 
   **P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r).**
 
-Lean: `OwnZeroTick.pull_is_meeting_local_on`, for every X at once, so for every dial k; on dial 0, where ∘ is +,
-`pull_is_meeting_local`. *What carries the weight:* the second condition is the same statement as no signalling on
-the pair (`localPairTick_iff_steeredPairNoSignal`, a two-line equivalence), so no signalling is not removed as an
-input; it is restated as ensemble additivity, that a tick adds member by member over whichever readings a far frame
-left, the premise of Gisin's argument. It is read from axioms 1b and 3a, not derived from them (see the named readings
-in section 1). The mathematical core is Jensen's functional equation, Q(c + v) + Q(c − v) = 2Q(c), whose solutions on
-the integers are affine (`midpoint_affine`). *Corollary:* if also P(x, l, r) = P(x, r, l), then on dial 0
-P(x, l, r) = P(0, 0, 0) + n·((l − x) + (r − x)) with n = P(0, 1, 0) − P(0, 0, 0) (`mirror_equal_strength`).
+The other way round holds too: every such step has its own zero and motion and hides its order.
 
-*In plain words:* a pull that reads only the cell and its neighbours, keeps the cell's own zero and adds up member by
-member is the cell's rest met with a meeting of its two differences, on every dial, counted in the dial's steps.
+Lean: `FarStepAndRest.step_hides_order_if_and_only_if_tick_of_rest_and_gaps`, for every X at once, so for every dial k. For any finite number of neighbours, on whole numbers:
+`KeptSquares.every_clock_hides_order_if_and_only_if_rest_and_gaps`. *Corollary:* a pull that favours neither neighbour is, on dial 0, P(x, l, r) = P(0, 0, 0) + n·((l − x) + (r − x)) with
+n = P(0, 1, 0) − P(0, 0, 0) (`OwnZeroTick.mirror_equal_strength`, which asks that the pull sends no signal; that is the hidden order again,
+`HiddenOrderGivesThePull.tick_hides_order_if_and_only_if_pull_has_no_signal`).
 
-**Bounds kept.** On dial k, with totals in the dial's values instead of its steps (X = ℤ with ∘ = ∘ₖ and s the
+*What carries the weight:* the hidden order, on tables where two far clocks share a step. Where each clock keeps only its own readings, nobody can tell the order whatever the pull is, bent ones too. One shared step at a
+time is enough, if the order stays hidden with it at each of three places in turn: left, right and now here, each against before there
+(`OneTiedStep.pull_has_no_signal_when_order_hidden_with_one_tied_step`). With only two of the three, bent pulls pass (checked by numbers, not in Lean).
+The statement above asks it of every table. The reading speaks of the two clocks' own parts with one step more in any one cell, and for a clock's tick the two are the same demand
+(`OneTiedStep.tick_hides_order_if_and_only_if_hidden_with_one_tied_step`).
+
+*Which numbers it speaks of:* single whole numbers, not averages. The pull is one rule for every whole number it meets, so what comes out holds for the times that clocks show, which is how axioms 3b and 3c use it.
+A cell of the shared table is a whole number too, but it belongs to the two readings together and is not the time of either clock alone. Averages follow: taken by counts of steps, and landing on a step, the tick of
+the average is the average of the ticks (`HiddenOrderAndAverages.tick_hides_order_if_and_only_if_tick_keeps_average`).
+
+*It is a trade.* The older condition, *ensemble additivity*, says that a tick adds up member by member over many runs, whichever way a far cell was read, with the pull acting on each run's average. For a clock's tick the two
+are one condition (C165), so nothing is had for free: what changes is that it speaks of single numbers. The older statement is still proved, as a fact about averages (`OwnZeroTick.pull_is_meeting_local_on`).
+
+*Still open:* why two far clocks would share a step, and why each would tick on every page of what they share.
+
+*The theorem under it:* whatever trades places with a far step that adds up weighted pages, at least two of the weights not nought, is a rest plus fixed shares
+(`FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`). Here the far step is a clock that coasts, with weights 2 and −1.
+
+**Bounds kept.** They were found with no signalling, which for a pull that keeps its own zero is the hidden order of its tick again (C165), so each pull below that signals also shows its order. On dial k, with totals in the dial's values instead of its steps (X = ℤ with ∘ = ∘ₖ and s the
 identity, which is values counted in steps only for k = 0), the meeting d₁ ∘ₖ d₂ = d₁ + d₂ + k·d₁·d₂ sends a signal
 exactly when k ≠ 0 (`dialMeet_noSignal_iff`): its pair-pick term (axiom 1c) is the cross term (l − x)(r − x), which
 passes every rule taken one at a time and signals (`crossPull_steered_signals`). A cubic pull and sine sync pass
@@ -1000,8 +1022,9 @@ every rule but no signalling (`cubic_pull_signals`). That readings count steps i
 reading, and on dial k the values along a step are evenly spaced only when k·g² = 0
 (`dialMultiple_evenly_spaced_iff`); that this reading must be used is not yet a theorem. *Originally from* nonlinear
 updates signalling (Gisin 1990; Polchinski 1991 on the price of keeping the signals out) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993);
-ours the derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's
-tick as a turn (C121, section 1). Page:
+ours the derivation from own zero, own motion and a hidden order, in core Lean, free of choice. Corollaries that rest on it: a frame's
+tick as a turn (C121, section 1). Pages:
+[3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md) for the proof from the hidden order, and
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
 
 ### 2.13 Records are values: a meeting is the operation (C146 · Lean; from axiom 1, with 2b picking the build)
@@ -1140,6 +1163,42 @@ absorbing element −1/k of (R, ∘ₖ); ours: the reading of 7c as a property o
 a pair from its flip, in core Lean, free of choice and of real numbers. Page:
 [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 15.
 
+### 2.16 A step on arrows whose order is hidden takes fixed shares (C152 · Lean; from the named readings *a hidden order*, *a far step that adds* and *any two pages can share a table*, the last two put in by hand)
+
+A core result since Dec 29, 2026.
+
+*In plain words:* far away, two pages of arrows are turned into their sum and their difference. Here, a rule rewrites each page. If nobody can tell which came first, the rule takes fixed shares of what it reads and adds
+them up. It has no rest.
+
+**Statement.** Let a rule f turn a list of whole-number arrows into another list, page by page. Let the far step turn two pages (u, v) into (u + v, u − v). Then the shared table comes out the same whichever came first, on every
+two pages, exactly when
+
+  **f(w) = Σᵢ f(eᵢ)·wᵢ,**
+
+with eᵢ the unit arrows. If f also keeps the total of the squares, up to one scale, its columns stand at right angles and are equally long.
+
+Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept`; the adding alone, `HiddenOrderForcesAdding.hidden_order_forces_adding`.
+
+*What it stands on:*
+
+- *A hidden order,* parts (b) and (c): the rule acts on each page by itself, and the table shows no first. What the table shows is each arrow with its sign. Less is enough: it still holds if only the size of each number can be read.
+- *A far step that adds,* put in by hand. Half a clock's tick on the far path would do in its place, where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
+- *Any two pages can share a table,* put in by hand for pages longer than two whole numbers. Two far cells of arrows share one table by 2.10, and it may be tied. For two paths of two whole-number values each, one meeting can leave
+  any tie (`SharedTimePath.every_tie_from_one_meeting`; 2.10's corollary on entanglement), so there the reading is proved. The ties are needed. On a table made of the two ends' own arrows alone, some bent steps hide their order too
+  (`OneTiedStep.bent_step_hides_order_on_own_arrows`, [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)).
+- *Signed whole numbers:* the sign comes with the undo (2.12), and the proof covers arrows made of whole numbers. A complex arrow counts as two of them, one for each part. The shares are then shares of the parts: nothing here makes the rule treat a complex arrow as one number.
+
+*What it speaks of:* arrows, neither averages nor the times that clocks show. *What it doesn't give:* that a step keeps the total of the squares, which stays an *if*; how a path's arrow is made from clocks; or a reason for
+the joint product: 2.10's own table leans on records that add (C105), and this result doesn't close that.
+
+*The theorem under it* is 2.11's too: whatever trades places with a far step that adds up weighted pages, at least two of the weights not nought, is a rest plus fixed shares, and the rest stays only where the weights total one
+(`FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`). A clock that coasts has weights 2 and −1, so a clock can keep a rest. Two added pages have 1 and 1, so arrows can't. That is why these are two results: the
+pull needs own zero and own motion and no adding put in, and the arrows need the adding and a table for every two pages.
+
+*Originally from* steps that don't add being able to signal (Gisin 1990; Simon, Bužek and Gisin 2001; Polchinski 1991 on the price of keeping the signals out) and the functional equation of Fischer and Muszély (1967); ours one
+statement about two orders of two far steps, for any rule, in core Lean, free of choice. Pages: [3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md),
+[3.3.3.4.24](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md).
+
 ### Physics corollaries of the math core results
 
 Each reads a heading of Part I as physics, so it sits here and not under that heading.
@@ -1160,7 +1219,10 @@ The rows of [Part I's audit](#one-job-each-what-holds-up-the-math-axioms-and-cor
 
 | Piece | Kind | One job? | What it could become, and what that would take |
 |---|---|---|---|
-| 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the proof of 2.11 (axiom 6 until Dec 18) uses it. |
+| 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the setting of 2.11 (axiom 6 until Dec 18) uses it: a step reads the clock and its neighbours only. |
+| a hidden order | named reading | a chain of three | Adopted Dec 29, 2026. One demand on one table: (a) and (b) say what the table is, (c) makes the demand. Each part has its letter, and a result names the parts it uses. For clocks (a) and (b) need a reason; with one, (c) alone would be left to assume. |
+| a far step that adds | named reading, put in by hand | yes | Adopted Dec 29, 2026. Says what one far step does. It could be earned from half a clock's tick, once it is settled how a path's arrow is made from clocks. |
+| any two pages can share a table | named reading, put in by hand for longer pages | yes | Adopted Dec 29, 2026. Says which shared tables there can be. Proved for pages of two whole numbers each. For longer ones it could be earned from one meeting, which may make every table up to a common scale, with a reason why a rule treats a scaled table alike. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
 | 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
@@ -1205,7 +1267,12 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026) (C82).
-- **The two named readings that hold up core results, where axioms 6, 7b and 7c stood: ensemble additivity (behind 2.11) and meetings are combined picks (behind 2.13 to 2.15)** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
+- **A hidden order (behind 2.11 and 2.16), a far step that adds and any two pages can share a table (both behind 2.16),** three named readings of section 1, adopted Dec 29, 2026. *The first might come from:* the growing log, if the log fixes all that a
+  pair shares. For clocks that asks for a number in each cell of the shared table; for arrows an entangled pair is already one record with two ends (2.10), on which acts that mix hide their order
+  ([3.3.3.4.13](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md), `SharedTimePath.Act.on_comm`). *The second might come from:* half a clock's tick
+  (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks. *The third* is proved for pages of two whole numbers each
+  (`SharedTimePath.every_tie_from_one_meeting`); for longer ones it *might come from* one meeting, up to a common scale.
+- **Meetings are combined picks (behind 2.13 to 2.15), and where axioms 6, 7b and 7c stood** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
   Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, replacing "values are complex"); rounds 6 and 7 below derived both from
   the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's

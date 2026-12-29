@@ -15,6 +15,30 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: core result 2.11 rests on a hidden order, and 2.16 is new
+
+- **What changed:** five things on AXIOMS.md, adopted by the maintainer.
+  1. *A named reading, a hidden order:* of two steps far apart, neither is first, not even in what the two share. It has three parts: a shared step, every page, no first.
+  2. *A named reading, a far step that adds,* put in by hand: far away, a step can turn two pages of arrows into their sum and their difference.
+  3. *A named reading, any two pages can share a table:* any two pages of arrows, of any length, can stand in one table that two far ends share. It is proved for pages of two whole numbers each, and put in by hand for longer ones.
+  4. *Core result 2.11,* a pull is a meeting, rests on the first reading, with own motion (2c) beside own zero (2b) and locality (3a), in place of *ensemble additivity*. The form of the pull is the same, word for word.
+  5. *Core result 2.16,* a step on arrows whose order is hidden takes fixed shares, is new. It rests on all three readings.
+
+  The proposal behind it, one result with two halves (Dec 26, 2026), leaves "Under review". *Ensemble additivity* stays a named reading that no core result rests on.
+- **Why:** it is the likeliest picture of what the theory is after, one root under both the quantum and the relativity side. It is adopted as that, and not because it is derived.
+- **What it fixed:** 2.11 speaks of single numbers, which is how axioms 3b and 3c use it; its proof used to let the pull act on an average that no clock need show. It holds for any finite number of neighbours, on whole numbers. Quantum
+  theory's side has a core result beside it, by the same theorem.
+- **What it broke or put at risk:** nothing adopted. For a clock's tick the new condition is exactly as strong as the old one (C165), so it is a trade and not a gain. Four things have no reason yet: why two far-apart clocks would share
+  a step, why each would tick on every page of what they share, why a far step would add, and why any two pages longer than two whole numbers could share a table. Two far steps whose order shows in what they share would count against it. Two working pages lean on *ensemble additivity* and name it
+  themselves now: 3.3.3.4.1, for uneven pairs, and 4.5.6.2, for counts that follow an average.
+- **What was corrected on the way:** one shared step is enough for a straight pull only if the order stays hidden with it at each of three places in turn: left, right and now here, each against before there. Core result 2.16 was first drafted as needing only the first two readings; its proof uses every two pages of arrows, and the meetings
+  proved so far make them all only for pages of two whole numbers each. The introduction of section 2 said that 2.9 and a corollary of 2.10 rest on 2.11. They don't.
+- **Under review, changed in wording:** *a pull on the time each clock shows* (the kept squares) asks for less now, since 2.11 speaks of single numbers: left to derive are pushes that are returned, and nothing pulled when all clocks agree. *An event's
+  action turns the arrow* names the hidden order where it named ensemble additivity.
+- **Pages and claims affected:** docs/AXIOMS.md; claims C121, C152 and C165; pages 3.3.3.4.1, 3.3.3.4.5, 3.3.3.4.21 to .25, .27, .34, .36, .37, .39, 4.4.36 and 4.5.6.2; README.md; the lists and the two pictures of the axioms. Comments
+  only in Lean: no theorem is new or changed.
+- **Commit:** this push.
+
 ## Dec 29, 2026: what a point is and what a particle does, under review
 
 - **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in two parts: a point is a unit of the grid and not a particle; and a particle passes from point

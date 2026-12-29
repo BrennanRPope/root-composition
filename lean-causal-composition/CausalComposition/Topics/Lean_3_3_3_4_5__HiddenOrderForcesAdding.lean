@@ -3,7 +3,7 @@
   ======================================
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md, checks.py.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom. Core result 2.16 rests on this, with three named readings (docs/AXIOMS.md).
 
   A joint table holds an arrow, a list of whole numbers, on each far branch. Two events, neither before the other, write on it: `here` applies a rule f to every branch by itself, `there` replaces two branches u, v by u + v, u − v.
   1. `hidden_order_forces_adding`: these are the same. The two write orders give the same readings on every table, when a reading hides no more than a sign; f adds; f trades places with every far whole-number matrix.

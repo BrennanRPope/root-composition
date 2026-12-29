@@ -4,7 +4,7 @@
 
 **What this is.** [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) found that two far-apart clocks need one step that belongs to both, or a bent pull gets through. [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) got such a step from two events placed by hand. This page tries to do without the hand: let the two share **one action**, like two bodies that push on each other, and see which pulls are left. Parent: [3.3.3.4](../README.md).
 
-**The answer: yes, with one condition.** Let both clocks tick on what the action gives, page by page. If two of the steps they share have no common measure but one, only a straight pull hides the order of the ticks. If they are all even, a zigzag pull gets through as well, and for pulls that read one gap the full list is proved. All of this is proved in Lean. **The same shared step ties two arrows.** What is not gained: that ticking page by page is still assumed, and with it the demand on the pull is worth exactly ensemble additivity, as before.
+**The answer: yes, with one condition.** Let both clocks tick on what the action gives, page by page. If two of the steps they share have no common measure but one, only a straight pull hides the order of the ticks. If they are all even, a zigzag pull gets through as well, and for pulls that read one gap the full list is proved. All of this is proved in Lean. **The same shared step ties two arrows.** What is not gained: that ticking page by page is still assumed, and with it the demand on the pull is worth exactly ensemble additivity, as before. (Ticking page by page is part (b) of the named reading *a hidden order*, which core result 2.11 rests on since Dec 29, 2026.)
 
 ## The picture
 

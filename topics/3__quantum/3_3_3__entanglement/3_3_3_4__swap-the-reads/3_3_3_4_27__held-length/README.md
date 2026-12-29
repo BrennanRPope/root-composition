@@ -117,7 +117,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_27__HeldLength.lean`](.
 ## Assumptions
 
 - Finitely many hands, whole numbers. Strengths that are fractions are taken in by growing everything by a common number.
-- The order is hidden from a far step that adds weighted pages, at least two of the weights not nought. It is asked on all whole-number pages, not only on pages that hold hands. That is how 3.3.3.4.24 states it. (That page also holds a proposal for core result 2.11, under review. The theorems here take the hidden order as a condition and rest on nothing that isn't adopted.) Asked on hands alone it would be a weaker demand, and that isn't looked at.
+- The order is hidden from a far step that adds weighted pages, at least two of the weights not nought. It is asked on all whole-number pages, not only on pages that hold hands. That is how 3.3.3.4.24 states it. (The theorems here take the hidden order as a condition. It is a named reading since Dec 29, 2026, under core results 2.11 and 2.16.) Asked on hands alone it would be a weaker demand, and that isn't looked at.
 - "Held" means the same whatever the hands show, not a given number.
 - For clocks: the arrow goes on straight, twice now less before, part by part, and not by turning as before, which would keep the length ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md) has both). The pull hides its order from the same far step, has a zero of its own, and doesn't ask what the clock showed before.
 - For the path: the tick of 3.3.3.4.19 with both its numbers not nought, at a cell whose next cell is another one.

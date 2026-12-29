@@ -172,7 +172,7 @@ theorem pull_has_no_signal_when_order_hidden_on_sharedAction {D : StepCoords X} 
   rw [flat]; exact affine_pairNoSignal _ _ _
 
 /-- **It is ensemble additivity again, seen from the action.** Plain words: take any action with two shared steps that have no common measure but one. Two clocks that tick page by page on what
-it gives hide their order exactly when their pull adds up member by member, which is what core result 2.11 assumes. So the shared action takes out what was placed by hand, and asks no
+it gives hide their order exactly when their pull adds up member by member, which is what core result 2.11 assumed until Dec 29, 2026. So the shared action takes out what was placed by hand, and asks no
 less of the pull. Formally: `OrderHiddenOnSharedAction D P P S` exactly when `LocalPairTick (pullInSteps D P)`. -/
 theorem order_hidden_on_sharedAction_if_and_only_if_pair_tick_local {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) {S : A → B → Int} {a a' d d' : A} {b b' e e' : B} {m n : Int}
     (one : m * sharedStep S a a' b b' + n * sharedStep S d d' e e' = 1) : OrderHiddenOnSharedAction D P P S ↔ LocalPairTick (pullInSteps D P) :=

@@ -93,7 +93,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   order gives the straight pull ([3.3.3.4.21](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_21__hidden-order-gives-the-pull/README.md)).
 - *Tried:* [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md), in Lean. The first half holds. *Miss:* the second doesn't. Clocks that each keep their own
   readings hide the order whatever pull with its own zero they have, bent ones too.
-- *How it came out:* partly. One step shared by two far-apart clocks makes the pull straight again, and to assume it is worth as much as ensemble additivity. Where they would get it is open; the paths' ties are the place to look.
+- *How it came out:* partly. One step shared by two far-apart clocks makes the pull straight again, and to assume it is worth as much as ensemble additivity. Where they would get it is open; the paths' ties are the place to look. *Since Dec 29, 2026* the hidden order, shared step included, is a named reading under 2.11: assumed, and not drawn from the log.
 - *Known math?* The log's half is confluence. That bent steps are harmless until things are tied is known from quantum theory (Weinberg, Gisin; Polchinski for what it costs to keep the signals out).
 
 ### The log is a log of actions: made of events, with particles as properties of them

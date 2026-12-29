@@ -1,4 +1,4 @@
-"""3.3.3.4.34: what a growing log hides by itself, and what one tied step adds. Whole numbers only; O4 to O6 go through every case, counting by threes."""
+"""3.3.3.4.34: what a growing log hides by itself, and what one tied step adds. Whole numbers only; O4 to O6, and the count in O8, go through every case, counting by threes."""
 import itertools, json, os, random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -77,6 +77,23 @@ passed = [p for p in PULLS if all(here_first(ticks(p), t) == there_first(ticks(p
 MORE = [tied(x, y, near, far) for x in list(itertools.product(range(N), repeat=4))[::4] for y in list(itertools.product(range(N), repeat=4))[::5] for near in range(4) for far in range(4)]
 check("O4 one tied step is enough", set(passed) == FLAT and all(here_first(ticks(p), t) == there_first(ticks(p), t) for p in passed for t in MORE),
       f"of all {len(PULLS)} pulls, {len(passed)} hide their order with one tied step, and they are the {len(FLAT)} straight ones")
+
+# O8: two of the three places aren't enough. A bent pull for each pair of places, on whole numbers, against four far clocks; and the count over every pull, by threes.
+PLACES = {1: "now", 2: "left", 3: "right"}
+TWO = {(2, 3): lambda a, b: a * b, (1, 2): lambda a, b: b * (a - b), (1, 3): lambda a, b: a * (b - a)}
+FAR = [lambda a, b: 0, lambda a, b: 2 * a - b, lambda a, b: a * a * b]
+ROWS = [list(c) for c in itertools.product((-2, 0, 1, 3), repeat=4)]
+def hides_at(near, pull, there):
+    here, far = tick(pull), tick(there)
+    for x, y in itertools.product(ROWS[::5], ROWS[::9]):
+        t = tied(x, y, near, 0)
+        if here([far(t[i]) for i in range(4)]) != far([here([t[i][j] for i in range(4)]) for j in range(4)]): return False
+    return True
+slips = all([near for near in (1, 2, 3) if hides_at(near, pull, there)] == list(two) for two, pull in TWO.items() for there in FAR + [pull])
+count = {two: sum(all(here_first(ticks(p), t) == there_first(ticks(p), t) for t in [tied((0, 0, d, e), (0, 0, 0, 0), near, 0) for d, e in GAPS for near in two]) for p in PULLS) for two in TWO}
+check("O8 two places are not enough", slips and all(n > len(FLAT) for n in count.values()),
+      "with the step at only two of the three places a bent pull passes and fails at the third, against a coasting, a straight and a bent far clock and against its own copy; by threes, "
+      + ", ".join(f"{' and '.join(PLACES[i] for i in two)} let {n} pulls through" for two, n in sorted(count.items())) + f", not {len(FLAT)}")
 
 # O5: the same for steps on arrows with two parts.
 ARROWS = GAPS

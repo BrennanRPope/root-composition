@@ -2,7 +2,7 @@
 
 # A hidden order gives the pull
 
-**What this is.** Neighbouring clocks pull on each other, and core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says the pull is a straight line: so much for each step of gap. That result leans on a named reading, *ensemble additivity*, which is the same as no signal through a pair of neighbours. This page gets the straight line from something the quantum pages already use: nobody can tell which of two far-apart steps came first. Parent: [3.3.3.4](../README.md).
+**What this is.** Neighbouring clocks pull on each other, and core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says the pull is a straight line: so much for each step of gap. Until Dec 29, 2026 that result leaned on a named reading, *ensemble additivity*, which is the same as no signal through a pair of neighbours. Since then it rests on what this page is about. This page gets the straight line from something the quantum pages already use: nobody can tell which of two far-apart steps came first. Parent: [3.3.3.4](../README.md).
 
 **Dec 25, 2026. Proved, in Lean, for every dial in one argument.** Take any pull that keeps its own zero, and let a clock use it: the clock goes on as it went, and the pull is added. Use the same clock at two far-apart ends of a shared record. The record hides which end ticked first **exactly when the pull sends no signal**, and exactly when it is a straight line in steps.
 
@@ -26,7 +26,7 @@ Lean, with no real numbers and no choice: [`Lean_3_3_3_4_21__HiddenOrderGivesThe
 
 **Then these are the same:**
 1. **the order is hidden** (`HidesItsOrder`): on every table with a value for each thing read here and each thing read there, the tick here and then there writes the same value as the tick there and then here;
-2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rests on (`tick_hides_order_if_and_only_if_pull_has_no_signal`), with its totals counted in steps, as 2.11 has them. In the dial's own values a pull can signal off dial zero (`OwnZeroTick.dialMeet_noSignal_iff`);
+2. **no signal** (`OwnZeroTick.PairNoSignal`), the condition 2.11 rested on until Dec 29, 2026 (`tick_hides_order_if_and_only_if_pull_has_no_signal`), with its totals counted in steps, as 2.11 has them. In the dial's own values a pull can signal off dial zero (`OwnZeroTick.dialMeet_noSignal_iff`);
 3. **the straight line**: P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r), with t built by ∘, ⊖ and e alone, 2.11's conclusion (`tick_hides_order_if_and_only_if_pull_built_from_gaps`). At dial zero: P(x, l, r) = q + n·(l − x) + m·(r − x).
 
 **Own motion is not a condition on the pull.** A step keeps its own zero and its own motion (axioms 2b and 2c) exactly when it is the tick of a pull with its own zero (`step_keeps_zero_and_motion_if_and_only_if_tick_of_pull`).
@@ -76,7 +76,7 @@ Q(2z − u) + Q(u) = 2·Q(z), for the pull Q as a function of the two gaps, in s
 **No circle.** The proof that a hidden order gives no signal uses the pull's own zero, the shared table and arithmetic. It never assumes no signalling or ensemble additivity, and doesn't use 2.11's conclusion. The step from no signal to the straight line is 2.11's own last step (`OwnZeroTick.pull_is_meeting_on`), which takes no signalling as its condition.
 
 **What it could become**
-- *2.11 resting on the hidden order instead of ensemble additivity.* For single values on the record nothing in the mathematics stands in the way now: the two are equivalent for the tick of every pull 2.11 speaks of. What it would take is the maintainer's word, since it changes what a core result rests on. No axiom page changes with this page. *Since Dec 26, 2026* a proposal for it, under review, is on [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md).
+- *2.11 resting on the hidden order instead of ensemble additivity.* For single values on the record nothing in the mathematics stands in the way now: the two are equivalent for the tick of every pull 2.11 speaks of. What it would take is the maintainer's word, since it changes what a core result rests on. No axiom page changes with this page. *Adopted Dec 29, 2026:* 2.11 rests on the hidden order now, by the shorter proof on [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md).
 - *Clock readings that are averages.* Ensemble additivity speaks of averages over many runs; the table here holds single values. What it would take: a bridge from one to the other, or keeping the old reading for averages only. *The bridge is built* on [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) for a clock's tick, on one condition: the order has to be hidden on the averages themselves, taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 - *More than one kind of step on a dial.* Here, as in 2.11, all values come from one step. What it would take: the same table on every value of a dial that has an undo.
 

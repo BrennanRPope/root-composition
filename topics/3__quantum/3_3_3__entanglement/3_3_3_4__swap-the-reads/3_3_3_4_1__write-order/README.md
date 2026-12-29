@@ -84,7 +84,7 @@ What that still takes:
 
 1. **The starts are spread evenly,** as many turned as unturned. That is the typical start of C59, put in and not derived.
 2. **Only what such a turn leaves alone can be read.** Axiom 2b suggests this for the start of a pair; it doesn't say it.
-3. **An even pair.** For a lopsided one the answers aren't half and half, and this argument is silent. There no signalling rests on ensemble additivity, the reading behind core result 2.11, as before.
+3. **An even pair.** For a lopsided one the answers aren't half and half, and this argument is silent. There no signalling rests on the named reading *ensemble additivity* ([AXIOMS](../../../../../docs/AXIOMS.md)): a tick adds up member by member over the runs. (It was the reading behind core result 2.11 until Dec 29, 2026.)
 
 ## What it could become
 

@@ -5,9 +5,9 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_22__hidden-order-and-averages/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom.
 
-  Core result 2.11 rests on ensemble additivity: a tick adds member by member over the readings a far frame leaves. Each of those readings is itself an average over what the state still allows (`OwnZeroTick.pairReading`), and the pull acts on that average.
+  Core result 2.11 rested on ensemble additivity until Dec 29, 2026: a tick adds member by member over the readings a far frame leaves. Each of those readings is itself an average over what the state still allows (`OwnZeroTick.pairReading`), and the pull acts on that average.
   Every average here is an average of counts of steps (`StepCoords.toSteps`). On dial zero these are the values' own averages; on other dials they are not.
-  1. `tick_hides_order_if_and_only_if_pair_tick_local`: for any pull with its own zero, on every dial, a hidden order is 2.11's second condition as it is written.
+  1. `tick_hides_order_if_and_only_if_pair_tick_local`: for any pull with its own zero, on every dial, a hidden order is 2.11's second condition as it was written then.
   2. `tick_hides_order_if_and_only_if_tick_keeps_average`: and it says that the tick of an average is the average of the ticks.
   3. The bounds. `hidesItsOrderOn_even_tick_pullBetweenSteps`, `not_hidesItsOrder_tick_pullBetweenSteps`: asked of single readings only, a hidden order says nothing about a rule on averages. `variance_of_left_gap_in_flat_and_joined_frame`: a second thing that a rule on averages could read, shown as far as its values. `average_of_pulls_never_shows_far_frame`: if a run averages the pulls instead, ensemble additivity holds for every pull, bent ones too (`not_hidesItsOrder_tick_squaredGap`). `not_keepsAverage_larger_clock`, `not_keepsAverage_oddOrEven`: without a clock that coasts, averages ask for more than a hidden order.
 
@@ -23,7 +23,7 @@ variable {X : Type}
 
 /-! ## A. Core result 2.11's own condition -/
 
-/-- **A hidden order is ensemble additivity, as 2.11 has it.** Plain words: use a clock's tick at two far-apart ends. Nobody can tell which end ticked first exactly when the pull adds up the same over the runs, whichever way the far cell was read. In each run the pull acts on the average gap that the far reading left. Formally: `HidesItsOrder (tick D P) ↔ LocalPairTick (s ∘ P e ∘ s⁻¹)`, the second being word for word the condition of `OwnZeroTick.pull_is_meeting_local_on`. -/
+/-- **A hidden order is ensemble additivity, as 2.11 had it until Dec 29, 2026.** Plain words: use a clock's tick at two far-apart ends. Nobody can tell which end ticked first exactly when the pull adds up the same over the runs, whichever way the far cell was read. In each run the pull acts on the average gap that the far reading left. Formally: `HidesItsOrder (tick D P) ↔ LocalPairTick (s ∘ P e ∘ s⁻¹)`, the second being word for word the condition of `OwnZeroTick.pull_is_meeting_local_on`. -/
 theorem tick_hides_order_if_and_only_if_pair_tick_local {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) : HidesItsOrder (tick D P) ↔ LocalPairTick (pullInSteps D P) :=
   (tick_hides_order_if_and_only_if_pull_has_no_signal zero).trans ((localPairTick_iff_steeredPairNoSignal _).trans (steeredPairNoSignal_iff_pairNoSignal _)).symm
 

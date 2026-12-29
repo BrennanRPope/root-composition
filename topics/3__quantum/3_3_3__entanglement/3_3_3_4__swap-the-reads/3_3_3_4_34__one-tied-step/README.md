@@ -4,7 +4,7 @@
 
 **What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other: by a straight line in the gaps. A [proposal under review](../3_3_3_4_24__far-step-and-rest/README.md) would have it rest on a *hidden order*: the same step at two far ends of one shared table never shows which went first. This page asks whether the growing log gives that, so that nobody has to assume it. Parent: [3.3.3.4](../README.md).
 
-**The answer: the log hides the order, but not enough of it to make the pull straight.** What is missing can be named: one step that two far-apart clocks share. **To assume it is worth exactly as much as today's assumption, ensemble additivity,** so by itself it is no gain. What is gained is that the missing thing is now something in the world to look for, a tie between two clocks. The proposal stays under review, and no axiom page changes with this page.
+**The answer: the log hides the order, but not enough of it to make the pull straight.** What is missing can be named: one step that two far-apart clocks share. **To assume it is worth exactly as much as ensemble additivity,** which core result 2.11 rested on when this was written, so by itself it is no gain. What is gained is that the missing thing is now something in the world to look for, a tie between two clocks. *Since Dec 29, 2026* 2.11 rests on the named reading *a hidden order*, and the shared step is its part (a).
 
 ## The picture
 
@@ -32,7 +32,7 @@ So the hidden order comes free of charge where it asks nothing, and it asks some
 - *Let the table's last entry, after both ticks, be one event of its own.* It can be written along the rows or along the columns. To call the two results one number is the hidden order itself, word for word. That is the circle, and it was on the list below.
 - *Count over many runs,* with the two clocks matched as you like, as [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md) counts its pairs. In each run the readings are each clock's own, so step 2 holds run by run, for bent pulls too (check O6). To say that the pull acts on the *average* reading instead is ensemble additivity again ([3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md)).
 
-**6. Ask for as little as possible.** Take own readings everywhere and add a single step in a single entry. That is already enough: a clock's tick hides its order on **every** shared table exactly when it does with **one tied step** (`tick_hides_order_if_and_only_if_hidden_with_one_tied_step`, for any pull with its own zero, on every dial). The far clock may even pull by another rule than the one here (`pull_has_no_signal_when_order_hidden_with_one_tied_step`).
+**6. Ask for as little as possible.** Take own readings everywhere and add a single step in a single entry. That is already enough: a clock's tick hides its order on **every** shared table exactly when it does with **one tied step** (`tick_hides_order_if_and_only_if_hidden_with_one_tied_step`, for any pull with its own zero, on every dial). The far clock may even pull by another rule than the one here (`pull_has_no_signal_when_order_hidden_with_one_tied_step`). The order has to stay hidden with the step at each of three places in turn: left, right and now here, each against *before* there. With only two of the three, bent pulls pass (check O8).
 
 *Why, in one line.* Tie the far clock's reading *before* to one reading here. A clock that goes on as it went counts "before" backwards, so a step up there comes back as a step down here. The order stays hidden only if the pull changes by equal amounts up and down:
 
@@ -100,7 +100,7 @@ The first result needs nothing of a value but that two of them can be put togeth
 - *The tie from one shared action.* [3.3.3.4.36](../3_3_3_4_36__one-shared-action/README.md) gets the step from how a push between the two changes with their places, with nothing placed by hand, and says which steps are enough.
 - *The tie from the paths.* If a clock is made of paths ([3.3.3.4.32](../3_3_3_4_32__each-path-adds-its-motion/README.md)), two clocks could inherit a tied step from paths that have met. It would take a proof that a tie between arrows shows in the clocks' readings as a step in one entry. Then the straight pull would come from the quantum side. Not every road is open: a shared tick of the readings themselves doesn't do it, as said above.
 - *Open question: is the shared step the entanglement itself, and does it belong to the place where the two met?* On the quantum side a tie needs a shared meeting in both pasts (3.3.3.4.10). Nothing here shows that for clocks. [3.3.3.4.35](../3_3_3_4_35__log-of-events/README.md) takes it up.
-- *The proposal's wording.* 3.3.3.4.24 could name a tied step in place of every table. That would say more plainly what is assumed, and assume no less of the pull. It is for the maintainer to decide.
+- *The wording.* To name a tied step in place of every table says more plainly what is assumed, and assumes no less of the pull. *Taken up Dec 29, 2026:* the named reading *a hidden order* says it so.
 - *Other ties.* Whether a tie of another shape is enough, say two entries at once, isn't looked at here.
 
 ## Set down before the proof

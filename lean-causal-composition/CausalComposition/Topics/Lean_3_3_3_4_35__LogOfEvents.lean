@@ -176,7 +176,7 @@ theorem farTick_is_tick_of_pull_seenFromHere {D : StepCoords X} {P : X → X →
 
 /-- **What has to be assumed for the shared step to bind the pull.** Plain words: let two clocks that have met three times, and disagreed by one step in between, both
 tick on the table of what they read since they last met, page by page, and let the same be written whichever ticks first. A pull with its own zero does that exactly
-when it adds up member by member, which is what core result 2.11 assumes today. So the events give the step, and this is what they don't give. Formally: the two
+when it adds up member by member, which is what core result 2.11 assumed until Dec 29, 2026. So the events give the step, and this is what they don't give. Formally: the two
 routes agree on every such table exactly when `LocalPairTick (pullInSteps D P)`. -/
 theorem page_ticks_hide_order_if_and_only_if_pair_tick_local {D : StepCoords X} {P : X → X → X → X} (zero : KeepsZero D P) :
     (∀ (x y : Read → X) (here there : Meeting → X) (near₀ : Read), near₀ ≠ .before →
