@@ -1,4 +1,4 @@
-"""Checks for 4.1.7.7: what a particle needs if points are units of a grid and particles pass across them. Counts of
+"""Checks for 4.1.7.7: whose count is a particle's age, if points are units of a grid and particles pass across it. Counts of
 zigzags are exact; the averages in A3 and A4 are floats made from them. Each line says what was tried, and the script
 fails if one doesn't hold."""
 from fractions import Fraction as F
@@ -32,7 +32,7 @@ def average_turns(rows, speed, weight):
     return sum(t * a for t, a in lengths.items()) / sum(lengths.values())
 
 
-# M: a pattern moves and the points stay
+# M: a pattern moves from point to neighbour
 size = 12
 before, now = [0] * size, [0] * size
 before[2] = now[3] = 1
