@@ -18,8 +18,8 @@ It is not an axiom, and nothing adopted rests on it. The physics is known. The m
 
 | Step | Picture | Equation | Standing |
 |---|---|---|---|
-| All arrows alike for whoever goes along | a field of clocks set alike; seen from the ground, if it runs, they are staggered | crowd(event + step) = crowd(event) for a step that takes the runner no time | **the crowd rule, under review** |
-| Along the run the arrow turns with the ticks | the hand goes round | turned by count(tick) for each own tick | allowed in [the test](../README.md#3-what-may-be-used) |
+| All arrows alike for whoever goes along | a field of clocks set alike; seen from the ground, if it runs, they are staggered | crowd(event + step) = crowd(event) for a step that takes the runner no time | **the crowd rule, under review** (`AllAlikeForWhoRunsAlong`) |
+| Along the run the arrow turns with the ticks | the hand goes round | turned by count(tick) for each own tick | allowed in [the test](../README.md#3-what-may-be-used), and no part of the crowd rule (`TurnsWithTheTicks`) |
 | At a post | a running crowd brings more turns | turns in a time t: count(tick)·γ·t (`crowd_turns_at_a_post`) | follows |
 | Down the ramp the arrows of all roads add | each road brings the turn of a moment ago | sum turned = turned sum (`turning_is_kept_down_the_ramp`) | allowed in the test |
 | So | both posts see the same | count(high)·γ(high) = count(low)·γ(low) (`arrows_run_only_balanced_roads`) | follows, exactly |
@@ -57,7 +57,7 @@ Set down beforehand: a pass needed the allowed pieces alone; a part pass, one mo
 1. **Add one arrow for each moment of setting off.** Known as the sum over paths. The arrows line up at the right moment, but only near it: four times the turning halves the width ([checks](checks_output.txt)). It takes a limit, and a rule that things go where arrows line up. **A miss.**
 2. **The crowd and the ramp,** above. Exact. **A part pass.** In the check, ramps drawn at random all give the speed of the road of most ticks, six tenths of light's speed.
 
-*A wording that didn't hold up:* said of things at rest alone, the rule is shorter: all arrows point the same way. Things that run then follow (`in_step_of_alike_at_rest_seen_by_who_moves`), but only if every observer reads the same arrows off the whole crowd, and 4.1.7 assumes that for the mark of a step only. That would be a second new rule. So the rule is stated for things that run.
+*A wording that didn't hold up:* said of things at rest alone, the rule is shorter: all arrows point the same way. Things that run then follow (`alike_for_who_runs_of_alike_at_rest`), but only if every observer reads the same arrows off the whole crowd, and 4.1.7 assumes that for the mark of a step only. That would be a second new rule. So the rule is stated for things that run.
 
 ## 5. Checks
 

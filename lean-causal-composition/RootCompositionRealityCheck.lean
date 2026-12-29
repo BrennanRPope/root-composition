@@ -420,7 +420,7 @@ theorem log_undone : ∀ x, logBack (logStep x) = x ∧ logStep (logBack x) = x 
 Page 4.1.7.8 has an acceptance test in which one count of ticks has to give a clock's gain (G5) and a neutron's phase
 (G13). It is in the ordinary build, which doesn't have Reality Check, so it says the two targets in the project's own
 fractions. Here it is proved that they ask for the same, on both sides. No answer below rests on this, and no label changes: the test is passed
-only with a proposed rule that is under review (docs/AXIOMS.md). -/
+only in part, with a proposed rule that is under review (docs/AXIOMS.md). -/
 
 /-- The clock half of the test as Reality Check's pieces: a place is a height, its potential is the fall rate times the height,
 and a clock's rate there is `rate`. The pieces that G5 doesn't read are left empty. -/
@@ -530,7 +530,7 @@ def answers : List Answer := [
   { id := "G11", evidence := .notYet,
     note := "Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven." },
   { id := "G13", evidence := .notYet,
-    note := "Not met. An acceptance test on page 4.1.7.8 gives the measured phase and the gain of a higher clock (G5) from one count of ticks, but only with a proposed rule that is under review (docs/AXIOMS.md), so nothing is claimed for it here." },
+    note := "Not met. An acceptance test on page 4.1.7.8 gives the measured phase and the gain of a higher clock (G5) from one count of ticks, but only with a proposed rule that is under review (docs/AXIOMS.md) and with a reading put in by hand, that a neutron's arrow counts ticks as a clock does. That reading is disputed (Wolf and others, arXiv:1012.1194). So nothing is claimed for it here." },
   { id := "G14", evidence := .notYet,
     note := "Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here." },
   -- Light, the speed limit and moving frames

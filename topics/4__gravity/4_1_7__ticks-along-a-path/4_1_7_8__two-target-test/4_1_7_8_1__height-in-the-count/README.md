@@ -66,7 +66,7 @@ None of the pieces on record gives the dependence on height without a change.
 ## 6. Checks
 
 - **Not hollow:** some count and some falls keep all the assumptions at once (`assumptions_hold_together`). That count is built to fit and is no evidence for the assumption.
-- **Broken copies fail:** with things falling twice as hard, the proof no longer compiles; nor does it with the top of the neutron's window lowered from 223.98 to 223.70 rad, just below the 223.79 rad that comes out. (Tried by hand.)
+- **Broken copies fail:** with things falling twice as hard, the proof no longer compiles; nor does it with the top of the neutron's window lowered from 223.98 to 223.70 rad, just below the 223.78 rad that comes out. (Tried by hand.)
 - **By hand:** that the ramp's own ticks are the same whenever the descent begins; that roads with fewer ticks than the straight run exist (add bends).
 
 ## Known vs new
@@ -83,7 +83,7 @@ None of the pieces on record gives the dependence on height without a change.
 - **Measured:** things fall at the rate g, taken as even over all heights as the clock target has it, to first order in g·h/c² (`ThingsFall`). An even pull at every height, however great, is the target's own model and not the real Earth.
 - **Being held costs nothing:** a ledge or a ramp that holds the thing up adds no ticks and takes none.
 - **How the count is made:** it hears a height and a step. It hears no moment, so the descent may be slid.
-- The rest is in [the test's table](../README.md#3-what-may-be-used), with the disputed reading of the neutron as a clock.
+- The rest is in [the test's tables](../README.md#3-what-may-be-used), with the disputed reading of the neutron as a clock.
 
 ## Future work
 

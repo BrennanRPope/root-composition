@@ -11,11 +11,11 @@
   counts fewer ticks, so a crowd that rests there is too slow for the post. Only one that runs brings it enough turns.
 
   The crowd rule, proposed and **under review** (docs/AXIOMS.md): a thing left to run on a level is a crowd of arrows, one at
-  every place, all alike for whoever goes along with it. Here it is a hypothesis, `InStepForWhoRunsAlong`. Every result below
-  that speaks of a crowd rests on it.
+  every place, all alike for whoever goes along with it. Here it is a hypothesis, `AllAlikeForWhoRunsAlong`, and it says that
+  one thing. That the arrow turns with the ticks is another hypothesis, `TurnsWithTheTicks`, which the test already allows.
 
   1. `crowd_turns_at_a_post`: how fast such a crowd turns at a post.
-     `in_step_of_alike_at_rest_seen_by_who_moves`: for a thing at rest the rule says that all arrows are alike.
+     `alike_for_who_runs_of_alike_at_rest`: for a thing at rest the rule says that all arrows are alike, seen by who moves.
   2. `turning_is_kept_down_the_ramp`: adding over the roads down the ramp keeps the turning, whatever the roads.
      `arrows_run_only_balanced_roads`: so the count at each level, times how long a tick takes there, is the same.
   3. `counts_the_most_if_and_only_if_balanced`: that balance and most ticks, the assumption of 4.1.7.8.1, are one and the same
@@ -44,10 +44,13 @@ structure TurnsAnArrow (turn : Fraction → K) : Prop where
   together : ∀ a b, turn (a + b) = turn a * turn b
   somewhere : ∃ share, turn share ≠ 1
 
-/-- **A crowd in step for whoever runs along.** Plain words: there is an arrow at every place and moment. Whoever goes along with the thing finds, at each moment of theirs, the same arrow at every place (`alike`). This is the crowd rule, proposed and under review. It names one level, and no second one, no road, no fall and no gain. And along the leg the arrow turns with the leg's ticks (`turned`). Formally: a step (x, y) with leg.x·x = q·leg.y·y is one that takes the runner no time. -/
-structure InStepForWhoRunsAlong (q : Fraction) (turn : Fraction → K) (mark : V → Fraction) (leg : V) (crowd : V → K) : Prop where
-  alike : ∀ event side : V, leg.x * side.x = q * (leg.y * side.y) → crowd ⟨event.x + side.x, event.y + side.y⟩ = crowd event
-  turned : ∀ (event : V) (share : Fraction), crowd ⟨event.x + share * leg.x, event.y + share * leg.y⟩ = turn (share * mark leg) * crowd event
+/-- **All alike for whoever runs along: the crowd rule, proposed and under review.** Plain words: there is an arrow at every place and moment. Whoever goes along with the thing finds, at each moment of theirs, the same arrow at every place. It names one level, and no second one, no road, no fall and no gain. It says nothing of how the arrow turns. For a thing at rest (the leg `tick`) it says that all arrows point the same way at each moment. Formally: crowd(event + side) = crowd(event) for a step (x, y) with leg.x·x = q·leg.y·y, which is one that takes the runner no time. -/
+def AllAlikeForWhoRunsAlong (q : Fraction) (leg : V) (crowd : V → K) : Prop :=
+  ∀ event side : V, leg.x * side.x = q * (leg.y * side.y) → crowd ⟨event.x + side.x, event.y + side.y⟩ = crowd event
+
+/-- **The arrow turns with the ticks.** Plain words: along the leg the arrow turns by what the leg counts, and by a share of it for a share of the leg. It isn't part of the crowd rule. The test's table allows it ("how far one tick turns the arrow"). Formally: crowd(event + share·leg) = turn(share·mark(leg))·crowd(event). -/
+def TurnsWithTheTicks (turn : Fraction → K) (mark : V → Fraction) (leg : V) (crowd : V → K) : Prop :=
+  ∀ (event : V) (share : Fraction), crowd ⟨event.x + share * leg.x, event.y + share * leg.y⟩ = turn (share * mark leg) * crowd event
 
 /-- The square of a leg's ticks, in its time and its place. -/
 theorem square_of_ticks_equal_time_square_less_place_square {q c : Fraction} (light : q * (c * c) = 1) {leg : V} {ticks : Nat} (whole : WholeTicks c leg ticks) :
@@ -56,52 +59,62 @@ theorem square_of_ticks_equal_time_square_less_place_square {q c : Fraction} (li
   rw [← size_is_walls q c light] at size
   rw [← size]; simp only [psize]; constructive_ring
 
-/-- **All arrows alike, for a thing at rest.** Plain words: a thing at rest on a level is a crowd of arrows, one at every place, that all point the same way (`alike`) and turn with the ticks (`turned`). It is the crowd rule, under review, for the case that nobody moves. -/
-structure AllArrowsAlikeAtRest (turn : Fraction → K) (mark : V → Fraction) (crowd : V → K) : Prop where
-  alike : ∀ (event : V) (aside : Fraction), crowd ⟨event.x, event.y + aside⟩ = crowd event
-  turned : ∀ (event : V) (wait : Fraction), crowd ⟨event.x + wait, event.y⟩ = turn (wait * mark tick) * crowd event
-
-/-- **The same crowd, seen by someone who moves.** Plain words: tell the arrows of a thing at rest to someone who passes by. The same arrows are now those of a thing that runs, and they are in step for whoever runs along. So the crowd rule for things that run follows from the one for things at rest, if every observer reads the same arrows off the whole crowd. Page 4.1.7 assumes that for the mark of a step only, so this would be a new use of it. The results below don't lean on this. -/
-theorem in_step_of_alike_at_rest_seen_by_who_moves {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} {mark : V → Fraction} (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
-    {leg frame : V} {ticks : Nat} (whole : WholeTicks c leg ticks) (size : psize 0 q frame = 1) (carried : pmul 0 q ⟨(ticks : Fraction), 0⟩ frame = leg)
-    {atRest crowd : V → K} (alike : AllArrowsAlikeAtRest turn mark atRest) (seen : ∀ event, crowd (pmul 0 q event frame) = atRest event) : InStepForWhoRunsAlong q turn mark leg crowd := by
-  have positive : (0 : Fraction) < ticks := OrderedFieldFacts.natCast_pos.2 whole.1
-  have line := clock_of_straight_run_equal_ticks_times_one_tick light same adds whole
+omit [Lean.Grind.CommRing K] in
+/-- The same arrows, told by someone who moves: what they read at an event is the arrow that a thing at rest has at that event, read in the rest frame. -/
+theorem eq_of_pmul_eq {q : Fraction} {frame : V} (size : psize 0 q frame = 1) {atRest crowd : V → K} (seen : ∀ event, crowd (pmul 0 q event frame) = atRest event) (event : V) :
+    crowd event = atRest ⟨event.x * frame.x - q * (event.y * frame.y), event.y * frame.x - event.x * frame.y⟩ := by
   have size : frame.x * frame.x - q * (frame.y * frame.y) = 1 := by rw [← size]; simp only [psize]; constructive_ring
+  rw [← seen]
+  refine congrArg crowd (Pl.ext ?_ ?_)
+  · simp only [pmul]
+    calc event.x = event.x * (frame.x * frame.x - q * (frame.y * frame.y)) := by rw [size, Fraction.mul_one]
+      _ = _ := by constructive_ring
+  · simp only [pmul]
+    calc event.y = event.y * (frame.x * frame.x - q * (frame.y * frame.y)) := by rw [size, Fraction.mul_one]
+      _ = _ := by constructive_ring
+
+omit [Lean.Grind.CommRing K] in
+/-- **The same crowd, seen by someone who moves.** Plain words: tell the arrows of a thing at rest, all alike, to someone who passes by. The same arrows are now those of a thing that runs, and they are alike for whoever runs along. So the crowd rule (proposed, under review) for things that run follows from the one for things at rest, if every observer reads the same arrows off the whole crowd. Page 4.1.7 assumes that for the mark of a step only, so this would be a new use of it. The results below don't lean on this. -/
+theorem alike_for_who_runs_of_alike_at_rest {q : Fraction} {leg frame : V} {ticks : Nat} (some_ticks : 0 < ticks) (size : psize 0 q frame = 1) (carried : pmul 0 q ⟨(ticks : Fraction), 0⟩ frame = leg)
+    {atRest crowd : V → K} (alike : AllAlikeForWhoRunsAlong q tick atRest) (seen : ∀ event, crowd (pmul 0 q event frame) = atRest event) : AllAlikeForWhoRunsAlong q leg crowd := by
+  have positive : (0 : Fraction) < ticks := OrderedFieldFacts.natCast_pos.2 some_ticks
   have leg_x : leg.x = ticks * frame.x := by rw [← carried]; simp only [pmul]; constructive_ring
   have leg_y : leg.y = ticks * frame.y := by rw [← carried]; simp only [pmul]; constructive_ring
-  have back (event : V) : crowd event = atRest ⟨event.x * frame.x - q * (event.y * frame.y), event.y * frame.x - event.x * frame.y⟩ := by
-    rw [← seen]
-    refine congrArg crowd (Pl.ext ?_ ?_)
-    · simp only [pmul]
-      calc event.x = event.x * (frame.x * frame.x - q * (frame.y * frame.y)) := by rw [size, Fraction.mul_one]
-        _ = _ := by constructive_ring
-    · simp only [pmul]
-      calc event.y = event.y * (frame.x * frame.x - q * (frame.y * frame.y)) := by rw [size, Fraction.mul_one]
-        _ = _ := by constructive_ring
-  refine ⟨fun event side level => ?_, fun event share => ?_⟩
-  · have level : frame.x * side.x = q * (frame.y * side.y) := by
-      refine OrderedFieldFacts.mul_left_cancel_of_ne_zero (OrderedFieldFacts.ne_of_gt positive) ?_
-      calc _ = leg.x * side.x := by rw [leg_x]; constructive_ring
-        _ = _ := by rw [level, leg_y]; constructive_ring
-    rw [back, back event, ← alike.alike ⟨event.x * frame.x - q * (event.y * frame.y), event.y * frame.x - event.x * frame.y⟩ (side.y * frame.x - side.x * frame.y)]
-    refine congrArg atRest (Pl.ext ?_ ?_)
-    · show (event.x + side.x) * frame.x - q * ((event.y + side.y) * frame.y) = event.x * frame.x - q * (event.y * frame.y)
-      constructive_linarith
-    · show (event.y + side.y) * frame.x - (event.x + side.x) * frame.y = event.y * frame.x - event.x * frame.y + (side.y * frame.x - side.x * frame.y)
-      constructive_ring
-  · rw [back, back event, line, ← Fraction.mul_assoc share, ← alike.turned]
-    refine congrArg atRest (Pl.ext ?_ ?_)
-    · show (event.x + share * leg.x) * frame.x - q * ((event.y + share * leg.y) * frame.y) = event.x * frame.x - q * (event.y * frame.y) + share * ticks
-      rw [leg_x, leg_y]
-      calc _ = event.x * frame.x - q * (event.y * frame.y) + share * ticks * (frame.x * frame.x - q * (frame.y * frame.y)) := by constructive_ring
-        _ = _ := by rw [size, Fraction.mul_one]
-    · show (event.y + share * leg.y) * frame.x - (event.x + share * leg.x) * frame.y = event.y * frame.x - event.x * frame.y
-      rw [leg_x, leg_y]; constructive_ring
+  intro event side level
+  have level : frame.x * side.x = q * (frame.y * side.y) := by
+    refine OrderedFieldFacts.mul_left_cancel_of_ne_zero (OrderedFieldFacts.ne_of_gt positive) ?_
+    calc _ = leg.x * side.x := by rw [leg_x]; constructive_ring
+      _ = _ := by rw [level, leg_y]; constructive_ring
+  rw [eq_of_pmul_eq size seen, eq_of_pmul_eq size seen event]
+  refine Eq.trans (congrArg atRest (Pl.ext ?_ ?_)) (alike ⟨event.x * frame.x - q * (event.y * frame.y), event.y * frame.x - event.x * frame.y⟩ ⟨0, side.y * frame.x - side.x * frame.y⟩ ?_)
+  · show (event.x + side.x) * frame.x - q * ((event.y + side.y) * frame.y) = event.x * frame.x - q * (event.y * frame.y) + 0
+    constructive_linarith
+  · show (event.y + side.y) * frame.x - (event.x + side.x) * frame.y = event.y * frame.x - event.x * frame.y + (side.y * frame.x - side.x * frame.y)
+    constructive_ring
+  · show (1 : Fraction) * 0 = q * (0 * (side.y * frame.x - side.x * frame.y))
+    constructive_ring
 
-/-- **How fast a running crowd turns at a post.** Plain words: stand still and let the crowd run by. In a time t the arrow in front of you turns by t times the count of one tick, times how long a tick takes the thing. A thing that runs has slower ticks, and yet brings the post *more* turns, because its crowd is slanted and passes. Formally: crowd(moment + t, post) = turn(t · count(tick) · x/n) · crowd(moment, post), for a leg of n ticks that takes the time x. *Known:* the frequency of a moving thing's wave goes with its energy. -/
+/-- **And its turning, seen by someone who moves.** If the arrows of a thing at rest turn with its ticks, then so do those of the running thing, along its leg. The crowd rule isn't used. -/
+theorem turns_with_ticks_for_who_runs_of_turning_at_rest {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} {mark : V → Fraction} (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark)
+    {leg frame : V} {ticks : Nat} (whole : WholeTicks c leg ticks) (size : psize 0 q frame = 1) (carried : pmul 0 q ⟨(ticks : Fraction), 0⟩ frame = leg)
+    {atRest crowd : V → K} (turned : TurnsWithTheTicks turn mark tick atRest) (seen : ∀ event, crowd (pmul 0 q event frame) = atRest event) : TurnsWithTheTicks turn mark leg crowd := by
+  have line := clock_of_straight_run_equal_ticks_times_one_tick light same adds whole
+  have leg_x : leg.x = ticks * frame.x := by rw [← carried]; simp only [pmul]; constructive_ring
+  have leg_y : leg.y = ticks * frame.y := by rw [← carried]; simp only [pmul]; constructive_ring
+  intro event share
+  rw [eq_of_pmul_eq size seen, eq_of_pmul_eq size seen event, line, ← Fraction.mul_assoc share, ← turned]
+  have size : frame.x * frame.x - q * (frame.y * frame.y) = 1 := by rw [← size]; simp only [psize]; constructive_ring
+  refine congrArg atRest (Pl.ext ?_ ?_)
+  · show (event.x + share * leg.x) * frame.x - q * ((event.y + share * leg.y) * frame.y) = event.x * frame.x - q * (event.y * frame.y) + share * ticks * 1
+    rw [leg_x, leg_y]
+    calc _ = event.x * frame.x - q * (event.y * frame.y) + share * ticks * (frame.x * frame.x - q * (frame.y * frame.y)) := by constructive_ring
+      _ = _ := by rw [size]
+  · show (event.y + share * leg.y) * frame.x - (event.x + share * leg.x) * frame.y = event.y * frame.x - event.x * frame.y + share * ticks * 0
+    rw [leg_x, leg_y]; constructive_ring
+
+/-- **How fast a running crowd turns at a post.** Plain words: stand still and let the crowd run by. In a time t the arrow in front of you turns by t times the count of one tick, times how long a tick takes the thing. A thing that runs has slower ticks, and yet brings the post *more* turns, because its crowd is slanted and passes. Formally: crowd(moment + t, post) = turn(t · count(tick) · x/n) · crowd(moment, post), for a leg of n ticks that takes the time x. It rests on the proposed crowd rule, under review (`alike`). *Known:* the frequency of a moving thing's wave goes with its energy. -/
 theorem crowd_turns_at_a_post {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} {mark : V → Fraction} {leg : V} {ticks : Nat} (whole : WholeTicks c leg ticks)
-    (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) {crowd : V → K} (steady : InStepForWhoRunsAlong q turn mark leg crowd) (moment wait post : Fraction) :
+    (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) {crowd : V → K} (alike : AllAlikeForWhoRunsAlong q leg crowd) (turned : TurnsWithTheTicks turn mark leg crowd) (moment wait post : Fraction) :
     crowd ⟨moment + wait, post⟩ = turn (wait * (mark tick * (leg.x / ticks))) * crowd ⟨moment, post⟩ := by
   have positive : (0 : Fraction) < ticks := OrderedFieldFacts.natCast_pos.2 whole.1
   have square := square_of_ticks_equal_time_square_less_place_square light whole
@@ -110,8 +123,8 @@ theorem crowd_turns_at_a_post {q c : Fraction} (light : q * (c * c) = 1) {turn :
   rw [OrderedFieldFacts.div_def]
   generalize (ticks : Fraction) = n at *
   generalize n⁻¹ = i at *
-  have move := steady.turned ⟨moment, post⟩ (wait * leg.x * (i * i))
-  have side := steady.alike ⟨moment + wait * leg.x * (i * i) * leg.x, post + wait * leg.x * (i * i) * leg.y⟩ ⟨wait - wait * leg.x * (i * i) * leg.x, -(wait * leg.x * (i * i) * leg.y)⟩ ?_
+  have move := turned ⟨moment, post⟩ (wait * leg.x * (i * i))
+  have side := alike ⟨moment + wait * leg.x * (i * i) * leg.x, post + wait * leg.x * (i * i) * leg.y⟩ ⟨wait - wait * leg.x * (i * i) * leg.x, -(wait * leg.x * (i * i) * leg.y)⟩ ?_
   · rw [line] at move
     rw [show moment + wait = moment + wait * leg.x * (i * i) * leg.x + (wait - wait * leg.x * (i * i) * leg.x) by constructive_ring]
     refine Eq.trans (Eq.trans ?_ side) (move.trans (congrArg (turn · * _) ?_))
@@ -141,10 +154,12 @@ theorem turning_is_kept_down_the_ramp {above : Fraction → K} {wait : Fraction}
     rw [turning_is_kept_down_the_ramp steady moment others, show moment + wait - road.1 = moment - road.1 + wait by constructive_ring, steady]
     constructive_ring
 
-/-- **Arrows run the road.** A crowd in step along the high leg and one in step along the low leg. At the foot of the ramp the low crowd is the high one's arrows at the edge, added over the roads down. And something arrives: the low arrow isn't nought. That is said as: it can be cancelled from a product. -/
+/-- **Arrows run the road.** A crowd along the high leg and one along the low leg. Each keeps the proposed crowd rule, under review (`alikeAbove`, `alikeBelow`), and each turns with the ticks (`turnsAbove`, `turnsBelow`). At the foot of the ramp the low crowd is the high one's arrows at the edge, added over the roads down. And something arrives: the low arrow isn't nought. That is said as: it can be cancelled from a product. -/
 structure ArrowsRunTheRoad (q : Fraction) {c : Fraction} (turn : Fraction → K) (count : Fraction → V → Fraction) (high low : Fraction) (road : RoadWithDescent c) (crowdAbove crowdBelow : V → K) (edge foot : Fraction) (ramp : List (Fraction × K)) : Prop where
-  above : InStepForWhoRunsAlong q turn (count high) road.highLeg crowdAbove
-  below : InStepForWhoRunsAlong q turn (count low) road.lowLeg crowdBelow
+  alikeAbove : AllAlikeForWhoRunsAlong q road.highLeg crowdAbove
+  alikeBelow : AllAlikeForWhoRunsAlong q road.lowLeg crowdBelow
+  turnsAbove : TurnsWithTheTicks turn (count high) road.highLeg crowdAbove
+  turnsBelow : TurnsWithTheTicks turn (count low) road.lowLeg crowdBelow
   addedDown : ∀ moment, crowdBelow ⟨moment, foot⟩ = addedDownTheRamp (fun begun => crowdAbove ⟨begun, edge⟩) moment ramp
   arrives : ∃ moment, ∀ a b : K, a * crowdBelow ⟨moment, foot⟩ = b * crowdBelow ⟨moment, foot⟩ → a = b
 
@@ -171,8 +186,8 @@ theorem arrows_run_only_balanced_roads {q c : Fraction} (light : q * (c * c) = 1
     (same : ∀ height, SameForEveryObserver q c (count height)) (adds : ∀ height, AddsAtRest (· + ·) 0 (count height)) {crowdAbove crowdBelow : V → K} {edge foot : Fraction} {ramp : List (Fraction × K)}
     (run : ArrowsRunTheRoad q turn count high low road crowdAbove crowdBelow edge foot ramp) : Balanced count high low road := by
   have ⟨moment, arrives⟩ := run.arrives
-  have up := crowd_turns_at_a_post light road.highWhole (same high) (adds high) run.above
-  have down := crowd_turns_at_a_post light road.lowWhole (same low) (adds low) run.below
+  have up := crowd_turns_at_a_post light road.highWhole (same high) (adds high) run.alikeAbove run.turnsAbove
+  have down := crowd_turns_at_a_post light road.lowWhole (same low) (adds low) run.alikeBelow run.turnsBelow
   have agree (wait : Fraction) : turn (wait * (count high tick * (road.highLeg.x / road.highTicks))) = turn (wait * (count low tick * (road.lowLeg.x / road.lowTicks))) := by
     refine arrives _ _ ?_
     rw [← down, run.addedDown, run.addedDown]
@@ -281,7 +296,7 @@ theorem both_targets_met_on_balance_alone {count : Fraction → V → Fraction} 
     | inr l => rw [l]; exact nought
     | inl h => subst h; exact nonneg_of p2 (by rw [← show _ * _ = _ from even]; exact OrderedFieldFacts.mul_nonneg nought (OrderedFieldFacts.le_of_lt p1))
 
-/-- Each road that things take is run by some crowd of arrows, for some edge, foot and ramp. -/
+/-- Each road that things take is run by some crowd of arrows, for some edge, foot and ramp. This is where the proposed crowd rule, under review, comes into the test. -/
 def RunsAsACrowdOfArrows (q : Fraction) {c : Fraction} {K : Type} [Lean.Grind.CommRing K] (turn : Fraction → K) (count : Fraction → V → Fraction) (Taken : Fraction → Fraction → RoadWithDescent c → Prop) : Prop :=
   ∀ high low road, Taken high low road → ∃ crowdAbove crowdBelow edge foot ramp, ArrowsRunTheRoad q turn count high low road crowdAbove crowdBelow edge foot ramp
 
@@ -302,29 +317,34 @@ variable {K : Type} [Lean.Grind.CommRing K]
 def crowdInStep (q : Fraction) (turn : Fraction → K) (rate : Fraction) (leg : V) (ticks : Nat) (event : V) : K :=
   turn (rate * ((leg.x * event.x - q * (leg.y * event.y)) / ticks))
 
-/-- It is in step for whoever runs along. -/
-theorem crowd_in_step_is_in_step {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} (turns : TurnsAnArrow turn) {mark : V → Fraction} {leg : V} {ticks : Nat} (whole : WholeTicks c leg ticks)
-    (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) : InStepForWhoRunsAlong q turn mark leg (crowdInStep q turn (mark tick) leg ticks) := by
+omit [Lean.Grind.CommRing K] in
+/-- It keeps the crowd rule: all alike for whoever runs along. -/
+theorem allAlikeForWhoRunsAlong_crowdInStep (q : Fraction) (turn : Fraction → K) (rate : Fraction) (leg : V) (ticks : Nat) : AllAlikeForWhoRunsAlong q leg (crowdInStep q turn rate leg ticks) := by
+  refine fun event side level => congrArg turn ?_
+  show _ * ((leg.x * (event.x + side.x) - q * (leg.y * (event.y + side.y))) / _) = _
+  rw [show leg.x * (event.x + side.x) - q * (leg.y * (event.y + side.y)) = leg.x * event.x - q * (leg.y * event.y) + (leg.x * side.x - q * (leg.y * side.y)) by constructive_ring, level]
+  exact congrArg (fun z => rate * (z / ticks)) (by constructive_ring)
+
+/-- And it turns with the ticks. -/
+theorem turnsWithTheTicks_crowdInStep {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} (turns : TurnsAnArrow turn) {mark : V → Fraction} {leg : V} {ticks : Nat} (whole : WholeTicks c leg ticks)
+    (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) : TurnsWithTheTicks turn mark leg (crowdInStep q turn (mark tick) leg ticks) := by
   have square := square_of_ticks_equal_time_square_less_place_square light whole
   have inverse := OrderedFieldFacts.mul_inv_cancel (ticks : Fraction) (OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.natCast_pos.2 whole.1))
-  refine ⟨fun event side level => congrArg turn ?_, fun event share => ?_⟩
-  · show _ * ((leg.x * (event.x + side.x) - q * (leg.y * (event.y + side.y))) / _) = _
-    rw [show leg.x * (event.x + side.x) - q * (leg.y * (event.y + side.y)) = leg.x * event.x - q * (leg.y * event.y) + (leg.x * side.x - q * (leg.y * side.y)) by constructive_ring, level]
-    exact congrArg (fun z => mark tick * (z / ticks)) (by constructive_ring)
-  · unfold crowdInStep
-    rw [← turns.together, clock_of_straight_run_equal_ticks_times_one_tick light same adds whole]
-    refine congrArg turn ?_
-    simp only [OrderedFieldFacts.div_def]
-    calc _ = share * mark tick * ((leg.x * leg.x - q * (leg.y * leg.y)) * (ticks : Fraction)⁻¹) + mark tick * ((leg.x * event.x - q * (leg.y * event.y)) * (ticks : Fraction)⁻¹) := by constructive_ring
-      _ = share * mark tick * ((ticks : Fraction) * (ticks * (ticks : Fraction)⁻¹)) + mark tick * ((leg.x * event.x - q * (leg.y * event.y)) * (ticks : Fraction)⁻¹) := by rw [square]; constructive_ring
-      _ = _ := by rw [inverse]; constructive_ring
+  intro event share
+  unfold crowdInStep
+  rw [← turns.together, clock_of_straight_run_equal_ticks_times_one_tick light same adds whole]
+  refine congrArg turn ?_
+  simp only [OrderedFieldFacts.div_def]
+  calc _ = share * mark tick * ((leg.x * leg.x - q * (leg.y * leg.y)) * (ticks : Fraction)⁻¹) + mark tick * ((leg.x * event.x - q * (leg.y * event.y)) * (ticks : Fraction)⁻¹) := by constructive_ring
+    _ = share * mark tick * ((ticks : Fraction) * (ticks * (ticks : Fraction)⁻¹)) + mark tick * ((leg.x * event.x - q * (leg.y * event.y)) * (ticks : Fraction)⁻¹) := by rw [square]; constructive_ring
+    _ = _ := by rw [inverse]; constructive_ring
 
 /-- **And every balanced road has such a crowd,** for any arrows that a tick turns, the usual ones too. So the arrows leave out only the roads that aren't balanced, and `ArrowsRunTheRoad` can always be met on the others. One road down the ramp is enough for it. -/
 theorem arrows_run_every_balanced_road {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} (turns : TurnsAnArrow turn) (at_rest : turn 0 = 1) {count : Fraction → V → Fraction} {high low : Fraction} {road : RoadWithDescent c}
     (same : ∀ height, SameForEveryObserver q c (count height)) (adds : ∀ height, AddsAtRest (· + ·) 0 (count height)) (balanced : Balanced count high low road) (goes_down : Fraction) :
     ArrowsRunTheRoad q turn count high low road (crowdInStep q turn (count high tick) road.highLeg road.highTicks) (crowdInStep q turn (count low tick) road.lowLeg road.lowTicks) 0 0
       [(goes_down, turn (goes_down * (count high tick * (road.highLeg.x / road.highTicks))))] := by
-  refine ⟨crowd_in_step_is_in_step light turns road.highWhole (same _) (adds _), crowd_in_step_is_in_step light turns road.lowWhole (same _) (adds _), fun moment => ?_, 0, fun a b => ?_⟩
+  refine ⟨allAlikeForWhoRunsAlong_crowdInStep _ _ _ _ _, allAlikeForWhoRunsAlong_crowdInStep _ _ _ _ _, turnsWithTheTicks_crowdInStep light turns road.highWhole (same _) (adds _), turnsWithTheTicks_crowdInStep light turns road.lowWhole (same _) (adds _), fun moment => ?_, 0, fun a b => ?_⟩
   · show turn _ = turn _ * turn _ + 0
     rw [← turns.together]
     have balanced : _ = _ := balanced

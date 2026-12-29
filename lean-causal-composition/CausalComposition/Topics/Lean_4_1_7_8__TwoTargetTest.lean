@@ -295,7 +295,7 @@ theorem neutron_number_of_count_with_gain_typed_in (experiment : Experiment) (sh
     (count_with_gain_typed_in_is_mark experiment share _).2.2, (count_with_gain_typed_in_is_mark experiment share _).2.2]
 
 /-- **Calibration, not a pass: the answer is put in.** Plain words: with the known redshift typed in, the one count
-meets both target lines for the experiment's declared numbers. The neutron's number comes out as 223.79 rad. So the
+meets both target lines for the experiment's declared numbers. The neutron's phase comes out as 223.78 rad, read as 22379 whole hundredths since `neutronNumber` rounds away from nought. So the
 test isn't broken and can be met. It doesn't count as a pass, because the count's dependence on height is typed in. -/
 theorem calibration_meets_both_targets_with_answer_put_in : MeetsBothTargets experiment (countWithGainTypedIn experiment 1) := by
   refine ⟨fun height => (count_with_gain_typed_in_is_mark experiment 1 height).1, fun height => (count_with_gain_typed_in_is_mark experiment 1 height).2.1, ?_, ?_, ?_⟩

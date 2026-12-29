@@ -6,7 +6,7 @@
 
 *Picture:* a count that hears the height is read twice. The clocks read it on a wait. The neutron reads it on its two level legs.
 
-**What this is.** An acceptance test: a test that rests on measurements, with pass and fail set down before anyone tried to pass it. One piece, a clock's count of ticks along its path, must give two measured numbers, one from relativity's side and one from quantum theory's. A clock higher up runs faster. A neutron that takes a high and a low road at once comes back with its two arrows out of line. **The test is passed, resting on one proposed rule that is [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) and not adopted, the crowd rule** ([4.1.7.8.2](4_1_7_8_2__most-ticks-from-arrows/README.md)). The way there is on [4.1.7.8.1](4_1_7_8_1__height-in-the-count/README.md). The physics is known, and nothing here is a new prediction. The main file is [`Lean_4_1_7_8__TwoTargetTest.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_8__TwoTargetTest.lean). Parent: [4.1.7](../README.md).
+**What this is.** An acceptance test: a test that rests on measurements, with pass and fail set down before anyone tried to pass it. One piece, a clock's count of ticks along its path, must give two measured numbers, one from relativity's side and one from quantum theory's. A clock higher up runs faster. A neutron that takes a high and a low road at once comes back with its two arrows out of line. **The test is passed in part.** Both numbers come out, but only with one more rule, the crowd rule. It wasn't among the pieces allowed at the start. It is proposed, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) and not adopted ([4.1.7.8.2](4_1_7_8_2__most-ticks-from-arrows/README.md)). The way there is on [4.1.7.8.1](4_1_7_8_1__height-in-the-count/README.md). The physics is known, and nothing here is a new prediction. The main file is [`Lean_4_1_7_8__TwoTargetTest.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_8__TwoTargetTest.lean). Parent: [4.1.7](../README.md).
 
 > **Names:** *tick* and *mark* are as on [4.1.7](../README.md): one step of a path's own count, and what the path carries. An *arrow* is quantum theory's phase. One whole turn is about 6.28 radians. A *level leg* is the part of a road that stays at one height.
 
@@ -44,7 +44,18 @@ No second rule can serve the neutron. This cuts both ways: once one count feeds 
 | **The neutron's arrow counts ticks as a clock does, along the undisturbed roads:** the same step, speed and time on both level legs | **put in by hand, a reading, and disputed** (below) |
 | Wavelength, area, h, neutron mass | declared inputs, as in Reality Check |
 | **The count's dependence on height** | **may not be put in** |
-| *Added later:* the crowd rule | proposed, under review ([section 5](#5-how-it-went)) |
+
+The proofs that meet the targets ([4.1.7.8.1](4_1_7_8_1__height-in-the-count/README.md), [4.1.7.8.2](4_1_7_8_2__most-ticks-from-arrows/README.md)) lean on more. These rows weren't in the table when the test was set down:
+
+| Piece, added later | Standing |
+|---|---|
+| **The crowd rule:** a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it | **proposed, under review** ([section 5](#5-how-it-went)) |
+| How things fall: through every drop to or from level nought, some thing speeds up as g says, to first order, with an even pull at every height (`ThingsFall`) | put in, as measured. The first table has only the number g |
+| Such a thing goes along a level, down a ramp and along a lower level | put in: the kind of road the proofs speak of |
+| The ramp is the same at every moment, and each road down it multiplies an arrow by one fixed number. Being held up on a level or a ramp adds no ticks | put in |
+| The arrows of all roads down the ramp add, and don't add to nought at its foot | the first table's rule, used for the ramp as well |
+| A share of a tick turns the arrow by that share, along the whole crowd | the first table's rule, used for shares and for a crowd |
+| A crowd's arrows are told by the count at their own height, and one time serves both levels | put in |
 
 **The disputed reading.** That the roads are the undisturbed ones is the usual first-order reading, and it gives exactly the phase that Reality Check works out from the neutron's wave equation. Counting along the roads as gravity really bends them doesn't: the slower high leg adds half as much again to the gap and arrives much later ([checks, part 4](checks_output.txt)). And whether a neutron counts ticks like a clock at all is disputed. Wolf, Blanchet, Bordé, Reynaud, Salomon and Cohen-Tannoudji (Class. Quantum Grav. 28, 145017 (2011), [arXiv:1012.1194](https://arxiv.org/abs/1012.1194)) argue that in atom interferometers the clock phases of the two roads cancel, and that atoms and neutrons alike show how matter falls against a ruler. Greenberger, Schleich and Rasel (Phys. Rev. A 86, 063622 (2012), [arXiv:1210.0005](https://arxiv.org/abs/1210.0005)) say that in the neutron interferometer a remainder of the clock effect does show. The test names this reading as put in and doesn't settle it.
 
@@ -61,7 +72,9 @@ No second rule can serve the neutron. This cuts both ways: once one count feeds 
 
 A try that meets line 1 and misses any other line is a calibration, not a pass.
 
-**The guards.** A count with the known gain typed in meets both targets, at 223.79 rad (`calibration_meets_both_targets_with_answer_put_in`). So the test can be met, and typing the answer in is what a calibration looks like. Five rigged counts are turned away:
+**Passed in part** was set down later, after most ticks had been tried and before the arrows were: the targets are met with one more quantum rule, named, that says nothing of height, falling or which road is taken, and that does more than repeat most ticks.
+
+**The guards.** A count with the known gain typed in meets both targets, at 223.78 rad (`calibration_meets_both_targets_with_answer_put_in`). Lean reads the phase in whole hundredths of a radian, rounded away from nought, so there it is 22379. So the test can be met, and typing the answer in is what a calibration looks like. Five rigged counts are turned away:
 
 | Rigged count | Clock target | Neutron target | Test |
 |---|---|---|---|
@@ -81,9 +94,9 @@ So neither target alone is enough. The clock target turns away any gain that is 
 | **Pieces already in the theory** | None gives the dependence on height without a change ([4.1.7.8.1](4_1_7_8_1__height-in-the-count/README.md#5-why-nothing-smaller)) |
 | **One new assumption, most ticks:** of the roads open to it, a thing left to run takes the one on which it counts the most ticks | Both targets met, but **not a pass as first tried**: line 2 was missed, since the assumption wasn't in the table. It was then let in on trial |
 | **Adding the arrows of all moments of setting off** | A miss: right only in a limit, and it needs a rule that things go where arrows line up ([4.1.7.8.2](4_1_7_8_2__most-ticks-from-arrows/README.md#4-the-tries)) |
-| **The crowd rule, in place of most ticks** | Most ticks follows from it for these roads, and both targets are met. **Passed, resting on the crowd rule, under review** |
+| **The crowd rule, in place of most ticks** | Most ticks follows from it for these roads, and both targets are met. **Passed in part:** one more rule was needed, and it is under review |
 
-Lines 1 and 3 to 6 are met. Line 2 is met only because the crowd rule was added to the table after the first try. The pass is as good as that rule, and it goes if the rule is withdrawn.
+Lines 1 and 3 to 6 are met. Line 2 is missed by the first table, and met only with the rows added later, the crowd rule above all. So it is a pass in part. It is as good as that rule, and it goes if the rule is withdrawn.
 
 *By hand:* lines 2 to 5, and that the pieces are the theory's own.
 
@@ -100,10 +113,10 @@ Two earlier pages get one of the numbers with the height put in, so they wouldn'
 
 ## Assumptions
 
-- Those of the table in section 3, with the disputed reading among them.
+- Those of both tables in section 3, with the disputed reading among them.
 - One line of space, flat, with height as a label. First order in the height.
 - The level leg's speed is the neutron's to better than one part in 10¹⁰, so that the leg is a whole number of ticks.
-- The pass rests on the proposed crowd rule, under review, and on things falling at the measured rate. Nothing adopted rests on it: no axiom, no core result, no row of [claims.csv](../../../../docs/claims.csv) and no Reality Check score.
+- The pass in part rests on the proposed crowd rule, under review, and on things falling at the measured rate. Nothing adopted rests on it: no axiom, no core result, no row of [claims.csv](../../../../docs/claims.csv) and no Reality Check score.
 
 ## Future work
 
