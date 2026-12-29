@@ -27,7 +27,8 @@
      `arrows_run_only_balanced_roads`: so the count at each level, times how long a tick takes there, is the same.
   3. `counts_the_most_if_and_only_if_balanced`: that balance and most ticks, the assumption of 4.1.7.8.1, are one and the same
      for these roads. `runs_faster_where_clocks_run_slower`: and it is why a thing speeds up on its way down.
-  4. `both_targets_met_on_balance_alone`, `both_targets_met_if_things_run_as_crowds_of_arrows`: the two targets.
+  4. `both_targets_met_on_balance_alone`, `both_targets_met_if_things_run_as_crowds_of_arrows`: the two targets. That a
+     neutron's arrow counts ticks as a clock does is put in by hand and disputed (4.1.7.8).
   5. Not hollow: `arrows_run_every_balanced_road`, `assumptions_hold_together`.
 
   The counts at the two levels are any two numbers in parts 1 to 3. Nothing there says that high clocks run faster, and nothing

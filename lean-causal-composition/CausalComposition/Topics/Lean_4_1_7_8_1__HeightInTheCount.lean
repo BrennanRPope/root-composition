@@ -20,7 +20,8 @@
      the height over the square of light's speed, for every g and every height, to first order. No measured number is used
      up to here.
   4. The test. `clock_target_met`, `neutron_target_met`, and both in one:
-     `both_targets_met_if_things_take_the_road_of_most_ticks`.
+     `both_targets_met_if_things_take_the_road_of_most_ticks`. That a neutron's arrow counts ticks as a clock does is put in by hand
+     and disputed (4.1.7.8).
   5. Not hollow. `assumptions_hold_together`: some count and some falls keep all the assumptions at once.
 
   Known physics throughout: a freely falling thing takes the path on which its own clock reads the most, and clocks higher up

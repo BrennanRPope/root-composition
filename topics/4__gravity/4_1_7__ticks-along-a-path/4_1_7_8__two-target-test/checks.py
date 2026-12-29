@@ -10,7 +10,7 @@ m = F(167492750056, 10**38)         # neutron mass, kg (CODATA 2022)
 pi = F(314159265358979, 10**14)     # as typed in Reality Check
 lam = F(18796, 10**14)              # neutron wavelength, m (Littrell, Allman, Werner 1997)
 area = F(3026, 10**6)               # enclosed area, m^2 (same source)
-g = F(98001, 10**4)                 # local gravity at the reactor, m/s^2 (found from the fall of bodies)
+g = F(98001, 10**4)                 # local gravity at the reactor, m/s^2 (worked out for the site from the standard gravity formula, not measured there)
 c = F(299792458)                    # speed of light, m/s (exact)
 tick = F(1, 10**24)                 # length of one tick in seconds: put in (any length below the full turn will do)
 
