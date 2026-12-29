@@ -386,8 +386,8 @@ composable. Each part below does one job, and results cite only the parts they u
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 **Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
-result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *A hidden order* and *a far step that adds* were
-adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*.
+result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *A hidden order*, *a far step that adds* and
+*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
   collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
@@ -411,6 +411,14 @@ adopted Dec 29, 2026. *The log is made of events* and *each event has an action*
   *What it is for:* it is the far step in core result 2.16. The hidden order says that a step here and a step far away trade places, and this says what one far step does. Nothing else rests on it.
   *What is missing:* any reason for it. *What could become one:* half a clock's tick, the mirror inside a cell ([3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md)),
   is enough in its place where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+- **Any two pages can share a table** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand for longer pages*)**:** any two pages of arrows, of any length, can stand in one table that two far ends share.
+  *What it is for:* core result 2.16 tries its rule on every two pages, so every two have to be possible. Nothing else rests on it.
+  *What is proved already:* for pages of two whole numbers each, one meeting between two paths of two values each can leave any two pages (`SharedTimePath.every_tie_from_one_meeting`), so there nothing is put in. Two blank pages
+  are left out, and 2.16's proof can do without them.
+  *What is missing:* the same for longer pages, and for complex arrows, which that proof doesn't treat.
+  *What could supply it:* one meeting may make every longer table too, up to a common scale (worked by hand, not proved). A reason why a rule would treat a scaled table like the table itself is needed besides
+  ([3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md#future-work)).
+  *What would count against it:* two pages that no meeting can leave, at any scale. Ordinary quantum theory has none: it allows every shared table, up to scale.
 - **Ensemble additivity:** a tick adds member by member over the readings a far frame leaves on a shared record, as
   in Gisin's argument. Core result 2.11 rested on it until Dec 29, 2026; none does now. It stays named because 3a's note on the form of a reading and two working pages use it
   ([3.3.3.4.1](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_1__write-order/README.md) and [4.5.6.2](../topics/4__gravity/4_5_6__shared-records/4_5_6_2__part-ties/README.md)). It is the same statement as no signalling on the pair
@@ -1155,7 +1163,7 @@ absorbing element −1/k of (R, ∘ₖ); ours: the reading of 7c as a property o
 a pair from its flip, in core Lean, free of choice and of real numbers. Page:
 [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 15.
 
-### 2.16 A step on arrows whose order is hidden takes fixed shares (C152 · Lean; from the named readings *a hidden order* and *a far step that adds*, the second put in by hand)
+### 2.16 A step on arrows whose order is hidden takes fixed shares (C152 · Lean; from the named readings *a hidden order*, *a far step that adds* and *any two pages can share a table*, the last two put in by hand)
 
 A core result since Dec 29, 2026.
 
@@ -1175,8 +1183,8 @@ Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_
 
 - *A hidden order,* parts (b) and (c): the rule acts on each page by itself, and the table shows no first. What the table shows is each arrow with its sign. Less is enough: it still holds if only the size of each number can be read.
 - *A far step that adds,* put in by hand. Half a clock's tick on the far path would do in its place, where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
-- *The table:* two far cells of arrows share one table by 2.10, and it may be tied: one meeting can leave any tie between two paths of two values each (`SharedTimePath.every_tie_from_one_meeting`; 2.10's corollary on
-  entanglement). The ties are needed. On a table made of the two ends' own arrows alone, some bent steps hide their order too
+- *Any two pages can share a table,* put in by hand for pages longer than two whole numbers. Two far cells of arrows share one table by 2.10, and it may be tied. For two paths of two whole-number values each, one meeting can leave
+  any tie (`SharedTimePath.every_tie_from_one_meeting`; 2.10's corollary on entanglement), so there the reading is proved. The ties are needed. On a table made of the two ends' own arrows alone, some bent steps hide their order too
   (`OneTiedStep.bent_step_hides_order_on_own_arrows`, [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)).
 - *Signed whole numbers:* the sign comes with the undo (2.12), and the proof covers arrows made of whole numbers. A complex arrow counts as two of them, one for each part. The shares are then shares of the parts: nothing here makes the rule treat a complex arrow as one number.
 
@@ -1213,6 +1221,7 @@ The rows of [Part I's audit](#one-job-each-what-holds-up-the-math-axioms-and-cor
 | 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the setting of 2.11 (axiom 6 until Dec 18) uses it: a step reads the clock and its neighbours only. |
 | a hidden order | named reading | a chain of three | Adopted Dec 29, 2026. One demand on one table: (a) and (b) say what the table is, (c) makes the demand. Each part has its letter, and a result names the parts it uses. For clocks (a) and (b) need a reason; with one, (c) alone would be left to assume. |
 | a far step that adds | named reading, put in by hand | yes | Adopted Dec 29, 2026. Says what one far step does. It could be earned from half a clock's tick, once it is settled how a path's arrow is made from clocks. |
+| any two pages can share a table | named reading, put in by hand for longer pages | yes | Adopted Dec 29, 2026. Says which shared tables there can be. Proved for pages of two whole numbers each. For longer ones it could be earned from one meeting, which may make every table up to a common scale, with a reason why a rule treats a scaled table alike. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
 | 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
@@ -1257,10 +1266,11 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) and core results 2.13 to 2.15 (axiom 7 until Dec 18, 2026) (C82).
-- **A hidden order (behind 2.11 and 2.16) and a far step that adds (behind 2.16),** two named readings of section 1, adopted Dec 29, 2026. *The first might come from:* the growing log, if the log fixes all that a
+- **A hidden order (behind 2.11 and 2.16), a far step that adds and any two pages can share a table (both behind 2.16),** three named readings of section 1, adopted Dec 29, 2026. *The first might come from:* the growing log, if the log fixes all that a
   pair shares. For clocks that asks for a number in each cell of the shared table; for arrows an entangled pair is already one record with two ends (2.10), on which acts that mix hide their order
   ([3.3.3.4.13](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md), `SharedTimePath.Act.on_comm`). *The second might come from:* half a clock's tick
-  (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+  (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks. *The third* is proved for pages of two whole numbers each
+  (`SharedTimePath.every_tie_from_one_meeting`); for longer ones it *might come from* one meeting, up to a common scale.
 - **Meetings are combined picks (behind 2.13 to 2.15), and where axioms 6, 7b and 7c stood** (history: axioms 6, 7b and 7c were the flagged readings a pull is a meeting, meetings group and meetings lose nothing, since the
   Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, replacing "values are complex"); rounds 6 and 7 below derived both from

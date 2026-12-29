@@ -2,7 +2,7 @@
 
 # One result under the pull and under steps on arrows
 
-**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. Core result 2.16 says how a step on arrows adds. This page proves a short result that sits under both. **Adopted Dec 29, 2026, as two core results:** 2.11 rests on the named reading *a hidden order* since then, and 2.16 is new, on the same reading and on *a far step that adds*, which is put in by hand. The page first proposed one result with two halves; [why it became two](#what-was-adopted-and-why-as-two) is below. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
+**What this is.** Core result 2.11 ([AXIOMS](../../../../../docs/AXIOMS.md)) says how neighbouring clocks pull on each other. Core result 2.16 says how a step on arrows adds. This page proves a short result that sits under both. **Adopted Dec 29, 2026, as two core results:** 2.11 rests on the named reading *a hidden order* since then, and 2.16 is new, on the same reading and on two more that are put in by hand: *a far step that adds*, and, for longer pages, *any two pages can share a table*. The page first proposed one result with two halves; [why it became two](#what-was-adopted-and-why-as-two) is below. Parent: [3.3.3.4](../README.md). (A *path* is a path through time: one thing followed from tick to tick, with an arrow in each cell it may run through.)
 
 ## The picture
 
@@ -33,7 +33,7 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 | | 2.11 until Dec 29, 2026 | 2.11 now (readings half) | 2.16 (arrows half) |
 |---|---|---|---|
 | **Axioms** | own zero (2b) | own zero (2b), own motion (2c) | none of the numbered ones directly |
-| **Named readings** | ensemble additivity: a tick adds up member by member | a hidden order: the same step at two far ends of one shared table never shows which went first | the same hidden order, and *a far step that adds*: two pages turn into their sum and their difference, put in by hand |
+| **Named readings** | ensemble additivity: a tick adds up member by member | a hidden order: the same step at two far ends of one shared table never shows which went first | the same hidden order, and *a far step that adds*: two pages turn into their sum and their difference, put in by hand; and *any two pages can share a table*, put in by hand for pages longer than two whole numbers |
 
 **For readings this is a trade, one for one.** Ensemble additivity went out and the hidden order came in. For the tick of a pull the two are the same condition ([3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md)), so nothing is had for free. What the trade buys: the hidden order is the premise that the arrows half needs anyway, so one reading serves both. What the log's births are proved to have ([4.4.38](../../../../4__gravity/4_4__time-study/4_4_38__one-hidden-order/README.md)) is less: one history in every order, whatever the pull.
 
@@ -41,9 +41,10 @@ That is why a clock facing a coasting clock can carry a rest, and an arrow can't
 
 **What the trade gave up.** Ensemble additivity speaks of averages over many runs. The hidden order here speaks of single values on a record. [3.3.3.4.22](../3_3_3_4_22__hidden-order-and-averages/README.md) proves that bridge for a clock's tick, with one condition: the order has to be hidden on the averages themselves, since they are the numbers the pull acts on. The averages are taken over counts of steps. Hidden on single readings only, it leaves the averages free.
 
-**Two readings hold up the arrows half, so what would it take to derive one?**
+**Three readings hold up the arrows half, so what would it take to derive one?**
 - *The far step that adds* needn't be put in as such. **Half a clock's tick is enough:** if the far path takes the mirror inside its cell ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)), where some stays and some is passed on, and the same is written in either order, then the shares are fixed and no rest is left (`shares_without_rest_when_trades_with_far_mirror`).
   **A whole tick alone looks like too little.** *This part is worked by hand and not proved here.* It is two mirrors, and with the growth divided out its parts seem to make one whole again, so a rest could stay. A far look closes that: with it, no far step that adds up weighted pages leaves a rest, at least two of the weights not nought (proved on [3.3.3.4.25](../3_3_3_4_25__gaps-carry-arrows/README.md)). *Picture:* a look wipes a page, and a rule that writes its rest on a wiped page would give the look away. That a path's whole tick is such a far step is [future work](#future-work).
+- *Any two pages can share a table* is proved for pages of two whole numbers each. For longer ones, one meeting may do it up to a common scale; that is [future work on 3.3.3.4.5](../3_3_3_4_5__hidden-order-forces-adding/README.md#future-work).
 - *The hidden order.* The births of the growing log write one history in every order (4.4.38), which is less than the reading asks, and a log whose far-apart readings never show their order is built on [3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md). Could the shared table of values come from such a log, so that axiom 3a gives the hidden order? [3.3.3.4.34](../3_3_3_4_34__one-tied-step/README.md) tried it. **Partly:** where each clock keeps its own readings, the log and the axioms do hide the order, but for any pull with its own zero, bent ones too. For a straight pull two far-apart clocks have to share a step. One shared step at a time is enough, if the order stays hidden with it at each of three places in turn: left, right and now here, each against before there. On a pull that is the same demand as ensemble additivity, so one thing is still assumed in the readings half, and the open question is where two clocks would get that step.
 
 ## Does it serve both sides?
@@ -117,9 +118,9 @@ Two weights have to count. With a single far page of weight −1, bent rules sli
 
 ## What was adopted, and why as two
 
-On Dec 29, 2026 the maintainer adopted both halves, each as a core result: 2.11 on the hidden order, and 2.16 for arrows. The hidden order went onto the [axioms page](../../../../../docs/AXIOMS.md) as a named reading in three parts, and the far adding as a named reading of its own. They are two core results because
+On Dec 29, 2026 the maintainer adopted both halves, each as a core result: 2.11 on the hidden order, and 2.16 for arrows. The hidden order went onto the [axioms page](../../../../../docs/AXIOMS.md) as a named reading in three parts, and the far adding as a named reading of its own. So did *any two pages can share a table*, since the proof for arrows tries the rule on every two pages; it is proved for pages of two whole numbers each and put in by hand for longer ones. They are two core results because
 
-- *they stand on different things:* the pull needs own zero and own motion, and no adding put in. The arrows need the adding;
+- *they stand on different things:* the pull needs own zero and own motion, and no adding put in. The arrows need the adding, and a table for every two pages;
 - *each does one job:* 2.11 says how clocks pull, and 2.16 how a step on arrows adds;
 - *it keeps a circle out:* half a clock's tick could become the reason for the far adding, and that tick ([3.3.3.4.20](../3_3_3_4_20__two-mirrors/README.md)) rests on 2.11. In one result, 2.11 would then rest on itself.
 

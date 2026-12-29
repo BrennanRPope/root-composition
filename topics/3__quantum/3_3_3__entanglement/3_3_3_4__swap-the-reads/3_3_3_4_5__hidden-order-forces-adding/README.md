@@ -5,7 +5,7 @@
 **What this is.** The third piece that relativity and quantum theory share. The first two ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md), [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md)) are about what is read at the ends of a pair. This one is about what may be *done* there: if nobody can ever tell which
 of two far-apart steps was written first, the step must treat a sum as the sum of its parts.
 
-**Core result 2.16 since Dec 29, 2026** ([AXIOMS](../../../../../docs/AXIOMS.md)), on two named readings: *a hidden order*, and *a far step that adds*, which is put in by hand.
+**Core result 2.16 since Dec 29, 2026** ([AXIOMS](../../../../../docs/AXIOMS.md)), on three named readings: *a hidden order*; *a far step that adds*, which is put in by hand; and *any two pages can share a table*, which is proved for pages of two whole numbers each and put in by hand for longer ones.
 
 **Dec 25, 2026. Proved, in Lean, for any rule at all.** Two pages of whole numbers are shared by two far-apart writers. Far away, the pages are replaced by their sum and their difference. Here, a rule is applied to each page by itself. An inspector sees only sizes, never signs. If the inspector can never tell which writer went first, the rule adds.
 
@@ -65,7 +65,7 @@ The operation on dial k is a ∘ₖ b = a + b + k·ab. **At dial zero it is addi
 |---|---|
 | **From relativity** | that two far-apart events have no order. Nothing about bending |
 | **From quantum theory** | a shared table of signed arrows whose branches can be added far away, and readings that don't see the sign |
-| **Put in by hand** | signed whole-number arrows, the joint table, "each branch by itself", one adding step far away |
+| **Put in by hand** | signed whole-number arrows; that any two pages can share a table, for pages longer than two whole numbers; "each branch by itself"; one adding step far away |
 | **What comes out** | that every step here adds, and then trades places with every far step |
 
 | Step | Relativity | Quantum |
@@ -79,7 +79,7 @@ this page sees only sizes, at both ends. `ProductForced.additive_of_units` ([3.3
 
 **It doesn't close claim C105,** which names linearity as the unproven piece under the joint product. Here the joint table is given, and in the repo the joint product leans on adding, so using this page there could be a circle. *What it would take:* a joint table built without the product.
 
-**A lead worth following? Yes.** It gives a reason why steps add, where before that was assumed. Any number of adding steps on separate paths (through time), in any legal order, give one table: that is on [3.3.3.4.6](../3_3_3_4_6__any-number-of-steps/README.md). A step that can be undone far away forces an even coin here: that is on [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md). For the pull that syncs clocks, the far adding isn't needed: a far clock that coasts does it ([3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md)). Next: the squares themselves.
+**A lead worth following? Yes.** It gives a reason why steps add, where before that was assumed. Any number of adding steps on separate paths (through time), in any legal order, give one table: that is on [3.3.3.4.6](../3_3_3_4_6__any-number-of-steps/README.md). A step that can be undone far away forces an even coin here: that is on [3.3.3.4.7](../3_3_3_4_7__undone-far-away-even-here/README.md). For the pull that syncs clocks, the far adding isn't needed: a far clock that coasts does it ([3.3.3.4.21](../3_3_3_4_21__hidden-order-gives-the-pull/README.md)). Next: the squares themselves, and [any table from one meeting](#future-work).
 
 ## Set down before the proof
 
@@ -104,8 +104,13 @@ All three parts are in one theorem, for any rule and any number of entries, with
 
 - Numbers are whole numbers with a sign. Fractions come along when the bottom numbers are fixed beforehand, by counting in those units; limits don't.
 - "Each branch by itself" is a real assumption: the rule here doesn't look at the other branch, and there is a joint table to begin with.
+- **Any two pages can share a table.** The proof tries the rule on every two arrows u and v, as the two pages of one table. For arrows of two whole numbers each, one meeting makes every such table (`SharedTimePath.every_tie_from_one_meeting`, [3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For longer ones, and for complex arrows, nothing here makes them, so it is put in by hand.
 - The inspector may compare every entry on every branch, at both ends together. Someone at one end alone sees less, and a rule could then hide more easily.
 - One far step, the sum and difference, is available. It is quantum theory's plainest one-cell step without its fixed scale.
+
+## Future work
+
+**Does one meeting make every table?** If so, *any two pages can share a table* would no longer have to be put in by hand. *Worked by hand, not proved and not checked:* it may, up to a common scale. Add spare places until the number of cells divides by four. Write the total of the table's squares as four squares, put that block of four by four down the diagonal, and carry its first column to the table by a reflection. *What is missing:* a proof, and a reason why a rule would treat a scaled table like the table itself. *A bound to keep:* without spare places it can't always be done. For six cells the total of the squares would have to be a sum of two squares, and three isn't one.
 
 ## Known vs new
 

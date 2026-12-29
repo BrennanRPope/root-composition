@@ -114,7 +114,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
 | C111 | theorem | 2 | ready | reframing, bound | No tear at the wall, C108's one reading, is independent of the operation, no frame or chart moves the wall, and it can … | C02, C04, C104, C108 |
-| C152 | theorem | 2 | ready | reframing | A step on arrows whose order is hidden takes fixed shares (core result 2.16): if nobody can tell which was written … | C120 |
+| C152 | theorem | 2 | ready | reframing | A step on arrows whose order is hidden takes fixed shares (core result 2.16): if nobody can tell which came first, a … | C120 |
 | C165 | theorem | 2 | ready | unsure | A hidden order gives the pull: on any values counted in steps, so on every dial, let a clock go on as before and add a … | C152 |
 | C149 | theorem | 2 | ready | reframing, bound | A deterministic append-only log whose score passes Bell's 2 must write different values in some runs when two … | C71 |
 | C150 | theorem | 2 | ready | reframing | One log with one fixed start in each run can hold relativity's order of events and quantum theory's odds at once: for … | C149 |
@@ -1017,14 +1017,14 @@ Two cells combine as a product (old axiom 7) if records are values in one set (7
 
 ### C152 · theorem · reframing
 
-A step on arrows whose order is hidden takes fixed shares (core result 2.16): if nobody can tell which was written first, a rule used here on each page of a joint table of whole-number arrows or a sum and difference of two pages far away (two named readings, the far adding put in by hand), the rule adds up fixed shares of what it reads, with no rest; and the other way round.
+A step on arrows whose order is hidden takes fixed shares (core result 2.16): if nobody can tell which came first, a rule used here on each page of a table of whole-number arrows or a sum and difference of two pages far away, the rule adds up fixed shares of what it reads, with no rest; and the other way round. Put in by hand: the far adding, and, for longer pages, that any two can share a table.
 
 - **Page:** [3.3.3.4.5-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md) A hidden order forces adding: if nobody can tell whether a rule here or a sum and difference far away was written first, the rule treats a sum as the sum of its parts, and then trades places with every far matrix (Lean) (write-up ready)
 - **Lean:** `HiddenOrderForcesAdding.hidden_order_forces_adding`, `HiddenOrderForcesAdding.size_of_a_sum_forces_the_sum`, `HiddenOrderForcesAdding.times_itself_shows`, `HiddenOrderForcesAdding.any_rule_hides_from_moved_branches`, `FarStepAndRest.order_hidden_if_and_only_if_shares`, `FarStepAndRest.step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept`, `FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (it unifies: relativity's missing order and quantum theory's adding, as one condition on a step). *Hinges on:* Core result 2.16 since Dec 29, 2026. Falls to 1 if the joint table it starts from turns out to need adding already. Would stand on less if the far adding got a reason; half a clock's tick is enough in its place.
+- **Importance 2 (unifies):** Base 2 (it unifies: relativity's missing order and quantum theory's adding, as one condition on a step). *Hinges on:* Core result 2.16 since Dec 29, 2026. Falls to 1 if the joint table it starts from turns out to need adding already. Would stand on less if the far adding got a reason (half a clock's tick is enough in its place), or if one meeting were shown to make every longer table.
 - **Uses:** C120
-- **Sources and notes:** Gisin 1990, Simon, Bužek and Gisin 2001 (steps that don't add can signal), Polchinski 1991 (the price of keeping the signals out); Fischer and Muszély 1967 (the equation). Ours: one statement about two write orders of two unrelated events, for any rule and readings that hide at most a sign, in core Lean, choice-free. Put in by hand: signed arrows, the joint table, each branch by itself, one adding step far away. It doesn't close C105.
+- **Sources and notes:** Gisin 1990, Simon, Bužek and Gisin 2001 (steps that don't add can signal), Polchinski 1991 (the price of keeping the signals out); Fischer and Muszély 1967 (the equation). Ours: one statement about two write orders of two unrelated events, for any rule and readings that hide at most a sign, in core Lean, choice-free. Put in by hand: signed arrows; that any two pages can share a table, for pages longer than two whole numbers; each branch by itself; one adding step far away. It doesn't close C105.
 
 ### C165 · theorem · unsure
 

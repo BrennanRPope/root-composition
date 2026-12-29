@@ -4,7 +4,7 @@
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom. Since
-  Dec 29, 2026 core result 2.11 rests on part 2, with the named reading *a hidden order*, and core result 2.16 is part 3, with *a far step that adds* put in by hand as well (docs/AXIOMS.md).
+  Dec 29, 2026 core result 2.11 rests on part 2, with the named reading *a hidden order*, and core result 2.16 is part 3, with *a far step that adds* put in by hand as well, and *any two pages can share a table* for longer pages (docs/AXIOMS.md).
 
   1. The one result. `trades_with_far_row_if_and_only_if_rest_and_shares`: far away, a step adds up some pages of a shared table, each with its weight, at least two of the weights not nought. A rule here trades places with it exactly when the rule is a rest plus fixed shares of what it reads, and (total weight − 1) · rest = 0. So the shares never depend on the far step, and the rest stays only where the weights total one.
   2. The readings half. A clock that coasts takes twice now and leaves off before: weights 2 and −1, total one (`tick_hides_order_if_and_only_if_pull_trades_with_coasting`). So its pull is a rest plus shares of the gaps (`pull_is_rest_and_gaps_when_order_hidden`, on every dial), and `checker_gap_when_order_hidden` is the line axiom 3c's floor reads. `step_hides_order_if_and_only_if_tick_of_rest_and_gaps`: on every dial, own zero, own motion and a hidden order are all it takes.
