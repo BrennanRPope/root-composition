@@ -902,8 +902,8 @@ changes.
 - *How to read it:* an *arrow* is quantum theory's phase, and a *level* is one height. *All alike* means that whoever goes along finds, at each moment of theirs, the same arrow at every place. For someone
   who stands still, the arrows of a running thing are staggered. That a tick turns the arrow isn't part of the rule. The page puts it in beside it.
 - *What rests on what:*
-  1. *The ground floor, there are arrows:* a thing has an arrow at each place and each moment. The rule's words "one at every place" lean on this, and what the rule adds is "all alike". No adopted text says it. The nearest is
-     core result 2.9, that values are complex: an arrow is such a value, but 2.9 doesn't say that a thing has one at each place. How a path's arrow is made from clocks is open. So it is put in here, under review with the rule.
+  1. *The ground floor, there are arrows:* a thing has an arrow at each place and each moment. The rule's words "one at every place" lean on this, and what the rule adds is "all alike". No adopted text gives a thing arrows.
+     The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. How a path's arrow is made from clocks is open. So it is put in here, under review with the rule.
   2. *On it, side by side:* the crowd rule, and *a tick turns the arrow*. Neither rests on the other. The rule names no tick and no turn, and the other doesn't ask that arrows be alike.
   3. *On both:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall.
 - *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *a tick turns the arrow* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
