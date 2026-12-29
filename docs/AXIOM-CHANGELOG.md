@@ -20,8 +20,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What changed:** AXIOMS.md's "Under review" section has a new proposal, dated Dec 28, 2026, in two parts: a point is a unit of the grid and not a particle; and a particle passes from point
   to neighbour, and the points stay. Nothing is adopted, and no axiom, core result or adopted reading changes.
 - **Why:** the axioms start from points and don't say whether a point is a particle, and the word *clock* is used for things at places and for things that travel.
-- **What it would fix:** *point* gets one meaning, the one that the pages that look for particles mostly use.
-- **What it would break or put at risk, if adopted:** nothing proved. It would leave a particle without a time of its own until one is worked out, and it sharpens the open question of a grid at rest
+- **What it would fix:** *point* gets one meaning, the one that the hunt's pages on kept turns, waves and knots already use.
+- **What it would break or put at risk, if adopted:** nothing proved. It would leave open whether a particle has a frame of its own, and so whether core result 2.6's moving clock gives its time, and it sharpens the open question of a grid at rest
   beside axiom 2c. The words and the picture of 2c would change. The entry sets old and new side by side.
 - **Pages and claims affected:** docs/AXIOMS.md (Under review), page 4.1.7.7 (new). No row in docs/claims.csv, and no Lean.
 - **Commit:** this push.
