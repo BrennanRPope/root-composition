@@ -1,0 +1,16 @@
+The road of most ticks sets off at 4.0000 s and counts 9.0000 ticks.
+
+Try 1. Add one arrow for each moment of setting off. A tick turns an arrow by so many whole turns:
+turns a tick | moments within a quarter turn of the best | share of the sum they and their neighbours give
+           1 | 1.507 to 5.382, 3.875 wide               | 0.905
+           4 | 2.912 to 4.810, 1.899 wide               | 1.064
+          16 | 3.493 to 4.437, 0.944 wide               | 0.949
+          64 | 3.756 to 4.227, 0.472 wide               | 1.035
+The right place, but never one road: four times the turning halves the width. And it needs a rule that things go where arrows line up.
+
+Try 2. A crowd at rest on the ledge, added over five roads down a ramp drawn at random. Turning at the foot, in turns a second (a tick turns by a tenth):
+ramp 1: 0.125000, so a tick takes 1.250000 s on the ground: speed 0.600000
+ramp 2: 0.125000, so a tick takes 1.250000 s on the ground: speed 0.600000
+ramp 3: 0.125000, so a tick takes 1.250000 s on the ground: speed 0.600000
+ramp 4: 0.125000, so a tick takes 1.250000 s on the ground: speed 0.600000
+The road of most ticks runs along the ground at speed 0.600000.

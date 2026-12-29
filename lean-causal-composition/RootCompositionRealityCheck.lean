@@ -76,7 +76,7 @@ squared, as the kit asks since Dec 5, 2026. -/
 /-- The theory's numbers: the project's own fractions (`Moves.Fraction`, page 9.2.5.7), pairs of whole numbers built
 without choice, the numbers the library's theorems are about. An ordered field whose order can be decided, so Reality
 Check's one number interface (`ConstructiveOrderedField`) takes it as is. -/
-def fractionScalars : Scalars := { S := Moves.Fraction }
+abbrev fractionScalars : Scalars := { S := Moves.Fraction }
 
 /-- A velocity, named by D ≥ 0: how much the change to the moving frame stretches the forward wall
 (`SpeedRuler.turnOf`); D = 0 is the wall itself, light (`SpeedRuler.clockRay`). -/
@@ -415,6 +415,54 @@ theorem log_undone : ∀ x, logBack (logStep x) = x ∧ logStep (logBack x) = x 
     funext i
     exact tickNext_back x.k _ _ _ (x.prevOff i) (x.curOff i) (x.pullOff x.prev x.prevOff i)
 
+/-! ## The two-target test asks for the same as G5 and G13
+
+Page 4.1.7.8 has an acceptance test in which one count of ticks has to give a clock's gain (G5) and a neutron's phase
+(G13). It is in the ordinary build, which doesn't have Reality Check, so it says the two targets in the project's own
+fractions. Here it is proved that they ask for the same, on both sides. No answer below rests on this, and no label changes: the test is passed
+only in part, with a proposed rule that is under review (docs/AXIOMS.md). -/
+
+/-- The clock half of the test as Reality Check's pieces: a place is a height, its potential is the fall rate times the height,
+and a clock's rate there is `rate`. The pieces that G5 doesn't read are left empty. -/
+def clocksAtHeights (fallRate : Moves.Fraction) (rate : Moves.Fraction → Moves.Fraction) : Gravity fractionScalars where
+  Body := Unit
+  Start := Unit
+  accel _ _ := (0 : Moves.Fraction)
+  pull _ _ _ _ := (0 : Moves.Fraction)
+  Place := Moves.Fraction
+  potential height := fallRate * height
+  clockRate := rate
+  waveSpeed := (0 : Moves.Fraction)
+  Mode := Unit
+  madd _ _ := ()
+  msmul _ _ := ()
+  turnMode _ _ _ := ()
+
+/-- One model for both targets, read off one count, as on page 4.1.7.8. -/
+def modelOfCount (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) : Model where
+  sc := fractionScalars
+  consts := some { c := experiment.speedOfLight, hbar := (1 : Moves.Fraction), kB := (1 : Moves.Fraction), year := (1 : Moves.Fraction) }
+  grav := some (clocksAtHeights experiment.fallRate fun height => count height SpeedRuler.tick)
+  predict key := if key = "G13" then some (TwoTargetTest.neutronNumber experiment count) else none
+
+/-- The test's clock target asks for the same as G5. -/
+theorem meetsClockTarget_iff_g5 (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) :
+    TwoTargetTest.MeetsClockTarget experiment.speedOfLight experiment.fallRate (fun height => count height SpeedRuler.tick) ↔ Statement .G5 (modelOfCount experiment count) := by
+  have million : (ofInt (sc := fractionScalars) (10 ^ 6) : Moves.Fraction) = 1000000 := by decide +kernel -- Reality Check's million, written out
+  constructor
+  · intro ⟨moves, nought, weak, allowance, near⟩
+    refine ⟨moves, nought, weak, allowance, fun high low most above below => ?_⟩
+    show NearPart (sc := fractionScalars) (10 ^ 6) _ _ _
+    unfold NearPart; rw [million]; exact near high low most above below
+  · intro ⟨moves, nought, weak, allowance, near⟩
+    refine ⟨moves, nought, weak, allowance, fun high low most above below => ?_⟩
+    have read : NearPart (sc := fractionScalars) (10 ^ 6) _ _ _ := near high low most above below
+    unfold NearPart at read; rw [million] at read; exact read
+
+/-- The test's neutron target asks for the same as G13. -/
+theorem meetsNeutronTarget_iff_g13 (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) :
+    TwoTargetTest.MeetsNeutronTarget (TwoTargetTest.neutronNumber experiment count) ↔ Statement .G13 (modelOfCount experiment count) := Iff.rfl
+
 def answers : List Answer := [
   -- Matter and particles
   { id := "M1", evidence := .partly,
@@ -482,7 +530,7 @@ def answers : List Answer := [
   { id := "G11", evidence := .notYet,
     note := "Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven." },
   { id := "G13", evidence := .notYet,
-    note := "Not worked out. The phase that Earth's gravity gives a neutron's wave has not been computed here, and nothing is claimed for it." },
+    note := "Not met. An acceptance test on page 4.1.7.8 gives the measured phase and the gain of a higher clock (G5) from one count of ticks, but only with a proposed rule that is under review (docs/AXIOMS.md) and with a reading put in by hand, that a neutron's arrow counts ticks as a clock does. That reading is disputed (Wolf and others, arXiv:1012.1194). So nothing is claimed for it here." },
   { id := "G14", evidence := .notYet,
     note := "Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here." },
   -- Light, the speed limit and moving frames
