@@ -1,0 +1,16 @@
+T1: ok - two clocks alone, up to four shared events of any amounts from -2 to 3: the gap of 3 never changes
+T2: ok - events between pairs on a ring of six and a square grid of 16, 600 random logs: black total less white total stays
+T3: ok - the straight pull on a ring of four changes that total from 62 of 81 starts
+C1: ok - a and b meet more often by 2c - a - b, the others likewise: the straight pull, in all 729 states tried
+C2: ok - any two events have a clock in common, and the two in an event have together heard of every earlier one
+C3: ok - if the straight pull holds at one event, it holds at the next exactly when three events equally far apart are ab, ac, bc in some order
+C4: ok - patterns with whole starting gaps that fit, by how far apart: {1: (0, 6), 2: (18, 36), 3: (54, 216), 4: (486, 1296)}; there the pull is straight at every event, and one more for b breaks it
+C5: ok - in 432 of those 558 runs the comparison of a with b, between two events they share, changes along the way
+N0: ok - measured by b's count alone, the same gaps and last steps can be followed by different steps
+N1: ok - with 30, 300, 3000 events in a stretch and gaps up to five, the farthest miss from a straight pull on the gap is 1.111, 0.146, 0.015
+G1: ok - the rule of C1 added over common neighbors, on a flat net of triangles: the straight pull of strength two, from 50 random starts
+G2: ok - on that net a pattern in three classes is stretched 9 times its size, so 3c, which asks strength times this to be at most 4, allows at most four ninths
+G3: ok - three clocks at 9, 0, 0 and at rest: the straight pull asks for steps of [-18, 9, 9], and a count can't fall
+G4: ok - three clocks, does 3c's kept quantity go below nought, with any steps and with counts that never fall: {'4/3': (False, False), '3/2': (True, False), '2': (True, False), '5/2': (True, True)}
+B1: ok - two clocks part and meet again, with 5 and 2 events of their own between: the same in 500 orders of the far events
+B2: ok - two ways to one end: they add and cancel if what is on record is the same, and don't if a count tells them apart
