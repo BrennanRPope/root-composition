@@ -15,6 +15,19 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 29, 2026: "no last event" withdrawn from the clock proposal, and a correction to points that come and go
+
+- **What changed:** two proposals under review. Nothing adopted changes.
+  1. *The clock proposal* loses its sentence 3, "no last event: every point has an event, and after each another". It is kept as history. Sentences 1, 2 and 4 stand word for word and keep their numbers.
+  2. *The proposal on free points* keeps its three parts word for word. The note that it clashes with sentence 3 goes. What it says of a rest is corrected: coming and going isn't enough to be rid of one.
+- **Why:** the two couldn't both be adopted. A trial on paper weighed them, and the maintainer had left the choice to it. "Every point has an event" says next to nothing, since a point with no event isn't in the log. "After each another" is a promise
+  that no finite log can show or break, and nothing uses it.
+- **What it fixed:** the clash. That no point is alone is axiom 2a's and needs no new sentence.
+- **What it broke or put at risk:** nothing proved. A guard is lost: clocks can stall again, as three linked clocks that agree do if events happen only where clocks differ. Which events come next is listed as open. For the free points, a point
+  with two or more events has a motion of its own, so such points have an average motion, which is a rest. Points with one event each escape that, but links between them bring a direction back if each has finitely many (known).
+- **Pages and claims affected:** docs/AXIOMS.md (Under review, Withdrawn). No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Dec 29, 2026: what a point is and what a particle does, adopted as readings; that the points stay, withdrawn; points that come and go, under review
 
 - **What changed:** the proposal in two parts of Dec 28, 2026 leaves "Under review" by the maintainer's decision, and a new one enters.

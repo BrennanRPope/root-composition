@@ -351,7 +351,7 @@ composable. Each part below does one job, and results cite only the parts they u
   - *Same readings, same step:* where a point and its neighbours hold the same, before and now, an update gives the same.
   - *Same order:* the updates come in the same order with the particle and without.
 
-  Then a quiet point among quiet neighbours stays quiet, so a point stops being quiet only where it or a neighbour already wasn't, whatever that order is (by hand, not in Lean). Neither condition is in 3a. The first is
+  Then a point that is quiet now and was before, among neighbours that are quiet now, stays quiet. So a point stops being quiet only where it or a neighbour already wasn't, whatever that order is (by hand, not in Lean). Neither condition is in 3a. The first is
   how core result 2.11 writes a step, and the second is put in. Quiet doesn't mean that nothing happens, since 2.11 allows a rest.
   *Where links change:* points may come and go, or some may travel along, and 3a doesn't say how links change then. There the reading says something of its own.
   *How it is read here:* it speaks of updates. What a reading far away tells about where a particle is isn't counted as passing, and neither is what two far clocks share (*a hidden order*, below).
@@ -790,13 +790,13 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 **Proposed: what an event is, what a point's time is, and what a pull changes. Proposed Dec 28, 2026; under review.** The axioms use the word *clock* and don't say what
 one is. No adopted text changes.
 
-- **The proposal (under review)**, four sentences. The last three use the first; otherwise each can be taken or left by itself:
+- **The proposal (under review)**, three sentences, numbered 1, 2 and 4. The last two use the first; otherwise each can be taken or left by itself:
   1. **Event:** an event is shared by two or more points, each a neighbour of the others, and it is the same event for each of them.
   2. **Time:** at each of its events, a point's time is how many events it has shared in up to that one, counted from its own zero.
-  3. **No last event:** every point has an event, and after each another.
+  3. *Withdrawn Dec 29, 2026* (no last event).
   4. **Pull:** a pull changes how often a point's events happen, counted against a neighbour's events.
 - *How to read them:* a *clock* is whatever shows the number in 2. A neighbour that is only read doesn't share in the event. The order of a point's own events comes from
-  the log, taken to have no loops. That no point is alone follows from 1 and 3. *How often* needs no shared now: between two events that a point shares with a neighbour,
+  the log, taken to have no loops. That no point is alone is axiom 2a's. *How often* needs no shared now: between two events that a point shares with a neighbour,
   count what each of them shared with others, and compare the two numbers. Where the two never share an event again, 4 says nothing. Nor does 4 say that there is a pull
   on time, only what one does.
 - *What it costs:*
@@ -820,13 +820,14 @@ one is. No adopted text changes.
   event, exactly. In most of those runs the comparison in 4 changes along the way.
 - *What is open:*
   - More than three clocks with no shared now. Far events have no order there.
+  - Which events come next. Nothing here says that a point has another event. Three linked clocks that agree, with events only where they differ, would stand still.
   - The straight pull is exact when all three clocks' events are counted. Against one neighbour's count alone it isn't. In one run, made
     in shared updates and read against one neighbour's count, the gap between the two came nearer to a straight pull of its own, three times the gap, the more events a
     stretch had.
   - 2.11 and 3c speak of an *update*. If an update is one event, each clock in it moves by one, whatever the gaps. They need a stretch of events instead.
   - What it means to take part in an event. The line on reading, above, is this proposal's choice.
   - Whether clocks near a mass count fewer events, and by the right amount.
-  - A travelling particle's own time. The four sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
+  - A travelling particle's own time. The three sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
     gives it the same age at every speed, and in known physics the traveller ages less.
 - *Page:* [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), with the arguments and the checks. Nothing on it is adopted.
 
@@ -839,7 +840,7 @@ one is. No adopted text changes.
 | **The log is made of events** (by 1) | "who took part is a property of it, and of those who took part none comes first" | "who took part is a property of it: two or more points, each a neighbour of the others, and none of them first". Open: beside 2a, "or paths through them" goes, or sentence 1 takes in paths. One way to read them is as the paths that particles take, which nothing adopted settles. |
 | **Each event has an action** (by 1 and 2) | "*Which amounts are known:* one, a clock's tick, which counts as one mark." and "*Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike." | "*Which amounts are known:* none. A clock's tick is an event it shares. It adds one to each count, and that one isn't the event's amount. *Which are put in by hand:* all of them, sizes and signs alike." What stands between the two, on the mark and on a particle left alone, goes. |
 
-Sentences 2, 3 and 4 would be new lines among the axioms.
+Sentences 2 and 4 would be new lines among the axioms.
 
 **Proposed: free points come and go, and a particle is a knot that takes some with it. Proposed Dec 29, 2026; under review.** A picture, not tried yet: no proof and no check stands behind it. No adopted text
 changes.
@@ -851,13 +852,16 @@ changes.
 - *How to read them:* as foam. Bubbles come and go, and a knot in the foam holds on to some of them. A *free* point is one that no particle holds. Beside the adopted readings of section 1: a point is still not a
   particle, and the knot passes from point to neighbour while some points travel along.
 - *What it could give,* none of it shown:
-  - No fixed grid that could be at rest (1).
+  - No fixed grid that could be at rest (1). Coming and going isn't enough for that by itself (*no wind*, below).
   - A source for new points where space grows (1).
   - A clock of a particle's own, the points it carries (3).
   - What keeps a knot open, the points it holds (2 and 3).
 - *The tests it has to pass:*
   - **No drag** (by 3). A particle in steady motion mustn't slow down from catching points, nor show who is at rest.
-  - **No wind** (by 1). Points that stream have an average motion, and that is a rest again. Events scattered at random through space and time have none (known: Bombelli, Henson and Sorkin 2009).
+  - **No wind** (by 1). Points that stream have an average motion, and that is a rest again. Coming and going doesn't mend it by itself (by hand). A free point with two or more events has a motion of its own, from its
+    first event to its last. A scatter of such points that favours no motion, with finitely many to each region, doesn't exist (known: the boosts have no finite even measure). So they have an average motion, whether
+    they go or not. Only points with one event each escape it: events scattered at random through space and time pick out no rest (known: Bombelli, Henson and Sorkin 2009). But the same paper finds that such a
+    scatter can't be joined into a net with finitely many links at each point without picking a direction, and 2a's points have links. Whether an average motion that no point can tell breaks 2c is open.
   - **No trace** (by 3). Two ways to one place add as arrows only if nothing on record tells them apart. Points caught or let go on one way would tell, unless both
     ways leave the same entries in the log. So would a carried clock whose count differed on the two ways. By known physics such a clock cuts the adding as far as its two counts can be told apart (worked out by
     Zych, Costa, Pikovski and Brukner 2011). Neutrons on two ways at different heights do add, and gravity shows as a turn between the arrows (Colella, Overhauser and Werner 1975). So what a particle carries
@@ -875,9 +879,7 @@ changes.
   - **A hidden order, a far step that adds, and any two pages can share a table.** All three speak of two ends far apart, one step at each. No clash found while the two are apart. But a point that is carried changes
     who is far from whom, so two clocks that share a table can become neighbours, and then the readings no longer speak of them. And when a point goes, its end of a shared table takes no further step. Its entries
     stay in the log, but whether the other end goes on as before isn't said.
-  - **The clock proposal above, its sentence 3.** A plain clash with part 1: "every point has an event, and after each another" leaves no point that goes for good. As they are worded the two can't both be adopted.
-    That no point is alone, which that proposal draws from its sentences 1 and 3, would then need another ground.
-  - **The clock proposal, its costs.** It says that ways add only if the count isn't something the thing carries along. A particle that carries its clock meets that head on (*no trace*, above).
+  - **The clock proposal above, its costs.** It says that ways add only if the count isn't something the thing carries along. A particle that carries its clock meets that head on (*no trace*, above).
   - **The proposal on where and when, above.** Points that come and go are nearer to events, which that proposal wants to build points from.
 - *Known beside it,* from general knowledge:
   - Causal sets have a finite scatter of events for spacetime (Bombelli, Lee, Meyer and Sorkin 1987). There a point is one event. Here it has events, and comes and goes.
@@ -894,6 +896,9 @@ changes.
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
 back. None was ever an axiom, and nothing adopted rested on one. A result that rests on one is marked "withdrawn" on its page and in its doc comments, and is history too.
+
+**Withdrawn Dec 29, 2026: no last event.** *Why:* no finite log can show it or break it, and nothing uses it. It clashed with points that come and go. *What would bring it back:* a result that needs it. *What rests on
+it:* nothing. *As it stood,* sentence 3 of the clock proposal, proposed Dec 28, 2026, under review: **No last event:** every point has an event, and after each another.
 
 **Withdrawn Dec 29, 2026: that the points stay.** *Why:* the maintainer doesn't hold it. It also asked for a grid that stands still, which picks out who moves over it, and axiom 2c says that no point can tell
 it is moving. *What would bring it back:* a way for points to stay without a rest that all of them share. *What rests on it:* nothing. The page behind the proposal,
