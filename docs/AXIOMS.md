@@ -796,7 +796,7 @@ one is. No adopted text changes.
   3. *Withdrawn Dec 29, 2026* (no last event).
   4. **Pull:** a pull changes how often a point's events happen, counted against a neighbour's events.
 - *How to read them:* a *clock* is whatever shows the number in 2. A neighbour that is only read doesn't share in the event. The order of a point's own events comes from
-  the log, taken to have no loops. That no point is alone is axiom 2a's. *How often* needs no shared now: between two events that a point shares with a neighbour,
+  the log, taken to have no loops. That no point is without neighbours is axiom 2a's. That each shares an event with one is no longer said (*what is open*, below). *How often* needs no shared now: between two events that a point shares with a neighbour,
   count what each of them shared with others, and compare the two numbers. Where the two never share an event again, 4 says nothing. Nor does 4 say that there is a pull
   on time, only what one does.
 - *What it costs:*
@@ -820,6 +820,7 @@ one is. No adopted text changes.
   event, exactly. In most of those runs the comparison in 4 changes along the way.
 - *What is open:*
   - More than three clocks with no shared now. Far events have no order there.
+  - Whether each point shares an event with a neighbour at all. Sentence 3 said so, together with 1. Nothing does now.
   - Which events come next. Nothing here says that a point has another event. Three linked clocks that agree, with events only where they differ, would stand still.
   - The straight pull is exact when all three clocks' events are counted. Against one neighbour's count alone it isn't. In one run, made
     in shared updates and read against one neighbour's count, the gap between the two came nearer to a straight pull of its own, three times the gap, the more events a
@@ -859,9 +860,12 @@ changes.
 - *The tests it has to pass:*
   - **No drag** (by 3). A particle in steady motion mustn't slow down from catching points, nor show who is at rest.
   - **No wind** (by 1). Points that stream have an average motion, and that is a rest again. Coming and going doesn't mend it by itself (by hand). A free point with two or more events has a motion of its own, from its
-    first event to its last. A scatter of such points that favours no motion, with finitely many to each region, doesn't exist (known: the boosts have no finite even measure). So they have an average motion, whether
-    they go or not. Only points with one event each escape it: events scattered at random through space and time pick out no rest (known: Bombelli, Henson and Sorkin 2009). But the same paper finds that such a
-    scatter can't be joined into a net with finitely many links at each point without picking a direction, and 2a's points have links. Whether an average motion that no point can tell breaks 2c is open.
+    first event to its last. A scatter of such points that is the same everywhere and favours no motion, with
+    finitely many first events to each region on average, doesn't exist (known: the boosts have no finite even measure). So such points favour some motion, and that is a rest, whether they go or not. That they are
+    the same everywhere, and finitely many on average, is assumed here; no axiom gives it. Two ways out are open without it (by hand). Points that fly apart evenly from one event, with their own first events after it,
+    favour no motion, though they pick out that event. And in one direction of space there is a scatter, the same everywhere, that has finitely many first events in each region but no finite average; three directions
+    aren't settled. Points with one event each escape it too: events scattered at random through space and time pick out no rest (known: Bombelli, Henson and Sorkin 2009). But the same paper finds that such a
+    scatter can't be joined into a net with finitely many links at each point without picking a direction, and 2a's points have links. Whether a favoured motion that no point can tell breaks 2c is open.
   - **No trace** (by 3). Two ways to one place add as arrows only if nothing on record tells them apart. Points caught or let go on one way would tell, unless both
     ways leave the same entries in the log. So would a carried clock whose count differed on the two ways. By known physics such a clock cuts the adding as far as its two counts can be told apart (worked out by
     Zych, Costa, Pikovski and Brukner 2011). Neutrons on two ways at different heights do add, and gravity shows as a turn between the arrows (Colella, Overhauser and Werner 1975). So what a particle carries
