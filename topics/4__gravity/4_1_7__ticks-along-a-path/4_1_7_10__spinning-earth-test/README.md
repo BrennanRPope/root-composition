@@ -78,7 +78,7 @@ The windows were set, and read by a reviewer, before the try. The numbers were a
 
 | Reading | Share of the count's | |
 |---|---|---|
-| 104.4 ± 0.4 degrees, worked out by way of the dips in the beam. The authors call its many steps its most serious trouble | 1.136 | outside |
+| 104.4 ± 0.4 degrees, from the counts divided by the beam's strength, which was measured apart with one road blocked and then the other. The authors call its many steps its most serious trouble | 1.136 | outside |
 | 96.8 ± 0.2, with the phase measured directly. The shield kept the device from turning full circle | 1.053 | outside, by a hair |
 | **94.6 ± 0.3,** after the shield was changed so that the device could turn full circle | 1.029 | **judged: inside** |
 
