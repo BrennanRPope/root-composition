@@ -51,7 +51,7 @@ In Lean:
 | Distances in space by Pythagoras | put in: 4.1.7 has one line of space |
 | Turning a corner costs no ticks | assumed on [4.1.7.1](../4_1_7_1__bent-paths/README.md), and borne out by muons in a ring |
 | **Not spinning means not turning against the stars** | **put in. The atoms check it; why it is so isn't explained** |
-| There are arrows: here, a thing brings one along each of its roads | put in, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule. That one needs an arrow at every place, which isn't asked here |
+| There are arrows: here, a thing brings one along each of its roads | put in, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule. That one needs an arrow at every place, which isn't asked here. [4.1.7.8](../4_1_7_8__two-target-test/README.md) and [4.1.7.9](../4_1_7_9__level-ground-test/README.md) rest on both |
 | **A tick turns the arrow**, m·c²/h times a second | **put in, on top of the row above; why isn't explained** |
 | Arrows from two roads add | put in (quantum theory's rule) |
 | **Crystals and lasers add nothing uneven of their own to the arrow** | **put in. For atoms it is disputed whether the arrow counts ticks at all**, or shows how they move against the laser light (Wolf et al. 2011, on [4.1.7.8](../4_1_7_8__two-target-test/README.md#3-what-may-be-used)) |

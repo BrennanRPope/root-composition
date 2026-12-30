@@ -153,6 +153,7 @@ carry
 cascade
 case
 cases
+caught
 ceiling
 cell
 cells
@@ -378,6 +379,8 @@ eigen
 eight
 eighth
 either
+electron
+electrons
 element
 elementary
 elsewhere
@@ -450,6 +453,7 @@ falls
 false
 fan
 far
+fast
 faster
 fermion
 fewer
@@ -458,6 +462,7 @@ field
 fields
 fifteen
 fifth
+fiftieth
 fifty
 files
 fill
@@ -559,6 +564,7 @@ gnomonic
 go
 goals
 goes
+going
 gold
 golden
 good
@@ -569,6 +575,7 @@ grains
 graph
 graphs
 grid
+ground
 group
 grouped
 groups
@@ -681,6 +688,7 @@ keeping
 keeps
 kept
 key
+kilovolts
 kind
 kink
 label
@@ -691,6 +699,7 @@ land
 lands
 laps
 larger
+largest
 last
 late
 later
@@ -824,6 +833,7 @@ most
 motion
 move
 moved
+mover
 moves
 moving
 multilinear
@@ -1091,6 +1101,7 @@ reversed
 reverses
 rewind
 right
+rightward
 rim
 ring
 rise
@@ -1206,7 +1217,9 @@ slot
 slow
 slower
 slowest
+slowing
 slowly
+slows
 small
 smaller
 smallest
@@ -1214,6 +1227,7 @@ smooth
 soliton
 solve
 some
+something
 somewhere
 sort
 sound
@@ -1239,6 +1253,7 @@ squares
 squeeze
 stack
 stacked
+stagger
 stairs
 stand
 stands
@@ -1273,6 +1288,8 @@ strict
 strictness
 strides
 strings
+stripe
+stripes
 strong
 structure
 strut
@@ -1441,6 +1458,7 @@ velocity
 vertical
 vertices
 view
+voltage
 vortex
 vorticity
 wait
