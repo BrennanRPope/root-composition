@@ -510,6 +510,7 @@ form
 formal
 forms
 formula
+forth
 forty
 forward
 found
@@ -850,6 +851,7 @@ narrow
 narrows
 natural
 near
+nearly
 necklace
 necklaces
 needed
@@ -1264,6 +1266,7 @@ static
 stay
 staying
 stays
+steadily
 steady
 steer
 steered
@@ -1484,6 +1487,7 @@ what
 wheel
 when
 where
+wherever
 while
 who
 whole

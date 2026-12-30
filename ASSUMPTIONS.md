@@ -117,6 +117,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_1_4__DerivativeRungs` | 4 | 1 |
 | `CausalComposition.Topics.Lean_4_1_5__SpeedRuler` | 57 | 0 |
 | `CausalComposition.Topics.Lean_4_1_6__CausalOrder` | 47 | 0 |
+| `CausalComposition.Topics.Lean_4_1_7_10__TicksRoundALoop` | 33 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_1__BentPaths` | 14 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_2__StraightPathHasMostTicks` | 14 | 0 |
 | `CausalComposition.Topics.Lean_4_1_7_3__OuterArrowsCancel` | 11 | 0 |
