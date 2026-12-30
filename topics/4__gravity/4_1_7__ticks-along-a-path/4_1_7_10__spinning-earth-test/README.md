@@ -2,13 +2,14 @@
 
 **Tree [4.1.7.10-O](../../../../docs/TREE.md)** · open · 4 Gravity and spacetime › 4.1 Special relativity › [4.1.7 the ticks along a path](../README.md) · also at 3.3
 
-![Clocks go round the Earth both ways; a neutron's two roads go round nine square centimetres on a table that turns with the Earth. One rule for what is left over: twice the spin times the area over light's speed squared. Below, what was measured as a share of what the count gives: clocks 1.06 in a band of a quarter, neutrons 1.03 in a band of five in a hundred, atoms 1 to about one in ten thousand](figures/se1_two_loops.png)
+![Clocks go round the Earth both ways; a neutron's two roads go round nine square centimetres on a table that turns with the Earth. One rule for what is left over: twice the spin times the area over light's speed squared. Below, what was measured as a share of what the count gives: clocks 1.06 in a band of a quarter, neutrons 1.03 in a band of five in a hundred, with two earlier readings of 1.05 and 1.14 outside it, atoms 1 to about one in ten thousand](figures/se1_two_loops.png)
 
 *Picture:* walk round the edge of a turning roundabout. Seen from the ground, you cover more ground going with the turn than going against it. More ground, fewer ticks.
 
 **What this is.** An acceptance test: a test that rests on measurements, with pass and fail set down before anyone tried to pass it. Clocks flown east and west round the world came back apart (relativity). The same spin turns a neutron's arrow when its two roads go round an area (quantum theory). One count of ticks, the count of [4.1.7](../README.md), has to give both. **The test is passed,** with nothing added to the count and no rule about spin. The physics is known, a pass was expected, and nothing here is a new prediction. The main file is [`Lean_4_1_7_10__TicksRoundALoop.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_10__TicksRoundALoop.lean).
 
 **What it doesn't show,** before anything else:
+- *Two of the neutron's three readings miss.* The one judged is the last. The two before it fall outside the window ([section 3](#3-the-measurements-and-pass-or-fail)).
 - *Straight legs only.* The proof is for roads made of straight legs, as many as one likes. It isn't yet for smooth curves.
 - *A hidden "now" gets through.* If the whole universe had one true "now", at rest against the stars, with clocks slowed by moving through it, every number here would come out the same. Nothing measured on this page denies it. Only the adopted reading [*a hidden order*](../../../../docs/AXIOMS.md) does: of two steps far apart, neither is first.
 - *Two things are assumed and not explained:* why a tick turns the arrow, and why spin is judged against the stars.
@@ -38,7 +39,7 @@ In Lean:
 | One neutron, two roads that part and meet: the same theorem, for the loop they make | `gap_of_two_roads_near_twice_spin_times_area` |
 | A count that reads the same both ways, such as a hill's, has no way-round part | `rule_that_is_same_both_ways_has_no_way_round_part` |
 
-**The leftover.** It has two parts: how slow the ticks are, times the area, and how *uneven* the pace is, times the area swept from the axis. Both follow from the speeds (`even_pace_of_even_speed`). For the three measurements below it is 5 millionths of the count or less ([checks, part 1](checks_output.txt)).
+**The leftover.** It has two parts: how slow the ticks are, times the area, and how *uneven* the pace is, times the area swept from the axis. Both follow from the speeds, and from how little forth and back differ on a leg (`even_pace_of_even_speed`). That difference goes by the speeds too, but this is worked out in the checks and not in Lean. For the three measurements below it is 5 millionths of the count or less ([checks, part 1](checks_output.txt)).
 
 **One rule or two look-alikes?** One, in the working: the clock's and the neutron's theorems are one theorem, used twice. No measurement here can tell it from two rules that happen to agree.
 
@@ -56,7 +57,7 @@ In Lean:
 | Arrows from two roads add | put in (quantum theory's rule) |
 | **Crystals and lasers add nothing uneven of their own to the arrow** | **put in. For atoms it is disputed whether the arrow counts ticks at all**, or shows how they move against the laser light (Wolf et al. 2011, on [4.1.7.8](../4_1_7_8__two-target-test/README.md#3-what-may-be-used)) |
 | The neutron goes as fast on one road as on the other | to first order: the spin pushes sideways only |
-| How height speeds up a clock, and the flights' logs | the clocks' authors' own sum, taken as printed |
+| How height speeds up a clock, and the flights' logs | unproven here: the clocks' authors' own sum, by general relativity, taken as printed |
 | The spin, the latitude, the areas | astronomy, maps, the size of the devices |
 | **How the leftover goes with spin and area** | **may not be put in** |
 
@@ -67,11 +68,21 @@ The windows were set, and read by a reviewer, before the try. The numbers were a
 | Line | Measured, as a share of the count's | Window | |
 |---|---|---|---|
 | **1. Clocks flown round the world,** west less east, with height taken off | 1.06 | 0.76 to 1.24: two error bars, the flights' logs included | met |
-| **2. A neutron's two roads** round 8.864 cm², 94.6 degrees | 1.029 | 0.95 to 1.05: what a beam a tenth of a degree off the plumb line would do | met |
+| **2. A neutron's two roads** round 8.864 cm², 94.6 degrees, the last of three readings | 1.029 | 0.95 to 1.05: what a beam a tenth of a degree off the plumb line would do | met |
 | **3. Cold atoms,** two axes round 11 cm² | off by 0.002 and 0.012 in 221.6 radians | 0.027 radians, three printed error bars | met |
 | **4. Derived:** the way-round part is a theorem, before any number goes in | | | met, for straight legs |
 | **5. One count:** lines 1 to 3 read the same sum | | | met, by the working. The atoms' forecast uses the formula in the checks, not in Lean |
 | **6. Table only:** nothing but section 2's pieces, nothing adjusted | | | met |
+
+**The neutron's other two readings miss.** The 1980 paper prints three, each time set beside the same 91.92 degrees:
+
+| Reading | Share of the count's | |
+|---|---|---|
+| 104.4 ± 0.4 degrees, worked out by way of the dips in the beam. The authors call its many steps its most serious trouble | 1.136 | outside |
+| 96.8 ± 0.2, with the phase measured directly. The shield kept the device from turning full circle | 1.053 | outside, by a hair |
+| **94.6 ± 0.3,** after the shield was changed so that the device could turn full circle | 1.029 | **judged: inside** |
+
+The last was named as the one to judge before the try. All three were known by then, and so was where each falls against the count, so the choice wasn't blind. The reason for it: it is the authors' newest, taken without the limits they name for the first two. It is also the closest fit. All three are high, and they came down as method and device got better.
 
 **How sharp each is.**
 - *Clocks:* blunt. They would show an effect that is off by more than about a quarter, if the authors' correction of their clocks is right. The simple treatment of the same clocks gives 0.84, which passes. The first analysis gave 0.64 ± 0.34, which wouldn't.
