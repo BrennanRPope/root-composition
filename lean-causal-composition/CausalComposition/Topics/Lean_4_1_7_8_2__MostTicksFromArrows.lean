@@ -308,7 +308,7 @@ theorem both_targets_met_on_balance_alone {count : Fraction → V → Fraction} 
 def RunsAsACrowdOfArrows (q : Fraction) {c : Fraction} {K : Type} [Lean.Grind.CommRing K] (turn : Fraction → K) (count : Fraction → V → Fraction) (Taken : Fraction → Fraction → RoadWithDescent c → Prop) : Prop :=
   ∀ high low road, Taken high low road → ∃ crowdAbove crowdBelow edge foot ramp, ArrowsRunTheRoad q turn count high low road crowdAbove crowdBelow edge foot ramp
 
-/-- **Both targets, from arrows.** `MeetsBothTargets` of the two-target test, unchanged, if things fall as measured and run as crowds of arrows in step that add down the ramp. That things take the road of most ticks isn't assumed. It rests on the proposed crowd rule, under review. -/
+/-- **Both targets, from arrows.** `MeetsBothTargets` of the two-target test, unchanged, if things fall as measured and run as crowds of arrows, all alike for whoever goes along, that add down the ramp. That things take the road of most ticks isn't assumed. It rests on the proposed crowd rule, under review. -/
 theorem both_targets_met_if_things_run_as_crowds_of_arrows {K : Type} [Lean.Grind.CommRing K] {turn : Fraction → K} (turns : TurnsAnArrow turn) {count : Fraction → V → Fraction} {Taken : Fraction → Fraction → RoadWithDescent experiment.speedOfLight → Prop}
     (same : ∀ height, SameForEveryObserver experiment.lightScale experiment.speedOfLight (count height)) (adds : ∀ height, AddsAtRest (· + ·) 0 (count height)) (one : count 0 tick = 1)
     (fall : ThingsFall experiment.fallRate experiment.lightScale Taken) (arrows : RunsAsACrowdOfArrows experiment.lightScale turn count Taken) : MeetsBothTargets experiment count :=

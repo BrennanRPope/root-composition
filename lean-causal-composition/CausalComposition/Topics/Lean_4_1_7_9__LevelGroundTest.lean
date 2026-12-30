@@ -104,7 +104,7 @@ theorem square_of_stagger_equal_square_of_time_of_tick_less_one {q c : Fraction}
 /-- Something is there: the arrow at some event can be cancelled from a product. -/
 def SomethingIsThere (crowd : V → K) : Prop := ∃ event, ∀ a b : K, a * crowd event = b * crowd event → a = b
 
-/-- **No other slowing and no other stagger.** Plain words: read any crowd that keeps the crowd rule. Its clock is the one of page 4.1.7 and its stagger is the one above. There is nothing left to adjust. -/
+/-- **No other slowing and no other stagger.** Plain words: read any crowd that keeps the crowd rule (proposed, under review). Its clock is the one of page 4.1.7 and its stagger is the one above. There is nothing left to adjust. -/
 theorem crowd_has_one_slowing_and_one_stagger {q c : Fraction} (light : q * (c * c) = 1) {turn : Fraction → K} (turns : TurnsAnArrow turn) {mark : V → Fraction} {leg : V} {ticks : Nat} (whole : WholeTicks c leg ticks)
     (same : SameForEveryObserver q c mark) (adds : AddsAtRest (· + ·) 0 mark) (one : mark tick = 1) {crowd : V → K} (alike : AllAlikeForWhoRunsAlong q leg crowd) (turned : TurnsWithTheTicks turn mark leg crowd) (there : SomethingIsThere crowd)
     {perTime perPlace : Fraction} (time : ReadsAlongTime turn leg perTime crowd) (space : ReadsAlongSpace turn perPlace crowd) : perTime = ticks / leg.x ∧ perPlace = q * (leg.y / ticks) := by
@@ -184,9 +184,9 @@ structure SetGoingBetween (lowVolts highVolts : Fraction) (leg : V) (ticks : Nat
   most : leg.x / ticks ≤ 1 + shareOfVoltage highVolts
 
 /-- The smallest of the five measured wavelengths of the fast electrons, in picometres, from the distances on the plate and silicon's cell (checks.py), rounded down. No voltage went into them. -/
-def smallestMeasured : Fraction := 537313 / 100000
+def smallestMeasured : Fraction := 537314 / 100000
 /-- The largest of the five, rounded up. -/
-def largestMeasured : Fraction := 537361 / 100000
+def largestMeasured : Fraction := 537360 / 100000
 
 /-- **Agreeing with the fast electrons.** Within one percent of every one of the five measured wavelengths. -/
 def AgreesWithFastElectrons (stripe : Fraction) : Prop := 99 / 100 * largestMeasured ≤ stripe ∧ stripe ≤ 101 / 100 * smallestMeasured

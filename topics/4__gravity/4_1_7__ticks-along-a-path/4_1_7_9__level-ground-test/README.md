@@ -41,7 +41,7 @@ In Lean the first two are `MeetsMovingClockTarget` and `MeetsSlowElectronTarget`
 
 **The fast wavelength is worked out here,** from the five distances on the plate and the plate's distance that the source prints (its Table 8), with silicon's cell from X-rays and laser light ([NIST, CODATA 2018](https://pml.nist.gov/cuu/pdf/xray_2018.pdf)): tan 2θ = distance ÷ plate distance, and the wavelength is 2·d·sin θ, with d the cell divided by √(h² + k² + l²). No voltage goes in. The source went the other way, from the voltage to the cell.
 
-*Two things about this source.* It measured its voltage to 1 part in 100,000 but prints it only as "about 50 kilovolts". The exact value appears only as a wavelength, after the usual formula, which is what is on trial. So the plain 50 is used, with a line of one percent. And the paper was read as scanned text, not from the page images. The five distances agree among themselves to 9 parts in 100,000, so the digits were read right.
+*Two things about this source.* It measured its voltage to 1 part in 100,000 but prints it only as "about 50 kilovolts". The exact value appears only as a wavelength, after the usual formula, which is what is on trial. So the plain 50 is used, with a line of one percent. And the paper was read as scanned text, not from the page images. The wavelengths worked from the five distances agree among themselves to 9 parts in 100,000. So the spots are matched to the right planes, and no distance is misread in its tens digit or above. That agreement can't show a slip in a distance's last digits, which is within the scatter, or a misreading of the plate's distance or of the cell, which move all five alike. For those there is the wavelength that the source prints: the mean here is within 8 parts in 100,000 of it ([section 6](#6-what-it-doesnt-show)). That comparison leans on the usual formula, so it checks the reading and counts for nothing in the test.
 
 ## 3. What may be used
 
@@ -98,6 +98,8 @@ A, B and E are why fast electrons are needed. D is why the moving clock is neede
 | 4 | met: section 1 |
 | 6 | met. No second rule was needed |
 
+The pass takes a stripe to be one whole turn divided by the stagger. That is the test's definition, and `arrows_are_alike_one_stripe_on` is its reason: if the arrow comes round after that many ticks, the crowd is alike again one stripe on. That it does come round is put in (section 3).
+
 So it is a pass, and as good as the crowd rule: it goes if the rule is withdrawn. Lines 4 and 6 are judged by hand. The rivals are turned away in Lean as well, D by the clock and the others by the electrons.
 
 **The way here, misses included.**
@@ -109,10 +111,10 @@ So it is a pass, and as good as the crowd rule: it goes if the rule is withdrawn
 ## 6. What it doesn't show
 
 - Why a tick turns an arrow, why arrows add, or why a voltage gives the speed it does.
-- A stagger that is off by less than about one and a half percent at high speed. A rival tuned to that gets through line 3.
+- A stagger that is off by less than about one and a half percent at high speed. A rival tuned to that gets through line 3. The nearest rival, a stagger a fiftieth too small, would get through if "about 50 kilovolts" could mean 50.62 or more. The guard stops at 50.5.
 - That the crowd rule is right. It is an idealization, an endless crowd with one exact speed, and what is open about it is on [the axioms page](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted).
 
-*Beside it, not judged:* at the voltage that the source's printed wavelength stands for, 49,686 volts, the agreement is 7 parts in 100,000. That undoes the usual formula, so it can't count. And muons in a storage ring lived 64.378 ± 0.026 microseconds, where a simple sum with a lifetime of 2.197 at rest gives 64.43, two error bars off.
+*Beside it, not judged:* at the voltage that the source's printed wavelength stands for, 49,686 volts, the agreement is 7 parts in 100,000. That undoes the usual formula, so it can't count. And muons in a storage ring lived 64.378 ± 0.026 microseconds (Bailey et al., Nature 268, 301, 1977). A lifetime of 2.197 at rest, times the 29.327 by which that speed slows a clock, gives 64.43, two error bars off.
 
 ## Known vs new
 
@@ -127,6 +129,7 @@ So it is a pass, and as good as the crowd rule: it goes if the rule is withdrawn
 
 - The table of section 3, with the crowd rule among it.
 - One line of space, flat, with no height. A steady run.
+- "Every speed" means every leg of whole ticks, which are the only legs 4.1.7 has. A speed of exactly half of light's has none.
 - Voltages are met to one part in a million, so that a leg can be a whole number of ticks.
 - Line 3: that electrons' refraction inside the crystal cancels for a plane plate, as the source argues.
 - Nothing adopted rests on this page: no axiom, no core result, no row of [claims.csv](../../../../docs/claims.csv) and no Reality Check score.
@@ -141,5 +144,5 @@ So it is a pass, and as good as the crowd rule: it goes if the rule is withdrawn
 ## Files
 
 - Lean: [`Lean_4_1_7_9__LevelGroundTest.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_9__LevelGroundTest.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_4_1_7_9__LevelGroundTest.lean).
-- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the measured wavelength, the count and the rivals, under a second.
+- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the measured wavelength, the count and the rivals. It fails if a line is missed, a rival gets through or the measured numbers typed into Lean don't match. Under a second.
 - [`figures.py`](figures.py) → [`figures/`](figures/): lg1.

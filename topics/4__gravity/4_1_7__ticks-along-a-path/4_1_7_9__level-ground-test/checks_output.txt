@@ -1,15 +1,20 @@
 One whole turn: 2.426310 picometres
 
 1. Moving clocks (lithium ions, 0.338 of light's speed): rate squared + speed squared must be 1 to 5 parts in 10^9
-   the count: rate 0.941146, exactly 1/a; D, clocks that never slow: off by 0.1142
+   the count: rate 0.941146; D, clocks that never slow: off by 0.1142
+   PASS  the count meets it
+   PASS  D, clocks that never slow, is turned away
 
 2. Slow electrons, 54 volts: 162 to 172 picometres
-   the count             166.891  inside
-   A stagger v           166.909  inside
-   B a fiftieth more     163.619  inside
-   B a fiftieth less     170.229  inside
-   E slow-speed stripes  166.895  inside
-   C no stagger          no stripes: OUTSIDE
+   the count             166.891
+   A stagger v           166.909
+   B a fiftieth more     163.619
+   B a fiftieth less     170.229
+   C no stagger          inf
+   E slow-speed stripes  166.895
+   PASS  the count is inside
+   PASS  C is outside: turned away
+   PASS  A, both of B and E are inside, so slow electrons don't catch them
 
 3. Fast electrons: the measured wavelength, from distances on the plate and silicon's cell. No voltage in it
    spot 220 at   9304.1: 5.37314 picometres
@@ -18,14 +23,24 @@ One whole turn: 2.426310 picometres
    spot 422 at  16125.3: 5.37336 picometres
    spot 220 at   9304.6: 5.37343 picometres
    smallest 5.37314, largest 5.37360, mean 5.37338
-   the count at the printed 50 kilovolts: 5.35531; off by 0.34 percent at most: AGREES to one percent
+   PASS  Lean's smallest and largest are these two, rounded outward
+   the count at the printed 50 kilovolts: 5.35531; off by 0.34 percent at most
+   PASS  the count agrees to one percent with all five
    the rivals, at their closest for any voltage from 49.5 to 50.5 kilovolts (steps of 1 volt):
-      A stagger v           off by at least 8.94 percent: turned away
-      B a fiftieth more     off by at least 1.77 percent: turned away
-      B a fiftieth less     off by at least 1.12 percent: turned away
-      E slow-speed stripes  off by at least 1.56 percent: turned away
+      A stagger v           off by at least 8.94 percent
+   PASS  A stagger v is turned away
+      B a fiftieth more     off by at least 1.77 percent
+   PASS  B a fiftieth more is turned away
+      B a fiftieth less     off by at least 1.12 percent
+   PASS  B a fiftieth less is turned away
+      C no stagger          no stripes
+   PASS  C no stagger is turned away
+      E slow-speed stripes  off by at least 1.56 percent
+   PASS  E slow-speed stripes is turned away
 
 Beside it, not judged
    source's printed wavelength 5.37299 against the measured mean: 7.2 parts in 100,000 apart
    it stands for 49686 volts
    muons in a ring: 2.197 x 29.327 = 64.43 millionths of a second; measured 64.378 +- 0.026
+
+All checks passed
