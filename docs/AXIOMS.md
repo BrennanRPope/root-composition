@@ -928,6 +928,8 @@ changes.
   neutron's arrow counts ticks as a clock does, which is disputed.
   Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
   [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.
+- *Level ground:* The level-ground test passes, resting on this rule. The slow clock comes out without it, and the electron's stripes need it. Page: [4.1.7.9](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_9__level-ground-test/README.md).
+- *Spinning Earth:* The spinning-Earth test doesn't use this rule. Its neutron half rests on *there are arrows*. Page: [4.1.7.10](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_10__spinning-earth-test/README.md).
 
 **What would change in adopted text, if it were adopted:** one more named reading in section 1. No axiom's words change.
 
