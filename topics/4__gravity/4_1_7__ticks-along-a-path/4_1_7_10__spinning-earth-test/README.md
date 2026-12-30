@@ -12,7 +12,8 @@
 - *Straight legs only.* The proof is for roads made of straight legs, as many as one likes. It isn't yet for smooth curves.
 - *A hidden "now" gets through.* If the whole universe had one true "now", at rest against the stars, with clocks slowed by moving through it, every number here would come out the same. Nothing measured on this page denies it. Only the adopted reading [*a hidden order*](../../../../docs/AXIOMS.md) does: of two steps far apart, neither is first.
 - *Two things are assumed and not explained:* why a tick turns the arrow, and why spin is judged against the stars.
-- *The crowd of arrows isn't tested.* The proposed [crowd rule](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) isn't used.
+- *There are arrows* is put in, for the neutron and the atoms: a thing brings an arrow along each of its roads. No adopted text gives a thing arrows. *There are arrows* is [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule, so the quantum half of the pass rests on it. The clocks' half doesn't.
+- *The crowd of arrows isn't tested.* The crowd rule itself, that a thing has an arrow at every place and all are alike, isn't used.
 
 > **Names:** *tick* is as on [4.1.7](../README.md), one step of a path's own count. An *arrow* is quantum theory's phase. A *leg* is a straight piece of a road. The *way-round part* of a count is half of what it makes going back less what it makes going forth.
 
@@ -50,7 +51,8 @@ In Lean:
 | Distances in space by Pythagoras | put in: 4.1.7 has one line of space |
 | Turning a corner costs no ticks | assumed on [4.1.7.1](../4_1_7_1__bent-paths/README.md), and borne out by muons in a ring |
 | **Not spinning means not turning against the stars** | **put in. The atoms check it; why it is so isn't explained** |
-| **A tick turns the arrow**, m·c²/h times a second | **put in; why isn't explained** |
+| There are arrows: here, a thing brings one along each of its roads | put in, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule. That one needs an arrow at every place, which isn't asked here |
+| **A tick turns the arrow**, m·c²/h times a second | **put in, on top of the row above; why isn't explained** |
 | Arrows from two roads add | put in (quantum theory's rule) |
 | **Crystals and lasers add nothing uneven of their own to the arrow** | **put in. For atoms it is disputed whether the arrow counts ticks at all**, or shows how they move against the laser light (Wolf et al. 2011, on [4.1.7.8](../4_1_7_8__two-target-test/README.md#3-what-may-be-used)) |
 | The neutron goes as fast on one road as on the other | to first order: the spin pushes sideways only |
@@ -108,7 +110,7 @@ The test would have been void if one of the first seven had got through all thre
 
 ## Assumptions
 
-- Those of the table in section 2.
+- Those of the table in section 2. One of them, *there are arrows*, is under review.
 - The legs are run both ways in the same times. Far below light's speed, and an even pace, are conditions in the theorem, with numbers.
 - The speeds that go into the leftover are read off the devices, and that last arithmetic is in the checks, not in Lean.
 - Nothing adopted rests on this page: no axiom, no core result, no row of [claims.csv](../../../../docs/claims.csv) and no Reality Check score.
@@ -123,5 +125,5 @@ The test would have been void if one of the first seven had got through all thre
 ## Files
 
 - Lean: [`Lean_4_1_7_10__TicksRoundALoop.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_10__TicksRoundALoop.lean), worked values in [`CausalCompositionTest`](../../../../lean-causal-composition/CausalCompositionTest/Lean_4_1_7_10__TicksRoundALoop.lean).
-- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the leftover, the three lines and the rivals, about a second.
+- [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt): the leftover, the three lines and the rivals, about a second. It fails if any of them comes out other than this page says.
 - [`figures.py`](figures.py) → [`figures/`](figures/): se1 and se2.

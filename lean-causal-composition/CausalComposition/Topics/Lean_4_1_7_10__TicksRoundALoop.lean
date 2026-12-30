@@ -16,7 +16,7 @@
     - legs come in whole ticks, forth and back; the tick may be as short as one likes;
     - the thing spins against what doesn't, and carries the goal of each leg along (`carriedBySpin`); that a spin keeps distances is proved;
     - corners cost no ticks (page 4.1.7.1): `ticksForth` and `ticksBack` add up the legs and nothing more;
-    - for the arrow only: a tick turns it (`TurnsAnArrow` of page 4.1.7.8.2). The crowd rule isn't used.
+    - for the arrow only: a tick turns it (`TurnsAnArrow` of page 4.1.7.8.2). That a thing has an arrow at all is put in, under review with the proposed crowd rule (docs/AXIOMS.md). The crowd rule itself isn't used.
 
   What isn't covered: a smooth curve is reached only by more and shorter legs, and no limit is taken. That roads of whole ticks come near every shape isn't proved; one is shown. The part that is the same both ways (speed over the ground, height, the spin's outward pull) isn't worked out, since it drops out.
 
@@ -46,7 +46,7 @@ structure Place where
 def distanceSquare (start stop : Place) : Fraction :=
   (stop.across - start.across) * (stop.across - start.across) + (stop.up - start.up) * (stop.up - start.up) + (stop.along - start.along) * (stop.along - start.along)
 
-/-- **Where the spin has carriedBySpin a place**, seen from outside. The turn is a cosine and a sine whose squares add to one. -/
+/-- **Where the spin has carried a place**, seen from outside. The turn is a cosine and a sine whose squares add to one. -/
 def carriedBySpin (turn : UnitCircle Fraction) (place : Place) : Place :=
   ⟨turn.1.re * place.across - turn.1.im * place.up, turn.1.im * place.across + turn.1.re * place.up, place.along⟩
 
@@ -59,7 +59,7 @@ theorem distance_square_of_carried_places (turn : UnitCircle Fraction) (start st
   rw [unit] at this
   constructive_linarith
 
-/-- **The ticks of a carriedBySpin leg.** Plain words: a thing goes from one place to another while the spin carries the goal along. Seen from outside it goes a straight leg, to where the goal is by then. Its ticks are the count of page 4.1.7: time squared, less distance squared over light's speed squared. -/
+/-- **The ticks of a carried leg.** Plain words: a thing goes from one place to another while the spin carries the goal along. Seen from outside it goes a straight leg, to where the goal is by then. Its ticks are the count of page 4.1.7: time squared, less distance squared over light's speed squared. -/
 def TicksOfCarriedLeg (q : Fraction) (turn : UnitCircle Fraction) (time : Fraction) (start stop : Place) (ticks : Nat) : Prop :=
   0 < ticks ∧ 0 < time ∧ time * time - q * distanceSquare start (carriedBySpin turn stop) = (ticks : Fraction) * ticks
 
@@ -122,7 +122,7 @@ theorem slow_leg_keeps_nearly_all_ticks {q time slow : Fraction} (slow_not_below
   have := goes.2.2
   constructive_linarith
 
-/-- No carriedBySpin leg has more ticks than the time it takes. -/
+/-- No carried leg has more ticks than the time it takes. -/
 theorem ticks_at_most_time {q time : Fraction} (positive : 0 < q) {turn : UnitCircle Fraction} {start stop : Place} {ticks : Nat} (goes : TicksOfCarriedLeg q turn time start stop ticks) : (ticks : Fraction) ≤ time := by
   refine OrderedFieldFacts.le_of_lt_imp_false fun more => ?_
   have counted : (0 : Fraction) < ticks := OrderedFieldFacts.natCast_pos.2 goes.1
@@ -414,7 +414,7 @@ theorem gap_of_two_roads_near_twice_spin_times_area {q spin timeOfTick spread be
   rw [← way_round_part_of_loop_of_two_roads start first second]
   exact way_round_part_near_twice_spin_times_area light bend_not_below_nought bend_at_most_one spread_not_below_nought time_at_least_one spin_not_below_nought (joined_roads_run_both_ways run_first (by rw [meet]; exact road_run_backwards_runs_both_ways run_second))
 
-/-- **The neutron's reading, as an arrow.** A tick turns the arrow (`turn`, put in, and nothing about spin is in it). Run one road forth and the other back, or both the other way round: the arrow of the loop turns further by twice the way-round part. No second rule about spin comes in. -/
+/-- **The neutron's reading, as an arrow.** A tick turns the arrow (`turn`, put in, and nothing about spin is in it). Run one road forth and the other back, or both the other way round: the arrow of the loop turns further by twice the way-round part. No second rule about spin comes in. Read of a neutron, it rests on *there are arrows*, which is put in and under review (docs/AXIOMS.md). -/
 theorem arrow_turns_by_twice_the_way_round_part {K : Type} [Lean.Grind.CommRing K] {turn : Fraction → K} (turns : MostTicksFromArrows.TurnsAnArrow turn) (loop : List RoadLeg) :
     turn (ticksBack loop) = turn (ticksForth loop) * turn (2 * wayRoundPart loop) := by
   rw [← turns.together]; refine congrArg turn ?_
