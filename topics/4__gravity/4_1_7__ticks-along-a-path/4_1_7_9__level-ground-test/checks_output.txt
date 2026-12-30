@@ -1,0 +1,31 @@
+One whole turn: 2.426310 picometres
+
+1. Moving clocks (lithium ions, 0.338 of light's speed): rate squared + speed squared must be 1 to 5 parts in 10^9
+   the count: rate 0.941146, exactly 1/a; D, clocks that never slow: off by 0.1142
+
+2. Slow electrons, 54 volts: 162 to 172 picometres
+   the count             166.891  inside
+   A stagger v           166.909  inside
+   B a fiftieth more     163.619  inside
+   B a fiftieth less     170.229  inside
+   E slow-speed stripes  166.895  inside
+   C no stagger          no stripes: OUTSIDE
+
+3. Fast electrons: the measured wavelength, from distances on the plate and silicon's cell. No voltage in it
+   spot 220 at   9304.1: 5.37314 picometres
+   spot 422 at  16125.3: 5.37336 picometres
+   spot 440 at  18626.2: 5.37360 picometres
+   spot 422 at  16125.3: 5.37336 picometres
+   spot 220 at   9304.6: 5.37343 picometres
+   smallest 5.37314, largest 5.37360, mean 5.37338
+   the count at the printed 50 kilovolts: 5.35531; off by 0.34 percent at most: AGREES to one percent
+   the rivals, at their closest for any voltage from 49.5 to 50.5 kilovolts (steps of 1 volt):
+      A stagger v           off by at least 8.94 percent: turned away
+      B a fiftieth more     off by at least 1.77 percent: turned away
+      B a fiftieth less     off by at least 1.12 percent: turned away
+      E slow-speed stripes  off by at least 1.56 percent: turned away
+
+Beside it, not judged
+   source's printed wavelength 5.37299 against the measured mean: 7.2 parts in 100,000 apart
+   it stands for 49686 volts
+   muons in a ring: 2.197 x 29.327 = 64.43 millionths of a second; measured 64.378 +- 0.026

@@ -1,5 +1,5 @@
 /-
-  Tests of Lean_4_1_7_8_2__MostTicksFromArrows: arrows added over the roads down a ramp, a crowd in step, a small turn, and a balanced road.
+  Tests of Lean_4_1_7_8_2__MostTicksFromArrows: arrows added over the roads down a ramp, a crowd that is alike for whoever goes along, a small turn, and a balanced road.
   Every value is worked out by hand. How tests work here: docs/TESTS.md.
 -/
 import CausalComposition.Topics.Lean_4_1_7_8_2__MostTicksFromArrows
