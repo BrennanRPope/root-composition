@@ -53,8 +53,9 @@ Every parked lead, with all its pages, Lean files and claims, where it stood and
 place: [PARKED-LEADS.md](PARKED-LEADS.md). It also lists the nearby leads that nothing on record parks, for the maintainer to
 decide. The older math explorations shelved the same day are kept in its last section.
 
-**Parked later (Dec 30, 2026):** two rules on points scattered at random, both worked on paper only. *Composing them on a dial* gives the
-Dirac wave for a thing left alone, and lacks a rule for how the thing's own state of rest follows a push. *Counting the longest chain*
+**Parked later (Dec 30, 2026):** two rules on points scattered at random, both worked on paper only. *Composing them on a dial* gives,
+on average over scatters and with the wave's four parts put in, the Dirac wave for a thing left alone, and lacks a rule for how the
+thing's own state of rest follows a push. *Counting the longest chain*
 lacks a rule for what counts as one thing. [Where each stood and what brings it back](PARKED-LEADS.md#two-rules-on-points-scattered-at-random-added-dec-30-2026).
 
 Still going: the dark-energy question (the entry "The dial as a rolling dark-energy field" below), the Lee–Yang result
