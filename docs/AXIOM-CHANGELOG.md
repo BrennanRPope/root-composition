@@ -15,6 +15,19 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Dec 31, 2026: *a far step that adds* asks for less, and core result 2.16 with it
+
+- **What changed:** the wording of one named reading, and of the core result that rests on it. The numbered axioms are what they were.
+  1. *A far step that adds* said: far away, a step can turn two pages of arrows into their sum and their difference. It says now: far away, a step can add up two pages of arrows, so much of each. Neither amount is nought, and together they don't make exactly one whole. The name stays.
+  2. *Core result 2.16* takes that far step, a·u + b·v with whole numbers a and b, neither nought, and a + b not one, in place of (u + v, u − v). Its conclusion stays word for word: fixed shares, no rest, and with the squares kept, columns at right angles and equally long.
+  3. *Any two pages can share a table* keeps its wording. Its note on two blank pages gave a reason that holds only for the sum and the difference; it gives one now that holds for any true mix. By hand, on page 3.3.3.4.24.
+- **Why:** the sum and the difference were more than the proof needs. Any true mix of two pages does the same work, and a reading put in by hand should ask for as little as it can.
+- **What it fixed:** half a clock's tick has such a mix in one of its two rows. So once it is settled how a path's arrow is made from clocks, it would supply the reading itself, and not something else in its place.
+- **What it broke or put at risk:** nothing proved. One extra is narrower: that sizes alone are enough is proved for the sum and the difference only. For another mix it can fail: a rule that always writes 7 shows the same sizes in both orders against the amounts −2 and 1. Read with
+  signs, as *a hidden order* has it, it is caught. The reading is still put in by hand, and it still doesn't say why arrows add. *Not exactly one whole* can't be dropped: a far clock that coasts has the amounts 2 and −1, and lets a rest stay.
+- **Pages and claims affected:** docs/AXIOMS.md (Part II section 1, core result 2.16); C152; supporting claims K720 and K722; pages 3.3.3.4.5 and 3.3.3.4.24, with the Lean for a true mix (`FarStepAndRest.order_hidden_from_true_mix_if_and_only_if_shares`). Core result 2.11 doesn't use the reading.
+- **Commit:** this push.
+
 ## Dec 29, 2026: the crowd rule, a proposal under review
 
 - **What changed:** one new entry under review: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it. The entry also says what rests on what: first, that there are arrows; on that, side by side, this rule and that a tick turns the arrow; and the result on both. Nothing is adopted. The axioms and the core results are what they were.

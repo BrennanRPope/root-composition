@@ -52,6 +52,21 @@ private def sizesNow (table : Table (Fin 2) (Fin 2) (Fin 1)) : Bool × List (Lis
 
 /-! ## Is the order hidden? -/
 
+/-- A rest and nothing else: seven, whatever is read. -/
+private def seven (_ : Fin 2 → Int) : Fin 1 → Int := fun _ => 7
+
+/-- One of the second branch less two of the first, on both branches. -/
+private def oneLessTwo : Fin 2 → Fin 2 → Int := ofRows [[-2, 1], [-2, 1]]
+
+-- A rest of 7 against weights −2 and 1: rule first, −14 + 7 = −7; mix first, 7. The sizes are alike, so only the sign gives the order away.
+#guard rowsNow (run seven [0, 1] oneLessTwo twoArrows [.here, .there]) = (true, [[-7], [-7]])
+#guard rowsNow (run seven [0, 1] oneLessTwo twoArrows [.there, .here]) = (true, [[7], [7]])
+#guard sizesNow (run seven [0, 1] oneLessTwo twoArrows [.here, .there]) = sizesNow (run seven [0, 1] oneLessTwo twoArrows [.there, .here])
+example : ¬ OrderHiddenFrom (fun _ page => if page then 1 else -2) (fun _ _ => False) id seven := fun hidden =>
+  absurd (congrArg (fun table => table.elim (fun _ => 0) fun after => after false 0)
+    (hidden (fun _ _ => 1) [.here, .there] [.there, .here] (.refl _) (.swap ..)
+      (by unfold WriteOrder.Legal; simp) (by unfold WriteOrder.Legal; simp))) (by decide)
+
 /-- Twice the first number less the second. -/
 private def twiceLess (arrow : Fin 2 → Int) : Fin 1 → Int := fun _ => 2 * arrow 0 - arrow 1
 

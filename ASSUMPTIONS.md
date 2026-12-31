@@ -76,7 +76,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_21__HiddenOrderGivesThePull` | 14 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_22__HiddenOrderAndAverages` | 12 | 3 |
 | `CausalComposition.Topics.Lean_3_3_3_4_23__SinePullOnArrows` | 12 | 0 |
-| `CausalComposition.Topics.Lean_3_3_3_4_24__FarStepAndRest` | 16 | 0 |
+| `CausalComposition.Topics.Lean_3_3_3_4_24__FarStepAndRest` | 21 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_25__GapsCarryArrows` | 29 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_26__TotalOfClocks` | 14 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_27__HeldLength` | 23 | 2 |
@@ -95,7 +95,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_3_3_3_4_39__KeptSquares` | 9 | 0 |
 | `CausalComposition.Topics.Lean_3_3_3_4_3__OrderNeverShows` | 43 | 8 |
 | `CausalComposition.Topics.Lean_3_3_3_4_4__OutsideTheFuture` | 11 | 1 |
-| `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 9 | 1 |
+| `CausalComposition.Topics.Lean_3_3_3_4_5__HiddenOrderForcesAdding` | 10 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_6__AnyNumberOfSteps` | 6 | 1 |
 | `CausalComposition.Topics.Lean_3_3_3_4_7__EvenHere` | 36 | 10 |
 | `CausalComposition.Topics.Lean_3_3_3_4_8__SquaresHere` | 25 | 1 |

@@ -5,7 +5,7 @@
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom. Core result 2.16 rests on this, with three named readings (docs/AXIOMS.md).
 
-  A joint table holds an arrow, a list of whole numbers, on each far branch. Two events, neither before the other, write on it: `here` applies a rule f to every branch by itself, `there` replaces two branches u, v by u + v, u − v.
+  A joint table holds an arrow, a list of whole numbers, on each far branch. Two events, neither before the other, write on it: `here` applies a rule f to every branch by itself, `there` replaces two branches u, v by two weighted sums of them (`OrderHiddenFrom`), here u + v, u − v (`OrderHidden`).
   1. `hidden_order_forces_adding`: these are the same. The two write orders give the same readings on every table, when a reading hides no more than a sign; f adds; f trades places with every far whole-number matrix.
   2. `size_of_a_sum_forces_the_sum`: the one line behind it, for whole numbers.
   3. `any_rule_hides_from_moved_branches`: far events that only move branches about force nothing.
@@ -51,10 +51,13 @@ def seen (r : Int → ρ) (T : Table β ι κ) : (β → ι → ρ) ⊕ (β → 
 /-- The far event of the theorem, on two branches: (u, v) becomes (u + v, u − v). -/
 def sumAndDifference (c b : Bool) : Int := if c && b then -1 else 1
 
-/-- **The order is hidden:** any two legal write orders of the two events look the same, on every table with two far branches. -/
-def OrderHidden (before : Step → Step → Prop) (r : Int → ρ) (f : (ι → Int) → κ → Int) : Prop :=
+/-- **The order is hidden from a far step.** Plain words: far away, two branches are replaced by two weighted sums of them, with the weights in M. Any two legal write orders of that step and the rule here look the same, on every table with two far branches. Formally: `seen r (run f M T l) = seen r (run f M T l')` for every table T and all legal orders l, l' of the two events. -/
+def OrderHiddenFrom (M : Bool → Bool → Int) (before : Step → Step → Prop) (r : Int → ρ) (f : (ι → Int) → κ → Int) : Prop :=
   ∀ (T : Bool → ι → Int) (l l' : List Step), l.Perm [.here, .there] → l'.Perm [.here, .there] → Legal before l → Legal before l' →
-    seen r (run f [false, true] sumAndDifference T l) = seen r (run f [false, true] sumAndDifference T l')
+    seen r (run f [false, true] M T l) = seen r (run f [false, true] M T l')
+
+/-- **The order is hidden** from the plainest far step, the sum and the difference: any two legal write orders of the two events look the same, on every table with two far branches. -/
+def OrderHidden (before : Step → Step → Prop) (r : Int → ρ) (f : (ι → Int) → κ → Int) : Prop := OrderHiddenFrom sumAndDifference before r f
 
 /-- The rule treats a sum as the sum of its parts. -/
 def Adds (f : (ι → Int) → κ → Int) : Prop := ∀ u v, f (fun i => u i + v i) = fun j => f u j + f v j
@@ -65,12 +68,19 @@ def TradesPlaces (f : (ι → Int) → κ → Int) : Prop :=
 
 /-! ## 1. A hidden order makes the size of a sum the size of the sum -/
 
+/-- **What a hidden order says, written out.** Plain words: use the rule on what the far step wrote, or let the far step mix what the rule wrote, and each number reads the same. Formally: with neither event before the other, r(f(M·T)) = r(M·f(T)), on each new branch and every entry. -/
+theorem readings_equal_in_both_orders_when_order_hidden {M : Bool → Bool → Int} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ}
+    {f : (ι → Int) → κ → Int} (hidden : OrderHiddenFrom M before r f) (T : Bool → ι → Int) (row : Bool) (j : κ) :
+    r (f (mix [false, true] M T row) j) = r (mix [false, true] M (fun b => f (T b)) row j) := by
+  have two : ∀ {x y}, ¬ before y x → Legal before [x, y] := fun h => .cons (fun z hz => by rw [List.mem_singleton.1 hz]; exact h) (.cons (fun _ h => by cases h) .nil)
+  have h := hidden T [.there, .here] [.here, .there] (.swap ..) (.refl _) (two here_not_before_there) (two there_not_before_here)
+  have at_entry := congrFun (congrFun (Sum.inr.inj h) row) j
+  exact at_entry
+
 theorem same_size_of_sum {before : Step → Step → Prop} (free : ¬ before .here .there) (free' : ¬ before .there .here) {r : Int → ρ} (sees : ∀ x y, r x = r y → x * x = y * y)
     {f : (ι → Int) → κ → Int} (hidden : OrderHidden before r f) (u v : ι → Int) (j : κ) :
     f (fun i => u i + v i) j * f (fun i => u i + v i) j = (f u j + f v j) * (f u j + f v j) := by
-  have two : ∀ {x y}, ¬ before y x → Legal before [x, y] := fun h => .cons (fun z hz => by rw [List.mem_singleton.1 hz]; exact h) (.cons (fun _ h => by cases h) .nil)
-  have h := hidden (fun b => if b then v else u) [.there, .here] [.here, .there] (.swap ..) (.refl _) (two free) (two free')
-  have at_sum := congrFun (congrFun (Sum.inr.inj h) false) j
+  have at_sum := readings_equal_in_both_orders_when_order_hidden free free' hidden (fun b => if b then v else u) false j
   have plain : ∀ x y : Int, 1 * x + (1 * y + 0) = x + y := fun x y => by constructive_ring
   have near : mix [false, true] sumAndDifference (fun b => if b then v else u) false = fun i => u i + v i := funext fun i => plain (u i) (v i)
   have far : mix [false, true] sumAndDifference (fun b => f (if b then v else u)) false j = f u j + f v j := plain _ _
@@ -126,13 +136,13 @@ theorem adding_trades_places {f : (ι → Int) → κ → Int} (adds : Adds f) :
 
 /-! ## The theorem -/
 
-/-- Trading places with the far matrix hides the order, in any log of the two events: neighbours that aren't ordered can be swapped, and 3.3.3.4.1's `legal_orders_agree` does the rest. -/
-theorem trading_places_hides {f : (ι → Int) → κ → Int} (trades : TradesPlaces f) (before : Step → Step → Prop) (bs : List β) (M : β → β → Int) (T : β → ι → Int) {l l' : List Step}
+/-- Trading places with one far matrix hides the order from it, in any log of the two events: neighbours that aren't ordered can be swapped, and 3.3.3.4.1's `legal_orders_agree` does the rest. -/
+theorem trading_places_hides {f : (ι → Int) → κ → Int} {bs : List β} {M : β → β → Int} (trades : ∀ T : β → ι → Int, (fun c => f (mix bs M T c)) = mix bs M fun b => f (T b)) (before : Step → Step → Prop) (T : β → ι → Int) {l l' : List Step}
     (legal : Legal before l) (legal' : Legal before l') (p : l.Perm l') : run f bs M T l = run f bs M T l' := by
   refine legal_orders_agree (table := run f bs M T) (fun a x y z _ _ => ?_) l l' [] legal legal' p
   have swap : ∀ S : Table β ι κ, write f bs M (write f bs M S .here) .there = write f bs M (write f bs M S .there) .here := fun S => by
     cases S with
-    | inl S => exact congrArg Sum.inr (trades β β bs M S).symm
+    | inl S => exact congrArg Sum.inr (trades S).symm
     | inr S => rfl
   unfold run
   rw [List.foldl_append, List.foldl_append]
@@ -150,7 +160,7 @@ Formal: for events unrelated by `before` and a reading r with r x = r y only if 
 theorem hidden_order_forces_adding {before : Step → Step → Prop} (free : ¬ before .here .there) (free' : ¬ before .there .here) {r : Int → ρ} (sees : ∀ x y, r x = r y → x * x = y * y)
     (f : (ι → Int) → κ → Int) : (OrderHidden before r f ↔ Adds f) ∧ (Adds f ↔ TradesPlaces f) := by
   have one : OrderHidden before r f → Adds f := fun h u v => funext fun j => size_of_a_sum_forces_the_sum (g := fun w => f w j) (fun u v => same_size_of_sum free free' sees h u v j) u v
-  have three : TradesPlaces f → OrderHidden before r f := fun h T _ _ p p' legal legal' => congrArg (seen r) (trading_places_hides h before _ _ T legal legal' (p.trans p'.symm))
+  have three : TradesPlaces f → OrderHidden before r f := fun h T _ _ p p' legal legal' => congrArg (seen r) (trading_places_hides (h _ _ _ _) before T legal legal' (p.trans p'.symm))
   exact ⟨⟨one, fun h => three (adding_trades_places h)⟩, adding_trades_places, fun h => one (three h)⟩
 
 /-! ## What each condition is for -/
