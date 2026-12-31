@@ -438,11 +438,11 @@ result that uses one says so. *Meetings are combined picks* and *ensemble additi
 - **A far step that adds** (*adopted Dec 29, 2026, and reworded to ask for less on Dec 31, 2026; a reading, not an axiom, and put in by hand*)**:** far away, a step can add up two pages of arrows, so much of each. Neither amount is nought, and together they don't make exactly one whole.
   *What it is for:* it is the far step in core result 2.16. The hidden order says that a step here and a step far away trade places, and this says what one far step does. Nothing else rests on it.
   *What is missing:* any reason for it. *What could become one:* half a clock's tick, the mirror inside a cell ([3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md)),
-  has such a step in it (one of its two rows always is one), where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+  has such a step in it (by hand, one of its two rows always is one), where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
 - **Any two pages can share a table** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand for longer pages*)**:** any two pages of arrows, of any length, can stand in one table that two far ends share.
   *What it is for:* core result 2.16 tries its rule on every two pages, so every two have to be possible. Nothing else rests on it.
   *What is proved already:* for pages of two whole numbers each, one meeting between two paths of two values each can leave any two pages (`SharedTimePath.every_tie_from_one_meeting`), so there nothing is put in. Two blank pages
-  are left out; by hand, 2.16 can do without them, since the same page twice already gives f(0) = 0.
+  are left out; by hand, 2.16 can do without them, since for any true mix the other pages already give f(0) = 0.
   *What is missing:* the same for longer pages. A complex arrow counts as two whole numbers, so two or more of them make a longer page.
   *What could supply it:* one meeting may make every longer table too, up to a common scale (worked by hand, not proved). A reason why a rule would treat a scaled table like the table itself is needed besides
   ([3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md#future-work)).

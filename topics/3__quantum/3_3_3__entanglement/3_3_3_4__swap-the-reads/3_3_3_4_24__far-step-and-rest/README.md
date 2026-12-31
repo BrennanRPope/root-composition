@@ -61,6 +61,13 @@ Until Dec 31, 2026 the reading *a far step that adds* named one far step, the su
 
 **Half a clock's tick has a true mix in it.** The two rows of a mirror are (c, s) and (s, −c), with c and s not nought. If both made one whole, c + s = 1 and s − c = 1 would give c = 0. So at least one row is a true mix, and once it is settled how a path's arrow is made from clocks, half a tick would supply the reading itself.
 
+**Two blank pages aren't needed.** The proved case, where one meeting ties two pages of two whole numbers each, leaves out the table with both pages blank. The Lean uses that table to get f(0) = 0. *By hand, not in Lean:* the other tables give it too. Write c = f(0), and let w be any page that isn't blank.
+- *A page and its opposite.* Put b·w on one page and −a·w on the other. The far step cancels them, so c = a·f(b·w) + b·f(−a·w). With one page blank, f(b·w) = b·f(w) + a·c and f(−a·w) = a·f(−w) + b·c. Together: a·b·(f(w) + f(−w)) = (1 − a² − b²)·c. So f(w) + f(−w) is one number s, the same for every w.
+- *That number is nought.* Take u and v, not blank, whose mix a·u + b·v isn't blank either (w and w do, or 2w and w where a + b = 0). Adding the far step on u, v to the one on −u, −v gives s = (a + b)·s. Since a + b isn't one, s = 0.
+- *So the rest is.* Do the same with w and a blank page: s = a·s + 2b·c, so 2b·c = 0, and b isn't nought. So c = 0.
+
+*Shape:* w and −w sit opposite each other round the blank page, and the mix pulls the middle of every such pair to one place, which can only be zero.
+
 It still doesn't say *why* arrows add: the far step adds up pages, and only the amounts are left open.
 
 ## Does it serve both sides?
