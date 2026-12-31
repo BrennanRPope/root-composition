@@ -53,6 +53,8 @@ Until Dec 31, 2026 the reading *a far step that adds* named one far step, the su
 
 *Say the far step writes a·u + b·v.* With a and b not nought, the order is hidden only from a rest plus fixed shares, and (a + b − 1)·rest = 0. If a + b isn't one, the rest is nought. That is `order_hidden_from_true_mix_if_and_only_if_shares`. What else the far step writes is free: one such row is enough.
 
+![Two grids of dots, each dot one choice of how much of page one and how much of page two. Until Dec 31, 2026 two dots were named, the sum and the difference. Since then every dot is allowed but those with one page only or exactly one whole; the coasting clock, 2 and −1, is one of those](figures/fr3_any_true_mix.png)
+
 **Neither condition can be dropped.** With one page only, nothing is added far away and bent rules get by. With exactly one whole, as a far clock that coasts has it (2 and −1), a rest gets by.
 
 **Signs are needed.** Take the amounts −2 and 1, and a rule that always writes 7. Rule first and then the mix gives −14 + 7 = −7; mix first and then the rule gives 7. The sizes agree and the signs don't. So the reading here tells any two numbers apart. For the sum and the difference sizes are enough (`order_hidden_if_and_only_if_shares`).
@@ -148,7 +150,7 @@ Where 2.11 is used for averages, the order has to be hidden on those averages (3
 
 ## Files
 
-Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_24__FarStepAndRest.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_24__FarStepAndRest.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a few seconds. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) fr1, fr2.
+Lean, with no real numbers and no choice: [`Lean_3_3_3_4_24__FarStepAndRest.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_24__FarStepAndRest.lean), worked values in [`CausalCompositionTest`](../../../../../lean-causal-composition/CausalCompositionTest/Lean_3_3_3_4_24__FarStepAndRest.lean). Trials: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), [`results.json`](results.json), a few seconds. Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) fr1 to fr3.
 
 | Theorem | What it says |
 |---|---|

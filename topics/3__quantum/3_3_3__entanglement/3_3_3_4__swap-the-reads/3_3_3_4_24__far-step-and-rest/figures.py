@@ -1,4 +1,4 @@
-"""3.3.3.4.24 figures. fr1: one result with two halves, each far step drawn with its weights and what it leaves of a rest. fr2: what rests on 2.11 by itself, and on the one result under 2.11 and 2.16, for relativity and for quantum theory."""
+"""3.3.3.4.24 figures. fr1: one result with two halves, each far step drawn with its weights and what it leaves of a rest. fr2: what rests on 2.11 by itself, and on the one result under 2.11 and 2.16, for relativity and for quantum theory. fr3: which amounts of two far pages the reading *a far step that adds* allows, before Dec 31, 2026 and since."""
 import os, sys, pathlib
 sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small, overlapping_words
@@ -45,4 +45,18 @@ for ax, title, pier, left, right in ((axes[0], "2.11 by itself", "2.11", ("Relat
     else:
         ax.plot([5, 9.8], [2.75, 2.75], color=GREY, lw=3, ls=(0, (2, 2))); words(ax, 9.8, 3.85, "Quantum", ha="right", fontweight="bold", color=GREY); words(ax, 9.8, 3.25, "nothing rests on it yet", ha="right", color=GREY)
 assert not (bad := overlapping_words(fig)), bad
-save_small(fig, os.path.join(here, "figures", "fr2_a_road_from_each_bank.png"), dpi=105)
+save_small(fig, os.path.join(here, "figures", "fr2_a_road_from_each_bank.png"), dpi=105); plt.close(fig)
+
+# fr3: the amounts a far step may take, before Dec 31, 2026 and since
+fig, axes = plt.subplots(2, 1, figsize=(8.4, 15.6)); fig.subplots_adjust(left=.13, right=.97, top=.965, bottom=.13, hspace=.2)
+for ax, title, allowed in ((axes[0], "Until Dec 31, 2026: the sum and the difference", lambda m, n: (m, n) in ((1, 1), (1, -1))), (axes[1], "Since then: any true mix", lambda m, n: m != 0 and n != 0 and m + n != 1)):
+    for m in range(-4, 5):
+        for n in range(-4, 5): ax.plot(m, n, "o", ms=17 if allowed(m, n) else 8, color=BLUE if allowed(m, n) else "#bdbdbd")
+    ax.set(xlim=(-4.6, 4.6), ylim=(-4.6, 4.6), aspect="equal", xticks=(-4, 0, 4), yticks=(-4, 0, 4)); ax.set_title(title, loc="left", fontsize=20, pad=12); ax.tick_params(length=0, colors=GREY)
+    for side in ax.spines.values(): side.set_visible(False)
+    ax.set_xlabel("how much of page one", color=GREY); ax.set_ylabel("how much of page two", color=GREY)
+axes[1].plot(2, -1, "o", ms=24, mfc="none", mec=ORANGE, mew=3)
+fig.text(.04, .06, "Blue: what the reading allows. Small: what it leaves out,"); fig.text(.04, .042, "since then only one page alone or exactly one whole.")
+fig.text(.04, .018, "Ringed: a clock that coasts, 2 and \u22121, one whole.", color=ORANGE, fontweight="bold")
+assert not (bad := overlapping_words(fig)), bad
+save_small(fig, os.path.join(here, "figures", "fr3_any_true_mix.png"), dpi=90)
