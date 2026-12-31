@@ -1,7 +1,8 @@
 # Parked leads
 
 **What this is:** the one place that keeps every physics lead the maintainer parked on Dec 16, 2026, so none is lost or
-forgotten. A second section at the end keeps the older math explorations shelved the same day. Each entry says where the lead stood when it was parked, links every page, Lean file and claim behind it,
+forgotten. A second section at the end keeps the older math explorations shelved the same day. Leads parked later are added
+with their date. Each entry says where the lead stood when it was parked, links every page, Lean file and claim behind it,
 and says what brings it back. Parked means kept, not dropped: every page stays as written, its checks and Lean still
 run, and nothing was moved or deleted. Linked from the [parked section of the leads list](LEADS.md#parked-physics-leads-dec-16-2026).
 
@@ -168,6 +169,69 @@ Without the formula for c, a hit is expected by chance (with the lattice's first
 one fits the neutrino ratio is about two in three), so a pass would carry no weight. Credit, if taken up: commas and regular temperaments (Zhu Zaiyu 1584;
 Barbour 1951; Milne, Sethares and Plamondon 2007), Størmer's arctangent relations (1896), and for a mechanism rather than
 an analogy, near-commensurability in dynamics (mode locking, KAM theory).
+
+## Two rules on points scattered at random (added Dec 30, 2026)
+
+**What these are.** Two tries at the [level-ground test](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_9__level-ground-test/README.md)'s two numbers, a moving clock's slowing and the electron's stripes,
+without the crowd rule. In both, the points of spacetime lie scattered evenly at random (a Poisson sprinkling, as in causal
+sets), so no state of rest is marked. Both were worked on paper with small runs on Dec 30, 2026. Neither has a page, a check or a
+Lean file here, so each entry says enough to start again from.
+
+**Why these two are parked:** each lacks one rule that it can't do without, named in its entry. The general condition at the top of
+this page doesn't apply to them: each comes back by its own.
+
+### Composing scattered points on a dial
+
+- **The idea.** Two points in causal order compose on dial k; two that are spacelike separated simply add, which is dial 0. On one
+  line of space, with k = −m²/(2ρ) for a mass m and ρ points to a unit of spacetime, the average is the known hop rule
+  (Johnston 2008, [arXiv:0806.3083](https://arxiv.org/abs/0806.3083); [4.1.7.6](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_6__gates-on-scattered-events/README.md)).
+- **What held.** On one line of space, on single scatters, it gives the clock's slowing, the electron's stripes and two-source
+  interference. The small real dial fails for matter at rest: only forward less backward is kept, so both parts grow. At one point
+  to each Planck area, with the arrow's square read as a probability, a proton would last about 15 million years. A complex dial
+  on the circle |1 + k| = 1 mends that. Each point then acts as a rotation of the arrow, seen through a window (a smooth profile
+  of set width), and the arrow's size is kept exactly. In three directions of space the arrow needs four parts, the two handed pairs of the Dirac wave. Averaged over scatters it is then the Dirac wave, with its mass
+  trimmed for pushes near one over the window's width, alike in every direction, for a thing left alone. What scatters away is
+  tied to the mass: *scattering rate × rate of touches = (mass as a turning rate)²*. So a thing that touches many points lasts.
+- **The missing piece: a rule for the thing's own state of rest.** The window has to be laid in some rest frame, and the points mark
+  none, so the thing must bring its own. Nothing says how that frame follows a push. Kept fixed for ever, it makes a fast proton
+  look too light, and the measured limits looked up so far leave at most a sliver of window widths for a proton taken as one thing.
+- **Why it can't be left out,** by hand and not in Lean: a rule can't at once keep arrows adding, keep their size, act on finitely many
+  patterns at each point, favor no steady speed, and take its direction from nothing outside the arrows. (Known behind it: boosts have
+  no finite-dimensional unitary form but the trivial one, and a Poisson sprinkling picks out no direction,
+  [gr-qc/0605006](https://arxiv.org/abs/gr-qc/0605006).)
+- **Two candidates for the rule** (also on paper, Dec 30, 2026). *One thing's two handed parts* carry a rest frame by themselves: the
+  thing's velocity is the right-handed flow less the left-handed flow, over the whole (the Dirac current), and in small runs on
+  one line of space it followed a push with no rule added. Its price is that it uses the arrow squared, so arrows no longer simply
+  add, and for two entangled things a far choice could in principle be told here. For an electron the loss could be too small to
+  have been seen; for a proton taken as one thing, very likely not. These limits are orders of magnitude. *Two light-speed points
+  bound by a string of even tension* do better: on one line of space the step from one meeting to the next lies exactly along the
+  pair's rest frame, and turns with a push. Nothing is squared, so arrows still add. Not shown is that the pair's own meetings
+  write the memory this needs, of a kind that keeps the interference stripes. It says nothing for a lone electron.
+- **What goes in,** for information: a sprinkling at a set density, the four-part arrow and its light-speed wave between points, the
+  window's shape and width, the thing's own rest frame, arrows adding, a start.
+- **Known, and ours at most in form.** Known: the hop rule, the Dirac wave, random kicks whose average obeys an exact equation, the
+  Dirac current, and light-speed points on a string as a picture of bound quarks. Ours at most: the reading on the dial, and the tie between scattering and mass. Not searched for thoroughly.
+- **Back when:** a rule is found under which a thing's rest frame follows a push and arrows still add; or a reason is found to give up
+  exact adding, and the loss it brings is worked out against measurements. The nearest step is to run the bound pair itself on two
+  roads, with its meetings writing the memory, and see whether the stripes stay.
+
+### Counting the longest chain of scattered points
+
+- **The idea.** A thing has one birth. Its arrow turns by a fixed share at each count, and the count at a point is the longest chain of
+  points since the birth. Longest chains as proper time are known from causal sets
+  (Brightwell and Luczak 2015, [arXiv:1510.05612](https://arxiv.org/abs/1510.05612)).
+- **What held.** It gives the clock's slowing and the electron's stripes with no state of rest, and two atoms that share a birth give
+  stripes spaced within 1.4 percent of the known wave's. The count's wobble would blur the heaviest stripes measured far too little to
+  see, so they don't rule it out, and don't test it either.
+- **The missing piece: a rule for what counts as one thing.** A bound thing could carry one count for the whole, or one for each part
+  with binding lightening each part's share. The rule has to be told which, and each choice leaves something unsaid: where a wide thing
+  counts, or what the parts are. Cesium's measured mass rules out only parts with fixed shares, by 0.9 percent. Why arrows add where
+  two roads meet is put in as well.
+- **Back when:** the points themselves say when bound parts count as one. One hint: parts close together meet the same points, so
+  their counts wobble together; how far that reaches isn't settled. Or stripes are measured for a grain of about 10¹¹ atomic
+  masses held in two places for a minute or more, which would test only the version with one count for the whole.
+- **How the two are linked:** composing in causal order on a very large positive dial gives the longest chain, and on a small negative
+  dial the hop rule above.
 
 ## Not marked parked: the maintainer's call
 
