@@ -5,7 +5,7 @@
 **What this is.** The third piece that relativity and quantum theory share. The first two ([3.3.3.4.3](../3_3_3_4_3__order-never-shows/README.md), [3.3.3.4.4](../3_3_3_4_4__outside-the-future/README.md)) are about what is read at the ends of a pair. This one is about what may be *done* there: if nobody can ever tell which
 of two far-apart steps was written first, the step must treat a sum as the sum of its parts.
 
-**Core result 2.16 since Dec 29, 2026** ([AXIOMS](../../../../../docs/AXIOMS.md)), on three named readings: *a hidden order*; *a far step that adds*, which is put in by hand; and *any two pages can share a table*, which is proved for pages of two whole numbers each and put in by hand for longer ones.
+**Core result 2.16 since Dec 29, 2026** ([AXIOMS](../../../../../docs/AXIOMS.md)), on three named readings: *a hidden order*; *a far step that adds*, which is put in by hand; and *any two pages can share a table*, which is proved for pages of two whole numbers each and put in by hand for longer ones. Since Dec 31, 2026 the far step may be any true mix of two pages, not only the sum and the difference this page works with: that is on [3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md#any-true-mix-will-do).
 
 **Dec 25, 2026. Proved, in Lean, for any rule at all.** Two pages of whole numbers are shared by two far-apart writers. Far away, the pages are replaced by their sum and their difference. Here, a rule is applied to each page by itself. An inspector sees only sizes, never signs. If the inspector can never tell which writer went first, the rule adds.
 
@@ -50,7 +50,7 @@ So a rule that passes one small test, two branches and sizes only, passes every 
 ## What each condition is for
 
 - **A hidden order.** If the order may show, "times itself" is a fine rule. With the order hidden it fails (`times_itself_shows`, A3).
-- **A far step that adds.** If far steps only move branches about, every rule hides (`any_rule_hides_from_moved_branches`). So adding far away is what forces adding here.
+- **A far step that adds.** If far steps only move branches about, every rule hides (`any_rule_hides_from_moved_branches`). So adding far away is what forces adding here. Any true mix does it, read with signs ([3.3.3.4.24](../3_3_3_4_24__far-step-and-rest/README.md#any-true-mix-will-do)).
 - **A reading that sees sizes.** If it told only zero from not zero, the cube would hide too (A4).
 - **Sizes, not shares.** *A bound to keep:* if the inspector sees only each size's share of the total, the rule "the rest on dividing by three, read as 0, 1 or −1" slips past two branches without adding. Two more branches catch it (A5, by script).
 
@@ -106,7 +106,7 @@ All three parts are in one theorem, for any rule and any number of entries, with
 - "Each branch by itself" is a real assumption: the rule here doesn't look at the other branch, and there is a joint table to begin with.
 - **Any two pages can share a table.** The proof tries the rule on every two arrows u and v, as the two pages of one table. For arrows of two whole numbers each, one meeting makes every such table (`SharedTimePath.every_tie_from_one_meeting`, [3.3.3.4.10](../3_3_3_4_10__shared-path/README.md)). For longer ones, such as pages of two or more complex arrows, nothing here makes them, so it is put in by hand.
 - The inspector may compare every entry on every branch, at both ends together. Someone at one end alone sees less, and a rule could then hide more easily.
-- One far step, the sum and difference, is available. It is quantum theory's plainest one-cell step without its fixed scale.
+- One far step, the sum and difference, is available. It is quantum theory's plainest one-cell step without its fixed scale. Core result 2.16 asks for less: any true mix.
 
 ## Future work
 
