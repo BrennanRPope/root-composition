@@ -279,8 +279,8 @@ theorem yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by
       Std.Associative.assoc (op := op), h m (Nat.lt_succ_self m), ← Std.Associative.assoc (op := op)]
 
 /-- **A loop seen with other local zeros keeps an aggregate that its first change can pass.**
-    Plain words: change the zero at every place of a loop. If what the loop comes to doesn't mind the first change, it stays
-    exactly as it was.
+    Plain words: change the zero at every place of a loop. If what the loop comes to doesn't mind the first change, and that
+    change can be cancelled, it stays exactly as it was.
     Formal: op (g i) (t i) = op (s i) (g (i + 1)) for i < m and g m = g 0; if g 0 commutes with the aggregate of s and can be
     cancelled, the aggregate of t is the aggregate of s.
     Settings: an operation that ignores order, where every aggregate is kept (`yield_aggregate_equal_by_closed_loop_of_corrections`);

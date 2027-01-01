@@ -75,12 +75,15 @@ matrix is one on any number dial (`traceOnDial`), and where order can be ignored
 
 - It reads the same from every start, with no undo needed (`ClassFunction.read_same_from_any_start`).
 - It reads the same whatever the local zeros, if the first change has an undo (`ClassFunction.read_same_for_any_local_zeros`).
-- **Nothing finer stays.** Two loops of links that can be undone are one loop seen with other zeros *exactly when* their aggregates are
-  turned about into each other (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`). One class function alone can miss a difference: the
-  trace doesn't tell [1 1 ; 0 1] from the unit matrix.
-- **When a loop keeps nothing.** Its steps lead from place to place and back exactly when its aggregate is the unit, in any order and with
-  no undo (`closed_places_exist_if_and_only_if_aggregate_is_identity`).
-- **When a loop keeps everything.** If the aggregate passes the first change, it stays exactly as it was
+- **Nothing finer stays.** Take two loops of links that can be undone, and a first change h that can be undone. Zeros can be found at
+  every place, beginning and ending with h, that make the one loop look like the other *exactly when* h turns the one aggregate about into
+  the other (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`). The theorem holds for any h. Without an undo it says less, since
+  the wall, −1/k, absorbs everything and so carries any loop over to any other. One class function alone can miss a difference: the trace
+  doesn't tell [1 1 ; 0 1] from the unit matrix.
+- **When a loop keeps nothing.** Its steps lead from a place that can be cancelled, such as 0, through the others and back exactly when its
+  aggregate is the unit, in any order and with no undo (`closed_places_exist_if_and_only_if_aggregate_is_identity`). From the wall every
+  loop of steps closes, whatever its aggregate.
+- **When a loop keeps everything.** If the aggregate passes the first change, and that change can be cancelled, it stays exactly as it was
   (`aggregate_unchanged_by_intertwined_links_when_start_commutes`). Numbers are one case, and the closed-loop reading now rests on it, with cancelling
   where it used to ask for an undo. A half turn, −1, held round a loop of turns is another.
 
@@ -108,7 +111,10 @@ matrix is one on any number dial (`traceOnDial`), and where order can be ignored
 
 - The ladder: one operation that groups and has a unit. Nothing else.
 - Class functions round a loop: that the first change of zero has an undo on both sides. For another start, no undo.
-- "Nothing finer stays": that every link of one of the two loops has an undo on both sides.
+- "Nothing finer stays": that every link of one of the two loops has an undo on both sides, and, to read it as turned about, that the
+  first change has one too.
+- "When a loop keeps nothing": that composing with the first place can be cancelled. "When a loop keeps everything": the same for the first
+  change.
 - Octonions stay outside. They don't group, and grouping is the one thing the whole core rests on.
 - Nothing here is checked only numerically.
 
@@ -117,9 +123,10 @@ matrix is one on any number dial (`traceOnDial`), and where order can be ignored
 **Known, all of it.** The operation with the dial between is a homotope of the ring (associative and Jordan algebra). One square of the
 ladder is a semiconjugation (Mathlib `SemiconjBy`), the whole is a pasting of commuting squares. A cyclic rotation conjugates a
 product, traces are class functions, and a loop's product up to conjugation is the holonomy of a connection on a circle up to gauge.
-In physics this is the lattice form of a gauge field: links that carry a turn, a free choice of zero at every place, and the Wilson loop as
-what is left. The equation is the same one, gᵢ ∘ tᵢ = sᵢ ∘ gᵢ₊₁, so the tie is real and not only a likeness. It says nothing about
-what such a turn costs, which is where the physics is.
+In physics this is the lattice form of a gauge field: links that carry a turn, a free choice of zero at every place. What is
+left round a loop is its aggregate up to being turned about, and a Wilson loop is one reading of that. The equation is the same one,
+gᵢ ∘ tᵢ = sᵢ ∘ gᵢ₊₁, so the tie is real and not only a likeness. It is shown here for one loop, not for a lattice whose loops share links,
+and it says nothing about what such a turn costs, which is where the physics is.
 
 **Ours** is the arrangement: one ladder that holds collapse, a new start and new zeros together, for any operation that groups.
 

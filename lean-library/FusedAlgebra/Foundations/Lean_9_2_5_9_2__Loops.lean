@@ -7,17 +7,19 @@
 
   A loop is a chain whose last place is its first. Two things about it are nobody's business: which place you start from, and
   which zero each place measures from. Both are one move, intertwine (page 9.2.5.9), so both change the aggregate in the same
-  way: from a to some b with g ∘ b = a ∘ g. Where order can be ignored, that says b = a. Where it can't, b is a turned
-  about by g.
+  way: from a to some b with g ∘ b = a ∘ g. Where order can be ignored, that says b = a. Where it can't, and g can be
+  undone, b is a turned about by g.
 
     1. `aggregates_from_neighboring_starts_intertwined`: starting one link further on turns the aggregate by that link;
     2. `ClassFunction`: a reading that can't tell a ∘ b from b ∘ a. It reads one value off a loop, whatever the start
        (`ClassFunction.read_same_from_any_start`) and whatever the local zeros
-       (`ClassFunction.read_same_for_any_local_zeros`);
-    3. nothing finer stays: two loops of undoable links are one loop seen with other local zeros exactly when their aggregates
-       are intertwined (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`);
-    4. a loop's links run from place to place and back exactly when its aggregate is the unit
-       (`closed_places_exist_if_and_only_if_aggregate_is_identity`), with no undo and no commuting.
+       when the first change can be undone (`ClassFunction.read_same_for_any_local_zeros`);
+    3. nothing finer stays: two loops of undoable links are one loop seen with other local zeros, the first change h being one that
+       can be undone, exactly when h turns the one aggregate about into the other. The theorem asks no undo of h
+       (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`), and says less without one: the wall, −1/k, absorbs
+       everything, so it carries any loop over to any other;
+    4. a loop's links run from a first place that can be cancelled, such as 0, through the others and back exactly when its aggregate
+       is the unit (`closed_places_exist_if_and_only_if_aggregate_is_identity`), with no undo and no commuting.
 
   Known mathematics: conjugacy of a product under cyclic rotation, class functions, and the holonomy of a connection on a
   circle up to gauge (flat bundles over a circle are classified by a conjugacy class; Wilson loops are its class functions).
@@ -101,13 +103,14 @@ theorem aggregate_left_cancel [Std.LawfulLeftIdentity op e] (l : List A) (links_
     l links_cancel a b same
 
 /-- **Two loops are one loop seen with other local zeros exactly when their aggregates are intertwined.**
-    Plain words: the turned-about aggregate is all that a loop has. If two loops agree in it, zeros can be found at every place
-    that make the one look like the other.
+    Plain words: the turned-about aggregate is all that a loop has. If a first change that can be undone turns the one aggregate
+    about into the other, zeros can be found at every place, beginning and ending with that change, that make the one loop look
+    like the other. For a change with no undo the theorem holds and says less, since the wall, −1/k, absorbs everything.
     Formal: let every link s i have an undo. For a given first change h there are changes g with g 0 = h = g m and
     g i ∘ t i = s i ∘ g (i + 1) for every i < m, exactly when h ∘ (the aggregate of t) = (the aggregate of s) ∘ h.
     One way is the ladder. The other builds it a rung at a time, g (i + 1) = (undo of s i) ∘ g i ∘ t i, and the ladder then
     says that the last rung is the first.
-    Standard terms: two connections on a circle are gauge equivalent exactly when their holonomies are conjugate. -/
+    Standard terms: two connections on a circle are gauge equivalent exactly when their holonomies are conjugate (h with an undo). -/
 theorem closed_rungs_exist_if_and_only_if_aggregates_intertwined [Std.LawfulIdentity op e] (s t undo : Nat → A) (m : Nat)
     (undo_left : ∀ i, op (undo i) (s i) = e) (undo_right : ∀ i, op (s i) (undo i) = e) (h : A) :
     (∃ g : Nat → A, g 0 = h ∧ g m = h ∧ ∀ i, i < m → op (g i) (t i) = op (s i) (g (i + 1))) ↔
@@ -129,8 +132,8 @@ theorem closed_rungs_exist_if_and_only_if_aggregates_intertwined [Std.LawfulIden
       ← Std.Associative.assoc (op := op), undo_left, Std.LawfulLeftIdentity.left_id (op := op)]
 
 /-- **Steps lead back to where they began exactly when their aggregate is the unit**, order or no order.
-    Plain words: if the steps of a loop are differences between places, they come to nothing, and if they come to nothing they
-    are differences between places. What the aggregate holds is just what keeps the places from closing.
+    Plain words: start from a place that can be cancelled, such as 0. If the steps of a loop are differences between places, they
+    come to nothing, and if they come to nothing they are differences between places. What the aggregate holds is just what keeps the places from closing.
     Formal: let composing with the first place h be cancellable. There are places g with g 0 = h = g m and g i ∘ d i = g (i + 1)
     exactly when the aggregate of d is e. Collapse, both ways.
     Standard terms: a flat connection is a pure gauge exactly when its holonomy is trivial; no arbitrage (finance); a
