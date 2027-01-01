@@ -349,7 +349,7 @@ theorem rsum_eq_of_closed_loop (s t r : Nat → α) (m : Nat) (step : ∀ i, i <
     (closed : r m = r 0) : rsum t m = rsum s m := by
   have c := Moves.yield_aggregate_equal_by_closed_loop_of_corrections (op := circK (0 : α)) (e := 0) s t (fun i => r (i + 1) - r i) r m
     (fun i hi => by rw [circK_weight_zero]; exact step i hi) (fun i _ => by rw [circK_weight_zero]; constructive_ring)
-    closed (u := -r 0) (by rw [circK_weight_zero]; constructive_ring)
+    closed fun a b same => by rw [circK_weight_zero, circK_weight_zero] at same; constructive_arith
   rwa [aggregate_zero_range_eq_rsum, aggregate_zero_range_eq_rsum] at c
 
 /-- **Rises bounded step by step bound the whole rise**, for any notion of not negative: if every rise of y is at

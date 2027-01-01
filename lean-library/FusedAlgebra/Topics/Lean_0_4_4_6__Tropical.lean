@@ -199,7 +199,7 @@ open TropicalInt
     line. -/
 theorem tropical_compose_fin (K A B : Int) :
     circK (fin K) (fin A) (fin B) = fin (min (min A B) (K + A + B)) := by
-  show fin A + fin B + fin K * fin A * fin B = _
+  show fin A + fin B + fin A * fin K * fin B = _
   trop_omega
 
 /-- On dial +∞ (the valuation of k = 0) composing is the tropical sum, min. -/
@@ -237,7 +237,7 @@ theorem yield_no_absorbing_element_in_tropical_numbers (K : TropicalInt) :
   | top =>
     have h0 := h (fin 0)
     have e : circK K top (fin 0) = fin 0 := by
-      show top + fin 0 + K * top * fin 0 = fin 0
+      show top + fin 0 + top * K * fin 0 = fin 0
       cases K <;> trop_omega
     rw [e] at h0
     cases h0
@@ -298,7 +298,7 @@ structure AddValuation (R : Type) [CommSemiring R] where
     Standard terms: tropicalization of a polynomial (tropical geometry); the ultrametric inequality (number theory). -/
 theorem yield_valuation_of_composition_at_least_tropical_composition {R : Type} [CommSemiring R]
     (val : AddValuation R) (k a b : R) : circK (val.v k) (val.v a) (val.v b) ≤ val.v (circK k a b) := by
-  have h1 := val.map_add (a + b) (k * a * b)
+  have h1 := val.map_add (a + b) (a * k * b)
   have h2 := val.map_add a b
   rw [val.map_mul, val.map_mul] at h1
   exact tropical_le_trans (tropical_add_le_add h2 (tropical_le_refl _)) h1

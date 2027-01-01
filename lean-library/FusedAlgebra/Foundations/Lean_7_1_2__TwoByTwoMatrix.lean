@@ -134,6 +134,72 @@ instance : Mul (TwoByTwoMatrix R) := ⟨mul⟩
 @[simp] theorem bottomRight_mul (x y : TwoByTwoMatrix R) : (x * y).bottomRight = x.bottomLeft * y.topRight + x.bottomRight * y.bottomRight :=
   rfl
 
+/-! ## A ring where order matters
+
+With this the base facts of the operation (page 0.1), the moves on a chain (page 9.2.5.9) and the facts about loops (page
+9.2.5.9.2) read on matrices as they stand, and no page has to check them entry by entry again. -/
+
+open Lean.Grind in
+attribute [local instance] Semiring.natCast Ring.intCast in
+/-- **Two-by-two matrices are a ring** whenever their entries are a commutative one: every law is the entries' law. Products need not
+    commute. -/
+instance instRing : Ring (TwoByTwoMatrix R) where
+  natCast := ⟨fun n => ⟨n, 0, 0, n⟩⟩
+  intCast := ⟨fun i => ⟨i, 0, 0, i⟩⟩
+  ofNat n := ⟨⟨OfNat.ofNat n, 0, 0, OfNat.ofNat n⟩⟩
+  npow := ⟨fun x n => n.rec one fun _ power => mul power x⟩
+  neg := neg
+  nsmul := ⟨fun n x => mul ⟨n, 0, 0, n⟩ x⟩
+  zsmul := ⟨fun i x => mul ⟨i, 0, 0, i⟩ x⟩
+  add_zero x := by apply TwoByTwoMatrix.ext <;> exact AddCommMonoid.add_zero _
+  add_comm x y := by apply TwoByTwoMatrix.ext <;> exact AddCommMonoid.add_comm _ _
+  add_assoc x y z := by apply TwoByTwoMatrix.ext <;> exact AddCommMonoid.add_assoc _ _ _
+  mul_assoc x y z := by
+    show mul (mul x y) z = mul x (mul y z); apply TwoByTwoMatrix.ext <;> simp only [mul] <;> constructive_ring
+  mul_one x := by show mul x ⟨1, 0, 0, 1⟩ = x; apply TwoByTwoMatrix.ext <;> simp only [mul] <;> constructive_ring
+  one_mul x := by show mul ⟨1, 0, 0, 1⟩ x = x; apply TwoByTwoMatrix.ext <;> simp only [mul] <;> constructive_ring
+  left_distrib x y z := by
+    show mul x (add y z) = add (mul x y) (mul x z); apply TwoByTwoMatrix.ext <;> simp only [mul, add] <;> constructive_ring
+  right_distrib x y z := by
+    show mul (add x y) z = add (mul x z) (mul y z); apply TwoByTwoMatrix.ext <;> simp only [mul, add] <;> constructive_ring
+  zero_mul x := by show mul ⟨0, 0, 0, 0⟩ x = ⟨0, 0, 0, 0⟩; apply TwoByTwoMatrix.ext <;> simp only [mul] <;> constructive_ring
+  mul_zero x := by show mul x ⟨0, 0, 0, 0⟩ = ⟨0, 0, 0, 0⟩; apply TwoByTwoMatrix.ext <;> simp only [mul] <;> constructive_ring
+  pow_zero _ := rfl
+  pow_succ _ _ := rfl
+  ofNat_succ n := by
+    apply TwoByTwoMatrix.ext
+    · exact Semiring.ofNat_succ n
+    · exact (AddCommMonoid.add_zero (0 : R)).symm
+    · exact (AddCommMonoid.add_zero (0 : R)).symm
+    · exact Semiring.ofNat_succ n
+  ofNat_eq_natCast n := by
+    apply TwoByTwoMatrix.ext
+    · exact Semiring.ofNat_eq_natCast n
+    · rfl
+    · rfl
+    · exact Semiring.ofNat_eq_natCast n
+  nsmul_eq_natCast_mul _ _ := rfl
+  neg_add_cancel x := by show add (neg x) x = ⟨0, 0, 0, 0⟩; apply TwoByTwoMatrix.ext <;> simp only [add, neg] <;> constructive_ring
+  sub_eq_add_neg x y := by show sub x y = add x (neg y); apply TwoByTwoMatrix.ext <;> simp only [add, sub, neg] <;> constructive_ring
+  neg_zsmul i x := by
+    show mul ⟨((-i : Int) : R), 0, 0, ((-i : Int) : R)⟩ x = neg (mul ⟨(i : R), 0, 0, (i : R)⟩ x)
+    rw [Ring.intCast_neg]; apply TwoByTwoMatrix.ext <;> simp only [mul, neg] <;> constructive_ring
+  zsmul_natCast_eq_nsmul n x := by
+    show mul ⟨((n : Int) : R), 0, 0, ((n : Int) : R)⟩ x = mul ⟨(n : R), 0, 0, (n : R)⟩ x
+    rw [Ring.intCast_natCast]
+  intCast_ofNat n := by
+    apply TwoByTwoMatrix.ext
+    · exact Ring.intCast_ofNat n
+    · rfl
+    · rfl
+    · exact Ring.intCast_ofNat n
+  intCast_neg i := by
+    apply TwoByTwoMatrix.ext
+    · exact Ring.intCast_neg i
+    · show (0 : R) = -0; constructive_ring
+    · show (0 : R) = -0; constructive_ring
+    · exact Ring.intCast_neg i
+
 end Ring
 
 section Field

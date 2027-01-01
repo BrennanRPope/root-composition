@@ -7,7 +7,7 @@ import FusedAlgebra.Lean_0_1__Base
 
 Mathlib's `PreQuasiregular R` wraps a ring `R` with the monoid law `x * y = y + x + x * y` and
 identity `0` (the "circle operation" of ring theory). The core library's law is
-`CircleOp.circK k a b = a + b + k * a * b`. This file proves:
+`CircleOp.circK k a b = a + b + a * k * b` (k * a * b for numbers). This file proves:
 
 * `circ_eq_quasiregular_mul`, `circK_one_eq_quasiregular_mul`: at k = 1 the two laws are the same operation.
 * `circK_scale_quasiregular_mul`: at any k, multiplying by k carries our operation to the circle operation.
@@ -35,7 +35,7 @@ theorem circ_eq_quasiregular_mul (a b : R) :
 /-- Our operation at dial k = 1 is Mathlib's circle operation. -/
 theorem circK_one_eq_quasiregular_mul (a b : R) :
     CircleOp.circK 1 a b = (equiv a * equiv b : PreQuasiregular R).val := by
-  change a + b + 1 * a * b = b + a + a * b; ring
+  change a + b + a * 1 * b = b + a + a * b; ring
 
 /-- At any dial, multiplying by k turns our operation into the circle operation. -/
 theorem circK_scale_quasiregular_mul (k a b : R) :
@@ -43,7 +43,7 @@ theorem circK_scale_quasiregular_mul (k a b : R) :
   apply equiv.symm.injective
   simp only [Equiv.symm_apply_apply]
   show k * CircleOp.circK k a b = (equiv (k * a) * equiv (k * b) : PreQuasiregular R).val
-  change k * (a + b + k * a * b) = k * b + k * a + k * a * (k * b); ring
+  change k * (a + b + a * k * b) = k * b + k * a + k * a * (k * b); ring
 
 /-- Our operation at dial `k`, as a type with its own monoid structure (identity `0`). -/
 structure Dial (R : Type) (k : R) where

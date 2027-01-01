@@ -26,8 +26,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace Tunnelling
 
-/-- ∘ₖ on Int, written out here; it is the base file's `CircleOp.circK` word for word, whose facts it cites. -/
-def circ (k a b : Int) : Int := a + b + k * a * b
+/-- ∘ₖ on Int: the base file's `CircleOp.circK`, whose facts it cites. -/
+def circ (k a b : Int) : Int := CircleOp.circK k a b
 
 theorem mean_law_curvature (K t₁ t₂ : Int) :
     1 + (-2 * K) * circ (-2 * K) t₁ t₂ = (1 + (-2 * K) * t₁) * (1 + (-2 * K) * t₂) :=
@@ -35,7 +35,7 @@ theorem mean_law_curvature (K t₁ t₂ : Int) :
 
 theorem piling_up (p₁ p₂ : Int) :
     p₁ * (1 - p₂) + p₂ * (1 - p₁) = circ (-2) p₁ p₂ := by
-  simp only [circ]; constructive_arith
+  simp only [circ, CircleOp.circK]; constructive_arith
 
 theorem pair_identity (c₁ c₂ : Int) :
     (1 + c₁ * c₂) * (1 + c₁ * c₂) - (c₁ * c₁ - 1) * (c₂ * c₂ - 1) = (c₁ + c₂) * (c₁ + c₂) := by
@@ -59,8 +59,8 @@ theorem continuum_log_unique (k c e : Int) (h₀ : k = c) (h₁ : 2 * e * k = 2 
 
 theorem rewind_identity (k a b : Int) :
     (a + b + k * a * b) - b = a * (1 + k * b) := by
-  rw [show a + b + k * a * b = b + a + k * b * a from CircleOp.circK_comm k a b,
-    show b + a + k * b * a = (1 + k * b) * a + b from Moves.compose_apply k b a,
+  rw [← CircleOp.circK_eq_add_add_mul, CircleOp.circK_comm,
+    show CircleOp.circK k b a = (1 + k * b) * a + b from Moves.compose_apply k b a,
     Int.add_sub_cancel, Int.mul_comm]
 
 theorem rung_two_barrier (t : Int) :

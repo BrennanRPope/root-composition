@@ -45,7 +45,7 @@ theorem dial_line_closed (k a b : Int) :
 
 /-- ... and the shift part of the composite is the circle operation. -/
 theorem dial_line_circ (k a b : Int) : (1 + k * a) * b + a = a + b + k * a * b :=
-  (Moves.compose_apply k a b).symm
+  (Moves.compose_apply k a b).symm.trans (CircleOp.circK_eq_add_add_mul k a b)
 
 /-! ## 3. Twist plus length gives a quarter turn J with J² = −1 -/
 
@@ -107,14 +107,14 @@ theorem comm_square_negative (p q r s t w : Int) :
 
 /-! ## 6. Path integrals: whole-chain composition and the area a path sweeps -/
 
-theorem chain_two (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) :=
-  CircleOp.slope_of_circK_equal_product_of_slopes k a b
+theorem chain_two (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) := by
+  rw [← CircleOp.circK_eq_add_add_mul, CircleOp.slope_of_circK_equal_product_of_slopes]
 
 theorem chain_three (k a b c : Int) :
     1 + k * (c + (b + a + k * b * a) + k * c * (b + a + k * b * a))
       = (1 + k * c) * (1 + k * b) * (1 + k * a) := by
-  refine (CircleOp.slope_of_circK_equal_product_of_slopes k c (b + a + k * b * a)).trans ?_
-  rw [show 1 + k * (b + a + k * b * a) = (1 + k * b) * (1 + k * a) from CircleOp.slope_of_circK_equal_product_of_slopes k b a]; constructive_ring
+  rw [← CircleOp.circK_eq_add_add_mul k b a, ← CircleOp.circK_eq_add_add_mul, CircleOp.slope_of_circK_equal_product_of_slopes,
+    CircleOp.slope_of_circK_equal_product_of_slopes, Lean.Grind.Semiring.mul_assoc]
 
 /-- k = −1 is survival analysis: the chance of the event over two periods is 1 − (1 − h₁)(1 − h₂). -/
 theorem survival_two (h₁ h₂ : Int) : h₁ + h₂ + (-1) * h₁ * h₂ = 1 - (1 - h₁) * (1 - h₂) := by

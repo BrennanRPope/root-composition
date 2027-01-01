@@ -57,7 +57,7 @@ theorem bothKL_length (lk : List κ) (la : List α) (lb : List β) :
 /-- **The count with k tags:** |A ◯ₖ B| = a ◯[k] b. -/
 theorem allTheseK_length (lk : List κ) (la : List α) (lb : List β) :
     (allTheseK lk la lb).length = la.length ◯[lk.length] lb.length := by
-  simp [allTheseK, bothKL_length, circK]; constructive_linarith
+  simp [allTheseK, bothKL_length, circK_eq_add_add_mul]; constructive_linarith
 
 /-- **Complete:** every value whose parts are listed is listed. -/
 theorem allTheseK_complete (lk : List κ) (la : List α) (lb : List β) (t : TheseK κ α β)
@@ -153,7 +153,7 @@ theorem allTheseK_nodup {lk : List κ} {la : List α} {lb : List β}
 a ◯ b − (a + b). -/
 theorem product_is_dial_gap (la : List α) (lb : List β) :
     (bothL la lb).length = (la.length ◯[1] lb.length) - (la.length ◯[0] lb.length) := by
-  rw [bothL_length]; simp only [circK, Nat.one_mul, Nat.zero_mul, Nat.add_zero]; constructive_linarith
+  rw [bothL_length]; simp only [circK_eq_add_add_mul, Nat.one_mul, Nat.zero_mul, Nat.add_zero]; constructive_linarith
 
 /-! ## 3. Units: dial k is dial 1 on copied sets -/
 

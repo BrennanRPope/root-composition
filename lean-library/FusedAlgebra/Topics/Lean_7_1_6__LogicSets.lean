@@ -53,7 +53,7 @@ theorem dial_table (k : R) :
     (a ◯[k] b)² − (a ◯[k] b) = (k + 1)(k + 2)·ab. -/
 theorem idem_defect (k a b : R) (ha : a * a = a) (hb : b * b = b) :
     circK k a b * circK k a b - circK k a b = (k + 1) * (k + 2) * (a * b) := by
-  unfold circK
+  simp only [circK_eq_add_add_mul]
   have e : (a + b + k * a * b) * (a + b + k * a * b)
       = a * a + b * b + 2 * (a * b) + 2 * k * (a * a) * b + 2 * k * a * (b * b)
         + k * k * (a * a) * (b * b) := by constructive_ring
@@ -116,7 +116,7 @@ theorem xor_self_idem (a : R) (ha : a * a = a) : circK (-2) a a = 0 := by
 /-- OR is XOR corrected by AND: a ∨ b = (a ⊕ b) ⊕ (a ∧ b) on idempotents. -/
 theorem or_from_xor_and (a b : R) (ha : a * a = a) (hb : b * b = b) :
     circK (-1) a b = circK (-2) (circK (-2) a b) (a * b) := by
-  unfold circK
+  simp only [circK_eq_add_add_mul]
   have e : a + b + -2 * a * b + a * b + -2 * (a + b + -2 * a * b) * (a * b)
       = a + b - a * b - 2 * ((a * a) * b) - 2 * (a * (b * b)) + 4 * ((a * a) * (b * b)) := by constructive_ring
   rw [e, ha, hb]; constructive_ring
@@ -124,7 +124,7 @@ theorem or_from_xor_and (a b : R) (ha : a * a = a) (hb : b * b = b) :
 /-- XOR from OR and AND: a ⊕ b = (a ∨ b)·(1 − ab) on idempotents. -/
 theorem xor_from_or_and (a b : R) (ha : a * a = a) (hb : b * b = b) :
     circK (-2) a b = circK (-1) a b * (1 - a * b) := by
-  unfold circK
+  simp only [circK_eq_add_add_mul]
   have e : (a + b + -1 * a * b) * (1 - a * b)
       = a + b - a * b - (a * a) * b - a * (b * b) + (a * a) * (b * b) := by constructive_ring
   rw [e, ha, hb]; constructive_ring

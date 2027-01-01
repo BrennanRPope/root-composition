@@ -170,6 +170,21 @@ def aggregateOfList (op : A → A → A) (e : A) [Std.Associative op] [Std.Lawfu
   composition h h' := by
     rw [h, h']; exact (foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _).symm
 
+/-- **Cut and nest, order kept**: cut a chain into blocks, in the order the links stand, compose each block, then compose
+    the results: the aggregate is the same, for any operation that groups and has a unit on the left. Order may matter.
+    Plain words: brackets never change a chain's aggregate, however many links they hold. The half of regroup that is left
+    when links can't be swapped: carry along the blocks, with the relation "is the aggregate of this list".
+    Standard terms: generalized associativity (algebra; Mathlib `List.prod_flatten`). -/
+theorem aggregate_of_blocks_run_together_equal_aggregate_of_aggregates {op : A → A → A} {e : A} [Std.Associative op] [Std.LawfulLeftIdentity op e] (blocks : List (List A)) :
+    (Chain.mk op e blocks.flatten).aggregate = (Chain.mk op e (blocks.map fun b => (Chain.mk op e b).aggregate)).aggregate := by
+  have c := yield_aggregate_relation_by_stepwise_relation (aggregateOfList op e) (fun b => (Chain.mk op e b).aggregate)
+    (fun b => b) blocks fun _ _ => rfl
+  have flat : ∀ bs : List (List A), (Chain.mk (fun l l' : List A => l ++ l') [] (bs.map fun b => b)).aggregate = bs.flatten :=
+    fun bs => by induction bs with
+      | nil => rfl
+      | cons b bs ih => exact congrArg (b ++ ·) ih
+  rw [← flat blocks]; exact c.symm
+
 variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] [Std.LawfulLeftIdentity op e]
 
 /-- **yield aggregate equal by regrouped composition** (working name: regroup; a flow move).
@@ -177,14 +192,15 @@ variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] 
     aggregate is the same. The chain itself is not: its links are cut and moved.
     Formal: let op be any operation that groups, ignores order and has e as its unit. If l is a reordering of the blocks
     run together, the aggregate of l is the aggregate of the blocks' aggregates.
-    A flow move: freedom of order (`CircleOp.foldr_eq_of_perm`), then yield aggregate relation by stepwise relation along
-    the blocks with the relation "r is the aggregate of this list" (`aggregateOfList`).
+    A flow move, two steps and no work of its own: reorder (`CircleOp.foldr_eq_of_perm`), then cut and nest
+    (`aggregate_of_blocks_run_together_equal_aggregate_of_aggregates`). Only the first asks that order can be ignored, and only of the links it moves
+    (`CircleOp.fold_unchanged_by_reordering_links_that_commute`).
     Shape: draw rings round the links; each ring closes to one link, and the chain of rings has the same
     aggregate.
     Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
     so a goal written with `chain k` matches as it stands, and the three properties are found by Lean; name the two by hand
     in a rewrite); products of a list, op := (· * ·) and e := 1. An operation that groups but sees order, as the one on layer aggregates does (page
-    9.2.5.9.1), can be cut but not reordered: that half is `CircleOp.foldr_append_of_assoc`.
+    9.2.5.9.1), can be cut and nested but not reordered: that half is `aggregate_of_blocks_run_together_equal_aggregate_of_aggregates`.
     Settings of the blocks: two blocks, l ++ l' (`Borrowed.aggregate_append`, `Veneer.cut`, `Veneer.cut_while`); a list of lists
     (`Veneer.aggregate_flatten`, `Veneer.aggregate_flatMap`); one block per level set (yield aggregate equal by levelwise
     composition); blocks of two, one from each of two chains (`LevelSets.aggregate_map_compose`); one block per link,
@@ -196,16 +212,8 @@ variable {op : A → A → A} {e : A} [Std.Associative op] [Std.Commutative op] 
     Was: yield chain equal by regrouped composition (renamed on review, Dec 24, 2026: the fact is about the aggregate, not
     the links); stated for a chain on dial k until Dec 27, 2026. -/
 theorem yield_aggregate_equal_by_regrouped_composition {l : List A} {blocks : List (List A)} (h : l.Perm blocks.flatten) :
-    (Chain.mk op e l).aggregate = (Chain.mk op e (blocks.map fun b => (Chain.mk op e b).aggregate)).aggregate := by
-  have c := yield_aggregate_relation_by_stepwise_relation (aggregateOfList op e) (fun b => (Chain.mk op e b).aggregate)
-    (fun b => b) blocks fun _ _ => rfl
-  have flat : ∀ bs : List (List A), (Chain.mk (fun l l' : List A => l ++ l') [] (bs.map fun b => b)).aggregate = bs.flatten :=
-    fun bs => by induction bs with
-      | nil => rfl
-      | cons b bs ih => exact congrArg (b ++ ·) ih
-  have order : (Chain.mk op e l).aggregate = (Chain.mk op e blocks.flatten).aggregate :=
-    foldr_eq_of_perm op e Std.Associative.assoc Std.Commutative.comm h
-  rw [order, ← flat blocks]; exact c.symm
+    (Chain.mk op e l).aggregate = (Chain.mk op e (blocks.map fun b => (Chain.mk op e b).aggregate)).aggregate :=
+  (foldr_eq_of_perm op e Std.Associative.assoc Std.Commutative.comm h).trans (aggregate_of_blocks_run_together_equal_aggregate_of_aggregates blocks)
 
 /-- Two values at every point, listed one after the other or in pairs: the same values. -/
 theorem map_append_map_perm_pairs {α β : Type} (f g : α → β) :
@@ -238,6 +246,53 @@ end AnyOperation
 section Collapse
 variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
 
+/-- **yield start composed with aggregate equal aggregate composed with end by stepwise intertwining** (working name:
+    intertwine).
+    Plain words: two chains run side by side, and at every place there is one value that carries the one over to the other.
+    If each small square closes (over then along is along then over), the big one does: carry over at the start and go
+    along, or go along and carry over at the end.
+    Formal: let op be any operation that groups and has e as its unit. If op (g i) (t i) = op (s i) (g (i + 1)) for every
+    i < m, then op (g 0) (the aggregate of t) = op (the aggregate of s) (g m). Order is kept throughout, and nothing is
+    undone.
+    Shape: a ladder. The rails are the two chains, the rungs are the values g; a rung slides along the ladder one square at
+    a time.
+    Settings: one rail holds nothing (s i = e), where the rungs are the places and it is collapse (yield end equal start
+    composed with aggregate of steps); the rungs are the links themselves (g i = s i, t i = s (i + 1)), where it moves the
+    start of a loop one link along (`aggregates_from_neighboring_starts_intertwined`); rungs that close (g m = g 0), a loop seen with
+    other local zeros, whose aggregate is conjugated by the first rung (page 9.2.5.9.2).
+    Standard terms: a telescoping product of semiconjugations (algebra; Mathlib `SemiconjBy`, one square); an intertwiner
+    (representation theory); pasted commuting squares, a natural transformation along a path (category theory); a gauge
+    transformation of a path-ordered product (physics); change of basis along a transform chain (graphics).
+    Mathlib: none found for a chain with a different value at each place. -/
+theorem yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining [Std.LawfulIdentity op e]
+    (s t g : Nat → A) : ∀ m, (∀ i, i < m → op (g i) (t i) = op (s i) (g (i + 1))) →
+      op (g 0) (Chain.mk op e ((List.range m).map t)).aggregate = op (Chain.mk op e ((List.range m).map s)).aggregate (g m)
+  | 0, _ => (Std.LawfulRightIdentity.right_id (g 0)).trans (Std.LawfulLeftIdentity.left_id (g 0)).symm
+  | m + 1, h => by
+    have cut (d : Nat → A) : (Chain.mk op e ((List.range (m + 1)).map d)).aggregate
+        = op (Chain.mk op e ((List.range m).map d)).aggregate (d m) := by
+      rw [List.range_succ, List.map_append]
+      exact (foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _).trans
+        (congrArg _ (Std.LawfulRightIdentity.right_id (d m)))
+    rw [cut, cut, ← Std.Associative.assoc (op := op),
+      yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining s t g m fun i hi => h i (Nat.lt_succ_of_lt hi),
+      Std.Associative.assoc (op := op), h m (Nat.lt_succ_self m), ← Std.Associative.assoc (op := op)]
+
+/-- **A loop seen with other local zeros keeps an aggregate that its first change can pass.**
+    Plain words: change the zero at every place of a loop. If what the loop comes to doesn't mind the first change, and that
+    change can be cancelled, it stays exactly as it was.
+    Formal: op (g i) (t i) = op (s i) (g (i + 1)) for i < m and g m = g 0; if g 0 commutes with the aggregate of s and can be
+    cancelled, the aggregate of t is the aggregate of s.
+    Settings: an operation that ignores order, where every aggregate is kept (`yield_aggregate_equal_by_closed_loop_of_corrections`);
+    a half turn held round a loop of turns, whose value −1 commutes with every turn (page 4.4.29.19). -/
+theorem aggregate_unchanged_by_intertwined_links_when_start_commutes [Std.LawfulIdentity op e] (s t g : Nat → A) (m : Nat)
+    (links_intertwined : ∀ i, i < m → op (g i) (t i) = op (s i) (g (i + 1))) (closed : g m = g 0)
+    (start_commutes : op (Chain.mk op e ((List.range m).map s)).aggregate (g 0) = op (g 0) (Chain.mk op e ((List.range m).map s)).aggregate)
+    (start_cancels : ∀ a b, op (g 0) a = op (g 0) b → a = b) :
+    (Chain.mk op e ((List.range m).map t)).aggregate = (Chain.mk op e ((List.range m).map s)).aggregate :=
+  start_cancels _ _ ((yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining s t g m links_intertwined).trans
+    (by rw [closed, start_commutes]))
+
 /-- **yield end equal start composed with aggregate of steps** (working name: collapse).
     Plain words: if each step takes you from one place to the next, then all the steps together take you from the first
     place to the last, and the places in between drop out.
@@ -245,6 +300,7 @@ variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
     every i < m, then op (g 0) (the aggregate of d 0, …, d (m − 1)) = g m. Order is not asked for: each step is composed
     on the right of the place it leaves, and the steps stay in the order they were taken.
     No undo is needed: the steps are given, not worked out by taking places apart.
+    The ladder (intertwine) with nothing on one rail, so the proof is one call of it.
     Shape: a staircase; the climb from bottom to top is the first height composed with every rise.
     Settings of the operation: a chain on dial k, op := circK k and e := 0 (`chain k l` stands for `Chain.mk (circK k) 0 l`,
     so a goal written with `chain k` matches as it stands; name the two by hand in a rewrite, or where there is no goal to
@@ -263,16 +319,13 @@ variable {A : Type} {op : A → A → A} {e : A} [Std.Associative op]
     Was: yield end equal start composed with chain of steps (renamed on review, Dec 24, 2026: the fact is about the
     aggregate, not the links); stated for a chain on dial k until Dec 27, 2026, with the start written on the right. -/
 theorem yield_end_equal_start_composed_with_aggregate_of_steps [Std.LawfulIdentity op e] (d g : Nat → A) :
-    ∀ m, (∀ i, i < m → op (g i) (d i) = g (i + 1)) → op (g 0) (Chain.mk op e ((List.range m).map d)).aggregate = g m
-  | 0, _ => Std.LawfulRightIdentity.right_id (g 0)
-  | m + 1, h => by
-    have cut : (Chain.mk op e ((List.range (m + 1)).map d)).aggregate
-        = op (Chain.mk op e ((List.range m).map d)).aggregate (op (d m) e) := by
-      rw [List.range_succ, List.map_append]
-      exact foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id _ _
-    rw [cut, Std.LawfulRightIdentity.right_id (op := op) (o := e), ← Std.Associative.assoc (op := op),
-      yield_end_equal_start_composed_with_aggregate_of_steps d g m fun i hi => h i (Nat.lt_succ_of_lt hi)]
-    exact h m (Nat.lt_succ_self m)
+    ∀ m, (∀ i, i < m → op (g i) (d i) = g (i + 1)) → op (g 0) (Chain.mk op e ((List.range m).map d)).aggregate = g m := fun m h => by
+  have nothing : (Chain.mk op e ((List.range m).map fun _ => e)).aggregate = e :=
+    aggregate_property_of_any_operation (· = e) rfl (fun a b ha hb => by rw [ha, hb]; exact Std.LawfulLeftIdentity.left_id e) _
+      fun _ hx => by obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx; rfl
+  rw [yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining (op := op) (e := e) (fun _ => e) d g m
+    fun i hi => (h i hi).trans (Std.LawfulLeftIdentity.left_id _).symm, nothing]
+  exact Std.LawfulLeftIdentity.left_id _
 
 /-- **A running fold is an aggregate**: a value that starts at the unit and composes one more link at the end is the
     aggregate of the links so far. Collapse with the running value as the places and the links as the steps.
@@ -286,11 +339,10 @@ theorem running_fold_eq_aggregate [Std.LawfulIdentity op e] (f g : Nat → A) (s
     start composed with aggregate of steps, for any operation that regroup covers.
     Plain words: change every step of a walk by the change in some reading; if the reading ends where it began, the
     whole walk comes to the same thing.
-    Formal: t i = op (s i) (d i) with op (r i) (d i) = r (i + 1) for i < m, r m = r 0, and r 0 has an undo u
-    (op (r 0) u = e); then the aggregate of t is the aggregate of s.
-    Regroup pairs the steps with the corrections (`LevelSets.aggregate_map_compose`), collapse closes the
-    corrections, and the undo reads their aggregate as the unit. Here order must not matter, since the corrections are
-    drawn out from between the steps.
+    Formal: t i = op (s i) (d i) with op (r i) (d i) = r (i + 1) for i < m, r m = r 0, and composing with r 0 can be
+    cancelled; then the aggregate of t is the aggregate of s. No undo is asked for, so whole numbers will do.
+    The ladder (intertwine) with the readings r as rungs. Order must not matter here, since each reading has to pass its link
+    and r 0 the whole loop. Where it does matter, the loop is conjugated instead (page 9.2.5.9.2).
     On dial k: op := circK k, e := 0. Dial 0 on sums is `CircleOp.E.rsum_eq_of_closed_loop`, used for winding
     numbers (pages 9.2.5.1 and 9.2.5.2).
     Standard terms: an exact term integrates to zero round a closed loop (calculus, physics); a gauge change (physics);
@@ -300,15 +352,11 @@ theorem running_fold_eq_aggregate [Std.LawfulIdentity op e] (f g : Nat → A) (s
     aggregate, not the links); stated on dial k until Dec 27, 2026. -/
 theorem yield_aggregate_equal_by_closed_loop_of_corrections [Std.Commutative op] [Std.LawfulIdentity op e] (s t d r : Nat → A) (m : Nat)
     (step : ∀ i, i < m → t i = op (s i) (d i)) (move : ∀ i, i < m → op (r i) (d i) = r (i + 1)) (closed : r m = r 0)
-    {u : A} (undo : op (r 0) u = e) :
-    (Chain.mk op e ((List.range m).map t)).aggregate = (Chain.mk op e ((List.range m).map s)).aggregate := by
-  have c := yield_end_equal_start_composed_with_aggregate_of_steps (e := e) d r m move
-  have undo' : op u (r 0) = e := (Std.Commutative.comm u (r 0)).trans undo
-  have z : (Chain.mk op e ((List.range m).map d)).aggregate = e := by
-    rw [← Std.LawfulLeftIdentity.left_id (op := op) (o := e) (Chain.mk op e ((List.range m).map d)).aggregate, ← undo',
-      Std.Associative.assoc (op := op), undo', c, closed, undo']
-  rw [List.map_congr_left fun i hi => step i (List.mem_range.mp hi), ← LevelSets.aggregate_map_compose (op := op), z,
-    Std.LawfulRightIdentity.right_id (op := op)]
+    (start_cancels : ∀ a b, op (r 0) a = op (r 0) b → a = b) :
+    (Chain.mk op e ((List.range m).map t)).aggregate = (Chain.mk op e ((List.range m).map s)).aggregate :=
+  aggregate_unchanged_by_intertwined_links_when_start_commutes s t r m (fun i hi => by
+      rw [step i hi, ← Std.Associative.assoc (op := op), Std.Commutative.comm (op := op) (r i), Std.Associative.assoc (op := op), move i hi])
+    closed (Std.Commutative.comm _ _) start_cancels
 
 end Collapse
 
@@ -317,13 +365,10 @@ variable {R : Type} [CommSemiring R]
 
 /-! ### Regroup on a dial -/
 
-/-- Composing with 0 on the left changes nothing, on any dial k: 0 ∘ a = a. -/
-theorem Borrowed.zero_compose (k a : R) : circK k 0 a = a := (circK_comm k 0 a).trans (circK_zero k a)
-
 /-- **append**: the aggregate of two joined lists is the composition of their aggregates: cut a chain anywhere. The brackets half of
     yield aggregate equal by regrouped composition, read off the general `foldr_append_of_assoc`. -/
 theorem Borrowed.aggregate_append (k : R) (l l' : List R) : (chain k (l ++ l')).aggregate = circK k (chain k l).aggregate (chain k l').aggregate :=
-  foldr_append_of_assoc (circK k) 0 (circK_assoc k) (Borrowed.zero_compose k) l l'
+  foldr_append_of_assoc (circK k) 0 (circK_assoc k) (zero_circK k) l l'
 
 /-- An aggregate does not see order: any reshuffle of the links has the same one (dial k). The order half of yield aggregate equal by
     regrouped composition, read off the general `foldr_eq_of_perm`. Dial 1 is `CircleOp.foldCirc_perm`. Mathlib:

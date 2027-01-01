@@ -421,8 +421,7 @@ theorem coeff_aggregate_open_dial_equal_esymm : ∀ (l : List R) (n : Nat),
     show (circK _ (FormalPowerSeries.constant a) (chain _ (l.map FormalPowerSeries.constant)).aggregate).coeff n
       = esymm l (n + 1) + a * esymm l n
     generalize (chain _ (l.map FormalPowerSeries.constant)).aggregate = c at ih ⊢
-    unfold circK
-    rw [FormalPowerSeries.coeff_add, FormalPowerSeries.coeff_add, FormalPowerSeries.mul_assoc, ih]
+    rw [circK_eq_add_add_mul, FormalPowerSeries.coeff_add, FormalPowerSeries.coeff_add, FormalPowerSeries.mul_assoc, ih]
     cases n with
     | zero =>
       rw [FormalPowerSeries.coeff_indeterminate_mul_zero, FormalPowerSeries.coeff_constant_zero,

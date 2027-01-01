@@ -181,6 +181,7 @@ chord
 chromatic
 circle
 clamp
+class
 classical
 clear
 cleared
@@ -420,6 +421,7 @@ exchange
 exchanges
 exclusion
 exclusive
+exist
 exists
 exp
 expansion
@@ -658,6 +660,8 @@ interleave
 interleaving
 interpolate
 interpolation
+intertwined
+intertwining
 interval
 into
 invariant
@@ -1082,6 +1086,7 @@ relation
 remainder
 remove
 renamed
+reordering
 repeat
 repeated
 repeats

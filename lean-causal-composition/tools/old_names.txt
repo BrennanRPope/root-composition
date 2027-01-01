@@ -1852,8 +1852,6 @@ QuantumNoise.undetected_two_ways name
 ReadingsFromCore.J_sq name
 ReadingsFromCore.cadd name
 ReadingsFromCore.ccirc name
-ReadingsFromCore.circN name
-ReadingsFromCore.circ_order_gap name
 ReadingsFromCore.circ_stretch_gap name
 ReadingsFromCore.cmul name
 ReadingsFromCore.commutes_with_J name+variables
@@ -1865,7 +1863,6 @@ ReadingsFromCore.i_clock_four name
 ReadingsFromCore.i_quarter name
 ReadingsFromCore.i_step_turns name
 ReadingsFromCore.left_mult_is_step name+variables
-ReadingsFromCore.lift name+variables
 ReadingsFromCore.mJ name
 ReadingsFromCore.meeting_not_side_by_side name+variables
 ReadingsFromCore.mirror_flips_turn name

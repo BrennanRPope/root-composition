@@ -6,7 +6,7 @@
   Core Lean 4 only (no mathlib, no `sorry`). Written for Lean 4.37.
 
   The circle operation (called mult-add before 1.0):  a ◯ b = a + b + a·b = (1 + a)(1 + b) − 1
-  Weighted family:     a ◯[k] b = a + b + k·a·b,  1 + k(a ◯[k] b) = (1 + ka)(1 + kb)
+  Weighted family:     a ◯[k] b = a + b + a·k·b (k·a·b for numbers),  1 + k(a ◯[k] b) = (1 + ka)(1 + kb)
   Circle power:        a^(◯n) = (1 + a)^n − 1
   Way back (inverse):  a ◯ (−a/(1 + a)) = 0, everywhere but the wall a = −1
 
@@ -15,9 +15,9 @@
   operation keeps its names, `circ` and `circK`; the map view, with fields `m`
   and `b`, is in Foundations/Lean_0_7__SlopeIntercept.lean.
 
-  The laws are stated once for any commutative semiring (so they hold on
-  Nat, Int and Rat at the same time); the ones that need minus are stated
-  for rings, and the inverse for fields. `constructive_ring` (page 9.2.5) does the ring arithmetic without choice, and the field steps are written out from the inverse's own law.
+  The laws are stated once for any semiring, order kept (so they hold on Nat, Int and Rat, and on
+  matrices and quaternions, at the same time). Only what swaps two elements asks for a commutative one; the ones that
+  need minus are stated for commutative rings, and the inverse for fields. `constructive_ring` (page 9.2.5) does the ring arithmetic without choice, and the field steps are written out from the inverse's own law.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -27,10 +27,14 @@ open Lean.Grind
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. The circle operation on any commutative semiring -/
+/-! ## 1. The circle operation on any semiring, order kept
+
+Nothing in this section swaps two factors, so it holds for matrices, turns and quaternions as it does for numbers. The dial
+stands between the two elements, a + b + a·k·b: the corner where side a meets side b. For numbers that is k·a·b
+(`circK_eq_add_add_mul`, section 2). -/
 
 section Semiring
-variable {R : Type} [CommSemiring R]
+variable {R : Type} [Semiring R]
 
 /-- The circle operation: a ◯ b = a + b + a·b (ring theory's circle operation, plus convention; called mult-add before 1.0). -/
 def circ (a b : R) : R := a + b + a * b
@@ -42,86 +46,84 @@ theorem circ_def (a b : R) : circ a b = a + b + a * b := rfl
 
 /-- The lift: the circle operation is multiplication seen through x ↦ 1 + x. -/
 theorem slope_of_circ_equal_product_of_slopes (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
-  unfold circ; constructive_ring
+  unfold circ; rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_ac
 
 /-- The lift with the 1 on the right (handy on Nat, where we add 1 to both sides). -/
 theorem circ_add_one (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
-  unfold circ; constructive_ring
-
-theorem circ_comm (a b : R) : circ a b = circ b a := by
-  unfold circ; constructive_ring
+  rw [Semiring.add_comm, slope_of_circ_equal_product_of_slopes, Semiring.add_comm 1 a, Semiring.add_comm 1 b]
 
 /-- **Grouping doesn't matter**: composing a with b and then c is composing a with the composition of b and c. The slopes 1 + a multiply, and products can be grouped either way. -/
 theorem circ_assoc (a b c : R) :
     circ (circ a b) c = circ a (circ b c) := by
-  unfold circ; constructive_ring
+  unfold circ; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.mul_assoc]; constructive_ac
 
 /-- 0 is the identity of the circle operation (because 1 is the identity of ×). -/
 theorem circ_zero (a : R) : circ a 0 = a := by
-  unfold circ; constructive_ring
+  unfold circ; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
 
 theorem zero_circ (a : R) : circ 0 a = a := by
-  unfold circ; constructive_ring
+  unfold circ; rw [Semiring.zero_mul, Semiring.add_zero, Semiring.add_comm, Semiring.add_zero]
 
 -- `circ_excess` (The circle operation is never less than its two pieces added): same statement as `CircleOp.circ_def`, kept there (one proof per fact, Dec 17, 2026).
 
-/-! ### The weighted family a ◯[k] b = a + b + k·a·b -/
+/-! ### The weighted family a ◯[k] b = a + b + a·k·b -/
 
-/-- The circle operation with dial k: a ◯[k] b = a + b + k·a·b. -/
-def circK (k a b : R) : R := a + b + k * a * b
+/-- The circle operation with dial k: a ◯[k] b = a + b + a·k·b, which for numbers is a + b + k·a·b.
+    Plain words: add the two, and add the corner between them, weighted by the dial that sits where they meet.
+    Where order matters the dial's place counts. Between the two elements, every fact of this section holds for every
+    dial. In front of them, grouping needs the dial to slide past the elements (page 9.2.5.9.2). -/
+def circK (k a b : R) : R := a + b + a * k * b
 
 @[inherit_doc] scoped notation:65 a:65 " ◯[" k "] " b:66 => circK k a b
 
-theorem circK_def (k a b : R) : circK k a b = a + b + k * a * b := rfl
+theorem circK_def (k a b : R) : circK k a b = a + b + a * k * b := rfl
 
 /-- The weighted lift: 1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b). -/
 theorem slope_of_circK_equal_product_of_slopes (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circK; constructive_ring
+  unfold circK; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.one_mul, Semiring.mul_one, Semiring.mul_assoc]
+  constructive_ac
+
+/-- The same with the dial on the other side: (1 + a·k)(1 + b·k) = 1 + (a ◯[k] b)·k. For numbers the two slopes are one. -/
+theorem right_slope_of_circK_equal_product_of_right_slopes (k a b : R) : 1 + circK k a b * k = (1 + a * k) * (1 + b * k) := by
+  unfold circK; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.one_mul, Semiring.mul_one, Semiring.mul_assoc]
+  constructive_ac
 
 /-- The circle operation with dial k is the plain circle operation seen through x ↦ k·x. -/
 theorem circK_scale (k a b : R) : k * circK k a b = circ (k * a) (k * b) := by
-  unfold circK circ; constructive_ring
+  unfold circK circ; simp only [Semiring.left_distrib, Semiring.mul_assoc]
 
 /-- A change of units moves the dial: scaling both elements by s, with the dial k moved to k' where k'·s = k, scales
     the composition by s. (On every direction at once this is the move view as scaled, page 9.2.5.1.) -/
 theorem circK_rescale (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
-  unfold circK; rw [← h]; constructive_ring
-
-/-- **Order doesn't matter** on any dial k: a composed with b is b composed with a. -/
-theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
-  unfold circK; constructive_ring
+  unfold circK; rw [← h]; simp only [Semiring.left_distrib, Semiring.mul_assoc]
 
 /-- **Grouping doesn't matter** on any dial k: (a ◯[k] b) ◯[k] c = a ◯[k] (b ◯[k] c). -/
 theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  unfold circK; constructive_ring
+  unfold circK; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.mul_assoc]; constructive_ac
 
-/-- **Two compositions composed pair up either way**: (a ◯ b) ◯ (c ◯ d) = (a ◯ c) ◯ (b ◯ d) on dial k.
-    Standard terms: interchange (algebra); Mathlib `mul_mul_mul_comm`. -/
-theorem circK_circK_circK_comm (k a b c d : R) :
-    circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  rw [circK_assoc, ← circK_assoc k b, circK_comm k b c, circK_assoc k c, ← circK_assoc]
 /-- Composing with 0 on the right changes nothing, on any dial k: a ◯[k] 0 = a. -/
 theorem circK_zero (k a : R) : circK k a 0 = a := by
-  unfold circK; constructive_ring
+  unfold circK; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
+
+/-- Composing with 0 on the left changes nothing, on any dial k: 0 ◯[k] a = a. -/
+theorem zero_circK (k a : R) : circK k 0 a = a := by
+  unfold circK; rw [Semiring.zero_mul, Semiring.zero_mul, Semiring.add_zero, Semiring.add_comm, Semiring.add_zero]
 
 /-- Every dial groups, in the form that core Lean's tactics and the moves for any operation ask for. -/
 instance (k : R) : Std.Associative (circK k) := ⟨circK_assoc k⟩
 
-/-- Every dial ignores order, in the same form. -/
-instance (k : R) : Std.Commutative (circK k) := ⟨circK_comm k⟩
-
 /-- 0 is the unit of every dial, in the same form; so `constructive_ac` drops it. -/
 instance (k : R) : Std.LawfulIdentity (circK k) 0 where
-  left_id a := (circK_comm k 0 a).trans (circK_zero k a)
+  left_id := zero_circK k
   right_id := circK_zero k
 
 /-- k = 0: no corner, plain addition. -/
 theorem circK_weight_zero (a b : R) : circK 0 a b = a + b := by
-  unfold circK; constructive_ring
+  unfold circK; rw [Semiring.mul_zero, Semiring.zero_mul, Semiring.add_zero]
 
 /-- k = 1: the plain circle operation. -/
 theorem circK_one (a b : R) : circK 1 a b = circ a b := by
-  unfold circK circ; constructive_ring
+  unfold circK circ; rw [Semiring.mul_one]
 
 /-! ### Plain powers by repeated multiplication
 
@@ -139,8 +141,8 @@ theorem pw_eq_pow (x : R) (n : Nat) : pw x n = x ^ n := by
 
 theorem pw_add (x : R) (m n : Nat) : pw x (m + n) = pw x m * pw x n := by
   induction n with
-  | zero => simp only [Nat.add_zero, pw]; constructive_ring
-  | succ n ih => rw [Nat.add_succ, pw, pw, ih]; constructive_ring
+  | zero => simp only [Nat.add_zero, pw]; rw [Semiring.mul_one]
+  | succ n ih => rw [Nat.add_succ, pw, pw, ih, Semiring.mul_assoc]
 
 theorem pw_mul (x : R) (m n : Nat) : pw x (m * n) = pw (pw x m) n := by
   induction n with
@@ -150,12 +152,7 @@ theorem pw_mul (x : R) (m n : Nat) : pw x (m * n) = pw (pw x m) n := by
 theorem pw_one (n : Nat) : pw (1 : R) n = 1 := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [pw, ih]; constructive_ring
-
-theorem pw_mul_base (x y : R) (n : Nat) : pw (x * y) n = pw x n * pw y n := by
-  induction n with
-  | zero => simp only [pw]; constructive_ring
-  | succ n ih => rw [pw, pw, pw, ih]; constructive_ring
+  | succ n ih => rw [pw, ih, Semiring.mul_one]
 
 /-! ### Two power laws core Lean does not state for every number type (the third, `pow_add`, is shared) -/
 
@@ -175,7 +172,7 @@ def mpow (a : R) : Nat → R
 /-- 1 + a^(◯n) = (1 + a)^n. -/
 theorem slope_of_circ_power_equal_power_of_slope (a : R) (n : Nat) : 1 + mpow a n = (1 + a) ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero]; simp only [mpow]; constructive_ring
+  | zero => rw [Semiring.pow_zero]; exact Semiring.add_zero 1
   | succ n ih => rw [Semiring.pow_succ, ← ih, mpow, slope_of_circ_equal_product_of_slopes]
 
 /-- Powers add: a^(◯(m+n)) = a^(◯m) ◯ a^(◯n). -/
@@ -192,8 +189,14 @@ def wpow (k a : R) : Nat → R
 /-- 1 + k·a^(◯[k]n) = (1 + k·a)^n. -/
 theorem slope_of_circK_power_equal_power_of_slope (k a : R) (n : Nat) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero]; simp only [wpow]; constructive_ring
+  | zero => rw [Semiring.pow_zero]; simp only [wpow]; rw [Semiring.mul_zero, Semiring.add_zero]
   | succ n ih => rw [Semiring.pow_succ, ← ih, wpow, slope_of_circK_equal_product_of_slopes]
+
+/-- One more copy in front or at the back: the same, since every copy is the same. -/
+theorem circK_wpow_eq_wpow_circK (k a : R) (n : Nat) : circK k a (wpow k a n) = circK k (wpow k a n) a := by
+  induction n with
+  | zero => simp only [wpow]; rw [circK_zero, zero_circK]
+  | succ n ih => rw [wpow, ← circK_assoc, ih]
 
 theorem wpow_one (a : R) (n : Nat) : wpow 1 a n = mpow a n := by
   induction n with
@@ -216,14 +219,27 @@ theorem foldr_append_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)
   | a :: l, l' => by
     simp only [List.cons_append, List.foldr_cons]; rw [foldr_append_of_assoc hassoc hleft l l', hassoc]
 
+/-- **Reordering asks only the links to commute**: for an operation that groups, two lists with the same links have the
+    same fold as soon as the links of the list commute with each other. The operation itself may see order.
+    Plain words: you may shuffle the things that don't mind, even in a world where order matters. Settings: powers of one
+    matrix, turns about one axis. Mathlib: `List.Perm.prod_eq'`. -/
+theorem fold_unchanged_by_reordering_links_that_commute (groups : ∀ a b c, op (op a b) c = op a (op b c)) {l l' : List R} (same_links : l.Perm l')
+    (links_commute : ∀ a ∈ l, ∀ b ∈ l, op a b = op b a) : l.foldr op e = l'.foldr op e := by
+  induction same_links with
+  | nil => rfl
+  | cons x _ ih =>
+    simp only [List.foldr_cons]
+    rw [ih fun a ha b hb => links_commute a (List.mem_cons_of_mem _ ha) b (List.mem_cons_of_mem _ hb)]
+  | swap x y l =>
+    simp only [List.foldr_cons]
+    rw [← groups, ← groups, links_commute y (List.mem_cons_self ..) x (List.mem_cons_of_mem _ (List.mem_cons_self ..))]
+  | trans first _ ih₁ ih₂ =>
+    exact (ih₁ links_commute).trans (ih₂ fun a ha b hb => links_commute a (first.mem_iff.mpr ha) b (first.mem_iff.mpr hb))
+
 /-- Folding an operation that groups and ignores order gives the same value for any reordering of the list. -/
 theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
-    {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih => simp only [List.foldr_cons]; rw [ih]
-  | swap x y l => simp only [List.foldr_cons]; rw [← hassoc, ← hassoc, hcomm y x]
-  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+    {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e :=
+  fold_unchanged_by_reordering_links_that_commute op e hassoc h fun a _ b _ => hcomm a b
 
 end Folds
 
@@ -313,28 +329,23 @@ theorem aggregate_mul_eq_prodL : ∀ l : List R, (Chain.mk (· * ·) 1 l).aggreg
 /-- A power is the aggregate of n copies. -/
 theorem aggregate_replicate_eq_wpow (k a : R) : ∀ n : Nat, (chain k (List.replicate n a)).aggregate = wpow k a n
   | 0 => rfl
-  | n + 1 => by rw [List.replicate_succ, aggregate_cons, aggregate_replicate_eq_wpow k a n, circK_comm]; rfl
+  | n + 1 => by rw [List.replicate_succ, aggregate_cons, aggregate_replicate_eq_wpow k a n, circK_wpow_eq_wpow_circK]; rfl
 
 /-- **The slope of an aggregate is the product of the slopes**: 1 + k·(x₁ ∘ₖ … ∘ₖ xₙ) = (1 + k·x₁)⋯(1 + k·xₙ). -/
 theorem slope_of_circK_aggregate_equal_product_of_slopes (k : R) : ∀ l : List R, 1 + k * (chain k l).aggregate = prodL (l.map fun x => 1 + k * x)
-  | [] => by rw [aggregate_nil]; show _ = (1 : R); constructive_ring
+  | [] => by rw [aggregate_nil, Semiring.mul_zero, Semiring.add_zero]; rfl
   | a :: l => by rw [aggregate_cons, slope_of_circK_equal_product_of_slopes, slope_of_circK_aggregate_equal_product_of_slopes k l]; rfl
 
 /-- The whole is the first part ◯ the second part. -/
 theorem foldCirc_append (S T : List R) :
     foldCirc (S ++ T) = circ (foldCirc S) (foldCirc T) := by
   simp only [← aggregate_one_eq_foldCirc, ← circK_one]
-  exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (fun a => (circK_comm 1 0 a).trans (circK_zero 1 a)) S T
+  exact foldr_append_of_assoc (circK 1) 0 (circK_assoc 1) (zero_circK 1) S T
 
 /-- The slope of an aggregate on dial 1 is the product of the slopes: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
 theorem slope_of_circ_aggregate_equal_product_of_slopes (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
   have s := slope_of_circK_aggregate_equal_product_of_slopes 1 l
   simp only [Semiring.one_mul, aggregate_one_eq_foldCirc] at s; exact s
-
-/-- Order never matters: any reshuffle gives the same aggregate. -/
-theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by
-  rw [← aggregate_one_eq_foldCirc, ← aggregate_one_eq_foldCirc]
-  exact foldr_eq_of_perm (circK 1) 0 (circK_assoc 1) (circK_comm 1) h
 
 /-- All sub-lists: the corners of the cube. -/
 def groups {α : Type} : List α → List (List α)
@@ -351,13 +362,13 @@ theorem groups_map {α β : Type} (f : α → β) (l : List α) :
 
 theorem sumL_append (l m : List R) : sumL (l ++ m) = sumL l + sumL m := by
   simp only [← aggregate_zero_eq_sumL, ← circK_weight_zero]
-  exact foldr_append_of_assoc (circK 0) 0 (circK_assoc 0) (fun a => (circK_comm 0 0 a).trans (circK_zero 0 a)) l m
+  exact foldr_append_of_assoc (circK 0) 0 (circK_assoc 0) (zero_circK 0) l m
 
 theorem sumL_map_cons (a : R) (gs : List (List R)) :
     sumL ((gs.map (fun g => a :: g)).map prodL) = a * sumL (gs.map prodL) := by
   induction gs with
-  | nil => simp only [List.map, sumL]; constructive_ring
-  | cons g gs ih => simp only [List.map, sumL, prodL] at ih ⊢; rw [ih]; constructive_ring
+  | nil => simp only [List.map, sumL]; rw [Semiring.mul_zero]
+  | cons g gs ih => simp only [List.map, sumL, prodL] at ih ⊢; rw [ih, Semiring.left_distrib]
 
 /-- The corner expansion: 1 + (x₁ ◯ … ◯ xₙ) is the sum over every corner of
     the cube (every sub-list) of the product of its entries. -/
@@ -367,12 +378,48 @@ theorem one_add_foldCirc_eq_corners (l : List R) :
   | nil => simp only [foldCirc, groups, List.map, prodL, sumL]
   | cons a l ih =>
     simp only [foldCirc, groups, List.map_append]
-    rw [sumL_append, sumL_map_cons, ← ih]
-    unfold circ; constructive_ring
+    rw [sumL_append, sumL_map_cons, ← ih, slope_of_circ_equal_product_of_slopes, Semiring.right_distrib, Semiring.one_mul]
 
 end Semiring
 
-/-! ## 2. Laws that need minus (commutative rings) -/
+/-! ## 2. Where order doesn't matter: numbers that commute -/
+
+section CommSemiring
+variable {R : Type} [CommSemiring R]
+
+theorem circ_comm (a b : R) : circ a b = circ b a := by
+  unfold circ; constructive_ring
+
+/-- For numbers that commute the dial can stand in front: a ◯[k] b = a + b + k·a·b. -/
+theorem circK_eq_add_add_mul (k a b : R) : circK k a b = a + b + k * a * b := by
+  unfold circK; constructive_ring
+
+/-- **Order doesn't matter** on any dial k: a composed with b is b composed with a. -/
+theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
+  unfold circK; constructive_ring
+
+/-- Every dial ignores order, in the form that core Lean's tactics and the moves for any operation ask for. -/
+instance (k : R) : Std.Commutative (circK k) := ⟨circK_comm k⟩
+
+/-- **Two compositions composed pair up either way**: (a ◯ b) ◯ (c ◯ d) = (a ◯ c) ◯ (b ◯ d) on dial k.
+    Standard terms: interchange (algebra); Mathlib `mul_mul_mul_comm`. -/
+theorem circK_circK_circK_comm (k a b c d : R) :
+    circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
+  rw [circK_assoc, ← circK_assoc k b, circK_comm k b c, circK_assoc k c, ← circK_assoc]
+
+theorem pw_mul_base (x y : R) (n : Nat) : pw (x * y) n = pw x n * pw y n := by
+  induction n with
+  | zero => simp only [pw]; constructive_ring
+  | succ n ih => rw [pw, pw, pw, ih]; constructive_ring
+
+/-- Order never matters: any reshuffle gives the same aggregate. -/
+theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCirc l' := by
+  rw [← aggregate_one_eq_foldCirc, ← aggregate_one_eq_foldCirc]
+  exact foldr_eq_of_perm (circK 1) 0 (circK_assoc 1) (circK_comm 1) h
+
+end CommSemiring
+
+/-! ## 3. Laws that need minus (commutative rings) -/
 
 section Ring
 variable {R : Type} [CommRing R]
@@ -447,7 +494,7 @@ theorem wpow_neg_one (a : R) (n : Nat) : wpow (-1) a n = 1 - (1 - a) ^ n := by
 
 end Ring
 
-/-! ## 3. The way back needs division (fields) -/
+/-! ## 4. The way back needs division (fields) -/
 
 section Field
 variable {K : Type} [Field K]
@@ -510,7 +557,7 @@ theorem circK_neg_one_div_one_sub (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0
 /-- The weighted wall: −1/k absorbs everything under ◯[k]. -/
 theorem circK_wall (k a : K) (hk : k ≠ 0) : circK k a (-1 / k) = -1 / k := by
   unfold circK; simp only [Field.div_eq_mul_inv]
-  have e : a + -1 * k⁻¹ + k * a * (-1 * k⁻¹) = a - a * (k * k⁻¹) + -1 * k⁻¹ := by constructive_ring
+  have e : a + -1 * k⁻¹ + a * k * (-1 * k⁻¹) = a - a * (k * k⁻¹) + -1 * k⁻¹ := by constructive_ring
   rw [e, Field.mul_inv_cancel hk]; constructive_ring
 
 end Field

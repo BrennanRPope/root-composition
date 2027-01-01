@@ -15,47 +15,43 @@
   (numbers) the order is forgotten, so the scalar composite is a lossy shadow of
   the free one.
 -/
-import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
 
 namespace PathNames
+open CircleOp.LawNonComm (circN)
 
 section
 variable {R : Type} [Lean.Grind.Ring R]
 
-/-- The circle operation with dial k, over a possibly non-commutative ring
-    (k on the left; k = 1 is the classical circle operation). -/
-def circ (k a b : R) : R := a + b + k * a * b
+-- The operation here is page 0.4.4's `circN`, the dial written in front; at k = 1 that is the classical circle operation.
 
 /-- k = 1: the circle operation is associative in any ring. -/
-theorem circ_one_assoc (a b c : R) : circ 1 (circ 1 a b) c = circ 1 a (circ 1 b c) := by
-  unfold circ; constructive_noncomm_ring
+theorem circN_one_assoc (a b c : R) : circN 1 (circN 1 a b) c = circN 1 a (circN 1 b c) := by
+  unfold circN; constructive_noncomm_ring
 
 /-- **The whole landscape of a chain.** Four steps composed: every ordered
     sub-chain (15 of them) appears exactly once, in its original order. -/
 theorem chain4_landscape (a b c d : R) :
-    circ 1 (circ 1 (circ 1 a b) c) d =
+    circN 1 (circN 1 (circN 1 a b) c) d =
       (a + b + c + d) + (a*b + a*c + a*d + b*c + b*d + c*d)
       + (a*b*c + a*b*d + a*c*d + b*c*d) + a*b*c*d := by
-  unfold circ; constructive_noncomm_ring
+  unfold circN; constructive_noncomm_ring
 
 /-- **The dial as dilation.** Three steps with dial k: a sub-chain of length m is
     weighted by k^(m−1). k = 0 keeps only the single steps (the plain sum). -/
 theorem chain3_dial (k a b c : R) :
-    circ k (circ k a b) c =
+    circN k (circN k a b) c =
       (a + b + c) + k * (a*b + a*c + b*c) + k * k * (a*b*c) := by
-  unfold circ; constructive_noncomm_ring
+  unfold circN; constructive_noncomm_ring
 
-/-- **Order is kept, scaled by k.** Swapping two steps changes the composite by
-    k times their commutator, so nothing about order is lost unless k = 0 or the
-    steps commute. -/
-theorem circ_swap (k a b : R) : circ k a b - circ k b a = k * (a * b - b * a) := by
-  unfold circ; constructive_noncomm_ring
+-- `circ_swap` (swapping two steps changes the composite by k times their commutator, so nothing about order is lost unless
+-- k = 0 or the steps commute): same statement as `CircleOp.LawNonComm.order_gap`, kept there (one proof per fact).
 
 end
 
 /-- Over numbers the order is lost: different chains, same composite.
     (1 ∘ 2 = 5 = 2 ∘ 1, and the chains 1,2 and 5 alone also give 5.) -/
 theorem scalar_shadow :
-    circ (1 : Int) 1 2 = 5 ∧ circ (1 : Int) 2 1 = 5 := by decide
+    circN (1 : Int) 1 2 = 5 ∧ circN (1 : Int) 2 1 = 5 := by decide
 
 end PathNames

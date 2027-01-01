@@ -66,8 +66,8 @@ def cfv : Int → List Int → α
 theorem shift_bumps (a : Int) (r : List Int) : cfv (α := α) (a + 1) r = 1 + cfv a r := by
   cases r <;> simp only [cfv] <;> rw [intCast_add_one] <;> constructive_ring
 
-theorem dial_reads_one (k a b : α) : k * opk k a b = opk 1 (k * a) (k * b) :=
-  (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
+theorem dial_reads_one (k a b : α) : k * opk k a b = opk 1 (k * a) (k * b) := by
+  unfold opk; rw [← CircleOp.circK_eq_add_add_mul, ← CircleOp.circK_eq_add_add_mul]; exact (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
 
 -- `inv_pos`: same statement as `OrderedFieldFacts.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 

@@ -164,6 +164,9 @@ deprecated_alias ReadingsFromCore.madd := CircleOp.TwoByTwoMatrix.add since "202
 deprecated_alias ReadingsFromCore.msmul := CircleOp.TwoByTwoMatrix.smul since "2026-12-26"
 deprecated_alias ReadingsFromCore.mone := CircleOp.TwoByTwoMatrix.one since "2026-12-26"
 deprecated_alias ReadingsFromCore.mcirc := CircleOp.TwoByTwoMatrix.circK since "2026-12-26"
+deprecated_alias ReadingsFromCore.circN := CircleOp.LawNonComm.circN since "2027-01-01"
+deprecated_alias ReadingsFromCore.lift := CircleOp.LawNonComm.lift since "2027-01-01"
+deprecated_alias ReadingsFromCore.circ_order_gap := CircleOp.LawNonComm.order_gap since "2027-01-01"
 
 -- CausalComposition.Topics.Lean_4_4_30__AppendOnly
 deprecated_alias AppendOnly.M2 := CircleOp.TwoByTwoMatrix since "2026-12-26"

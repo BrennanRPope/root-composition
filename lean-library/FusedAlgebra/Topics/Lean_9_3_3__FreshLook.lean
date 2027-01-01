@@ -15,13 +15,13 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Lean_0_1__Base
 namespace FreshLook
 
-/-- ∘ₖ on Int, written out here; it is the base file's `CircleOp.circK` word for word, whose facts it cites. -/
-def circ (k a b : Int) : Int := a + b + k * a * b
+/-- ∘ₖ on Int: the base file's `CircleOp.circK`, whose facts it cites. -/
+def circ (k a b : Int) : Int := CircleOp.circK k a b
 
 theorem phase_average_key (t₁ t₂ : Int) :
     (1 + circ 2 t₁ t₂) * (1 + circ 2 t₁ t₂) - 4 * t₁ * t₂ * (1 + t₁) * (1 + t₂)
       = (1 + t₁ + t₂) * (1 + t₁ + t₂) := by
-  simp only [circ]; constructive_arith
+  simp only [circ, CircleOp.circK]; constructive_arith
 
 theorem mean_resistance_circ2 (t₁ t₂ : Int) :
     1 + 2 * circ 2 t₁ t₂ = (1 + 2 * t₁) * (1 + 2 * t₂) :=

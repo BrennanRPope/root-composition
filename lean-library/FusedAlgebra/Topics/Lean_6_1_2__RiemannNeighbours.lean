@@ -75,7 +75,7 @@ theorem bartholdi_d_eff (q t : R) : (1 - t) * ((q + 1) - (1 - t)) = (1 - t) * (q
 /-- Two coupled spins: 1 + a(z₁ + z₂) + z₁z₂ = 1 + a·(z₁ ◯[k] z₂) whenever a·k = 1. -/
 theorem leeYang_two (a k z₁ z₂ : R) (h : a * k = 1) :
     1 + a * (z₁ + z₂) + z₁ * z₂ = 1 + a * circK k z₁ z₂ := by
-  unfold circK
+  rw [circK_eq_add_add_mul]
   have e : a * (z₁ + z₂ + k * z₁ * z₂) = a * z₁ + a * z₂ + (a * k) * z₁ * z₂ := by constructive_ring
   rw [e, h]; constructive_ring
 

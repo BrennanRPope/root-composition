@@ -83,31 +83,20 @@ end Comm
 section NonComm
 variable {R : Type} [Lean.Grind.Ring R]
 
-/-- The circle operation with dial k in a ring where order matters (k written on the left). -/
-def ncirc (k a b : R) : R := a + b + k * a * b
-
-/-- Three steps when order matters: every non-empty corner of the cube once, its
-    factors in chain order. -/
-theorem nchain3_corners (k a b c : R) :
-    ncirc k (ncirc k a b) c = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
-  unfold ncirc
-  -- Order matters here, so the steps are written out: distribute, then move c past the rank-2 corner a·b.
-  simp only [Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.right_distrib, Lean.Grind.Semiring.mul_assoc,
-    Lean.Grind.Semiring.add_assoc]
-  rw [← Lean.Grind.Semiring.add_assoc (k * (a * b)) c, Lean.Grind.Semiring.add_comm (k * (a * b)) c,
-    Lean.Grind.Semiring.add_assoc c]
+-- `nchain3_corners` (three steps when order matters: every non-empty corner of the cube once, its factors in chain order): same
+-- statement as `PathNames.chain3_dial` (page 9.4.1), kept there (one proof per fact).
 
 /-- Rota and Hall in one line: if no chain is longer than 2 steps (η³ = 0, as for the
     strict zeta function of a poset of rank 2), the way back of η under the circle
     operation is −η + η², the alternating count of chains; so 1 + (−η + η²) is the
     Möbius function. (For dial k, replace η by k·η.) -/
 theorem way_back_of_strict_zeta (η : R) (h : η * η * η = 0) :
-    ncirc 1 η (-η + η * η) = 0 := by
-  unfold ncirc
+    circ η (-η + η * η) = 0 := by
+  unfold circ
   -- The identity with η generalised: x − x cancels, then x·x + x·(−x) = x·(x − x) = 0.
-  have e : ∀ x : R, x + (-x + x * x) + 1 * x * (-x + x * x) = x * x * x := by
+  have e : ∀ x : R, x + (-x + x * x) + x * (-x + x * x) = x * x * x := by
     intro x
-    simp only [Lean.Grind.Semiring.one_mul, Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.mul_assoc,
+    simp only [Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.mul_assoc,
       ← Lean.Grind.Semiring.add_assoc]
     rw [Lean.Grind.Semiring.add_comm x (-x), Lean.Grind.Ring.neg_add_cancel, Lean.Grind.Semiring.add_comm 0,
       Lean.Grind.Semiring.add_zero, ← Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.add_comm x (-x),

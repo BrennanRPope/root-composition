@@ -44,11 +44,9 @@ inductive Step (R : Type) where
   | right : Step R → R → Step R
 
 variable {R : Type} [Ring R]
-def circ (a b : R) : R := a + b + a * b
+def circ (a b : R) : R := CircleOp.circ a b
 
-theorem slope_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
-  simp only [circ, Semiring.left_distrib, Semiring.right_distrib, Semiring.one_mul, Semiring.mul_one]
-  simp only [Semiring.add_assoc]
+theorem slope_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := CircleOp.slope_of_circ_equal_product_of_slopes a b
 
 def Step.eval (v : R) : Step R → R
   | .here => v
@@ -122,7 +120,7 @@ theorem cube_slope (v : Int) : 1 + cube v = (1 + v) * (1 + v) * (1 + v) := by
 
 /-- The cube carries the operation to itself (a symmetry of it on a commutative rung). -/
 theorem cube_keeps_op (a b : Int) : cube (circ a b) = circ (cube a) (cube b) := by
-  unfold cube circ; constructive_ring
+  unfold cube circ CircleOp.circ; constructive_ring
 
 /-- But it multiplies the slope by no fixed value, on either side. -/
 theorem cube_not_mult : ¬ ∃ p q : Int, ∀ v : Int, 1 + cube v = p * (1 + v) * q := by
@@ -132,7 +130,7 @@ theorem cube_not_mult : ¬ ∃ p q : Int, ∀ v : Int, 1 + cube v = p * (1 + v) 
   have e0 : p * (1 + 0) * q = p * q := by constructive_ring
   have e1 : p * (1 + 1) * q = 2 * (p * q) := by constructive_ring
   rw [e0] at h0; rw [e1, ← h0] at h1
-  simp only [cube, circ] at h1
+  simp only [cube, circ, CircleOp.circ] at h1
   constructive_linarith
 end Power
 end TurnsBuilt

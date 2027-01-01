@@ -311,7 +311,7 @@ theorem size_union_three_on_dial_iff (hA : μ.measured A) (hB : μ.measured B) (
       k * k * (μ.size A * μ.size B * μ.size C) - μ.size (A ∩ B ∩ C) := by
     have e : μ.size ((A ∪ B) ∩ C) = μ.size (A ∩ C) + μ.size (B ∩ C) - μ.size (A ∩ B ∩ C) := by
       rw [← h3]; constructive_ring
-    rw [e, hu, circK_def]
+    rw [e, hu, circK_eq_add_add_mul]
     calc μ.size (A ∩ C) + μ.size (B ∩ C) - μ.size (A ∩ B ∩ C)
           + k * (μ.size A + μ.size B + k * μ.size A * μ.size B) * μ.size C
         = (μ.size (A ∩ C) + k * μ.size A * μ.size C) + (μ.size (B ∩ C) + k * μ.size B * μ.size C)

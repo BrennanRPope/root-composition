@@ -7,4 +7,3 @@ topics/8__applied/8_4_5__consensus/lean/Lean_8_4_5__ConsensusFused.lean	written 
 topics/9__reviews/9_2_4__patterns/lean/Lean_9_2_4__Patterns.lean	first draft; two proofs were repaired when it joined the library. Compiled version: lean-library/FusedAlgebra/Topics/Lean_9_2_4__Patterns.lean
 topics/9__reviews/9_2_1__proof-engine/lean/Lean_9_2_1__FusedPictures.sketch.lean	a sketch, not meant to compile; the compiled file is FusedPictures.lean beside it
 topics/8__applied/8_4_3__rulecraft/lean/Lean_8_4_3__RulecraftFused.lean	first draft, marked UNCHECKED. Compiled version: lean-library/FusedAlgebra/Topics/Lean_8_4_3__Rulecraft.lean
-topics/5__fields/5_2_5__diamond-lattice/lean/Lean_5_2_5__DiamondLattice.lean	earlier copy written on core Lean's fractions; it reads library pages that moved to the choice-free fractions (Dec 21, 2026). Compiled version: lean-library/FusedAlgebra/Topics/Lean_5_2_5__DiamondLattice.lean
