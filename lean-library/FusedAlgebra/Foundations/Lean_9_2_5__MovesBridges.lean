@@ -14,9 +14,9 @@
   library, `Lean_9_2_5__PhysicsBridges` (Dec 25, 2026), since a math file never imports a physics one.
 
   Left out on purpose:
-    PathNames.circ (page 9.4.1) is written over a ring that need not commute, and the core operator lives on
-      commutative semirings, so no bridge type-checks. It is the non-commutative operation, not a copy of the
-      commutative one.
+    CircleOp.LawNonComm.circN (page 0.4.4) writes the dial in front for values that need not commute. It is the core operation
+      wherever the dial slides past the first element, which is a condition and no `rfl`: its bridge is
+      `CircleOp.LawNonComm.circN_eq_circK_of_comm`.
     Copies on other carriers (2×2 and 3×3 matrices, number levels, quaternion-like Q, Hopf truncations) are
       different operations built the same way, not copies.
   The rung-one standalone file's two copies are bridged in ProofMoves itself.
@@ -44,13 +44,13 @@ open CircleOp Lean.Grind
 @[moves_norm] theorem freshLook (k a b : Int) : FreshLook.circ k a b = circK k a b := rfl
 @[moves_norm] theorem eiPi (k a b : Int) : EIPi.circK k a b = circK k a b := rfl
 
-@[moves_norm] theorem groupsLie (p a b : Int) : GroupsLie.N p a b = circK p a b := rfl
+@[moves_norm] theorem groupsLie (p a b : Int) : GroupsLie.N p a b = circK p a b := (circK_eq_add_add_mul p a b).symm
 @[moves_norm] theorem fractalDials (a b : Int) : FractalDials.mulAdd a b = circK 1 a b := by
   rw [circK_one]; rfl
 
 /-! ## Copies over any field -/
 
-@[moves_norm] theorem fractionCore {α : Type} [Field α] (k a b : α) : FractionCore.opk k a b = circK k a b := rfl
+@[moves_norm] theorem fractionCore {α : Type} [Field α] (k a b : α) : FractionCore.opk k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
 
 /-! ## Sums of brackets
 

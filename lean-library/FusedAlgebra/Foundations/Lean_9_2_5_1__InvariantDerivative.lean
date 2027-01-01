@@ -169,4 +169,62 @@ theorem invariant_derivative_commutes_with_composition (k b : R) (p : List R) (a
 theorem invariant_derivative_of_square_at_two : invariant_derivative (1 : Int) [0, 0, 1] 2 = 12 := by
   decide +kernel
 
+/-! ## Dual numbers add and multiply as a ring -/
+
+namespace DualNumber
+
+section Ring
+
+attribute [local instance] Semiring.natCast Ring.intCast
+
+variable {S : Type} [CommRing S]
+
+instance : Add (DualNumber S) := ⟨add⟩
+instance : Mul (DualNumber S) := ⟨mul⟩
+instance : Neg (DualNumber S) := ⟨fun x => ⟨-x.value, -x.tangent⟩⟩
+instance : Sub (DualNumber S) := ⟨fun x y => ⟨x.value - y.value, x.tangent - y.tangent⟩⟩
+instance : NatCast (DualNumber S) := ⟨fun n => const n⟩
+instance : IntCast (DualNumber S) := ⟨fun i => const i⟩
+instance (n : Nat) : OfNat (DualNumber S) n := ⟨const (OfNat.ofNat n)⟩
+/-- Whole powers by repeated products. -/
+def power (x : DualNumber S) : Nat → DualNumber S
+  | 0 => 1
+  | n + 1 => power x n * x
+instance : HPow (DualNumber S) Nat (DualNumber S) := ⟨power⟩
+instance : SMul Nat (DualNumber S) := ⟨fun n x => mul (const n) x⟩
+instance : SMul Int (DualNumber S) := ⟨fun i x => mul (const i) x⟩
+
+/-- **Dual numbers are a commutative ring** whenever their parts are: every rule is the parts' rule. *Known.* -/
+instance instCommutativeRing : CommRing (DualNumber S) where
+  add_zero z := ext' (by show z.value + 0 = z.value; constructive_ring) (by show z.tangent + 0 = z.tangent; constructive_ring)
+  add_comm z w := ext' (by show z.value + w.value = w.value + z.value; constructive_ring) (by show z.tangent + w.tangent = w.tangent + z.tangent; constructive_ring)
+  add_assoc z w u := ext' (by show z.value + w.value + u.value = z.value + (w.value + u.value); constructive_ring) (by show z.tangent + w.tangent + u.tangent = z.tangent + (w.tangent + u.tangent); constructive_ring)
+  mul_assoc z w u := ext' (by show z.value * w.value * u.value = z.value * (w.value * u.value); constructive_ring)
+    (by show z.value * w.value * u.tangent + (z.value * w.tangent + z.tangent * w.value) * u.value = z.value * (w.value * u.tangent + w.tangent * u.value) + z.tangent * (w.value * u.value); constructive_ring)
+  mul_one z := ext' (by show z.value * 1 = z.value; constructive_ring) (by show z.value * 0 + z.tangent * 1 = z.tangent; constructive_ring)
+  one_mul z := ext' (by show 1 * z.value = z.value; constructive_ring) (by show 1 * z.tangent + 0 * z.value = z.tangent; constructive_ring)
+  left_distrib z w u := ext' (by show z.value * (w.value + u.value) = z.value * w.value + z.value * u.value; constructive_ring)
+    (by show z.value * (w.tangent + u.tangent) + z.tangent * (w.value + u.value) = (z.value * w.tangent + z.tangent * w.value) + (z.value * u.tangent + z.tangent * u.value); constructive_ring)
+  right_distrib z w u := ext' (by show (z.value + w.value) * u.value = z.value * u.value + w.value * u.value; constructive_ring)
+    (by show (z.value + w.value) * u.tangent + (z.tangent + w.tangent) * u.value = (z.value * u.tangent + z.tangent * u.value) + (w.value * u.tangent + w.tangent * u.value); constructive_ring)
+  zero_mul z := ext' (by show 0 * z.value = 0; constructive_ring) (by show 0 * z.tangent + 0 * z.value = 0; constructive_ring)
+  mul_zero z := ext' (by show z.value * 0 = 0; constructive_ring) (by show z.value * 0 + z.tangent * 0 = 0; constructive_ring)
+  pow_zero _ := rfl
+  pow_succ _ _ := rfl
+  ofNat_succ n := ext' (Semiring.ofNat_succ n) (by show (0 : S) = 0 + 0; constructive_ring)
+  neg_add_cancel z := ext' (by show -z.value + z.value = 0; constructive_ring) (by show -z.tangent + z.tangent = 0; constructive_ring)
+  sub_eq_add_neg z w := ext' (by show z.value - w.value = z.value + -w.value; constructive_ring) (by show z.tangent - w.tangent = z.tangent + -w.tangent; constructive_ring)
+  neg_zsmul i z := ext' (by show ((-i : Int) : S) * z.value = -((i : S) * z.value); rw [Ring.intCast_neg]; constructive_ring)
+    (by show ((-i : Int) : S) * z.tangent + 0 * z.value = -((i : S) * z.tangent + 0 * z.value); rw [Ring.intCast_neg]; constructive_ring)
+  zsmul_natCast_eq_nsmul n z := ext' (by show ((n : Int) : S) * z.value = (n : S) * z.value; rw [Ring.intCast_natCast])
+    (by show ((n : Int) : S) * z.tangent + 0 * z.value = (n : S) * z.tangent + 0 * z.value; rw [Ring.intCast_natCast])
+  intCast_ofNat n := ext' (Ring.intCast_ofNat n) rfl
+  intCast_neg i := ext' (Ring.intCast_neg i) (by show (0 : S) = -0; constructive_ring)
+  mul_comm z w := ext' (by show z.value * w.value = w.value * z.value; constructive_ring) (by show z.value * w.tangent + z.tangent * w.value = w.value * z.tangent + w.tangent * z.value; constructive_ring)
+  ofNat_eq_natCast n := ext' (Semiring.ofNat_eq_natCast n) rfl
+
+end Ring
+
+end DualNumber
+
 end Moves.InvariantDerivative

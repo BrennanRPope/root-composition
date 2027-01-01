@@ -1,0 +1,35 @@
+1. The numbers
+ticks gained per tick for each metre up, g/c^2             1.09041e-16 per m
+neutron speed h/(m lambda)                                 2104.72 m/s
+arrow turns a second, m c^2/h                              2.27186e+23 per s
+time the high road gains, g A/(v c^2)                      1.5677e-22 s
+that is, whole turns of the arrow                          35.616 
+phase                                                      223.782 rad
+PASS  phase lies in Reality Check's G13 window 221.25 to 223.98 rad
+PASS  it is exactly Reality Check's own formula 2 pi lambda m^2 g A / h^2
+
+2. One number read twice: ticks gained per metre, as a share of g/c^2
+clocks  (Galileo 5 and 6, Delva et al. 2018):  1 + (0.19 +/- 2.48) e-5
+neutron (Littrell et al. 1997, two analyses):  0.9887 to 1.0009
+PASS  the clock value 1 lies inside the neutron's range
+
+3. Whole ticks
+turns of the arrow in one tick                             0.227186 
+PASS  one tick turns the arrow by less than half a turn
+PASS  the gap is not a whole number of turns
+PASS  that step is n whole ticks: (x + y/c)(x - y/c) = n^2
+own ticks on the level leg, n                              4.75122e+19 
+leg length it gives                                        0.1 m
+phase from n ticks times the clock's gain                  22378.2 x 0.01 rad
+PASS  rounded up to a whole hundredth it is 22379, inside 22125 to 22398
+
+4. Which roads: the count along the roads as gravity really bends them
+tick gap on undisturbed roads, g H T/c^2                   1.5677e-22 s
+height part on the real roads                              1.5677e-22 s
+speed part on the real roads (slower high leg)             7.83851e-23 s
+later arrival of the high leg, T g H/v^2                   3.18065e-12 s
+bare own-time gap on the real roads                        3.18065e-12 s
+PASS  the speed part is half the height part, same sign (to 1 part in 10^6)
+PASS  the later arrival is far bigger than both (more than 10^10 times)
+
+All checks passed

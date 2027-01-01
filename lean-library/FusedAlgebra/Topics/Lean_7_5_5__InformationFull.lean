@@ -230,7 +230,7 @@ theorem full_binary_tree_code_sum_equal_one (t : BT) : kraft t = 1 := by
 
 /-- D-ary trees by counts: graft (leaves 1 + c·I) — internal nodes compose by the dial c = D − 1. -/
 theorem dary_graft (c IA IB : Nat) : IA + (1 + c * IA) * IB = circK c IA IB := by
-  unfold circK; rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]; constructive_linarith
+  rw [circK_eq_add_add_mul, Nat.add_mul, Nat.one_mul, Nat.mul_assoc]; constructive_linarith
 
 /-- ... and leaves multiply: the lift of the dial. -/
 theorem dary_leaves (c IA IB : Nat) : (1 + c * IA) * (1 + c * IB) = 1 + c * circK c IA IB :=

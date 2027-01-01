@@ -867,7 +867,7 @@ theorem misses_stay_within_limit_for_any_number_of_ticks {marks : Marks R} {each
       rw [Lean.Grind.Semiring.pow_succ]
       let now := uneven + (ticks : R) * (2 * (stay * go) * paths)
       show growth * (handMiss + 2 * (go * go) * paths + 2 * (stay * go) * now + paths * (eachSize + (paceMiss + 2 * (go * go) * eachSize * now + 2 * (stay * go) * eachSize * handMiss + slip))) + paths * (paceMiss + 2 * (go * go) * eachSize * now + 2 * (stay * go) * eachSize * handMiss + slip) ≤
-        (growth * inHand + paths * inPace) * ((1 + growth) ^ ticks * (1 + growth)) + (growth * (2 * (go * go) * paths + 2 * (stay * go) * most + paths * eachSize) + (1 + growth) * paths * (2 * (go * go) * eachSize * most + slip)) * (wpow growth 1 ticks + 1 + growth * wpow growth 1 ticks * 1)
+        (growth * inHand + paths * inPace) * ((1 + growth) ^ ticks * (1 + growth)) + (growth * (2 * (go * go) * paths + 2 * (stay * go) * most + paths * eachSize) + (1 + growth) * paths * (2 * (go * go) * eachSize * most + slip)) * (wpow growth 1 ticks + 1 + wpow growth 1 ticks * growth * 1)
       have now_le : now ≤ most := by show uneven + (ticks : R) * (2 * (stay * go) * paths) ≤ most; constructive_linarith
       have hand_nonneg := (near.hand false).1
       have shared := OrderedFieldFacts.mul_le_mul_of_nonneg_right growth_enough hand_nonneg

@@ -155,7 +155,7 @@ variable {K : Type} [Field K]
 def pseudoAdd (k a b : K) : K := a + b + 1 / k
 
 /-- The "and" for dial k: a + b + k·a·b (∘ₖ). -/
-def circK (k a b : K) : K := a + b + k * a * b
+def circK (k a b : K) : K := CircleOp.circK k a b
 
 theorem pseudoAdd_one (a b : K) : pseudoAdd 1 a b = sadd a b := by
   unfold pseudoAdd sadd
@@ -191,14 +191,14 @@ theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k
     add_assoc := fun a b c => by unfold pseudoAdd; constructive_ring
     mul_comm := CircleOp.circK_comm k
     mul_assoc := CircleOp.circK_assoc k
-    mul_one := fun a => by unfold circK; constructive_ring
+    mul_one := CircleOp.circK_zero k
     left_distrib := fun a b c => circK_pseudoAdd_distrib k a b c hk
     right_distrib := fun a b c => by
-      unfold circK pseudoAdd; generalize 1 / k = j at h ⊢
+      unfold circK CircleOp.circK pseudoAdd; generalize 1 / k = j at h ⊢
       exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub c h (by constructive_ring)
     add_zero := fun a => by unfold pseudoAdd; rw [hn]; constructive_ring
     mul_zero := fun a => by
-      unfold circK; rw [hn]; generalize 1 / k = j at h ⊢
+      unfold circK CircleOp.circK; rw [hn]; generalize 1 / k = j at h ⊢
       exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-a) h (by constructive_ring)
     add_inv := fun a => ⟨-a - 1 / k - 1 / k, by unfold pseudoAdd; rw [hn]; constructive_ring⟩ }
 

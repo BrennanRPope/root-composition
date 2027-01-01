@@ -582,3 +582,8 @@ math	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_squar
 mathlib	DialSweep.dial_discriminant	DialSweep.discriminant_of_two_roots_equal_square_of_difference	Dec 27, 2026	(λ₁ + λ₂)² − 4λ₁λ₂ = (λ₁ − λ₂)²
 math	Moves.Layers.compose_rest	Moves.Layers.LayerAggregates.compose_rest	Dec 27, 2026	composing with nothing on the right changes nothing
 physics	LogOfEvents.ownAction	LogOfEvents.actionOf	Dec 28, 2026	the total action of the events that pass a test; for one reading i the test is `here · i`
+math	Moves.Borrowed.zero_compose	CircleOp.zero_circK	Jan 1, 2027	0 composed with a on dial k is a; for any semiring now
+math	PathNames.circ	CircleOp.LawNonComm.circN	Jan 1, 2027	the operation with its dial written in front, for values that need not commute
+math	BooleanLattice.ncirc	CircleOp.LawNonComm.circN	Jan 1, 2027	the same, a second copy
+physics	ReadingsFromCore.circN	CircleOp.LawNonComm.circN	Jan 1, 2027	the same, a third copy
+math	PathNames.circ_one_assoc	PathNames.circN_one_assoc	Jan 1, 2027	the operation on dial 1, the dial in front, groups in any ring

@@ -58,7 +58,7 @@ theorem rezero_undone (op_e : ∀ v, op v e = v) (assoc : ∀ a b c, op (op a b)
 end General
 
 /-! ## C. On dial k: the turn multiplies the slope -/
-def circK (k a b : Int) : Int := a + b + k * a * b
+def circK (k a b : Int) : Int := CircleOp.circK k a b
 
 theorem circK_zero (k v : Int) : circK k v 0 = v := CircleOp.circK_zero k v
 

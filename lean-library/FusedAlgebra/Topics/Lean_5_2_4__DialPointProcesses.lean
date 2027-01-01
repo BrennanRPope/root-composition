@@ -69,7 +69,7 @@ theorem fold_swap (k x y : Moves.Fraction) (l : List Moves.Fraction) :
 
 /-- Two modes, written out: the corner carries the dial weight. -/
 theorem fold_two (k a b : Moves.Fraction) : (chain k [a, b]).aggregate = a + b + k * a * b := by
-  simp only [aggregate_cons, aggregate_nil, circK_zero]; exact circK_def k a b
+  simp only [aggregate_cons, aggregate_nil, circK_zero]; exact circK_eq_add_add_mul k a b
 
 theorem prodL_zero_of_mem (l : List Moves.Fraction) (y : Moves.Fraction) (h : y ∈ l) (h0 : y = 0) : prodL l = 0 :=
   Moves.prodL_eq_zero_of_mem (h0 ▸ h)

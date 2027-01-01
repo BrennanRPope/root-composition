@@ -227,7 +227,7 @@ theorem law_step_line (k a x : R) : circK k a x = (1 + k * a) * x + a := by
 /-- 4'. Every LCG x ↦ m·x + a with an invertible increment is a law step, on the dial k = (m − 1)·u
     where u is a's inverse. -/
 theorem lcg_is_law {m a u : R} (hu : a * u = 1) (x : R) : circK ((m - 1) * u) a x = m * x + a := by
-  unfold circK
+  rw [circK_eq_add_add_mul]
   have h : (m - 1) * u * a * x = (m - 1) * x * (a * u) := by grind
   rw [h, hu]
   grind

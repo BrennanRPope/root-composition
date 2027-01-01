@@ -46,7 +46,7 @@ variable {R : Type} [CommSemiring R]
 
 /-! ## append, fuse, zip -/
 
--- `zero_compose` and `aggregate_append` (cut a chain anywhere) are on page 9.2.5.9's file, below the core moves that use them.
+-- `zero_circK` is in the base file, and `aggregate_append` (cut a chain anywhere) is on page 9.2.5.9's file, below the core moves that use them.
 
 /-- The lines of a list, composed in order. -/
 def foldLines (k : R) (l : List R) : Aff R :=

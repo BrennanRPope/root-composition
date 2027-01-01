@@ -14,6 +14,12 @@ Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) 
 X ↦ M·X + A with slope M = I + kA and intercept A, and composing two values multiplies the slopes. Round 3's "slope
 v = V/U" is a different slope, the direction of a two-number lift U + V·ε, and keeps the literature's letter v.
 
+**Where the dial stands.** On this page the dial k is an ordinary number, so it may be written in front, k·ab. The operation itself
+has it between the two, a + b + a·k·b, which is the same whenever k slides past a. When the dial is a matrix too, as in
+[Try 2](#try-2-only-one-dial-l6-l7-the-dial-becomes-a-matrix-and-only-its-rank-survives), only the second way groups for every
+dial (`circN_assoc_iff` in [Lean](../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4__LawNonComm.lean), which reads the rest off the
+base file; [page 9.2.5.9.2](../../9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_2__where-order-matters/README.md)).
+
 ## The result first
 
 **The same law, a ∘ b = a + b + k·ab with lift (slope) m = 1 + k·a, runs unchanged on matrices, on every number system up to the

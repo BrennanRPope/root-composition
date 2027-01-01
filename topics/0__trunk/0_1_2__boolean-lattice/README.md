@@ -60,11 +60,11 @@ It is checked exactly for chains of up to 5 at six (k, d) points, and proved in 
 ## When order matters
 
 Over matrices or operators, the terms still sit on the same corners. Each corner's product keeps the chain's order
-(Lean: `nchain3_corners`). What order adds is a second shape: the paths from bottom to top of the cube are the n!
+(Lean: `PathNames.chain3_dial`). What order adds is a second shape: the paths from bottom to top of the cube are the n!
 orderings, and the orderings are the corners of the **permutohedron** (a hexagon at n = 3). All bottom-to-top paths,
 long and short, are the ordered set partitions, which are the permutohedron's faces (checked to n = 5: 1, 3, 13, 75,
 541). With numbers every ordering gives the same total. With matrices, swapping two neighbours changes it by k times a
-commutator (`circ_swap` in the names review).
+commutator (`CircleOp.LawNonComm.order_gap`, page 0.4.4).
 
 ![Paths through the cube are the orderings](fig4-paths-permutohedron.png)
 

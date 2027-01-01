@@ -134,12 +134,12 @@ def upperBoundOnSize (N : Size R K) : CompositionCompatibleRelation (circK (1 : 
   identity := by rw [N.zero]; exact OrderedFieldFacts.le_refl
   composition {x d y e} hx hy := by
     unfold circK
-    have e1 := N.add_le (x + y) (1 * x * y)
+    have e1 := N.add_le (x + y) (x * 1 * y)
     have e2 := N.add_le x y
-    have e3 : N.n (1 * x * y) = N.n x * N.n y := by rw [Semiring.one_mul, N.mul]
+    have e3 : N.n (x * 1 * y) = N.n x * N.n y := by rw [Semiring.mul_one, N.mul]
     have hm := mul_le_mul' (N.nonneg x) (N.nonneg y) hx hy
     rw [e3] at e1
-    simp only [Semiring.one_mul] at e1 ⊢
+    simp only [Semiring.mul_one] at e1 ⊢
     constructive_linarith
 
 /-- **Chain bound, from above**: the size of a chain's aggregate at k = 1 is at most its links' sizes joined at k = 1. -/

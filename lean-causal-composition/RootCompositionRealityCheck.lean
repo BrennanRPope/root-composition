@@ -76,7 +76,7 @@ squared, as the kit asks since Dec 5, 2026. -/
 /-- The theory's numbers: the project's own fractions (`Moves.Fraction`, page 9.2.5.7), pairs of whole numbers built
 without choice, the numbers the library's theorems are about. An ordered field whose order can be decided, so Reality
 Check's one number interface (`ConstructiveOrderedField`) takes it as is. -/
-def fractionScalars : Scalars := { S := Moves.Fraction }
+abbrev fractionScalars : Scalars := { S := Moves.Fraction }
 
 /-- A velocity, named by D ≥ 0: how much the change to the moving frame stretches the forward wall
 (`SpeedRuler.turnOf`); D = 0 is the wall itself, light (`SpeedRuler.clockRay`). -/
@@ -415,6 +415,130 @@ theorem log_undone : ∀ x, logBack (logStep x) = x ∧ logStep (logBack x) = x 
     funext i
     exact tickNext_back x.k _ _ _ (x.prevOff i) (x.curOff i) (x.pullOff x.prev x.prevOff i)
 
+/-! ## The two-target test asks for the same as G5 and G13
+
+Page 4.1.7.8 has an acceptance test in which one count of ticks has to give a clock's gain (G5) and a neutron's phase
+(G13). It is in the ordinary build, which doesn't have Reality Check, so it says the two targets in the project's own
+fractions. Here it is proved that they ask for the same, on both sides. No answer below rests on this, and no label changes: the test is passed
+only in part, with a proposed rule that is under review (docs/AXIOMS.md). -/
+
+/-- The clock half of the test as Reality Check's pieces: a place is a height, its potential is the fall rate times the height,
+and a clock's rate there is `rate`. The pieces that G5 doesn't read are left empty. -/
+def clocksAtHeights (fallRate : Moves.Fraction) (rate : Moves.Fraction → Moves.Fraction) : Gravity fractionScalars where
+  Body := Unit
+  Start := Unit
+  accel _ _ := (0 : Moves.Fraction)
+  pull _ _ _ _ := (0 : Moves.Fraction)
+  Place := Moves.Fraction
+  potential height := fallRate * height
+  clockRate := rate
+  waveSpeed := (0 : Moves.Fraction)
+  Mode := Unit
+  madd _ _ := ()
+  msmul _ _ := ()
+  turnMode _ _ _ := ()
+
+/-- One model for both targets, read off one count, as on page 4.1.7.8. -/
+def modelOfCount (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) : Model where
+  sc := fractionScalars
+  consts := some { c := experiment.speedOfLight, hbar := (1 : Moves.Fraction), kB := (1 : Moves.Fraction), year := (1 : Moves.Fraction) }
+  grav := some (clocksAtHeights experiment.fallRate fun height => count height SpeedRuler.tick)
+  predict key := if key = "G13" then some (TwoTargetTest.neutronNumber experiment count) else none
+
+/-- The test's clock target asks for the same as G5. -/
+theorem meetsClockTarget_iff_g5 (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) :
+    TwoTargetTest.MeetsClockTarget experiment.speedOfLight experiment.fallRate (fun height => count height SpeedRuler.tick) ↔ Statement .G5 (modelOfCount experiment count) := by
+  have million : (ofInt (sc := fractionScalars) (10 ^ 6) : Moves.Fraction) = 1000000 := by decide +kernel -- Reality Check's million, written out
+  constructor
+  · intro ⟨moves, nought, weak, allowance, near⟩
+    refine ⟨moves, nought, weak, allowance, fun high low most above below => ?_⟩
+    show NearPart (sc := fractionScalars) (10 ^ 6) _ _ _
+    unfold NearPart; rw [million]; exact near high low most above below
+  · intro ⟨moves, nought, weak, allowance, near⟩
+    refine ⟨moves, nought, weak, allowance, fun high low most above below => ?_⟩
+    have read : NearPart (sc := fractionScalars) (10 ^ 6) _ _ _ := near high low most above below
+    unfold NearPart at read; rw [million] at read; exact read
+
+/-- The test's neutron target asks for the same as G13. -/
+theorem meetsNeutronTarget_iff_g13 (experiment : TwoTargetTest.Experiment) (count : Moves.Fraction → SpeedRuler.V → Moves.Fraction) :
+    TwoTargetTest.MeetsNeutronTarget (TwoTargetTest.neutronNumber experiment count) ↔ Statement .G13 (modelOfCount experiment count) := Iff.rfl
+
+/-! ## The level-ground test asks for the same as L5 and Q22
+
+Page 4.1.7.9 has an acceptance test in which one count of ticks has to give a moving clock's slowing (L5) and the spacing of a slow
+electron's stripes (Q22). As above, it says them in the project's own fractions, and here it is proved that they ask for the same. No answer
+below rests on this, and no label changes: the test is passed with a proposed rule that is under review (docs/AXIOMS.md). -/
+
+/-- The moving clock half of the test as Reality Check's pieces: a clock's rate is `perTime`, read on the leg of one tick. What a speed and a
+change of observer are is page 4.1.5's. The pieces that L5 doesn't read are left empty. -/
+def clocksThatMove (perTime : SpeedRuler.V → Moves.Fraction) : Kinematics fractionScalars where
+  Vel := Vel
+  add u v := ⟨u.D * v.D, OrderedFieldFacts.mul_nonneg u.nonneg v.nonneg⟩
+  speedSq v := SpeedRuler.speed (SpeedRuler.clockRay v.D) * SpeedRuler.speed (SpeedRuler.clockRay v.D)
+  clockRate v := perTime (SpeedRuler.turnOf 1 v.D)
+  Disp := SpeedRuler.V
+  dadd a b := ⟨a.x + b.x, a.y + b.y⟩
+  smul r d := ⟨r * d.x, r * d.y⟩
+  time d := d.x
+  distSq d := d.y * d.y
+  interval d := d.y * d.y - d.x * d.x
+  influences _ := False
+  boost v d := NumberJobs.pmul 0 1 d (SpeedRuler.turnOf 1 v.D)
+  History := Unit
+  steps _ := []
+  allowed _ := False
+  boostHistory _ h := h
+
+/-- One model for both targets, from the two readings of one crowd, as on page 4.1.7.9. -/
+def modelOfReadings (perTime perPlace : SpeedRuler.V → Moves.Fraction) : Model where
+  sc := fractionScalars
+  consts := some consts
+  kin := some (clocksThatMove perTime)
+  predict key := if key = "Q22" then some (LevelGroundTest.slowStripe perPlace) else none
+
+/-- The test's moving clock target asks for the same as L5. -/
+theorem meetsMovingClockTarget_iff_l5 (perTime perPlace : SpeedRuler.V → Moves.Fraction) :
+    LevelGroundTest.MeetsMovingClockTarget perTime ↔ Statement .L5 (modelOfReadings perTime perPlace) := by
+  have billion : (ofInt (sc := fractionScalars) (10 ^ 9) : Moves.Fraction) = 1000000000 := by decide +kernel
+  have one : (1 : Moves.Fraction) * 1 = 1 := by decide +kernel
+  show _ ↔ Goals.L5 consts (clocksThatMove perTime)
+  constructor
+  · intro ⟨⟨stretch, nonneg, low, high⟩, above, near, back⟩
+    refine ⟨show (0 : Moves.Fraction) < 1 by decide +kernel, ⟨⟨stretch, nonneg⟩, ?_, ?_⟩, fun v slow => ?_, fun v lower upper => ?_, fun v d slow level => ?_⟩
+    · show (1024 : Moves.Fraction) * (1 * 1) ≤ _
+      rw [one, Moves.Fraction.mul_one]; exact low
+    · show _ ≤ (1225 : Moves.Fraction) * (1 * 1)
+      rw [one, Moves.Fraction.mul_one]; exact high
+    · have slow : _ < (1 : Moves.Fraction) * 1 := slow
+      rw [one] at slow; exact above v.D v.nonneg slow
+    · have lower : (1089 : Moves.Fraction) * (1 * 1) ≤ _ := lower
+      have upper : _ ≤ (1225 : Moves.Fraction) * (1 * 1) := upper
+      rw [one, Moves.Fraction.mul_one] at lower upper
+      show NearPart (sc := fractionScalars) (10 ^ 9) (_ * _ * ((1 : Moves.Fraction) * 1)) ((1 : Moves.Fraction) * 1 - _) ((5 : Moves.Fraction) * (1 * 1))
+      unfold NearPart; rw [billion, one, Moves.Fraction.mul_one, Moves.Fraction.mul_one]
+      exact near v.D v.nonneg lower upper
+    · have slow : _ < (1 : Moves.Fraction) * 1 := slow
+      rw [one] at slow
+      have still : d.y = 0 := by
+        have level : d.y * d.y = 0 := level
+        rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero level with h | h <;> exact h
+      have same : d = ⟨d.x, 0⟩ := NumberJobs.Pl.ext rfl still
+      rw [same]; exact back v.D v.nonneg slow d.x
+  · intro ⟨_, ⟨v, low, high⟩, above, near, back⟩
+    have low : (1024 : Moves.Fraction) * (1 * 1) ≤ _ := low
+    have high : _ ≤ (1225 : Moves.Fraction) * (1 * 1) := high
+    rw [one, Moves.Fraction.mul_one] at low high
+    refine ⟨⟨v.D, v.nonneg, low, high⟩, fun stretch nonneg slow => ?_, fun stretch nonneg lower upper => ?_, fun stretch nonneg slow wait => ?_⟩
+    · exact above ⟨stretch, nonneg⟩ (show _ < (1 : Moves.Fraction) * 1 by rw [one]; exact slow)
+    · have read : NearPart (sc := fractionScalars) (10 ^ 9) (_ * _ * ((1 : Moves.Fraction) * 1)) ((1 : Moves.Fraction) * 1 - _) ((5 : Moves.Fraction) * (1 * 1)) :=
+        near ⟨stretch, nonneg⟩ (show (1089 : Moves.Fraction) * (1 * 1) ≤ _ by rw [one, Moves.Fraction.mul_one]; exact lower) (show _ ≤ (1225 : Moves.Fraction) * (1 * 1) by rw [one, Moves.Fraction.mul_one]; exact upper)
+      unfold NearPart at read; rw [billion, one, Moves.Fraction.mul_one, Moves.Fraction.mul_one] at read; exact read
+    · exact back ⟨stretch, nonneg⟩ ⟨wait, 0⟩ (show _ < (1 : Moves.Fraction) * 1 by rw [one]; exact slow) (show (0 : Moves.Fraction) * 0 = 0 by decide +kernel)
+
+/-- The test's slow electron target asks for the same as Q22. -/
+theorem meetsSlowElectronTarget_iff_q22 (perTime perPlace : SpeedRuler.V → Moves.Fraction) :
+    LevelGroundTest.MeetsSlowElectronTarget (LevelGroundTest.slowStripe perPlace) ↔ Statement .Q22 (modelOfReadings perTime perPlace) := Iff.rfl
+
 def answers : List Answer := [
   -- Matter and particles
   { id := "M1", evidence := .partly,
@@ -482,7 +606,7 @@ def answers : List Answer := [
   { id := "G11", evidence := .notYet,
     note := "Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven." },
   { id := "G13", evidence := .notYet,
-    note := "Not worked out. The phase that Earth's gravity gives a neutron's wave has not been computed here, and nothing is claimed for it." },
+    note := "Not met. An acceptance test on page 4.1.7.8 gives the measured phase and the gain of a higher clock (G5) from one count of ticks, but only with a proposed rule that is under review (docs/AXIOMS.md) and with a reading put in by hand, that a neutron's arrow counts ticks as a clock does. That reading is disputed (Wolf and others, arXiv:1012.1194). So nothing is claimed for it here." },
   { id := "G14", evidence := .notYet,
     note := "Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here." },
   -- Light, the speed limit and moving frames

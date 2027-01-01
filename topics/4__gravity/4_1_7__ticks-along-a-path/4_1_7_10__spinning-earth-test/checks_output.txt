@@ -1,0 +1,36 @@
+PART 1. How big the theorem's leftover is, as a share of 2 x spin x area / c^2
+  Lean: leftover = (a - 1) + (spread + bend x a) x (area swept / area). a and the spread follow from the speeds, and from how little
+  forth and back differ on a leg (even_pace_of_even_speed). Put in from the devices: v^2 = the part of the speed squared that is the same both ways, between two bounds along the road.
+  The difference of forth and back is worked out here, not in Lean, from the exact line for one leg: at most 2 x rim speed x ground speed / c^2, over 1 - most.
+  clocks: 0 to 280 m/s over the ground, rim 300 to 465 m/s, legs of a minute, once round:
+    1e-12 + (6e-13 + 5e-06) x 1e+00 = 5e-06, against a window of 0.24.  By slowness alone (even_pace_of_slow_leg): 5e-06
+  neutron: 3135 m/s, the same on both roads; 5000 km from the axis, sides 3.5 and 2.5 cm; legs of a microsecond:
+    6e-11 + (5e-18 + 1e-21) x 3e+08 = 2e-09, against a window of 0.05.  By slowness alone (even_pace_of_slow_leg): 5e-02
+  atoms: 0 to 5 m/s; 4200 km from the axis, 1.4 m each road; legs of a microsecond:
+    5e-13 + (7e-17 + 1e-21) x 1e+10 = 7e-07, against a window of 0.00012.  By slowness alone (even_pace_of_slow_leg): 1e-02
+
+PART 2. The three measurements
+LINE 1. Clocks: west minus east, less height's share, over the count's for the flights (window 0.76 to 1.24)
+  1.061  PASS
+LINE 2. Neutron: 94.6 degrees over the count's (window 0.95 to 1.05)
+  count 91.90 degrees (paper 91.92); 1.029  PASS
+  not judged, the paper's two earlier readings: 96.8 degrees, 1.053, OUTSIDE the window, 104.4 degrees, 1.136, OUTSIDE the window
+LINE 3. Atoms: both axes within 0.027 radians
+  +0.0018, -0.0124  PASS
+  the forecast itself, worked out here from 2 x spin x area / c^2 x (m c^2/h), area = (T^3/4)(hbar/m) k g:
+    X: 221.5699 (paper 221.5702)
+    Y: 221.5561 (paper 221.5574)
+
+PART 3. Rivals: what each gives, as a share of the count's, on each line
+  No spin effect (speed over the ground)     clocks caught   neutron caught   atoms caught   -> turned away
+  Half                                       clocks caught   neutron caught   atoms caught   -> turned away
+  Twice                                      clocks caught   neutron caught   atoms caught   -> turned away
+  A slope by place only                      clocks caught   neutron caught   atoms caught   -> turned away
+  Old time, new waves                        clocks caught   neutron through  atoms through  -> turned away
+  Clocks right, arrow deaf to spin           clocks through  neutron caught   atoms caught   -> turned away
+  Spin against the Sun                       clocks through  neutron through  atoms caught   -> turned away
+  One true now, at rest against the stars    clocks through  neutron through  atoms through  -> GETS THROUGH (said beforehand: nothing here can stop it)
+
+Lines 1 to 3: all met. Void: no.
+Leftovers and forecasts a tenth of their windows or less, earlier readings where the page says: yes. Rivals caught where the page says: yes.
+all pass

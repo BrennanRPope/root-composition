@@ -4,11 +4,11 @@
 
   Companion: topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_24__far-step-and-rest/README.md, checks.py.
   Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no real numbers, no choice. It adds no axiom. Since
-  Dec 29, 2026 core result 2.11 rests on part 2, with the named reading *a hidden order*, and core result 2.16 is part 3, with *a far step that adds* put in by hand as well, and *any two pages can share a table* for longer pages (docs/AXIOMS.md).
+  Dec 29, 2026 core result 2.11 rests on part 2, with the named reading *a hidden order*, and core result 2.16 is part 3, with *a far step that adds* put in by hand as well (any true mix of two pages since Dec 31, 2026), and *any two pages can share a table* for longer pages (docs/AXIOMS.md).
 
   1. The one result. `trades_with_far_row_if_and_only_if_rest_and_shares`: far away, a step adds up some pages of a shared table, each with its weight, at least two of the weights not nought. A rule here trades places with it exactly when the rule is a rest plus fixed shares of what it reads, and (total weight − 1) · rest = 0. So the shares never depend on the far step, and the rest stays only where the weights total one.
   2. The readings half. A clock that coasts takes twice now and leaves off before: weights 2 and −1, total one (`tick_hides_order_if_and_only_if_pull_trades_with_coasting`). So its pull is a rest plus shares of the gaps (`pull_is_rest_and_gaps_when_order_hidden`, on every dial), and `checker_gap_when_order_hidden` is the line axiom 3c's floor reads. `step_hides_order_if_and_only_if_tick_of_rest_and_gaps`: on every dial, own zero, own motion and a hidden order are all it takes.
-  3. The arrows half. Two far pages added have weights 1 and 1, total two, so nothing is left at rest (`order_hidden_if_and_only_if_shares`). `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept`: with squares kept as well, the columns of that table stand at right angles and are equally long. `mirrors_hide_order`: the step of 3.3.3.4.20 is one of them.
+  3. The arrows half. A far step that is a true mix, two weights that count and don't total one, leaves nothing at rest: `order_hidden_from_true_mix_if_and_only_if_shares`, with each number read with its sign, and `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_from_true_mix_and_squares_kept` with squares kept. Two far pages added have weights 1 and 1, total two; there sizes are enough (`order_hidden_if_and_only_if_shares`). `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept`: with squares kept as well, the columns of that table stand at right angles and are equally long. `mirrors_hide_order`: the step of 3.3.3.4.20 is one of them.
   4. The far adding needn't be put in. `shares_without_rest_when_trades_with_far_mirror`: it is enough that the far path takes the mirror inside its cell, the first half of the clocks' tick on arrows (3.3.3.4.20). (By hand, not proved here: the whole tick, with its growth divided out, has weights that total one, so by itself it would let a rest stay.) `step_is_table_of_orthogonal_columns_of_equal_length_when_trades_with_far_mirror_and_squares_kept`: with squares kept, the columns stand at right angles and are equally long, with no adding put in.
   5. The two zeros. `keeps_own_zero_if_and_only_if_shares_total_zero`: moving every entry alike changes nothing exactly when the shares total nought, so only gaps are read.
 
@@ -94,6 +94,17 @@ theorem trades_with_far_row_if_and_only_if_rest_and_shares [Entries α] [Decidab
     rw [line, shares, total_congr fun c => show weight c * f (T c) = z * weight c + weight c * total fun i => (f (unit i) - z) * T c i by rw [line (T c)]; constructive_ring, total_add, total_times]
     constructive_linarith
 
+/-- **A true mix leaves no rest.** Plain words: where the weights don't make one whole, a rule that trades places with the far step takes fixed shares of what it reads, and nothing is left at rest. Shape: the flat sheet goes through zero. Formally: with weight a, weight b ≠ 0, a ≠ b and Σ weight ≠ 1, f trades places with the far step exactly when f w = Σᵢ f eᵢ · wᵢ. -/
+theorem trades_with_far_row_if_and_only_if_shares [Entries α] [DecidableEq α] [Entries ι] [DecidableEq ι] {weight : α → Int} {a b : α} (apart : a ≠ b) (first_counts : weight a ≠ 0) (second_counts : weight b ≠ 0) (not_one_whole : total weight ≠ 1) (f : (ι → Int) → Int) :
+    TradesWithFarRow weight f ↔ ∀ w, f w = total fun i => f (unit i) * w i := by
+  refine (trades_with_far_row_if_and_only_if_rest_and_shares apart first_counts second_counts f).trans ⟨fun ⟨balance, line⟩ w => ?_, fun line => ?_⟩
+  · have none : f (fun _ => 0) = 0 := (Int.mul_eq_zero.1 balance).resolve_left fun whole => not_one_whole (Int.sub_eq_zero.1 whole)
+    have := line w
+    simpa only [none, Int.zero_add, Int.sub_zero] using this
+  · have none : f (fun _ => 0) = 0 := by rw [line]; simp only [Int.mul_zero]; exact (total_times 0 fun _ => 0).trans (Int.zero_mul _)
+    refine ⟨by rw [none, Int.mul_zero], fun w => ?_⟩
+    simp only [none, Int.zero_add, Int.sub_zero]; exact line w
+
 /-- Two pages, added up. -/
 theorem total_two (g : Bool → Int) : total g = g false + g true := by show g false + (g true + 0) = _; rw [Int.add_zero]
 
@@ -168,7 +179,33 @@ theorem step_hides_order_if_and_only_if_tick_of_rest_and_gaps {D : StepCoords X}
     rw [pullInSteps, built, D.to_op, Built.evalOn_steps, built_linear]
     simp only [D.to_op, StepCoords.undo, StepCoords.zero, D.to_of]; constructive_ring
 
-/-! ## 3. The arrows half: two far pages added, weights 1 and 1 -/
+/-! ## 3. The arrows half: a far step that is a true mix -/
+
+/-- A rule that takes fixed shares adds. -/
+theorem adds_of_shares [Entries ι] [DecidableEq ι] {f : (ι → Int) → κ → Int} (shares : ∀ w j, f w j = total fun i => f (unit i) j * w i) : Adds f := fun u v => funext fun j => by
+  rw [shares, shares u, shares v, ← total_add]; exact total_congr fun i => by constructive_ring
+
+/-- **A hidden order is trading places.** Plain words: far away, two pages are replaced by two weighted sums of them, and each number can be read with its sign. The table never shows which came first exactly when each entry the rule writes trades places with each of the two sums. No condition on the weights. Formally: `OrderHiddenFrom M` holds exactly when, on each row of M and each entry j, f(Σ M·T) j = Σ M·f(T) j for every table T. -/
+theorem order_hidden_from_far_step_if_and_only_if_trades_with_each_row {ρ : Type} {M : Bool → Bool → Int} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_number : ∀ x y, r x = r y → x = y)
+    (f : (ι → Int) → κ → Int) : OrderHiddenFrom M before r f ↔ ∀ row j, TradesWithFarRow (M row) fun w => f w j := by
+  constructor
+  · intro hidden row j T
+    have same := reading_shows_number _ _ (readings_equal_in_both_orders_when_order_hidden here_not_before_there there_not_before_here hidden T row j)
+    exact same
+  · intro trades T l l' p p' legal legal'
+    have places : ∀ T : Bool → ι → Int, (fun row => f (mix [false, true] M T row)) = mix [false, true] M fun page => f (T page) := fun T => funext fun row => funext fun j => trades row j T
+    exact congrArg (seen r) (trading_places_hides places before T legal legal' (p.trans p'.symm))
+
+/-- **The arrows half: a true mix is enough.** Plain words: far away, a step adds up two pages of arrows, so much of each. Neither amount is nought, and together they don't make one whole. If the table never shows whether that or the rule here came first, each new entry is a sum of fixed shares of the entries read, and nothing is left at rest; the other way round too. Shape: the far step pulls the flat sheet through zero.
+Formally: let one row of M have M row 0, M row 1 ≠ 0 and M row 0 + M row 1 ≠ 1, and let the reading tell any two numbers apart. Then `OrderHiddenFrom M` holds exactly when f w j = Σᵢ (f eᵢ j)·wᵢ. What the other row does is free. -/
+theorem order_hidden_from_true_mix_if_and_only_if_shares [Entries ι] [DecidableEq ι] {ρ : Type} {M : Bool → Bool → Int} {row : Bool} (first_counts : M row false ≠ 0) (second_counts : M row true ≠ 0) (not_one_whole : M row false + M row true ≠ 1)
+    {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_number : ∀ x y, r x = r y → x = y)
+    (f : (ι → Int) → κ → Int) : OrderHiddenFrom M before r f ↔ ∀ w j, f w j = total fun i => f (unit i) j * w i := by
+  refine (order_hidden_from_far_step_if_and_only_if_trades_with_each_row here_not_before_there there_not_before_here reading_shows_number f).trans ⟨fun trades w j => ?_, fun shares any_row j T => ?_⟩
+  · exact (trades_with_far_row_if_and_only_if_shares (weight := M row) (a := false) (b := true) (by decide) first_counts second_counts (by rw [total_two]; exact not_one_whole) fun w => f w j).1 (trades row j) w
+  · exact congrFun (congrFun (adding_trades_places (adds_of_shares shares) Bool Bool [false, true] M T) any_row) j
+
+/-! ### The sum and the difference: weights 1 and 1, where sizes are enough -/
 
 /-- Two pages added, as a far step. -/
 def addingWeights : Bool → Int := fun _ => 1
@@ -181,24 +218,20 @@ theorem order_hidden_if_and_only_if_trades_with_adding {ρ : Type} {before : Ste
   · have := trades j fun page => if page then v else u
     simp only [total_two, addingWeights, Int.one_mul] at this; exact this
 
-/-- **The arrows half.** Plain words: far away, two pages of a record are added and subtracted. If no reading of the sizes ever shows whether that or the rule came first, each new entry is a sum of fixed shares of the entries read, and nothing is left at rest. Formally: `OrderHidden` holds exactly when f w j = Σᵢ (f eᵢ j)·wᵢ. The weights 1 and 1 total two. -/
+/-- **The arrows half against the sum and the difference.** Plain words: far away, two pages of a record are added and subtracted. If no reading of the sizes ever shows whether that or the rule came first, each new entry is a sum of fixed shares of the entries read, and nothing is left at rest. Formally: `OrderHidden` holds exactly when f w j = Σᵢ (f eᵢ j)·wᵢ. The weights 1 and 1 total two. -/
 theorem order_hidden_if_and_only_if_shares [Entries ι] [DecidableEq ι] {ρ : Type} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_size : ∀ x y, r x = r y → x * x = y * y)
     (f : (ι → Int) → κ → Int) : OrderHidden before r f ↔ ∀ w j, f w j = total fun i => f (unit i) j * w i := by
-  refine (order_hidden_if_and_only_if_trades_with_adding here_not_before_there there_not_before_here reading_shows_size f).trans ⟨fun trades w j => ?_, fun line j => ?_⟩
-  · have ⟨balance, line⟩ := (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) fun w => f w j).1 (trades j)
-    have none : f (fun _ => 0) j = 0 := (Int.one_mul _).symm.trans balance
-    have := line w
-    simpa only [none, Int.zero_add, Int.sub_zero] using this
-  · have none : f (fun _ => 0) j = 0 := by rw [line]; simp only [Int.mul_zero]; exact (total_times 0 fun _ => 0).trans (Int.zero_mul _)
-    refine (trades_with_far_row_if_and_only_if_rest_and_shares (a := false) (b := true) (by decide) (by decide) (by decide) fun w => f w j).2 ⟨by rw [none, Int.mul_zero], fun w => ?_⟩
-    simp only [none, Int.zero_add, Int.sub_zero]; exact line w j
+  have shares (j : κ) := trades_with_far_row_if_and_only_if_shares (weight := addingWeights) (a := false) (b := true) (by decide) (by decide) (by decide) (by decide) fun w : ι → Int => f w j
+  exact (order_hidden_if_and_only_if_trades_with_adding here_not_before_there there_not_before_here reading_shows_size f).trans
+    ⟨fun trades w j => (shares j).1 (trades j) w, fun line j => (shares j).2 fun w => line w j⟩
+
+/-! ### With squares kept as well -/
 
 /-- A table of fixed shares that keeps the sum of the squares, up to one scale q, has columns that stand at right angles and are equally long: Mᵀ·M = q·1. Shape: the unit arrows go to arrows square to each other, all of one length. -/
 theorem transpose_times_eq_scaled_still_of_squares [Entries ι] [DecidableEq ι] [Entries κ] {f : (ι → Int) → κ → Int} (line : ∀ w j, f w j = total fun i => f (unit i) j * w i) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
     times (transpose fun (j : κ) (i : ι) => f (unit i) j) (fun j i => f (unit i) j) = scaled q still := by
   refine funext fun a => funext fun c => ?_
-  have adds (j : κ) : f (fun i => unit a i + unit c i) j = f (unit a) j + f (unit c) j := by
-    rw [line, line (unit a), line (unit c), ← total_add]; exact total_congr fun i => by constructive_ring
+  have adds (j : κ) : f (fun i => unit a i + unit c i) j = f (unit a) j + f (unit c) j := congrFun (adds_of_shares line (unit a) (unit c)) j
   -- the square of a sum, summed: once over what the step writes and once over what it reads
   have open_square {A : Type} [Entries A] (u v : A → Int) : (total fun i => (u i + v i) * (u i + v i)) = (total fun i => u i * u i) + (total fun i => v i * v i) + 2 * total fun i => u i * v i := by
     rw [← total_times, ← total_add, ← total_add]; exact total_congr fun i => by constructive_ring
@@ -211,7 +244,17 @@ theorem transpose_times_eq_scaled_still_of_squares [Entries ι] [DecidableEq ι]
   rw [unit_comm c a]
   constructive_linarith
 
-/-- **What the arrows half gives quantum theory: columns at right angles, equally long.** Plain words: if nobody can tell whether a step here or a far adding step came first, and the step keeps the sum of the squares up to one scale, then it is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Formally: with M j i = f eᵢ j, f w j = Σᵢ M j i · wᵢ and Mᵀ·M = q·1. -/
+/-- **What the arrows half gives quantum theory: columns at right angles, equally long.** Plain words: if nobody can tell whether a step here or a far true mix of two pages came first, and the step keeps the sum of the squares up to one scale, then it is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Formally: with one row of M a true mix and N j i = f eᵢ j, f w j = Σᵢ N j i · wᵢ and Nᵀ·N = q·1. -/
+theorem step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_from_true_mix_and_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {ρ : Type} {M : Bool → Bool → Int} {row : Bool} (first_counts : M row false ≠ 0) (second_counts : M row true ≠ 0) (not_one_whole : M row false + M row true ≠ 1)
+    {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_number : ∀ x y, r x = r y → x = y)
+    {f : (ι → Int) → κ → Int} (hidden : OrderHiddenFrom M before r f) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
+    let N : Tab κ ι := fun j i => f (unit i) j
+    (∀ w j, f w j = total fun i => N j i * w i) ∧ times (transpose N) N = scaled q still := by
+  intro N
+  have line := (order_hidden_from_true_mix_if_and_only_if_shares first_counts second_counts not_one_whole here_not_before_there there_not_before_here reading_shows_number f).1 hidden
+  exact ⟨line, transpose_times_eq_scaled_still_of_squares line squares⟩
+
+/-- **The same against the sum and the difference, where sizes are enough.** Plain words: if nobody can tell whether a step here or a far adding step came first, and the step keeps the sum of the squares up to one scale, then it is a table of fixed shares whose columns stand at right angles and are equally long. Shape: the unit arrows go to arrows as long as each other, square to each other. Formally: with M j i = f eᵢ j, f w j = Σᵢ M j i · wᵢ and Mᵀ·M = q·1. -/
 theorem step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept [Entries ι] [DecidableEq ι] [Entries κ] {ρ : Type} {before : Step → Step → Prop} (here_not_before_there : ¬ before .here .there) (there_not_before_here : ¬ before .there .here) {r : Int → ρ} (reading_shows_size : ∀ x y, r x = r y → x * x = y * y)
     {f : (ι → Int) → κ → Int} (hidden : OrderHidden before r f) {q : Int} (squares : ∀ w, (total fun j => f w j * f w j) = q * total fun i => w i * w i) :
     let M : Tab κ ι := fun j i => f (unit i) j
@@ -229,7 +272,7 @@ theorem mirrors_hide_order {ρ : Type} (before : Step → Step → Prop) (r : In
     simp only [Int.one_mul] at inner outer
     show mirror c s o n (mirror c s (stay C) n fun p j => u (p, j) + v (p, j)) x.1 x.2 = _
     rw [show (mirror c s (stay C) n fun p j => u (p, j) + v (p, j)) = _ from funext fun p => funext fun j => inner p j]; exact outer
-  exact fun T l l' p p' legal legal' => congrArg (seen r) (trading_places_hides (adding_trades_places adds) before _ _ T legal legal' (p.trans p'.symm))
+  exact fun T l l' p p' legal legal' => congrArg (seen r) (trading_places_hides (adding_trades_places adds _ _ _ _) before T legal legal' (p.trans p'.symm))
 
 /-! ## 4. Half a tick on the far path is enough -/
 

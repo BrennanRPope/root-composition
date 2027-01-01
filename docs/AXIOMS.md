@@ -435,14 +435,14 @@ result that uses one says so. *Meetings are combined picks* and *ensemble additi
   made of the two clocks' own parts alone (with axiom 2b, for any pull, `OneTiedStep.log_of_own_readings_hides_order`).
   *How strong it is:* for a clock's tick, the three parts together are exactly as strong as ensemble additivity (C165). It asks more than ordinary quantum theory does, which allows bent pulls that
   nobody far away can notice; so did ensemble additivity.
-- **A far step that adds** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand*)**:** far away, a step can turn two pages of arrows into their sum and their difference.
+- **A far step that adds** (*adopted Dec 29, 2026, and reworded to ask for less on Dec 31, 2026; a reading, not an axiom, and put in by hand*)**:** far away, a step can add up two pages of arrows, so much of each. Neither amount is nought, and together they don't make exactly one whole.
   *What it is for:* it is the far step in core result 2.16. The hidden order says that a step here and a step far away trade places, and this says what one far step does. Nothing else rests on it.
   *What is missing:* any reason for it. *What could become one:* half a clock's tick, the mirror inside a cell ([3.3.3.4.20](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_20__two-mirrors/README.md)),
-  is enough in its place where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
+  has such a step in it (by hand, one of its two rows always is one), where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`), once it is settled how a path's arrow is made from clocks.
 - **Any two pages can share a table** (*adopted Dec 29, 2026; a reading, not an axiom, and put in by hand for longer pages*)**:** any two pages of arrows, of any length, can stand in one table that two far ends share.
   *What it is for:* core result 2.16 tries its rule on every two pages, so every two have to be possible. Nothing else rests on it.
   *What is proved already:* for pages of two whole numbers each, one meeting between two paths of two values each can leave any two pages (`SharedTimePath.every_tie_from_one_meeting`), so there nothing is put in. Two blank pages
-  are left out; by hand, 2.16 can do without them, since the same page twice already gives f(0) = 0.
+  are left out; by hand, 2.16 can do without them, since for any true mix the other pages already give f(0) = 0.
   *What is missing:* the same for longer pages. A complex arrow counts as two whole numbers, so two or more of them make a longer page.
   *What could supply it:* one meeting may make every longer table too, up to a common scale (worked by hand, not proved). A reason why a rule would treat a scaled table like the table itself is needed besides
   ([3.3.3.4.5](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_5__hidden-order-forces-adding/README.md#future-work)).
@@ -922,6 +922,43 @@ changes.
 
 **What would change in adopted text, if it were adopted:** 2a would have to say that points come and go (by 1), and 3a what an update does to links (by 1 and 3). The new wording isn't worked out.
 
+**Proposed: the crowd rule, what a thing left to run is. Proposed Dec 29, 2026; under review.** A rule of quantum theory's kind, put in and not derived. No adopted text changes.
+
+- **The proposal (under review)**, one sentence: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it.
+- *How to read it:* an *arrow* is quantum theory's phase, and a *level* is one height. *All alike* means that whoever goes along finds, at each moment of theirs, the same arrow at every place. For someone
+  who stands still, the arrows of a running thing are staggered. That a tick turns the arrow isn't part of the rule. The page puts it in beside it.
+- *What rests on what:*
+  1. *The ground floor, there are arrows:* a thing has an arrow at each place and each moment. The rule's words "one at every place" lean on this, and what the rule adds is "all alike". No adopted text gives a thing arrows.
+     The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. How a path's arrow is made from clocks is open. So it is put in here, under review with the rule.
+  2. *On it, side by side:* the crowd rule, and *a tick turns the arrow*. Neither rests on the other. The rule names no tick and no turn, and the other doesn't ask that arrows be alike.
+  3. *On both:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall.
+- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *a tick turns the arrow* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
+  give the turn for a share of a tick, which is used here too, nor how big a turn is. They stay two.
+- *What it would give:* let a thing go from one level down a ramp to a lower one, and let the arrows of all roads down the ramp add. The ramp is the same at every moment, so it can't add or lose a turn. Then what
+  a clock counts at a level, times how long one of the thing's own ticks takes there, is the same above and below. So a thing speeds up where clocks run slower. With how fast things fall, which is measured, one
+  count of ticks then gives both numbers of an acceptance test: how much faster a higher clock runs, and how far a neutron's two arrows come back out of line. For these roads it also gives that
+  the thing takes the road on which it counts the most ticks.
+- *What it would not give:* why things fall, or why clocks run slower lower down. It ties the two together, and one of them is still measured. Nor does it say where a thing is found, or settle roads other than
+  level, ramp and level.
+- *What it puts at risk, and what is open:*
+  - A crowd at every place has no end and one exact speed. A real thing's crowd is bounded, with a small spread of speeds. How near the result then holds isn't worked out.
+  - The adopted reading that a particle passes from point to neighbour. How a crowd with an arrow at every place goes with it isn't worked out.
+  - Axiom 2b, no shared zero. *All alike* compares arrows at different places, and by 2b re-zeroing every point changes nothing that can be compared. So the rule says something only once it is said how an arrow at one place is
+    compared with one at another. That isn't given yet. In Lean they are compared outright, as numbers of one kind. 2b does give each point a turn and a size of its own, but those are a point's, and a point isn't a particle, so a thing doesn't
+    get an arrow at each place from it.
+  - Axiom 2a with 1a, finitely many points. The rule, and its Lean, have an arrow at every place of a level, so on the grid it can hold only as a limit.
+- *What would help earn it:* a reason why the arrows of a thing left alone come to be alike.
+- *Known beside it:* this is the wave that de Broglie gave to a moving thing (1923 and 1924), and what follows here is known physics. Page 4.1.7.5 starts from a smooth crowd and page 3.4.2.3 from an even one, both put in there too.
+- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The rule is
+  `AllAlikeForWhoRunsAlong` there, and that a tick turns the arrow is `TurnsWithTheTicks`, a hypothesis of its own. That neither rests on the other is seen by hand, from what each takes, and isn't a theorem. The second theorem also puts in that a
+  neutron's arrow counts ticks as a clock does, which is disputed.
+  Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
+  [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.
+- *Level ground:* The level-ground test passes, resting on this rule. The slow clock comes out without it, and the electron's stripes need it. Page: [4.1.7.9](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_9__level-ground-test/README.md).
+- *Spinning Earth:* The spinning-Earth test doesn't use this rule. Its neutron half rests on *there are arrows*. Page: [4.1.7.10](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_10__spinning-earth-test/README.md).
+
+**What would change in adopted text, if it were adopted:** one more named reading in section 1. No axiom's words change.
+
 ## Withdrawn proposals, kept as history
 
 Proposals that were under review and that the maintainer withdrew. Each is kept word for word as it stood (only links are updated), "under review" and all, with a line on why it went and what would bring it
@@ -1286,22 +1323,23 @@ a pair from its flip, in core Lean, free of choice and of real numbers. Page:
 
 A core result since Dec 29, 2026.
 
-*In plain words:* far away, two pages of arrows are turned into their sum and their difference. Here, a rule rewrites each page. If nobody can tell which came first, the rule takes fixed shares of what it reads and adds
+*In plain words:* far away, two pages of arrows are added up, so much of each. Here, a rule rewrites each page. If nobody can tell which came first, the rule takes fixed shares of what it reads and adds
 them up. It has no rest.
 
-**Statement.** Let a rule f turn a list of whole-number arrows into another list, page by page. Let the far step turn two pages (u, v) into (u + v, u − v). Then the shared table comes out the same whichever came first, on every
-two pages, exactly when
+**Statement.** Let a rule f turn a list of whole-number arrows into another list, page by page. Let the far step write a·u + b·v from two pages (u, v), with whole numbers a and b, neither nought, and a + b not one. Then the shared table comes out the same
+whichever came first, on every two pages, exactly when
 
   **f(w) = Σᵢ f(eᵢ)·wᵢ,**
 
 with eᵢ the unit arrows. If f also keeps the total of the squares, up to one scale, its columns stand at right angles and are equally long.
 
-Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept`; the adding alone, `HiddenOrderForcesAdding.hidden_order_forces_adding`.
+Lean: `FarStepAndRest.order_hidden_from_true_mix_if_and_only_if_shares` and `step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_from_true_mix_and_squares_kept`. For the sum and the difference, read by sizes: `order_hidden_if_and_only_if_shares`,
+`step_is_table_of_orthogonal_columns_of_equal_length_when_order_hidden_and_squares_kept` and, for the adding alone, `HiddenOrderForcesAdding.hidden_order_forces_adding`.
 
 *What it stands on:*
 
-- *A hidden order,* parts (b) and (c): the rule acts on each page by itself, and the table shows no first. What the table shows is each arrow with its sign. Less is enough: it still holds if only the size of each number can be read.
-- *A far step that adds,* put in by hand. Half a clock's tick on the far path would do in its place, where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
+- *A hidden order,* parts (b) and (c): the rule acts on each page by itself, and the table shows no first. What the table shows is each arrow with its sign. For the sum and the difference less is enough: there it still holds if only the size of each number can be read.
+- *A far step that adds,* put in by hand. Half a clock's tick on the far path would supply it, where some of each part stays and some is passed on (`FarStepAndRest.shares_without_rest_when_trades_with_far_mirror`).
 - *Any two pages can share a table,* put in by hand for pages longer than two whole numbers. Two far cells of arrows share one table by 2.10, and it may be tied. For two paths of two whole-number values each, one meeting can leave
   any tie (`SharedTimePath.every_tie_from_one_meeting`; 2.10's corollary on entanglement), so there the reading is proved. The ties are needed. On a table made of the two ends' own arrows alone, some bent steps hide their order too
   (`OneTiedStep.bent_step_hides_order_on_own_arrows`, [3.3.3.4.34](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_34__one-tied-step/README.md)).
@@ -1311,7 +1349,7 @@ Lean: `FarStepAndRest.order_hidden_if_and_only_if_shares` and `step_is_table_of_
 the joint product: 2.10's own table leans on records that add (C105), and this result doesn't close that.
 
 *The theorem under it* is 2.11's too: whatever trades places with a far step that adds up weighted pages, at least two of the weights not nought, is a rest plus fixed shares, and the rest stays only where the weights total one
-(`FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`). A clock that coasts has weights 2 and −1, so a clock can keep a rest. Two added pages have 1 and 1, so arrows can't. That is why these are two results: the
+(`FarStepAndRest.trades_with_far_row_if_and_only_if_rest_and_shares`). A clock that coasts has weights 2 and −1, so a clock can keep a rest. A true mix doesn't total one, so arrows can't. That is why these are two results: the
 pull needs own zero and own motion and no adding put in, and the arrows need the adding and a table for every two pages.
 
 *Originally from* steps that don't add being able to signal (Gisin 1990; Simon, Bužek and Gisin 2001; Polchinski 1991 on the price of keeping the signals out) and the functional equation of Fischer and Muszély (1967); ours one

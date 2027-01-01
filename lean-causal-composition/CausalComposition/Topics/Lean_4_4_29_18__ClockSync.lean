@@ -29,6 +29,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import CausalComposition.Topics.Lean_4_4_29_15__RopeFromLaw
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 
 namespace ClockSync
 
@@ -62,6 +63,19 @@ theorem loop_invariant (c : LocalClocks R P) (L : P → P → R) (x y z : P) :
       = L x y * L y z * L z x * (c.inv x * c.clock x) * (c.inv y * c.clock y) * (c.inv z * c.clock z) := by
     constructive_ring
   rw [e, hx, hy, hz]; constructive_ring
+
+/-- 2. The same round a loop of any number of places, p 0 → p 1 → … → p m = p 0. The move intertwine (page 9.2.5.9): each
+    clock is a rung, and where order can be ignored the loop keeps its whole turn. -/
+theorem turn_round_loop_unchanged_by_clocks (c : LocalClocks R P) (L : P → P → R) (p : Nat → P) (m : Nat) (closed : p m = p 0) :
+    (Chain.mk (· * ·) 1 ((List.range m).map fun i => L (p i) (p (i + 1)))).aggregate
+      = (Chain.mk (· * ·) 1 ((List.range m).map fun i => relink c L (p i) (p (i + 1)))).aggregate :=
+  Moves.aggregate_unchanged_by_intertwined_links_when_start_commutes (op := (· * ·)) (e := (1 : R)) (fun i => relink c L (p i) (p (i + 1)))
+    (fun i => L (p i) (p (i + 1))) (fun i => c.clock (p i)) m
+    (fun i _ => by
+      show c.clock (p i) * L (p i) (p (i + 1)) = c.clock (p i) * L (p i) (p (i + 1)) * c.inv (p (i + 1)) * c.clock (p (i + 1))
+      rw [Semiring.mul_assoc _ (c.inv _), c.inv_mul, Semiring.mul_one])
+    (congrArg c.clock closed) (CommSemiring.mul_comm _ _)
+    fun a b same => by rw [← Semiring.one_mul a, ← c.inv_mul (p 0), Semiring.mul_assoc, same, ← Semiring.mul_assoc, c.inv_mul, Semiring.one_mul]
 
 /-- 2. A single link can always be synced to 1: set the clock at y to clock x times the link. -/
 theorem link_syncs_away (gx gxinv l linv : R) (hx : gxinv * gx = 1) (hl : linv * l = 1) :

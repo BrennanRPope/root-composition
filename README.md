@@ -85,6 +85,8 @@ That shared-centre family is the project's core operation. Put the centre at −
 
 So the operation is how intercepts combine when lines share a centre, and the slope 1 + k·a, called the **lift**, turns it into plain multiplication. Two settings of the dial show the range. At k = 1, a = 1 and b = 2 give 1 + 2 + 2 = 5: the y = 6x + 5 above. At k = 0 the centre runs off to infinity, every slope is 1, and the operation is ordinary addition. The element a = −1/k is the **wall**: its line has slope 0, sends every number to the centre, and can't be undone.
 
+For values whose order matters, such as matrices, the dial stands between the two, a·k·b. For numbers that is the same; [why it stands there](topics/9__reviews/9_2_5__proof-moves/9_2_5_9__core/9_2_5_9_2__where-order-matters/README.md).
+
 None of this is new. Lines composed this way are the affine maps of the line, the ones sharing a centre are what geometers call homotheties, and at k = 1 the rule is ring theory's circle operation ([names](topics/0__trunk/0_1_4__affine-names/README.md); [the operation in m and b](topics/0__trunk/0_7__slope-intercept/README.md), with pictures). What the project adds is following this one rule, with its dial, through many parts of mathematics and physics, and writing down where it stops.
 
 ## Why the name

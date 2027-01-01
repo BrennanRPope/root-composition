@@ -45,7 +45,7 @@ theorem second_order_border : (-2 : Int) ^ 2 = 4 * 1 := by decide
 
 /-- First order is the point (−1, 0): the landscape law reduces to circK (−1). -/
 theorem first_order_point (a b : Rat) : landNum (-1) a b = circK (-1) a b := by
-  unfold landNum; rw [circK_def]
+  unfold landNum; rw [circK_eq_add_add_mul]
 
 /-- The osculating point (−n, n(n−1)/2) has discriminant n(2 − n) (times 1, over Rat). -/
 theorem osculating_disc (n : Rat) : (-n) * (-n) - 4 * (n * (n - 1) / 2) = n * (2 - n) := by grind

@@ -66,8 +66,6 @@ AbstractAlgebra.tateSetoid name
 AbstractAlgebra.tate_glue name+variables
 BooleanLattice.chain4_corners name
 BooleanLattice.incl_excl3 name
-BooleanLattice.nchain3_corners name
-BooleanLattice.ncirc name
 BooleanLattice.plane_chain3_den name
 BooleanLattice.plane_chain3_num name
 BooleanLattice.plane_lift name
@@ -2791,7 +2789,6 @@ Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound variables
 Moves.Borrowed.yield_composition_with_absorbing_element_equal_absorbing_element_at_wall variables
 Moves.Borrowed.yield_limit_of_composition_equal_composition_of_limits variables
 Moves.Borrowed.yield_slope_property_preserved_by_composition name+variables
-Moves.Borrowed.zero_compose name
 Moves.Borrowed.zip_aggregate name+variables
 Moves.Bridges.eiPi name
 Moves.Bridges.gammaStep_bsum name
@@ -5344,7 +5341,6 @@ OrderedFieldFacts.sub_nonneg_of_le variables
 OrderedFieldFacts.sub_pos_of_lt variables
 PathNames.chain3_dial name
 PathNames.chain4_landscape name
-PathNames.circ_swap name
 PathNames.scalar_shadow name
 Patterns.cassini name
 Patterns.circ_denominator_one name

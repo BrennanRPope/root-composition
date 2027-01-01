@@ -65,11 +65,13 @@ are
 area
 areas
 argument
+arrives
 arrow
 arrows
 as
 aside
 associative
+assumptions
 astray
 at
 atom
@@ -137,6 +139,7 @@ built
 bump
 but
 by
+calibration
 calm
 came
 cancel
@@ -150,6 +153,7 @@ carry
 cascade
 case
 cases
+caught
 ceiling
 cell
 cells
@@ -177,6 +181,7 @@ chord
 chromatic
 circle
 clamp
+class
 classical
 clear
 cleared
@@ -281,6 +286,7 @@ cross
 crossed
 crossing
 crowd
+crowds
 cube
 cubed
 cubes
@@ -374,6 +380,8 @@ eigen
 eight
 eighth
 either
+electron
+electrons
 element
 elementary
 elsewhere
@@ -413,6 +421,7 @@ exchange
 exchanges
 exclusion
 exclusive
+exist
 exists
 exp
 expansion
@@ -420,6 +429,7 @@ expect
 expectation
 expectations
 expected
+experiment
 expert
 exponent
 exponential
@@ -436,6 +446,7 @@ factorial
 factors
 facts
 fades
+fails
 fair
 faithful
 fall
@@ -444,6 +455,8 @@ falls
 false
 fan
 far
+fast
+faster
 fermion
 fewer
 fiber
@@ -451,6 +464,7 @@ field
 fields
 fifteen
 fifth
+fiftieth
 fifty
 files
 fill
@@ -461,6 +475,7 @@ fills
 filter
 final
 find
+finds
 fine
 finer
 finish
@@ -497,6 +512,7 @@ form
 formal
 forms
 formula
+forth
 forty
 forward
 found
@@ -550,6 +566,7 @@ gnomonic
 go
 goals
 goes
+going
 gold
 golden
 good
@@ -560,6 +577,7 @@ grains
 graph
 graphs
 grid
+ground
 group
 grouped
 groups
@@ -584,6 +602,7 @@ has
 have
 head
 heads
+hear
 heard
 heat
 height
@@ -610,6 +629,7 @@ horizon
 huge
 hull
 hump
+hundredths
 hyperbola
 hyperbolic
 identity
@@ -640,6 +660,8 @@ interleave
 interleaving
 interpolate
 interpolation
+intertwined
+intertwining
 interval
 into
 invariant
@@ -670,6 +692,7 @@ keeping
 keeps
 kept
 key
+kilovolts
 kind
 kink
 label
@@ -680,6 +703,7 @@ land
 lands
 laps
 larger
+largest
 last
 late
 later
@@ -780,6 +804,7 @@ members
 menu
 merge
 met
+meters
 metric
 middle
 midpoint
@@ -812,6 +837,7 @@ most
 motion
 move
 moved
+mover
 moves
 moving
 multilinear
@@ -829,6 +855,7 @@ narrow
 narrows
 natural
 near
+nearly
 necklace
 necklaces
 needed
@@ -839,6 +866,7 @@ neighbor
 neighboring
 nested
 net
+neutron
 never
 new
 news
@@ -940,6 +968,7 @@ paths
 patterns
 peaked
 per
+percent
 perfect
 perihelion
 period
@@ -974,6 +1003,7 @@ polynomial
 polynomials
 position
 positive
+post
 potential
 power
 powers
@@ -1011,6 +1041,7 @@ quasi
 quaternion
 quotient
 radial
+radian
 radius
 raise
 raised
@@ -1026,6 +1057,7 @@ ray
 re
 reach
 reaches
+reactor
 read
 reading
 readings
@@ -1054,6 +1086,7 @@ relation
 remainder
 remove
 renamed
+reordering
 repeat
 repeated
 repeats
@@ -1073,17 +1106,21 @@ reversed
 reverses
 rewind
 right
+rightward
 rim
 ring
 rise
 rises
 rising
 river
+road
+roads
 room
 root
 roots
 rotation
 round
+rounding
 row
 rows
 rule
@@ -1175,13 +1212,19 @@ skew
 slack
 slant
 slice
+slid
 slide
 slides
 slight
 slope
 slopes
 slot
+slow
+slower
 slowest
+slowing
+slowly
+slows
 small
 smaller
 smallest
@@ -1189,6 +1232,7 @@ smooth
 soliton
 solve
 some
+something
 somewhere
 sort
 sound
@@ -1198,6 +1242,7 @@ spaced
 spacing
 special
 speed
+speeds
 sphere
 spin
 split
@@ -1213,6 +1258,7 @@ squares
 squeeze
 stack
 stacked
+stagger
 stairs
 stand
 stands
@@ -1225,6 +1271,7 @@ static
 stay
 staying
 stays
+steadily
 steady
 steer
 steered
@@ -1246,6 +1293,8 @@ strict
 strictness
 strides
 strings
+stripe
+stripes
 strong
 structure
 strut
@@ -1280,6 +1329,8 @@ tan
 tangent
 tangle
 tanh
+target
+targets
 tau
 tear
 telescope
@@ -1302,6 +1353,7 @@ then
 there
 these
 theta
+things
 third
 thirds
 three
@@ -1363,6 +1415,7 @@ try
 turn
 turned
 turning
+turnings
 turns
 twelfth
 twelve
@@ -1370,6 +1423,7 @@ twice
 twist
 twists
 two
+typed
 unbounded
 unchanged
 under
@@ -1409,6 +1463,7 @@ velocity
 vertical
 vertices
 view
+voltage
 vortex
 vorticity
 wait
@@ -1420,6 +1475,7 @@ wall
 walls
 warning
 wave
+wavelength
 waves
 way
 ways
@@ -1436,8 +1492,11 @@ what
 wheel
 when
 where
+wherever
 while
+who
 whole
+wholes
 wider
 widest
 width
@@ -1468,6 +1527,7 @@ writes
 writhe
 writing
 written
+wrong
 yes
 yield
 zero
