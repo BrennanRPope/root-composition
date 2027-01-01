@@ -66,8 +66,6 @@ AbstractAlgebra.tateSetoid name
 AbstractAlgebra.tate_glue name+variables
 BooleanLattice.chain4_corners name
 BooleanLattice.incl_excl3 name
-BooleanLattice.nchain3_corners name
-BooleanLattice.ncirc name
 BooleanLattice.plane_chain3_den name
 BooleanLattice.plane_chain3_num name
 BooleanLattice.plane_lift name
@@ -5343,7 +5341,6 @@ OrderedFieldFacts.sub_nonneg_of_le variables
 OrderedFieldFacts.sub_pos_of_lt variables
 PathNames.chain3_dial name
 PathNames.chain4_landscape name
-PathNames.circ_swap name
 PathNames.scalar_shadow name
 Patterns.cassini name
 Patterns.circ_denominator_one name

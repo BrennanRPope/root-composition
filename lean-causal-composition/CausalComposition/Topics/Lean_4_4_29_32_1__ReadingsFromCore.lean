@@ -41,7 +41,7 @@
        not linearly.
 
   The commutator, AB − BA (section 5; added Dec 3, 2026).
-    5. `circ_order_gap`: where values need not commute, a ∘ₖ b − b ∘ₖ a = k·(ab − ba): the operation's order gap is the
+    5. `CircleOp.LawNonComm.order_gap` (page 0.4.4): where values need not commute, a ∘ₖ b − b ∘ₖ a = k·(ab − ba): the operation's order gap is the
        ring's commutator times the dial, nothing more. `same_dial_commute`: the line maps x ↦ (1 + k·a)·x + a of one
        dial all commute (they share the fixed point −1/k, `same_dial_fixed`), so one dial never feels order.
        `cross_dial_gap`: maps from dials k and j differ in order by a pure shift, (k − j)·a·b, the k·ab term again, and
@@ -57,11 +57,13 @@
   that records are linear in slopes (the reading axiom 7 leans on), and the general universal property of the tensor
   product beyond one complex value per cell (known algebra).
 -/
+import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
 import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ReadingsFromCore
 open Lean.Grind
+open CircleOp.LawNonComm (circN)
 
 set_option linter.unusedSectionVars false
 
@@ -70,18 +72,8 @@ set_option linter.unusedSectionVars false
 section Steps
 variable {R : Type} [Ring R]
 
-/-- The operation with values that need not commute; k is the dial. -/
-def circN (k a b : R) : R := a + b + k * a * b
-
-/-- The lift: composing with b multiplies the slope 1 + k·a by b's slope (k commutes with every value). -/
-theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
-    1 + k * circN k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circN
-  have e : k * a * (k * b) = k * (k * a * b) := by
-    rw [Semiring.mul_assoc k a, ← Semiring.mul_assoc a k b, ← hk a]
-  have e1 : (1 + k * a) * (1 + k * b) = 1 + k * b + k * a + k * a * (k * b) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_arith
-  rw [e1, e, Semiring.left_distrib, Semiring.left_distrib]; constructive_arith
+-- The operation with values that need not commute, and its lift (composing with b multiplies the slope 1 + k·a by b's slope), are
+-- page 0.4.4's: `CircleOp.LawNonComm.circN` and `CircleOp.LawNonComm.lift` (one definition and one proof).
 
 /-- Every slope m is the slope of a value: b = k⁻¹·(m − 1). -/
 theorem every_slope_a_step (k kinv m : R) (hinv : k * kinv = 1) : 1 + k * (kinv * (m - 1)) = m := by
@@ -90,12 +82,12 @@ theorem every_slope_a_step (k kinv m : R) (hinv : k * kinv = 1) : 1 + k * (kinv 
 /-- 1a. Multiplying a cell's slope by m on the right is composing with the value k⁻¹·(m − 1). -/
 theorem right_mult_is_step (k kinv m a : R) (hk : ∀ x : R, k * x = x * k) (hinv : k * kinv = 1) :
     1 + k * circN k a (kinv * (m - 1)) = (1 + k * a) * m := by
-  rw [lift k a _ hk, every_slope_a_step k kinv m hinv]
+  rw [CircleOp.LawNonComm.lift k a _ hk, every_slope_a_step k kinv m hinv]
 
 /-- 1b. And on the left: where order matters, steps from either side are the two kinds of multiplication. -/
 theorem left_mult_is_step (k kinv m a : R) (hk : ∀ x : R, k * x = x * k) (hinv : k * kinv = 1) :
     1 + k * circN k (kinv * (m - 1)) a = m * (1 + k * a) := by
-  rw [lift k _ a hk, every_slope_a_step k kinv m hinv]
+  rw [CircleOp.LawNonComm.lift k _ a hk, every_slope_a_step k kinv m hinv]
 
 /-- 1c. A step that, done twice, mirrors every slope (a quarter turn) has a slope squaring to −1. -/
 theorem quarter_needs_value (k b : R) (hk : ∀ x : R, k * x = x * k)
@@ -103,7 +95,7 @@ theorem quarter_needs_value (k b : R) (hk : ∀ x : R, k * x = x * k)
     (1 + k * b) * (1 + k * b) = -1 := by
   have h0 := h 0
   have z : circN k 0 b = b := by unfold circN; constructive_arith
-  rw [z, lift k b b hk] at h0
+  rw [z, CircleOp.LawNonComm.lift k b b hk] at h0
   rw [h0]; constructive_arith
 
 /-- 1d. A rung closed under the operation (and under subtraction, with 1) holds its own dial:
@@ -252,13 +244,8 @@ end Pair
 
 /-! ## 5. The commutator: where order matters, what the gap is -/
 
-section OrderGap
-variable {R : Type} [Ring R]
-
-/-- 5a. The operation's order gap is the ring's commutator times the dial. -/
-theorem circ_order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) := by
-  unfold circN; constructive_arith
-end OrderGap
+-- 5a. The operation's order gap is the ring's commutator times the dial: `CircleOp.LawNonComm.order_gap` (page 0.4.4), which
+-- `circ_order_gap` repeated until Jan 1, 2027 (one proof per fact).
 
 section LineMaps
 variable {R : Type} [CommRing R]

@@ -113,7 +113,7 @@ example : (chain (2 : Int) [3, 1, 2]).aggregate = (chain 2 [(chain 2 [1, 2]).agg
 example : circK (1 : Int) 1 (chain 1 ((List.range 2).map fun _ => 1)).aggregate = 7 :=
   yield_end_equal_start_composed_with_aggregate_of_steps (fun _ => 1) (fun i => [1, 3, 7].getD i 0) 2 (by decide)
 
--- move: yield start composed with aggregate equal aggregate composed with end by stepwise intertwining | query | candidate | Moves.yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining, Moves.aggregate_eq_of_links_intertwined_of_start_commutes, Moves.aggregate_of_next_start_intertwined
+-- move: yield start composed with aggregate equal aggregate composed with end by stepwise intertwining | query | candidate | Moves.yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining, Moves.aggregate_unchanged_by_intertwined_links_when_start_commutes, Moves.aggregates_from_neighboring_starts_intertwined
 -- Example (joining words, where order matters): "ab" in front of "cab", "cab" and "cab" in front of "c", carried over by "ab".
 example : ["a", "b"] ++ (Chain.mk (· ++ ·) [] ((List.range 2).map fun _ => ["c", "a", "b"])).aggregate
     = (Chain.mk (· ++ ·) [] ((List.range 2).map fun _ => ["a", "b", "c"])).aggregate ++ ["a", "b"] :=

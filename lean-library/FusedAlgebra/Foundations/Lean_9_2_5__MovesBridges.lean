@@ -14,9 +14,9 @@
   library, `Lean_9_2_5__PhysicsBridges` (Dec 25, 2026), since a math file never imports a physics one.
 
   Left out on purpose:
-    PathNames.circ (page 9.4.1) is written over a ring that need not commute, and the core operator lives on
-      commutative semirings, so no bridge type-checks. It is the non-commutative operation, not a copy of the
-      commutative one.
+    CircleOp.LawNonComm.circN (page 0.4.4) writes the dial in front for values that need not commute. It is the core operation
+      wherever the dial slides past the first element, which is a condition and no `rfl`: its bridge is
+      `CircleOp.LawNonComm.circN_eq_circK_of_comm`.
     Copies on other carriers (2×2 and 3×3 matrices, number levels, quaternion-like Q, Hopf truncations) are
       different operations built the same way, not copies.
   The rung-one standalone file's two copies are bridged in ProofMoves itself.

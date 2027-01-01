@@ -138,12 +138,6 @@ def S (two : J) (w : Nat → J) : Nat → Nat → J
   | 0, j => pw two (j * 0) * w 0
   | E + 1, j => S two w E j + pw two (j * (E + 1)) * w (E + 1)
 
-/-- It is the aggregate of its terms on dial 0, though the terms' factors need not commute: collapse (page 9.2.5.9). -/
-theorem S_eq_aggregate (two : J) (w : Nat → J) (E j : Nat) :
-    S two w E j = (chain 0 ((List.range (E + 1)).map fun d => pw two (j * d) * w d)).aggregate :=
-  Moves.running_fold_eq_aggregate (op := circK (0 : J)) (e := 0) (fun | 0 => 0 | n + 1 => S two w n j) _ rfl
-    (fun | 0 => by rw [zero_circK]; rfl | n + 1 => (circK_weight_zero _ _).symm) (E + 1)
-
 theorem S_sub (two : J) (u v : Nat → J) (E j : Nat) :
     S two (fun d => u d - v d) E j = S two u E j - S two v E j := by
   induction E with
@@ -151,7 +145,11 @@ theorem S_sub (two : J) (u v : Nat → J) (E j : Nat) :
   | succ E ih => simp only [S]; rw [ih]; constructive_arith
 
 theorem S_zero_of (two : J) (w : Nat → J) (E j : Nat) (h : ∀ d, d ≤ E → w d = 0) : S two w E j = 0 := by
-  rw [S_eq_aggregate]
+  -- S is the aggregate of its terms on dial 0, though the terms' factors need not commute: collapse (page 9.2.5.9).
+  have as_aggregate : S two w E j = (chain 0 ((List.range (E + 1)).map fun d => pw two (j * d) * w d)).aggregate :=
+    Moves.running_fold_eq_aggregate (op := circK (0 : J)) (e := 0) (fun | 0 => 0 | n + 1 => S two w n j) _ rfl
+      (fun | 0 => by rw [zero_circK]; rfl | n + 1 => (circK_weight_zero _ _).symm) (E + 1)
+  rw [as_aggregate]
   refine Moves.aggregate_property_of_any_operation (· = 0) rfl (fun a b ha hb => by rw [ha, hb, circK_zero]) _ fun x member => ?_
   obtain ⟨d, inside, rfl⟩ := List.mem_map.mp member
   rw [h d (Nat.le_of_lt_succ (List.mem_range.mp inside)), Semiring.mul_zero]

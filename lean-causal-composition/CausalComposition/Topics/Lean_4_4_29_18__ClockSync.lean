@@ -66,10 +66,10 @@ theorem loop_invariant (c : LocalClocks R P) (L : P → P → R) (x y z : P) :
 
 /-- 2. The same round a loop of any number of places, p 0 → p 1 → … → p m = p 0. The move intertwine (page 9.2.5.9): each
     clock is a rung, and where order can be ignored the loop keeps its whole turn. -/
-theorem loop_invariant_any_length (c : LocalClocks R P) (L : P → P → R) (p : Nat → P) (m : Nat) (closed : p m = p 0) :
+theorem turn_round_loop_unchanged_by_clocks (c : LocalClocks R P) (L : P → P → R) (p : Nat → P) (m : Nat) (closed : p m = p 0) :
     (Chain.mk (· * ·) 1 ((List.range m).map fun i => L (p i) (p (i + 1)))).aggregate
       = (Chain.mk (· * ·) 1 ((List.range m).map fun i => relink c L (p i) (p (i + 1)))).aggregate :=
-  Moves.aggregate_eq_of_links_intertwined_of_start_commutes (op := (· * ·)) (e := (1 : R)) (fun i => relink c L (p i) (p (i + 1)))
+  Moves.aggregate_unchanged_by_intertwined_links_when_start_commutes (op := (· * ·)) (e := (1 : R)) (fun i => relink c L (p i) (p (i + 1)))
     (fun i => L (p i) (p (i + 1))) (fun i => c.clock (p i)) m
     (fun i _ => by
       show c.clock (p i) * L (p i) (p (i + 1)) = c.clock (p i) * L (p i) (p (i + 1)) * c.inv (p (i + 1)) * c.clock (p (i + 1))

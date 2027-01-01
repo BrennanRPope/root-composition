@@ -37,13 +37,13 @@ For numbers that is k·a·b, so nothing changes there (`circK_eq_add_add_mul`). 
 - **Between the two**, a + b + a·k·b groups for every dial, in any ring and even without subtraction (`circK_assoc`). The slopes multiply,
   1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b), and so do the slopes with the dial on the other side, 1 + a·k.
 - **In front**, a + b + k·a·b groups only if the dial can slide past the elements: exactly when k·(k·a) = k·(a·k) for every a
-  (`front_dial_groups_iff_dial_slides`).
+  (`circN_assoc_iff`, [page 0.4.4](../../../../0__trunk/0_4_4__operation-at-levels/README.md)).
 
 A dial that is a number slides past everything, so the two agree for matrices on a number dial too. They part only when the dial is itself
 a matrix. So the base file now defines the operation with the dial between, for any semiring, and the facts for numbers are the same
 theorems read on numbers. Only what swaps two elements still asks for commuting.
 
-What order is worth is the difference of the two corners: a ∘ₖ b − b ∘ₖ a = a·k·b − b·k·a (`circK_sub_circK_eq_corner_sub_corner`).
+What order is worth is the difference of the two corners: a ∘ₖ b − b ∘ₖ a = a·k·b − b·k·a (`circK_sub_circK_eq_mul_mul_sub_mul_mul`).
 
 ## 2. One move: the ladder
 
@@ -59,7 +59,7 @@ It asks for grouping and a unit, and nothing is undone. Three things that looked
 | Setting | What it says |
 |---|---|
 | one rail holds nothing | **collapse**: steps from place to place come to one step. Its proof is now one call of the ladder |
-| the rungs are the links themselves | **another start**: beginning a loop one link later turns its aggregate about by that link (`aggregate_of_next_start_intertwined`) |
+| the rungs are the links themselves | **another start**: beginning a loop one link later turns its aggregate about by that link (`aggregates_from_neighboring_starts_intertwined`) |
 | the last rung is the first | **another zero at every place** of a loop: its aggregate is turned about by the first change |
 
 So changing the start and changing the local zeros are not two effects. They are one.
@@ -73,15 +73,15 @@ it, next.
 A **class function** (`ClassFunction`) is a reading that can't tell a ∘ b from b ∘ a. It has two fields, `read` and `swap`. The trace of a
 matrix is one on any number dial (`traceOnDial`), and where order can be ignored every reading is one.
 
-- It reads the same from every start, with no undo needed (`ClassFunction.read_aggregate_append_comm`).
-- It reads the same whatever the local zeros, if the first change has an undo (`ClassFunction.read_aggregate_eq_of_links_intertwined`).
+- It reads the same from every start, with no undo needed (`ClassFunction.read_same_from_any_start`).
+- It reads the same whatever the local zeros, if the first change has an undo (`ClassFunction.read_same_for_any_local_zeros`).
 - **Nothing finer stays.** Two loops of links that can be undone are one loop seen with other zeros *exactly when* their aggregates are
-  turned about into each other (`exists_closed_rungs_iff_aggregates_intertwined`). One class function alone can miss a difference: the
+  turned about into each other (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`). One class function alone can miss a difference: the
   trace doesn't tell [1 1 ; 0 1] from the unit matrix.
 - **When a loop keeps nothing.** Its steps lead from place to place and back exactly when its aggregate is the unit, in any order and with
-  no undo (`exists_closed_places_iff_aggregate_eq_identity`).
+  no undo (`closed_places_exist_if_and_only_if_aggregate_is_identity`).
 - **When a loop keeps everything.** If the aggregate passes the first change, it stays exactly as it was
-  (`aggregate_eq_of_links_intertwined_of_start_commutes`). Numbers are one case, and the closed-loop reading now rests on it, with cancelling
+  (`aggregate_unchanged_by_intertwined_links_when_start_commutes`). Numbers are one case, and the closed-loop reading now rests on it, with cancelling
   where it used to ask for an undo. A half turn, −1, held round a loop of turns is another.
 
 ## 4. Tried on proofs that stood outside
@@ -90,13 +90,16 @@ matrix is one on any number dial (`traceOnDial`), and where order can be ignored
   entry are citations of the base file.
 - **Operators** ([7.2.3](../../../../7__pure-math/7_2_3__functional-analysis/README.md)). Slopes, grouping and zero are citations too.
 - **The two totals that had no tie.** `nsum` on page 7.2.3 and `S` on page 3.3.3.3.1 are now aggregates on dial 0, by collapse.
+- **The dial in front** ([0.4.4](../../../../0__trunk/0_4_4__operation-at-levels/README.md)). That page writes k·a·b for a number dial. Its
+  slopes and its grouping are now read off the base file, by one fact that says when the two ways of writing agree
+  (`circN_eq_circK_of_comm`), and three private copies of that form (pages 0.1.2, 9.4.1 and 4.4.29.32.1) are gone.
 - **Loops of clocks** (pages 4.4.29.18 and 4.4.29.19). Both pages proved their loop facts for three links. Both now have them for any number
   of links, from the ladder.
 
 ## Misses on the way
 
-- Keeping the dial in front and asking that it commute with the elements, as page 0.4.4 does, works for grouping and slopes, but every
-  fact then carries a condition. With the dial between, the condition is gone.
+- Keeping the dial in front and asking that it commute with the elements works for grouping and slopes, but every fact then carries a
+  condition. With the dial between, the condition is gone.
 - A loop as its own structure was weighed and not built, since it would hold nothing that the chain doesn't.
 - Moving the dial broke a few dozen proofs about numbers, mostly pages with a private copy of the operation written k·a·b. Each needed a
   word or a line, and no statement about numbers changed its meaning.
@@ -122,8 +125,7 @@ what such a turn costs, which is where the physics is.
 
 ## Next steps
 
-- **The pages that still write their own copy** (0.4.4, 4.1.3, 4.4.29.32.1, three-by-three matrices on 7.1.2) can read the base file the
-  same way. Quaternions and three-by-three matrices first need their ring laws in Lean, once each.
+- **The pages that still write their own copy** (4.1.3, and three-by-three matrices on 7.1.2) can read the base file the same way. Quaternions and three-by-three matrices first need their ring laws in Lean, once each.
 - **Undo** ([0.1.8](../../../../0__trunk/0_1_8__undo/README.md)) is stated for commuting numbers. Where order matters an undo has to work from both sides, and the
   undo of a ∘ b is the undo of b, then the undo of a.
 - **A carry between places.** Carry keeps one relation for every link. If the relation could name the places a link runs between, carry and

@@ -1,3 +1,4 @@
+import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
   0.4.4 The operation at more levels: the core facts where order matters (quaternions, matrices)
@@ -5,12 +6,15 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
   Companion: topics/0__trunk/0_4_4__operation-at-levels/README.md. Core Lean only (no mathlib), no `sorry`.
 
-  Base proves the operation a ∘ₖ b = a + b + k·a·b over commuting numbers. The operation already runs
-  on quaternions and other number systems (0.4.4), so its core facts should be proved there too. Here the values
-  live in any ring R where order may matter (quaternions, n×n matrices); the dial k is an ordinary number, so it
-  commutes with every value (`hk`). Proved:
+  Base has the operation where order may matter, with the dial between the two elements: a ∘ₖ b = a + b + a·k·b
+  (`CircleOp.circK`). Its identity, its grouping and its slopes hold there for every dial. This page writes the dial in front,
+  a + b + k·a·b (`circN`), as one does when the dial is an ordinary number. That is the same operation as soon as the dial
+  slides past the first element (`circN_eq_circK_of_comm`), and it is no second operation: what holds for it is read off
+  Base. Here the values live in any ring R where order may matter (quaternions, n×n matrices); `hk` says that the dial k commutes
+  with every value.
     1. the lift: 1 + k·(a ∘ b) = (1 + k·a)(1 + k·b)  (`lift`);
-    2. grouping (associativity) and the identity 0  (`assoc`, `zero_circ`, `circ_zero`);
+    2. grouping (associativity) and the identity 0  (`assoc`, `zero_circ`, `circ_zero`). With the dial in front, grouping
+       holds exactly when k·(k·a) = k·(a·k) for every a  (`circN_assoc_iff`);
     3. the order gap: a ∘ b − b ∘ a = k·(ab − ba)  (`order_gap`);
     4. the half turn, in general: if a's slope u = 1 + k·a squares to −1, then a ∘ a sits at slope −1 (value −2/k,
        the identity's mirror across the wall) and four copies come home to slope 1 (value 0)  (`half_turn`,
@@ -24,18 +28,19 @@ open Lean.Grind
 section General
 variable {R : Type} [Ring R]
 
-/-- The operation with values that need not commute; k is the dial. -/
+/-- **The operation with its dial written in front**, a + b + k·a·b, for values that need not commute.
+    Plain words: the way one writes it when the dial is an ordinary number. It is a way of writing `CircleOp.circK`, where
+    the dial sits between the two elements: the two agree wherever the dial slides past the first one. -/
 def circN (k a b : R) : R := a + b + k * a * b
+
+/-- Where the dial slides past the first element, the form with the dial in front is the operation. -/
+theorem circN_eq_circK_of_comm (k a b : R) (dial_slides : k * a = a * k) : circN k a b = circK k a b :=
+  congrArg (a + b + · * b) dial_slides
 
 /-- Slopes multiply in order, also where a and b don't commute, as long as the dial k commutes with everything: 1 + k·(a ∘ b) = (1 + k·a)(1 + k·b). -/
 theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
     1 + k * circN k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circN
-  have e1 : (1 + k * a) * (1 + k * b) = 1 + k * b + k * a + k * a * (k * b) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_ac
-  have e2 : k * a * (k * b) = k * (k * a * b) := by
-    rw [Semiring.mul_assoc k a, ← Semiring.mul_assoc a k b, ← hk a]
-  rw [e1, e2, Semiring.left_distrib, Semiring.left_distrib]; constructive_ac
+  rw [circN_eq_circK_of_comm k a b (hk a), slope_of_circK_equal_product_of_slopes]
 
 theorem zero_circ (k a : R) : circN k 0 a = a := by
   unfold circN; rw [Semiring.mul_zero, Semiring.zero_mul, Semiring.add_zero, OrderedFieldFacts.zero_add]
@@ -52,22 +57,23 @@ theorem order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) 
   rw [e, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.zero_add,
     OrderedFieldFacts.zero_add]
 
+/-- **With the dial in front, grouping asks the dial to slide past the elements**: a + b + k·a·b groups for every three
+    elements exactly when k·(k·a) = k·(a·k) for every a. With the dial in between it always groups (`CircleOp.circK_assoc`),
+    and for an ordinary number the two are one. -/
+theorem circN_assoc_iff (k : R) :
+    (∀ a b c : R, circN k (circN k a b) c = circN k a (circN k b c)) ↔ ∀ a : R, k * (k * a) = k * (a * k) := by
+  constructor
+  · intro groups a; have with_ones := groups a 1 1; unfold circN at with_ones; constructive_noncomm
+  · intro slides a b c
+    have slid := congrArg (· * b * c) (slides a); simp only [Semiring.mul_assoc] at slid
+    have gap : circN k (circN k a b) c - circN k a (circN k b c) = k * (k * (a * (b * c))) - k * (a * (k * (b * c))) := by
+      unfold circN; constructive_noncomm_ring
+    rw [slid] at gap
+    exact OrderedFieldFacts.eq_of_sub_eq_zero (by rw [← Ring.sub_eq_add_neg, gap, Ring.sub_eq_add_neg, OrderedFieldFacts.add_neg_cancel])
+
 theorem assoc (k a b c : R) (hk : ∀ x : R, k * x = x * k) :
-    circN k (circN k a b) c = circN k a (circN k b c) := by
-  unfold circN
-  have l : k * (a + b + k * a * b) * c = k * a * c + k * b * c + k * (k * a * b) * c := by
-    rw [Semiring.left_distrib, Semiring.left_distrib, Semiring.right_distrib, Semiring.right_distrib]
-  have r : k * a * (b + c + k * b * c) = k * a * b + k * a * c + k * a * (k * b * c) := by
-    rw [Semiring.left_distrib, Semiring.left_distrib]
-  have m : k * (k * a * b) * c = k * a * (k * b * c) := by
-    have h1 : k * (k * a * b) * c = k * (k * (a * (b * c))) := by
-      simp only [Semiring.mul_assoc]
-    have h2 : k * a * (k * b * c) = k * (a * (k * (b * c))) := by
-      simp only [Semiring.mul_assoc]
-    have h3 : a * (k * (b * c)) = k * (a * (b * c)) := by
-      rw [← Semiring.mul_assoc, ← hk a, Semiring.mul_assoc]
-    rw [h1, h2, h3]
-  rw [l, r, m]; constructive_ac
+    circN k (circN k a b) c = circN k a (circN k b c) :=
+  (circN_assoc_iff k).mpr (fun x => congrArg (k * ·) (hk x)) a b c
 
 /-- The half turn: a slope that squares to −1 puts a ∘ a at slope −1, the identity's mirror. -/
 theorem half_turn (k a u : R) (hk : ∀ x : R, k * x = x * k) (hu : 1 + k * a = u) (huu : u * u = -1) :

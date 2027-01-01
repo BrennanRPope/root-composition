@@ -84,7 +84,7 @@ theorem slope_of_circK_equal_product_of_slopes (k a b : R) : 1 + k * circK k a b
   constructive_ac
 
 /-- The same with the dial on the other side: (1 + a·k)(1 + b·k) = 1 + (a ◯[k] b)·k. For numbers the two slopes are one. -/
-theorem slope_of_circK_equal_product_of_slopes_right (k a b : R) : 1 + circK k a b * k = (1 + a * k) * (1 + b * k) := by
+theorem right_slope_of_circK_equal_product_of_right_slopes (k a b : R) : 1 + circK k a b * k = (1 + a * k) * (1 + b * k) := by
   unfold circK; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.one_mul, Semiring.mul_one, Semiring.mul_assoc]
   constructive_ac
 
@@ -223,23 +223,23 @@ theorem foldr_append_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)
     same fold as soon as the links of the list commute with each other. The operation itself may see order.
     Plain words: you may shuffle the things that don't mind, even in a world where order matters. Settings: powers of one
     matrix, turns about one axis. Mathlib: `List.Perm.prod_eq'`. -/
-theorem foldr_eq_of_perm_of_links_commute (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) {l l' : List R} (h : l.Perm l')
+theorem fold_unchanged_by_reordering_links_that_commute (groups : ∀ a b c, op (op a b) c = op a (op b c)) {l l' : List R} (same_links : l.Perm l')
     (links_commute : ∀ a ∈ l, ∀ b ∈ l, op a b = op b a) : l.foldr op e = l'.foldr op e := by
-  induction h with
+  induction same_links with
   | nil => rfl
   | cons x _ ih =>
     simp only [List.foldr_cons]
     rw [ih fun a ha b hb => links_commute a (List.mem_cons_of_mem _ ha) b (List.mem_cons_of_mem _ hb)]
   | swap x y l =>
     simp only [List.foldr_cons]
-    rw [← hassoc, ← hassoc, links_commute y (List.mem_cons_self ..) x (List.mem_cons_of_mem _ (List.mem_cons_self ..))]
+    rw [← groups, ← groups, links_commute y (List.mem_cons_self ..) x (List.mem_cons_of_mem _ (List.mem_cons_self ..))]
   | trans first _ ih₁ ih₂ =>
     exact (ih₁ links_commute).trans (ih₂ fun a ha b hb => links_commute a (first.mem_iff.mpr ha) b (first.mem_iff.mpr hb))
 
 /-- Folding an operation that groups and ignores order gives the same value for any reordering of the list. -/
 theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
     {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e :=
-  foldr_eq_of_perm_of_links_commute op e hassoc h fun a _ b _ => hcomm a b
+  fold_unchanged_by_reordering_links_that_commute op e hassoc h fun a _ b _ => hcomm a b
 
 end Folds
 

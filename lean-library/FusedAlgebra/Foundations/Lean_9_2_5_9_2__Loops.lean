@@ -10,14 +10,14 @@
   way: from a to some b with g ∘ b = a ∘ g. Where order can be ignored, that says b = a. Where it can't, b is a turned
   about by g.
 
-    1. `aggregate_of_next_start_intertwined`: starting one link further on turns the aggregate by that link;
+    1. `aggregates_from_neighboring_starts_intertwined`: starting one link further on turns the aggregate by that link;
     2. `ClassFunction`: a reading that can't tell a ∘ b from b ∘ a. It reads one value off a loop, whatever the start
-       (`ClassFunction.read_aggregate_append_comm`) and whatever the local zeros
-       (`ClassFunction.read_aggregate_eq_of_links_intertwined`);
+       (`ClassFunction.read_same_from_any_start`) and whatever the local zeros
+       (`ClassFunction.read_same_for_any_local_zeros`);
     3. nothing finer stays: two loops of undoable links are one loop seen with other local zeros exactly when their aggregates
-       are intertwined (`exists_closed_rungs_iff_aggregates_intertwined`);
+       are intertwined (`closed_rungs_exist_if_and_only_if_aggregates_intertwined`);
     4. a loop's links run from place to place and back exactly when its aggregate is the unit
-       (`exists_closed_places_iff_aggregate_eq_identity`), with no undo and no commuting.
+       (`closed_places_exist_if_and_only_if_aggregate_is_identity`), with no undo and no commuting.
 
   Known mathematics: conjugacy of a product under cyclic rotation, class functions, and the holonomy of a connection on a
   circle up to gauge (flat bundles over a circle are classified by a conjugacy class; Wilson loops are its class functions).
@@ -41,7 +41,7 @@ variable {A B : Type} {op : A → A → A} {e : A} [Std.Associative op]
 /-- **Starting one link further on**: the first link, then the loop read from the next place, is the loop read from here, then
     the link that comes after it. When the links repeat with period m (d m = d 0) that is d 0 ∘ b = a ∘ d 0.
     The ladder whose rungs are the links themselves, so every small square closes by itself. -/
-theorem aggregate_of_next_start_intertwined [Std.LawfulIdentity op e] (d : Nat → A) (m : Nat) :
+theorem aggregates_from_neighboring_starts_intertwined [Std.LawfulIdentity op e] (d : Nat → A) (m : Nat) :
     op (d 0) (Chain.mk op e ((List.range m).map fun i => d (i + 1))).aggregate = op (Chain.mk op e ((List.range m).map d)).aggregate (d m) :=
   yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining (op := op) (e := e) d (fun i => d (i + 1)) d m fun _ _ => rfl
 
@@ -66,14 +66,14 @@ structure ClassFunction {A : Type} (op : A → A → A) (B : Type) where
 def ClassFunction.ofCommutative [Std.Commutative op] (read : A → B) : ClassFunction op B := ⟨read, fun a b => congrArg read (Std.Commutative.comm a b)⟩
 
 /-- **Any start reads the same**: cut the loop anywhere and begin with the second part. No undo is asked for. -/
-theorem ClassFunction.read_aggregate_append_comm [Std.LawfulLeftIdentity op e] (f : ClassFunction op B) (l l' : List A) :
+theorem ClassFunction.read_same_from_any_start [Std.LawfulLeftIdentity op e] (f : ClassFunction op B) (l l' : List A) :
     f.read (Chain.mk op e (l ++ l')).aggregate = f.read (Chain.mk op e (l' ++ l)).aggregate :=
   have cut (a b : List A) : (Chain.mk op e (a ++ b)).aggregate = op (Chain.mk op e a).aggregate (Chain.mk op e b).aggregate :=
     foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id a b
   (congrArg f.read (cut l l')).trans ((f.swap _ _).trans (congrArg f.read (cut l' l)).symm)
 
 /-- **Intertwined values read the same**, when the value between them has an undo: g ∘ b = a ∘ g gives read b = read a. -/
-theorem ClassFunction.read_eq_of_intertwined [Std.LawfulIdentity op e] (f : ClassFunction op B) {a b g undo : A}
+theorem ClassFunction.read_same_for_intertwined_values [Std.LawfulIdentity op e] (f : ClassFunction op B) {a b g undo : A}
     (undo_left : op undo g = e) (undo_right : op g undo = e) (intertwined : op g b = op a g) : f.read b = f.read a :=
   calc f.read b = f.read (op undo (op a g)) := by
         rw [← intertwined, ← Std.Associative.assoc (op := op), undo_left, Std.LawfulLeftIdentity.left_id (op := op)]
@@ -83,11 +83,11 @@ theorem ClassFunction.read_eq_of_intertwined [Std.LawfulIdentity op e] (f : Clas
 /-- **Any local zeros read the same round a loop**: change the zero at every place (g i at place i), so that link s i is seen
     as t i; if the zeros come back to the first one, a class function reads the same off both loops. Only the first place's
     change needs an undo. -/
-theorem ClassFunction.read_aggregate_eq_of_links_intertwined [Std.LawfulIdentity op e] (f : ClassFunction op B) (s t g : Nat → A) (m : Nat)
+theorem ClassFunction.read_same_for_any_local_zeros [Std.LawfulIdentity op e] (f : ClassFunction op B) (s t g : Nat → A) (m : Nat)
     (links_intertwined : ∀ i, i < m → op (g i) (t i) = op (s i) (g (i + 1))) (closed : g m = g 0) {undo : A}
     (undo_left : op undo (g 0) = e) (undo_right : op (g 0) undo = e) :
     f.read (Chain.mk op e ((List.range m).map t)).aggregate = f.read (Chain.mk op e ((List.range m).map s)).aggregate :=
-  f.read_eq_of_intertwined undo_left undo_right
+  f.read_same_for_intertwined_values undo_left undo_right
     ((yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining s t g m links_intertwined).trans (by rw [closed]))
 
 /-! ## 3. Nothing finer stays -/
@@ -108,7 +108,7 @@ theorem aggregate_left_cancel [Std.LawfulLeftIdentity op e] (l : List A) (links_
     One way is the ladder. The other builds it a rung at a time, g (i + 1) = (undo of s i) ∘ g i ∘ t i, and the ladder then
     says that the last rung is the first.
     Standard terms: two connections on a circle are gauge equivalent exactly when their holonomies are conjugate. -/
-theorem exists_closed_rungs_iff_aggregates_intertwined [Std.LawfulIdentity op e] (s t undo : Nat → A) (m : Nat)
+theorem closed_rungs_exist_if_and_only_if_aggregates_intertwined [Std.LawfulIdentity op e] (s t undo : Nat → A) (m : Nat)
     (undo_left : ∀ i, op (undo i) (s i) = e) (undo_right : ∀ i, op (s i) (undo i) = e) (h : A) :
     (∃ g : Nat → A, g 0 = h ∧ g m = h ∧ ∀ i, i < m → op (g i) (t i) = op (s i) (g (i + 1))) ↔
       op h (Chain.mk op e ((List.range m).map t)).aggregate = op (Chain.mk op e ((List.range m).map s)).aggregate h := by
@@ -135,7 +135,7 @@ theorem exists_closed_rungs_iff_aggregates_intertwined [Std.LawfulIdentity op e]
     exactly when the aggregate of d is e. Collapse, both ways.
     Standard terms: a flat connection is a pure gauge exactly when its holonomy is trivial; no arbitrage (finance); a
     conservative field (calculus). -/
-theorem exists_closed_places_iff_aggregate_eq_identity [Std.LawfulIdentity op e] (d : Nat → A) (m : Nat) (h : A)
+theorem closed_places_exist_if_and_only_if_aggregate_is_identity [Std.LawfulIdentity op e] (d : Nat → A) (m : Nat) (h : A)
     (start_cancels : ∀ a b, op h a = op h b → a = b) :
     (∃ g : Nat → A, g 0 = h ∧ g m = h ∧ ∀ i, i < m → op (g i) (d i) = g (i + 1)) ↔ (Chain.mk op e ((List.range m).map d)).aggregate = e := by
   have collapse := yield_end_equal_start_composed_with_aggregate_of_steps (op := op) (e := e) d
@@ -157,26 +157,8 @@ variable {R : Type}
 
 /-- **What order is worth**: a ∘ₖ b and b ∘ₖ a differ by the two corners, a·k·b − b·k·a, in any ring and on any dial. A dial
     that commutes with both gives k·(a·b − b·a), the commutator. -/
-theorem circK_sub_circK_eq_corner_sub_corner [Ring R] (k a b : R) : circK k a b - circK k b a = a * k * b - b * k * a := by
+theorem circK_sub_circK_eq_mul_mul_sub_mul_mul [Ring R] (k a b : R) : circK k a b - circK k b a = a * k * b - b * k * a := by
   unfold circK; constructive_noncomm_ring
-
-/-- **Trading the two parts turns the result about by the first**: a ∘ₖ (b ∘ₖ a) = (a ∘ₖ b) ∘ₖ a. It is grouping, and nothing else. -/
-theorem swap_intertwined [Semiring R] (k a b : R) : circK k a (circK k b a) = circK k (circK k a b) a := (circK_assoc k a b a).symm
-
-/-- **A dial in front groups only if it can slide past the elements.** Written a + b + k·a·b, with the dial in front, the
-    operation groups for every three elements exactly when k·(k·a) = k·(a·k) for every a. Written a + b + a·k·b it always
-    groups (`CircleOp.circK_assoc`). For numbers the two are one. -/
-theorem front_dial_groups_iff_dial_slides [Ring R] (k : R) :
-    (∀ a b c : R, (a + b + k * a * b) + c + k * (a + b + k * a * b) * c = a + (b + c + k * b * c) + k * a * (b + c + k * b * c)) ↔
-      ∀ a : R, k * (k * a) = k * (a * k) := by
-  constructor
-  · intro groups a; have with_ones := groups a 1 1; constructive_noncomm
-  · intro slides a b c
-    have slid := congrArg (· * b * c) (slides a); simp only [Semiring.mul_assoc] at slid
-    have gap : (a + b + k * a * b) + c + k * (a + b + k * a * b) * c - (a + (b + c + k * b * c) + k * a * (b + c + k * b * c))
-        = k * (k * (a * (b * c))) - k * (a * (k * (b * c))) := by constructive_noncomm_ring
-    rw [slid] at gap
-    exact OrderedFieldFacts.eq_of_sub_eq_zero (by rw [← Ring.sub_eq_add_neg, gap, Ring.sub_eq_add_neg, OrderedFieldFacts.add_neg_cancel])
 
 open TwoByTwoMatrix in
 /-- **The trace is a class function of matrices on any number dial**, so it reads one value off a loop of them. -/

@@ -21,7 +21,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 
 | Expression | In a formula | Lean | Its fields and parts |
 |---|---|---|---|
-| **composition** | a ∘ₖ b = a + b + k·a·b | `circK k a b` | the dial k |
+| **composition** | a ∘ₖ b = a + b + k·a·b (a·k·b where order matters) | `circK k a b` | the dial k |
 | **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, each link still there | `chain k l` | `operation`, `identity`, `links`, read as `aggregate` |
 | **undo** | the b with a ∘ₖ b = 0 | `InvertibleOnDial k a` | `inverse` |
 | **affine map** | y = (1 + k·a)·x + a | `view_as_affine_map k a` | `Aff.slope`, `Aff.b` (the intercept) |
@@ -31,6 +31,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **layer aggregates** | a ∘ₖ b with directions kept apart, along a chain of steps: one total for each order of directions | `LayerAggregates`, `layerAggregatesOfSteps` ([9.2.5.9.1](9_2_5_9_1__area/README.md)) | `entry`, read as `length`, `face`, `box` |
 | **placed aggregates** | layer aggregates with the place their walk starts from | `PlacedAggregates` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `layerAggregates`, read as `stop`, `fromZero` |
 | **compatible relation** | a pairing that composing keeps | `CompositionCompatibleRelation` | `rel`, `identity`, `composition` |
+| **class function** | a reading that gives a ∘ b and b ∘ a the same value, so a loop can be read from any start | `ClassFunction` ([9.2.5.9.2](9_2_5_9_2__where-order-matters/README.md)) | `read`, `swap` |
 
 **A chain is not its aggregate.** Three words, one meaning each:
 
@@ -116,7 +117,7 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 All three hold on every dial. Carry is the walk along the list. It uses no property of the operation at all, not even
 that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is stated
 for any operation that groups, ignores order and has a unit; a chain on a dial is one setting and a product along a list is
-another. It is a flow of two steps: reorder, then cut and nest (`aggregate_flatten_of_any_operation`, a setting of carry). Only the
+another. It is a flow of two steps: reorder, then cut and nest (`aggregate_of_blocks_run_together_equal_aggregate_of_aggregates`, a setting of carry). Only the
 first asks that order can be ignored, and only of the links it moves.
 
 Collapse is stated for any operation that groups and has a unit. Each step is composed on the right of the place it leaves, so

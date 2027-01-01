@@ -25,6 +25,8 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
+import FusedAlgebra.Topics.Lean_9_4_1__PathNames
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_0_1_1__CircleRing
@@ -1768,3 +1770,8 @@ deprecated_alias InformationFull.kraft_one := InformationFull.full_binary_tree_c
 deprecated_alias InformationFull.qlogN_mul := InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms since "2026-12-27"
 deprecated_alias QDial.qnum_add := QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers since "2026-12-27"
 deprecated_alias Moves.Borrowed.zero_compose := CircleOp.zero_circK since "2027-01-01"
+deprecated_alias PathNames.circ := CircleOp.LawNonComm.circN since "2027-01-01"
+deprecated_alias PathNames.circ_one_assoc := PathNames.circN_one_assoc since "2027-01-01"
+deprecated_alias PathNames.circ_swap := CircleOp.LawNonComm.order_gap since "2027-01-01"
+deprecated_alias BooleanLattice.ncirc := CircleOp.LawNonComm.circN since "2027-01-01"
+deprecated_alias BooleanLattice.nchain3_corners := PathNames.chain3_dial since "2027-01-01"
