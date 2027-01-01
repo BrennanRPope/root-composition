@@ -415,7 +415,7 @@ composable. Each part below does one job, and results cite only the parts they u
 
 **Named readings (not numbered).** These sit beside the axioms and are not counted among them. Each is assumed, not derived, and every core
 result that uses one says so. *Meetings are combined picks* and *ensemble additivity* are named here since Dec 19, 2026; before, each was stated only under its core result. *A hidden order*, *a far step that adds* and
-*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events* and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*. Two more readings stand beside axiom 2a, what the word *point* means and what a particle does, and nothing rests on them.
+*any two pages can share a table* were adopted Dec 29, 2026. *The log is made of events*, *what an event is* (adopted Dec 29, 2026) and *each event has an action* say how to read the growing log, and no core result rests on them. Nor, since Dec 29, 2026, does any rest on *ensemble additivity*. Two more readings stand beside axiom 2a, what the word *point* means and what a particle does, and nothing rests on them.
 
 - **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
   collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
@@ -457,14 +457,39 @@ result that uses one says so. *Meetings are combined picks* and *ensemble additi
   one event with two parties; on the relativity side there is no shared clock and no first party. *What changes:* for most pages nothing. The log of 4.4.38 is made of
   births with parents, and on 3.3.3.4.13 a birth already names the paths it acts on.
   *Beside axiom 2a:* the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and the reading
-  doesn't build points out of events. *Beside axiom 2b:* each point still reads its own view against its own zero.
+  doesn't build points out of events. Since Dec 29, 2026, it takes two or more points (*what an event is*, below), and how a path takes part is open. *Beside axiom 2b:* each point still reads its own view against its own zero.
   *Beside axiom 3a:* an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one
   update that changes two. No page works out yet what one event between two points writes at each.
   *Still open:* what "take part" means. The pages here take it that a neighbour that is only read doesn't take part, since by axiom 3b every tick reads its neighbours, and
   would otherwise be a shared event. That is
-  what the pages do so far, and the adopted reading doesn't settle it. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
+  what the pages do so far, and the adopted reading doesn't settle it. With *what an event is*, below, a tick that no neighbour takes part in isn't an event. Page: [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
+- **What an event is** (*adopted Dec 29, 2026; a reading, not an axiom*): an event is shared by two or more points, each a neighbour of the others, and it is the same event for each of them.
+  *What it is for:* one meaning for the word that the reading above starts from. Nothing in the log belongs to one point alone, and no point of an event comes first.
+  *Why a reading and not an axiom:* the axioms and the core results speak of updates and not of events, and nothing rests on this. It says what a word means in how the log is read, and that the universe is such a log
+  is open (C25). A result that needed it would be the reason to look at it as an axiom.
+  *Beside "the log is made of events":* the two stand together as they are worded. That one says that who took part is a property of the event and that none comes first. This one says how many points it takes.
+  *Beside axiom 3a:* an update at a point changes no other point, so an event is an update at each of its points (above). One update by itself is then no event. It could be one point's side of one.
+  *Beside "point" and "particle" (at axiom 2a):* no clash. When a particle passes, a point and its neighbour both change, so a passing could be an event of those two. Neither reading says that it is.
+  *Beside "a hidden order":* two clocks far apart aren't neighbours, so a step that they share isn't an event of theirs. Where it comes from stays open there: it would have to reach them through events of
+  other points, or by paths that met.
+  *Beside "any two pages can share a table":* what is proved there takes one meeting of two *paths*. If the two are on two neighbouring points, that meeting can be an event of those points. If both are on one
+  point, it needs a second. Two far points share no event, so paths have to bring the table there.
+  *What it costs:* on a line, a square grid or a cubic grid, no two neighbours of a point are neighbours of each other. So every event there is between exactly two points, and a tick that takes in all of a clock's neighbours is
+  several events, one with each, and not one. An event of three needs three points that are all linked, as in a net of triangles.
+  *What is open with it:*
+  - **How a particle takes part,** beyond the points it is on. "Or paths through them", above, is neither taken back nor explained.
+  - **Whether a clock's tick is an event.** By 3b it reads its neighbours. If a neighbour that is only read doesn't take part, a tick is no event. If all of them take part, the cost above holds.
+  - **What each point writes** at a shared event. No page works it out.
+  - **Pages with an event of one party.** Each needs a second party, or another word. Their results are what they were: none of them uses this reading.
+    - A birth that turns or reads one path: [3.3.3.4.13](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_13__one-record-nothing-reaches/README.md), and 3.3.3.4.14 to 3.3.3.4.16, which build on it. A tick on one path: 3.3.3.4.17 and 3.3.3.4.18.
+    - A tick as an event of one clock: 3.3.3.4.34, and [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md), whose small log has such events too.
+    - A turn at a corner of one path: [4.1.7.4](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_4__turns-make-the-tick/README.md). A log with one writer: core result 2.7.
+  - **Pages where clocks meet and part,** 3.3.3.4.35 among them. A point shares events only with its neighbours, so there a clock is something that travels, or links change.
+  - **Pages where an event is a place in spacetime,** as on [4.1.6](../topics/4__gravity/4_1_6__causal-order/README.md), 4.1.7.6 and 4.4.38. They don't say who took part.
+
+  Page: [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), where it was sentence 1 of a proposal.
 - **Each event has an action** (*adopted Dec 28, 2026; a reading, not an axiom*): each event has an action, an amount.
-  *Which amounts are known:* one, a clock's tick, which counts as one mark. The mark is the unit; how big it is as a turn is put in. That is ordinary physics: the action of a particle left alone goes with its own clock's time
+  *Which amounts are known:* one, a clock's tick, which counts as one mark. By *what an event is*, above, a tick is an event only with a second point, and whether it has one is open. The mark is the unit; how big it is as a turn is put in. That is ordinary physics: the action of a particle left alone goes with its own clock's time
   ([4.1.7](../topics/4__gravity/4_1_7__ticks-along-a-path/README.md)). *Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes
   and signs alike. Nothing here derives them. That the amounts sit on single events, and not on pairs of events, is the reading's own choice.
   *What isn't assumed:* that the action behind a reading is the total over the events behind it, each counted once. That is what adding up over events means, since a
@@ -783,15 +808,16 @@ an action, was adopted the same day. Both stand with the named readings of [sect
 **Proposed reading, where and when are properties of an event: proposed Dec 27, 2026; under review, kept so by the maintainer on Dec 28, 2026.**
 
 - **Proposed reading, part (3) (under review):** where and when are properties of an event too. Nothing on the page uses this part.
-- *What it puts at risk:* axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet.
+- *What it puts at risk:* axiom 2a starts from points and their neighbours, and reading places as properties of events isn't squared with that yet. *What an event is* (section 1) says an event by the points that share it, so building
+  points from events would go in a circle unless events are said another way first.
 - *What would make it ready:* the points and their neighbours of axiom 2a rebuilt from events alone.
 - *Page:* [3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md).
 
-**Proposed: what an event is, what a point's time is, and what a pull changes. Proposed Dec 28, 2026; under review.** The axioms use the word *clock* and don't say what
-one is. No adopted text changes.
+**Proposed: what a point's time is, and what a pull changes. Proposed Dec 28, 2026; under review.** The axioms use the word *clock* and don't say what
+one is. Its sentence 1 was adopted Dec 29, 2026, as the reading *what an event is* ([section 1](#1-the-physics-axioms)). The rest is under review.
 
-- **The proposal (under review)**, three sentences, numbered 1, 2 and 4. The last two use the first; otherwise each can be taken or left by itself:
-  1. **Event:** an event is shared by two or more points, each a neighbour of the others, and it is the same event for each of them.
+- **The proposal (under review)**, two sentences, numbered 2 and 4. Both use the adopted reading; otherwise each can be taken or left by itself:
+  1. *Adopted Dec 29, 2026* (what an event is).
   2. **Time:** at each of its events, a point's time is how many events it has shared in up to that one, counted from its own zero.
   3. *Withdrawn Dec 29, 2026* (no last event).
   4. **Pull:** a pull changes how often a point's events happen, counted against a neighbour's events.
@@ -799,22 +825,22 @@ one is. No adopted text changes.
   the log, taken to have no loops. That no point is without neighbours is axiom 2a's. That each shares an event with one is no longer said (*what is open*, below). *How often* needs no shared now: between two events that a point shares with a neighbour,
   count what each of them shared with others, and compare the two numbers. Where the two never share an event again, 4 says nothing. Nor does 4 say that there is a pull
   on time, only what one does.
-- *What it costs:*
-  - **On many nets, no straight pull on time from every start.** With events between pairs, two clocks alone never pull on each other, since each event adds one to both. On a line, a
+- *What it costs,* by the sentence that brings it. What the adopted event leaves open is listed with it in section 1.
+  - **On many nets, no straight pull on time from every start** (by 2). With events between pairs, two clocks alone never pull on each other, since each event adds one to both. On a line, a
     square grid or a cubic grid, 2.11's pull can't hold for counts from every start: the black points' total less the white points' never changes. 3c's worked cases use
     those nets, and the kept squares (the proposal above) can't hold for counts there either.
-  - **No clock has a rate all its own.** Each event of a point is a neighbour's too. Two clocks alone count at one rate. With events between pairs on a line, a square grid
+  - **No clock has a rate all its own** (by 2). Each event of a point is a neighbour's too. Two clocks alone count at one rate. With events between pairs on a line, a square grid
     or a cubic grid, the black points together gain as much as the white ones.
-  - **A count never falls.** A straight pull can ask for that. So 2c, own motion, holds for counts only at rates of nought and up, and 3c's floor bounds the strength less
+  - **A count never falls** (by 2). A straight pull can ask for that. So 2c, own motion, holds for counts only at rates of nought and up, and 3c's floor bounds the strength less
     tightly.
-  - **Whole events pull hard.** On three clocks strength one works. On a flat net of triangles the one rule tried has strength two, and 3c allows at most four ninths
+  - **Whole events pull hard** (by 2 and 4). On three clocks strength one works. On a flat net of triangles the one rule tried has strength two, and 3c allows at most four ninths
     there, if counts could fall.
-  - **A count doesn't turn.** 2.9's quarter turn would need a source other than the clock.
-  - **One frame becomes two things.** 2.6 and 2.8 treat a clock and its rulers as one frame with one size. A count has its own size, one event. Until it is worked out how
+  - **A count doesn't turn** (by 2). 2.9's quarter turn would need a source other than the clock.
+  - **One frame becomes two things** (by 2). 2.6 and 2.8 treat a clock and its rulers as one frame with one size. A count has its own size, one event. Until it is worked out how
     a frame's clock part comes from counts, both lose their support.
-  - **Two conditions from the quantum side.** Ways add only if the neighbours' counts don't tell which way was taken, and only if the count isn't something the thing
+  - **Two conditions from the quantum side** (by 2). Ways add only if the neighbours' counts don't tell which way was taken, and only if the count isn't something the thing
     carries along.
-  - **The page's one known amount goes,** a clock's tick as one mark. Events with one party (a reading of one path, 3.3.3.4.13) would need a second.
+  - **The page's one known amount goes** (by 2), a clock's tick as one mark.
 - *What works, by hand and by exact checks, not in Lean:* three clocks, each linked to each. Any two of their events have a clock in common, so the log puts all of them
   in order, with no shared now. Take the counts at events a fixed number apart. For patterns and starting gaps that fit, the straight pull of strength one holds at every
   event, exactly. In most of those runs the comparison in 4 changes along the way.
@@ -828,7 +854,7 @@ one is. No adopted text changes.
   - 2.11 and 3c speak of an *update*. If an update is one event, each clock in it moves by one, whatever the gaps. They need a stretch of events instead.
   - What it means to take part in an event. The line on reading, above, is this proposal's choice.
   - Whether clocks near a mass count fewer events, and by the right amount.
-  - A travelling particle's own time. The three sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
+  - A travelling particle's own time. Both sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
     gives it the same age at every speed, and in known physics the traveller ages less.
 - *Page:* [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), with the arguments and the checks. Nothing on it is adopted.
 
@@ -838,8 +864,7 @@ one is. No adopted text changes.
 |---|---|---|
 | **2b** (by 2) | "each point reads everything against its own zero, a turn and a size together (its clock and rulers, one frame)" | "each point reads its values against its own zero, a turn and a size together (its rulers)" |
 | **3b** (by 4) | "neighbouring zeros pull on each other: an update moves a point's zero by a pull from its neighbours that is not zero" | The same words, said of the zeros of values only. What a pull on time does is sentence 4; that there is one would have to be said too. 2.9 still needs the values' part. |
-| **The log is made of events** (by 1) | "who took part is a property of it, and of those who took part none comes first" | "who took part is a property of it: two or more points, each a neighbour of the others, and none of them first". Open: beside 2a, "or paths through them" goes, or sentence 1 takes in paths. One way to read them is as the paths that particles take, which nothing adopted settles. |
-| **Each event has an action** (by 1 and 2) | "*Which amounts are known:* one, a clock's tick, which counts as one mark." and "*Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike." | "*Which amounts are known:* none. A clock's tick is an event it shares. It adds one to each count, and that one isn't the event's amount. *Which are put in by hand:* all of them, sizes and signs alike." What stands between the two, on the mark and on a particle left alone, goes. |
+| **Each event has an action** (by 2) | "*Which amounts are known:* one, a clock's tick, which counts as one mark. By *what an event is*, above, a tick is an event only with a second point, and whether it has one is open." and "*Which are put in by hand:* all others, among them a collision and any event that two clocks share, sizes and signs alike." | "*Which amounts are known:* none. A clock's tick is an event it shares. It adds one to each count, and that one isn't the event's amount. *Which are put in by hand:* all of them, sizes and signs alike." What stands between the two, on the mark and on a particle left alone, goes. |
 
 Sentences 2 and 4 would be new lines among the axioms.
 
@@ -863,7 +888,7 @@ changes.
     first event to its last. A scatter of such points that is the same everywhere and favours no motion, with
     finitely many first events to each region on average, doesn't exist (known: the boosts have no finite even measure). So such points favour some motion, and that is a rest, whether they go or not. That they are
     the same everywhere, and finitely many on average, is assumed here; no axiom gives it. Two ways out are open without it (by hand). Points that fly apart evenly from one event, with their own first events after it,
-    favour no motion, though they pick out that event. And in one direction of space there is a scatter, the same everywhere, that has finitely many first events in each region but no finite average; three directions
+    favour no motion, though they pick out that event. And in one direction of space there is a scatter, the same everywhere and favouring no motion, that has finitely many first events in each region but no finite average; three directions
     aren't settled. Points with one event each escape it too: events scattered at random through space and time pick out no rest (known: Bombelli, Henson and Sorkin 2009). But the same paper finds that such a
     scatter can't be joined into a net with finitely many links at each point without picking a direction, and 2a's points have links. Whether a favoured motion that no point can tell breaks 2c is open.
   - **No trace** (by 3). Two ways to one place add as arrows only if nothing on record tells them apart. Points caught or let go on one way would tell, unless both
@@ -874,6 +899,7 @@ changes.
   - **2a, points and neighbours.** Its words don't say that the points or links are fixed, though many pages take them so. With no shared now, "the points there are now" means nothing, so the finite collection of 1a
     could be all the points that the log has had so far. That leans on the growing log (C25, open). Another choice is the points behind one event.
     A point that comes has to come with neighbours, and one that goes mustn't leave a neighbour with none.
+  - **What an event is** (section 1). If a coming or a going is an event, a neighbour takes part in it. Then no point comes or goes by itself.
   - **3a, locality.** An update "changes no other point". When a point comes, goes or is carried off, its neighbours lose or gain a link. Either that is an update at each of them, or it clashes. It has to be said.
   - **3c, a floor.** The quantity that an update keeps has a part for each link. A link that comes or goes changes it, unless something is said.
   - **Core result 2.11.** A step reads a clock's value before and its value now. A point that has just come has no value before.
@@ -912,7 +938,7 @@ changes.
      The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. How a path's arrow is made from clocks is open. So it is put in here.
   2. *On it, side by side:* *Alike* and *Tick*. Neither rests on the other. *Alike* names no tick and no turn, and *Tick* doesn't ask that arrows be alike.
   3. *On all three:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall. *Alike* is used on each of the two levels by itself.
-- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *Tick* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
+- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *Tick* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it if a tick is an event. That takes a second point (*what an event is*, section 1), and whether a tick has one is open. It wouldn't
   give the turn for a share of a tick, which is used here too, nor how big a turn is. They stay two.
 - *What it would give:* let a thing go from one level down a ramp to a lower one, and let the arrows of all roads down the ramp add. The ramp is the same at every moment, so it can't add or lose a turn. Then what
   a clock counts at a level, times how long one of the thing's own ticks takes there, is the same above and below. So a thing speeds up where clocks run slower. With how fast things fall, which is measured, one
@@ -1365,6 +1391,7 @@ The rows of [Part I's audit](#one-job-each-what-holds-up-the-math-axioms-and-cor
 | 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
 | what a point is | reading beside 2a | yes | Adopted Dec 29, 2026. Says what the word in 2a means. Points rebuilt from events, as the proposal on where and when asks, would put a reason in its place. |
 | what a particle does | reading beside 2a | yes | Adopted Dec 29, 2026. For a pattern on points and links that don't change it follows from 3a with two conditions, named beside the reading, by hand; a proof in Lean, with the conditions as hypotheses, would make that case a result. Where links change it needs a rule for how they do. |
+| what an event is | named reading | yes | Adopted Dec 29, 2026. Says what the word means in *the log is made of events*. Who takes part besides points, and whether a tick is an event, are open. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 
 The second of the axiom rewordings made Dec 17, 2026:
@@ -1498,6 +1525,8 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   from events with parties and not from records kept one by one. The step that clocks share after they met and disagreed is a first small one
   ([3.3.3.4.35](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_35__log-of-events/README.md)). *The second might come from:* a rule that gives the amount of a shared event from
   the log itself; today it is known for a clock's tick only.
+- **An event is shared by two or more points** (the named reading *what an event is* of section 1, adopted Dec 29, 2026). Assumed; no result rests on it. *It might come from:* a rule for updates in which a point changes only together
+  with a neighbour.
 - **Every mass slows its clock the same way.** Needed for the sync pull to attract every pair (4.4.29.18); opposite
   offsets repel. *Might come from:* a knot holding turns always lagging the sea (untested).
 - **The Riemann hypothesis, treated as proved:** mathematics, so it moved to Part I ([Taken from outside](#taken-from-outside-used-by-no-core-result)) on Dec 25, 2026.

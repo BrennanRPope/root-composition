@@ -32,6 +32,8 @@ Each part can be taken or left by itself. Of the two halves of part 2, the amoun
 
 **Part 1 beside the axioms.** Nothing in it clashes with them, and three things stay as they are. *Points* ([axiom 2a](../../../../../docs/AXIOMS.md#1-the-physics-axioms)): the points and their neighbours are still where the physics starts. Those who take part are such points, or paths through them, and part 1 doesn't build points out of events. *Own zero* (axiom 2b): each point reads its own view against its own zero. *Locality* (axiom 3a): an update at a point changes no other point. So an event that two points take part in has to be read as an update at each of them, and not as one update that changes two. What one event between two points writes at each isn't worked out here.
 
+**How many take part: two or more points.** That is a reading of its own, [*what an event is*](../../../../../docs/AXIOMS.md#1-the-physics-axioms), adopted Dec 29, 2026, after this page was written. The page has events with one participant: a tick, some events of the small log below, and some in check E1. Under that reading each needs a second participant, or another word. It is open which. The theorems here hold for any number of participants, so they stay as they are.
+
 **Still open: what "take part" means.** The pages here take it that a neighbour that is only read doesn't take part, since otherwise every tick would be a shared event. That is what the pages do so far, and the adopted reading doesn't settle it.
 
 ## The first test: does a shared event's action belong to both?
