@@ -896,17 +896,23 @@ changes.
 
 **What would change in adopted text, if it were adopted:** 2a would have to say that points come and go (by 1), and 3a what an update does to links (by 1 and 3). The new wording isn't worked out.
 
-**Proposed: the crowd rule, what a thing left to run is. Proposed Dec 29, 2026; under review.** A rule of quantum theory's kind, put in and not derived. No adopted text changes.
+**Proposed: the crowd rule, what a thing left to run is. Proposed Dec 29, 2026, in new words since Jan 1, 2027; under review.** A rule of quantum theory's kind, put in and not derived. No adopted text changes.
 
-- **The proposal (under review)**, one sentence: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it.
-- *How to read it:* an *arrow* is quantum theory's phase, and a *level* is one height. *All alike* means that whoever goes along finds, at each moment of theirs, the same arrow at every place. For someone
-  who stands still, the arrows of a running thing are staggered. That a tick turns the arrow isn't part of the rule. The page puts it in beside it.
+- **The proposal (under review)**, in two sentences. The second uses the first:
+  1. **Arrow.** A thing has an arrow at each place and moment, read against the zero there.
+  2. **Alike.** Take a thing left alone on a level, and two places at one moment for whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there.
+- **Beside it, and no part of it (under review):** **Tick.** Carried along the road that a thing goes, its arrow turns with its own ticks.
+- *How to read them:* an *arrow* is quantum theory's phase with its size. A *zero* is a turn and a size, one for each point, and a point may choose again at each moment. A *level* is one height, where carrying round any loop of links brings an arrow back as it was. That is the word's meaning here and not a
+  claim. *Matches* means in angle and in size. For someone who stands still, the arrows of a running thing are staggered.
+- *Before (Dec 29, 2026 to Jan 1, 2027), kept as it was:* "a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it", and beside it "a tick turns the arrow". *Why it was reworded:* it did two jobs, that there are arrows and that they are alike. And it compared arrows at different places outright, where by
+  axiom 2b no zero is shared. Let every point choose its zero anew, and *all alike* can fail, though nothing has happened. In the new words nothing changes then. On a level, read from zeros that fit, the new words are the old ones, so what was proved from those stands. All of this is in Lean. Page:
+  [4.1.7.11](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_11__crowd-rule-link-by-link/README.md).
 - *What rests on what:*
-  1. *The ground floor, there are arrows:* a thing has an arrow at each place and each moment. The rule's words "one at every place" lean on this, and what the rule adds is "all alike". No adopted text gives a thing arrows.
-     The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. How a path's arrow is made from clocks is open. So it is put in here, under review with the rule.
-  2. *On it, side by side:* the crowd rule, and *a tick turns the arrow*. Neither rests on the other. The rule names no tick and no turn, and the other doesn't ask that arrows be alike.
-  3. *On both:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall.
-- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *a tick turns the arrow* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
+  1. *The ground floor, Arrow:* no adopted text gives a thing arrows.
+     The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. How a path's arrow is made from clocks is open. So it is put in here.
+  2. *On it, side by side:* *Alike* and *Tick*. Neither rests on the other. *Alike* names no tick and no turn, and *Tick* doesn't ask that arrows be alike.
+  3. *On all three:* a thing runs only the roads on which count times length of a tick is kept, and with that come the two numbers below. This needs more besides: the arrows of all roads down the ramp add, the ramp is the same at every moment, and, for the numbers, how things fall. *Alike* is used on each of the two levels by itself.
+- *Beside the proposal that an event's action turns the arrow:* that one is about any event, and *Tick* is about a clock's ticks. A tick's action is one mark (an adopted reading), so for whole ticks the proposal would give it. It wouldn't
   give the turn for a share of a tick, which is used here too, nor how big a turn is. They stay two.
 - *What it would give:* let a thing go from one level down a ramp to a lower one, and let the arrows of all roads down the ramp add. The ramp is the same at every moment, so it can't add or lose a turn. Then what
   a clock counts at a level, times how long one of the thing's own ticks takes there, is the same above and below. So a thing speeds up where clocks run slower. With how fast things fall, which is measured, one
@@ -915,23 +921,24 @@ changes.
 - *What it would not give:* why things fall, or why clocks run slower lower down. It ties the two together, and one of them is still measured. Nor does it say where a thing is found, or settle roads other than
   level, ramp and level.
 - *What it puts at risk, and what is open:*
-  - A crowd at every place has no end and one exact speed. A real thing's crowd is bounded, with a small spread of speeds. How near the result then holds isn't worked out.
-  - The adopted reading that a particle passes from point to neighbour. How a crowd with an arrow at every place goes with it isn't worked out.
-  - Axiom 2b, no shared zero. *All alike* compares arrows at different places, and by 2b re-zeroing every point changes nothing that can be compared. So the rule says something only once it is said how an arrow at one place is
-    compared with one at another. That isn't given yet. In Lean they are compared outright, as numbers of one kind. 2b does give each point a turn and a size of its own, but those are a point's, and a point isn't a particle, so a thing doesn't
-    get an arrow at each place from it.
-  - Axiom 2a with 1a, finitely many points. The rule, and its Lean, have an arrow at every place of a level, so on the grid it can hold only as a limit.
+  - *Settled on a level, for plain turns:* how an arrow at one place is compared with one at another, when no zero is shared (axiom 2b). It is carried along links, and neither the zeros chosen nor the way taken makes a difference.
+  - Axiom 2a with 1a, finitely many points: half settled. The rule speaks of two places at a time, so it can be said on finitely many points. But two points of a net are at one moment for the runner only when its speed is a fraction that fits the net.
+  - The rule still means one exact speed and no edge. A real thing's crowd is bounded, with a small spread of speeds: about one part in a thousand for a smooth crowd a hundred stripes wide (by hand, known). How near the results then hold isn't worked out.
+  - The adopted reading that a particle passes from point to neighbour. How that goes with an arrow at each place isn't worked out.
+  - Whose link. Round a magnet a charged thing's arrow comes back turned and a neutral one's doesn't (known). So a link's turn can depend on the thing. On a level, as meant here, it makes no difference.
+  - *Alike* doesn't apply where something is left over round loops, as round a magnet for a charged thing, nor all the way round a spinning Earth, where one moment for those who ride along doesn't close on itself.
 - *What would help earn it:* a reason why the arrows of a thing left alone come to be alike.
 - *Known beside it:* this is the wave that de Broglie gave to a moving thing (1923 and 1924), and what follows here is known physics. Page 4.1.7.5 starts from a smooth crowd and page 3.4.2.3 from an even one, both put in there too.
-- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. The rule is
-  `AllAlikeForWhoRunsAlong` there, and that a tick turns the arrow is `TurnsWithTheTicks`, a hypothesis of its own. That neither rests on the other is seen by hand, from what each takes, and isn't a theorem. The second theorem also puts in that a
+- *Proved in Lean, with the rule as a hypothesis:* `MostTicksFromArrows.arrows_run_only_balanced_roads` and `MostTicksFromArrows.both_targets_met_if_things_run_as_crowds_of_arrows`. There *Alike* is
+  `AllAlikeForWhoRunsAlong` and *Tick* is `TurnsWithTheTicks`, both as read from zeros that fit and each a hypothesis of its own. Along links they are `ArrowsAlongLinks.AlikeAlongLinks` and `ArrowsAlongLinks.TurnsWithTheTicksAlongLinks`, and
+  `ArrowsAlongLinks.alike_along_links_if_and_only_if_alike_from_zeros_that_fit` ties the two. That neither rests on the other is seen by hand, from what each takes, and isn't a theorem. The second theorem also puts in that a
   neutron's arrow counts ticks as a clock does, which is disputed.
   Pages: [4.1.7.8](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/README.md), the test, and
   [4.1.7.8.2](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md), the rule.
 - *Level ground:* The level-ground test passes, resting on this rule. The slow clock comes out without it, and the electron's stripes need it. Page: [4.1.7.9](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_9__level-ground-test/README.md).
-- *Spinning Earth:* The spinning-Earth test doesn't use this rule. Its neutron half rests on *there are arrows*. Page: [4.1.7.10](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_10__spinning-earth-test/README.md).
+- *Spinning Earth:* The spinning-Earth test doesn't use *Alike*. Its neutron half rests on *Arrow* and *Tick*, along each road. Page: [4.1.7.10](../topics/4__gravity/4_1_7__ticks-along-a-path/4_1_7_10__spinning-earth-test/README.md).
 
-**What would change in adopted text, if it were adopted:** one more named reading in section 1. No axiom's words change.
+**What would change in adopted text, if it were adopted:** two more named readings in section 1, *Arrow* and *Alike*. No axiom's words change.
 
 ## Withdrawn proposals, kept as history
 

@@ -49,8 +49,8 @@ The proofs that meet the targets ([4.1.7.8.1](4_1_7_8_1__height-in-the-count/REA
 
 | Piece, added later | Standing |
 |---|---|
-| There are arrows: a thing has an arrow at each place and each moment | put in, under review with the crowd rule. Both the crowd rule and *a tick turns the arrow* rest on it, and neither on the other |
-| **The crowd rule:** a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it | **proposed, under review** ([section 5](#5-how-it-went)) |
+| **The crowd rule, first half, *Arrow*:** a thing has an arrow at each place and moment, read against the zero there | put in, **under review**. *Alike* and *Tick* rest on it, and neither on the other |
+| **The crowd rule, second half, *Alike*:** take a thing left alone on a level, and two places at one moment for whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there. Used on each of the two levels by itself. When the test was tried it was said without links: all arrows alike for whoever goes along. [4.1.7.11](../4_1_7_11__crowd-rule-link-by-link/README.md) shows that from zeros that fit the two are the same | **proposed, under review** ([section 5](#5-how-it-went)) |
 | How things fall: through every drop to or from level nought, some thing speeds up as g says, to first order, with an even pull at every height (`ThingsFall`) | put in, as measured. The first table has only the number g |
 | Such a thing goes along a level, down a ramp and along a lower level | put in: the kind of road the proofs speak of |
 | The ramp is the same at every moment, and each road down it multiplies an arrow by one fixed number. Being held up on a level or a ramp adds no ticks | put in |

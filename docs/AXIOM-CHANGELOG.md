@@ -15,6 +15,17 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Jan 1, 2027: the crowd rule in new words, link by link, still under review
+
+- **What changed:** the wording of one proposal under review. Nothing is adopted. The axioms and the core results are what they were.
+  1. *The crowd rule* said: a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it. It is now two sentences. *Arrow:* a thing has an arrow at each place and moment, read against the zero there. *Alike:* take a thing left alone on a level, and two places at one moment for whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there.
+  2. *Beside it,* "a tick turns the arrow" is now *Tick:* carried along the road that a thing goes, its arrow turns with its own ticks.
+- **Why:** the old rule did two jobs. And it compared arrows at different places outright, which axiom 2b doesn't allow, since no zero is shared. *A tick turns the arrow* had the same fault.
+- **What it fixed:** how an arrow at one place is compared with one at another, on a level and for plain turns. New zeros change nothing in the new words, and the old ones can fail then (in Lean). Half of the point on finitely many points: the rule can be said on them.
+- **What it broke or put at risk:** nothing proved. On a level, read from zeros that fit, the new words are the old ones, so the proofs that take the old ones as hypotheses stand as they are. Newly listed as open: a link's turn can depend on the thing, as round a magnet. Still open: why the arrows are alike, how a particle passes from point to neighbour, and a crowd that is bounded.
+- **Pages and claims affected:** docs/AXIOMS.md (Under review); new page 4.1.7.11, in Lean; the words on pages 4.1.7.8, 4.1.7.8.2, 4.1.7.9 and 4.1.7.10; supporting claims K842 to K845 (words) and K849 (new). No row in docs/claims.csv and no Reality Check score rests on it.
+- **Commit:** this push.
+
 ## Dec 31, 2026: *a far step that adds* asks for less, and core result 2.16 with it
 
 - **What changed:** the wording of one named reading, and of the core result that rests on it. The numbered axioms are what they were.
