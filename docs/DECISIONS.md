@@ -86,6 +86,8 @@ within each group last. Changes to the axioms and core results have their own lo
   follows, with the same conclusion. Reason: a reading put in by hand should ask for no more than its proof needs, and half a clock's tick has such a mix in it.
 - **A point is a unit of the grid and not a particle, and a particle passes from point to neighbour** (Dec 29, 2026). Adopted in [AXIOMS.md](AXIOMS.md#1-the-physics-axioms) as two readings beside axiom 2a.
   Reason: the axioms start from points, and the words need one meaning each. That the points stay was withdrawn the same day, and that free points come and go is under review.
+- **An event is shared by two or more points, each a neighbour of the others, and is the same event for each of them** (Dec 29, 2026). Adopted in [AXIOMS.md](AXIOMS.md#1-the-physics-axioms) as the named reading *what an event is*.
+  Reason: the log is read as made of events, and the word needs one meaning. It is a reading and not an axiom, since nothing rests on it and the axioms speak of updates. How a particle takes part is left open.
 - **An entangled pair is written in a hidden order** (Dec 25, 2026; a weaker thing than the named reading above: here the log does write one end first, and no answer shows which). Of the four ways out on page
   [3.3.3.4](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/README.md), the work builds on the first: the log
   writes one end first, and no answer shows which. A working choice, not an axiom, and open to change. Reason: it keeps one
