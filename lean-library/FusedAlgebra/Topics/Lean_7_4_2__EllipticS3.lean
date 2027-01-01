@@ -29,7 +29,7 @@ theorem lift_11 (k q a b : Int) :
 
 /-- top-right entry: (1 + ka) b + a = N -/
 theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by
-  rw [show a + b + k * a * b = (1 + k * a) * b + a from Moves.compose_apply k a b, Int.mul_one]
+  rw [show a + b + k * a * b = (1 + k * a) * b + a from (CircleOp.circK_eq_add_add_mul k a b).symm.trans (Moves.compose_apply k a b), Int.mul_one]
 
 /-- bottom-left entry: −q a (1 + kb) − q b = −q N -/
 theorem lift_21 (k q a b : Int) :

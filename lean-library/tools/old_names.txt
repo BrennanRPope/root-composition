@@ -2791,7 +2791,6 @@ Moves.Borrowed.yield_aggregate_bound_by_stepwise_bound variables
 Moves.Borrowed.yield_composition_with_absorbing_element_equal_absorbing_element_at_wall variables
 Moves.Borrowed.yield_limit_of_composition_equal_composition_of_limits variables
 Moves.Borrowed.yield_slope_property_preserved_by_composition name+variables
-Moves.Borrowed.zero_compose name
 Moves.Borrowed.zip_aggregate name+variables
 Moves.Bridges.eiPi name
 Moves.Bridges.gammaStep_bsum name

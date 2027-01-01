@@ -1767,3 +1767,4 @@ deprecated_alias GameTheory.shapley3_eq := GameTheory.fair_share_of_three_player
 deprecated_alias InformationFull.kraft_one := InformationFull.full_binary_tree_code_sum_equal_one since "2026-12-27"
 deprecated_alias InformationFull.qlogN_mul := InformationFull.deformed_logarithm_of_product_equal_composition_of_deformed_logarithms since "2026-12-27"
 deprecated_alias QDial.qnum_add := QDial.quantum_integer_of_sum_equal_composition_of_quantum_integers since "2026-12-27"
+deprecated_alias Moves.Borrowed.zero_compose := CircleOp.zero_circK since "2027-01-01"

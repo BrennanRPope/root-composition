@@ -100,7 +100,7 @@ theorem lawMap_comp (k a b : R) :
 /-- The same statement with the library's circle operation `CircleOp.circK`. -/
 theorem lawMap_comp_circK (k a b : R) :
     Aff.comp (lawMap k a) (lawMap k b) = lawMap k (CircleOp.circK k a b) := by
-  rw [lawMap_comp]; rfl
+  rw [lawMap_comp, CircleOp.circK_eq_add_add_mul]
 
 /-- Slopes multiply (this is the weighted lift). -/
 theorem slope_mul (k a b : R) :

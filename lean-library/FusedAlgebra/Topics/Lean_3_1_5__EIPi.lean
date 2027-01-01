@@ -37,7 +37,7 @@ open CircleOp.ComplexNumber (imaginaryUnit quarterStep)
 /-! ## 1. The circle-operation dial and its lift -/
 
 /-- The circle operation at dial k: a ∘ₖ b = a + b + k·a·b. -/
-def circK (k a b : Int) : Int := a + b + k * a * b
+def circK (k a b : Int) : Int := CircleOp.circK k a b
 
 /-- The lift 1 + k·x turns the dial into ordinary multiplication. -/
 theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := CircleOp.slope_of_circK_equal_product_of_slopes k a b

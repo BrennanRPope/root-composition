@@ -246,7 +246,7 @@ variable {K : Type} [Field K]
 /-- **The aggregate of two elements is the plane law**: finalize (state [a, b]) = (a + b + k·ab)/(1 − d·ab). -/
 theorem finalize_aggregateState_pair (k d a b : K) :
     finalize (aggregateState k d [a, b]) = (a + b + k * a * b) / (1 - d * a * b) := by
-  rw [aggregateState_pair]; rfl
+  rw [aggregateState_pair, ← circK_eq_add_add_mul]; rfl
 
 end AggregateField
 
@@ -439,12 +439,12 @@ variable {R : Type} [CommSemiring R]
 
 /-- On the operation itself the bag level holds on every dial: composing any record is the aggregate of its parts. -/
 theorem eval_circK_eq_aggregate (k : R) (t : CompositionTree R) : t.eval (circK k) = (chain k t.leaves).aggregate :=
-  eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t
+  eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_circK k) (circK_zero k) t
 
 /-- And any branch comes out on every dial: the record's value is its rest composed with the branch. -/
 theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) :
     (h.fill s).eval (circK k) = circK k ((h.rest 0).eval (circK k)) (s.eval (circK k)) :=
-  eval_fill_of_comm (circK k) 0 (circK_assoc k) (circK_comm k) (zero_compose k) (circK_zero k) h s
+  eval_fill_of_comm (circK k) 0 (circK_assoc k) (circK_comm k) (zero_circK k) (circK_zero k) h s
 
 end LevelsOnDials
 
@@ -710,7 +710,7 @@ end Aggregate
 theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G → R)
     (hu : ∀ g, InvertibleOnDial k (f g)) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
     wordValue (circK k) 0 f (fun g => (hu g).inverse) w = wordValue (circK k) 0 f (fun g => (hu g).inverse) w' :=
-  wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_compose k)
+  wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_circK k)
     (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
 
 /-- On dial k the aggregate of a word is the aggregate of the chain of its letters' values. -/
@@ -895,7 +895,7 @@ theorem wordValue_circK_commutatorLoop {R : Type} [CommRing R] (k : R) (f undo :
     exact List.Perm.cons _ (List.Perm.trans (List.Perm.swap _ _ _) (List.Perm.cons _ (List.Perm.refl _)))
   rw [Moves.LevelSets.aggregate_perm k hp]
   simp only [aggregate_cons, aggregate_nil]
-  rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_compose, hcancel 1]
+  rw [circK_zero, ← circK_assoc, ← circK_assoc, hcancel 0, zero_circK, hcancel 1]
 
 /-- **A word that is already reduced**: the commutator loop has no letter next to its own undo. -/
 theorem commutatorLoop_reduced : ReducedWord commutatorLoop := by

@@ -79,8 +79,7 @@ A page ties its own total to the aggregate in one line, with one of two general 
 - **A total along a list** composes the front link onto the rest: `list_fold_eq_aggregate`, and `list_sum_eq_aggregate` on
   dial 0.
 
-The bridge sits below the definition, so the page's own proofs can read facts about aggregates through it. Two totals have
-none yet, since the products of their numbers need not commute: `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3.
+The bridge sits below the definition, so the page's own proofs can read facts about aggregates through it.
 
 **Base facts are cited, not proved again.** The operation's first facts sit in the base file (`Lean_0_1__Base.lean`, page 0.1)
 or in a move, and a page that needs one under its own name cites it:
@@ -98,8 +97,9 @@ or in a move, and a page that needs one under its own name cites it:
 | Coming back | `InvertibleOnDial` and its facts (page 0.1.8), `circ_eq_zero_iff_eq_circInv` | rewind, recovery, reading an old entry back |
 | Three or more links written out | the move yield aggregate equal weighted sum of elementary symmetric polynomials | layers of a cube, inclusion–exclusion |
 
-Facts over numbers that need not commute (pages 7.2.3, 9.4.1 and 4.4.29.32.1.1) keep their own proofs, since the base file
-is stated for numbers that do.
+The base file states these for any semiring, order kept, with the dial written between the two elements: a + b + a·k·b, which for
+numbers is a + b + k·a·b. Only what swaps two elements asks for numbers that commute. [Page 9.2.5.9.2](9_2_5_9_2__where-order-matters/README.md)
+says why the dial stands there, and what becomes of a loop when order matters.
 
 **The step that missed.** The first version put the operation and its identity in the chain's type and kept only the links
 as a field. It read well and failed in use: on dial 0, a proof that rewrites 0 to something else also rewrote the type of
@@ -116,14 +116,19 @@ the chain, and Lean refused it. With the operation and the identity as fields, t
 All three hold on every dial. Carry is the walk along the list. It uses no property of the operation at all, not even
 that brackets don't matter, so it is stated for any two operations, and a chain on a dial is one setting. Regroup is stated
 for any operation that groups, ignores order and has a unit; a chain on a dial is one setting and a product along a list is
-another. It is a flow: it reorders, then calls carry with the relation "is the aggregate of this list" (`aggregateOfList`).
+another. It is a flow of two steps: reorder, then cut and nest (`aggregate_flatten_of_any_operation`, a setting of carry). Only the
+first asks that order can be ignored, and only of the links it moves.
 
 Collapse is stated for any operation that groups and has a unit. Each step is composed on the right of the place it leaves, so
 order is kept, and it also reads the layer aggregates of a walk, where order matters
 (`Curve.sum_over_pieces_of_cut_eq_layerAggregates`, page 9.2.5.9.1.5). It needs no undo, because the steps are given and not
 worked out by taking places apart. Its **closed-loop reading** (`yield_aggregate_equal_by_closed_loop_of_corrections`) says
-that a correction which ends where it began changes nothing round a loop. That one draws the corrections out from between the
-steps, so there order must not matter.
+that a correction which ends where it began changes nothing round a loop. There each correction has to pass its link, so order
+must not matter.
+
+Collapse and its closed-loop reading both rest on one more general candidate, the ladder ([page 9.2.5.9.2](9_2_5_9_2__where-order-matters/README.md)):
+two chains side by side, with a value at each place that carries the one over to the other. Collapse is the ladder with nothing on one
+rail.
 
 The other core moves are about the expressions beside the chain: one composition and its affine map, a limit, and pieces.
 [Page 9.2.5](../README.md#every-move-its-use-count-and-an-example-generated) lists them, and sorts every move into four lists:
@@ -300,7 +305,7 @@ reach two or all three chain moves and add an estimate.
 - Regroup asks for one operation that groups, ignores order and has a unit, given as core Lean's `Std.Associative`,
   `Std.Commutative` and `Std.LawfulLeftIdentity`. Every dial and every commutative product has all three.
 - Collapse asks for one operation that groups and has a unit (`Std.Associative` and `Std.LawfulIdentity`). It does not ask that order can be ignored.
-- The closed-loop reading asks for everything regroup asks for, and that the first place has an undo, given as a hypothesis.
+- The closed-loop reading asks for everything regroup asks for, and that composing with the first place can be cancelled.
 - Nothing on this page is checked only numerically.
 
 ## Known vs new
@@ -315,11 +320,9 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **The last two totals.** `S` on page 3.3.3.3.1 and `nsum` on page 7.2.3 add numbers whose products need not commute. Collapse
-  no longer asks for a dial, so plain adding, with 0 as its unit, could tie both to the aggregate.
-- **Cancelling in place of an undo.** The closed-loop reading asks its first place for an undo. It needs only that composing with that
-  place can be cancelled, so whole numbers would do: on dial 2, 1 has no undo there, and its slope 3 can still be cancelled. The same
-  goes for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
+- **Cancelling in place of an undo.** The closed-loop reading now asks only that composing with its first place can be cancelled, so
+  whole numbers will do. The same could go for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and
+  `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
 - **Limits.** `OutwardAreas` is a run of numbers with a shrinking error bound, and no curve appears in it, so it could be
   named as the limit it is, with the area out to infinity as a recipe.
 - **Word order.** "Yield area equal by antiderivative" and "yield equal area by substitution" put the same words in two
@@ -329,8 +332,7 @@ reach two or all three chain moves and add an estimate.
 - **Private totals.** Each is bridged. Replacing them with the aggregate itself would remove a small definition from each
   file. Several of them are `rsum` or `sumL` word for word (`isum`, `ssum`, `bsum`, `lsum`), so those
   come first.
-- **Base facts without commuting.** Slopes multiply and links regroup over any ring once the dial commutes with the elements.
-  Stated that way in the base file, they would also cover the pages over numbers that need not commute, and the commuting
-  facts would follow.
+- **Pages over numbers that need not commute.** The base facts now cover them. Which pages read them so far, and which could next, is on
+  [page 9.2.5.9.2](9_2_5_9_2__where-order-matters/README.md).
 - **The data model.** The four lists could become columns of the moves table in
   [docs/data-model](../../../../docs/data-model/README.md).

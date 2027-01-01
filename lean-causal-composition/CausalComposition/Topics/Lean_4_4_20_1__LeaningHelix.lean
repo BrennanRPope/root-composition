@@ -849,7 +849,7 @@ theorem back_needs_roots : ∀ m : Int, 25 * m ≠ 3 * (1 + 0) - 0 := by
 /-! ### K. Is the growth only a change of units? -/
 
 /-- The operation on dial k. -/
-def compK (k a b : Moves.Fraction) : Moves.Fraction := a + b + k * a * b
+def compK (k a b : Moves.Fraction) : Moves.Fraction := CircleOp.circK k a b
 
 /-- n-fold self-composition: a ∘ a ∘ … ∘ a (n copies), 0 for n = 0. -/
 def selfPow (k : Moves.Fraction) : Nat → Moves.Fraction → Moves.Fraction

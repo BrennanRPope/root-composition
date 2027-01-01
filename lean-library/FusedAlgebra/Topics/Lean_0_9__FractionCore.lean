@@ -538,7 +538,7 @@ def steps (k : α) : Nat → α
 /-- The weight 1 + k·a of j unit steps is (1 + k)^j: the operation compounds. -/
 theorem steps_weight (k : α) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j := by
   intro j
-  have s := Moves.slope_after_repeated_step (k := k) (h := 1) (steps k) (fun _ => rfl) j
+  have s := Moves.slope_after_repeated_step (k := k) (h := 1) (steps k) (fun _ => (CircleOp.circK_eq_add_add_mul ..).symm) j
   rw [s]; simp only [steps]; rw [Semiring.mul_one]; constructive_ring
 
 /-- low n is the weight of n unit steps of the operation at dial 1/n. -/

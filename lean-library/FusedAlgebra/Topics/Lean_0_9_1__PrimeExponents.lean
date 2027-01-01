@@ -202,7 +202,7 @@ theorem ev_smul : ∀ (ps : List α), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat) 
 /-- If the slopes 1 + k·a and 1 + k·b have arrows v and w, then a ∘ₖ b has the arrow v + w. -/
 theorem op_adds (ps : List α) (h : ∀ p ∈ ps, p ≠ 0) (k a b : α) (v w : Nat → Int)
     (ha : 1 + k * a = ev ps v) (hb : 1 + k * b = ev ps w) : 1 + k * opk k a b = ev ps (vadd v w) := by
-  rw [ev_add ps h, ← ha, ← hb]; exact CircleOp.slope_of_circK_equal_product_of_slopes k a b
+  rw [ev_add ps h, ← ha, ← hb, ← CircleOp.slope_of_circK_equal_product_of_slopes, CircleOp.circK_eq_add_add_mul]; rfl
 
 /-- The element whose slope has the reversed arrow undoes a. -/
 theorem op_undo (ps : List α) (h : ∀ p ∈ ps, p ≠ 0) (k a : α) (hk : k ≠ 0) (v : Nat → Int)
@@ -226,7 +226,7 @@ def opn (k a : α) : Nat → α
 
 theorem opn_slope (k a : α) : ∀ n : Nat, 1 + k * opn k a n = (1 + k * a) ^ n := by
   intro n
-  have s := Moves.slope_after_repeated_step (k := k) (h := a) (opn k a) (fun _ => rfl) n
+  have s := Moves.slope_after_repeated_step (k := k) (h := a) (opn k a) (fun _ => (CircleOp.circK_eq_add_add_mul ..).symm) n
   rw [s]; simp only [opn]; constructive_ring
 
 /-- Composing a with itself n times multiplies its arrow by n. -/

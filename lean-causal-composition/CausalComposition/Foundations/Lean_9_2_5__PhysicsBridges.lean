@@ -36,7 +36,7 @@ open CircleOp Lean.Grind
 
 /-! ## Copies over fractions -/
 
-@[moves_norm] theorem chemRates (k a b : Moves.Fraction) : ChemRates.landNum k a b = circK k a b := rfl
+@[moves_norm] theorem chemRates (k a b : Moves.Fraction) : ChemRates.landNum k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
 @[moves_norm] theorem leaningHelix (k a b : Moves.Fraction) : LeaningHelix.Zigzag.compK k a b = circK k a b := rfl
 
 /-! ## Copies over any commutative ring -/
@@ -44,9 +44,9 @@ open CircleOp Lean.Grind
 section
 variable {R : Type} [CommRing R]
 
-@[moves_norm] theorem algebraicJoint (k a b : R) : AlgebraicJoint.circ k a b = circK k a b := rfl
-@[moves_norm] theorem readingsFromCore (k a b : R) : ReadingsFromCore.circ k a b = circK k a b := rfl
-@[moves_norm] theorem turnsBuilt (k a b : R) : TurnsBuilt.circK k a b = circK k a b := rfl
+@[moves_norm] theorem algebraicJoint (k a b : R) : AlgebraicJoint.circ k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
+@[moves_norm] theorem readingsFromCore (k a b : R) : ReadingsFromCore.circ k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
+@[moves_norm] theorem turnsBuilt (k a b : R) : TurnsBuilt.circK k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
 
 end
 

@@ -13,7 +13,7 @@ private def numberWithSlope : CompositionCompatibleRelation (circK (2 : Int)) 0 
 /-- Whole numbers on dial 1 that aren't below 0. -/
 private def atLeastZero : CompositionCompatibleRelation (circK (1 : Int)) 0 (fun _ _ : Unit => ()) () :=
   .ofProperty (0 ≤ ·) (by decide) fun a b ha hb =>
-    Int.add_nonneg (Int.add_nonneg ha hb) (Int.mul_nonneg (Int.mul_nonneg (by decide) ha) hb)
+    Int.add_nonneg (Int.add_nonneg ha hb) (Int.mul_nonneg (Int.mul_nonneg ha (by decide)) hb)
 
 /-- Has the light gone out? Two lights in a row are dark when either one is out. -/
 private def eitherIsOut : CompositionCompatibleRelation (· && ·) true Or False :=

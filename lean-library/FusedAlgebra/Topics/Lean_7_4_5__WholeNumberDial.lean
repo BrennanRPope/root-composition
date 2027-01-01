@@ -74,7 +74,7 @@ def IsPrimeOnDial (k v : Nat) : Prop :=
     Plain words: composing on dial k and plain adding leave the same remainder when you divide by k.
     Formal: a ↦ a mod k is a monoid map (ℕ, ∘ₖ) → (ℤ/k, +). -/
 theorem composition_mod_dial_eq_sum_mod_dial (k a b : Nat) : circK k a b % k = (a + b) % k := by
-  rw [circK_def, Nat.mul_assoc, Nat.add_mul_mod_self_left]
+  rw [circK_eq_add_add_mul, Nat.mul_assoc, Nat.add_mul_mod_self_left]
 
 /-- **One level down, in slopes**: the product of the slopes of a and b and the slope of a + b agree mod k².
     Plain words: the corner term only shows up when you look at remainders mod k·k.
@@ -82,7 +82,7 @@ theorem composition_mod_dial_eq_sum_mod_dial (k a b : Nat) : circK k a b % k = (
 theorem slope_of_composition_mod_dial_squared_eq_slope_of_sum (k a b : Nat) :
     ((1 + k * a) * (1 + k * b)) % (k * k) = (1 + k * (a + b)) % (k * k) := by
   have h : (1 + k * a) * (1 + k * b) = 1 + k * (a + b) + k * k * (a * b) := by
-    rw [← CircleOp.slope_of_circK_equal_product_of_slopes, circK_def]; constructive_ring
+    rw [← CircleOp.slope_of_circK_equal_product_of_slopes, circK_eq_add_add_mul]; constructive_ring
   rw [h, Nat.add_mul_mod_self_left]
 
 /-! ## 2. Unique splitting: dials 0, 1, 2 against every dial from 3 up -/
@@ -97,7 +97,7 @@ theorem eq_of_slope_eq {k a b : Nat} (hk : 0 < k) (h : 1 + k * a = 1 + k * b) : 
 theorem composition_of_nonzero_ge (k b c : Nat) (hb : b ≠ 0) (hc : c ≠ 0) : k + 2 ≤ circK k b c := by
   have h1 : k * 1 * 1 ≤ k * b * c :=
     Nat.mul_le_mul (Nat.mul_le_mul_left k (Nat.pos_of_ne_zero hb)) (Nat.pos_of_ne_zero hc)
-  rw [circK_def]; constructive_linarith_cases
+  rw [circK_eq_add_add_mul]; constructive_linarith_cases
 
 /-- **Every value from 1 to k + 1 is unsplittable on dial k.** -/
 theorem irreducible_of_lt {k v : Nat} (hv : v ≠ 0) (hlt : v < k + 2) : IsIrreducibleOnDial k v := by
@@ -113,12 +113,12 @@ theorem irreducible_of_lt {k v : Nat} (hv : v ≠ 0) (hlt : v < k + 2) : IsIrred
     441 = 9·49 = 21·21. -/
 theorem two_splittings_on_dial (n : Nat) :
     circK (n + 3) (n + 1) (4 * n + 8) = circK (n + 3) (2 * n + 3) (2 * n + 3) := by
-  rw [circK_def, circK_def]; constructive_ring
+  rw [circK_eq_add_add_mul, circK_eq_add_add_mul]; constructive_ring
 
 /-- n + 1 does not divide 2n + 3 on dial n + 3: in slopes, (k − 1)² does not divide (k − 1)(2k − 1). -/
 theorem not_divides_on_dial_witness (n : Nat) : ¬ DividesOnDial (n + 3) (n + 1) (2 * n + 3) := by
   rintro ⟨c, h⟩
-  rw [circK_def] at h
+  rw [circK_eq_add_add_mul] at h
   by_cases hc : c = 0
   · subst hc; constructive_linarith
   · have h1 : (n + 3) * (n + 1) * 1 ≤ (n + 3) * (n + 1) * c := Nat.mul_le_mul_left _ (Nat.pos_of_ne_zero hc)
@@ -215,15 +215,15 @@ theorem irreducible_is_prime_on_dial_zero {v : Nat} (hv : IsIrreducibleOnDial 0 
   have hv1 : v = 1 := by
     rcases Nat.lt_or_ge v 2 with h | h
     · have := hv.1; constructive_linarith_cases
-    · rcases hv.2 1 (v - 1) (by rw [circK_def]; constructive_linarith_cases) with h' | h' <;> constructive_linarith
+    · rcases hv.2 1 (v - 1) (by rw [circK_eq_add_add_mul]; constructive_linarith_cases) with h' | h' <;> constructive_linarith
   subst hv1
   refine ⟨by constructive_linarith, fun x y ⟨c, h⟩ => ?_⟩
-  rw [circK_def, circK_def] at h
+  rw [circK_eq_add_add_mul, circK_eq_add_add_mul] at h
   by_cases hx : x = 0
   · subst hx
     have hy : 1 ≤ y := by constructive_linarith_cases
-    exact Or.inr ⟨y - 1, by rw [circK_def, Nat.add_sub_cancel' hy]; constructive_ring⟩
-  · exact Or.inl ⟨x - 1, by rw [circK_def]; constructive_linarith_cases⟩
+    exact Or.inr ⟨y - 1, by rw [circK_eq_add_add_mul, Nat.add_sub_cancel' hy]; constructive_ring⟩
+  · exact Or.inl ⟨x - 1, by rw [circK_eq_add_add_mul]; constructive_linarith_cases⟩
 
 /-- **Unique splitting on the dial, decided for every k at once**: every unsplittable value is prime on dial k
     exactly when k ≤ 2. Dials 0, 1, 2 split uniquely (0: plain adding; 1: the fundamental theorem of arithmetic on
@@ -253,8 +253,8 @@ theorem hilbert_example_on_dial_four :
       IsIrreducibleOnDial 4 12 := by
   refine ⟨by decide, by decide, irreducible_of_lt (by constructive_linarith) (by constructive_linarith), irreducible_of_lt (by constructive_linarith) (by constructive_linarith),
     by constructive_linarith, fun b c h => ?_⟩
-  have hb : b ≤ 12 := by rw [circK_def] at h; constructive_linarith
-  have hc : c ≤ 12 := by rw [circK_def] at h; constructive_linarith
+  have hb : b ≤ 12 := by rw [circK_eq_add_add_mul] at h; constructive_linarith
+  have hc : c ≤ 12 := by rw [circK_eq_add_add_mul] at h; constructive_linarith
   have key : ∀ b < 13, ∀ c < 13, circK 4 b c = 12 → b = 0 ∨ c = 0 := by decide
   exact key b (by constructive_linarith) c (by constructive_linarith) h
 
@@ -294,7 +294,7 @@ theorem fermat_quotient_mod_eq_sum_mod {p a b qa qb qab : Nat} (hp : 0 < p)
     Taking a square root of a slope is solving a² + a = c for the intercept (the smallest case of the
     Kummer–Artin–Schreier family, review item 4; future work). -/
 theorem self_composition_on_dial_two (a : Nat) : circK 2 a a = 2 * (a * a + a) := by
-  rw [circK_def]; constructive_ring
+  rw [circK_eq_add_add_mul]; constructive_ring
 
 theorem slope_square_on_dial_two (a : Nat) : (1 + 2 * a) * (1 + 2 * a) = 1 + 4 * (a * a + a) := by
   rw [← CircleOp.slope_of_circK_equal_product_of_slopes, self_composition_on_dial_two]; constructive_ring

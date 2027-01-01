@@ -19,6 +19,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_9_2__Loops
 
 namespace Whirl
 open Lean.Grind
@@ -89,6 +90,21 @@ theorem loop_conj (g0 g1 g2 g0i g1i g2i L1 L2 L3 : R) (h1 : g1i * g1 = 1) (h2 : 
     rw [← Semiring.mul_assoc, h, Semiring.one_mul]
   simp only [Semiring.mul_assoc]
   rw [c g1i g1 _ h1, c g2i g2 _ h2]
+
+/-- **Round a loop of any number of links** the held turn H is turned about by the first clock's change and nothing else:
+    g 0 · H′ = H · g 0. The move intertwine (page 9.2.5.9), with the clocks' changes as rungs. -/
+theorem loop_conj_any_length (L L' g : Nat → R) (m : Nat) (relinked : ∀ i, i < m → g i * L' i = L i * g (i + 1)) (closed : g m = g 0) :
+    g 0 * (CircleOp.Chain.mk (· * ·) 1 ((List.range m).map L')).aggregate = (CircleOp.Chain.mk (· * ·) 1 ((List.range m).map L)).aggregate * g 0 :=
+  (Moves.yield_start_composed_with_aggregate_equal_aggregate_composed_with_end_by_stepwise_intertwining (op := (· * ·)) (e := (1 : R))
+    L L' g m relinked).trans (by rw [closed])
+
+/-- **A half turn held round a loop of any number of links stays −1**, however the clocks are set again: −1 passes every turn. -/
+theorem held_half_turn_any_length (L L' g : Nat → R) (m : Nat) (relinked : ∀ i, i < m → g i * L' i = L i * g (i + 1)) (closed : g m = g 0)
+    {undo : R} (undo_left : undo * g 0 = 1) (held : (CircleOp.Chain.mk (· * ·) 1 ((List.range m).map L)).aggregate = -1) :
+    (CircleOp.Chain.mk (· * ·) 1 ((List.range m).map L')).aggregate = -1 :=
+  (Moves.aggregate_eq_of_links_intertwined_of_start_commutes (op := (· * ·)) (e := (1 : R)) L L' g m relinked closed
+    (by rw [held, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, Semiring.one_mul, Semiring.mul_one])
+    fun a b same => by rw [← Semiring.one_mul a, ← undo_left, Semiring.mul_assoc, same, ← Semiring.mul_assoc, undo_left, Semiring.one_mul]).trans held
 
 theorem sign_flip_stays (g gi : R) (h : g * gi = 1) : g * (-1) * gi = -1 := by
   rw [OrderedFieldFacts.mul_neg, Semiring.mul_one, OrderedFieldFacts.neg_mul, h]

@@ -44,13 +44,13 @@ open CircleOp Lean.Grind
 @[moves_norm] theorem freshLook (k a b : Int) : FreshLook.circ k a b = circK k a b := rfl
 @[moves_norm] theorem eiPi (k a b : Int) : EIPi.circK k a b = circK k a b := rfl
 
-@[moves_norm] theorem groupsLie (p a b : Int) : GroupsLie.N p a b = circK p a b := rfl
+@[moves_norm] theorem groupsLie (p a b : Int) : GroupsLie.N p a b = circK p a b := (circK_eq_add_add_mul p a b).symm
 @[moves_norm] theorem fractalDials (a b : Int) : FractalDials.mulAdd a b = circK 1 a b := by
   rw [circK_one]; rfl
 
 /-! ## Copies over any field -/
 
-@[moves_norm] theorem fractionCore {α : Type} [Field α] (k a b : α) : FractionCore.opk k a b = circK k a b := rfl
+@[moves_norm] theorem fractionCore {α : Type} [Field α] (k a b : α) : FractionCore.opk k a b = circK k a b := (circK_eq_add_add_mul k a b).symm
 
 /-! ## Sums of brackets
 
