@@ -41,7 +41,7 @@
   exactly the statements that ψ^k is the k-th circle power and that
   the middle of the Pascal row vanishes mod p.
 
-  LIBRARY NOTE: the circle operation here lives on truncated power series (a different carrier), so it keeps its own circ on Trunc.
+  LIBRARY NOTE: the circle operation here is page 0.1's on truncated power series, with their own sum and cross term.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -254,8 +254,12 @@ structure Trunc where
   β : Int
 deriving DecidableEq
 
-/-- The circle operation: (1+p)(1+q) − 1 with x³ = 0. -/
-def circ (p q : Trunc) : Trunc := ⟨p.α + q.α, p.β + q.β + p.α * q.α⟩
+/-- The circle operation: (1+p)(1+q) − 1 with x³ = 0. It is page 0.1's, where two series make only the x² term together. -/
+def circ : Trunc → Trunc → Trunc :=
+  @CircleOp.composeWithCrossTerm Trunc ⟨fun p q => ⟨p.α + q.α, p.β + q.β⟩⟩ fun p q => ⟨0, p.α * q.α⟩
+
+/-- The circle operation, coefficient by coefficient. -/
+theorem circ_eq_mk (p q : Trunc) : circ p q = ⟨p.α + q.α, p.β + q.β + p.α * q.α⟩ := congrArg (Trunc.mk · _) (Int.add_zero _)
 
 /-- The k-fold circle-operation sum x ◯ x ◯ … ◯ x, i.e. (1 + x)^k − 1. -/
 def mpow : Nat → Trunc
@@ -268,7 +272,7 @@ theorem mpow_formula (k : Nat) : (mpow k).α = k ∧ 2 * (mpow k).β = k * (k - 
   | zero => simp [mpow]
   | succ k ih =>
     obtain ⟨h1, h2⟩ := ih
-    simp only [mpow, circ]
+    simp only [mpow, circ_eq_mk]
     constructor
     · rw [h1]; simp
     · simp only [Int.add_zero, Int.mul_one]

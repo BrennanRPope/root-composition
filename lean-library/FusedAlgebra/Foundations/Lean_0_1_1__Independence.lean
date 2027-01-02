@@ -92,9 +92,9 @@ theorem no_M1 :
   · intro h
     have := h ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩
     revert this; decide
-  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
-  · intro x; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
-  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ, TwoByTwoMatrix.add, TwoByTwoMatrix.mul, TwoByTwoMatrix.neg] <;> constructive_ring
+  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ_eq_add_add_mul, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
+  · intro x; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ_eq_add_add_mul, TwoByTwoMatrix.add, TwoByTwoMatrix.mul] <;> constructive_ring
+  · intro x y z; apply TwoByTwoMatrix.ext <;> simp only [matOps, TwoByTwoMatrix.circ_eq_add_add_mul, TwoByTwoMatrix.add, TwoByTwoMatrix.mul, TwoByTwoMatrix.neg] <;> constructive_ring
 
 /-! ## No M2: a commutative product that is not associative -/
 
@@ -109,8 +109,11 @@ def Tri.mul (u v : Tri) : Tri :=
   ⟨u.p * v.p, u.p * v.q + u.q * v.p + u.r * v.r, u.p * v.r + u.r * v.p + u.q * v.q⟩
 def Tri.add (u v : Tri) : Tri := ⟨u.p + v.p, u.q + v.q, u.r + v.r⟩
 def Tri.neg (u : Tri) : Tri := ⟨-u.p, -u.q, -u.r⟩
+/-- The operation on triples: page 0.1's, with their own sum and their product for its cross term. -/
+def Tri.circ : Tri → Tri → Tri := @CircleOp.composeWithCrossTerm Tri ⟨Tri.add⟩ Tri.mul
+theorem Tri.circ_eq_add_add_mul (u v : Tri) : Tri.circ u v = Tri.add (Tri.add u v) (Tri.mul u v) := rfl
 def triOps : Ops Tri :=
-  ⟨⟨0, 0, 0⟩, Tri.add, Tri.neg, fun u v => Tri.add (Tri.add u v) (Tri.mul u v), ⟨-1, 0, 0⟩⟩
+  ⟨⟨0, 0, 0⟩, Tri.add, Tri.neg, Tri.circ, ⟨-1, 0, 0⟩⟩
 
 theorem Tri.ext' {u v : Tri} (h1 : u.p = v.p) (h2 : u.q = v.q) (h3 : u.r = v.r) : u = v := by
   cases u; cases v; simp_all
@@ -122,11 +125,11 @@ theorem no_M2 :
   · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> constructive_ring
   · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> constructive_ring
   · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.neg] <;> constructive_ring
-  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
+  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.circ_eq_add_add_mul, Tri.add, Tri.mul] <;> constructive_ring
   · intro h
     have := h ⟨0, 1, 0⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩
     revert this; decide
-  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
-  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul, Tri.neg] <;> constructive_ring
+  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.circ_eq_add_add_mul, Tri.add, Tri.mul] <;> constructive_ring
+  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.circ_eq_add_add_mul, Tri.add, Tri.mul, Tri.neg] <;> constructive_ring
 
 end CircFound.Independence

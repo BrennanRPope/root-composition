@@ -192,10 +192,16 @@ variable {R : Type} [CommRing R]
 def jmul (x y : Jet2 R) : Jet2 R :=
   ⟨x.c0 * y.c0, x.c0 * y.c1 + x.c1 * y.c0, x.c0 * y.c2 + x.c1 * y.c1 + x.c2 * y.c0⟩
 
-/-- The circle operation in R[ε]/(ε³): x + y + xy. -/
-def jma (x y : Jet2 R) : Jet2 R :=
-  ⟨x.c0 + y.c0 + x.c0 * y.c0, x.c1 + y.c1 + (x.c0 * y.c1 + x.c1 * y.c0),
-   x.c2 + y.c2 + (x.c0 * y.c2 + x.c1 * y.c1 + x.c2 * y.c0)⟩
+/-- Jets add coefficient by coefficient. -/
+instance : Add (Jet2 R) := ⟨fun x y => ⟨x.c0 + y.c0, x.c1 + y.c1, x.c2 + y.c2⟩⟩
+
+/-- The circle operation in R[ε]/(ε³): x + y + xy, page 0.1's with the jet product for its cross term. -/
+def jma : Jet2 R → Jet2 R → Jet2 R := composeWithCrossTerm jmul
+
+/-- The operation on jets, coefficient by coefficient. -/
+theorem jma_eq_mk (x y : Jet2 R) :
+    jma x y = ⟨x.c0 + y.c0 + x.c0 * y.c0, x.c1 + y.c1 + (x.c0 * y.c1 + x.c1 * y.c0),
+      x.c2 + y.c2 + (x.c0 * y.c2 + x.c1 * y.c1 + x.c2 * y.c0)⟩ := rfl
 
 /-- The jet product is the product of functions: second-order Leibniz,
     (fg)'' = f''g + 2f'g' + fg'' (with f'' = 2·c2). -/
@@ -208,7 +214,7 @@ theorem jma_lift (x y : Jet2 R) :
     jmul ⟨1 + x.c0, x.c1, x.c2⟩ ⟨1 + y.c0, y.c1, y.c2⟩
       = ⟨1 + (jma x y).c0, (jma x y).c1, (jma x y).c2⟩ := by
   obtain ⟨a, b, c⟩ := x; obtain ⟨d, e, f⟩ := y
-  simp only [jmul, jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
+  simp only [jmul, jma_eq_mk, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- **Jet order = cube depth.** Three relative 2-jets (no constant term)
     the circle operation to their sum plus the three pair corners; the triple corner, which
@@ -216,7 +222,7 @@ theorem jma_lift (x y : Jet2 R) :
 theorem cube_depth_two (a₁ b₁ a₂ b₂ a₃ b₃ : R) :
     jma ⟨0, a₁, b₁⟩ (jma ⟨0, a₂, b₂⟩ ⟨0, a₃, b₃⟩)
       = ⟨0, a₁ + a₂ + a₃, (b₁ + b₂ + b₃) + (a₁ * a₂ + a₁ * a₃ + a₂ * a₃)⟩ := by
-  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
+  simp only [jma_eq_mk, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- At order 1 only layer 1 survives: relative jets just add. -/
 theorem cube_depth_one (a₁ a₂ a₃ : R) :
@@ -226,7 +232,7 @@ theorem cube_depth_one (a₁ a₂ a₃ : R) :
 /-- **No wall in jet space.** A relative jet ν has the finite way back
     −ν + ν² (the geometric series stops because ε³ = 0). -/
 theorem nilpotent_inverse (a b : R) : jma ⟨0, a, b⟩ ⟨0, -a, -b + a * a⟩ = ⟨0, 0, 0⟩ := by
-  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
+  simp only [jma_eq_mk, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 end Jet2Ring
 

@@ -68,8 +68,14 @@ structure Level (R V : Type) where
   one : V
   smul : R → V → V
 
-/-- The operation on a level: x ∘ₖ y = x + y + k·xy. -/
-def circ {R V : Type} (L : Level R V) (k : R) (x y : V) : V := L.add (L.add x y) (L.smul k (L.mul x y))
+/-- The operation on a level: x ∘ₖ y = x + y + k·xy. It is page 0.1's, with the level's own sum and with k times its product for
+    the cross term, so every level up the ladder shares one operation and differs only in that term. -/
+def circ {R V : Type} (L : Level R V) (k : R) : V → V → V :=
+  @CircleOp.composeWithCrossTerm V ⟨L.add⟩ fun x y => L.smul k (L.mul x y)
+
+/-- The operation in the named pieces of a level. -/
+theorem circ_eq_add_add_smul_mul {R V : Type} (L : Level R V) (k : R) (x y : V) :
+    circ L k x y = L.add (L.add x y) (L.smul k (L.mul x y)) := rfl
 
 /-- Cayley–Dickson doubling: (a, b)(c, d) = (ac − d̄b, da + bc̄), (a, b)‾ = (ā, −b). -/
 def dbl {R V : Type} (L : Level R V) : Level R (V × V) where
@@ -193,7 +199,7 @@ def bq (R : Type) [CommRing R] := tdbl (qt R)
     forms outgrew memory there before it kept its monomials in order. -/
 macro "cparts" : tactic =>
   `(tactic| (simp only [Doubling.cx, Doubling.qt, Doubling.oc, Doubling.se, Doubling.bq, Doubling.tdbl,
-      Doubling.dbl, Doubling.base, Doubling.circ, Prod.mk.injEq]
+      Doubling.dbl, Doubling.base, Doubling.circ_eq_add_add_smul_mul, Prod.mk.injEq]
              repeat' apply And.intro
              all_goals (first | trivial | constructive_ring)))
 
@@ -412,14 +418,18 @@ theorem wedge_part (a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
   simp only [sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 /-- The operation on two vectors: a ∘ₖ b acting on x. -/
-def vcirc (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) : Pair :=
-  sp a1 a2 a3 x + sp b1 b2 b3 x + psc k (sp a1 a2 a3 (sp b1 b2 b3 x))
+def vcirc (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) : Pair → Pair :=
+  @CircleOp.composeWithCrossTerm (Pair → Pair) ⟨fun f g x => f x + g x⟩ (fun f g x => psc k (f (g x))) (sp a1 a2 a3) (sp b1 b2 b3)
+
+/-- The operation on two vectors' actions, at a pair. -/
+theorem vcirc_eq_add_add_psc (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
+    vcirc k a1 a2 a3 b1 b2 b3 x = sp a1 a2 a3 x + sp b1 b2 b3 x + psc k (sp a1 a2 a3 (sp b1 b2 b3 x)) := rfl
 
 /-- The operation on vectors: a + b + k(a·b) − k(a ∧ b). -/
 theorem vector_circ (k a1 a2 a3 b1 b2 b3 : Moves.Fraction) (x : Pair) :
     vcirc k a1 a2 a3 b1 b2 b3 x =
       sp a1 a2 a3 x + sp b1 b2 b3 x + psc (k * (a1 * b1 + a2 * b2 + a3 * b3)) x +
         psc (-k) (bv (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) x) := by
-  simp only [vcirc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
+  simp only [vcirc_eq_add_add_psc, sp, bv, qi, qj, qk, s1, s2, s3, psc, Z.flip, conjugate]; ext <;> simp <;> constructive_arith
 
 end NumberJobs

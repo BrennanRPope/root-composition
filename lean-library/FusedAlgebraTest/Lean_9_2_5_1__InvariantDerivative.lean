@@ -16,3 +16,6 @@ def twoParts (x : DualNumber Int) : Int × Int := (x.value, x.tangent)
 #guard twoParts ((⟨2, 1⟩ : DualNumber Int) ^ 3) = (8, 12) ∧ twoParts ((⟨2, 1⟩ : DualNumber Int) ^ 0) = (1, 0)
 -- Whole numbers have no second part.
 #guard twoParts 4 = (4, 0) ∧ twoParts ((-4 : Int) : DualNumber Int) = (-4, 0) ∧ twoParts ((3 : Nat) • (⟨2, 1⟩ : DualNumber Int)) = (6, 3)
+
+-- The operation on dial 2: 3 + 4 + 2·12 = 31, and the second part is 1 + 1 + 2·(3 + 4).
+#guard twoParts (DualNumber.compose 2 (⟨3, 1⟩ : DualNumber Int) ⟨4, 1⟩) = (31, 16)

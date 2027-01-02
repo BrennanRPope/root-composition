@@ -69,8 +69,12 @@ def umul (p q : R) (a b : R × R) : R × R :=
 def uadd (a b : R × R) : R × R := (a.1 + b.1, a.2 + b.2)
 
 /-- The operation on the new level: a ∘ₖ b = a + b + k·ab. -/
-def ucirc (p q k : R) (a b : R × R) : R × R :=
-  uadd (uadd a b) (k * (umul p q a b).1, k * (umul p q a b).2)
+def ucirc (p q k : R) : R × R → R × R → R × R :=
+  @CircleOp.composeWithCrossTerm _ ⟨uadd⟩ fun a b => (k * (umul p q a b).1, k * (umul p q a b).2)
+
+/-- The operation in the named pieces of this page. -/
+theorem ucirc_eq_uadd_uadd_mk (p q k : R) (a b : R × R) :
+    ucirc p q k a b = uadd (uadd a b) (k * (umul p q a b).1, k * (umul p q a b).2) := rfl
 
 /-- The reading down to the old values that sends u to r. -/
 def down (r : R) (a : R × R) : R := a.1 + a.2 * r
@@ -97,8 +101,12 @@ def dnorm (s : R) (x : (R × R) × (R × R)) : R :=
   x.1.1 * x.1.1 + x.1.2 * x.1.2 - s * (x.2.1 * x.2.1 + x.2.2 * x.2.2)
 
 /-- The operation on complex values. -/
-def ccirc (k : R) (a b : R × R) : R × R :=
-  (a.1 + b.1 + k * (cmul a b).1, a.2 + b.2 + k * (cmul a b).2)
+def ccirc (k : R) : R × R → R × R → R × R :=
+  @CircleOp.composeWithCrossTerm _ ⟨uadd⟩ fun a b => (k * (cmul a b).1, k * (cmul a b).2)
+
+/-- The operation on complex values, part by part. -/
+theorem ccirc_eq_mk (k : R) (a b : R × R) :
+    ccirc k a b = (a.1 + b.1 + k * (cmul a b).1, a.2 + b.2 + k * (cmul a b).2) := rfl
 
 /-- Two complex cells: a + b·i + c·j + d·ij with i, j commuting, i² = j² = −1. -/
 def pmul (x y : R × R × R × R) : R × R × R × R :=
@@ -131,8 +139,8 @@ end Defs
 set_option hygiene false in
 /-- Unfold this file's products, split pairs into parts, and let `constructive_ring` do each part (no choice). -/
 macro "gparts" : tactic =>
-  `(tactic| (simp only [GainLose.umul, GainLose.uadd, GainLose.ucirc, GainLose.down, GainLose.cmul,
-      GainLose.cconj, GainLose.dmul, GainLose.ell, GainLose.dread, GainLose.dnorm, GainLose.ccirc,
+  `(tactic| (simp only [GainLose.umul, GainLose.uadd, GainLose.ucirc_eq_uadd_uadd_mk, GainLose.down, GainLose.cmul,
+      GainLose.cconj, GainLose.dmul, GainLose.ell, GainLose.dread, GainLose.dnorm, GainLose.ccirc_eq_mk,
       GainLose.pmul, GainLose.syncRead, GainLose.antiRead, GainLose.qmul, GainLose.qi, GainLose.qj,
       Prod.mk.injEq] at *
              repeat' apply And.intro
@@ -176,7 +184,7 @@ theorem down_circ (p q k r : R) (h : r * r = p * r + q) (a b : R × R) :
     down r (ucirc p q k a b) = down r a + down r b + k * (down r a * down r b) := by
   have hm := (down_mul_iff p q r).2 h a b
   simp only [down] at hm
-  simp only [down, ucirc, uadd]
+  simp only [down, ucirc_eq_uadd_uadd_mk, uadd]
   calc a.1 + b.1 + k * (umul p q a b).1 + (a.2 + b.2 + k * (umul p q a b).2) * r
       = a.1 + a.2 * r + (b.1 + b.2 * r) + k * ((umul p q a b).1 + (umul p q a b).2 * r) := by constructive_ring
     _ = a.1 + a.2 * r + (b.1 + b.2 * r) + k * ((a.1 + a.2 * r) * (b.1 + b.2 * r)) := by rw [hm]
