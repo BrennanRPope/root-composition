@@ -6,9 +6,9 @@
 
   The physics half of `Lean_9_2_5__MovesBridges`: some physics pages have a name of their own for the dial operation, and
   each gets one `moves_norm` bridge to the core `CircleOp.circK`, so `view_as_composition_normal_form` brings it into the one
-  written form. Each bridge is `rfl` (or `circK_one` first), because the name stands for the core definition. The chemists'
-  formula in `ChemRates.landNum` is the exception: it is written the way the literature writes it, and the bridge shows it is
-  the operation.
+  written form. Each bridge is `rfl` (or `circK_one` first), because the name stands for the core definition. `ChemRates.landNum`
+  is the exception: it is the top half of the two-dial formula, written out beside its bottom half `landDen`, and the bridge shows
+  that alone it is the operation.
 
   Left out on purpose: TurnsBuilt.circ (rung one, section Once) is written over a ring that need not commute, so it is
   the non-commutative operation, not a copy of the commutative one.

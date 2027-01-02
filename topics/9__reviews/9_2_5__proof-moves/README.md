@@ -312,7 +312,7 @@ declared alone in `Lean_9_2_5__MovesNorm`. ProofMoves marks `circ = circK 1`, th
 copies, and the slope and intercept of a lifted line. `Lean_9_2_5__MovesBridges`, and `Lean_9_2_5__PhysicsBridges` in the physics package, add one bridge for each
 page's own name (FreshLook, EIPi, Tunnelling, AlgebraicJoint, ReadingsFromCore, TurnsBuilt and its clock,
 NoSharedZero's two, FractionCore, GroupsLie, FractalDials, ChemRates and LeaningHelix), so those files keep their own name and still meet the rest in one form. Since Jan 2, 2027 each name stands for the
-one definition on page 0.1 instead of writing the formula out again, except `ChemRates.landNum`, which is the chemists' own formula. Their base facts cite the one proof there. Page 0.4.4's `circN` writes the
+one definition on page 0.1 instead of writing the formula out again, except `ChemRates.landNum`, which is the top half of the two-dial formula and is written beside its bottom half. Their base facts cite the one proof there. Page 0.4.4's `circN` writes the
 dial in front for values that need not commute, and is this operation wherever the dial slides past the first element
 (`CircleOp.LawNonComm.circN_eq_circK_of_comm`), so its bridge carries that condition. On matrices, number levels and series cut
 short, the operation is `CircleOp.composeWithCrossTerm` with a cross term of its own ([the core](9_2_5_9__core/README.md)).

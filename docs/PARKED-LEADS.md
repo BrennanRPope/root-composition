@@ -249,15 +249,18 @@ this page doesn't apply to them: each comes back by its own.
   parts trade a share at each point that it meets. Its weight is the share times how often it meets a point, times how well
   the points' *leans* agree (a lean is the turn between a point's left and right zeros). That is the electron's known touch
   with the Higgs field, in the project's words, and the share goes in by hand. On paper it holds at every speed tried. What
-  failed is the source of the agreement. A straight pull (core result 2.11) can't hold the size of a lean that is an arrow,
-  which fits page [3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md).
-  On leans that are numbers it leaves no heavy ripple, so no Higgs particle. On leans that are marks on a dial, whole
+  failed is the source of the agreement. The pull tried first is straight, the form that core result 2.11
+  gives for clocks that show whole numbers. On leans that are arrows, nothing in such a pull holds their size, by a short argument on paper.
+  Page [3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md)
+  proves a case close to it, for whole-number arrows of length five: a step that hides its order from a far step that adds weighted
+  pages, and that reads both its own arrow and a neighbour's, doesn't hold the length of the arrow it writes. That page says nothing yet about the clocks of 2.11.
+  On leans that are numbers a straight pull leaves no heavy ripple, so no Higgs particle. On leans that are marks on a dial, whole
   strengths let a slip run wild or die out after one to three points (every dial from 3 to 24 marks, three directions). The pull
   that does work is the known one of a field of fixed length. Its ripple comes out at 141 GeV alone and about 172 with the
   top quark (one loop, points a Planck length apart), against 125.20 ± 0.11 measured.
 - **Pages:** none in the repo. Paper and small runs only.
 - **Lean:** none for this lead. [`Lean_3_3_3_4_27__HeldLength`](../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_27__HeldLength.lean)
-  is the result that bounds it.
+  is the nearest result. It proves the case named above for one step, and not that every straight pull on leans fails.
 - **Novelty:** known physics in other words (the Higgs mechanism, the triviality bound). The check of whole strengths on
   dials is small and hasn't been searched for in print.
 - **Back when:** there is a reason, other than fitting, for the gap between two neighbours' zeros to have an action that turns an

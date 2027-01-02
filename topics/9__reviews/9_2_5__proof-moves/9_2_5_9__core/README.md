@@ -67,13 +67,19 @@ Pages keep their own names for these, and each name stands for the one definitio
 `circK` stays the everyday name on a dial. Its formula is also written out where it is defined, because proofs all over the
 library open it in one step, and `circK_eq_composeWithCrossTerm` says the two are the same by definition.
 
-Two kinds of formula are left as they are, on purpose:
+Three kinds of formula are left as they are, on purpose:
 
 - **A formula that another field wrote.** Two bound molecules, two drugs, two enzyme sites and two solitons each come with a
   formula from their own literature, 1 + a + b + ω·a·b or close to it. It stays in that form, and a theorem beside it says that it is the operation
   (`bind2_is_circK`, `ci_is_circK`, `Z2_dial`). Defining it as the operation would leave nothing to check.
 - **Composing on two dials,** (a + b + p·a·b)/(1 − q·a·b). It has a second number underneath, so it isn't a cross term. It is the
   product of two pairs (`QuadraticPair.mulOnDials`), written out again on several pages (Next steps).
+  `ChemRates.landNum` is the top half of that formula, kept beside its bottom half `landDen` so that second-order rates can be said
+  without dividing. Alone, the top half is the operation (`Moves.Bridges.chemRates`), and it stays with the formula it is half of.
+- **The operation worked out one multiply-and-add at a time.** `Numerical.hornerCirc` takes in each link b by
+  acc ↦ acc·(1 + b) + b, which is Horner's step. Page [7.2.5](../../../7__pure-math/7_2_5__numerical-analysis/README.md) is about that form, because it is how a
+  computer works a chain out, and `Numerical.hornerCirc_eq` proves that it gives acc ◯ the chain's aggregate. Written as a
+  setting, the one multiply and one add would be out of sight.
 
 **A chain is not its aggregate.** Three words, one meaning each:
 
