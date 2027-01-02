@@ -71,10 +71,10 @@ Three kinds of formula are left as they are, on purpose:
 
 - **A formula that another field wrote.** Two bound molecules, two drugs, two enzyme sites and two solitons each come with a
   formula from their own literature, 1 + a + b + ω·a·b or close to it. It stays in that form, and a theorem beside it says that it is the operation
-  (`bind2_is_circK`, `ci_is_circK`, `Z2_dial`). Defining it as the operation would leave nothing to check.
+  (`bind2_is_circK`, `ci_is_circK`, `Z2_dial`; on two dials `vel_eq_composeOnTwoDials`, `stokes_eq_composeOnTwoDials`, `hamS_eq_composeOnTwoDials`). Defining it as the operation would leave nothing to check.
 - **Composing on two dials,** (a + b + k·a·b)/(1 − d·a·b). It has a second number underneath, so it isn't a cross term. It is the operation
   on dial 1 run on other numbers, `QuadraticNumber k d`, and read once as a value, `composeOnTwoDials` ([page
-  0.1.9](../../../0__trunk/0_1_9__aggregate/README.md#two-dials-a-number-system-then-one-reading)). Some pages still write its product out (Next steps).
+  0.1.9](../../../0__trunk/0_1_9__aggregate/README.md#two-dials-a-number-system-then-one-reading), which also lists the pages whose products are settings of it).
   `ChemRates.landNum` is the top half of that formula, kept beside its bottom half `landDen` so that second-order rates can be said
   without dividing. Alone, the top half is the operation (`Moves.Bridges.chemRates`), and it stays with the formula it is half of.
 - **The operation worked out one multiply-and-add at a time.** `Numerical.hornerCirc` takes in each link b by
@@ -380,8 +380,9 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **The product on two dials, once.** The five pages that wrote out (a + b + k·a·b)/(1 − d·a·b) now read `composeOnTwoDials`. The product of two
-  numbers on two dials is still written out on several pages, and they could read `QuadraticNumber`.
+- **The product on two dials, once.** The five pages that wrote out (a + b + k·a·b)/(1 − d·a·b) now read `composeOnTwoDials`, and nine
+  products that left a dial open now read `QuadraticNumber`. Still written out: products at one fixed pair of dials (complex, split, dual and the
+  triangle grid's numbers as bare pairs, mostly on physics pages), and `mulS` on page 0.7, which sits below that file.
 - **Cancelling in place of an undo.** The closed-loop reading now asks only that composing with its first place can be cancelled, so
   whole numbers will do. The same could go for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and
   `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).

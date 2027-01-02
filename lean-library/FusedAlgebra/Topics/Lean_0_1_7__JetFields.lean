@@ -53,6 +53,7 @@
   FusedAlgebra.Topics.Lean_0_1_7__JetFields to FusedAlgebra.lean's imports.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
@@ -75,26 +76,30 @@ structure WDual (R : Type) where
 section WDualRing
 variable {R : Type} [CommRing R]
 
-/-- Multiplication in R[ε]/(ε² − kε). -/
+/-- Multiplication in R[ε]/(ε² − kε): the numbers of dials k and 0 (page 0.1.9). -/
 def wmul (k : R) (x y : WDual R) : WDual R :=
-  ⟨x.re * y.re, x.re * y.du + x.du * y.re + k * x.du * y.du⟩
+  let product : QuadraticNumber k 0 := ⟨x.re, x.du⟩ * ⟨y.re, y.du⟩
+  ⟨product.re, product.im⟩
 
-theorem wmul_comm (k : R) (x y : WDual R) : wmul k x y = wmul k y x := by
-  obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y
-  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
+/-- The product, part by part. -/
+theorem wmul_eq_mk (k : R) (x y : WDual R) : wmul k x y = ⟨x.re * y.re, x.re * y.du + x.du * y.re + k * x.du * y.du⟩ := by
+  simp only [wmul, QuadraticNumber.mul_re, QuadraticNumber.mul_im, WDual.mk.injEq]; constructor <;> first | trivial | constructive_ring
+
+theorem wmul_comm (k : R) (x y : WDual R) : wmul k x y = wmul k y x :=
+  congrArg (fun z : QuadraticNumber k 0 => (⟨z.re, z.im⟩ : WDual R)) (QuadraticNumber.mul_comm ⟨x.re, x.du⟩ ⟨y.re, y.du⟩)
 
 theorem wmul_assoc (k : R) (x y z : WDual R) :
-    wmul k (wmul k x y) z = wmul k x (wmul k y z) := by
-  obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y; obtain ⟨e, f⟩ := z
-  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
+    wmul k (wmul k x y) z = wmul k x (wmul k y z) :=
+  congrArg (fun z : QuadraticNumber k 0 => (⟨z.re, z.im⟩ : WDual R))
+    (QuadraticNumber.mul_assoc ⟨x.re, x.du⟩ ⟨y.re, y.du⟩ ⟨z.re, z.du⟩)
 
 /-- ε² = kε: the corner weight is the square of the infinitesimal. -/
 theorem eps_sq (k : R) : wmul k ⟨0, 1⟩ ⟨0, 1⟩ = ⟨0, k⟩ := by
-  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
+  simp only [wmul_eq_mk, WDual.mk.injEq]; constructor <;> constructive_ring
 
 /-- **Units multiply by the circle operation**: (1 + aε)(1 + bε) = 1 + (a ◯[k] b)ε. -/
 theorem units_circK (k a b : R) : wmul k ⟨1, a⟩ ⟨1, b⟩ = ⟨1, circK k a b⟩ := by
-  simp only [wmul, circK, WDual.mk.injEq]; constructor <;> constructive_ring
+  simp only [wmul_eq_mk, circK, WDual.mk.injEq]; constructor <;> constructive_ring
 
 /-- With weight 1 the units multiply by the plain circle operation. -/
 theorem units_circ (a b : R) : wmul 1 ⟨1, a⟩ ⟨1, b⟩ = ⟨1, circ a b⟩ := by
@@ -113,7 +118,7 @@ def twoPt (k : R) (x : WDual R) : R × R := (x.re, x.re + k * x.du)
 theorem twoPt_mul (k : R) (x y : WDual R) :
     twoPt k (wmul k x y) = ((twoPt k x).1 * (twoPt k y).1, (twoPt k x).2 * (twoPt k y).2) := by
   obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y
-  simp only [twoPt, wmul, Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
+  simp only [twoPt, wmul_eq_mk, Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 /-- At weight 0 the two points coincide: the secant has become the tangent. -/
 theorem twoPt_weight_zero (x : WDual R) : twoPt 0 x = (x.re, x.re) := by
@@ -124,11 +129,11 @@ theorem twoPt_weight_zero (x : WDual R) : twoPt 0 x = (x.re, x.re) := by
     R[ε]/(ε² − hε)). The forward difference of a product is that ε-part. -/
 theorem diff_leibniz (h f₀ f' g₀ g' : R) :
     (f₀ + h * f') * (g₀ + h * g') = f₀ * g₀ + h * (wmul h ⟨f₀, f'⟩ ⟨g₀, g'⟩).du := by
-  simp only [wmul]; constructive_ring
+  simp only [wmul_eq_mk]; constructive_ring
 
 /-- The dual numbers have no wall: 1 + aε always has the inverse 1 − aε. -/
 theorem dual_inverse (a : R) : wmul 0 ⟨1, a⟩ ⟨1, -a⟩ = ⟨1, 0⟩ := by
-  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
+  simp only [wmul_eq_mk, WDual.mk.injEq]; constructor <;> constructive_ring
 
 end WDualRing
 
@@ -156,7 +161,7 @@ theorem wall_no_inverse (k a : K) (hw : 1 + k * a = 0) (y : WDual K) :
     wmul k ⟨1, a⟩ y ≠ ⟨1, 0⟩ := by
   intro h
   have h2 := congrArg (fun z => z.re + k * z.du) h
-  simp only [wmul] at h2
+  simp only [wmul_eq_mk] at h2
   have e : 1 * y.re + k * (1 * y.du + a * y.re + k * a * y.du)
       = (1 + k * a) * (y.re + k * y.du) := by constructive_ring
   rw [e, hw] at h2
@@ -168,7 +173,7 @@ theorem wall_no_inverse (k a : K) (hw : 1 + k * a = 0) (y : WDual K) :
 /-- Off the wall, the inverse under the circle operation with dial k is −a/(1 + ka). -/
 theorem off_wall_inverse (k a : K) (hw : 1 + k * a ≠ 0) :
     wmul k ⟨1, a⟩ ⟨1, -a / (1 + k * a)⟩ = ⟨1, 0⟩ := by
-  simp only [wmul, WDual.mk.injEq]
+  simp only [wmul_eq_mk, WDual.mk.injEq]
   have hq : -a / (1 + k * a) * (1 + k * a) = -a := OrderedFieldFacts.div_mul_cancel hw
   refine ⟨by constructive_ring, ?_⟩
   calc 1 * (-a / (1 + k * a)) + a * 1 + k * a * (-a / (1 + k * a))

@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DiffGeometry
@@ -35,38 +36,43 @@ open scoped CircleOp
 
 /-! ## 1. The three conics and the central chart -/
 
-/-- A turn of the conic t² + Kx² = 1, as the pair (c, s) = (t, x) of the image of (1, 0). -/
-def rmul (K : Int) (u v : Int × Int) : Int × Int := (u.1 * v.1 - K * u.2 * v.2, u.2 * v.1 + u.1 * v.2)
+/-- A turn of the conic t² + Kx² = 1, as the pair (c, s) = (t, x) of the image of (1, 0): the numbers of dials 0 and K (page 0.1.9). -/
+def rmul (K : Int) (u v : Int × Int) : Int × Int :=
+  (QuadraticNumber.ofPair u * QuadraticNumber.ofPair v : QuadraticNumber 0 K).toPair
+
+/-- The turn, part by part. -/
+theorem rmul_eq_mk (K : Int) (u v : Int × Int) : rmul K u v = (u.1 * v.1 - K * u.2 * v.2, u.2 * v.1 + u.1 * v.2) := by
+  rw [rmul, QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- The form t² + Kx². -/
 def form (K : Int) (u : Int × Int) : Int := u.1 * u.1 + K * u.2 * u.2
 
 /-- Turns keep the conic: form(uv) = form(u)·form(v). -/
 theorem conic_form_of_product_equal_product_of_conic_forms (K : Int) (u v : Int × Int) : form K (rmul K u v) = form K u * form K v := by
-  simp only [form, rmul]; constructive_ring
+  simp only [form, rmul_eq_mk]; constructive_ring
 
-theorem rmul_comm (K : Int) (u v : Int × Int) : rmul K u v = rmul K v u := by
-  simp only [rmul]; ext <;> simp <;> constructive_ring
+theorem rmul_comm (K : Int) (u v : Int × Int) : rmul K u v = rmul K v u :=
+  congrArg QuadraticNumber.toPair (QuadraticNumber.mul_comm (.ofPair u) (.ofPair v))
 
-theorem rmul_assoc (K : Int) (u v w : Int × Int) : rmul K (rmul K u v) w = rmul K u (rmul K v w) := by
-  simp only [rmul]; ext <;> simp <;> constructive_ring
+theorem rmul_assoc (K : Int) (u v w : Int × Int) : rmul K (rmul K u v) w = rmul K u (rmul K v w) :=
+  congrArg QuadraticNumber.toPair (QuadraticNumber.mul_assoc (.ofPair u) (.ofPair v) (.ofPair w))
 
 theorem rmul_one (K : Int) (u : Int × Int) : rmul K u (1, 0) = u := by
-  simp only [rmul]; ext <;> simp
+  simp only [rmul_eq_mk]; ext <;> simp
 
 /-- Central chart, cleared of denominators: if s₁ = r₁c₁ and s₂ = r₂c₂ then the turned point
     has x = c₁c₂(r₁ + r₂) and t = c₁c₂(1 − K r₁ r₂), so x/t = F(0, K)(r₁, r₂). -/
 theorem central_chart (K c1 c2 r1 r2 : Int) :
     rmul K (c1, r1 * c1) (c2, r2 * c2) = (c1 * c2 * (1 - K * r1 * r2), c1 * c2 * (r1 + r2)) := by
-  simp only [rmul]; ext <;> simp <;> constructive_ring
+  simp only [rmul_eq_mk]; ext <;> simp <;> constructive_ring
 
 /-- The same with the chart point written as (1, r): (1, r₁)(1, r₂) = (1 − K r₁r₂, r₁ + r₂). -/
 theorem central_chart_unit (K r1 r2 : Int) : rmul K (1, r1) (1, r2) = (1 - K * r1 * r2, r1 + r2) := by
-  simp only [rmul]; ext <;> simp
+  simp only [rmul_eq_mk]; ext <;> simp
 
 /-- Flat case K = 0: the line t = 1 is carried to itself and chart values add (Galilean shear). -/
 theorem flat_adds (s1 s2 : Int) : rmul 0 (1, s1) (1, s2) = (1, s1 + s2) := by
-  simp only [rmul]; ext <;> simp
+  simp only [rmul_eq_mk]; ext <;> simp
 
 /-- Sphere K = 1: the unit circle is closed under turns (complex multiplication). -/
 theorem sphere_closed (c1 s1 c2 s2 : Int) (h1 : c1 * c1 + s1 * s1 = 1) (h2 : c2 * c2 + s2 * s2 = 1) :
@@ -181,7 +187,8 @@ theorem cr_den (P Q u x : Int) (hu : u * P = 1) : Q * (x - P) = -(P * Q) * (1 - 
 /-- The lens multiplies under the operation (numerator form): with p = −(u+v), q = uv,
     1 − qab − v(a + b + pab) = (1 − va)(1 − vb). -/
 theorem lens_factor (u v a b : Int) :
-    1 - (u * v) * a * b - v * (a + b + (-(u + v)) * a * b) = (1 - v * a) * (1 - v * b) := by constructive_ring
+    1 - (u * v) * a * b - v * (a + b + (-(u + v)) * a * b) = (1 - v * a) * (1 - v * b) := by
+  rw [← circK_eq_add_add_mul, Int.mul_comm u v, Int.add_comm u v]; exact QuadraticNumber.distance_of_composition_from_value_without_undo_equal_product_of_distances v u a b
 
 /-! ## 5. The circle operation in the upper half plane -/
 

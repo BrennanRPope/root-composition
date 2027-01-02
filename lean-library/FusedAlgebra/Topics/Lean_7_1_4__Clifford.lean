@@ -34,6 +34,7 @@
        p + q ≤ 8 only (0,0), (0,1), (0,2) (R, C, H) have no blade squaring to +1.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Topics.Lean_7_1_3__GroupsLie
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 
@@ -94,7 +95,7 @@ theorem B4.theta_sq (p q : Int) : B4.mul p q ⟨0, 0, 0, 1⟩ ⟨0, 0, 0, 1⟩ =
 theorem B4.even_is_tmul (p q x y z w : Int) :
     B4.mul p q ⟨x, 0, 0, y⟩ ⟨z, 0, 0, w⟩ =
       ⟨(GroupsLie.tmul p q (x, y) (z, w)).1, 0, 0, (GroupsLie.tmul p q (x, y) (z, w)).2⟩ := by
-  apply B4.ext' <;> simp only [B4.mul, GroupsLie.tmul] <;> constructive_arith
+  apply B4.ext' <;> simp only [B4.mul, GroupsLie.tmul_eq_mk] <;> constructive_arith
 
 /-- Two lifts multiply to the landscape law: (1 + aθ)(1 + bθ) = (1 − qab) + (a + b + pab)θ. -/
 theorem B4.lift_mul (p q a b : Int) :
@@ -115,7 +116,7 @@ def tconj (p : Int) (u : Int × Int) : Int × Int := (u.1 + p * u.2, -u.2)
 
 theorem tconj_mul (p q : Int) (u v : Int × Int) :
     tconj p (GroupsLie.tmul p q u v) = GroupsLie.tmul p q (tconj p u) (tconj p v) := by
-  simp only [tconj, GroupsLie.tmul]; ext <;> simp <;> constructive_arith
+  simp only [tconj, GroupsLie.tmul_eq_mk]; ext <;> simp <;> constructive_arith
 
 theorem tconj_tconj (p : Int) (u : Int × Int) : tconj p (tconj p u) = u := by
   simp only [tconj]; ext <;> simp <;> constructive_arith
@@ -123,16 +124,16 @@ theorem tconj_tconj (p : Int) (u : Int × Int) : tconj p (tconj p u) = u := by
 /-- X·X̄ is the scalar x² + pxy + qy² (the norm form, = the rate form). -/
 theorem mul_tconj (p q : Int) (u : Int × Int) :
     GroupsLie.tmul p q u (tconj p u) = (u.1 * u.1 + p * u.1 * u.2 + q * u.2 * u.2, 0) := by
-  simp only [tconj, GroupsLie.tmul]; ext <;> simp <;> constructive_arith
+  simp only [tconj, GroupsLie.tmul_eq_mk]; ext <;> simp <;> constructive_arith
 
 /-- The lift times its conjugate is the rate V(a) = 1 + pa + qa². -/
 theorem lift_tconj (p q a : Int) :
     GroupsLie.tmul p q (1, a) (tconj p (1, a)) = (1 + p * a + q * a * a, 0) := by
-  simp only [tconj, GroupsLie.tmul]; ext <;> simp <;> constructive_arith
+  simp only [tconj, GroupsLie.tmul_eq_mk]; ext <;> simp <;> constructive_arith
 
 /-- The circle operation: lift times conjugate = 1 + a, so the conjugate (1 + a) − aθ is (1 + a)·(lift of the inverse). -/
 theorem circ_lift_tconj (a : Int) : GroupsLie.tmul 1 0 (1, a) (tconj 1 (1, a)) = (1 + a, 0) := by
-  simp only [tconj, GroupsLie.tmul]; ext <;> simp <;> constructive_arith
+  simp only [tconj, GroupsLie.tmul_eq_mk]; ext <;> simp <;> constructive_arith
 
 /-- The conjugate of a lift, read in the chart, is the landscape inverse: its θ-slot over its
     scalar slot, −a/(1 + pa), composes with a to 0 (numerator of F vanishes). -/
@@ -147,31 +148,35 @@ theorem theta_idem : GroupsLie.tmul 1 0 (0, 1) (0, 1) = (0, 1) := by decide
 
 /-! ## 3. A two-part dial K = k₀ + k₁e, e² = κ -/
 
-/-- x + ye with e² = κ. -/
+/-- x + ye with e² = κ: the numbers of dials 0 and −κ (page 0.1.9). -/
 def cmul (κ : Int) (u v : Int × Int) : Int × Int :=
-  (u.1 * v.1 + κ * u.2 * v.2, u.1 * v.2 + u.2 * v.1)
+  (CircleOp.QuadraticNumber.ofPair u * CircleOp.QuadraticNumber.ofPair v : CircleOp.QuadraticNumber 0 (-κ)).toPair
+
+/-- The product, part by part. -/
+theorem cmul_eq_mk (κ : Int) (u v : Int × Int) : cmul κ u v = (u.1 * v.1 + κ * u.2 * v.2, u.1 * v.2 + u.2 * v.1) := by
+  rw [cmul, CircleOp.QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> constructive_ring
 
 def ctr (K : Int × Int) : Int := 2 * K.1
 def cnorm (κ : Int) (K : Int × Int) : Int := K.1 * K.1 - κ * K.2 * K.2
 
 theorem cmul_assoc (κ : Int) (u v w : Int × Int) :
-    cmul κ (cmul κ u v) w = cmul κ u (cmul κ v w) := by
-  simp only [cmul]; ext <;> simp <;> constructive_arith
+    cmul κ (cmul κ u v) w = cmul κ u (cmul κ v w) :=
+  congrArg CircleOp.QuadraticNumber.toPair (CircleOp.QuadraticNumber.mul_assoc (.ofPair u) (.ofPair v) (.ofPair w))
 
-theorem cmul_comm (κ : Int) (u v : Int × Int) : cmul κ u v = cmul κ v u := by
-  simp only [cmul]; ext <;> simp <;> constructive_arith
+theorem cmul_comm (κ : Int) (u v : Int × Int) : cmul κ u v = cmul κ v u :=
+  congrArg CircleOp.QuadraticNumber.toPair (CircleOp.QuadraticNumber.mul_comm (.ofPair u) (.ofPair v))
 
 /-- Cayley–Hamilton: K² = tr(K)·K − N(K). -/
 theorem dial_sq (κ : Int) (K : Int × Int) :
     cmul κ K K = (ctr K * K.1 - cnorm κ K, ctr K * K.2) := by
-  simp only [cmul, ctr, cnorm]; ext <;> simp <;> constructive_arith
+  simp only [cmul_eq_mk, ctr, cnorm]; ext <;> simp <;> constructive_arith
 
 /-- (1 + aK)(1 + bK) = (1 − N·ab) + (a + b + tr·ab)K: a multivector dial with scalar arguments
     gives the landscape law with p = tr K, q = N K. -/
 theorem dial_lift (κ a b : Int) (K : Int × Int) :
     cmul κ (1 + a * K.1, a * K.2) (1 + b * K.1, b * K.2) =
       (1 - cnorm κ K * a * b + (a + b + ctr K * a * b) * K.1, (a + b + ctr K * a * b) * K.2) := by
-  simp only [cmul, ctr, cnorm]; ext <;> simp <;> constructive_arith
+  simp only [cmul_eq_mk, ctr, cnorm]; ext <;> simp <;> constructive_arith
 
 /-- The class invariant p² − 4q of the dial is 4κk₁²: the country is the sign of κ. -/
 theorem dial_discriminant (κ : Int) (K : Int × Int) :
@@ -181,7 +186,7 @@ theorem dial_discriminant (κ : Int) (K : Int × Int) :
 /-- The circle operation's dial is null: K = c(1 + e) with e² = 1 has N = 0 and tr = 2c, so K² = 2c·K. -/
 theorem circ_dial_null (c : Int) :
     cnorm 1 (c, c) = 0 ∧ ctr (c, c) = 2 * c ∧ cmul 1 (c, c) (c, c) = (2 * c * c, 2 * c * c) := by
-  simp only [cnorm, ctr, cmul]; refine ⟨?_, ?_, ?_⟩ <;> (try ext) <;> simp <;> constructive_arith
+  simp only [cnorm, ctr, cmul_eq_mk]; refine ⟨?_, ?_, ?_⟩ <;> (try ext) <;> simp <;> constructive_arith
 
 /-! ## 4. The three 2-D Clifford algebras, and Clifford's ω -/
 
@@ -213,7 +218,7 @@ theorem omega_projector : cmul 1 (1, 1) (1, 1) = (2, 2) := by decide
 theorem omega_split (u v : Int × Int) :
     ((cmul 1 u v).1 + (cmul 1 u v).2, (cmul 1 u v).1 - (cmul 1 u v).2) =
       ((u.1 + u.2) * (v.1 + v.2), (u.1 - u.2) * (v.1 - v.2)) := by
-  simp only [cmul]; ext <;> simp <;> constructive_arith
+  simp only [cmul_eq_mk]; ext <;> simp <;> constructive_arith
 
 /-- The quaternion case: the norm of x₀ + x₁i + x₂j + x₃k vanishes only at 0. -/
 theorem quaternion_no_zero_norm (a b c d : Int) (h : a * a + b * b + c * c + d * d = 0) :
@@ -328,7 +333,7 @@ theorem G4.vector_dial_walls (a : Int) :
 theorem dual_circ (a0 a1 b0 b1 : Int) :
     (GroupsLie.tmul 0 0 (a0, a1) (b0, b1)).2 + a1 + b1 = a1 * (1 + b0) + b1 * (1 + a0) ∧
       (GroupsLie.tmul 0 0 (a0, a1) (b0, b1)).1 + a0 + b0 = a0 ◯ b0 := by
-  simp only [GroupsLie.tmul, circ]; constructor <;> constructive_arith
+  simp only [GroupsLie.tmul_eq_mk, circ]; constructor <;> constructive_arith
 
 /-! ## 7. The sphere twin of the light-wall identity (no wall at q = +1) -/
 

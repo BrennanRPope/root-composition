@@ -79,7 +79,7 @@ theorem grain_readings (p1 q1 p2 q2 : α) (c : α × α × α × α) :
       ((c.1 = 1 ∧ c.2.1 * c.2.1 = p1 * c.2.1 + q1 ∧ c.2.2.1 = 0 ∧ c.2.2.2 = 0) ∨
        (c.1 = 0 ∧ c.2.1 = 0 ∧ c.2.2.1 = 1 ∧ c.2.2.2 * c.2.2.2 = p2 * c.2.2.2 + q2)) := by
   obtain ⟨c1, c2, c3, c4⟩ := c
-  simp only [lread, gmul, umul, one2]
+  simp only [lread, gmul, umul_eq_mk, one2]
   constructor
   · intro ⟨h, h1⟩
     have e1 := h ((1, 0), (0, 0)) ((1, 0), (0, 0))
@@ -139,7 +139,7 @@ theorem complex_dual_reading (c : α × α × α × α) :
 theorem ghost_where_unpulled (x : (α × α) × (α × α)) :
     gmul 0 (-1) 0 0 x x = ((0, 0), (0, 0)) ↔ x.1 = (0, 0) ∧ x.2.1 = 0 := by
   obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩⟩ := x
-  simp only [gmul, umul, Prod.mk.injEq]
+  simp only [gmul, umul_eq_mk, Prod.mk.injEq]
   constructor
   · intro ⟨⟨h1, h2⟩, h3, h4⟩
     have ha2 : a2 = 0 := sqz (by constructive_linarith)
@@ -159,7 +159,7 @@ def tmap (r : α × α) (x : α × α) : α × α := (x.1 + x.2 * r.1, x.2 * r.2
 theorem transport_mul (p q p' q' : α) (r : α × α) (h : umul p' q' r r = (q + p * r.1, p * r.2)) (x y : α × α) :
     tmap r (umul p q x y) = umul p' q' (tmap r x) (tmap r y) := by
   obtain ⟨r1, r2⟩ := r; obtain ⟨a, b⟩ := x; obtain ⟨d, e⟩ := y
-  simp only [umul, tmap, Prod.mk.injEq] at h ⊢
+  simp only [umul_eq_mk, tmap, Prod.mk.injEq] at h ⊢
   obtain ⟨h1, h2⟩ := h
   constructor
   · calc _ = a * d + (a * e + b * d) * r1 + b * e * (q + p * r1) := by constructive_ring
@@ -172,13 +172,13 @@ theorem transport_mul (p q p' q' : α) (r : α × α) (h : umul p' q' r r = (q +
 /-- Complex to dual: no value of a dual grain squares to −1. -/
 theorem no_complex_to_dual : ¬ ∃ r : α × α, umul 0 0 r r = (-1, 0) := by
   intro ⟨⟨r1, r2⟩, h⟩
-  simp only [umul, Prod.mk.injEq] at h
+  simp only [umul_eq_mk, Prod.mk.injEq] at h
   have := OrderedFieldFacts.mul_self_nonneg r1; constructive_linarith
 
 /-- Dual to complex: the ghost must go to a value of the complex grain squaring to 0, and only 0 does. -/
 theorem dual_to_complex_drops (r : α × α) (h : umul 0 (-1) r r = (0, 0)) : r = (0, 0) := by
   obtain ⟨r1, r2⟩ := r
-  simp only [umul, Prod.mk.injEq] at h ⊢
+  simp only [umul_eq_mk, Prod.mk.injEq] at h ⊢
   obtain ⟨h1, h2⟩ := h
   have e1 := OrderedFieldFacts.mul_self_nonneg r1
   have e2 := OrderedFieldFacts.mul_self_nonneg r2
@@ -193,7 +193,7 @@ theorem transport_pulls (w w' : α) (hw : 0 < w) :
     (∃ r : α × α, umul 0 (-w') r r = (-w, 0)) ↔ ∃ y : α, w' * (y * y) = w := by
   constructor
   · intro ⟨⟨x, y⟩, h⟩
-    simp only [umul, Prod.mk.injEq] at h
+    simp only [umul_eq_mk, Prod.mk.injEq] at h
     obtain ⟨h1, h2⟩ := h
     have hxy : x * y = 0 := by constructive_linarith
     rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero hxy with hx | hy
@@ -201,7 +201,7 @@ theorem transport_pulls (w w' : α) (hw : 0 < w) :
     · subst hy; have := OrderedFieldFacts.mul_self_nonneg x; exfalso; constructive_linarith
   · intro ⟨y, hy⟩
     refine ⟨(0, y), ?_⟩
-    simp only [umul, Prod.mk.injEq]
+    simp only [umul_eq_mk, Prod.mk.injEq]
     constructor
     · calc 0 * 0 + -w' * (y * y) = -(w' * (y * y)) := by constructive_ring
         _ = -w := by rw [hy]

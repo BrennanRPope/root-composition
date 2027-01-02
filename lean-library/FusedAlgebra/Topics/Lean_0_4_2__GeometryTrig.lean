@@ -96,7 +96,7 @@ theorem triangles_compose_norm (x y : Int) :
 
 /-- Euclid's triples: square the triangle q + p·i (circle power 2 in the complex lift) -/
 theorem euclid_triple_parts (p q : Int) : mre 1 q p q p = q * q - p * p ∧ mu 0 q p q p = 2 * p * q := by
-  unfold mre mu; constructor <;> constructive_ring
+  simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructor <;> constructive_ring
 
 theorem euclid_triple (p q : Int) :
     (q * q - p * p) * (q * q - p * p) + (2 * p * q) * (2 * p * q) = (q * q + p * p) * (q * q + p * p) := by
@@ -109,7 +109,7 @@ example : 3 * 3 + 4 * 4 = 5 * 5 ∧ 5 * 5 + 12 * 12 = 13 * 13 := by decide
 /-- angle addition: (cos α + i sin α)(cos β + i sin β) at the complex point (0, 1) -/
 theorem angle_addition (c1 s1 c2 s2 : Int) :
     mre 1 c1 s1 c2 s2 = c1 * c2 - s1 * s2 ∧ mu 0 c1 s1 c2 s2 = c1 * s2 + s1 * c2 := by
-  unfold mre mu; constructor <;> constructive_ring
+  simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructor <;> constructive_ring
 
 /-- cos² + sin² = 1 survives angle addition: the unit circle is closed under the product -/
 theorem unit_circle_closed (c1 s1 c2 s2 : Int)
@@ -117,7 +117,7 @@ theorem unit_circle_closed (c1 s1 c2 s2 : Int)
     (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2) = 1 := by
   -- norms multiply (the number plane's norm_of_product_equal_product_of_norms at k = 0, q = 1), and both norms are 1
   calc (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2)
-      = norm 0 1 (mre 1 c1 s1 c2 s2) (mu 0 c1 s1 c2 s2) := by unfold norm mre mu; constructive_ring
+      = norm 0 1 (mre 1 c1 s1 c2 s2) (mu 0 c1 s1 c2 s2) := by unfold norm; simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructive_ring
     _ = norm 0 1 c1 s1 * norm 0 1 c2 s2 := norm_of_product_equal_product_of_norms 0 1 c1 s1 c2 s2
     _ = (c1 * c1 + s1 * s1) * (c2 * c2 + s2 * s2) := by unfold norm; constructive_ring
     _ = 1 := by rw [h1, h2]; constructive_ring
@@ -129,14 +129,14 @@ theorem tangent_addition (x y : Int) :
 
 /-- double angle: (1 + x i)² = (1 − x²) + 2x·i, so tan 2θ = 2t/(1 − t²) -/
 theorem double_angle (x : Int) : mre 1 1 x 1 x = 1 - x * x ∧ mu 0 1 x 1 x = 2 * x := by
-  unfold mre mu; constructor <;> constructive_ring
+  simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructor <;> constructive_ring
 
 /-- triple angle: (1 + x i)³ = (1 − 3x²) + (3x − x³)·i: the cube's layers 1, 3, 3, 1
     land alternately on the real and the i axis, with the signs of i², i³ -/
 theorem triple_angle (x : Int) :
     mre 1 (mre 1 1 x 1 x) (mu 0 1 x 1 x) 1 x = 1 - 3 * (x * x) ∧
     mu 0 (mre 1 1 x 1 x) (mu 0 1 x 1 x) 1 x = 3 * x - x * x * x := by
-  unfold mre mu; constructor <;> constructive_ring
+  simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructor <;> constructive_ring
 
 /-- the law of cosines is the norm on the line q = 1, with k = −2 cos C:
     c² = a² + k·ab + b². At k = 0 it is Pythagoras. -/

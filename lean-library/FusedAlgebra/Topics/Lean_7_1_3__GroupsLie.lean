@@ -28,6 +28,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_3__GroupsLie.lean; two exact twins of ShapeDirections removed (see the LIBRARY comments).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -40,6 +41,7 @@ set_option linter.unusedSectionVars false
 
 open scoped CircleOp
 open TwoByTwoMatrix (one add sub mul smul trace)
+open QuadraticNumber (ofPair)
 
 /-! ## 1. The landscape law as a Möbius product -/
 
@@ -98,43 +100,46 @@ theorem mob_acts (p q a b : Int) :
 
 /-! ## 2. The lift for every point: 1 + xθ with θ² = pθ − q -/
 
-/-- Multiplication of x + yθ in the algebra θ² = pθ − q, as pairs (x, y). -/
-def tmul (p q : Int) (u v : Int × Int) : Int × Int :=
-  (u.1 * v.1 - q * u.2 * v.2, u.1 * v.2 + u.2 * v.1 + p * u.2 * v.2)
+/-- Multiplication of x + yθ in the algebra θ² = pθ − q, as pairs (x, y): the numbers of dials p and q (page 0.1.9). -/
+def tmul (p q : Int) (u v : Int × Int) : Int × Int := (ofPair u * ofPair v : QuadraticNumber p q).toPair
+
+/-- The product, part by part. -/
+theorem tmul_eq_mk (p q : Int) (u v : Int × Int) :
+    tmul p q u v = (u.1 * v.1 - q * u.2 * v.2, u.1 * v.2 + u.2 * v.1 + p * u.2 * v.2) := rfl
 
 /-- (1 + aθ)(1 + bθ) = (1 − qab) + (a + b + pab)θ: the landscape law is θ-multiplication. -/
 theorem theta_lift (p q a b : Int) : tmul p q (1, a) (1, b) = (Dn q a b, N p a b) := by
-  simp only [tmul, Dn, N, CircleOp.circK]; ext <;> simp <;> constructive_ring
+  simp only [tmul_eq_mk, Dn, N, CircleOp.circK]; ext <;> simp <;> constructive_ring
 
-theorem tmul_comm (p q : Int) (u v : Int × Int) : tmul p q u v = tmul p q v u := by
-  simp only [tmul]; ext <;> simp <;> constructive_ring
+theorem tmul_comm (p q : Int) (u v : Int × Int) : tmul p q u v = tmul p q v u :=
+  congrArg QuadraticNumber.toPair (QuadraticNumber.mul_comm (ofPair u) (ofPair v))
 
 theorem tmul_assoc (p q : Int) (u v w : Int × Int) :
-    tmul p q (tmul p q u v) w = tmul p q u (tmul p q v w) := by
-  simp only [tmul]; ext <;> simp <;> constructive_ring
+    tmul p q (tmul p q u v) w = tmul p q u (tmul p q v w) :=
+  congrArg QuadraticNumber.toPair (QuadraticNumber.mul_assoc (ofPair u) (ofPair v) (ofPair w))
 
 /-- p = 1, q = 0: θ² = θ, and the first slot of (1 + aθ)(1 + bθ) is the lift of a ◯ b. -/
 theorem theta_circ (a b : Int) : tmul 1 0 (1, a) (1, b) = (1, a ◯ b) := by
-  simp only [tmul, circ]; ext <;> simp <;> constructive_ring
+  simp only [tmul_eq_mk, circ]; ext <;> simp <;> constructive_ring
 
 /-- p = q = 0: dual numbers, θ² = 0, plain addition. -/
 theorem theta_dual (a b : Int) : tmul 0 0 (1, a) (1, b) = (1, a + b) := by
-  simp only [tmul]; ext <;> simp <;> constructive_ring
+  simp only [tmul_eq_mk]; ext <;> simp <;> constructive_ring
 
 /-- p = 0, q = 1: θ² = −1, the complex numbers; the operation is tan addition (a + b)/(1 − ab). -/
 theorem theta_tan (a b : Int) : tmul 0 1 (1, a) (1, b) = (1 - a * b, a + b) := by
-  simp only [tmul]; ext <;> simp <;> constructive_ring
+  simp only [tmul_eq_mk]; ext <;> simp <;> constructive_ring
 
 /-- p = 0, q = −1: θ² = 1, split-complex numbers; velocity addition (a + b)/(1 + ab). -/
 theorem theta_velocity (a b : Int) : tmul 0 (-1) (1, a) (1, b) = (1 + a * b, a + b) := by
-  simp only [tmul]; ext <;> simp <;> constructive_ring
+  simp only [tmul_eq_mk]; ext <;> simp <;> constructive_ring
 
 /-- The norm x² + pxy + qy² of x + yθ. -/
 def tnorm (p q : Int) (u : Int × Int) : Int := u.1 * u.1 + p * u.1 * u.2 + q * u.2 * u.2
 
 theorem tnorm_mul (p q : Int) (u v : Int × Int) :
-    tnorm p q (tmul p q u v) = tnorm p q u * tnorm p q v := by
-  simp only [tnorm, tmul]; constructive_ring
+    tnorm p q (tmul p q u v) = tnorm p q u * tnorm p q v :=
+  QuadraticNumber.norm_of_product_equal_product_of_norms (k := p) (d := q) (ofPair u) (ofPair v)
 
 /-- The norm of 1 + aθ is the rate V(a). -/
 theorem tnorm_one_theta (p q a : Int) : tnorm p q (1, a) = V p q a := by

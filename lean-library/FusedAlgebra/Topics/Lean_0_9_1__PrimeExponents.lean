@@ -62,7 +62,7 @@ namespace PrimeExponents
 
 open Lean.Grind
 open FractionCore (opk tmul bmul)
-open GainLose (umul)
+open GainLose (umul umul_eq_mk)
 
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false
@@ -451,7 +451,7 @@ theorem turnOf_thirteen : turnOf (3 : α) 2 = (5 / 13, 12 / 13) := by
 theorem dual_ratio (a b c d : α) (ha : a ≠ 0) (hc : c ≠ 0) :
     (umul 0 0 (a, b) (c, d)).1 = a * c ∧
       (umul 0 0 (a, b) (c, d)).2 / (umul 0 0 (a, b) (c, d)).1 = b / a + d / c := by
-  simp only [umul]
+  simp only [umul_eq_mk]
   have e1 : a * c + 0 * (b * d) = a * c := by constructive_ring
   refine ⟨e1, ?_⟩
   rw [e1]

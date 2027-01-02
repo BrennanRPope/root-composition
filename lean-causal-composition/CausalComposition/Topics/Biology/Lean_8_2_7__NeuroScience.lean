@@ -96,12 +96,13 @@ theorem reversal_absorbs (a : K) (h : 1 - a ≠ 0) : composeOnTwoDials (-2) 1 a 
 /-- **Factorisation.** With k = −(A + B), q = AB: 1 − A·V = (1 − Aa)(1 − Ab)/(1 − ABab). -/
 theorem factor_A (A B a b : K) (h : 1 - A * B * a * b ≠ 0) :
     1 - A * composeOnTwoDials (-(A + B)) (A * B) a b = (1 - A * a) * (1 - A * b) / (1 - A * B * a * b) := by
-  simp only [composeOnTwoDials_eq_div]; constructive_arith
+  rw [← QuadraticNumber.distance_of_composition_from_value_without_undo_equal_product_of_distances A B a b]
+  unfold composeOnTwoDials; constructive_arith
 
 /-- The same factorisation with A and B exchanged. -/
 theorem factor_B (A B a b : K) (h : 1 - A * B * a * b ≠ 0) :
     1 - B * composeOnTwoDials (-(A + B)) (A * B) a b = (1 - B * a) * (1 - B * b) / (1 - A * B * a * b) := by
-  simp only [composeOnTwoDials_eq_div]; constructive_arith
+  rw [Lean.Grind.Semiring.add_comm A B, Lean.Grind.CommSemiring.mul_comm A B] at *; exact factor_A B A a b h
 
 /-- **Summation becomes multiplication.** In T(v) = (1 − Av)/(1 − Bv) composing is a product. -/
 theorem T_mul (A B a b : K) (h : 1 - A * B * a * b ≠ 0) (ha : 1 - B * a ≠ 0) (hb : 1 - B * b ≠ 0) :

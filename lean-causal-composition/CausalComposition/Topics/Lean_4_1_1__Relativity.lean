@@ -75,6 +75,12 @@ theorem dop_back (u : Moves.Fraction) (h : 1 - u ≠ 0) : dop u / (2 + dop u) = 
 /-- c is only units: (u ⊕_c v)/c = (u/c) ⊕ (v/c). -/
 def velC (c u v : Moves.Fraction) : Moves.Fraction := (u + v) / (1 + u * v / (c * c))
 
+/-- In units where light goes at c, adding velocities is composing on dials 0 and −1/c² (page 0.1.9). -/
+theorem velC_eq_composeOnTwoDials (c u v : Moves.Fraction) : velC c u v = composeOnTwoDials 0 (-1 / (c * c)) u v := by
+  rw [composeOnTwoDials_eq_div, velC]; congr 1
+  · constructive_ring
+  · rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_ring
+
 theorem velC_units (c u v : Moves.Fraction) (hc : c ≠ 0) :
     velC c u v / c = vel (u / c) (v / c) := by
   unfold velC vel

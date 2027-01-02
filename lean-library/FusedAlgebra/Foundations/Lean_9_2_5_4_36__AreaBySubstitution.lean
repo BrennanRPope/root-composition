@@ -17,6 +17,7 @@
   `intervalIntegral.integral_comp_mul_deriv`, `Real.arctan_add`. Core Lean only, no `sorry`.
 -/
 
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
@@ -283,6 +284,11 @@ open Lean.Grind
     tan(α + β) = (tan α + tan β)/(1 − tan α tan β); a Möbius (linear fractional) map; in graphics, composing two
     rotations given by their slopes. In any field (Dec 18, 2026, docs/CHOICE-FREE.md). -/
 def turnedSlope {α : Type} [Field α] (c u : α) : α := (u + c) * (1 - c * u)⁻¹
+
+/-- Turning a slope is composing on dials 0 and 1 (page 0.1.9). -/
+theorem turnedSlope_eq_composeOnTwoDials {α : Type} [Field α] (c u : α) : turnedSlope c u = CircleOp.composeOnTwoDials 0 1 u c := by
+  rw [CircleOp.composeOnTwoDials_eq_div, OrderedFieldFacts.div_def, turnedSlope,
+    show u + c + 0 * u * c = u + c by constructive_ring, show 1 - 1 * u * c = 1 - c * u by constructive_ring]
 
 /-- Its rate: (1 + c²)/(1 − c·u)². -/
 def turnedSlopeRate {α : Type} [Field α] (c u : α) : α := (1 + c * c) * ((1 - c * u) * (1 - c * u))⁻¹

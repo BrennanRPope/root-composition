@@ -28,6 +28,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
@@ -163,6 +164,10 @@ theorem fermi_velocity_den (E1 E2 : Moves.Fraction) :
 
 /-- Velocity addition (the Fermi function, Ising bonds in parallel, boosts). -/
 def vel (u v : Moves.Fraction) : Moves.Fraction := (u + v) / (1 + u * v)
+
+/-- Velocity addition is composing on dials 0 and −1 (page 0.1.9). -/
+theorem vel_eq_composeOnTwoDials (u v : Moves.Fraction) : vel u v = composeOnTwoDials 0 (-1) u v := by
+  rw [composeOnTwoDials_eq_div, vel]; congr 1 <;> constructive_ring
 
 /-- The two walls ±1 (n = 0 and n = 1, i.e. T = 0⁺ and T = 0⁻) absorb. -/
 theorem vel_wall_pos (v : Moves.Fraction) (h : 1 + v ≠ 0) : vel 1 v = 1 := by
@@ -324,6 +329,10 @@ theorem doppler_is_lens (bb : Moves.Fraction) (h1 : 1 + bb ≠ 0) (h2 : 1 - bb �
 /-- Reflectance of two non-absorbing plates (Stokes 1862), equivalently
     1 − effective emissivity of two gray plates. -/
 def stokes (a b : Moves.Fraction) : Moves.Fraction := (a + b - 2 * a * b) / (1 - a * b)
+
+/-- Two plates compose on dials −2 and 1 (page 0.1.9). -/
+theorem stokes_eq_composeOnTwoDials (a b : Moves.Fraction) : stokes a b = composeOnTwoDials (-2) 1 a b := by
+  rw [composeOnTwoDials_eq_div, stokes]; congr 1 <;> constructive_ring
 
 theorem stokes_identity (a : Moves.Fraction) : stokes a 0 = a := by
   unfold stokes; constructive_arith
