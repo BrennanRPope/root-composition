@@ -334,8 +334,8 @@ imports the math core result in Lean and cites it, and does not prove the fact a
 | The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
 
 Core result 2.3 is now split (Dec 17): the math result C115 (the number systems, derived from
-axiom 1's three parts) and the separate physics reading *Number systems in physics* (C144), which carries flagged axiom
-6 and the other physics supports ([AXIOMS.md, 2.3](AXIOMS.md)). The rows above point at the math part.
+axiom 1's three parts) and the separate physics reading *Number systems in physics* (C144), which carries turns as
+multiplications (C119), a frame's tick as a turn (C121) and the other physics supports ([AXIOMS.md, 2.3](AXIOMS.md)). The rows above point at the math part.
 
 ## One job each: every physics axiom and named assumption
 

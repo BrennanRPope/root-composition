@@ -19,8 +19,8 @@
     the complex slice of the math result (`NumberJobs.complex_in_join`, core result 2.3). So the −m² in the wave
     rule is the math result's −1, read as a mass.
 
-  What is a reading, not proved: that the −1 slice is a cell's mass. That rests on flagged axiom 6's tick and the
-  physics supports listed under claim C144 (docs/claims.csv); the math result C115 needs none of them.
+  What is a reading, not proved: that the −1 slice is a cell's mass. That rests on turns as multiplications
+  (C119), a frame's tick as a turn (C121) and the other physics supports listed under claim C144 (docs/claims.csv); the math result C115 needs none of them.
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import CausalComposition.Topics.Lean_4_4_20_1__LeaningHelix
