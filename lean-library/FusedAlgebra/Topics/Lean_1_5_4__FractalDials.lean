@@ -67,7 +67,7 @@ theorem half_dimension_certificates :
 /-! ## 2. The circle operation multiplies sides; it has no zoom -/
 
 /-- the circle operation: a ◯ b = a + b + ab. -/
-def mulAdd (a b : Int) : Int := a + b + a * b
+def mulAdd : Int → Int → Int := CircleOp.circ
 
 /-- Writing sides as 1 + a, the circle operation is plain multiplication of sides. -/
 theorem mulAdd_shift (x y : Int) : mulAdd (x - 1) (y - 1) = x * y - 1 := CircleOp.circ_sub_one x y

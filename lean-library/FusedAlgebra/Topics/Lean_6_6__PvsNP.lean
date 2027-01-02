@@ -236,8 +236,8 @@ theorem qnum_two_strictMono {m n : Nat} (h : m < n) :
 
 /-! ## 3. The two-element field: the circle operation is OR, the shift is NOT -/
 
-/-- The circle operation over GF(2): + is xor, × is and. -/
-def gf2Circle (a b : Bool) : Bool := xor (xor a b) (a && b)
+/-- The circle operation over GF(2): + is xor, × is and. It is the operation of page 0.1 with those two. -/
+def gf2Circle : Bool → Bool → Bool := @CircleOp.composeWithCrossTerm Bool ⟨xor⟩ and
 
 theorem gf2_circ_is_or (a b : Bool) : gf2Circle a b = (a || b) := by
   cases a <;> cases b <;> rfl

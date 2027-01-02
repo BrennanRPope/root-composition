@@ -33,6 +33,7 @@
   LIBRARY NOTE: copied from axioms/lean/Axioms/MultAddRing.lean (Nov 25) as Foundations/Lean_0_1_1__CircleRing.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Lean_0_1__Base
 
 namespace CircFound
 
@@ -255,16 +256,16 @@ open Lean.Grind in
   zero := 0
   add := (· + ·)
   neg := (- ·)
-  circ a b := a + b + a * b
+  circ := CircleOp.circ
   wall := -1
   add_assoc := Semiring.add_assoc
   add_comm := Semiring.add_comm
   add_zero := Semiring.add_zero
   neg_add := Ring.neg_add_cancel
-  circ_comm _ _ := by constructive_ring
-  circ_assoc _ _ _ := by constructive_ring
-  circ_wall _ := by constructive_ring
-  circ_add _ _ _ := by constructive_ring
+  circ_comm := CircleOp.circ_comm
+  circ_assoc := CircleOp.circ_assoc
+  circ_wall _ := by unfold CircleOp.circ; constructive_ring
+  circ_add _ _ _ := by unfold CircleOp.circ; constructive_ring
 
 open Lean.Grind in
 /-- Ring → circle-operation ring → product: the product comes back unchanged. -/

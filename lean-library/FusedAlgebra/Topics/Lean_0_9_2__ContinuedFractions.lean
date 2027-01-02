@@ -67,7 +67,7 @@ theorem shift_bumps (a : Int) (r : List Int) : cfv (α := α) (a + 1) r = 1 + cf
   cases r <;> simp only [cfv] <;> rw [intCast_add_one] <;> constructive_ring
 
 theorem dial_reads_one (k a b : α) : k * opk k a b = opk 1 (k * a) (k * b) := by
-  unfold opk; rw [← CircleOp.circK_eq_add_add_mul, ← CircleOp.circK_eq_add_add_mul]; exact (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
+  exact (CircleOp.circK_scale k a b).trans (CircleOp.circK_one (k * a) (k * b)).symm
 
 -- `inv_pos`: same statement as `OrderedFieldFacts.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -373,7 +373,7 @@ def den (T : Ten K) (p q r s : K) : K := T.e * p * r + T.f * p * s + T.g * q * r
 def opT (k : K) : Ten K := ⟨k, 1, 1, 0, 0, 0, 0, 1⟩
 
 theorem start_is_op (k x y : K) : num (opT k) x 1 y 1 = opk k x y ∧ den (opT k) x 1 y 1 = 1 := by
-  unfold num den opT opk; dsimp only; constructor <;> constructive_ring
+  unfold num den opT opk CircleOp.circK; dsimp only; constructor <;> constructive_ring
 
 /-- Read a term t of x: x = t + 1/x', so (p, q) = (t·p' + q', p'). -/
 def inX (T : Ten K) (t : K) : Ten K :=
@@ -409,25 +409,25 @@ theorem x_ends (T : Ten K) (p r s : K) :
 /-- Composing in ℚ(√w, √v): α and β stand for the two roots. -/
 theorem compose_coeffs (k p q r s α β : K) :
     opk k (p + q * α) (r + s * β) = (p + r + k * p * r) + q * (1 + k * r) * α + s * (1 + k * p) * β + k * q * s * (α * β) := by
-  unfold opk; constructive_ring
+  unfold opk CircleOp.circK; constructive_ring
 
 /-- Same class: composing two numbers of ℚ(√w) stays in ℚ(√w), so a repeating expansion composes to a repeating one
     or a fraction. -/
 theorem same_class (k p q r s α w : K) (hα : α * α = w) :
     opk k (p + q * α) (r + s * α) = (p + r + k * p * r + k * q * s * w) + (q * (1 + k * r) + s * (1 + k * p)) * α := by
-  unfold opk; rw [← hα]; constructive_ring
+  unfold opk CircleOp.circK; rw [← hα]; constructive_ring
 
 /-- A fraction composed with a number of ℚ(√w) stays in it. -/
 theorem fraction_keeps_class (k c r s α : K) :
     opk k c (r + s * α) = (c + r + k * c * r) + s * (1 + k * c) * α := by
-  unfold opk; constructive_ring
+  unfold opk CircleOp.circK; constructive_ring
 
 /-- Different classes, pure-root slopes: if both elements sit at the wall's height (k·p = k·r = −1), their slopes are
     k·q·α and k·s·β, the √w and √v parts vanish, and the composite lies in ℚ(√(wv)): the classes multiply. -/
 theorem pure_roots (k p q r s α β : K) (hp : k * p = -1) (hr : k * r = -1) :
     opk k (p + q * α) (r + s * β) = (p + r + k * p * r) + k * q * s * (α * β)
     ∧ 1 + k * (p + q * α) = k * q * α ∧ 1 + k * (r + s * β) = k * s * β := by
-  unfold opk
+  unfold opk; rw [CircleOp.circK_eq_add_add_mul]
   refine ⟨?_, ?_, ?_⟩
   · calc p + q * α + (r + s * β) + k * (p + q * α) * (r + s * β)
           = (p + r + k * p * r) + k * q * s * (α * β) + s * β * (1 + k * p) + q * α * (1 + k * r) := by
@@ -442,7 +442,7 @@ theorem pure_roots (k p q r s α β : K) (hp : k * p = -1) (hr : k * r = -1) :
     where a square root x of 2 exists, the composite is the fraction 1. On the fractions themselves no x qualifies
     (page 0.9's `no_fraction_root2`); the stall itself is checked in checks.py. -/
 theorem stall_example (x : K) (hx : x * x = 2) : opk 1 (-1 + x) (-1 + x) = 1 := by
-  unfold opk; constructive_linarith
+  unfold opk CircleOp.circK; constructive_linarith
 
 end OrderedFieldD
 

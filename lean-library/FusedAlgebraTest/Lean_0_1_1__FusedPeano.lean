@@ -105,3 +105,6 @@ private def tally (n : Nat) : Tally := toN n
 #guard ladN 3 (tally 2) (tally 1) = tally 8
 #guard ladN 4 (tally 1) (tally 2) = tally 15
 #guard (List.range 5).map (ladN · (tally 5) (tally 0)) = [1, 6, 5, 5, 5].map tally
+
+-- The operation on whole numbers: 2 + 3 + 2·3.
+#guard ma 2 3 = 11

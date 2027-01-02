@@ -41,6 +41,7 @@
   LIBRARY NOTE: copied from axioms/lean/Axioms/FusedPeano.lean (Nov 25) as Foundations/Lean_0_1_1__FusedPeano.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Lean_0_1__Base
 
 namespace CircFound
 
@@ -467,14 +468,14 @@ theorem circ_eq (a b : N) : a + b + a * b = circ a b := (circ_eq_add_add_mul a b
   structure (Nat, 0, S, ◯) carries all of first-order arithmetic. -/
 
 /-- The circle operation on Nat. -/
-def ma (a b : Nat) : Nat := a + b + a * b
+def ma : Nat → Nat → Nat := CircleOp.circ
 
 /-- × from S and ◯: m·n = k exactly when one side is 0 and k = 0, or
     m = S m', n = S n', k = S k' and m' ◯ n' = k'. -/
 theorem mul_definable (m n k : Nat) :
     m * n = k ↔ (m = 0 ∧ k = 0) ∨ (n = 0 ∧ k = 0) ∨
       ∃ m' n' k', m = m' + 1 ∧ n = n' + 1 ∧ k = k' + 1 ∧ ma m' n' = k' := by
-  unfold ma
+  unfold ma CircleOp.circ
   constructor
   · intro h
     cases m with

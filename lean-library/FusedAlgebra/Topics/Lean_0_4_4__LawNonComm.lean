@@ -31,7 +31,10 @@ variable {R : Type} [Ring R]
 /-- **The operation with its dial written in front**, a + b + k·a·b, for values that need not commute.
     Plain words: the way one writes it when the dial is an ordinary number. It is a way of writing `CircleOp.circK`, where
     the dial sits between the two elements: the two agree wherever the dial slides past the first one. -/
-def circN (k a b : R) : R := a + b + k * a * b
+def circN (k : R) : R → R → R := composeWithCrossTerm fun a b => k * a * b
+
+/-- The same, written out. -/
+theorem circN_eq_add_add_mul (k a b : R) : circN k a b = a + b + k * a * b := rfl
 
 /-- Where the dial slides past the first element, the form with the dial in front is the operation. -/
 theorem circN_eq_circK_of_comm (k a b : R) (dial_slides : k * a = a * k) : circN k a b = circK k a b :=
@@ -42,14 +45,13 @@ theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
     1 + k * circN k a b = (1 + k * a) * (1 + k * b) := by
   rw [circN_eq_circK_of_comm k a b (hk a), slope_of_circK_equal_product_of_slopes]
 
-theorem zero_circ (k a : R) : circN k 0 a = a := by
-  unfold circN; rw [Semiring.mul_zero, Semiring.zero_mul, Semiring.add_zero, OrderedFieldFacts.zero_add]
+theorem zero_circ (k a : R) : circN k 0 a = a :=
+  zero_composeWithCrossTerm (cross := fun a b => k * a * b) (by rw [Semiring.mul_zero, Semiring.zero_mul])
 
-theorem circ_zero (k a : R) : circN k a 0 = a := by
-  unfold circN; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
+theorem circ_zero (k a : R) : circN k a 0 = a := composeWithCrossTerm_zero (Semiring.mul_zero (k * a))
 
 theorem order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) := by
-  unfold circN
+  simp only [circN_eq_add_add_mul]
   rw [Ring.sub_eq_add_neg (a * b), Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg,
     Semiring.mul_assoc k a b, Semiring.mul_assoc k b a, OrderedFieldFacts.neg_add, OrderedFieldFacts.neg_add]
   have e : a + b + k * (a * b) + (-b + -a + -(k * (b * a))) =
@@ -63,11 +65,11 @@ theorem order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) 
 theorem circN_assoc_iff (k : R) :
     (∀ a b c : R, circN k (circN k a b) c = circN k a (circN k b c)) ↔ ∀ a : R, k * (k * a) = k * (a * k) := by
   constructor
-  · intro groups a; have with_ones := groups a 1 1; unfold circN at with_ones; constructive_noncomm
+  · intro groups a; have with_ones := groups a 1 1; simp only [circN_eq_add_add_mul] at with_ones; constructive_noncomm
   · intro slides a b c
     have slid := congrArg (· * b * c) (slides a); simp only [Semiring.mul_assoc] at slid
     have gap : circN k (circN k a b) c - circN k a (circN k b c) = k * (k * (a * (b * c))) - k * (a * (k * (b * c))) := by
-      unfold circN; constructive_noncomm_ring
+      simp only [circN_eq_add_add_mul]; constructive_noncomm_ring
     rw [slid] at gap
     exact OrderedFieldFacts.eq_of_sub_eq_zero (by rw [← Ring.sub_eq_add_neg, gap, Ring.sub_eq_add_neg, OrderedFieldFacts.add_neg_cancel])
 
@@ -103,7 +105,7 @@ def Quat.mul (p q : Quat) : Quat :=
   ⟨p.w*q.w - p.x*q.x - p.y*q.y - p.z*q.z, p.w*q.x + p.x*q.w + p.y*q.z - p.z*q.y,
    p.w*q.y - p.x*q.z + p.y*q.w + p.z*q.x, p.w*q.z + p.x*q.y - p.y*q.x + p.z*q.w⟩
 /-- The operation at k = 1 on quaternions. -/
-def Quat.circ (a b : Quat) : Quat := Quat.add (Quat.add a b) (Quat.mul a b)
+def Quat.circ : Quat → Quat → Quat := @CircleOp.composeWithCrossTerm Quat ⟨Quat.add⟩ Quat.mul
 
 def qi : Quat := ⟨0, 1, 0, 0⟩
 def qj : Quat := ⟨0, 0, 1, 0⟩
