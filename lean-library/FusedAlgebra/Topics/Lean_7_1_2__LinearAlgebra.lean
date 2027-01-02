@@ -85,7 +85,7 @@ theorem one_add_circ (x y : TwoByTwoMatrix R) : add one (circ x y) = mul (add on
 
 theorem one_add_smul_circK (k : R) (x y : TwoByTwoMatrix R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [circK_eq_add_add_smul_mul, add, mul, smul, one] <;> constructive_ring
 
 /-- The operation on two-by-two matrices can be grouped either way: (x ∘ y) ∘ z = x ∘ (y ∘ z). -/
 theorem circ_assoc (x y z : TwoByTwoMatrix R) : circ (circ x y) z = circ x (circ y z) := CircleOp.circ_assoc x y z
@@ -101,7 +101,7 @@ theorem smul_mul_smul (s t : R) (x y : TwoByTwoMatrix R) : mul (smul s x) (smul 
 
 /-- At weight 0 the corner is gone: plain matrix addition. -/
 theorem circK_zero_eq_add (x y : TwoByTwoMatrix R) : circK 0 x y = add x y := by
-  apply TwoByTwoMatrix.ext <;> simp only [circK, add, mul, smul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [circK_eq_add_add_smul_mul, add, mul, smul] <;> constructive_ring
 
 /-! ## 2. Determinant and trace -/
 
@@ -124,7 +124,7 @@ theorem trace_mul_sub_mul_eq_zero (x y : TwoByTwoMatrix R) : trace (sub (mul x y
 /-- The dial homomorphism, for every weight k at once (any commutative ring). -/
 theorem dialInvariant_circK (k : R) (x y : TwoByTwoMatrix R) :
     dialInvariant k (circK k x y) = CircleOp.circK k (dialInvariant k x) (dialInvariant k y) := by
-  simp only [dialInvariant, trace, determinant, circK, add, smul, mul, CircleOp.circK]; constructive_ring
+  simp only [dialInvariant, trace, determinant, circK_eq_add_add_smul_mul, add, smul, mul, CircleOp.circK]; constructive_ring
 
 /-- k = 1: the shifted determinant determinant(I + A) − 1 turns matrix ◯ into scalar ◯. -/
 theorem determinant_one_add_circ_sub_one (x y : TwoByTwoMatrix R) :
@@ -163,13 +163,13 @@ theorem circ_not_comm :
 theorem transpose_one_add_smul_mul_self (k : R) (x : TwoByTwoMatrix R) :
     mul (transpose (add one (smul k x))) (add one (smul k x))
       = add one (smul k (circK k (transpose x) x)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK_eq_add_add_smul_mul, add, mul, smul, one] <;> constructive_ring
 
 /-- For X = x·I + S, with S the skew matrix of y, so X = [[x, −y], [y, x]]: Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
 theorem circK_transpose_smul_one_add_skew_self (k x y : R) :
     circK k (transpose (add (smul x one) (skew y))) (add (smul x one) (skew y))
       = smul (2 * x + k * (x * x + y * y)) one := by
-  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK, add, mul, smul, one, skew] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [transpose, circK_eq_add_add_smul_mul, add, mul, smul, one, skew] <;> constructive_ring
 
 /-- k = 0 drops the corner: the condition becomes Xᵀ + X = 0 (skew, the Lie algebra). -/
 theorem circK_zero_transpose_self (x : TwoByTwoMatrix R) : circK 0 (transpose x) x = add (transpose x) x :=
@@ -221,23 +221,36 @@ def det (x : M3 R) : R :=
   x.a11 * (x.a22 * x.a33 - x.a23 * x.a32) - x.a12 * (x.a21 * x.a33 - x.a23 * x.a31)
     + x.a13 * (x.a21 * x.a32 - x.a22 * x.a31)
 
-def circ (x y : M3 R) : M3 R := add (add x y) (mul x y)
-def circK (k : R) (x y : M3 R) : M3 R := add (add x y) (smul k (mul x y))
+instance : Add (M3 R) := ⟨add⟩
+
+/-- The operation on 3 × 3 matrices, A + B + A·B: page 0.1's, with the product for its cross term. -/
+def circ : M3 R → M3 R → M3 R := composeWithCrossTerm mul
+
+/-- The operation on 3 × 3 matrices on a dial k that is a number, A + B + k·(A·B). -/
+def circK (k : R) : M3 R → M3 R → M3 R := composeWithCrossTerm fun x y => smul k (mul x y)
+
+/-- The operation in the named pieces of this page. -/
+theorem circ_eq_add_add_mul (first second : M3 R) :
+    circ first second = add (add first second) (mul first second) := rfl
+/-- The same with a dial. -/
+theorem circK_eq_add_add_smul_mul (k : R) (first second : M3 R) :
+    circK k first second = add (add first second) (smul k (mul first second)) := rfl
+
 /-- D_k(A) = e₁ + k·e₂ + k²·e₃, so det(I + kA) = 1 + k·D_k(A). -/
 def Dk (k : R) (x : M3 R) : R := tr x + k * e2 x + k * k * det x
 
 theorem lift (x y : M3 R) : add one (circ x y) = mul (add one x) (add one y) := by
-  apply M3.ext' <;> simp only [circ, add, mul, one] <;> constructive_ring
+  apply M3.ext' <;> simp only [circ_eq_add_add_mul, add, mul, one] <;> constructive_ring
 
 theorem wlift (k : R) (x y : M3 R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  apply M3.ext' <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
+  apply M3.ext' <;> simp only [circK_eq_add_add_smul_mul, add, mul, smul, one] <;> constructive_ring
 
 theorem circ_assoc (x y z : M3 R) : circ (circ x y) z = circ x (circ y z) := by
-  apply M3.ext' <;> simp only [circ, add, mul] <;> constructive_ring
+  apply M3.ext' <;> simp only [circ_eq_add_add_mul, add, mul] <;> constructive_ring
 
 theorem circ_zero (x : M3 R) : circ x zero = x := by
-  apply M3.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
+  apply M3.ext' <;> simp only [circ_eq_add_add_mul, add, mul, zero] <;> constructive_ring
 
 /-- The circle-operation cube of a matrix: det(I + kA) = 1 + k·e₁ + k²·e₂ + k³·e₃. -/
 theorem determinant_of_one_plus_multiple_equal_cubic_in_dial (k : R) (x : M3 R) :
@@ -271,12 +284,12 @@ theorem tr_add (x y : M3 R) : tr (add x y) = tr x + tr y := by
 theorem orth_lift (k : R) (x : M3 R) :
     mul (transpose (add one (smul k x))) (add one (smul k x))
       = add one (smul k (circK k (transpose x) x)) := by
-  apply M3.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
+  apply M3.ext' <;> simp only [transpose, circK_eq_add_add_smul_mul, add, mul, smul, one] <;> constructive_ring
 
 /-- The 3×3 dial homomorphism for every weight k at once (any commutative ring): k = 0 is trace additivity, and
     k ≠ 0 is det(I + kA) multiplicative. One identity of polynomials covers every k, so no case split is needed. -/
 theorem Dk_hom (k : R) (x y : M3 R) : Dk k (circK k x y) = CircleOp.circK k (Dk k x) (Dk k y) := by
-  simp only [Dk, tr, e2, det, circK, add, smul, mul, CircleOp.circK]; constructive_ring
+  simp only [Dk, tr, e2, det, circK_eq_add_add_smul_mul, add, smul, mul, CircleOp.circK]; constructive_ring
 
 end M3
 
@@ -318,7 +331,7 @@ def circDifference (x a : TwoByTwoMatrix K) : TwoByTwoMatrix K := mul (sub x a) 
 theorem circ_mul_inv_sub_one (x w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) :
     circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by
   have hd : determinant w = w.topLeft * w.bottomRight - w.topRight * w.bottomLeft := rfl
-  apply TwoByTwoMatrix.ext <;> simp only [circ, add, sub, mul, inv, one] <;> constructive_arith
+  apply TwoByTwoMatrix.ext <;> simp only [circ_eq_add_add_mul, add, sub, mul, inv, one] <;> constructive_arith
 
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
 theorem circDifference_circ_cancel (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one a) ≠ 0) :

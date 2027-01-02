@@ -104,21 +104,26 @@ theorem centre_fixed (r d x : Int) (h : r * x = -d) : app (r, d) x = x := by
 /-! ## 3. Order inside the formula costs grouping -/
 
 open TwoByTwoMatrix in
-/-- The order-weighted circle operation: a + b + α·ab + β·ba. -/
-def mutAdd (al be : Int) (x y : TwoByTwoMatrix Int) : TwoByTwoMatrix Int :=
-  add (add x y) (add (smul al (mul x y)) (smul be (mul y x)))
+/-- The order-weighted circle operation: a + b + α·ab + β·ba. It is the operation of page 0.1 with both orders in its cross term. -/
+def mutAdd (al be : Int) : TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int :=
+  CircleOp.composeWithCrossTerm fun x y => add (smul al (mul x y)) (smul be (mul y x))
+
+open TwoByTwoMatrix in
+/-- The operation in the named pieces of a matrix. -/
+theorem mutAdd_eq_add_add_add_smul_mul_smul_mul (al be : Int) (x y : TwoByTwoMatrix Int) :
+    mutAdd al be x y = add (add x y) (add (smul al (mul x y)) (smul be (mul y x))) := rfl
 
 open TwoByTwoMatrix in
 /-- Its order error is (α − β) times the commutator: the order part is a Lie bracket. -/
 theorem mut_comm (al be : Int) (x y : TwoByTwoMatrix Int) :
     sub (mutAdd al be x y) (mutAdd al be y x) = smul (al - be) (sub (mul x y) (mul y x)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, sub, smul, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd_eq_add_add_add_smul_mul_smul_mul, add, sub, smul, mul] <;> constructive_ring
 
 open TwoByTwoMatrix in
 /-- Every weighting stays flexible: (a ◯ b) ◯ a = a ◯ (b ◯ a). -/
 theorem mut_flexible (al be : Int) (x y : TwoByTwoMatrix Int) :
     mutAdd al be (mutAdd al be x y) x = mutAdd al be x (mutAdd al be y x) := by
-  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, smul, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd_eq_add_add_add_smul_mul_smul_mul, add, smul, mul] <;> constructive_ring
 
 def E11 : TwoByTwoMatrix Int := ⟨1, 0, 0, 0⟩
 def E12 : TwoByTwoMatrix Int := ⟨0, 1, 0, 0⟩
@@ -128,7 +133,7 @@ open TwoByTwoMatrix in
 /-- On E11, E12, E21 the grouping error is αβ times the fixed matrix [[1,0],[0,−1]]. -/
 theorem mut_assoc_error (al be : Int) :
     sub (mutAdd al be (mutAdd al be E12 E21) E11) (mutAdd al be E12 (mutAdd al be E21 E11)) = smul (al * be) ⟨1, 0, 0, -1⟩ := by
-  apply TwoByTwoMatrix.ext <;> simp only [mutAdd, add, sub, smul, mul, E11, E12, E21] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mutAdd_eq_add_add_add_smul_mul_smul_mul, add, sub, smul, mul, E11, E12, E21] <;> constructive_ring
 
 open TwoByTwoMatrix in
 /-- So order-in-the-formula is associative on these three only at the ends αβ = 0. -/

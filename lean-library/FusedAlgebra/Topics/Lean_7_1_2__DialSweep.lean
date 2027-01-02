@@ -42,11 +42,11 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 theorem scale2 (k : R) (x y : TwoByTwoMatrix R) :
     smul k (TwoByTwoMatrix.circK k x y) = TwoByTwoMatrix.circ (smul k x) (smul k y) := by
-  apply TwoByTwoMatrix.ext <;> simp only [smul, TwoByTwoMatrix.circK, TwoByTwoMatrix.circ, add, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [smul, TwoByTwoMatrix.circK_eq_add_add_smul_mul, TwoByTwoMatrix.circ_eq_add_add_mul, add, mul] <;> constructive_ring
 
 theorem scale3 (k : R) (x y : M3 R) :
     M3.smul k (M3.circK k x y) = M3.circ (M3.smul k x) (M3.smul k y) := by
-  apply M3.ext' <;> simp only [M3.smul, M3.circK, M3.circ, M3.add, M3.mul] <;> constructive_ring
+  apply M3.ext' <;> simp only [M3.smul, M3.circK_eq_add_add_smul_mul, M3.circ_eq_add_add_mul, M3.add, M3.mul] <;> constructive_ring
 
 /-! ## 2. The dial is the characteristic polynomial -/
 
@@ -144,13 +144,13 @@ theorem shear_is_add (a b : R) :
 
 /-! ## 5. A matrix weight inside the axioms -/
 
-/-- A ◯[K] B = A + B + A·K·B. -/
-def kcirc (kk x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (mul (mul x kk) y)
+/-- A ◯[K] B = A + B + A·K·B: page 0.1's operation with the matrix K on the dial. -/
+def kcirc : TwoByTwoMatrix R → TwoByTwoMatrix R → TwoByTwoMatrix R → TwoByTwoMatrix R := CircleOp.circK
 
 theorem kcirc_lift (kk x y : TwoByTwoMatrix R) :
     add one (mul (kcirc kk x y) kk)
-      = mul (add one (mul x kk)) (add one (mul y kk)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [kcirc, add, mul, one] <;> constructive_ring
+      = mul (add one (mul x kk)) (add one (mul y kk)) :=
+  CircleOp.right_slope_of_circK_equal_product_of_right_slopes kk x y
 
 theorem sylvester2 (x kk : TwoByTwoMatrix R) :
     determinant (add one (mul x kk)) = determinant (add one (mul kk x)) := by

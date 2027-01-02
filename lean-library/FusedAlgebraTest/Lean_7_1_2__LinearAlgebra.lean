@@ -16,3 +16,8 @@ open CircleOp Moves
 
 -- The difference undoes the operation. [[11, 0], [28, -3]] is [[1, 2], [3, 4]] ∘ [[0, 1], [5, -2]].
 #guard TwoByTwoMatrix.circDifference (⟨11, 0, 28, -3⟩ : TwoByTwoMatrix Fraction) ⟨0, 1, 5, -2⟩ = ⟨1, 2, 3, 4⟩
+
+-- Three by three, dial 2: a 1 in the first row's second place, then a 1 in the second row's first, make a 2 in the corner.
+open LinearAlgebraCirc in
+#guard (let composed := M3.circK (2 : Int) ⟨0, 1, 0, 0, 0, 0, 0, 0, 0⟩ ⟨0, 0, 0, 1, 0, 0, 0, 0, 0⟩
+  [composed.a11, composed.a12, composed.a21, composed.a22, composed.a33]) = [2, 1, 1, 0, 0]
