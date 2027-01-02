@@ -23,7 +23,7 @@
   1. a **pole**, 1 − d·ab = 0: the product points straight up and has no value. The pair is there, and multiplying goes on. Values stop grouping at a
      pole, which is why facts are proved on pairs (`composition_on_two_dials_groups_off_poles` says which poles it stays off);
   2. **no undo**: the norm 1 + k·a + d·a² has no reciprocal. Then nothing brings the number back to 1 (`norm_times_norm_of_inverse_equal_one`);
-  3. the undo is there but **points at no number**: the slope 1 + k·a is 0, the wall of dial k.
+  3. the undo is there but **points at no number**: the slope 1 + k·a is 0, the wall of dial k. On d = 0 the norm is that slope, and 2 and 3 are one place.
   Where neither 2 nor 3 happens, the undo of a is −a/(1 + k·a), the same as on dial k: the second dial plays no part (`inverse_of_value_equal_inverse_on_first_dial`).
 
   Known mathematics: the quadratic algebra R[ε]/(ε² − kε + d) (Mathlib `QuadraticAlgebra R (-d) k`), its norm and conjugate, homogeneous
@@ -177,7 +177,7 @@ theorem norm_of_product_equal_product_of_norms (x y : QuadraticNumber k d) : (x 
   simp only [norm, mul_re, mul_im]; constructive_ring
 
 /-- **The norm of an element's pair is the operation's generator**: N(1 + x·ε) = 1 + k·x + d·x². -/
-theorem norm_ofValue (x : R) : (ofValue x : QuadraticNumber k d).norm = 1 + k * x + d * x * x := by
+theorem norm_of_value_equal_generator (x : R) : (ofValue x : QuadraticNumber k d).norm = 1 + k * x + d * x * x := by
   show 1 * 1 + k * 1 * x + d * x * x = _; constructive_ring
 
 /-- **The conjugate**: the other root of ε² = k·ε − d, k − ε, put in the place of ε.
@@ -294,11 +294,11 @@ theorem QuadraticNumber.finalize_mul [DecidableEq K] {k d : K} {x y : QuadraticN
 
 /-- **Values group where no bracket on the way is at a pole.**
     Plain words: the pairs always group; values do as long as both inner products point at a number. -/
-theorem composition_on_two_dials_groups_off_poles [DecidableEq K] (k d a b c : K) (first : 1 - d * a * b ≠ 0) (last : 1 - d * b * c ≠ 0) :
+theorem composition_on_two_dials_groups_off_poles [DecidableEq K] (k d a b c : K) (first_bracket_off_pole : 1 - d * a * b ≠ 0) (last_bracket_off_pole : 1 - d * b * c ≠ 0) :
     composeOnTwoDials k d (composeOnTwoDials k d a b) c = composeOnTwoDials k d a (composeOnTwoDials k d b c) := by
   have one : (1 : K) ≠ 0 := fun e => Field.zero_ne_one e.symm
-  have left := finalize_mul (x := ofValue a * (ofValue b : QuadraticNumber k d)) (y := ofValue c) (by rw [product_of_values_equal_composition_beside_remainder]; exact first) one
-  have right := finalize_mul (x := (ofValue a : QuadraticNumber k d)) (y := ofValue b * ofValue c) one (by rw [product_of_values_equal_composition_beside_remainder]; exact last)
+  have left := finalize_mul (x := ofValue a * (ofValue b : QuadraticNumber k d)) (y := ofValue c) (by rw [product_of_values_equal_composition_beside_remainder]; exact first_bracket_off_pole) one
+  have right := finalize_mul (x := (ofValue a : QuadraticNumber k d)) (y := ofValue b * ofValue c) one (by rw [product_of_values_equal_composition_beside_remainder]; exact last_bracket_off_pole)
   rw [← composeOnTwoDials_eq_finalize, finalize_ofValue] at left right
   rw [← left, ← right, Semiring.mul_assoc]
 

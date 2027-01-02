@@ -29,9 +29,9 @@
      the dial-k aggregate `(chain k l).aggregate` (`aggregateState_det_zero`). In SQL's words: on d = 0 the aggregate is
      distributive (the running value is the answer), on d ≠ 0 it is algebraic (a fixed-size state and one final step).
   3. **The generator multiplies along the list.** The norm of the pair (1, x) is 1 + k·x + d·x², the operation's
-     generator (`QuadraticNumber.norm_ofValue`), and the norm of a product is the product of the norms
+     generator (`QuadraticNumber.norm_of_value_equal_generator`), and the norm of a product is the product of the norms
      (`QuadraticNumber.norm_of_product_equal_product_of_norms`), so the state's norm is the product of the elements' generators
-     (`norm_aggregateState`).
+     (`norm_of_aggregate_state_equal_product_of_generators`).
   4. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
      undo (`differenceOnDial_aggregate_cons`): the moving-aggregate step of SQL window functions.
   5. **Keep the bag, take any part back out.** A composed value alone splits in many ways (on dial 4, 110 = 2 ∘ 12 =
@@ -126,13 +126,13 @@ theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = �
     rw [product_of_values_equal_composition_beside_remainder]; exact QuadraticNumber.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
-theorem norm_aggregateState (k d : R) :
+theorem norm_of_aggregate_state_equal_product_of_generators (k d : R) :
     ∀ l : List R, (aggregateState k d l).norm = prodL (l.map (fun x => 1 + k * x + d * x * x)) := by
   intro l
   have c := Moves.map_aggregate_of_any_operation (op := fun x y : QuadraticNumber k d => x * y) (e := 1) (op' := (· * ·)) (e' := 1) norm
     (by show 1 * 1 + k * 1 * 0 + d * 0 * 0 = (1 : R); constructive_ring) norm_of_product_equal_product_of_norms (l.map ofValue)
   rw [aggregate_mul_eq_prodL (R := R), List.map_map] at c
-  exact c.trans (congrArg prodL (List.map_congr_left fun x _ => norm_ofValue x))
+  exact c.trans (congrArg prodL (List.map_congr_left fun x _ => norm_of_value_equal_generator x))
 
 end Aggregate
 

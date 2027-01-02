@@ -91,7 +91,7 @@ theorem arrow_times (X : Bracket α) : ∀ n, arrow (times X n) = arrow X ^ n
 theorem cheb_cos (X : Bracket α) (n : Nat) :
     cheb (BracketConstructiveReal.mk (cosOfNumber X)) n = BracketConstructiveReal.mk (cosOfNumber (times X n)) := by
   have h := congrArg QuadraticNumber.re (arrow_times X n)
-  rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_arrow X)] at h
+  rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_arrow X)] at h
   exact h.symm
 
 /-- An odd number of quarter turns leaves no shadow. -/

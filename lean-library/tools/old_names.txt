@@ -1324,7 +1324,6 @@ DialSweep.det_top variables
 DialSweep.dialU name
 DialSweep.dial_det name
 DialSweep.dial_det_eigen name
-DialSweep.dial_lens name+variables
 DialSweep.dial_product name
 DialSweep.kcirc name
 DialSweep.kcirc_lift name

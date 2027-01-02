@@ -68,7 +68,7 @@ STRETCHES = [
  ("Every law at once", "the whole map: F(a, b) = N/D", "all",
   [("Landscape", "num_comm"), ("Landscape", "den_comm"), ("Landscape", "assoc_num"), ("Landscape", "assoc_den"),
    ("Landscape", "inverse_num"), ("Landscape", "units_num"), ("Landscape", "units_den"),
-   ("DialSweep", "dial_product"), ("DialSweep", "dial_lens"), ("DialSweep", "dial_det")]),
+   ("DialSweep", "dial_product"), ("DialSweep", "mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU"), ("DialSweep", "dial_det")]),
 ]
 
 def find(mod, short):

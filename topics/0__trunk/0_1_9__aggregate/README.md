@@ -35,16 +35,16 @@ aggregate, this page). Nothing here adds a second operation.
 
    | Dial | One value attaches to | So in the aggregate it is |
    |---|---|---|
-   | k, trace dial | the law (one per system) | a setting of the operation; its size can be moved into the elements (x → k·x), leaving d/k² |
-   | d, determinant dial | the number system (one per system) | a setting of the numbers the operation runs on ([below](#two-dials-a-number-system-then-one-reading)) |
-   | s, height | the law, used at row grain (along one axis) | a setting of the pair law |
-   | p, roundness (p = 2ˢ) | the same law, used at group grain (across the axes) | the same setting, applied after grouping |
+   | k, trace dial | the number system (one per system) | a setting of the numbers the operation runs on ([below](#two-dials-a-number-system-then-one-reading)); its size can be moved into the elements (x → k·x), leaving d/k². With d = 0 it is the operation's own dial |
+   | d, determinant dial | the number system (one per system) | the other setting of those numbers |
+   | s, height | the operation, used at row grain (along one axis) | a setting of how a pair composes |
+   | p, roundness (p = 2ˢ) | the same operation, used at group grain (across the axes) | the same setting, applied after grouping |
    | t, odds | one element | a column the aggregate runs over |
    | r, ratio | one piece | a column the aggregate runs over |
    | q, commutation factor | one swapped pair | appears only if the order matters; then the aggregate needs an ORDER BY |
    | D, zoom | one group | a result the aggregate hands back, not an input |
 
-   So the aggregate carries **no dial of its own**. The law's dials stay inside ∘; the per-element values are what it
+   So the aggregate carries **no dial of its own**. The dials k and d stay inside ∘ and the numbers it runs on; the per-element values are what it
    runs over; the per-group numbers are what it returns; how to group (the GROUP BY key) and, when q ≠ 1, the order
    are the aggregate's own structure, not dials.
 
@@ -86,7 +86,7 @@ The ε part is the operation on dial k, unchanged, and d says how much falls bac
 operation on dial 1 of a·ε and b·ε. So d belongs to the numbers and not to the operation: the two dials pick the numbers, as on page
 [0.4.4.1](../0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 
-![Two arrows are multiplied, and the product's line is followed to the upright line at 1, where the answer is read. Below, the two things that can stop: a product with no value, and a number with no undo](two-dials.png)
+![Two arrows are multiplied, and the product's line is followed to the upright line at 1, where the answer is read. Below, the three things that can stop: a product with no value, a number with no undo, and an undo that points at no number](two-dials.png)
 
 Three different things can stop, and the library keeps them apart:
 
@@ -94,7 +94,9 @@ Three different things can stop, and the library keeps them apart:
 |---|---|---|---|
 | a pole | 1 − d·ab = 0 | the product has no value, and grouping of values fails with it | multiplying |
 | no undo | 1 + k·a + d·a² has no reciprocal | nothing brings the number back to 1 | multiplying |
-| the wall of dial k | 1 + k·a = 0 | the undo points at no number | the undo itself, as a pair |
+| the wall of dial k | 1 + k·a = 0 | the undo points at no number | the undo itself, as a pair, when d ≠ 0 |
+
+On d = 0 the last two are one place: the norm is 1 + k·a, so a number at the wall has no undo at all. The second dial is what pulls them apart.
 
 - On (0, 1), composing 1, 1 and 2 as values gives 2 one way and −1/2 the other, since 1 ∘ 1 is at a pole and dividing by 0 gives 0 in Lean. The pairs
   give one answer, −4 + 2·ε. So facts are proved on pairs, and a fact about values says which poles it stays off.
@@ -270,7 +272,7 @@ On any commutative ring (fields only for the final division), choice-free:
   `composition_on_two_dials_groups_off_poles`: where the undo is, and where values group.
 - `aggregateState_append`, `aggregateState_perm`: the state splits anywhere and ignores order.
 - `aggregateState_det_zero`: on d = 0 the state is (1, (chain k l).aggregate).
-- `norm_of_product_equal_product_of_norms`, `norm_ofValue`, `norm_aggregateState`: norms multiply, an
+- `norm_of_product_equal_product_of_norms`, `norm_of_value_equal_generator`, `norm_of_aggregate_state_equal_product_of_generators`: norms multiply, an
   element's norm is the generator, the state's norm is the product of generators.
 - `differenceOnDial_aggregate_cons`: the undo slides the window.
 - `CompositionTree.eval`, `CompositionHole.rest`, `eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`,

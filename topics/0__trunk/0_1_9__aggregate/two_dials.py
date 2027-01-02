@@ -14,7 +14,7 @@ from figure_save import save_small  # noqa: E402
 INK, SOFT, RULE = "#222222", "#555555", "#bbbbbb"
 BLUE, ORANGE, GREEN = "#3b76b8", "#c96a00", "#2f8a4a"
 
-image = Image.new("RGB", (1000, 1180), "white")
+image = Image.new("RGB", (1000, 1258), "white")
 draw = ImageDraw.Draw(image)
 
 
@@ -71,7 +71,7 @@ words(560, 520, "on top: the operation on dial k", 22, color=SOFT)
 words(560, 550, "below: 1, less d times a·b", 22, color=SOFT)
 
 draw.line((50, 700, 950, 700), fill=RULE, width=2)
-words(50, 720, "Two things can stop, and they are different", 28, bold=True)
+words(50, 720, "Three things can stop, and they are different", 28, bold=True)
 words(50, 768, "A pole", bold=True)
 words(210, 768, "The product points straight up, so it has no value.")
 words(210, 800, "The arrow is fine, and you can go on multiplying.")
@@ -79,13 +79,17 @@ words(50, 846, "No undo", bold=True)
 words(210, 846, "Its norm 1 + k·a + d·a² is 0. Nothing brings it back.")
 words(210, 878, "Not in this drawing. With d = −1, the speed of light is one.")
 
-draw.line((50, 930, 950, 930), fill=RULE, width=2)
-words(50, 950, "One definition, many settings", 28, bold=True)
+words(50, 924, "The wall", bold=True)
+words(210, 924, "1 + k·a is 0. If it has an undo, that points at no number.")
+words(210, 956, "Not in this drawing either: on k = 0 there is no wall.")
+
+draw.line((50, 1008, 950, 1008), fill=RULE, width=2)
+words(50, 1028, "One definition, many settings", 28, bold=True)
 for n, (dials, setting) in enumerate((("d = 0", "the product stays on the line: the operation itself"),
                                       ("k = 0, d = 1", "turns: tangents, complex numbers"),
                                       ("k = 0, d = −1", "boosts: speeds, pooled opinions"),
                                       ("k = −2, d = 1", "stacked plates, nerve inputs"))):
-    words(50, 1000 + 40 * n, dials, bold=True)
-    words(290, 1000 + 40 * n, setting)
+    words(50, 1078 + 40 * n, dials, bold=True)
+    words(290, 1078 + 40 * n, setting)
 
 save_small(image, pathlib.Path(__file__).with_name("two-dials.png"))
