@@ -258,7 +258,7 @@ this page doesn't apply to them: each comes back by its own.
   strengths let a slip run wild or die out after one to three points (every dial from 3 to 24 marks, three directions). The pull
   that does work is the known one of a field of fixed length. Its ripple comes out at 141 GeV alone and about 172 with the
   top quark (one loop, points a Planck length apart), against 125.20 ± 0.11 measured.
-- **Pages:** none in the repo. Paper and small runs only.
+- **Pages:** none in the repo. Paper and small runs only. The runs aren't in the repository, so the numbers above can't be checked again from here.
 - **Lean:** none for this lead. [`Lean_3_3_3_4_27__HeldLength`](../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_27__HeldLength.lean)
   is the nearest result. It proves the case named above for one step, and not that every straight pull on leans fails.
 - **Novelty:** known physics in other words (the Higgs mechanism, the triviality bound). The check of whole strengths on

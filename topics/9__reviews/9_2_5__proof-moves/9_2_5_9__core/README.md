@@ -60,7 +60,7 @@ The systems of the library are settings of it, and differ only in the corner:
 | numbers with a part that squares to 0, or is cut off after a few powers | the product, less what is cut off | [9.2.5.1](../9_2_5_1__borrowed-operations/README.md), [0.1.7](../../../0__trunk/0_1_7__jet-fields/README.md) |
 | any multiplication table | the table | [0.4.4.3](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md) |
 | layer aggregates | k times the cut sum | [9.2.5.9.1](9_2_5_9_1__area/README.md) |
-| pieces of a chain | any that distributes and groups (`CrossTerm`) | [9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) |
+| pieces of a chain | any that distributes, groups, and gives 0 when one side is 0 (`CrossTerm`) | [9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) |
 
 Pages keep their own names for these, and each name stands for the one definition.
 
@@ -361,7 +361,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Known vs new
 
-- **Known:** composing with any cross term. It is ring theory's circle operation for a product that need not group or have a 1.
+- **Known:** composing with any cross term. It is ring theory's circle operation (Perlis 1942, Jacobson 1945, as [claim C126](../../../../docs/CLAIMS.md) cites them; not re-read here)
+  for a product that need not group or have a 1.
 - **Known:** all three moves. Regroup is generalized associativity and commutativity (Mathlib `List.prod_flatten`,
   `List.Perm.prod_eq`). Carry is induction along a list with a compatible relation, the fundamental lemma of logical
   relations in computer science (Mathlib `List.rel_foldr`). Collapse is the telescoping sum or product (Mathlib

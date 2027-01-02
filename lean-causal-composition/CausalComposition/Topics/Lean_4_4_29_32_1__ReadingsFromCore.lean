@@ -162,6 +162,7 @@ section Plane
 def cmul (a b : Int × Int) : Int × Int := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
 def cadd (a b : Int × Int) : Int × Int := (a.1 + b.1, a.2 + b.2)
 def ccirc : Int × Int → Int × Int → Int × Int := @CircleOp.composeWithCrossTerm _ ⟨cadd⟩ cmul
+/-- The operation on integer pairs, written out with the plane's own sum and product. -/
 theorem ccirc_eq_cadd_cadd_cmul (a b : Int × Int) : ccirc a b = cadd (cadd a b) (cmul a b) := rfl
 def turn (z : Int × Int) : Int × Int := cmul (0, 1) z
 

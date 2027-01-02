@@ -266,6 +266,7 @@ def S.one : S := ⟨1, 0⟩
 /-- The Lorentz "norm" x² − y². -/
 def S.nsq (x : S) : Moves.Fraction := x.re * x.re - x.im * x.im
 def maS : S → S → S := @CircleOp.composeWithCrossTerm S ⟨S.add⟩ S.mul
+/-- The operation in the split plane, written out with the plane's own sum and product. -/
 theorem maS_eq_add_add_mul (a b : S) : maS a b = S.add (S.add a b) (S.mul a b) := rfl
 
 /-- **The boost version of the same rule**: a ◯ ā = (|1 + a|²_Lorentz − 1). -/

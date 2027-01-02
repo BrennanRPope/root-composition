@@ -111,6 +111,7 @@ def Tri.add (u v : Tri) : Tri := ⟨u.p + v.p, u.q + v.q, u.r + v.r⟩
 def Tri.neg (u : Tri) : Tri := ⟨-u.p, -u.q, -u.r⟩
 /-- The operation on triples: page 0.1's, with their own sum and their product for its cross term. -/
 def Tri.circ : Tri → Tri → Tri := @CircleOp.composeWithCrossTerm Tri ⟨Tri.add⟩ Tri.mul
+/-- The operation on triples, written out with their own sum and product. -/
 theorem Tri.circ_eq_add_add_mul (u v : Tri) : Tri.circ u v = Tri.add (Tri.add u v) (Tri.mul u v) := rfl
 def triOps : Ops Tri :=
   ⟨⟨0, 0, 0⟩, Tri.add, Tri.neg, Tri.circ, ⟨-1, 0, 0⟩⟩

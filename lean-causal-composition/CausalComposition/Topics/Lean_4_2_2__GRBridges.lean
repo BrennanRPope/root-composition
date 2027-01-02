@@ -53,10 +53,12 @@ open TwoByTwoMatrix (one add mul)
 
 /-- The sandwich circle operation: a + b + a·k·b. -/
 def sand : TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int := CircleOp.circK
+/-- The form with the dial in the middle, written out with the matrices' own sum and product. -/
 theorem sand_eq_add_add_mul_mul (k a b : TwoByTwoMatrix Int) : sand k a b = add (add a b) (mul (mul a k) b) := rfl
 /-- The front-loaded circle operation: a + b + k·a·b. -/
 def front (k : TwoByTwoMatrix Int) : TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int :=
   CircleOp.composeWithCrossTerm fun a b => mul k (mul a b)
+/-- The form with the dial in front, written out with the matrices' own sum and product. -/
 theorem front_eq_add_add_mul_mul (k a b : TwoByTwoMatrix Int) : front k a b = add (add a b) (mul k (mul a b)) := rfl
 
 /-- **The lift holds for every matrix weight k:** 1 + k(a ◯ b) = (1 + k a)(1 + k b). -/
