@@ -44,7 +44,7 @@ open TwoByTwoMatrix (one add sub mul smul trace)
 /-! ## 1. The landscape law as a Möbius product -/
 
 /-- Numerator and denominator of the landscape law F_{p,q}. -/
-def N (p a b : Int) : Int := a + b + p * a * b
+def N : Int → Int → Int → Int := CircleOp.circK
 def Dn (q a b : Int) : Int := 1 - q * a * b
 /-- The rate (Riccati field) V(x) = 1 + px + qx². -/
 def V (p q x : Int) : Int := 1 + p * x + q * x * x
@@ -71,12 +71,12 @@ theorem square_of_generator_equal_combination_of_generator_and_one (p q : Int) :
 theorem mob_mul (p q a b : Int) :
     mul (mob p q a) (mob p q b) =
       add (smul (Dn q a b) one) (smul (N p a b) (gen p q)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, mob, one, gen, Dn, N] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mul, add, smul, mob, one, gen, Dn, N, CircleOp.circK] <;> constructive_ring
 
 /-- Same statement entry by entry: the product is (1 − qab)·mob(F(a,b)) with F = N/Dn. -/
 theorem mob_mul_entries (p q a b : Int) :
     mul (mob p q a) (mob p q b) = ⟨Dn q a b + p * N p a b, N p a b, -(q * N p a b), Dn q a b⟩ := by
-  apply TwoByTwoMatrix.ext <;> simp only [mul, mob, Dn, N] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [mul, mob, Dn, N, CircleOp.circK] <;> constructive_ring
 
 /-- On the dial line (q = 0) there is no scale at all: matrices multiply exactly as ◯ₖ. -/
 theorem mob_dial (k a b : Int) : mul (mob k 0 a) (mob k 0 b) = mob k 0 (circK k a b) := by
@@ -94,7 +94,7 @@ theorem mob_comm (p q a b : Int) : mul (mob p q a) (mob p q b) = mul (mob p q b)
 theorem mob_acts (p q a b : Int) :
     (mob p q a).topLeft * b + (mob p q a).topRight = N p a b ∧
       (mob p q a).bottomLeft * b + (mob p q a).bottomRight = Dn q a b := by
-  simp only [mob, N, Dn]; constructor <;> constructive_ring
+  simp only [mob, N, CircleOp.circK, Dn]; constructor <;> constructive_ring
 
 /-! ## 2. The lift for every point: 1 + xθ with θ² = pθ − q -/
 
@@ -104,7 +104,7 @@ def tmul (p q : Int) (u v : Int × Int) : Int × Int :=
 
 /-- (1 + aθ)(1 + bθ) = (1 − qab) + (a + b + pab)θ: the landscape law is θ-multiplication. -/
 theorem theta_lift (p q a b : Int) : tmul p q (1, a) (1, b) = (Dn q a b, N p a b) := by
-  simp only [tmul, Dn, N]; ext <;> simp <;> constructive_ring
+  simp only [tmul, Dn, N, CircleOp.circK]; ext <;> simp <;> constructive_ring
 
 theorem tmul_comm (p q : Int) (u v : Int × Int) : tmul p q u v = tmul p q v u := by
   simp only [tmul]; ext <;> simp <;> constructive_ring
@@ -143,11 +143,11 @@ theorem tnorm_one_theta (p q a : Int) : tnorm p q (1, a) = V p q a := by
 /-- Rate law: V(a)·V(b) = (1 − qab)²·V(F(a,b)), cross-multiplied. -/
 theorem rate_mul (p q a b : Int) :
     V p q a * V p q b = Dn q a b * Dn q a b + p * N p a b * Dn q a b + q * N p a b * N p a b := by
-  simp only [V, Dn, N]; constructive_ring
+  simp only [V, Dn, N, CircleOp.circK]; constructive_ring
 
 /-- The b-derivative of F has numerator ∂N·Dn − N·∂Dn = V(a). -/
 theorem deriv_numerator (p q a b : Int) : (1 + p * a) * Dn q a b - N p a b * (-(q * a)) = V p q a := by
-  simp only [Dn, N, V]; constructive_ring
+  simp only [Dn, N, CircleOp.circK, V]; constructive_ring
 
 /-- Invariant ruler: ∂F/∂b · V(b) = V(F), cross-multiplied by Dn²
     (so the tick spacing dx/V(x) is carried along by every translation). -/
@@ -220,12 +220,12 @@ theorem shift_rate (p q c y : Int) :
     after clearing the factors (1 + cA)(1 + cB), the numerators agree ... -/
 theorem shift_conj_num (p c A B : Int) :
     A * (1 + c * B) + B * (1 + c * A) + p * A * B = N (p + 2 * c) A B := by
-  simp only [N]; constructive_ring
+  simp only [N, CircleOp.circK]; constructive_ring
 
 /-- ... and so do the denominators: (1 + cA)(1 + cB) − qAB = D' + c·N'. -/
 theorem shift_conj_den (p q c A B : Int) :
     (1 + c * A) * (1 + c * B) - q * A * B = Dn (q + p * c + c * c) A B + c * N (p + 2 * c) A B := by
-  simp only [Dn, N]; constructive_ring
+  simp only [Dn, N, CircleOp.circK]; constructive_ring
 
 /-! ## 5. The dial inside the ax+b group -/
 
@@ -254,7 +254,7 @@ theorem T_zero_no_fixed (a x : Int) (ha : a ≠ 0) : T 0 a x ≠ x := by
 /-- The failure of the matrix circle operation to commute is exactly the commutator AB − BA. -/
 theorem circ_sub_circ_eq_mul_sub_mul (x y : TwoByTwoMatrix Int) :
     sub (TwoByTwoMatrix.circ x y) (TwoByTwoMatrix.circ y x) = sub (mul x y) (mul y x) := by
-  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ, sub, add, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ_eq_add_add_mul, sub, add, mul] <;> constructive_ring
 
 /-- Brackets are trace-free: they land in sl₂. -/
 theorem bracket_trace (x y : TwoByTwoMatrix Int) : (sub (mul x y) (mul y x)).trace = 0 := by
@@ -264,7 +264,7 @@ theorem bracket_trace (x y : TwoByTwoMatrix Int) : (sub (mul x y) (mul y x)).tra
 theorem landscape_no_twist (p q a b : Int) :
     TwoByTwoMatrix.circ (smul a (gen p q)) (smul b (gen p q))
       = TwoByTwoMatrix.circ (smul b (gen p q)) (smul a (gen p q)) := by
-  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ, add, mul, smul, gen] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp only [TwoByTwoMatrix.circ_eq_add_add_mul, add, mul, smul, gen] <;> constructive_ring
 
 /-- A 2×2 pair where the twist is visible: [[0,1],[0,0]] and [[0,0],[1,0]]. -/
 theorem twist_example :

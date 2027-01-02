@@ -78,7 +78,7 @@ inductive Term (R : Type) where
   | op : R → Term R → Term R → Term R
 
 /-- The operation on any dial k, on any commutative rung. -/
-def circK (k a b : R) : R := a + b + k * a * b
+def circK : R → R → R → R := CircleOp.circK
 def Term.eval (v : R) : Term R → R
   | .var => v
   | .num c => c
@@ -143,7 +143,7 @@ inductive T1 where
   | val : Int → T1
   | op : T1 → T1 → T1
 
-def circ (a b : Int) : Int := a + b + a * b
+def circ : Int → Int → Int := CircleOp.circ
 def T1.eval (v : Int) : T1 → Int
   | .var => v
   | .val c => c
@@ -175,7 +175,7 @@ theorem one_dial_form (v : Int) : ∀ t : T1, 1 + t.eval v = t.coef * pw (1 + v)
   | .op s t => by
       have hs := one_dial_form v s
       have ht := one_dial_form v t
-      simp only [T1.eval, T1.coef, T1.deg, circ, pw_add]
+      simp only [T1.eval, T1.coef, T1.deg, circ, CircleOp.circ, pw_add]
       have : 1 + (s.eval v + t.eval v + s.eval v * t.eval v) = (1 + s.eval v) * (1 + t.eval v) := by constructive_ring
       rw [this, hs, ht]; constructive_ring
 
@@ -272,7 +272,7 @@ theorem undone_turn_is_mult (t s : T1) (undo : ∀ v, (s.subst t).eval v = v) :
 
 /-- Squaring loses information: v and −2 − v give the same square. -/
 theorem square_loses (v : Int) : circ v v = circ (-2 - v) (-2 - v) := by
-  simp only [circ]; constructive_ring
+  simp only [circ, CircleOp.circ]; constructive_ring
 
 -- `sq_nonneg'`: same statement as `OrderedFieldFacts.mul_self_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 

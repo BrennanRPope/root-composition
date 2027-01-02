@@ -75,8 +75,8 @@ def qadd (p q : Int × Int × Int × Int) : Int × Int × Int × Int :=
   (a + e, b + f, c + g, d + h)
 
 /-- The operation with a quaternion dial: a ∘ b = a + b + (k a) b. -/
-def circQ (k a b : Int × Int × Int × Int) : Int × Int × Int × Int :=
-  qadd (qadd a b) (qmul (qmul k a) b)
+def circQ (k : Int × Int × Int × Int) : Int × Int × Int × Int → Int × Int × Int × Int → Int × Int × Int × Int :=
+  @CircleOp.composeWithCrossTerm _ ⟨qadd⟩ fun a b => qmul (qmul k a) b
 
 /-- i j = k but j i = −k. -/
 theorem quat_ij_ne_ji : qmul (0, 1, 0, 0) (0, 0, 1, 0) ≠ qmul (0, 0, 1, 0) (0, 1, 0, 0) := by

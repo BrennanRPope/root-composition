@@ -26,3 +26,6 @@ def undone (k step : Fraction) (off_wall : 1 + k * step ≠ 0) : InvertibleOnDia
 -- The quarter turn is one of them and a shear is not.
 #guard smallTurns.length = 8
 #guard (smallTurns.contains ⟨0, -1, 1, 0⟩, smallTurns.contains ⟨1, 1, 0, 1⟩) = (true, false)
+
+-- The dial 1 − ω with 1 and ω: their product is ω, and (1 − ω)·ω = ω − ω² = 1 + 2ω.
+#guard eisCirc lambdaDial (1, 0) (0, 1) = (2, 3)

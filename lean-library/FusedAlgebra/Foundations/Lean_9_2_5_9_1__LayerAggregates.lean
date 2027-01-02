@@ -126,38 +126,74 @@ def box (a : LayerAggregates R ι) (h i j : ι) : R := a.entry [h, i, j]
 /-- The layer aggregates of not moving. -/
 def rest : LayerAggregates R ι := ⟨fun _ => 0, rfl⟩
 
-/-- **The operation on layer aggregates**: a ∘ₖ b = a + b + k·(a·b), with the product that keeps directions apart. -/
-def compose (k : R) (a b : LayerAggregates R ι) : LayerAggregates R ι where
-  entry w := a.entry w + b.entry w + k * cutSum a.entry b.entry w
-  empty := by simp only [cutSum]; rw [a.empty, b.empty]; constructive_ring
+/-- **Layer aggregates add entry by entry.** -/
+instance : Add (LayerAggregates R ι) := ⟨fun a b => ⟨fun w => a.entry w + b.entry w, by rw [a.empty, b.empty]; constructive_ring⟩⟩
 
-theorem compose_assoc (k : R) (a b c : LayerAggregates R ι) : compose k (compose k a b) c = compose k a (compose k b c) := by
-  apply LayerAggregates.ext; funext w
-  show (a.entry w + b.entry w + k * cutSum a.entry b.entry w) + c.entry w
-      + k * cutSum (fun u => a.entry u + b.entry u + k * cutSum a.entry b.entry u) c.entry w
-    = a.entry w + (b.entry w + c.entry w + k * cutSum b.entry c.entry w)
-      + k * cutSum a.entry (fun u => b.entry u + c.entry u + k * cutSum b.entry c.entry u) w
-  have l1 := cutSum_add_mul_left k c.entry (cutSum a.entry b.entry) (fun u => a.entry u + b.entry u) w
-  have l2 := cutSum_add_mul_left 1 c.entry a.entry b.entry w
-  have r1 := cutSum_add_mul_right k (fun u => b.entry u + c.entry u) (cutSum b.entry c.entry) a.entry w
-  have r2 := cutSum_add_mul_right 1 b.entry c.entry a.entry w
-  rw [show (fun u => a.entry u + b.entry u + k * cutSum a.entry b.entry u)
-      = fun u => k * cutSum a.entry b.entry u + (a.entry u + b.entry u) from funext fun u => by constructive_ring, l1, r1,
-    show (fun u => a.entry u + b.entry u) = fun u => 1 * a.entry u + b.entry u from funext fun u => by constructive_ring, l2,
-    show (fun u => b.entry u + c.entry u) = fun u => b.entry u + 1 * c.entry u from funext fun u => by constructive_ring, r2,
-    cutSum_assoc]
-  constructive_ring
+/-- Not moving is their 0. -/
+instance : Zero (LayerAggregates R ι) := ⟨rest⟩
 
-theorem rest_compose (k : R) (a : LayerAggregates R ι) : compose k rest a = a := by
-  apply LayerAggregates.ext; funext w
-  show 0 + a.entry w + k * cutSum (fun _ => 0) a.entry w = a.entry w
-  rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring
+/-- Their addition groups, and order doesn't matter to it. -/
+instance : AddCommMonoid (LayerAggregates R ι) where
+  add_zero a := LayerAggregates.ext (funext fun w => by show a.entry w + 0 = _; constructive_ring)
+  add_comm a b := LayerAggregates.ext (funext fun w => by show a.entry w + b.entry w = b.entry w + a.entry w; constructive_ring)
+  add_assoc a b c := LayerAggregates.ext (funext fun w => by
+    show a.entry w + b.entry w + c.entry w = a.entry w + (b.entry w + c.entry w); constructive_ring)
+
+/-- **crossTerm**: what two walks make together, k times the cut sum.
+    Plain words: every length, area or volume with its earlier sides in the first walk and its later sides in the second.
+    Formal: the entry at a word is k·Σ over its cuts into two of (a at the front part)·(b at the back part). -/
+def crossTerm (k : R) (a b : LayerAggregates R ι) : LayerAggregates R ι where
+  entry w := k * cutSum a.entry b.entry w
+  empty := by simp only [cutSum]; rw [a.empty]; constructive_ring
+
+/-- Crossing distributes over addition: cut either walk's aggregates into a sum and the crossings add. -/
+theorem distributesOverAddition_crossTerm (k : R) : DistributesOverAddition (crossTerm (ι := ι) k) where
+  add_left a b c := LayerAggregates.ext (funext fun w => by
+    show k * cutSum (fun u => a.entry u + b.entry u) c.entry w = k * cutSum a.entry c.entry w + k * cutSum b.entry c.entry w
+    have h := cutSum_add_mul_left 1 c.entry a.entry b.entry w
+    rw [show (fun u => a.entry u + b.entry u) = fun u => 1 * a.entry u + b.entry u from funext fun u => by constructive_ring, h]
+    constructive_ring)
+  add_right a b c := LayerAggregates.ext (funext fun w => by
+    show k * cutSum a.entry (fun u => b.entry u + c.entry u) w = k * cutSum a.entry b.entry w + k * cutSum a.entry c.entry w
+    have h := cutSum_add_mul_right 1 b.entry c.entry a.entry w
+    rw [show (fun u => b.entry u + c.entry u) = fun u => b.entry u + 1 * c.entry u from funext fun u => by constructive_ring, h]
+    constructive_ring)
+
+/-- Crossing three walks groups either way: a word is cut in three, and both sides count the same cuts. -/
+theorem crossTerm_assoc (k : R) (a b c : LayerAggregates R ι) : crossTerm k (crossTerm k a b) c = crossTerm k a (crossTerm k b c) :=
+  LayerAggregates.ext (funext fun w => by
+    show k * cutSum (fun u => k * cutSum a.entry b.entry u) c.entry w = k * cutSum a.entry (fun u => k * cutSum b.entry c.entry u) w
+    have h1 := cutSum_add_mul_left k c.entry (cutSum a.entry b.entry) (fun _ => 0) w
+    have h2 := cutSum_add_mul_right k (fun _ => 0) (cutSum b.entry c.entry) a.entry w
+    rw [cutSum_of_zero_after c.entry (fun _ => 0) w fun _ _ => rfl] at h1
+    rw [cutSum_zero_right] at h2
+    rw [show (fun u => k * cutSum a.entry b.entry u) = fun u => k * cutSum a.entry b.entry u + 0 from funext fun u => by constructive_ring, h1,
+      show (fun u => k * cutSum b.entry c.entry u) = fun u => 0 + k * cutSum b.entry c.entry u from funext fun u => by constructive_ring, h2,
+      cutSum_assoc]
+    constructive_ring)
+
+/-- Nothing is made by crossing with not moving. -/
+theorem zero_crossTerm (k : R) (a : LayerAggregates R ι) : crossTerm k 0 a = 0 :=
+  LayerAggregates.ext (funext fun w => by
+    show k * cutSum (fun _ => 0) a.entry w = 0
+    rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring)
+
+/-- Nor on the other side. -/
+theorem crossTerm_zero (k : R) (a : LayerAggregates R ι) : crossTerm k a 0 = 0 :=
+  LayerAggregates.ext (funext fun w => by
+    show k * cutSum a.entry (fun _ => 0) w = 0; rw [cutSum_zero_right]; constructive_ring)
+
+/-- **The operation on layer aggregates**: a ∘ₖ b = a + b + k·(a·b), with the product that keeps directions apart. It is the
+    operation of page 0.1 with `crossTerm k` for its cross term. -/
+def compose (k : R) : LayerAggregates R ι → LayerAggregates R ι → LayerAggregates R ι := composeWithCrossTerm (crossTerm k)
+
+theorem compose_assoc (k : R) (a b c : LayerAggregates R ι) : compose k (compose k a b) c = compose k a (compose k b c) :=
+  composeWithCrossTerm_assoc (distributesOverAddition_crossTerm k) (crossTerm_assoc k a b c)
+
+theorem rest_compose (k : R) (a : LayerAggregates R ι) : compose k rest a = a := zero_composeWithCrossTerm (zero_crossTerm k a)
 
 /-- Composing with nothing on the right changes nothing. -/
-theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a := by
-  apply LayerAggregates.ext; funext w
-  show a.entry w + 0 + k * cutSum a.entry (fun _ => 0) w = a.entry w
-  rw [cutSum_zero_right]; constructive_ring
+theorem compose_rest (k : R) (a : LayerAggregates R ι) : compose k a rest = a := composeWithCrossTerm_zero (crossTerm_zero k a)
 
 /-- The operation on layer aggregates groups, in the form that the moves for any operation ask for. It sees order, so it has
     no instance for commuting. -/

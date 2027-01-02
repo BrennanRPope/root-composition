@@ -7,6 +7,26 @@ import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 open CircleOp Moves
 
+/-! ## The operation with any cross term -/
+
+-- The cross term is whatever you give it. For 3 and 4: with 3·2·4 it is 7 + 24, which is dial 2; with nothing it is 7; with the
+-- smaller of the two it is 7 + 3. Nothing is asked of it.
+#guard composeWithCrossTerm (fun a b : Nat => a * 2 * b) 3 4 = 31
+#guard composeWithCrossTerm (fun _ _ : Nat => 0) 3 4 = 7
+#guard composeWithCrossTerm (fun a b : Nat => min a b) 3 4 = 10
+-- Order counts when the cross term sees it: 3 + 4 + 3·10 and 4 + 3 + 4·10.
+#guard composeWithCrossTerm (fun a _ : Nat => a * 10) 3 4 = 37
+#guard composeWithCrossTerm (fun a _ : Nat => a * 10) 4 3 = 47
+
+-- Why `composeWithCrossTerm_assoc` asks the cross term to distribute. Taking the smaller groups, but doesn't distribute, and then
+-- brackets show: 1, 2, 3 come to 4 and then 10 one way, and to 7 and then 9 the other.
+#guard composeWithCrossTerm (fun a b : Nat => min a b) (composeWithCrossTerm (fun a b => min a b) 1 2) 3 = 10
+#guard composeWithCrossTerm (fun a b : Nat => min a b) 1 (composeWithCrossTerm (fun a b => min a b) 2 3) = 9
+-- And its two hypotheses can be met: 2, 3, 5 with the cross term a·2·b are 2, 3, 5 on dial 2.
+example : composeWithCrossTerm (fun a b : Nat => a * 2 * b) (composeWithCrossTerm (fun a b => a * 2 * b) 2 3) 5
+    = composeWithCrossTerm (fun a b => a * 2 * b) 2 (composeWithCrossTerm (fun a b => a * 2 * b) 3 5) :=
+  composeWithCrossTerm_assoc (distributesOverAddition_mul_mul 2) (by decide)
+
 /-! ## The operation, dial by dial -/
 
 -- 3 and 4 on five dials: 3 + 4 = 7, and then k times 12 on top.

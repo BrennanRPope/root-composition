@@ -200,26 +200,32 @@ end Pieces
 
 /-! ## 4. It still aggregates -/
 
-/-- **CrossTerm**: a way to put two things together that spreads over sums and doesn't mind brackets.
-    Plain words: what composing adds beyond the two parts. For numbers on dial k it is k·a·b.
+/-- **CrossTerm**: a cross term that distributes over addition and doesn't mind brackets.
+    Plain words: what composing adds beyond the two parts. For numbers on dial k it is a·k·b.
     Formal: an associative product on a commutative monoid (B, +, 0), additive in each input, with 0 absorbing. The dial is
-    inside it, so one statement covers every dial.
+    inside it, so one statement covers every dial. The operation itself asks for none of this (`CircleOp.composeWithCrossTerm`,
+    page 0.1); adding up the pieces of a chain asks for all of it, so it is kept together here.
     Standard terms: the multiplication of a semiring that need not have a 1 (algebra).
     Settings: numbers on dial k (`CrossTerm.onDial`); layer aggregates on dial k (`CrossTerm.ofLayerAggregates`). -/
 structure CrossTerm (B : Type) [AddCommMonoid B] where
   /-- The product itself. -/
   cross : B → B → B
   assoc : ∀ a b c, cross (cross a b) c = cross a (cross b c)
-  add_left : ∀ a b c, cross (a + b) c = cross a c + cross b c
-  add_right : ∀ a b c, cross a (b + c) = cross a b + cross a c
+  distributes : DistributesOverAddition cross
   zero_left : ∀ a, cross 0 a = 0
   zero_right : ∀ a, cross a 0 = 0
 
 namespace CrossTerm
 variable {A B : Type} [AddCommMonoid B] (X : CrossTerm B) (f : A → B)
 
+/-- Crossing a sum on the left is the sum of the crossings. -/
+theorem add_left (X : CrossTerm B) : ∀ a b c, X.cross (a + b) c = X.cross a c + X.cross b c := X.distributes.add_left
+
+/-- Crossing a sum on the right is the sum of the crossings. -/
+theorem add_right (X : CrossTerm B) : ∀ a b c, X.cross a (b + c) = X.cross a b + X.cross a c := X.distributes.add_right
+
 /-- **compose**: the operation with this cross term, a + b + (a crossed with b). -/
-def compose (a b : B) : B := a + b + X.cross a b
+def compose : B → B → B := composeWithCrossTerm X.cross
 
 /-- The size of the piece with first side a and later sides l. -/
 def sizeFrom : A → List A → B
@@ -266,7 +272,7 @@ theorem sumOfSizes_join (S T : List (Piece A)) : X.sumOfSizes f (join S T) = X.c
     | cons t T ih =>
       rw [List.flatMap_cons, sumOfSizes_append, ih, sumOfSizes_cons, sumOfSizes_cons, sumOfSizes_map_followedBy, X.add_right]
       exact add_shuffle _ _ _ _
-  unfold join compose; rw [sumOfSizes_append, h, AddCommMonoid.add_assoc]
+  unfold join compose composeWithCrossTerm; rw [sumOfSizes_append, h, AddCommMonoid.add_assoc]
 
 /-- **yield aggregate equal sum of sizes of pieces** (a candidate move; name to be settled).
     Plain words: build every piece, work out each one's size, add them up, and you have what composing the steps gives. So
@@ -311,17 +317,16 @@ end CrossTerm
 section Dial
 variable {A R : Type} [CommSemiring R]
 
-/-- The cross term of numbers on dial k: k·(a·b). -/
+/-- The cross term of numbers on dial k: a·k·b. -/
 def CrossTerm.onDial (k : R) : CrossTerm R where
-  cross a b := k * (a * b)
-  assoc a b c := by constructive_ring
-  add_left a b c := by constructive_ring
-  add_right a b c := by constructive_ring
-  zero_left a := by constructive_ring
-  zero_right a := by constructive_ring
+  cross a b := a * k * b
+  assoc a b c := by simp only [Semiring.mul_assoc]
+  distributes := distributesOverAddition_mul_mul k
+  zero_left a := by rw [Semiring.zero_mul, Semiring.zero_mul]
+  zero_right a := Semiring.mul_zero (a * k)
 
-theorem compose_onDial (k : R) : (CrossTerm.onDial k).compose = circK k := funext fun a => funext fun b => by
-  show a + b + k * (a * b) = circK k a b; unfold circK; constructive_ring
+/-- Composing with it is the operation on dial k, by unfolding. -/
+theorem compose_onDial (k : R) : (CrossTerm.onDial k).compose = circK k := rfl
 
 /-- **The size of a piece on dial k**: k once for every side after the first, times the product of the sides. -/
 theorem size_onDial (k : R) (f : A → R) : ∀ p : Piece A, (CrossTerm.onDial k).size f p = k ^ p.later.length * prodL (p.sides.map f)
@@ -330,7 +335,7 @@ theorem size_onDial (k : R) (f : A → R) : ∀ p : Piece A, (CrossTerm.onDial k
     induction l generalizing a with
     | nil => show f a = k ^ 0 * (f a * 1); rw [Semiring.pow_zero]; constructive_ring
     | cons b l ih =>
-      show k * (f a * (CrossTerm.onDial k).sizeFrom f b l) = k ^ (l.length + 1) * (f a * (f b * prodL (l.map f)))
+      show f a * k * (CrossTerm.onDial k).sizeFrom f b l = k ^ (l.length + 1) * (f a * (f b * prodL (l.map f)))
       rw [ih b, Semiring.pow_succ]; constructive_ring
 
 /-- **Every aggregate is a sum over pieces**: the number a chain comes to on dial k is the sum, over every choice of its
@@ -350,7 +355,7 @@ theorem aggregate_on_dial_eq_sum_of_pieces (k : R) (l : List R) :
 theorem sum_builtBy_on_dial (k : R) (l : List R) (x : R) :
     (CrossTerm.onDial k).sumOfSizes (fun a => a) (builtBy (fullStructure l) x) = x * (1 + k * (chain k l).aggregate) := by
   rw [CrossTerm.sumOfSizes_builtBy, CrossTerm.yield_aggregate_equal_sum_of_sizes_of_pieces, List.map_id', compose_onDial]
-  show x + k * ((chain k l).aggregate * x) = _; constructive_ring
+  show x + (chain k l).aggregate * k * x = _; constructive_ring
 
 end Dial
 
@@ -363,44 +368,14 @@ open LayerAggregates
 -- `cutSum_nothing_after` (nothing at the back makes nothing): same statement as `cutSum_zero_right` (page 9.2.5.9.1),
 -- kept there (one proof per fact, Dec 25, 2026).
 
-/-- Layer aggregates add entry by entry. -/
-instance : AddCommMonoid (LayerAggregates R ι) where
-  zero := rest
-  add a b := ⟨fun w => a.entry w + b.entry w, by rw [a.empty, b.empty]; constructive_ring⟩
-  add_zero a := LayerAggregates.ext (funext fun w => by show a.entry w + 0 = _; constructive_ring)
-  add_comm a b := LayerAggregates.ext (funext fun w => by show a.entry w + b.entry w = b.entry w + a.entry w; constructive_ring)
-  add_assoc a b c := LayerAggregates.ext (funext fun w => by
-    show a.entry w + b.entry w + c.entry w = a.entry w + (b.entry w + c.entry w); constructive_ring)
-
 /-- The cross term of layer aggregates on dial k: k times the cut sum. Composing with it is composing layer aggregates.
     Was: CrossTerm.ofRecords (renamed Dec 24, 2026, with LayerAggregates). -/
 def CrossTerm.ofLayerAggregates (k : R) : CrossTerm (LayerAggregates R ι) where
-  cross a b := ⟨fun w => k * cutSum a.entry b.entry w, by simp only [cutSum]; rw [a.empty]; constructive_ring⟩
-  assoc a b c := LayerAggregates.ext (funext fun w => by
-    show k * cutSum (fun u => k * cutSum a.entry b.entry u) c.entry w = k * cutSum a.entry (fun u => k * cutSum b.entry c.entry u) w
-    have h1 := cutSum_add_mul_left k c.entry (cutSum a.entry b.entry) (fun _ => 0) w
-    have h2 := cutSum_add_mul_right k (fun _ => 0) (cutSum b.entry c.entry) a.entry w
-    rw [cutSum_of_zero_after c.entry (fun _ => 0) w fun _ _ => rfl] at h1
-    rw [cutSum_zero_right] at h2
-    rw [show (fun u => k * cutSum a.entry b.entry u) = fun u => k * cutSum a.entry b.entry u + 0 from funext fun u => by constructive_ring, h1,
-      show (fun u => k * cutSum b.entry c.entry u) = fun u => 0 + k * cutSum b.entry c.entry u from funext fun u => by constructive_ring, h2,
-      cutSum_assoc]
-    constructive_ring)
-  add_left a b c := LayerAggregates.ext (funext fun w => by
-    show k * cutSum (fun u => a.entry u + b.entry u) c.entry w = k * cutSum a.entry c.entry w + k * cutSum b.entry c.entry w
-    have h := cutSum_add_mul_left 1 c.entry a.entry b.entry w
-    rw [show (fun u => a.entry u + b.entry u) = fun u => 1 * a.entry u + b.entry u from funext fun u => by constructive_ring, h]
-    constructive_ring)
-  add_right a b c := LayerAggregates.ext (funext fun w => by
-    show k * cutSum a.entry (fun u => b.entry u + c.entry u) w = k * cutSum a.entry b.entry w + k * cutSum a.entry c.entry w
-    have h := cutSum_add_mul_right 1 b.entry c.entry a.entry w
-    rw [show (fun u => b.entry u + c.entry u) = fun u => b.entry u + 1 * c.entry u from funext fun u => by constructive_ring, h]
-    constructive_ring)
-  zero_left a := LayerAggregates.ext (funext fun w => by
-    show k * cutSum (fun _ => 0) a.entry w = 0
-    rw [cutSum_of_zero_after a.entry (fun _ => 0) w fun _ _ => rfl]; constructive_ring)
-  zero_right a := LayerAggregates.ext (funext fun w => by
-    show k * cutSum a.entry (fun _ => 0) w = 0; rw [cutSum_zero_right]; constructive_ring)
+  cross := LayerAggregates.crossTerm k
+  assoc := crossTerm_assoc k
+  distributes := distributesOverAddition_crossTerm k
+  zero_left := zero_crossTerm k
+  zero_right := crossTerm_zero k
 
 theorem compose_ofLayerAggregates (k : R) : (CrossTerm.ofLayerAggregates (R := R) (ι := ι) k).compose = LayerAggregates.compose k := rfl
 

@@ -250,8 +250,12 @@ def G4.one : G4 := ⟨1, 0, 0, 0⟩
 def G4.rev (x : G4) : G4 := ⟨x.s, x.e1, x.e2, -x.b⟩
 
 /-- The multivector circle operation X ◯_K Y = X + Y + XKY. -/
-def G4.star (k1 k2 : Int) (K x y : G4) : G4 :=
-  G4.add (G4.add x y) (G4.mul k1 k2 (G4.mul k1 k2 x K) y)
+def G4.star (k1 k2 : Int) (K : G4) : G4 → G4 → G4 :=
+  @CircleOp.composeWithCrossTerm G4 ⟨G4.add⟩ fun x y => G4.mul k1 k2 (G4.mul k1 k2 x K) y
+
+/-- The operation in the named pieces of this algebra. -/
+theorem G4.star_eq_add_add_mul_mul (k1 k2 : Int) (K x y : G4) :
+    G4.star k1 k2 K x y = G4.add (G4.add x y) (G4.mul k1 k2 (G4.mul k1 k2 x K) y) := rfl
 
 theorem G4.mul_assoc (k1 k2 : Int) (x y z : G4) :
     G4.mul k1 k2 (G4.mul k1 k2 x y) z = G4.mul k1 k2 x (G4.mul k1 k2 y z) := by
@@ -264,35 +268,35 @@ theorem G4.e12_sq (k1 k2 : Int) : G4.mul k1 k2 ⟨0, 0, 0, 1⟩ ⟨0, 0, 0, 1⟩
 theorem G4.star_lift (k1 k2 : Int) (K x y : G4) :
     G4.add G4.one (G4.mul k1 k2 K (G4.star k1 k2 K x y)) =
       G4.mul k1 k2 (G4.add G4.one (G4.mul k1 k2 K x)) (G4.add G4.one (G4.mul k1 k2 K y)) := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.one, G4.star] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.one, G4.star_eq_add_add_mul_mul] <;> constructive_arith
 
 /-- Kept: associativity, for every multivector dial K. -/
 theorem G4.star_assoc (k1 k2 : Int) (K x y z : G4) :
     G4.star k1 k2 K (G4.star k1 k2 K x y) z = G4.star k1 k2 K x (G4.star k1 k2 K y z) := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star] <;> constructive_ring
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star_eq_add_add_mul_mul] <;> constructive_ring
 
 theorem G4.star_zero (k1 k2 : Int) (K x : G4) : G4.star k1 k2 K x ⟨0, 0, 0, 0⟩ = x := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star_eq_add_add_mul_mul] <;> constructive_arith
 
 /-- Lost: commutativity. X ◯ Y − Y ◯ X = XKY − YKX. -/
 theorem G4.star_comm_defect (k1 k2 : Int) (K x y : G4) :
     G4.sub (G4.star k1 k2 K x y) (G4.star k1 k2 K y x) =
       G4.sub (G4.mul k1 k2 (G4.mul k1 k2 x K) y) (G4.mul k1 k2 (G4.mul k1 k2 y K) x) := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.sub, G4.star] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.sub, G4.star_eq_add_add_mul_mul] <;> constructive_arith
 
 /-- For two vectors and K = 1 the defect is twice the wedge: 2(x₁y₂ − x₂y₁)e₁₂, twice the
     oriented area, whatever the squares κ₁, κ₂. -/
 theorem G4.vector_comm_wedge (k1 k2 x1 x2 y1 y2 : Int) :
     G4.sub (G4.star k1 k2 G4.one ⟨0, x1, x2, 0⟩ ⟨0, y1, y2, 0⟩)
         (G4.star k1 k2 G4.one ⟨0, y1, y2, 0⟩ ⟨0, x1, x2, 0⟩) = ⟨0, 0, 0, 2 * (x1 * y2 - x2 * y1)⟩ := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.sub, G4.star, G4.one] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.sub, G4.star_eq_add_add_mul_mul, G4.one] <;> constructive_arith
 
 /-- The corner of two vectors (K = 1, Euclidean squares) splits into dot + wedge:
     x ◯ y = x + y + (x·y) + (x∧y)e₁₂. -/
 theorem G4.vector_corner (x1 x2 y1 y2 : Int) :
     G4.star 1 1 G4.one ⟨0, x1, x2, 0⟩ ⟨0, y1, y2, 0⟩ =
       ⟨x1 * y1 + x2 * y2, x1 + y1, x2 + y2, x1 * y2 - x2 * y1⟩ := by
-  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star, G4.one] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star_eq_add_add_mul_mul, G4.one] <;> constructive_arith
 
 /-- Reversion reverses products. -/
 theorem G4.rev_mul (k1 k2 : Int) (x y : G4) :
@@ -302,7 +306,7 @@ theorem G4.rev_mul (k1 k2 : Int) (x y : G4) :
 /-- Reversion turns X ◯_K Y into Ỹ ◯_K̃ X̃. -/
 theorem G4.rev_star (k1 k2 : Int) (K x y : G4) :
     G4.rev (G4.star k1 k2 K x y) = G4.star k1 k2 (G4.rev K) (G4.rev y) (G4.rev x) := by
-  apply G4.ext' <;> simp only [G4.mul, G4.rev, G4.add, G4.star] <;> constructive_arith
+  apply G4.ext' <;> simp only [G4.mul, G4.rev, G4.add, G4.star_eq_add_add_mul_mul] <;> constructive_arith
 
 /-- Information kept: two factors in different directions keep their product on its own blade,
     a₁e₁ ◯ a₂e₂ = a₁e₁ + a₂e₂ + a₁a₂e₁₂, whatever the squares; the scalar shadow
@@ -311,7 +315,7 @@ theorem G4.blades_keep (k1 k2 a1 a2 : Int) :
     G4.star k1 k2 G4.one ⟨0, a1, 0, 0⟩ ⟨0, 0, a2, 0⟩ = ⟨0, a1, a2, a1 * a2⟩ ∧
       0 + a1 + a2 + a1 * a2 = a1 ◯ a2 := by
   constructor
-  · apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star, G4.one] <;> constructive_arith
+  · apply G4.ext' <;> simp only [G4.mul, G4.add, G4.star_eq_add_add_mul_mul, G4.one] <;> constructive_arith
   · simp only [circ]; constructive_arith
 
 /-- Two walls for a vector dial: (1 + a k)(1 − a k) = 1 − a²k² with k = 3e₁ + 4e₂ (k² = 25). -/

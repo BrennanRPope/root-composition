@@ -77,7 +77,7 @@ theorem eulerProd_30_explicit :
       0, 0, 0, 1, 0, 0, 0] := by decide +kernel
 
 /-- The same product as a circle operation: x ◯ y = x + y + xy on truncated series. -/
-def tma (N : Nat) (x y : Poly) : Poly := (padd (padd x y) (pmul x y)).take N
+def tma (N : Nat) (x y : Poly) : Poly := (@CircleOp.composeWithCrossTerm Poly ⟨padd⟩ pmul x y).take N
 
 /-- −q ◯ −q² ◯ … ◯ −q^(N−1) mod q^N. -/
 def eulerCirc (N : Nat) : Poly := (List.range' 1 (N - 1)).foldl (fun acc k => tma N acc (pzeros k [-1])) []

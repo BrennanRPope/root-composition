@@ -36,7 +36,7 @@ theorem circK_circK_eq_add_add_smul_add_smul (k : Int) (x y z : TwoByTwoMatrix I
       add (add (add x y) z)
         (add (smul k (add (add (mul x y) (mul x z)) (mul y z))) (smul (k * k) (mul (mul x y) z))) := by
   cases x; cases y; cases z
-  simp only [TwoByTwoMatrix.circK, add, smul, mul, TwoByTwoMatrix.mk.injEq]
+  simp only [TwoByTwoMatrix.circK_eq_add_add_smul_mul, add, smul, mul, TwoByTwoMatrix.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_arith
 
 /-! ## 2. The turn and the move do not commute -/

@@ -31,7 +31,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace ProductForced
 
 open Lean.Grind
-open CircleOp.LawNonComm (circN)
+open CircleOp.LawNonComm (circN circN_eq_add_add_mul)
 
 set_option linter.unusedSectionVars false
 
@@ -45,7 +45,7 @@ theorem hom_multiplies {A : Type} [Ring A] (f : A → J) (kA : A) (kJ : J)
     (hcancel : ∀ u v : J, kJ * u = kJ * v → u = v) (a b : A)
     (h : f (circN kA a b) = circN kJ (f a) (f b)) : f (a * b) = f a * f b := by
   apply hcancel
-  unfold circN at h
+  simp only [circN_eq_add_add_mul] at h
   rw [hadd, hadd, Semiring.mul_assoc kA a b, hs, Semiring.mul_assoc kJ (f a) (f b)] at h
   constructive_arith
 
@@ -56,17 +56,17 @@ theorem wall_absorbs_iff_unit (k w e : J) (hkw : k * w = -e) :
   constructor
   · intro h
     have h1 := h 1
-    unfold circN at h1
+    simp only [circN_eq_add_add_mul] at h1
     rw [hkw, Semiring.mul_one] at h1
     constructive_arith
   · intro he x
-    unfold circN
+    simp only [circN_eq_add_add_mul]
     rw [hkw, he, OrderedFieldFacts.neg_mul, Semiring.one_mul]
     constructive_arith
 
 /-- 3. (R3) Two values compose the same either way round exactly when k·ab = k·ba. -/
 theorem order_free_iff (k a b : J) : circN k a b = circN k b a ↔ k * (a * b) = k * (b * a) := by
-  unfold circN
+  simp only [circN_eq_add_add_mul]
   rw [Semiring.mul_assoc k a b, Semiring.mul_assoc k b a]
   constructor
   · intro h; constructive_arith
@@ -187,7 +187,7 @@ theorem order_free_from_frames {A : Type} [Ring A] (f : A → J) (hadd : ∀ x y
 theorem additive_of_flat_dial {A : Type} [Ring A] (f : A → J)
     (h : ∀ a b : A, f (circN 0 a b) = circN 0 (f a) (f b)) (a b : A) : f (a + b) = f a + f b := by
   have e := h a b
-  unfold circN at e
+  simp only [circN_eq_add_add_mul] at e
   rw [Semiring.zero_mul, Semiring.zero_mul, Semiring.zero_mul, Semiring.zero_mul, Semiring.add_zero,
     Semiring.add_zero] at e
   exact e
@@ -197,7 +197,7 @@ theorem additive_of_flat_dial {A : Type} [Ring A] (f : A → J)
 theorem carries_every_dial {A : Type} [Ring A] (f : A → J) (hadd : ∀ x y : A, f (x + y) = f x + f y)
     (hmul : ∀ x y : A, f (x * y) = f x * f y) (k : A) (kJ : J) (hs : ∀ x : A, f (k * x) = kJ * f x) (a b : A) :
     f (circN k a b) = circN kJ (f a) (f b) := by
-  unfold circN
+  simp only [circN_eq_add_add_mul]
   rw [hadd, hadd, hmul, hs]
 
 end Round2
@@ -245,7 +245,7 @@ theorem additive_of_units (f : A → J) (k h : A) (kJ hJ : J)
     rw [← hab, Semiring.right_distrib, Semiring.one_mul, Semiring.add_assoc]
   have f1 : f b = f a + f c + kJ * f a * f c := by
     have t := dial a c
-    unfold circN at t
+    simp only [circN_eq_add_add_mul] at t
     rw [e1] at t
     exact t
   -- the halfway step lands at h (a + b)
@@ -261,7 +261,7 @@ theorem additive_of_units (f : A → J) (k h : A) (kJ hJ : J)
       _ = h * (a + b) := (Semiring.left_distrib h a b).symm
   have f2 : hJ * f (a + b) = f a + hJ * (f c + kJ * f a * f c) := by
     have t := dial a (h * c)
-    unfold circN at t
+    simp only [circN_eq_add_add_mul] at t
     rw [e2, hom, hom] at t
     rw [t, half_through hJ kJ (f a) (f c) hcJ, Semiring.left_distrib hJ (f c) _, Semiring.add_assoc]
   calc f (a + b) = hJ * f (a + b) + hJ * f (a + b) := (two_halves hJ _ hhJ).symm

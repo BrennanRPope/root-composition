@@ -27,3 +27,7 @@ private def upperCorner : Table := ⟨0, 1, 0, 0⟩
 -- Between it groups, in front it doesn't.
 #guard circK upperCorner (circK upperCorner lowerCorner upperCorner) lowerCorner = circK upperCorner lowerCorner (circK upperCorner upperCorner lowerCorner)
 #guard ¬ circN upperCorner (circN upperCorner lowerCorner 1) 1 = circN upperCorner lowerCorner (circN upperCorner 1 1)
+
+-- Quaternions: i and j side by side, and their corner i·j = k. The other way round the corner is −k.
+#guard Quat.circ qi qj = ⟨0, 1, 1, 1⟩
+#guard Quat.circ qj qi = ⟨0, 1, 1, -1⟩

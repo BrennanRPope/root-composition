@@ -1086,7 +1086,7 @@ Doubling with the operation pays one property per step (a double commutes only i
 The operation keeps exactly the tables that group: on any additive group with any distributive table T, a ∘ b = a + b + T(a, b) groups exactly when T does, is order-free exactly when T is, has 0 as its do-nothing value with no unit in the table, and gives the table back, so the operation can't make a number system's table, it only tests it for grouping.
 
 - **Page:** [0.4.4.3-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md) The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026) (write-up ready)
-- **Lean:** `NumberRecipe.circ_assoc_iff`, `NumberRecipe.circ_comm_iff`, `NumberRecipe.T_zero_left`, `NumberRecipe.circ_zero`, `NumberRecipe.table_from_circ`, `NumberRecipe.dial_groups_iff`, `NumberRecipe.lift`
+- **Lean:** `NumberRecipe.composeWithCrossTerm_assoc_iff`, `NumberRecipe.composeWithCrossTerm_comm_iff`, `NumberRecipe.T_zero_left`, `NumberRecipe.zero_composeWithCrossTerm_and_composeWithCrossTerm_zero`, `NumberRecipe.table_from_circ`, `NumberRecipe.dial_groups_iff`, `NumberRecipe.lift`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies): one theorem says which number systems the operation can carry (every grouped table, and only those), and why the octonions, Lie and Jordan tables fall outside. *Hinges on:* Would rise if it settled a physics question about which algebra a theory of everything may use (e.g. whether an exceptional Jordan model can carry the operation).
 - **Uses:** C115, C116

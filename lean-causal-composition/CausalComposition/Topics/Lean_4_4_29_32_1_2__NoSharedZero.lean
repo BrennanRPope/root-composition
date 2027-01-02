@@ -69,7 +69,7 @@ theorem dial_rezero_slope (k : Int) (T : Int → Int) (h : ∀ c v, T (circK k c
   exact CircleOp.slope_of_circK_equal_product_of_slopes k v (T 0)   -- stretch
 
 /-! ## D. Misses kept -/
-def circ (a b : Int) : Int := a + b + a * b
+def circ : Int → Int → Int := CircleOp.circ
 def cube (v : Int) : Int := circ v (circ v v)
 def square (v : Int) : Int := circ v v
 

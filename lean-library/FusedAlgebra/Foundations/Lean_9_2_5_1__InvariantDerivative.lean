@@ -72,7 +72,11 @@ def mul (x y : DualNumber R) : DualNumber R := ⟨x.value * y.value, x.value * y
 def const (c : R) : DualNumber R := ⟨c, 0⟩
 
 /-- The operation on dual numbers, dial k: x ∘ₖ y = x + y + k·x·y. -/
-def compose (k : R) (x y : DualNumber R) : DualNumber R := add (add x y) (mul (const k) (mul x y))
+def compose (k : R) : DualNumber R → DualNumber R → DualNumber R :=
+  @composeWithCrossTerm _ ⟨add⟩ fun x y => mul (const k) (mul x y)
+
+/-- The operation in the named pieces of a dual number. -/
+theorem compose_eq_add_add_mul_mul (k : R) (x y : DualNumber R) : compose k x y = add (add x y) (mul (const k) (mul x y)) := rfl
 
 end DualNumber
 
@@ -114,7 +118,7 @@ theorem evaluate_polynomial_at_dual_number_equal_value_and_tangent (p : List R) 
 theorem compose_tiny_step (k a : R) :
     DualNumber.compose k ⟨a, 0⟩ ⟨0, 1⟩ = ⟨a, 1 + k * a⟩ := by
   apply DualNumber.ext' <;>
-    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const] <;> constructive_ring
+    simp only [DualNumber.compose_eq_add_add_mul_mul, DualNumber.add, DualNumber.mul, DualNumber.const] <;> constructive_ring
 
 /-- **tiny step commutes with composition**: a tiny step taken before composing with b, or after, gives the same
     point moving at the same speed: (a ∘ₖ ε) ∘ₖ b = (a ∘ₖ b) ∘ₖ ε. It is the rule that slopes multiply,
@@ -124,7 +128,7 @@ theorem tiny_step_commutes_with_composition (k a b : R) :
       = DualNumber.compose k ⟨circK k a b, 0⟩ ⟨0, 1⟩ := by
   rw [compose_tiny_step, compose_tiny_step]
   apply DualNumber.ext' <;>
-    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
+    simp only [DualNumber.compose_eq_add_add_mul_mul, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
 
 /-- **invariant derivative** (candidate field, 0 uses outside page 7.4.2.1 when added, Dec 15, 2026).
     Plain words: the ordinary derivative, scaled by the operation's slope 1 + k·a at that point; on dial 0 it is
@@ -159,7 +163,7 @@ theorem invariant_derivative_commutes_with_composition (k b : R) (p : List R) (a
       = invariant_derivative k p (circK k a b) := by
   have hc : DualNumber.compose k ⟨a, 1⟩ ⟨b, 0⟩ = ⟨circK k a b, 1 + k * b⟩ := by
     apply DualNumber.ext' <;>
-      simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
+      simp only [DualNumber.compose_eq_add_add_mul_mul, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
   rw [hc]
   simp only [evaluate_polynomial_at_dual_number_equal_value_and_tangent, invariant_derivative_equal_slope_times_derivative,
     slope_view_as_affine_map, CircleOp.slope_of_circK_equal_product_of_slopes]

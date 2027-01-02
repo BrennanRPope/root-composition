@@ -91,12 +91,6 @@ def trace (x : TwoByTwoMatrix R) : R := x.topLeft + x.bottomRight
 /-- The determinant ad − bc: the signed area of the parallelogram that the unit square becomes. -/
 def determinant (x : TwoByTwoMatrix R) : R := x.topLeft * x.bottomRight - x.topRight * x.bottomLeft
 
-/-- The circle operation on matrices: A ∘ B = A + B + A·B. -/
-def circ (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (mul x y)
-
-/-- The circle operation on matrices with dial k, a number: A ∘ₖ B = A + B + k·(A·B). -/
-def circK (k : R) (x y : TwoByTwoMatrix R) : TwoByTwoMatrix R := add (add x y) (smul k (mul x y))
-
 /-! ## The signs `+`, `-` and `*`
 
 The same three operations written with the usual signs, and each entry of a sum, a difference and a product. -/
@@ -199,6 +193,26 @@ instance instRing : Ring (TwoByTwoMatrix R) where
     · show (0 : R) = -0; constructive_ring
     · show (0 : R) = -0; constructive_ring
     · exact Ring.intCast_neg i
+
+/-! ## The operation on matrices
+
+Matrices are a ring, so the operation on them is the one of page 0.1 and nothing new. Order matters, and the dial can itself be a
+matrix, A ∘ₖ B = A + B + A·k·B. The two names here are its settings at dial 1 and at a dial that is a number. -/
+
+/-- The circle operation on matrices: A ∘ B = A + B + A·B. It is page 0.1's, on the ring of matrices. -/
+def circ : TwoByTwoMatrix R → TwoByTwoMatrix R → TwoByTwoMatrix R := CircleOp.circ
+
+/-- The circle operation on matrices with dial k, a number: A ∘ₖ B = A + B + k·(A·B). It is page 0.1's, with the matrix k·1 on
+    the dial. -/
+def circK (k : R) : TwoByTwoMatrix R → TwoByTwoMatrix R → TwoByTwoMatrix R := CircleOp.circK (scalar k)
+
+/-- The same operation in the named pieces of this page. -/
+theorem circ_eq_add_add_mul (x y : TwoByTwoMatrix R) : circ x y = add (add x y) (mul x y) := rfl
+
+/-- On a dial that is a number, the dial comes out in front: A + B + k·(A·B). -/
+theorem circK_eq_add_add_smul_mul (k : R) (x y : TwoByTwoMatrix R) : circK k x y = add (add x y) (smul k (mul x y)) := by
+  show add (add x y) (mul (mul x (scalar k)) y) = _
+  apply TwoByTwoMatrix.ext <;> simp only [add, smul, mul, scalar] <;> constructive_ring
 
 end Ring
 

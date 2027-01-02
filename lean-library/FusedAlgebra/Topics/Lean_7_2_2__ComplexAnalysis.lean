@@ -128,7 +128,10 @@ namespace Eis
 def zero : Eis R := ⟨0, 0⟩
 def add (x y : Eis R) : Eis R := ⟨x.a + y.a, x.b + y.b⟩
 def mul (x y : Eis R) : Eis R := ⟨x.a * y.a - x.b * y.b, x.a * y.b + x.b * y.a - x.b * y.b⟩
-def ma (x y : Eis R) : Eis R := add (add x y) (mul x y)
+/-- The operation on them: page 0.1's, with their product for its cross term. -/
+def ma : Eis R → Eis R → Eis R := @composeWithCrossTerm _ ⟨add⟩ mul
+/-- The operation in the named pieces of an Eisenstein number. -/
+theorem ma_eq_add_add_mul (x y : Eis R) : ma x y = add (add x y) (mul x y) := rfl
 end Eis
 
 /-- ω really is a cube root of 1: ω·ω·ω = 1. -/
@@ -138,11 +141,11 @@ theorem omega_cubed : Eis.mul (Eis.mul (⟨0, 1⟩ : Eis R) ⟨0, 1⟩) ⟨0, 1�
 /-- n = 3: ω − 1 combined by the circle operation three times is 0. -/
 theorem eis_root_three :
     Eis.ma (Eis.ma (⟨-1, 1⟩ : Eis R) ⟨-1, 1⟩) ⟨-1, 1⟩ = Eis.zero := by
-  apply Eis.ext' <;> simp only [Eis.ma, Eis.add, Eis.mul, Eis.zero] <;> constructive_ring
+  apply Eis.ext' <;> simp only [Eis.ma_eq_add_add_mul, Eis.add, Eis.mul, Eis.zero] <;> constructive_ring
 
 /-- The three roots 0, ω − 1, ω² − 1 = −2 − ω combine by the circle operation to 0 (odd n). -/
 theorem eis_roots_total : Eis.ma (Eis.ma (Eis.zero : Eis R) ⟨-1, 1⟩) ⟨-2, -1⟩ = Eis.zero := by
-  apply Eis.ext' <;> simp only [Eis.ma, Eis.add, Eis.mul, Eis.zero] <;> constructive_ring
+  apply Eis.ext' <;> simp only [Eis.ma_eq_add_add_mul, Eis.add, Eis.mul, Eis.zero] <;> constructive_ring
 
 /-! ## 4. Möbius: the landscape laws -/
 

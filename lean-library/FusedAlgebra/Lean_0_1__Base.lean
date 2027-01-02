@@ -5,6 +5,7 @@
   Every topic module imports this file, so each law is proved once.
   Core Lean 4 only (no mathlib, no `sorry`). Written for Lean 4.37.
 
+  The operation, with its cross term left open:       a + b + (a crossed with b)
   The circle operation (called mult-add before 1.0):  a ◯ b = a + b + a·b = (1 + a)(1 + b) − 1
   Weighted family:     a ◯[k] b = a + b + a·k·b (k·a·b for numbers),  1 + k(a ◯[k] b) = (1 + ka)(1 + kb)
   Circle power:        a^(◯n) = (1 + a)^n − 1
@@ -27,6 +28,64 @@ open Lean.Grind
 
 set_option linter.unusedSectionVars false
 
+/-! ## 0. The operation, with its cross term left open
+
+Everything the library composes has one shape: keep the first thing, keep the second, and add what the two make together.
+That shape is defined here once, and only the last part, the cross term, is left open. Numbers on a dial, matrices,
+quaternions, layer aggregates and the rest are settings of it. Nothing has to be true of the cross term to compose with it;
+each fact below asks for the one property it needs, and for those elements alone where it can. -/
+
+section AnyCrossTerm
+variable {A : Type}
+
+/-- **The operation with any cross term**: a + b + cross a b.
+    Plain words: put two things side by side, and add the corner that they make together.
+    Formal: for a set with an addition and any map `cross` of two inputs, a, b ↦ a + b + cross a b. Nothing is asked of `cross`.
+    Picture: a square of side 1 whose sides grow by a and by b gains two strips, a and b, and the corner where they meet.
+    The cross term is that corner; what kind of corner it is, is the whole difference between one number system and another.
+    Settings: a·k·b on dial k (`circK`); a·b on dial 1 (`circ`); 0 on dial 0, plain adding; k times the cut sum for layer
+    aggregates (`Moves.Layers.LayerAggregates.compose`, page 9.2.5.9.1); any multiplication table (page 0.4.4.3).
+    Standard terms: the circle operation of ring theory, for a product that need not have a 1 or group (algebra); a sum with an
+    interaction term (statistics); `UNION ALL` of two tables and their join (SQL). -/
+def composeWithCrossTerm [Add A] (cross : A → A → A) (a b : A) : A := a + b + cross a b
+
+/-- **The cross term distributes over addition**, on each side.
+    Plain words: cross a sum with something and you get the sum of the crosses, so a corner can be cut into strips.
+    Formal: cross (a + b) c = cross a c + cross b c and cross a (b + c) = cross a b + cross a c.
+    Standard terms: a biadditive map; the distributive laws (algebra). -/
+structure DistributesOverAddition [Add A] (cross : A → A → A) : Prop where
+  add_left : ∀ a b c, cross (a + b) c = cross a c + cross b c
+  add_right : ∀ a b c, cross a (b + c) = cross a b + cross a c
+
+section Facts
+variable [AddCommMonoid A] {cross : A → A → A}
+
+/-- **Three things group as soon as their cross terms do**, when the cross term distributes over addition.
+    Plain words: with three things there are three strips, three corners and one innermost block. Everything but the block comes out the
+    same either way, so brackets matter only if they matter to the block.
+    Only the three elements at hand are asked about, so it also serves a product that groups for some triples and not for others. -/
+theorem composeWithCrossTerm_assoc (distributes : DistributesOverAddition cross) {a b c : A}
+    (cross_groups : cross (cross a b) c = cross a (cross b c)) :
+    composeWithCrossTerm cross (composeWithCrossTerm cross a b) c = composeWithCrossTerm cross a (composeWithCrossTerm cross b c) := by
+  unfold composeWithCrossTerm
+  rw [distributes.add_left, distributes.add_left, distributes.add_right, distributes.add_right, cross_groups]; constructive_ac
+
+/-- Two things can trade places as soon as their cross term lets them. -/
+theorem composeWithCrossTerm_comm {a b : A} (cross_commutes : cross a b = cross b a) :
+    composeWithCrossTerm cross a b = composeWithCrossTerm cross b a := by
+  unfold composeWithCrossTerm; rw [cross_commutes, AddCommMonoid.add_comm a b]
+
+/-- Composing with 0 on the right changes nothing, where crossing with 0 gives 0. -/
+theorem composeWithCrossTerm_zero {a : A} (cross_zero : cross a 0 = 0) : composeWithCrossTerm cross a 0 = a := by
+  unfold composeWithCrossTerm; rw [cross_zero, AddCommMonoid.add_zero, AddCommMonoid.add_zero]
+
+/-- Composing with 0 on the left changes nothing, where crossing with 0 gives 0. -/
+theorem zero_composeWithCrossTerm {a : A} (zero_cross : cross 0 a = 0) : composeWithCrossTerm cross 0 a = a := by
+  unfold composeWithCrossTerm; rw [zero_cross, AddCommMonoid.add_zero, AddCommMonoid.add_comm, AddCommMonoid.add_zero]
+
+end Facts
+end AnyCrossTerm
+
 /-! ## 1. The circle operation on any semiring, order kept
 
 Nothing in this section swaps two factors, so it holds for matrices, turns and quaternions as it does for numbers. The dial
@@ -44,6 +103,9 @@ def circ (a b : R) : R := a + b + a * b
 /-- What the operation is: a and b composed is a + b + a·b. -/
 theorem circ_def (a b : R) : circ a b = a + b + a * b := rfl
 
+/-- The circle operation is the operation whose cross term is the product: the same definition, by unfolding. -/
+theorem circ_eq_composeWithCrossTerm : (circ : R → R → R) = composeWithCrossTerm fun a b => a * b := rfl
+
 /-- The lift: the circle operation is multiplication seen through x ↦ 1 + x. -/
 theorem slope_of_circ_equal_product_of_slopes (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
   unfold circ; rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_ac
@@ -54,15 +116,13 @@ theorem circ_add_one (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
 
 /-- **Grouping doesn't matter**: composing a with b and then c is composing a with the composition of b and c. The slopes 1 + a multiply, and products can be grouped either way. -/
 theorem circ_assoc (a b c : R) :
-    circ (circ a b) c = circ a (circ b c) := by
-  unfold circ; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.mul_assoc]; constructive_ac
+    circ (circ a b) c = circ a (circ b c) :=
+  composeWithCrossTerm_assoc ⟨Semiring.right_distrib, Semiring.left_distrib⟩ (Semiring.mul_assoc a b c)
 
 /-- 0 is the identity of the circle operation (because 1 is the identity of ×). -/
-theorem circ_zero (a : R) : circ a 0 = a := by
-  unfold circ; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
+theorem circ_zero (a : R) : circ a 0 = a := composeWithCrossTerm_zero (Semiring.mul_zero a)
 
-theorem zero_circ (a : R) : circ 0 a = a := by
-  unfold circ; rw [Semiring.zero_mul, Semiring.add_zero, Semiring.add_comm, Semiring.add_zero]
+theorem zero_circ (a : R) : circ 0 a = a := zero_composeWithCrossTerm (Semiring.zero_mul a)
 
 -- `circ_excess` (The circle operation is never less than its two pieces added): same statement as `CircleOp.circ_def`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -77,6 +137,15 @@ def circK (k a b : R) : R := a + b + a * k * b
 @[inherit_doc] scoped notation:65 a:65 " ◯[" k "] " b:66 => circK k a b
 
 theorem circK_def (k a b : R) : circK k a b = a + b + a * k * b := rfl
+
+/-- The operation on dial k is the operation with cross term a·k·b: the same definition, by unfolding. It is also written out above,
+    as the circle operation is, because proofs all over the library open either one in a single step. -/
+theorem circK_eq_composeWithCrossTerm (k : R) : circK k = composeWithCrossTerm fun a b => a * k * b := rfl
+
+/-- The cross term of dial k distributes over addition, on any semiring. -/
+theorem distributesOverAddition_mul_mul (k : R) : DistributesOverAddition fun a b : R => a * k * b where
+  add_left a b c := by rw [Semiring.right_distrib, Semiring.right_distrib]
+  add_right a b c := Semiring.left_distrib (a * k) b c
 
 /-- The weighted lift: 1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b). -/
 theorem slope_of_circK_equal_product_of_slopes (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
@@ -98,16 +167,16 @@ theorem circK_rescale (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circ
   unfold circK; rw [← h]; simp only [Semiring.left_distrib, Semiring.mul_assoc]
 
 /-- **Grouping doesn't matter** on any dial k: (a ◯[k] b) ◯[k] c = a ◯[k] (b ◯[k] c). -/
-theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  unfold circK; simp only [Semiring.left_distrib, Semiring.right_distrib, Semiring.mul_assoc]; constructive_ac
+theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) :=
+  composeWithCrossTerm_assoc (distributesOverAddition_mul_mul k) (by simp only [Semiring.mul_assoc])
 
 /-- Composing with 0 on the right changes nothing, on any dial k: a ◯[k] 0 = a. -/
-theorem circK_zero (k a : R) : circK k a 0 = a := by
-  unfold circK; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
+theorem circK_zero (k a : R) : circK k a 0 = a :=
+  composeWithCrossTerm_zero (cross := fun a b => a * k * b) (Semiring.mul_zero (a * k))
 
 /-- Composing with 0 on the left changes nothing, on any dial k: 0 ◯[k] a = a. -/
-theorem zero_circK (k a : R) : circK k 0 a = a := by
-  unfold circK; rw [Semiring.zero_mul, Semiring.zero_mul, Semiring.add_zero, Semiring.add_comm, Semiring.add_zero]
+theorem zero_circK (k a : R) : circK k 0 a = a :=
+  zero_composeWithCrossTerm (cross := fun a b => a * k * b) (by rw [Semiring.zero_mul, Semiring.zero_mul])
 
 /-- Every dial groups, in the form that core Lean's tactics and the moves for any operation ask for. -/
 instance (k : R) : Std.Associative (circK k) := ⟨circK_assoc k⟩
@@ -387,16 +456,15 @@ end Semiring
 section CommSemiring
 variable {R : Type} [CommSemiring R]
 
-theorem circ_comm (a b : R) : circ a b = circ b a := by
-  unfold circ; constructive_ring
+theorem circ_comm (a b : R) : circ a b = circ b a := composeWithCrossTerm_comm (CommSemiring.mul_comm a b)
 
 /-- For numbers that commute the dial can stand in front: a ◯[k] b = a + b + k·a·b. -/
 theorem circK_eq_add_add_mul (k a b : R) : circK k a b = a + b + k * a * b := by
   unfold circK; constructive_ring
 
 /-- **Order doesn't matter** on any dial k: a composed with b is b composed with a. -/
-theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
-  unfold circK; constructive_ring
+theorem circK_comm (k a b : R) : circK k a b = circK k b a :=
+  composeWithCrossTerm_comm (cross := fun a b => a * k * b) (by constructive_ring)
 
 /-- Every dial ignores order, in the form that core Lean's tactics and the moves for any operation ask for. -/
 instance (k : R) : Std.Commutative (circK k) := ⟨circK_comm k⟩

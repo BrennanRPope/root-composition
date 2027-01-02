@@ -82,7 +82,7 @@ variable {R : Type} [CommSemiring R]
 def sadd (a b : R) : R := a + b + 1
 
 /-- The circle operation ∘₁ (mult-add): a + b + a·b. The "and" of the rung-1 semiring. -/
-def circ (a b : R) : R := a + b + a * b
+def circ : R → R → R := CircleOp.circ
 
 theorem sadd_comm (a b : R) : sadd a b = sadd b a := by unfold sadd; constructive_ring
 theorem sadd_assoc (a b c : R) : sadd (sadd a b) c = sadd a (sadd b c) := by unfold sadd; constructive_ring
@@ -93,11 +93,11 @@ theorem circ_zero (a : R) : circ a 0 = a := CircleOp.circ_zero a
 /-- **The unified distributive law.** a ∘₁ (b ⊕ c) = (a ∘₁ b) ⊕ (a ∘₁ c),
     with ⊕ the shifted add. Proved directly from the definitions. -/
 theorem circ_sadd_distrib (a b c : R) : circ a (sadd b c) = sadd (circ a b) (circ a c) := by
-  unfold circ sadd; constructive_ring
+  unfold circ CircleOp.circ sadd; constructive_ring
 
 /-- The same law from the right. -/
 theorem sadd_circ_distrib (a b c : R) : circ (sadd a b) c = sadd (circ a c) (circ b c) := by
-  unfold circ sadd; constructive_ring
+  unfold circ CircleOp.circ sadd; constructive_ring
 
 /-- The shift x ↦ 1 + x carries `sadd` to +. -/
 theorem shift_sadd (a b : R) : 1 + sadd a b = (1 + a) + (1 + b) := by unfold sadd; constructive_ring

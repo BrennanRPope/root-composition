@@ -70,24 +70,32 @@ variable {R : Type} [CommRing R]
 def pmul (p q : R) (a b : Pl R) : Pl R :=
   ⟨a.x * b.x + q * a.y * b.y, a.x * b.y + a.y * b.x + p * a.y * b.y⟩
 
-/-- The operation on the plane, a real dial k: a ∘ b = a + b + k·ab. -/
-def pcirc (p q k : R) (a b : Pl R) : Pl R :=
-  ⟨a.x + b.x + k * (pmul p q a b).x, a.y + b.y + k * (pmul p q a b).y⟩
+/-- Values of the plane add part by part. -/
+instance : Add (Pl R) := ⟨fun a b => ⟨a.x + b.x, a.y + b.y⟩⟩
+
+/-- The operation on the plane, a real dial k: a ∘ b = a + b + k·ab, page 0.1's with k times the plane's product for its cross
+    term. -/
+def pcirc (p q k : R) : Pl R → Pl R → Pl R :=
+  composeWithCrossTerm fun a b => ⟨k * (pmul p q a b).x, k * (pmul p q a b).y⟩
+
+/-- The operation on the plane, part by part. -/
+theorem pcirc_eq_mk (p q k : R) (a b : Pl R) :
+    pcirc p q k a b = ⟨a.x + b.x + k * (pmul p q a b).x, a.y + b.y + k * (pmul p q a b).y⟩ := rfl
 
 /-- On every plane the operation groups. -/
 theorem plane_assoc (p q k : R) (a b c : Pl R) :
     pcirc p q k (pcirc p q k a b) c = pcirc p q k a (pcirc p q k b c) := by
-  simp only [pcirc, pmul]; ext <;> simp <;> constructive_ring
+  simp only [pcirc_eq_mk, pmul]; ext <;> simp <;> constructive_ring
 
 /-- On every plane the operation is order-free. -/
 theorem plane_comm (p q k : R) (a b : Pl R) : pcirc p q k a b = pcirc p q k b a := by
-  simp only [pcirc, pmul]; ext <;> simp <;> constructive_ring
+  simp only [pcirc_eq_mk, pmul]; ext <;> simp <;> constructive_ring
 
 /-- The lift: 1 + k·(a ∘ b) = (1 + k·a)(1 + k·b), on every plane. -/
 theorem plane_lift (p q k : R) (a b : Pl R) :
     (⟨1 + k * (pcirc p q k a b).x, k * (pcirc p q k a b).y⟩ : Pl R)
       = pmul p q ⟨1 + k * a.x, k * a.y⟩ ⟨1 + k * b.x, k * b.y⟩ := by
-  simp only [pcirc, pmul]; ext <;> simp <;> constructive_ring
+  simp only [pcirc_eq_mk, pmul]; ext <;> simp <;> constructive_ring
 
 /-- The centred move v = 2u − p squares to the plain number Δ = p² + 4q: the move's own discriminant. -/
 theorem move_square (p q : R) :
@@ -261,7 +269,7 @@ abbrev Oct := Q4 × Q4
 def om (x y : Oct) : Oct := (qs (qm x.1 y.1) (qm (qc y.2) x.2), qa (qm y.2 x.1) (qm x.2 (qc y.1)))
 
 /-- The operation on octonions at k = 1. -/
-def ocirc (x y : Oct) : Oct := (qa (qa x.1 y.1) (om x y).1, qa (qa x.2 y.2) (om x y).2)
+def ocirc : Oct → Oct → Oct := @composeWithCrossTerm Oct ⟨fun x y => (qa x.1 y.1, qa x.2 y.2)⟩ om
 
 def e1 : Oct := ((0, 1, 0, 0), (0, 0, 0, 0))
 def e2 : Oct := ((0, 0, 1, 0), (0, 0, 0, 0))

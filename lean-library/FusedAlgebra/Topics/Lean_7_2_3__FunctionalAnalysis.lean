@@ -207,12 +207,12 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Trace does not see the order of a circle operation. -/
 theorem tr_circ_swap (x y : TwoByTwoMatrix R) : trace (TwoByTwoMatrix.circ x y) = trace (TwoByTwoMatrix.circ y x) := by
-  simp only [trace, TwoByTwoMatrix.circ, add, mul]; constructive_ring
+  simp only [trace, TwoByTwoMatrix.circ_eq_add_add_mul, add, mul]; constructive_ring
 
 /-- Neither does the shifted determinant. -/
 theorem det_circ_swap (x y : TwoByTwoMatrix R) :
     determinant (add one (TwoByTwoMatrix.circ x y)) = determinant (add one (TwoByTwoMatrix.circ y x)) := by
-  simp only [determinant, add, TwoByTwoMatrix.circ, mul, one]; constructive_ring
+  simp only [determinant, add, TwoByTwoMatrix.circ_eq_add_add_mul, mul, one]; constructive_ring
 
 /-- N = [[0,1],[0,0]] and t·N' = [[0,0],[−t,0]], both nilpotent: their circle operation has
     det(1 + ·) = 1 and trace −t, so its eigenvalues λ satisfy (1 + λ)(1 + λ̄) = 1:
@@ -220,7 +220,7 @@ theorem det_circ_swap (x y : TwoByTwoMatrix R) :
 theorem nilpotent_pair (t : R) :
     determinant (add one (TwoByTwoMatrix.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩)) = 1 ∧
     trace (TwoByTwoMatrix.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩) = -t := by
-  simp only [determinant, trace, add, TwoByTwoMatrix.circ, mul, one]; constructor <;> constructive_ring
+  simp only [determinant, trace, add, TwoByTwoMatrix.circ_eq_add_add_mul, mul, one]; constructor <;> constructive_ring
 
 /-- At t = 1 the order matters… -/
 theorem nilpotent_pair_noncomm :

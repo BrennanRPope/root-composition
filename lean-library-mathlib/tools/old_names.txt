@@ -259,7 +259,6 @@ CircleOp.JetFields.WDual.dualNumberEquiv name
 CircleOp.JetFields.WDual.dual_inverse name
 CircleOp.JetFields.WDual.eps_mul_eps name
 CircleOp.JetFields.WDual.instCommRing name
-CircleOp.JetFields.WDual.mk_one_mul_mk_one name
 CircleOp.JetFields.WDual.ofTwoPt name
 CircleOp.JetFields.WDual.ofTwoPt_twoPt variables
 CircleOp.JetFields.WDual.off_wall_inverse name+variables
@@ -1236,7 +1235,6 @@ SimpleLaws.ladder_walls name
 SimpleLaws.law_of_cosines_norm name
 SimpleLaws.law_of_cosines_right_angle name
 SimpleLaws.lenses_in_contact name
-SimpleLaws.mk_mul_mk name
 SimpleLaws.mre name
 SimpleLaws.mu name
 SimpleLaws.mul_assoc_re name

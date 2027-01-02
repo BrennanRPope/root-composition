@@ -155,7 +155,7 @@ end Transform
 /-! ## 4. The finite cousin: k = 1 on whole numbers mod a prime -/
 
 /-- The operation at k = 1 on whole numbers mod p. -/
-def opMod (p a b : Nat) : Nat := (a + b + a * b) % p
+def opMod (p a b : Nat) : Nat := CircleOp.circ a b % p
 
 /-- n steps of a under the operation mod p. -/
 def powMod (p a : Nat) : Nat → Nat

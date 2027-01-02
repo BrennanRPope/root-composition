@@ -85,7 +85,7 @@ def e7 (t : R) : O8 R := (((0, 0), (0, 0)), ((0, 0), (0, t)))
 
 macro "mparts" : tactic =>
   `(tactic| (simp only [Monopole.ocA, Monopole.ocC, Monopole.ocJ, Monopole.ocv, Monopole.ocq, CornerWeights.det3,
-      Monopole.e7, Doubling.cx, Doubling.qt, Doubling.oc, Doubling.dbl, Doubling.base, Doubling.circ,
+      Monopole.e7, Doubling.cx, Doubling.qt, Doubling.oc, Doubling.dbl, Doubling.base, Doubling.circ_eq_add_add_smul_mul,
       Prod.mk.injEq]
              repeat' apply And.intro
              all_goals (first | trivial | constructive_ring)))
@@ -164,12 +164,16 @@ def jac3 (m : V3 R → V3 R → V3 R) (x y z : V3 R) : V3 R :=
   add3 (add3 (c (c x y) z) (c (c y z) x)) (c (c z x) y)
 
 /-- The operation on a 3-part table. -/
-def circ3 (m : V3 R → V3 R → V3 R) (k : R) (x y : V3 R) : V3 R :=
-  (x.1 + y.1 + k * (m x y).1, x.2.1 + y.2.1 + k * (m x y).2.1, x.2.2 + y.2.2 + k * (m x y).2.2)
+def circ3 (m : V3 R → V3 R → V3 R) (k : R) : V3 R → V3 R → V3 R :=
+  @CircleOp.composeWithCrossTerm _ ⟨add3⟩ fun x y => (k * (m x y).1, k * (m x y).2.1, k * (m x y).2.2)
+
+/-- The operation on a 3-part table, part by part. -/
+theorem circ3_eq_mk (m : V3 R → V3 R → V3 R) (k : R) (x y : V3 R) :
+    circ3 m k x y = (x.1 + y.1 + k * (m x y).1, x.2.1 + y.2.1 + k * (m x y).2.1, x.2.2 + y.2.2 + k * (m x y).2.2) := rfl
 
 macro "tparts" : tactic =>
   `(tactic| (simp only [Monopole.cross3, Monopole.add3, Monopole.sub3, Monopole.t3, Monopole.jac3,
-      Monopole.circ3, CornerWeights.det3, Prod.mk.injEq]
+      Monopole.circ3_eq_mk, CornerWeights.det3, Prod.mk.injEq]
              repeat' apply And.intro
              all_goals (first | trivial | constructive_ring)))
 

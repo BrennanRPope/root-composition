@@ -265,14 +265,16 @@ def S.conj (x : S) : S := ⟨x.re, -x.im⟩
 def S.one : S := ⟨1, 0⟩
 /-- The Lorentz "norm" x² − y². -/
 def S.nsq (x : S) : Moves.Fraction := x.re * x.re - x.im * x.im
-def maS (a b : S) : S := S.add (S.add a b) (S.mul a b)
+def maS : S → S → S := @CircleOp.composeWithCrossTerm S ⟨S.add⟩ S.mul
+/-- The operation in the split plane, written out with the plane's own sum and product. -/
+theorem maS_eq_add_add_mul (a b : S) : maS a b = S.add (S.add a b) (S.mul a b) := rfl
 
 /-- **The boost version of the same rule**: a ◯ ā = (|1 + a|²_Lorentz − 1). -/
 theorem maS_conj (a : S) : maS a (S.conj a) = ⟨S.nsq (S.add S.one a) - 1, 0⟩ := by
-  unfold maS S.add S.mul S.conj S.nsq S.one; simp only; congr 1 <;> constructive_ring
+  rw [maS_eq_add_add_mul]; unfold S.add S.mul S.conj S.nsq S.one; simp only; congr 1 <;> constructive_ring
 
 theorem maS_lift (a b : S) : S.add S.one (maS a b) = S.mul (S.add S.one a) (S.add S.one b) := by
-  unfold maS S.add S.mul S.one; simp only; congr 1 <;> constructive_ring
+  rw [maS_eq_add_add_mul]; unfold S.add S.mul S.one; simp only; congr 1 <;> constructive_ring
 
 theorem S_nsq_mul (u w : S) : S.nsq (S.mul u w) = S.nsq u * S.nsq w := by
   unfold S.nsq S.mul; simp only; constructive_ring

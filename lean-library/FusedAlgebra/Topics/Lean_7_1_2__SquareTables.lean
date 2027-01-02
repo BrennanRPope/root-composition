@@ -56,8 +56,10 @@ def mulTable (n : Nat) (A B : Table R) : Table R := fun i j => rsum (fun l => A 
 /-- The slope of a table on dial k: 1 + k·A, with 1 on the diagonal. -/
 def slopeTable (k : R) (A : Table R) : Table R := fun i j => (if i = j then 1 else 0) + k * A i j
 
-/-- The operation on n × n tables: A ∘ₖ B = A + B + k·(A·B). -/
-def circTable (n : Nat) (k : R) (A B : Table R) : Table R := fun i j => A i j + B i j + k * mulTable n A B i j
+/-- The operation on n × n tables: A ∘ₖ B = A + B + k·(A·B), page 0.1's with k times the product for its cross term. Tables add
+    entry by entry. -/
+def circTable (n : Nat) (k : R) : Table R → Table R → Table R :=
+  @composeWithCrossTerm (Table R) ⟨fun A B i j => A i j + B i j⟩ fun A B i j => k * mulTable n A B i j
 
 /-- The determinant reads only the n × n block. -/
 theorem det_congr : ∀ (n : Nat) {M N : Table R}, (∀ i j, i < n → j < n → M i j = N i j) → det n M = det n N

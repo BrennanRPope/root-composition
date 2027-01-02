@@ -528,7 +528,7 @@ theorem e_trapped (n k : Nat) (hn : 1 ≤ n) :
   rw [this]; exact le_trans (low_le_up n hn) hu
 
 /-- The operation on dial k. -/
-def opk (k a b : α) : α := a + b + k * a * b
+def opk : α → α → α → α := CircleOp.circK
 
 /-- j steps of size 1 from 0, composed by the operation on dial k. -/
 def steps (k : α) : Nat → α
@@ -538,7 +538,7 @@ def steps (k : α) : Nat → α
 /-- The weight 1 + k·a of j unit steps is (1 + k)^j: the operation compounds. -/
 theorem steps_weight (k : α) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j := by
   intro j
-  have s := Moves.slope_after_repeated_step (k := k) (h := 1) (steps k) (fun _ => (CircleOp.circK_eq_add_add_mul ..).symm) j
+  have s := Moves.slope_after_repeated_step (k := k) (h := 1) (steps k) (fun _ => rfl) j
   rw [s]; simp only [steps]; rw [Semiring.mul_one]; constructive_ring
 
 /-- low n is the weight of n unit steps of the operation at dial 1/n. -/

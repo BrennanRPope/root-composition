@@ -2563,8 +2563,6 @@ LinearAlgebraCirc.M3.a32 name
 LinearAlgebraCirc.M3.a33 name
 LinearAlgebraCirc.M3.add variables
 LinearAlgebraCirc.M3.box_cube name
-LinearAlgebraCirc.M3.circ variables
-LinearAlgebraCirc.M3.circK variables
 LinearAlgebraCirc.M3.circ_assoc variables
 LinearAlgebraCirc.M3.circ_zero variables
 LinearAlgebraCirc.M3.det name+variables
@@ -2990,7 +2988,6 @@ Moves.Fraction.inv_neg' name
 Moves.Fraction.le_of_lt variables
 Moves.Fraction.le_total name
 Moves.Fraction.left_distrib name
-Moves.Fraction.mk name
 Moves.Fraction.mul_inv_cancel variables
 Moves.Fraction.mul_lt_mul_of_pos_left variables
 Moves.Fraction.mul_lt_mul_of_pos_right variables
@@ -3704,7 +3701,6 @@ Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end varia
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.exact name+variables
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ind name+variables
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.left_distrib name
-Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.mk name
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.neg_zsmul name
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.ofQ name
 Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.sound name
@@ -5131,7 +5127,6 @@ NumberJobs.th2 name
 NumberJobs.vcirc name
 NumberJobs.vector_circ name
 NumberJobs.z0 name
-NumberRecipe.Biadd name
 NumberRecipe.Laws.fl_add name
 NumberRecipe.Laws.fl_fl name
 NumberRecipe.Laws.fl_mul name
@@ -5159,14 +5154,12 @@ NumberRecipe.Sys name
 NumberRecipe.Sys.fl name
 NumberRecipe.Sys.inst name
 NumberRecipe.Sys.sm name
-NumberRecipe.T_zero_left name+variables
+NumberRecipe.T_zero_left name
 NumberRecipe.Unitized name
 NumberRecipe.Unitized.r name
 NumberRecipe.Unitized.v name
 NumberRecipe.additive_neg name+variables
 NumberRecipe.additive_zero name+variables
-NumberRecipe.circ_assoc_iff variables
-NumberRecipe.circ_zero variables
 NumberRecipe.cl name
 NumberRecipe.cl_circ_groups name
 NumberRecipe.cl_groups name
