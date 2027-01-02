@@ -49,11 +49,31 @@ To compose, nothing has to be true of the cross term. Each fact asks only for wh
 | order doesn't matter | is the same both ways for these two | `composeWithCrossTerm_comm` |
 | 0 changes nothing | gives 0 when one side is 0 | `composeWithCrossTerm_zero`, `zero_composeWithCrossTerm` |
 
-Numbers on a dial, layer aggregates ([9.2.5.9.1](9_2_5_9_1__area/README.md)) and any multiplication table
-([0.4.4.3](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)) are settings of it, and so is the
-cross term that a chain's pieces add up with ([9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md)).
+The systems of the library are settings of it, and differ only in the corner:
+
+| What is composed | The cross term | Page |
+|---|---|---|
+| numbers on a dial | a·k·b; k·(a·b) with the dial in front | [base file](../../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean), [0.4.4](../../../0__trunk/0_4_4__operation-at-levels/README.md) |
+| true and false | and | [6.6](../../../6__big-problems/6_6__p-vs-np/README.md) |
+| matrices | A·K·B, with a matrix for the dial; k·(A·B) when it is a number | [7.1.2](../../../7__pure-math/7_1_2__linear-algebra/README.md) |
+| complex numbers, quaternions, octonions and every later doubling | k times the level's own product | [0.4.4.2](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
+| numbers with a part that squares to 0, or is cut off after a few powers | the product, less what is cut off | [9.2.5.1](../9_2_5_1__borrowed-operations/README.md), [0.1.7](../../../0__trunk/0_1_7__jet-fields/README.md) |
+| any multiplication table | the table | [0.4.4.3](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md) |
+| layer aggregates | k times the cut sum | [9.2.5.9.1](9_2_5_9_1__area/README.md) |
+| pieces of a chain | any that distributes and groups (`CrossTerm`) | [9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md) |
+
+Pages keep their own names for these, and each name stands for the one definition.
+
 `circK` stays the everyday name on a dial. Its formula is also written out where it is defined, because proofs all over the
 library open it in one step, and `circK_eq_composeWithCrossTerm` says the two are the same by definition.
+
+Two kinds of formula are left as they are, on purpose:
+
+- **A formula that another field wrote.** Two bound molecules, two drugs, two enzyme sites and two solitons each come with a
+  formula from their own literature, 1 + a + b + ω·a·b or close to it. It stays in that form, and a theorem beside it says that it is the operation
+  (`bind2_is_circK`, `ci_is_circK`, `Z2_dial`). Defining it as the operation would leave nothing to check.
+- **Composing on two dials,** (a + b + p·a·b)/(1 − q·a·b). It has a second number underneath, so it isn't a cross term. It is the
+  product of two pairs (`QuadraticPair.mulOnDials`), written out again on several pages (Next steps).
 
 **A chain is not its aggregate.** Three words, one meaning each:
 
@@ -346,8 +366,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **The other number systems.** Matrices, quaternions, octonions and others still write the operation out on their own pages. Each
-  can become a setting of `composeWithCrossTerm`, or of `circ` where the product already makes a ring.
+- **Composing on two dials, once.** (a + b + p·a·b)/(1 − q·a·b) is written out on several pages and as a product of pairs in
+  `QuadraticPair.mulOnDials`. One definition could serve them all.
 - **Cancelling in place of an undo.** The closed-loop reading now asks only that composing with its first place can be cancelled, so
   whole numbers will do. The same could go for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and
   `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).
