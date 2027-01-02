@@ -2395,7 +2395,6 @@ InformationFull.shan_map_w name+variables
 InformationFull.sm_compose name+variables
 InformationFull.tsallis_engine name+variables
 InformationFull.z_cascade name
-JetSolver.backward_is_law_inverse name+variables
 JetSolver.centred_on_wall name
 JetSolver.eps_corner name+variables
 JetSolver.forward_reversed name
@@ -2403,8 +2402,6 @@ JetSolver.heat_top_blowup variables
 JetSolver.heat_top_calm variables
 JetSolver.heat_top_edge variables
 JetSolver.heat_top_wall name+variables
-JetSolver.lawInv name
-JetSolver.law_inv_cancel name+variables
 JetSolver.product_rule_step name
 JetSolver.rates_by_law name
 JetSolver.sample_hom name

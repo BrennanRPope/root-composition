@@ -170,9 +170,10 @@ FusedAlgebra.Foundations.Lean_0_1_8_1__SignSymmetricComposition	SignSymmetric.to
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.cancel_right	propext
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.comp_inverse	
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.eq_inverse_of_comp_eq_zero	propext
-FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.inverse_comp	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.inverse_comp	
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.slope_mul_slope_inverse	propext
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.circInv_eq_inverse_on_dial_one	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.circK_inverseOnDial	propext
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.comp_differenceOnDial	propext
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.comp_right_cancel_nat	propext
 FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.differenceOnDial_ofSlopeNeZero_eq_div	propext
@@ -3537,6 +3538,14 @@ FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_succ_succ
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_zero_right	
 FusedAlgebra.Lean_0_1__Base	CircleOp.DistributesOverAddition.add_left	
 FusedAlgebra.Lean_0_1__Base	CircleOp.DistributesOverAddition.add_right	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.cancel_right	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.comp_inverse	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.comp_inverse_cancel_right	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.eq_inverse_of_comp_left	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.eq_inverse_of_comp_right	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.inverse_comp	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.inverse_comp_cancel_right	
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.ofLinks.both	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_cons	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_mul_eq_prodL	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_nil	
@@ -3589,6 +3598,7 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.instAssociativeCircK	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.instCommutativeCircK	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.instLawfulIdentityCircKOfNat	
 FusedAlgebra.Lean_0_1__Base	CircleOp.inv_one_add	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.left_inv_eq_right_inv	
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_add	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_eq	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.msub_circ	propext
@@ -3612,6 +3622,8 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circ_equal_product_of_slopes	prope
 FusedAlgebra.Lean_0_1__Base	CircleOp.slope_of_circ_power_equal_power_of_slope	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.sumL_append	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.sumL_map_cons	
+FusedAlgebra.Lean_0_1__Base	CircleOp.undoEveryLink_cons	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.undoEveryLink_undoEveryLink	propext, Quot.sound
 FusedAlgebra.Lean_0_1__Base	CircleOp.wpow_neg_one	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.wpow_one	
 FusedAlgebra.Lean_0_1__Base	CircleOp.zero_circ	
@@ -5790,6 +5802,7 @@ FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.unitU_sq	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.unit_product	propext
 FusedAlgebra.Topics.Lean_7_1_2__DialSweep	DialSweep.wall_iff_eigen2	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.circDifference_circ_cancel	propext
+FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.circDifference_eq_circK_inverse	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.circK_transpose_smul_one_add_skew_self	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.circK_zero_eq_add	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.circK_zero_transpose_self	propext
@@ -5807,6 +5820,7 @@ FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.determinan
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.determinant_one_add_sub_one_eq_circK_of_coupling	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.dialInvariant_circK	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.eq_zero_of_one_add_eq_one	propext
+FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.inv_mul	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.mul_inv	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.one_add_circ	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	CircleOp.TwoByTwoMatrix.one_add_smul_circK	propext
@@ -6527,7 +6541,6 @@ FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_complement	propext, Quo
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_ind	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_lift	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_8__Statistics	StatFused.xor_table	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.backward_is_law_inverse	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.centred_on_wall	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.eps_corner	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.forward_reversed	propext
@@ -6535,10 +6548,10 @@ FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.heat_top_blowup	propext, Quo
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.heat_top_calm	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.heat_top_edge	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.heat_top_wall	propext, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.law_inv_cancel	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.product_rule_step	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.rates_by_law	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.sample_hom	propext
+FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.slope_inverseOnDial_neg_mul_one_sub_eq_one	propext
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.stable_iff	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_9__JetSolver	JetSolver.symmetric_reversed	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.alexander_T2	propext, Quot.sound

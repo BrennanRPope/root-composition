@@ -147,14 +147,13 @@ reading. The operation's self-writing rule next ∘ prev = left ∘ right (`Grow
 the pull is one meeting with the two neighbours (`meeting_tick_writes`). No finite list of states, coarse cells or
 erasing heat are handed over (the list is empty), so T2 and T3 stay unprovable. -/
 
-/-- The undo of `a` on dial `k`: the element whose slope is the reciprocal of a's. -/
-def undoK (k a : Moves.Fraction) : Moves.Fraction := -a / (1 + k * a)
+/-- The undo of `a` on dial `k`, −a/(1 + k·a): the element whose slope is the reciprocal of a's (page 0.1.8). -/
+def undoK : Moves.Fraction → Moves.Fraction → Moves.Fraction := CircleOp.inverseOnDial
 
-theorem undoK_undoes (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : CircleOp.circK k a (undoK k a) = 0 := by
-  rw [undoK, ← CircleOp.inverse_ofSlopeNeZero_eq_div k a h]; exact CircleOp.InvertibleOnDial.comp_inverse _
+theorem undoK_undoes (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : CircleOp.circK k a (undoK k a) = 0 := CircleOp.circK_inverseOnDial k a h
 
 theorem undoK_lift (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : (1 + k * undoK k a) * (1 + k * a) = 1 := by
-  unfold undoK; constructive_arith
+  unfold undoK CircleOp.inverseOnDial; constructive_arith
 
 theorem undoK_off (k a : Moves.Fraction) (h : 1 + k * a ≠ 0) : 1 + k * undoK k a ≠ 0 := by
   have := undoK_lift k a h

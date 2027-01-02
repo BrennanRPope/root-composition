@@ -86,6 +86,108 @@ theorem zero_composeWithCrossTerm {a : A} (zero_cross : cross 0 a = 0) : compose
 end Facts
 end AnyCrossTerm
 
+/-! ## 0b. The undo, with the operation left open
+
+To undo a thing is to compose it with something that brings back the start, the value that changes nothing. Nothing else about the
+operation matters to the idea, so it is defined here for any operation with a start. Numbers on a dial, matrices, layer aggregates,
+straight maps and whole chains are settings of it.
+
+An undo works from both sides. Where order matters that is asked for and not free: on a list, "drop the first entry" is undone from one side by
+"put a 3 in front" and just as well by "put a 7 in front", and neither works from the other side. An undo from both sides is the only one. -/
+
+section AnyOperation
+variable {A : Type} {op : A → A → A} {e : A}
+
+/-- **A thing that can be undone, carried with its undo.**
+    Plain words: a thing together with the one that cancels it. Compose the two, in either order, and you are back at the start, as if
+    nothing had happened.
+    Formal: for an operation `op` and its identity e, an element a with an element a⁻ and the two equations op a a⁻ = e and op a⁻ a = e. The undo is
+    data, so nothing is chosen or searched for.
+    Picture: a step, and the same step walked back.
+    Settings: numbers on dial k (`InvertibleOnDial`, page 0.1.8); matrices off the wall (`TwoByTwoMatrix.invertibleOffWall`, page 7.1.2);
+    layer aggregates, which always have one (`Moves.Layers.LayerAggregates.invertible`, page 9.2.5.9.1.1); a chain whose links have one
+    (`InvertibleUnder.ofLinks`).
+    Standard terms: an invertible element with its two-sided inverse (algebra; Mathlib's `Invertible`, for any operation); a transform stored
+    with its inverse (graphics); a reversible step with its undo recorded (computer science). -/
+structure InvertibleUnder (op : A → A → A) (e a : A) where
+  /-- **inverse**: the undo of a.
+      Plain words: the thing that cancels a, from either side.
+      Formal: the element a⁻ with op a a⁻ = e and op a⁻ a = e; for an operation that groups it is unique
+      (`InvertibleUnder.eq_inverse_of_comp_right`, `InvertibleUnder.eq_inverse_of_comp_left`).
+      Standard terms: inverse element (group theory); quasi-inverse (ring theory); inverse transform (graphics). -/
+  inverse : A
+  /-- The undo behind a brings back the start. -/
+  comp_inverse : op a inverse = e
+  /-- The undo in front of a brings back the start. -/
+  inverse_comp : op inverse a = e
+
+/-- **An undo in front and an undo behind are the same**, when the three things group and the start changes neither.
+    Plain words: b cancels a from the front and c cancels it from the back. Put all three in a row, b a c: bracket the first two and c is left,
+    bracket the last two and b is left.
+    Only the three elements at hand are asked about, so it also serves an operation that groups for some and not for others. The pages that
+    say an undo is the only one cite this. Mathlib has the same fact under the same name, for multiplication. -/
+theorem left_inv_eq_right_inv {a b c : A} (start_keeps_behind : op b e = b) (start_keeps_in_front : op e c = c)
+    (groups : op (op b a) c = op b (op a c)) (undoes_in_front : op b a = e) (undoes_behind : op a c = e) : b = c := by
+  rw [← start_keeps_behind, ← undoes_behind, ← groups, undoes_in_front, start_keeps_in_front]
+
+namespace InvertibleUnder
+variable [Std.Associative op] [Std.LawfulIdentity op e] {a b c : A}
+
+/-- **The undo is the only one**: whatever cancels a from behind is its undo. -/
+theorem eq_inverse_of_comp_right (h : InvertibleUnder op e a) (undoes_behind : op a b = e) : b = h.inverse :=
+  (left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+    (Std.Associative.assoc _ _ _) h.inverse_comp undoes_behind).symm
+
+/-- Whatever cancels a from the front is its undo. -/
+theorem eq_inverse_of_comp_left (h : InvertibleUnder op e a) (undoes_in_front : op b a = e) : b = h.inverse :=
+  left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+    (Std.Associative.assoc _ _ _) undoes_in_front h.comp_inverse
+
+/-- **Taking a off again**: compose b with a and then with a's undo, and b is left. -/
+theorem comp_inverse_cancel_right (h : InvertibleUnder op e a) (b : A) : op (op b a) h.inverse = b := by
+  rw [Std.Associative.assoc (op := op), h.comp_inverse]; exact Std.LawfulRightIdentity.right_id b
+
+/-- **Putting a back**: compose b with a's undo and then with a, and b is left. -/
+theorem inverse_comp_cancel_right (h : InvertibleUnder op e a) (b : A) : op (op b h.inverse) a = b := by
+  rw [Std.Associative.assoc (op := op), h.inverse_comp]; exact Std.LawfulRightIdentity.right_id b
+
+/-- **Cancelling something that can be undone**: op a c = op b c gives a = b. -/
+theorem cancel_right (h : InvertibleUnder op e c) (same : op a c = op b c) : a = b := by
+  rw [← h.comp_inverse_cancel_right a, same, h.comp_inverse_cancel_right]
+
+omit [Std.Associative op] [Std.LawfulIdentity op e] in
+/-- **Undoing the undo gives the thing back.** -/
+def symm (h : InvertibleUnder op e a) : InvertibleUnder op e h.inverse := ⟨a, h.inverse_comp, h.comp_inverse⟩
+
+/-- **The undo of a composition runs backwards**: first undo b, then a.
+    Plain words: socks go on before shoes, so shoes come off before socks. Where order doesn't matter it may be read either way.
+    Formal: the undo of op a b is op b⁻ a⁻. -/
+def comp (first : InvertibleUnder op e a) (second : InvertibleUnder op e b) : InvertibleUnder op e (op a b) where
+  inverse := op second.inverse first.inverse
+  comp_inverse := by rw [← Std.Associative.assoc (op := op), second.comp_inverse_cancel_right, first.comp_inverse]
+  inverse_comp := by rw [← Std.Associative.assoc (op := op), first.inverse_comp_cancel_right, second.inverse_comp]
+
+omit [Std.Associative op] [Std.LawfulIdentity op e] in
+/-- Where order doesn't matter, one side is enough. -/
+def ofUndoesBehind [Std.Commutative op] (b : A) (undoes_behind : op a b = e) : InvertibleUnder op e a :=
+  ⟨b, undoes_behind, (Std.Commutative.comm b a).trans undoes_behind⟩
+
+/-- **When everything can be undone from behind, one side is enough**, also where order matters.
+    Plain words: the undo has an undo of its own, and that one can only be the thing itself.
+    Standard terms: a monoid with right inverses is a group (algebra). -/
+def ofUndoForAll (undo : A → A) (undoes_behind : ∀ a, op a (undo a) = e) (a : A) : InvertibleUnder op e a where
+  inverse := undo a
+  comp_inverse := undoes_behind a
+  inverse_comp := by
+    have own : a = undo (undo a) :=
+      left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+        (Std.Associative.assoc _ _ _) (undoes_behind a) (undoes_behind (undo a))
+    have h := undoes_behind (undo a)
+    rwa [← own] at h
+
+end InvertibleUnder
+end AnyOperation
+
 /-! ## 1. The circle operation on any semiring, order kept
 
 Nothing in this section swaps two factors, so it holds for matrices, turns and quaternions as it does for numbers. The dial
@@ -311,6 +413,63 @@ theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hc
   fold_unchanged_by_reordering_links_that_commute op e hassoc h fun a _ b _ => hcomm a b
 
 end Folds
+
+/-! ### Undoing a whole chain
+
+  Walk the chain back: the last link is undone first. One definition serves every kind of link, and one fact says that what it folds to
+  undoes what the chain folds to. -/
+
+section UndoneChains
+variable {L M : Type}
+
+/-- **Every link undone, last first.**
+    Plain words: to walk back, take the last step back first, then the one before it, down to the first.
+    Formal: map each link to its undo, and reverse the list. Nothing is composed yet, and nothing is asked of `undo`.
+    Settings: a loop walked backwards (`CircleOp.reverseWord`, page 0.1.9); a log of steps with every mark turned
+    (`Moves.Layers.undoneChain`, page 9.2.5.9.1.6).
+    Standard terms: the inverse of a word in a free group (algebra); unwinding an undo stack (computer science); a path run backwards (geometry). -/
+def undoEveryLink (undo : L → M) (links : List L) : List M := (links.map undo).reverse
+
+/-- The first link is undone last. -/
+theorem undoEveryLink_cons (undo : L → M) (link : L) (links : List L) :
+    undoEveryLink undo (link :: links) = undoEveryLink undo links ++ [undo link] := by
+  unfold undoEveryLink; rw [List.map_cons, List.reverse_cons]
+
+/-- Walked back twice, the chain is itself again, when undoing a link twice gives the link. -/
+theorem undoEveryLink_undoEveryLink {undo : L → L} (undo_undo : ∀ link, undo (undo link) = link) (links : List L) :
+    undoEveryLink undo (undoEveryLink undo links) = links := by
+  unfold undoEveryLink
+  rw [List.map_reverse, List.reverse_reverse, List.map_map]
+  exact (List.map_congr_left fun link _ => undo_undo link).trans (List.map_id' links)
+
+/-- **A chain can be undone when its links can**: undo every link, last first. Order is kept throughout, so it serves matrices and turns as
+    it does numbers.
+    Plain words: if every step can be taken back, so can the walk.
+    Formal: when `value link` and `undone link` cancel from both sides, the fold of the links' values has as its undo the fold of
+    `undoEveryLink undone links`.
+    Standard terms: (x₁ x₂ … xₙ)⁻¹ = xₙ⁻¹ … x₂⁻¹ x₁⁻¹ (group theory; Mathlib `List.prod_inv_reverse`). -/
+def InvertibleUnder.ofLinks {A : Type} {op : A → A → A} {e : A} [Std.Associative op] [Std.LawfulIdentity op e] (value undone : L → A) :
+    ∀ links : List L, (∀ link ∈ links, op (value link) (undone link) = e ∧ op (undone link) (value link) = e) →
+      InvertibleUnder op e ((links.map value).foldr op e)
+  | links, cancel => {
+      inverse := (undoEveryLink undone links).foldr op e
+      comp_inverse := (both links cancel).1
+      inverse_comp := (both links cancel).2 }
+where
+  both : ∀ links : List L, (∀ link ∈ links, op (value link) (undone link) = e ∧ op (undone link) (value link) = e) →
+      op ((links.map value).foldr op e) ((undoEveryLink undone links).foldr op e) = e ∧
+      op ((undoEveryLink undone links).foldr op e) ((links.map value).foldr op e) = e
+    | [], _ => ⟨Std.LawfulLeftIdentity.left_id e, Std.LawfulLeftIdentity.left_id e⟩
+    | link :: links, cancel => by
+      have here := cancel link List.mem_cons_self
+      have rest := both links fun other among => cancel other (List.mem_cons_of_mem _ among)
+      let walk := (InvertibleUnder.mk (e := e) (undone link) here.1 here.2).comp (InvertibleUnder.mk (e := e) _ rest.1 rest.2)
+      have last_first : (undoEveryLink undone (link :: links)).foldr op e = op ((undoEveryLink undone links).foldr op e) (undone link) := by
+        rw [undoEveryLink_cons, foldr_append_of_assoc op e Std.Associative.assoc Std.LawfulLeftIdentity.left_id]
+        exact congrArg (op _) (Std.LawfulRightIdentity.right_id (undone link))
+      rw [last_first]; exact ⟨walk.comp_inverse, walk.inverse_comp⟩
+
+end UndoneChains
 
 /-! ### A chain and its aggregate
 
@@ -580,11 +739,9 @@ theorem circInv_circ (u : K) (h : 1 + u ≠ 0) : circ (circInv u) u = 0 := by
   rw [circ_comm]; exact circ_circInv u h
 
 /-- **The way back is the only one**: off the wall, a ◯ b = 0 exactly when b is the way back of a. -/
-theorem circ_eq_zero_iff_eq_circInv {a b : K} (h : 1 + a ≠ 0) : circ a b = 0 ↔ b = circInv a := by
-  constructor
-  · intro e
-    rw [← zero_circ b, ← circInv_circ a h, circ_assoc, e, circ_zero]
-  · rintro rfl; exact circ_circInv a h
+theorem circ_eq_zero_iff_eq_circInv {a b : K} (h : 1 + a ≠ 0) : circ a b = 0 ↔ b = circInv a :=
+  ⟨fun undoes => (left_inv_eq_right_inv (circ_zero _) (zero_circ b) (circ_assoc _ a b) (circInv_circ a h) undoes).symm,
+    fun same => same ▸ circ_circInv a h⟩
 
 /-- Under the lift the inverse is the ordinary reciprocal. -/
 theorem inv_one_add (u : K) (h : 1 + u ≠ 0) : (1 + u)⁻¹ = 1 + circInv u := by

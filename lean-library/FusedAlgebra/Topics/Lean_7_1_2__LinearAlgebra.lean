@@ -32,6 +32,7 @@
        composing two of them multiplies their exponent matrices.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_7_1_2__TwoByTwoMatrix
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -325,22 +326,47 @@ theorem circ_inv_one_add_sub_one (x : TwoByTwoMatrix K) (determinant_nonzero : d
   rw [hz, mul_inv (add one x) determinant_nonzero] at hl
   exact eq_zero_of_one_add_eq_one hl
 
+/-- The inverse of a 2×2 matrix works from the front too: W⁻¹·W = I when det W ≠ 0. -/
+theorem inv_mul (w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) : mul (inv w) w = one := by
+  have hd : determinant w = w.topLeft * w.bottomRight - w.topRight * w.bottomLeft := rfl
+  apply TwoByTwoMatrix.ext <;> simp only [mul, inv, one] <;> constructive_arith
+
+/-- **Off the wall a matrix carries its undo, on any matrix dial**: −A·(I + K·A)⁻¹.
+    Plain words: when the slope I + K·A can be turned over, A can be taken off again, from either side.
+    Formal: determinant(I + K·A) ≠ 0 gives an undo of A for A ∘ B = A + B + A·K·B. It is the undo from a reciprocal slope
+    (`InvertibleUnder.ofSlopeInverse`, page 0.1.8), order kept. -/
+def invertibleOffWall (k x : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one (mul k x)) ≠ 0) :
+    InvertibleUnder (CircleOp.circK k) 0 x :=
+  .ofSlopeInverse k x (inv (add one (mul k x))) (mul_inv _ determinant_nonzero) (inv_mul _ determinant_nonzero)
+
 /-- Matrix circle-operation subtraction X ⊟ A = (X − A)(I + A)⁻¹. -/
 def circDifference (x a : TwoByTwoMatrix K) : TwoByTwoMatrix K := mul (sub x a) (inv (add one a))
 
-theorem circ_mul_inv_sub_one (x w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) :
-    circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by
-  have hd : determinant w = w.topLeft * w.bottomRight - w.topRight * w.bottomLeft := rfl
-  apply TwoByTwoMatrix.ext <;> simp only [circ_eq_add_add_mul, add, sub, mul, inv, one] <;> constructive_arith
+/-- The difference of two matrices is composing with an undo, as on a dial (`CircleOp.msub_eq_difference_on_dial_one`). -/
+theorem circDifference_eq_circK_inverse (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one (mul one a)) ≠ 0) :
+    circDifference x a = CircleOp.circK one x (invertibleOffWall one a determinant_nonzero).inverse := by
+  have own : mul one a = a := Lean.Grind.Semiring.one_mul a
+  show (x - a) * inv (add one a) = x + -(a * inv (add one (mul one a))) + x * 1 * -(a * inv (add one (mul one a)))
+  rw [own] at determinant_nonzero ⊢
+  have turned : (1 + a) * inv (add one a) = 1 := mul_inv _ determinant_nonzero
+  generalize inv (add one a) = c at turned ⊢
+  have corner : a * c = 1 - c := by rw [← turned]; constructive_noncomm_ring
+  calc (x - a) * c = x * c - a * c := by constructive_noncomm_ring
+    _ = x + -(a * c) + x * 1 * -(a * c) := by rw [corner]; constructive_noncomm_ring
 
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
 theorem circDifference_circ_cancel (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one a) ≠ 0) :
     circ (circDifference x a) a = x := by
-  have hA : sub (add one a) one = a := by
+  have off_wall : determinant (add one (mul one a)) ≠ 0 := by rwa [show mul one a = a from Lean.Grind.Semiring.one_mul a]
+  rw [circDifference_eq_circK_inverse x a off_wall]
+  exact (CircleOp.circK_one _ a).symm.trans ((invertibleOffWall one a off_wall).inverse_comp_cancel_right x)
+
+theorem circ_mul_inv_sub_one (x w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) :
+    circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by
+  have whole : add one (sub w one) = w := by
     apply TwoByTwoMatrix.ext <;> simp only [sub, add, one] <;> constructive_ring
-  have := circ_mul_inv_sub_one x (add one a) determinant_nonzero
-  rw [hA] at this
-  exact this
+  have h := circDifference_circ_cancel x (sub w one) (by rwa [whole])
+  unfold circDifference at h; rwa [whole] at h
 
 /-- The rational rotation of s: the Cayley transform (I + S)⁻¹(I − S) of the skew matrix S = [[0, −s], [s, 0]]. -/
 def rationalRotation (s : K) : TwoByTwoMatrix K := mul (inv (add one (skew s))) (sub one (skew s))

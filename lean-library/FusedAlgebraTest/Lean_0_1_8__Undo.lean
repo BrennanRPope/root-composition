@@ -58,3 +58,11 @@ private instance (n : Nat) [NeZero n] (a : Fin n) : Decidable (UndoableOnEveryDi
 -- Nor is dial −1 enough: on a clock of 3 hours, 2 has an undo there (dial 2) and on dial 0, but none on dial 1, where the slope
 -- is 3, which is 0.
 #guard ¬ UndoableOnEveryDial (2 : Fin 3)
+
+/-! ## The closed form
+
+−a/(1 + k·a) is a formula, and it answers at the wall too: 0, since dividing by 0 gives 0 here. That is no undo, as −1 ∘ 0 = −1 shows. -/
+
+#guard [0, 2, -1].map (fun k => inverseOnDial (k : Fraction) 3) = [-3, -3 / 7, 3 / 2]
+#guard inverseOnDial (2 : Fraction) 0 = 0
+#guard inverseOnDial (1 : Fraction) (-1) = 0 ∧ circK (1 : Fraction) (-1) (inverseOnDial 1 (-1)) = -1

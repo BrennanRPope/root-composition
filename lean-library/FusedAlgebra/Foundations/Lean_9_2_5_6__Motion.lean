@@ -36,6 +36,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace Moves.Motion
 
@@ -98,8 +99,8 @@ theorem steady_run_is_pulled_by_zero (k : R) (r : SteadyRun R) :
 
 /-- Cancelling a reading that can be undone (squash, then collapse).
     Mathlib: `IsUnit.mul_right_cancel`. -/
-theorem cancel_right_of_undo {k a b c u : R} (hu : circK k c u = 0) (h : circK k a c = circK k b c) : a = b := by
-  rw [← CircleOp.circK_zero k a, ← hu, ← CircleOp.circK_assoc, h, CircleOp.circK_assoc, hu, CircleOp.circK_zero]
+theorem cancel_right_of_undo {k a b c u : R} (hu : circK k c u = 0) (h : circK k a c = circK k b c) : a = b :=
+  (CircleOp.InvertibleUnder.ofUndoesBehind u hu).cancel_right h
 
 /-- **Law 1: a run that feels no pull is steady.** If x feels no pull and each reading can be undone, x is the steady
     run with start x(0) and step s, where x(1) = x(0) ∘ s. Proof: both runs feel no pull and agree at ticks 0 and 1;

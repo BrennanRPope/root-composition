@@ -71,9 +71,8 @@ theorem perlis_iff (a b : R) : a ◯ₒ b = 0 ↔ (1 + a) * (1 + b) = 1 := by
     rw [e, h]; constructive_arith
 
 /-- A left quasi-inverse and a right quasi-inverse are the same element. -/
-theorem quasi_inverse_unique (a b c : R) (hb : a ◯ₒ b = 0) (hc : c ◯ₒ a = 0) : b = c := by
-  have e : (c ◯ₒ a) ◯ₒ b = c ◯ₒ (a ◯ₒ b) := op_assoc c a b
-  rw [hb, hc, zero_op, op_zero] at e; exact e
+theorem quasi_inverse_unique (a b c : R) (hb : a ◯ₒ b = 0) (hc : c ◯ₒ a = 0) : b = c :=
+  (left_inv_eq_right_inv (op_zero c) (zero_op b) (op_assoc c a b) hc hb).symm
 
 /-- An inverse of 1 + a gives a quasi-inverse c − 1. -/
 theorem qi_of_inverse (a c : R) (h : (1 + a) * c = 1) : a ◯ₒ (c - 1) = 0 := by

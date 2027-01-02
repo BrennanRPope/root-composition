@@ -149,7 +149,7 @@ one: the explicit step adds energy by exactly 1 + k²ω² every step (O2a), beca
 (O2b). Geometrically, each step walks along the tangent and lands outside the circle.
 
 Two repairs come straight from the axioms. The implicit step y(t) = y(t + k) − kλ·y(t + k) has slope 1/(1 − kλ), and
-that is the lift of the operation's inverse of −λ (O4b, Lean `backward_is_law_inverse`): the original div-minus is backward
+that is the lift of the operation's inverse of −λ (O4b, Lean `slope_inverseOnDial_neg_mul_one_sub_eq_one`): the original div-minus is backward
 Euler. It spirals in instead (O2c). Half a step forward then half a step back keeps |m| = 1 (O2d), and with exact
 rationals the energy stays exactly 1 (O3); after a full turn it lands within 0.004 of the true point while the explicit
 run has drifted to radius 1.48 (O5).

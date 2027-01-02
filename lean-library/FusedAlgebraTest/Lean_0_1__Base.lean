@@ -138,3 +138,27 @@ example : (3 : Int) * circK 6 1 2 = circK 2 (3 * 1) (3 * 2) := circK_rescale 6 2
 -- At the wall, −1, there is no way back. Both divide by 1 + (−1) = 0 there, and a fraction divided by 0 is 0 by convention.
 #guard circInv (-1 : Fraction) = 0
 #guard msub (19 : Fraction) (-1) = 0
+
+/-! ## The undo, with the operation left open -/
+
+-- Two steps of a list, where order matters. Dropping the first entry of [3, 4] and then putting 3 in front gives the list back, and so the other way
+-- round. Dropping it from [5, 4] and putting 3 in front doesn't: "put 3 in front" undoes "drop the first" from one side only, so it is no undo.
+#guard (3 :: [3, 4].drop 1) = [3, 4] ∧ (3 :: [3, 4]).drop 1 = [3, 4]
+#guard (3 :: [5, 4]).drop 1 = [5, 4] ∧ (3 :: [5, 4].drop 1) = [3, 4]
+
+-- On plain adding, where one side is enough, the undo of 5 is −5. Off 12 it leaves 7, and put back on it gives 12 again.
+private def five : InvertibleUnder (fun a b : Int => a + b) 0 5 := .ofUndoesBehind (op := fun a b : Int => a + b) (-5) rfl
+#guard five.inverse = -5
+#guard (12 + five.inverse, 12 + five.inverse + 5) = (7, 12)
+#guard five.symm.inverse = 5
+
+-- Every link undone, last first. One link is its own first and last, and no links stay none.
+#guard undoEveryLink (fun n : Int => -n) [1, 2, 3] = [-3, -2, -1]
+#guard undoEveryLink (fun n : Int => -n) [1] = [-1]
+#guard undoEveryLink (fun n : Int => -n) [] = []
+-- The undo may be another kind of thing than the link: here the word for a turn back.
+#guard undoEveryLink (fun left : Bool => if left then "right" else "left") [true, true, false] = ["left", "right", "right"]
+
+-- A chain's undo: 1, 2 and 3 added up are 6, taken back by −6. No links give 0, which undoes itself.
+#guard (InvertibleUnder.ofLinks (op := fun a b : Int => a + b) (e := 0) (fun n : Int => n) (fun n => -n) [1, 2, 3] (by decide)).inverse = -6
+#guard (InvertibleUnder.ofLinks (op := fun a b : Int => a + b) (e := 0) (fun n : Int => n) (fun n => -n) [] (by decide)).inverse = 0

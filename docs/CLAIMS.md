@@ -737,7 +737,7 @@ No derivative rung of a worldline (velocity, acceleration, jerk, ...) can combin
 On a jet with step k (ε² = k·ε, two samples k apart), relative rates on one step combine by the operation r ∘ₖ s; the implicit step of y′ = λy has slope 1/(1 − kλ), the lift of the operation's inverse −a/(1 + k·a); and the symmetric step (half forward, half back) is undone by running time backwards, while the explicit step leaves 1 − k²λ².
 
 - **Page:** [7.2.9-S](../topics/7__pure-math/7_2_9__jet-solver/README.md) The jet solver: the smallest toolkit on the operation for differential equations (write-up ready)
-- **Lean:** `JetSolver.eps_corner`, `JetSolver.sample_hom`, `JetSolver.product_rule_step`, `JetSolver.rates_by_law`, `JetSolver.forward_reversed`, `JetSolver.law_inv_cancel`, `JetSolver.backward_is_law_inverse`, `JetSolver.symmetric_reversed`
+- **Lean:** `JetSolver.eps_corner`, `JetSolver.sample_hom`, `JetSolver.product_rule_step`, `JetSolver.rates_by_law`, `JetSolver.forward_reversed`, `CircleOp.circK_inverseOnDial`, `JetSolver.slope_inverseOnDial_neg_mul_one_sub_eq_one`, `JetSolver.symmetric_reversed`
 - **Checks:** [`topics/7__pure-math/7_2_9__jet-solver/checks.py`](../topics/7__pure-math/7_2_9__jet-solver/checks.py) (CI)
 - **Importance 2 (unifies):** Base 2: explicit, implicit and symmetric time steps as moves of the operation, with the symmetric one undone by running time back; known methods joined.
 - **Uses:** C01
