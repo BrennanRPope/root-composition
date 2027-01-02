@@ -1,0 +1,19 @@
+{
+ "passed": 13,
+ "of": 13,
+ "results": {
+  "N1": true,
+  "N2": true,
+  "C1": true,
+  "C2": true,
+  "W1": true,
+  "M1": true,
+  "M2": true,
+  "K1": true,
+  "K2": true,
+  "K3": true,
+  "K4": true,
+  "K5": true,
+  "L1": true
+ }
+}

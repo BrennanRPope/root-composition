@@ -1,0 +1,14 @@
+PASS N1: numbers in a straight pull: near links, then own zero, then no special direction. 1 directions: 1, 0, 0; 2 directions: 7, 2, 1; 3 directions: 13, 4, 1; 4 directions: 19, 6, 1; 2 directions, 3 round: 7, 2, 1; 3 directions, 3 round: 13, 4, 1; 3 directions, 4 round: 13, 4, 1; 3 directions, 5 round: 13, 4, 1; 4 directions, 3 round: 19, 6, 1
+PASS N2: two points round: the far links on both sides are one link, and a loop of two links goes round the grid. 2 directions: 6, 3, 1; 3 directions: 11, 6, 1. One number is left here too, but the theorem's proof doesn't cover it
+PASS C1: the count at every point is the same after every tick, on grids one, two and three points round, and with each leftover cubed as well
+PASS C2: the squares are kept after every tick, and with each leftover cubed they aren't
+PASS W1: what is left over round every square goes on as it went, and is pulled toward the same square one step over, each way in each direction
+PASS M1: a ripple shakes in 1, 2, 3 ways in 2, 3, 4 directions. Long ripples go at the root of the strength whichever way they run, within 2e-08: the clocks' own top speed, if the strengths are the same
+PASS M2: the sharpest ripple needs strength times 4 times the number of directions to be at most 4, or it runs away: at most a half in two directions, a third in three, as for clocks
+PASS K1: a hidden order: the straight pull hides it, each leftover cubed shows it, and so do sizes without signs
+PASS K2: own motion: the larger of before and now hides its order and keeps its own zero, and so does a link that forgets how it went. Neither goes on as it went
+PASS K3: own zero: the clocks' plain pull, toward the links beside it, hides its order. It changes with new zeros (the test file has the numbers)
+PASS K4: half a round: with four steps to the round, a rest of 2 hides its order and is its own reverse
+PASS K5: and there a bent pull passes too: twice the product of the two leftovers. It looks the same in every mirror, since 2 is its own reverse
+PASS L1: links alone is a condition by itself: with clocks' hands let in, and pulling on the links, new zeros still go unnoticed, and an even turn of 1 swings back, to -1.00 within twenty ticks. That is a weight
+13 of 13 pass

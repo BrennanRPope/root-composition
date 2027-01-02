@@ -620,6 +620,7 @@ Folder: [topics/5__fields/](topics/5__fields/).
 | Code | Page | Links |
 |---|---|---|
 | **5.1.1-S** | Electromagnetism through the circle operation: light sets the dial d = −1/c² | [folder](topics/5__fields/5_1_1__electromagnetism/) · [page](topics/5__fields/5_1_1__electromagnetism/index.html) |
+| ↳ **5.1.1.1-O** | If links tick by the clocks' rules, their rule is forced. That links tick is assumed there and adopted nowhere. Given it, one number is left to choose, and out come light's own equations on a grid, without charges (known). In Lean. | [folder](topics/5__fields/5_1_1__electromagnetism/5_1_1_1__links-that-tick/) · `Topics/Lean_5_1_1_1__LinksThatTick` |
 | **5.1.2-O** | Force reach: two dials, carrier mass m² = Δ/4 (minus the curvature reading) and open directions (dimension dial D = 1 = flux tube), linked by a keep/end switch. | [folder](topics/5__fields/5_1_2__force-reach/) |
 | ↳ **5.1.2.1-S** | Flux-tube dial: a field exponent that makes a flux tube, threshold s = D/(D − 1) (3/2 in three dimensions), reached by Pagels–Tomboulis 1978's power δ = 1/4 via s = (2 + 4δ)/(1 + 4δ); known, not a lead. | [folder](topics/5__fields/5_1_2__force-reach/5_1_2_1__flux-tube-dial/) · `Topics/Lean_5_1_2_1__FluxTubeDial` |
 | ↳ **5.1.2.2-O** | Does the theory predict a force we don't know about? | [folder](topics/5__fields/5_1_2__force-reach/5_1_2_2__new-force/) |

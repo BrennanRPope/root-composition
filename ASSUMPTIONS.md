@@ -176,6 +176,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_4_5_6_2__PartTies` | 6 | 3 |
 | `CausalComposition.Topics.Lean_4_5_6__SharedRecords` | 14 | 0 |
 | `CausalComposition.Topics.Lean_4_6_1__WarpWormhole` | 6 | 0 |
+| `CausalComposition.Topics.Lean_5_1_1_1__LinksThatTick` | 114 | 18 |
 | `CausalComposition.Topics.Lean_5_1_1__Electromagnetism` | 38 | 0 |
 | `CausalComposition.Topics.Lean_5_1_2_1__FluxTubeDial` | 8 | 0 |
 | `CausalComposition.Topics.Lean_5_1_2_2__NewForce` | 38 | 0 |

@@ -23,6 +23,10 @@ order (EM, then special relativity, then gravity: "general relativity... stood o
   Born-Infeld shares the wall shape but not the composition law (ATLAS: scale > ~100 GeV, arXiv:1703.08450).
 - No new prediction, no lead toward new physics. Kept: the bridge to gravity as a gauge field (teleparallel river).
 
+## Pages below
+
+- [5.1.1.1 If links tick by the clocks' rules, their rule is forced](5_1_1_1__links-that-tick/README.md): the same equations on a grid, with one number left to choose, from an assumption that is adopted nowhere.
+
 ## Files (for the repo thread to push; nothing pushed from here)
 - checks.py -> checks_output.txt, results.json: 49/49 pass (sympy, numpy, scipy). Uses ../../4__gravity/4_2_2__gr-bridges/ga.py by path.
 - [Lean_5_1_1__Electromagnetism.lean](../../../lean-causal-composition/CausalComposition/Topics/Lean_5_1_1__Electromagnetism.lean): core Lean 4.37.0-rc1, no sorry, standard axioms only (checked with #print axioms).
