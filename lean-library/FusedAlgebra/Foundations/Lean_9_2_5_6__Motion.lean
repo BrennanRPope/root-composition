@@ -36,7 +36,6 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
-import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 
 namespace Moves.Motion
 

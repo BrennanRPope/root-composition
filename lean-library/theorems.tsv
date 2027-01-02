@@ -3598,7 +3598,7 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.instAssociativeCircK	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.instCommutativeCircK	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.instLawfulIdentityCircKOfNat	
 FusedAlgebra.Lean_0_1__Base	CircleOp.inv_one_add	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.left_inv_eq_right_inv	
+FusedAlgebra.Lean_0_1__Base	CircleOp.inverse_in_front_equal_inverse_behind	
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_add	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.mpow_eq	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.msub_circ	propext

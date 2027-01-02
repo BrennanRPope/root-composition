@@ -125,8 +125,8 @@ structure InvertibleUnder (op : A → A → A) (e a : A) where
     Plain words: b cancels a from the front and c cancels it from the back. Put all three in a row, b a c: bracket the first two and c is left,
     bracket the last two and b is left.
     Only the three elements at hand are asked about, so it also serves an operation that groups for some and not for others. The pages that
-    say an undo is the only one cite this. Mathlib has the same fact under the same name, for multiplication. -/
-theorem left_inv_eq_right_inv {a b c : A} (start_keeps_behind : op b e = b) (start_keeps_in_front : op e c = c)
+    say an undo is the only one cite this. Mathlib has the same fact for multiplication, as `left_inv_eq_right_inv`. -/
+theorem inverse_in_front_equal_inverse_behind {a b c : A} (start_keeps_behind : op b e = b) (start_keeps_in_front : op e c = c)
     (groups : op (op b a) c = op b (op a c)) (undoes_in_front : op b a = e) (undoes_behind : op a c = e) : b = c := by
   rw [← start_keeps_behind, ← undoes_behind, ← groups, undoes_in_front, start_keeps_in_front]
 
@@ -135,12 +135,12 @@ variable [Std.Associative op] [Std.LawfulIdentity op e] {a b c : A}
 
 /-- **The undo is the only one**: whatever cancels a from behind is its undo. -/
 theorem eq_inverse_of_comp_right (h : InvertibleUnder op e a) (undoes_behind : op a b = e) : b = h.inverse :=
-  (left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+  (inverse_in_front_equal_inverse_behind (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
     (Std.Associative.assoc _ _ _) h.inverse_comp undoes_behind).symm
 
 /-- Whatever cancels a from the front is its undo. -/
 theorem eq_inverse_of_comp_left (h : InvertibleUnder op e a) (undoes_in_front : op b a = e) : b = h.inverse :=
-  left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+  inverse_in_front_equal_inverse_behind (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
     (Std.Associative.assoc _ _ _) undoes_in_front h.comp_inverse
 
 /-- **Taking a off again**: compose b with a and then with a's undo, and b is left. -/
@@ -180,7 +180,7 @@ def ofUndoForAll (undo : A → A) (undoes_behind : ∀ a, op a (undo a) = e) (a 
   comp_inverse := undoes_behind a
   inverse_comp := by
     have own : a = undo (undo a) :=
-      left_inv_eq_right_inv (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
+      inverse_in_front_equal_inverse_behind (Std.LawfulRightIdentity.right_id _) (Std.LawfulLeftIdentity.left_id _)
         (Std.Associative.assoc _ _ _) (undoes_behind a) (undoes_behind (undo a))
     have h := undoes_behind (undo a)
     rwa [← own] at h
@@ -740,7 +740,7 @@ theorem circInv_circ (u : K) (h : 1 + u ≠ 0) : circ (circInv u) u = 0 := by
 
 /-- **The way back is the only one**: off the wall, a ◯ b = 0 exactly when b is the way back of a. -/
 theorem circ_eq_zero_iff_eq_circInv {a b : K} (h : 1 + a ≠ 0) : circ a b = 0 ↔ b = circInv a :=
-  ⟨fun undoes => (left_inv_eq_right_inv (circ_zero _) (zero_circ b) (circ_assoc _ a b) (circInv_circ a h) undoes).symm,
+  ⟨fun undoes => (inverse_in_front_equal_inverse_behind (circ_zero _) (zero_circ b) (circ_assoc _ a b) (circInv_circ a h) undoes).symm,
     fun same => same ▸ circ_circInv a h⟩
 
 /-- Under the lift the inverse is the ordinary reciprocal. -/

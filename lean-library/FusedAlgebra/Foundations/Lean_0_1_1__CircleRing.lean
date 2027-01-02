@@ -338,7 +338,7 @@ instance (a : R) : Decidable (a = wall) := is_wall a
 
 /-- Way backs are unique: if a ◯ b = 0 and a ◯ c = 0 then b = c. -/
 theorem way_back_unique {a b c : R} (hb : circ a b = zero) (hc : circ a c = zero) : b = c :=
-  CircleOp.left_inv_eq_right_inv ((circ_comm b zero).trans (zero_circ b)) (zero_circ c) (circ_assoc b a c)
+  CircleOp.inverse_in_front_equal_inverse_behind ((circ_comm b zero).trans (zero_circ b)) (zero_circ c) (circ_assoc b a c)
     ((circ_comm b a).trans hb) hc
 
 /-- Undoing the undo gives a back: back (back a) = a, one side of the wall at a time. -/

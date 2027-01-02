@@ -73,8 +73,10 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
 
 6. **One undo for any operation** (Jan 2, 2027). The library had gathered more undos since: for matrices, for the layer aggregates of a walk, for a
    loop walked backwards, for a log of steps, for straight maps. The [base file](../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean) now says once what they
-   share, `InvertibleUnder`: a thing with the one that cancels it from both sides, for any operation with a start. Each of the others is
-   a setting of it, and `InvertibleOnDial k a` is its setting for numbers on dial k, with the same name and the same facts.
+   share, `InvertibleUnder`: a thing with the one that cancels it from both sides, for any operation with a start. Matrices, layer
+   aggregates and straight maps are settings of it, and `InvertibleOnDial k a` is its setting for numbers on dial k, with the same name and the
+   same facts. The loop walked backwards and the log of steps share something else: every link undone, the last one first (`undoEveryLink`). They cancel by
+   the rules of their own pages, for loops and for logs, and not as an equation with a start, so neither is a setting of `InvertibleUnder`.
 
    ![Above, a square of side 1 with a column a put on at its right, and a strip b and the corner above the column taken off along the top: the two lower boxes that are left, one from the square and one from the column, are together as big as the square. Below, b, a and c in a row, bracketed two ways: once c is left and once b](one_undo.png)
 
@@ -91,7 +93,7 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
 
    **Why both sides.** On numbers one side gives the other, because order doesn't matter. Where it does, one side is not enough to pin the undo down:
    "drop the first entry of a list" is cancelled from one side by "put a 3 in front" and as well by "put a 7 in front". An undo from
-   both sides is the only one, and that takes one line (`left_inv_eq_right_inv`), the lower half of the picture. Six proofs in the
+   both sides is the only one, and that takes one line (`inverse_in_front_equal_inverse_behind`), the lower half of the picture. Six proofs in the
    library said it again for their own case, and now cite it. Where everything can be undone from one side, the other side comes
    free (`InvertibleUnder.ofUndoForAll`).
 
@@ -160,7 +162,8 @@ losses mirror each other. It changes nothing here.
 ## Duplicates and what is left
 
 The proof index ([docs/PROOF-INDEX.md](../../../docs/PROOF-INDEX.md)) now groups the older copies with this one and
-suggests keeping this one. None is deleted. The dial-1 forms `circInv` and `msub` stay written out on page 0.1, since proofs across the library open
-them in one step, and two facts here tie them to dial 1. The jet solver's own copy of −a/(1 + k·a) is now `inverseOnDial` here; its old name still
+suggests keeping this one. None is deleted: whether the dial-1 copies `circInv` and `msub` become its k = 1 case is pending review by the maintainer. The
+recommendation is to leave them written out on page 0.1, since proofs across the library open them in one step, and two facts here already tie them
+to dial 1. The jet solver's own copy of −a/(1 + k·a) is now `inverseOnDial` here; its old name still
 works. Still on their own: the undo of values counted in steps (`StepCoords.undo`, page 4.4.29.32.1.4) and of values built from ◯ alone (`CircField.back`, page
 0.1.1, where it is an assumption of the page).

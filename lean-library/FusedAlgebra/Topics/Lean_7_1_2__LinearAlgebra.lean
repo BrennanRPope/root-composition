@@ -343,11 +343,11 @@ def invertibleOffWall (k x : TwoByTwoMatrix K) (determinant_nonzero : determinan
 def circDifference (x a : TwoByTwoMatrix K) : TwoByTwoMatrix K := mul (sub x a) (inv (add one a))
 
 /-- The difference of two matrices is composing with an undo, as on a dial (`CircleOp.msub_eq_difference_on_dial_one`). -/
-theorem circDifference_eq_circK_inverse (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one (mul one a)) ≠ 0) :
-    circDifference x a = CircleOp.circK one x (invertibleOffWall one a determinant_nonzero).inverse := by
-  have own : mul one a = a := Lean.Grind.Semiring.one_mul a
+theorem circDifference_eq_circK_inverse (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one a) ≠ 0) :
+    circDifference x a =
+      CircleOp.circK one x (invertibleOffWall one a (by rwa [show mul one a = a from Lean.Grind.Semiring.one_mul a])).inverse := by
   show (x - a) * inv (add one a) = x + -(a * inv (add one (mul one a))) + x * 1 * -(a * inv (add one (mul one a)))
-  rw [own] at determinant_nonzero ⊢
+  rw [show mul one a = a from Lean.Grind.Semiring.one_mul a]
   have turned : (1 + a) * inv (add one a) = 1 := mul_inv _ determinant_nonzero
   generalize inv (add one a) = c at turned ⊢
   have corner : a * c = 1 - c := by rw [← turned]; constructive_noncomm_ring
@@ -357,9 +357,8 @@ theorem circDifference_eq_circK_inverse (x a : TwoByTwoMatrix K) (determinant_no
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
 theorem circDifference_circ_cancel (x a : TwoByTwoMatrix K) (determinant_nonzero : determinant (add one a) ≠ 0) :
     circ (circDifference x a) a = x := by
-  have off_wall : determinant (add one (mul one a)) ≠ 0 := by rwa [show mul one a = a from Lean.Grind.Semiring.one_mul a]
-  rw [circDifference_eq_circK_inverse x a off_wall]
-  exact (CircleOp.circK_one _ a).symm.trans ((invertibleOffWall one a off_wall).inverse_comp_cancel_right x)
+  rw [circDifference_eq_circK_inverse x a determinant_nonzero]
+  exact (CircleOp.circK_one _ a).symm.trans ((invertibleOffWall one a _).inverse_comp_cancel_right x)
 
 theorem circ_mul_inv_sub_one (x w : TwoByTwoMatrix K) (determinant_nonzero : determinant w ≠ 0) :
     circ (mul (sub x (sub w one)) (inv w)) (sub w one) = x := by

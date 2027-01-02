@@ -162,3 +162,18 @@ private def five : InvertibleUnder (fun a b : Int => a + b) 0 5 := .ofUndoesBehi
 -- A chain's undo: 1, 2 and 3 added up are 6, taken back by −6. No links give 0, which undoes itself.
 #guard (InvertibleUnder.ofLinks (op := fun a b : Int => a + b) (e := 0) (fun n : Int => n) (fun n => -n) [1, 2, 3] (by decide)).inverse = -6
 #guard (InvertibleUnder.ofLinks (op := fun a b : Int => a + b) (e := 0) (fun n : Int => n) (fun n => -n) [] (by decide)).inverse = 0
+
+-- When everything can be undone from behind, the undo works from the front too, also where order matters. The turns and flips of a triangle: the
+-- number n is n % 3 turns and then n / 3 flips, and a flip sends the turns after it the other way. The turns 1 and 2 undo each other, and
+-- everything with a flip undoes itself.
+private def turnOrFlip (a b : Fin 6) : Fin 6 :=
+  ⟨((a + (if a.val / 3 = 0 then b else 3 - b % 3 : Nat)) % 3 + 3 * ((a / 3 + b / 3) % 2)) % 6, Nat.mod_lt _ (by decide)⟩
+private def turnedBack (a : Fin 6) : Fin 6 := if a = 1 then 2 else if a = 2 then 1 else a
+private instance : Std.Associative turnOrFlip := ⟨by decide⟩
+private instance : Std.LawfulIdentity turnOrFlip 0 where
+  left_id := by decide
+  right_id := by decide
+#guard (turnOrFlip 1 3, turnOrFlip 3 1) = (4, 5)
+#guard (InvertibleUnder.ofUndoForAll (op := turnOrFlip) (e := 0) turnedBack (by decide) 1).inverse = 2
+#guard (InvertibleUnder.ofUndoForAll (op := turnOrFlip) (e := 0) turnedBack (by decide) 4).inverse = 4
+#guard (List.finRange 6).all fun a => turnOrFlip (turnedBack a) a = 0
