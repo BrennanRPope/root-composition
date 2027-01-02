@@ -5131,7 +5131,6 @@ NumberJobs.th2 name
 NumberJobs.vcirc name
 NumberJobs.vector_circ name
 NumberJobs.z0 name
-NumberRecipe.Biadd name
 NumberRecipe.Laws.fl_add name
 NumberRecipe.Laws.fl_fl name
 NumberRecipe.Laws.fl_mul name
@@ -5159,14 +5158,12 @@ NumberRecipe.Sys name
 NumberRecipe.Sys.fl name
 NumberRecipe.Sys.inst name
 NumberRecipe.Sys.sm name
-NumberRecipe.T_zero_left name+variables
+NumberRecipe.T_zero_left name
 NumberRecipe.Unitized name
 NumberRecipe.Unitized.r name
 NumberRecipe.Unitized.v name
 NumberRecipe.additive_neg name+variables
 NumberRecipe.additive_zero name+variables
-NumberRecipe.circ_assoc_iff variables
-NumberRecipe.circ_zero variables
 NumberRecipe.cl name
 NumberRecipe.cl_circ_groups name
 NumberRecipe.cl_groups name

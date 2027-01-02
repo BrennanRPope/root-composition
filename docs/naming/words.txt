@@ -344,6 +344,7 @@ dispersion
 displacement
 distance
 distinct
+distributes
 distribution
 divergence
 divide

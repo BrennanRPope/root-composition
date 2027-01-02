@@ -14,9 +14,9 @@
   optionally a completion by a distance. What is proved:
 
     A. Any table. On any additive group with any table T that distributes, the operation
-       a ∘ b = a + b + T(a, b) (the dial folded into T) groups exactly when T groups (`circ_assoc_iff`),
-       is order-free exactly when T is (`circ_comm_iff`), always has 0 as its do-nothing value with no unit
-       needed in the table (`circ_zero`), and gives the table back (`table_from_circ`). With a dial k ≠ 0,
+       a ∘ b = a + b + T(a, b) (the dial folded into T) groups exactly when T groups (`composeWithCrossTerm_assoc_iff`),
+       is order-free exactly when T is (`composeWithCrossTerm_comm_iff`), always has 0 as its do-nothing value with no unit
+       needed in the table (`zero_composeWithCrossTerm_and_composeWithCrossTerm_zero`), and gives the table back (`table_from_circ`). With a dial k ≠ 0,
        T = k·product groups exactly when the product does (`dial_groups_iff`). The lift
        1 + (a ∘ b) = (1 + a)(1 + b) holds in the table with a unit put in (`lift`). So the operation and the
        table are the same information: the operation can't produce a table, it accepts exactly the tables
@@ -47,7 +47,7 @@
   algebras over the reals; Ostrowski (1916): the only completions of the fractions are the reals and the
   p-adics; Bott periodicity of Clifford algebras (Atiyah, Bott and Shapiro 1964); Wedderburn's structure
   theorem. Octonions, and every table that fails to group, fail the operation's grouping (C116 for the
-  octonions, `NumberJobs.no_grouped_home`; `circ_assoc_iff` in general).
+  octonions, `NumberJobs.no_grouped_home`; `composeWithCrossTerm_assoc_iff` in general).
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
@@ -57,6 +57,8 @@ namespace NumberRecipe
 
 open Lean.Grind
 open NumberJobs (Pl pmul psize psize_mul)
+open CircleOp (composeWithCrossTerm DistributesOverAddition composeWithCrossTerm_assoc composeWithCrossTerm_comm
+  composeWithCrossTerm_zero zero_composeWithCrossTerm)
 
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
@@ -65,60 +67,48 @@ set_option linter.unusedSimpArgs false
 
 section Table
 variable {V : Type} [AddCommGroup V]
-/-- The operation on any table: a ∘ b = a + b + T(a, b); the dial is folded into T (T = k·product). -/
-def circ (T : V → V → V) (a b : V) : V := a + b + T a b
-/-- The table distributes over adding, on each side. -/
-structure Biadd (T : V → V → V) : Prop where
-  add_left : ∀ a b c, T (a + b) c = T a c + T b c
-  add_right : ∀ a b c, T a (b + c) = T a b + T a c
+/-! The operation on any table T is the one of page 0.1 with T for its cross term, a ∘ b = a + b + T(a, b); the dial is folded
+into T (T = k·product). Its facts there ask that T distributes over addition, which a table does. -/
 
 /-- **The operation groups exactly when the table groups.** -/
-theorem circ_assoc_iff (T : V → V → V) (h : Biadd T) :
-    (∀ a b c, circ T (circ T a b) c = circ T a (circ T b c)) ↔ ∀ a b c, T (T a b) c = T a (T b c) := by
+theorem composeWithCrossTerm_assoc_iff (T : V → V → V) (distributes : DistributesOverAddition T) :
+    (∀ a b c, composeWithCrossTerm T (composeWithCrossTerm T a b) c = composeWithCrossTerm T a (composeWithCrossTerm T b c))
+      ↔ ∀ a b c, T (T a b) c = T a (T b c) := by
   constructor
   · intro H a b c
     apply OrderedFieldFacts.add_left_cancel_group (a := a + b + c + T a b + T a c + T b c)
     calc a + b + c + T a b + T a c + T b c + T (T a b) c = a + b + T a b + c + T (a + b + T a b) c := by
-          rw [h.add_left, h.add_left]; constructive_ac
+          rw [distributes.add_left, distributes.add_left]; constructive_ac
       _ = a + (b + c + T b c) + T a (b + c + T b c) := H a b c
-      _ = a + b + c + T a b + T a c + T b c + T a (T b c) := by rw [h.add_right, h.add_right]; constructive_ac
-  · intro H a b c
-    show a + b + T a b + c + T (a + b + T a b) c = a + (b + c + T b c) + T a (b + c + T b c)
-    rw [h.add_left, h.add_left, h.add_right, h.add_right, H]; constructive_ac
+      _ = a + b + c + T a b + T a c + T b c + T a (T b c) := by rw [distributes.add_right, distributes.add_right]; constructive_ac
+  · intro H a b c; exact composeWithCrossTerm_assoc distributes (H a b c)
 
 /-- The operation is order-free exactly when the table is. -/
-theorem circ_comm_iff (T : V → V → V) :
-    (∀ a b, circ T a b = circ T b a) ↔ ∀ a b, T a b = T b a := by
+theorem composeWithCrossTerm_comm_iff (T : V → V → V) :
+    (∀ a b, composeWithCrossTerm T a b = composeWithCrossTerm T b a) ↔ ∀ a b, T a b = T b a := by
   constructor
   · intro H a b
     apply OrderedFieldFacts.add_left_cancel_group (a := a + b)
     calc a + b + T a b = b + a + T b a := H a b
       _ = a + b + T b a := by constructive_ac
-  · intro H a b
-    show a + b + T a b = b + a + T b a
-    rw [H b a]; constructive_ac
+  · intro H a b; exact composeWithCrossTerm_comm (H a b)
 
 /-- A distributing table sends 0 to 0. -/
-theorem T_zero_left (T : V → V → V) (h : Biadd T) (a : V) : T 0 a = 0 := by
-  have := h.add_left 0 0 a
+theorem T_zero_left (T : V → V → V) (distributes : DistributesOverAddition T) (a : V) : T 0 a = 0 := by
+  have := distributes.add_left 0 0 a
   rw [AddCommMonoid.add_zero] at this
   exact OrderedFieldFacts.add_left_cancel_group (by rw [AddCommMonoid.add_zero]; exact this.symm)
 
 /-- 0 is the operation's do-nothing value on every table: no unit is needed in the table. -/
-theorem circ_zero (T : V → V → V) (h : Biadd T) (a : V) : circ T 0 a = a ∧ circ T a 0 = a := by
-  have h1 := T_zero_left T h a
-  have h2 := h.add_right a 0 0
+theorem zero_composeWithCrossTerm_and_composeWithCrossTerm_zero (T : V → V → V) (distributes : DistributesOverAddition T) (a : V) :
+    composeWithCrossTerm T 0 a = a ∧ composeWithCrossTerm T a 0 = a := by
+  have h2 := distributes.add_right a 0 0
   rw [AddCommMonoid.add_zero] at h2
-  have h3 : T a 0 = 0 :=
-    OrderedFieldFacts.add_left_cancel_group (by rw [AddCommMonoid.add_zero]; exact h2.symm)
-  constructor
-  · show 0 + a + T 0 a = a
-    rw [h1, AddCommMonoid.add_zero, AddCommMonoid.zero_add]
-  · show a + 0 + T a 0 = a
-    rw [h3, AddCommMonoid.add_zero, AddCommMonoid.add_zero]
+  exact ⟨zero_composeWithCrossTerm (T_zero_left T distributes a),
+    composeWithCrossTerm_zero (OrderedFieldFacts.add_left_cancel_group (by rw [AddCommMonoid.add_zero]; exact h2.symm))⟩
 
 /-- The table is read back from the operation: the two carry the same information. -/
-theorem table_from_circ (T : V → V → V) (a b : V) : T a b = circ T a b - a - b := by
+theorem table_from_circ (T : V → V → V) (a b : V) : T a b = composeWithCrossTerm T a b - a - b := by
   show T a b = a + b + T a b - a - b
   rw [AddCommGroup.sub_eq_add_neg, AddCommGroup.sub_eq_add_neg]
   calc T a b = T a b + 0 + 0 := by rw [AddCommMonoid.add_zero, AddCommMonoid.add_zero]
@@ -151,8 +141,8 @@ structure Unitized (V : Type) where
 def umul (T : V → V → V) (a b : Unitized V) : Unitized V := ⟨a.r * b.r, a.r • b.v + b.r • a.v + T a.v b.v⟩
 
 /-- The lift on any table: 1 + (a ∘ b) = (1 + a)(1 + b). -/
-theorem lift (T : V → V → V) (a b : V) : (⟨1, circ T a b⟩ : Unitized V) = umul T ⟨1, a⟩ ⟨1, b⟩ := by
-  simp only [umul, circ, IntModule.one_zsmul]
+theorem lift (T : V → V → V) (a b : V) : (⟨1, composeWithCrossTerm T a b⟩ : Unitized V) = umul T ⟨1, a⟩ ⟨1, b⟩ := by
+  simp only [umul, composeWithCrossTerm, IntModule.one_zsmul]
   congr 1
   all_goals first | decide | exact congrArg (· + T a b) (AddCommMonoid.add_comm a b)
 end TableUnit
@@ -471,14 +461,12 @@ theorem quaternions {K : Type} [CommRing K] :
 
 /-- **The operation groups on every Clifford system, at every dial k.** -/
 theorem cl_circ_groups {K : Type} [CommRing K] (ss : List K) (k : K) (a b c : (cl ss).A) :
-    circ (fun x y => (cl ss).sm k ((cl ss).mul x y)) (circ (fun x y => (cl ss).sm k ((cl ss).mul x y)) a b) c
-      = circ (fun x y => (cl ss).sm k ((cl ss).mul x y)) a (circ (fun x y => (cl ss).sm k ((cl ss).mul x y)) b c) := by
+    composeWithCrossTerm (fun x y => (cl ss).sm k ((cl ss).mul x y)) (composeWithCrossTerm (fun x y => (cl ss).sm k ((cl ss).mul x y)) a b) c
+      = composeWithCrossTerm (fun x y => (cl ss).sm k ((cl ss).mul x y)) a (composeWithCrossTerm (fun x y => (cl ss).sm k ((cl ss).mul x y)) b c) := by
   have L := (cl ss).laws
-  have hb : Biadd (fun x y => (cl ss).sm k ((cl ss).mul x y)) :=
+  exact composeWithCrossTerm_assoc
     ⟨fun a b c => by simp only [L.add_mul, L.sm_add], fun a b c => by simp only [L.mul_add, L.sm_add]⟩
-  refine (circ_assoc_iff _ hb).mpr ?_ a b c
-  intro a b c
-  simp only [L.sm_mul_l, L.sm_mul_r, L.mul_assoc]
+    (by simp only [L.sm_mul_l, L.sm_mul_r, L.mul_assoc])
 
 /-! ## D. Completion: ordinary distance keeps the wall, p-adic distance at k = p removes it -/
 

@@ -41,6 +41,9 @@ private def walk : List (Nat → Int) := [rightAndUp 2 1, rightAndUp (-1) 3, rig
 /-- The first two steps, composed on dial 3. -/
 private def twoSteps : LayerAggregates Int Nat := compose 3 (step (rightAndUp 2 1)) (step (rightAndUp (-1) 3))
 
+-- What the two steps make together, before they are added to it: no lengths, and the faces 3·2·3 and 3·1·(−1).
+#guard [[], [0], [0, 1], [1, 0]].map (crossTerm 3 (step (rightAndUp 2 1)) (step (rightAndUp (-1) 3))).entry = [0, 0, 18, -3]
+
 -- Lengths add. A face is 3 times a length of the first by one of the second: 2·3 right and then up, 1·(−1) up and then right.
 #guard (twoSteps.length 0, twoSteps.length 1) = (1, 4)
 #guard (twoSteps.face 0 1, twoSteps.face 1 0, twoSteps.face 0 0) = (18, -3, -6)

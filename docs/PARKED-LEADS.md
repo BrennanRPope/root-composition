@@ -243,6 +243,27 @@ this page doesn't apply to them: each comes back by its own.
 - **How the two are linked:** composing in causal order on a very large positive dial gives, in the limit, the longest chain, and on a small negative
   dial the hop rule above.
 
+## The electron's weight from free points (added Jan 1, 2027)
+
+- **Where it stood:** read on points with zeros of their own, an electron weighs because its left- and right-handed
+  parts trade a share at each point that it meets. Its weight is the share times how often it meets a point, times how well
+  the points' *leans* agree (a lean is the turn between a point's left and right zeros). That is the electron's known touch
+  with the Higgs field, in the project's words, and the share goes in by hand. On paper it holds at every speed tried. What
+  failed is the source of the agreement. A straight pull (core result 2.11) can't hold the size of a lean that is an arrow,
+  which fits page [3.3.3.4.27](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_27__held-length/README.md).
+  On leans that are numbers it leaves no heavy ripple, so no Higgs particle. On leans that are marks on a dial, whole
+  strengths let a slip run wild or die out after one to three points (every dial from 3 to 24 marks, three directions). The pull
+  that does work is the known one of a field of fixed length. Its ripple comes out at 141 GeV alone and about 172 with the
+  top quark (one loop, points a Planck length apart), against 125.20 ± 0.11 measured.
+- **Pages:** none in the repo. Paper and small runs only.
+- **Lean:** none for this lead. [`Lean_3_3_3_4_27__HeldLength`](../lean-causal-composition/CausalComposition/Topics/Lean_3_3_3_4_27__HeldLength.lean)
+  is the result that bounds it.
+- **Novelty:** known physics in other words (the Higgs mechanism, the triviality bound). The check of whole strengths on
+  dials is small and hasn't been searched for in print.
+- **Back when:** there is a reason, other than fitting, for the gap between two neighbours' zeros to have an action that turns an
+  arrow, and for the ripple's weight; or something other than a point's zero carries the difference between left and right.
+  A measured electron–Higgs coupling out of step with the electron's mass would close it for good.
+
 ## Not marked parked: the maintainer's call
 
 These sit near the parked leads, but nothing on record parks them. They are listed so the question isn't lost; until

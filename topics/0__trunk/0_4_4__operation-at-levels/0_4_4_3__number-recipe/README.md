@@ -19,13 +19,14 @@ them, and in a surprising way:
 - **The operation can't make a table; it keeps exactly the tables that group.** On any table at all, the operation
   groups exactly when the table does, is order-free exactly when the table is, and gives the table back
   (ab = (a ∘ b − a − b)/k). So the operation and the table are the same information, and the only thing the operation
-  filters on is grouping. Proved in Lean for every table over any additive group (`circ_assoc_iff`,
-  `circ_comm_iff`, `table_from_circ`, `dial_groups_iff`).
+  filters on is grouping. Proved in Lean for every table over any additive group (`composeWithCrossTerm_assoc_iff`,
+  `composeWithCrossTerm_comm_iff`, `table_from_circ`, `dial_groups_iff`). In Lean this
+  operation is the base file's `composeWithCrossTerm`, with the table for its cross term.
 - **So the operation keeps every grouped system, the doubling recipe builds the Clifford algebras, and it fails exactly at grouping.** Every Clifford algebra, at every
   size and every mix of squares (+1, −1 and 0), is built by one repeated step and passes (`cl_groups`,
   `cl_circ_groups`). The octonions, the sedenions, Lie tables and Jordan tables don't group, so the operation can't
   hold them; that is a bound, not a gap ([C116](../0_4_4_1__number-jobs/README.md), C124 on
-  [0.4.4.2](../0_4_4_2__doubling/README.md); `circ_assoc_iff`).
+  [0.4.4.2](../0_4_4_2__doubling/README.md); `composeWithCrossTerm_assoc_iff`).
 - **Over fractions there are four planes, not three.** Adding one unit u² = p·u + q gives zero divisors (a light
   wall) exactly when Δ = p² + 4q is the **square of a fraction** (`wall_iff`). When Δ > 0 is not a square, as in
   u² = 2, there is no wall at all: it is a field, and its light cone is only a limit (`root2_no_wall`, `pell_gap`).
@@ -105,7 +106,7 @@ the three moves; no route from the operation is known.
 | Grade-flip step, any size | quaternions, Grassmann, every Cl(p, q, r) | derived (`cl_groups`) |
 | … read as matrices | R, C, H blocks, period 8 (Bott) | unproven (cited, checked) |
 | Conjugation step | complex, quaternions ✓; octonions, sedenions ✗ | derived to 4; bound after (C116, C124 on 0.4.4.2) |
-| Tables that don't group | Lie, Jordan, any ungrouped table | bound (`circ_assoc_iff`) |
+| Tables that don't group | Lie, Jordan, any ungrouped table | bound (`composeWithCrossTerm_assoc_iff`) |
 | Completion | reals, p-adics; no others (Ostrowski) | the step derived (`padic_inverse_dvd`), the classification unproven |
 | Outside the moves | tropical (cold limit), surreal | unproven |
 

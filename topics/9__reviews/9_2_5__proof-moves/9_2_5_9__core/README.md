@@ -21,7 +21,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 
 | Expression | In a formula | Lean | Its fields and parts |
 |---|---|---|---|
-| **composition** | a ∘ₖ b = a + b + k·a·b (a·k·b where order matters) | `circK k a b` | the dial k |
+| **composition** | a + b + (a crossed with b); on dial k the cross term is a·k·b, which for numbers is k·a·b | `composeWithCrossTerm cross a b`; on a dial `circK k a b` | the cross term, or the dial k |
 | **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, each link still there | `chain k l` | `operation`, `identity`, `links`, read as `aggregate` |
 | **undo** | the b with a ∘ₖ b = 0 | `InvertibleOnDial k a` | `inverse` |
 | **affine map** | y = (1 + k·a)·x + a | `view_as_affine_map k a` | `Aff.slope`, `Aff.b` (the intercept) |
@@ -32,6 +32,28 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 | **placed aggregates** | layer aggregates with the place their walk starts from | `PlacedAggregates` ([9.2.5.9.1.2](9_2_5_9_1__area/9_2_5_9_1_2__recomposition/README.md)) | `start`, `layerAggregates`, read as `stop`, `fromZero` |
 | **compatible relation** | a pairing that composing keeps | `CompositionCompatibleRelation` | `rel`, `identity`, `composition` |
 | **class function** | a reading that gives a ∘ b and b ∘ a the same value, so a loop can be read from any start | `ClassFunction` ([9.2.5.9.2](9_2_5_9_2__where-order-matters/README.md)) | `read`, `swap` |
+
+**One operation, one open part.** Whatever is composed, the shape is the same: keep the first thing, keep the second, and add
+the corner that they make together. The [base file](../../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean) defines that once, with the corner left open:
+
+```lean
+def composeWithCrossTerm [Add A] (cross : A → A → A) (a b : A) : A := a + b + cross a b
+```
+
+To compose, nothing has to be true of the cross term. Each fact asks only for what it needs, and only of the elements at hand
+(distributing is the one that is asked of them all):
+
+| Fact | Asks that the cross term | Lean |
+|---|---|---|
+| brackets don't matter | distributes over addition, and groups for these three | `composeWithCrossTerm_assoc` |
+| order doesn't matter | is the same both ways for these two | `composeWithCrossTerm_comm` |
+| 0 changes nothing | gives 0 when one side is 0 | `composeWithCrossTerm_zero`, `zero_composeWithCrossTerm` |
+
+Numbers on a dial, layer aggregates ([9.2.5.9.1](9_2_5_9_1__area/README.md)) and any multiplication table
+([0.4.4.3](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)) are settings of it, and so is the
+cross term that a chain's pieces add up with ([9.2.5.9.1.5](9_2_5_9_1__area/9_2_5_9_1_5__full-structure/README.md)).
+`circK` stays the everyday name on a dial. Its formula is also written out where it is defined, because proofs all over the
+library open it in one step, and `circK_eq_composeWithCrossTerm` says the two are the same by definition.
 
 **A chain is not its aggregate.** Three words, one meaning each:
 
@@ -92,7 +114,7 @@ or in a move, and a page that needs one under its own name cites it:
 | x − 1 and y − 1 compose to x·y − 1 | `circ_sub_one` | the excess of a binding constant, a partition function, odds |
 | 1 − x and 1 − y compose to 1 − x·y on dial −1 | `circK_neg_one_one_sub` | De Morgan, efficiencies in series |
 | An element read off its slope | `eq_circ_of_one_add_eq_mul` | "the factors multiply, so the parts compose" |
-| Grouping, order, zero | `circK_assoc`, `circK_comm`, `circK_zero` | order does not matter |
+| Grouping, order, zero | `circK_assoc`, `circK_comm`, `circK_zero`, each a setting of the fact for any cross term | order does not matter |
 | The wall swallows | the move yield composition with absorbing element equal absorbing element | certain events, a total loss |
 | A change of units moves the dial | `circK_rescale` (the move view as scaled does it in every direction at once) | rescaling, zoom |
 | Coming back | `InvertibleOnDial` and its facts (page 0.1.8), `circ_eq_zero_iff_eq_circInv` | rewind, recovery, reading an old entry back |
@@ -301,6 +323,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Assumptions
 
+- Composing with a cross term asks for a set with an addition, and nothing of the cross term. Its three facts ask for a
+  commutative addition with a 0, and for what the table above says.
 - `CompositionCompatibleRelation` asks for two operations with starting values and nothing more. Carry uses only the definition of
   the aggregate.
 - Regroup asks for one operation that groups, ignores order and has a unit, given as core Lean's `Std.Associative`,
@@ -311,6 +335,7 @@ reach two or all three chain moves and add an estimate.
 
 ## Known vs new
 
+- **Known:** composing with any cross term. It is ring theory's circle operation for a product that need not group or have a 1.
 - **Known:** all three moves. Regroup is generalized associativity and commutativity (Mathlib `List.prod_flatten`,
   `List.Perm.prod_eq`). Carry is induction along a list with a compatible relation, the fundamental lemma of logical
   relations in computer science (Mathlib `List.rel_foldr`). Collapse is the telescoping sum or product (Mathlib
@@ -321,6 +346,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
+- **The other number systems.** Matrices, quaternions, octonions and others still write the operation out on their own pages. Each
+  can become a setting of `composeWithCrossTerm`, or of `circ` where the product already makes a ring.
 - **Cancelling in place of an undo.** The closed-loop reading now asks only that composing with its first place can be cancelled, so
   whole numbers will do. The same could go for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and
   `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).

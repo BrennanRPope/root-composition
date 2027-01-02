@@ -587,3 +587,10 @@ math	PathNames.circ	CircleOp.LawNonComm.circN	Jan 1, 2027	the operation with its
 math	BooleanLattice.ncirc	CircleOp.LawNonComm.circN	Jan 1, 2027	the same, a second copy
 physics	ReadingsFromCore.circN	CircleOp.LawNonComm.circN	Jan 1, 2027	the same, a third copy
 math	PathNames.circ_one_assoc	PathNames.circN_one_assoc	Jan 1, 2027	the operation on dial 1, the dial in front, groups in any ring
+math	NumberRecipe.circ_assoc_iff	NumberRecipe.composeWithCrossTerm_assoc_iff	Jan 2, 2027	on any additive group, the operation with a distributing cross term groups exactly when the cross term does
+math	NumberRecipe.circ_comm_iff	NumberRecipe.composeWithCrossTerm_comm_iff	Jan 2, 2027	the operation with any cross term commutes exactly when the cross term does
+math	NumberRecipe.circ_zero	NumberRecipe.zero_composeWithCrossTerm_and_composeWithCrossTerm_zero	Jan 2, 2027	0 changes nothing, from either side, under the operation with a distributing cross term
+math	NumberRecipe.circ	CircleOp.composeWithCrossTerm	Jan 2, 2027	the operation with any cross term, a + b + cross a b
+math	NumberRecipe.Biadd	CircleOp.DistributesOverAddition	Jan 2, 2027	a cross term that distributes over addition on each side
+math	NumberRecipe.Biadd.add_left	CircleOp.DistributesOverAddition.add_left	Jan 2, 2027	crossing a sum on the left is the sum of the crossings
+math	NumberRecipe.Biadd.add_right	CircleOp.DistributesOverAddition.add_right	Jan 2, 2027	crossing a sum on the right is the sum of the crossings
