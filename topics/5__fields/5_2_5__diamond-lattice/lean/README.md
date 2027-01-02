@@ -4,8 +4,8 @@
 - Compiles clean (no errors, no warnings) with `LEAN_PATH=/tmp/lib/build lean lean/DiamondLattice.lean`.
 - `#print axioms` on lift_mul, slope_at_fixed, dmap_fixed_param, q_two_inversion, mirror_only_three, fold_identity:
   only propext, Classical.choice, Quot.sound.
-- Imports FusedAlgebra.Lean_0_1__Base and FusedAlgebra.Topics.Lean_7_2_8__Statistics (for `StatFused.lens`).
-  Intended module path: FusedAlgebra/Topics/Lean_5_2_5__DiamondLattice.lean (builds after Topics/Lean_7_2_8__Statistics).
+- Imports FusedAlgebra.Lean_0_1__Base and FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber (for `composeOnTwoDials`).
+  Intended module path: FusedAlgebra/Topics/Lean_5_2_5__DiamondLattice.lean (builds after Foundations/Lean_0_1_9__QuadraticNumber).
 
 Main theorems: dmap_formula, dmap_even, quotient_rule, wall_one, wall_colour, colour_wall_doubles, lift_mul, lift_weight,
 lift_dmap (one step = square in t, then square in the lift), disc_square (p^2 - 4d = Q^2), wall_gap, bend_recip, fixed_factor,

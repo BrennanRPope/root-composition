@@ -5,11 +5,11 @@
   Companion page: ../index.html.  Numbers: ../checks.py.
   Core Lean 4.37 only (no mathlib), no `sorry`, standard axioms only.
   Intended library path: FusedAlgebra/Topics/Lean_5_2_5__DiamondLattice.lean
-  Imports FusedAlgebra.Topics.Lean_7_2_8__Statistics for the landscape law `lens k q a b`
+  Imports FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber for composing on two dials, `composeOnTwoDials k q a b`
   = (a + b + k·ab)/(1 − q·ab).
 
   In the transmissivity t = v/(Q + v) of a Potts bond (Q colours, v = e^K − 1),
-  series squares t and parallel is the landscape law F_{Q−2, 1−Q}. One diamond step is
+  series squares t and parallel composes on the dials (Q − 2, 1 − Q). One diamond step is
   T(t) = F_{Q−2,1−Q}(t², t²) = (2t² + (Q−2)t⁴)/(1 + (Q−1)t⁴).
 
   1. Walls and lift: the parallel law's walls are t = 1 (perfect bond) and t = 1/(1 − Q)
@@ -28,11 +28,10 @@
   Q = (y−1)²(y+1) with the slope 4/(1+t)², and the Q = 3 mirror explanation.
 -/
 import FusedAlgebra.Lean_0_1__Base
-import FusedAlgebra.Topics.Lean_7_2_8__Statistics
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 
 namespace DiamondLattice
 open CircleOp
-open StatFused (lens)
 
 open scoped CircleOp
 
@@ -40,8 +39,8 @@ set_option linter.unusedSectionVars false
 
 /-! # 0. The map -/
 
-/-- One diamond step: series squares t, then the parallel landscape law F_{Q−2,1−Q}. -/
-def dmap (Q t : Rat) : Rat := lens (Q - 2) (1 - Q) (t * t) (t * t)
+/-- One diamond step: series squares t, then parallel, on the dials (Q − 2, 1 − Q). -/
+def dmap (Q t : Rat) : Rat := composeOnTwoDials (Q - 2) (1 - Q) (t * t) (t * t)
 
 def dnum (Q t : Rat) : Rat := 2 * t ^ 2 + (Q - 2) * t ^ 4
 def dden (Q t : Rat) : Rat := 1 + (Q - 1) * t ^ 4
@@ -50,7 +49,7 @@ def dden (Q t : Rat) : Rat := 1 + (Q - 1) * t ^ 4
 def dder (Q t : Rat) : Rat := 4 * t * (1 - t ^ 2) * (1 + (Q - 1) * t ^ 2) / (dden Q t) ^ 2
 
 theorem dmap_formula (Q t : Rat) : dmap Q t = dnum Q t / dden Q t := by
-  unfold dmap lens dnum dden
+  unfold dmap dnum dden; simp only [composeOnTwoDials_eq_div]
   have h1 : t * t + t * t + (Q - 2) * (t * t) * (t * t) = 2 * t ^ 2 + (Q - 2) * t ^ 4 := by grind
   have h2 : 1 - (1 - Q) * (t * t) * (t * t) = 1 + (Q - 1) * t ^ 4 := by grind
   rw [h1, h2]
@@ -72,8 +71,8 @@ theorem crit_colour (Q t : Rat) (h : 1 + (Q - 1) * t ^ 2 = 0) :
 /-! # 1. Walls and the lift -/
 
 /-- The perfect bond t = 1 absorbs under the parallel law. -/
-theorem wall_one (Q b : Rat) (h : 1 - (1 - Q) * 1 * b ≠ 0) : lens (Q - 2) (1 - Q) 1 b = 1 := by
-  unfold lens at *; grind
+theorem wall_one (Q b : Rat) (h : 1 - (1 - Q) * 1 * b ≠ 0) : composeOnTwoDials (Q - 2) (1 - Q) 1 b = 1 := by
+  simp only [composeOnTwoDials_eq_div] at *; grind
 
 /-- The colouring bond v = −1 sits at t = 1/(1 − Q). -/
 theorem colour_bond (Q : Rat) (h : 1 - Q ≠ 0) : (-1) / (Q + -1) = 1 / (1 - Q) := by
@@ -81,14 +80,14 @@ theorem colour_bond (Q : Rat) (h : 1 - Q ≠ 0) : (-1) / (Q + -1) = 1 / (1 - Q) 
 
 /-- The second wall: t = 1/(1 − Q) absorbs under the parallel law. -/
 theorem wall_colour (Q b : Rat) (hQ : 1 - Q ≠ 0) (h : 1 - b ≠ 0) :
-    lens (Q - 2) (1 - Q) (1 / (1 - Q)) b = 1 / (1 - Q) := by
-  unfold lens
+    composeOnTwoDials (Q - 2) (1 - Q) (1 / (1 - Q)) b = 1 / (1 - Q) := by
+  simp only [composeOnTwoDials_eq_div]
   have hd : 1 - (1 - Q) * (1 / (1 - Q)) * b = 1 - b := by grind
   rw [hd]; grind
 
 /-- The parallel law doubles its own colouring wall to itself: the critical value of T. -/
 theorem colour_wall_doubles (Q : Rat) (hQ : 1 - Q ≠ 0) (h : Q ≠ 0) :
-    lens (Q - 2) (1 - Q) (1 / (1 - Q)) (1 / (1 - Q)) = 1 / (1 - Q) :=
+    composeOnTwoDials (Q - 2) (1 - Q) (1 / (1 - Q)) (1 / (1 - Q)) = 1 / (1 - Q) :=
   wall_colour Q (1 / (1 - Q)) hQ (by grind)
 
 theorem quot_helper (x1 x2 y1 y2 D : Rat) (hD : D ≠ 0) (h1 : y1 ≠ 0) (h2 : y2 ≠ 0) :
@@ -103,8 +102,8 @@ def lift (Q t : Rat) : Rat := (1 - t) / (1 + (Q - 1) * t)
 /-- **The lift turns parallel into multiplication.** -/
 theorem lift_mul (Q a b : Rat) (h : 1 - (1 - Q) * a * b ≠ 0) (ha : 1 + (Q - 1) * a ≠ 0)
     (hb : 1 + (Q - 1) * b ≠ 0) :
-    lift Q (lens (Q - 2) (1 - Q) a b) = lift Q a * lift Q b := by
-  unfold lift lens
+    lift Q (composeOnTwoDials (Q - 2) (1 - Q) a b) = lift Q a * lift Q b := by
+  unfold lift; simp only [composeOnTwoDials_eq_div]
   have hnum : 1 - (a + b + (Q - 2) * a * b) / (1 - (1 - Q) * a * b)
       = (1 - a) * (1 - b) / (1 - (1 - Q) * a * b) := by grind
   have hden : 1 + (Q - 1) * ((a + b + (Q - 2) * a * b) / (1 - (1 - Q) * a * b))
@@ -200,11 +199,11 @@ theorem slope_in_y (y : Rat) (hy : y ≠ 0) (h1 : y + 1 ≠ 0) :
 
 /-! # 3. Closed forms: Q = (m−1)²(m+1) gives t* = 1/m -/
 
-theorem three_fixed : dmap 3 (1 / 2) = 1 / 2 := by unfold dmap lens; grind
+theorem three_fixed : dmap 3 (1 / 2) = 1 / 2 := by unfold dmap; simp only [composeOnTwoDials_eq_div]; grind
 theorem three_slope : dder 3 (1 / 2) = 16 / 9 := by unfold dder dden; grind
-theorem sixteen_fixed : dmap 16 (1 / 3) = 1 / 3 := by unfold dmap lens; grind
+theorem sixteen_fixed : dmap 16 (1 / 3) = 1 / 3 := by unfold dmap; simp only [composeOnTwoDials_eq_div]; grind
 theorem sixteen_slope : dder 16 (1 / 3) = 9 / 4 := by unfold dder dden; grind
-theorem fortyfive_fixed : dmap 45 (1 / 4) = 1 / 4 := by unfold dmap lens; grind
+theorem fortyfive_fixed : dmap 45 (1 / 4) = 1 / 4 := by unfold dmap; simp only [composeOnTwoDials_eq_div]; grind
 theorem fortyfive_slope : dder 45 (1 / 4) = 64 / 25 := by unfold dder dden; grind
 
 /-- Percolation (Q = 1): at the golden point t² = 1 − t the slope is 4 − 4t.
@@ -232,7 +231,7 @@ theorem fold_identity (y : Rat) :
 theorem fold_value : ((-1 / 3 : Rat) - 1) ^ 2 * ((-1 / 3) + 1) = 32 / 27 := by grind
 
 /-- At Q = 32/27 the ferromagnetic point is t* = 3/5 (y = 5/3), slope 25/16. -/
-theorem fold_ferro_fixed : dmap (32 / 27) (3 / 5) = 3 / 5 := by unfold dmap lens; grind
+theorem fold_ferro_fixed : dmap (32 / 27) (3 / 5) = 3 / 5 := by unfold dmap; simp only [composeOnTwoDials_eq_div]; grind
 theorem fold_ferro_slope : dder (32 / 27) (3 / 5) = 25 / 16 := by unfold dder dden; grind
 
 /-- At the fold the slope factor 2y/(y + 1) is −1: neutral. -/
@@ -275,7 +274,7 @@ theorem q_two_inversion (t : Rat) (ht : t ≠ 0) (h : 1 + t ^ 4 ≠ 0) : dmap 2 
   rw [e1, e2]; grind
 
 /-- Q = 3: the colouring wall −1/2 is the mirror of the critical point 1/2, so it lands on it. -/
-theorem q_three_mirror : dmap 3 (-1 / 2) = 1 / 2 := by unfold dmap lens; grind
+theorem q_three_mirror : dmap 3 (-1 / 2) = 1 / 2 := by unfold dmap; simp only [composeOnTwoDials_eq_div]; grind
 
 /-- The colouring wall mirrors the critical point (1/(1−Q) = −1/y) only for y = 2, i.e. Q = 3. -/
 theorem mirror_only_three (y : Rat) (h : (y - 1) ^ 2 * (y + 1) = y + 1) :
