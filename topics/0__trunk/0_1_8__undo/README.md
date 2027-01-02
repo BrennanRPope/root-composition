@@ -76,9 +76,10 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
    share, `InvertibleUnder`: a thing with the one that cancels it from both sides, for any operation with a start. Each of the others is
    a setting of it, and `InvertibleOnDial k a` is its setting for numbers on dial k, with the same name and the same facts.
 
-   ![Above, a square of side 1 widened by a, with a strip b taken off the top, so that what is left has the size of the square. Below, b, a and c in a row, bracketed two ways: once c is left and once b](one_undo.png)
+   ![Above, a square of side 1 with a column a put on at its right, and a strip b and the corner above the column taken off along the top: the two lower boxes that are left, one from the square and one from the column, are together as big as the square. Below, b, a and c in a row, bracketed two ways: once c is left and once b](one_undo.png)
 
-   Whatever the corner is, a ∘ b = 0 says that b = −(a + the corner of a and b). Three ways of solving that are in the library:
+   Whatever the corner is, a ∘ b = 0 says that a + b + the corner of a and b = 0: b and the corner together take off as much as a
+   put on. Three ways of solving that are in the library:
 
    | What is undone | How the equation is solved | Is there one? | Lean |
    |---|---|---|---|

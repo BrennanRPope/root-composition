@@ -181,7 +181,8 @@ variable {R : Type} [Ring R]
 
 /-- **From a reciprocal slope to the undo, where order may matter**: when c turns the slope 1 + k·a over from both sides, −a·c undoes a, and
     nothing is divided.
-    Plain words: to take a off again, take off a and also the corner that taking it off makes. The reciprocal slope says how much that is.
+    Plain words: what is taken off makes a corner with a, and the two together have to take off as much as a put on. The reciprocal slope says
+    how much to take: a times it.
     Formal: in any ring, with the dial k between the elements (any element of the ring), (1 + k·a)·c = 1 and c·(1 + k·a) = 1 give
     a ∘ₖ (−a·c) = 0 = (−a·c) ∘ₖ a.
     Settings: numbers, where one of the two equations is enough (`InvertibleOnDial.ofSlopeInverse`); matrices (page 7.1.2). -/
