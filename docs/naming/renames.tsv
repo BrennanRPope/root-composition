@@ -594,3 +594,7 @@ math	NumberRecipe.circ	CircleOp.composeWithCrossTerm	Jan 2, 2027	the operation w
 math	NumberRecipe.Biadd	CircleOp.DistributesOverAddition	Jan 2, 2027	a cross term that distributes over addition on each side
 math	NumberRecipe.Biadd.add_left	CircleOp.DistributesOverAddition.add_left	Jan 2, 2027	crossing a sum on the left is the sum of the crossings
 math	NumberRecipe.Biadd.add_right	CircleOp.DistributesOverAddition.add_right	Jan 2, 2027	crossing a sum on the right is the sum of the crossings
+math	JetSolver.backward_is_law_inverse	JetSolver.slope_inverseOnDial_neg_mul_one_sub_eq_one	Jan 2, 2027	the slope of the undo of −λ, times 1 − k·λ, is 1: the backward step
+math	CircleOp.InvertibleOnDial.inverse	CircleOp.InvertibleUnder.inverse	Jan 2, 2027	the undo an element carries, for any operation
+math	JetSolver.lawInv	CircleOp.inverseOnDial	Jan 2, 2027	the undo on dial k in closed form, −a/(1 + k·a)
+math	JetSolver.law_inv_cancel	CircleOp.circK_inverseOnDial	Jan 2, 2027	a ∘ₖ (−a/(1 + k·a)) = 0 off the wall

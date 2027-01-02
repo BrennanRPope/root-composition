@@ -225,9 +225,11 @@ theorem compose_undo (k : R) (a : LayerAggregates R ι) : compose k a (a.undo k)
   show a.entry w + (-a.entry w - k * cutSum a.entry (undoUpTo k a w.length) w) + k * cutSum a.entry (undoUpTo k a w.length) w = 0
   constructive_ring
 
-theorem undo_compose (k : R) (a : LayerAggregates R ι) : compose k (a.undo k) a = rest := by
-  rw [← compose_rest k (compose k (a.undo k) a), ← compose_undo k (a.undo k), compose_assoc, ← compose_assoc k a,
-    compose_undo, rest_compose]
+/-- **Layer aggregates carried with their undo.** Every set of them has one, so one side is enough for both. -/
+def LayerAggregates.invertible (k : R) (a : LayerAggregates R ι) : InvertibleUnder (compose k) rest a :=
+  .ofUndoForAll (LayerAggregates.undo k) (compose_undo k) a
+
+theorem undo_compose (k : R) (a : LayerAggregates R ι) : compose k (a.undo k) a = rest := (a.invertible k).inverse_comp
 
 end Finite
 

@@ -21,3 +21,19 @@ open CircleOp Moves
 open LinearAlgebraCirc in
 #guard (let composed := M3.circK (2 : Int) ⟨0, 1, 0, 0, 0, 0, 0, 0, 0⟩ ⟨0, 0, 0, 1, 0, 0, 0, 0, 0⟩
   [composed.a11, composed.a12, composed.a21, composed.a22, composed.a33]) = [2, 1, 1, 0, 0]
+
+/-! ## Taking a matrix off again -/
+
+-- The dial is the matrix [[2, 0], [0, 3]] and A = [[0, 1], [1, 0]]. The slope I + K·A is [[1, 2], [3, 1]], with determinant −5. Turned over it is
+-- [[−1/5, 2/5], [3/5, −1/5]], and −A times that is [[−3/5, 1/5], [1/5, −2/5]]. It undoes A from both sides.
+private def dial : TwoByTwoMatrix Fraction := ⟨2, 0, 0, 3⟩
+private def swap : TwoByTwoMatrix Fraction := ⟨0, 1, 1, 0⟩
+private def swapUndone : TwoByTwoMatrix Fraction := (TwoByTwoMatrix.invertibleOffWall dial swap (by decide)).inverse
+#guard swapUndone = ⟨-3 / 5, 1 / 5, 1 / 5, -2 / 5⟩
+#guard CircleOp.circK dial swap swapUndone = .zero ∧ CircleOp.circK dial swapUndone swap = .zero
+
+-- Order kept: multiply by [[1, 1], [0, 1]] and then by [[1, 0], [1, 1]] and you have [[2, 1], [1, 1]]. Undone last first that is
+-- [[1, 0], [−1, 1]] · [[1, −1], [0, 1]] = [[1, −1], [−1, 2]]. First first would give [[2, −1], [−1, 1]], which undoes nothing.
+private def steps : List (TwoByTwoMatrix Int × TwoByTwoMatrix Int) := [(⟨1, 1, 0, 1⟩, ⟨1, -1, 0, 1⟩), (⟨1, 0, 1, 1⟩, ⟨1, 0, -1, 1⟩)]
+#guard (InvertibleUnder.ofLinks (op := fun a b : TwoByTwoMatrix Int => a * b) (e := 1) Prod.fst Prod.snd steps (by decide)).inverse = ⟨1, -1, -1, 2⟩
+#guard (steps.map Prod.fst).foldr (· * ·) 1 * (steps.map Prod.snd).foldr (· * ·) 1 ≠ 1

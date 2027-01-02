@@ -450,7 +450,7 @@ theorem yield_equal_layer_aggregates_iff_equal_compacted_logs (dirs : List ι) (
       rcases List.mem_append.mp hs with hs | hs
       · exact hl' s hs
       · rcases List.mem_append.mp hs with hs | hs
-        · unfold undoneChain at hs
+        · unfold undoneChain undoEveryLink at hs
           obtain ⟨t, ht, e⟩ := List.mem_map.mp (List.mem_reverse.mp hs)
           rw [← e]; exact hl' t ht
         · exact hl s hs

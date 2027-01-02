@@ -38,8 +38,8 @@ variable {K : Type} [Field K]
 def prob (t : K) : K := t / (1 + t)
 /-- Odds from chance. -/
 def odds (p : K) : K := p / (1 - p)
-/-- Rewind: the undo of an item (the quasi-inverse, "way back"). -/
-def rewind (t : K) : K := -t / (1 + t)
+/-- Rewind: the undo of an item (the quasi-inverse, "way back"), which is page 0.1's circle inverse −t/(1 + t). -/
+def rewind : K → K := circInv
 /-- Intersection of independent events, through the complement mirror. -/
 def inter (t s : K) : K := 1 / circ (1 / t) (1 / s)
 
@@ -71,11 +71,11 @@ theorem rewind_cancels (t : K) (h : 1 + t ≠ 0) : circ t (rewind t) = 0 := circ
 
 /-- The undo of odds t has chance −t. -/
 theorem prob_rewind (t : K) (h : 1 + t ≠ 0) : prob (rewind t) = -t := by
-  unfold prob rewind; constructive_arith
+  unfold prob rewind circInv; constructive_arith
 
 /-- Rewind is its own undo. -/
 theorem rewind_rewind (t : K) (h : 1 + t ≠ 0) : rewind (rewind t) = t := by
-  unfold rewind; constructive_arith
+  unfold rewind circInv; constructive_arith
 
 /-- Example: a −1/3 "chance" cancels a 1/4 chance (p + q − pq = 0). -/
 theorem anti_chance_example : (1/4 : Moves.Fraction) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
@@ -98,7 +98,7 @@ theorem past_wall_pair (a b : Moves.Fraction) (ha : a < -1) (hb : b < -1) : 0 < 
 def turn (t : K) : K := -1 / (1 + t)
 
 theorem rewind_mirror (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : rewind (1 / t) = turn t := by
-  unfold rewind turn; constructive_arith
+  unfold rewind circInv turn; constructive_arith
 
 /-- The turn has order 3. -/
 theorem turn_order_three (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : turn (turn (turn t)) = t := by
@@ -116,14 +116,14 @@ theorem third_swaps : (-1 - (0 : K) = -1) ∧ (-1 - (-1 : K) = 0) := by construc
 /-- Rewind fixes never and the 200% point. -/
 theorem rewind_fixed : rewind (0 : K) = 0 ∧ ((1 : K) + (-2) ≠ 0 → rewind (-2 : K) = -2) := by
   constructor
-  · unfold rewind; constructive_arith
-  · intro h; unfold rewind; constructive_arith
+  · unfold rewind circInv; constructive_arith
+  · intro h; unfold rewind circInv; constructive_arith
 
 /-! ## 4. Sign of k is the direction of the clock -/
 
 /-- The flip t/(1 + t) (odds → chance, law k = 1 → law k = −1) is minus the rewind. -/
 theorem flip_is_minus_rewind (t : K) : prob t = -rewind t := by
-  unfold prob rewind; constructive_arith
+  unfold prob rewind circInv; constructive_arith
 
 /-! ## 5. Doom and destiny: keep the count, and 0·∞ has an answer -/
 

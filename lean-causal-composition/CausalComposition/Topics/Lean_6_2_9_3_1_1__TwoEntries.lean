@@ -226,25 +226,28 @@ variable {R : Type} (O : Ops R)
 
 theorem op_e (a : R) : O.op a O.e = a := by rw [O.comm]; exact O.e_op a
 
-theorem undo_op (a : R) : O.op (O.undo a) a = O.e := by rw [O.comm]; exact O.op_undo a
+/-- The operation groups, in the form that the facts about undo ask for (page 0.1). -/
+instance : Std.Associative O.op := ⟨O.assoc⟩
+/-- The do-nothing value changes nothing, in the same form. -/
+instance : Std.LawfulIdentity O.op O.e where
+  left_id := O.e_op
+  right_id := op_e O
+
+/-- A value carried with its undo (`InvertibleUnder`, page 0.1). -/
+def invertible (a : R) : CircleOp.InvertibleUnder O.op O.e a := .ofUndoForAll O.undo O.op_undo a
+
+theorem undo_op (a : R) : O.op (O.undo a) a = O.e := (invertible O a).inverse_comp
 
 /-- Composing with a value and then with its undo gives back what you started with. -/
-theorem cancel (a b : R) : O.op (O.op a b) (O.undo b) = a := by
-  rw [O.assoc, O.op_undo, op_e]
+theorem cancel (a b : R) : O.op (O.op a b) (O.undo b) = a := (invertible O b).comp_inverse_cancel_right a
 
-theorem undo_unique (a b : R) (h : O.op a b = O.e) : b = O.undo a := by
-  have : O.op (O.undo a) (O.op a b) = O.op (O.undo a) O.e := by rw [h]
-  rw [← O.assoc, undo_op, O.e_op, op_e] at this; exact this
+theorem undo_unique (a b : R) (h : O.op a b = O.e) : b = O.undo a := (invertible O a).eq_inverse_of_comp_right h
 
 theorem undo_undo (a : R) : O.undo (O.undo a) = a :=
   (undo_unique O (O.undo a) a (undo_op O a)).symm
 
-theorem undo_op_op (a b : R) : O.undo (O.op a b) = O.op (O.undo a) (O.undo b) := by
-  symm; apply undo_unique
-  calc O.op (O.op a b) (O.op (O.undo a) (O.undo b))
-      = O.op (O.op a (O.undo a)) (O.op b (O.undo b)) := by
-        rw [O.assoc, O.assoc]; congr 1; rw [← O.assoc, ← O.assoc, O.comm b (O.undo a)]
-    _ = O.e := by rw [O.op_undo, O.op_undo, O.e_op]
+theorem undo_op_op (a b : R) : O.undo (O.op a b) = O.op (O.undo a) (O.undo b) :=
+  (((invertible O a).comp (invertible O b)).eq_inverse_of_comp_right (O.op_undo _)).trans (O.comm _ _)
 
 theorem lc (a b c : R) : O.op a (O.op b c) = O.op b (O.op a c) := by
   rw [← O.assoc, O.comm a b, O.assoc]

@@ -183,13 +183,13 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `CausalComposition.Topics.Lean_5_2_1__Thermodynamics` | 62 | 0 |
 | `CausalComposition.Topics.Lean_5_5_2__DialPotential` | 21 | 3 |
 | `CausalComposition.Topics.Lean_5_5_3__DarkSector` | 16 | 3 |
-| `CausalComposition.Topics.Lean_6_2_9_3_1_1__TwoEntries` | 56 | 24 |
+| `CausalComposition.Topics.Lean_6_2_9_3_1_1__TwoEntries` | 58 | 26 |
 | `CausalComposition.Topics.Lean_8_5_2__DataCenter` | 17 | 0 |
 | `FusedAlgebra.Foundations.Lean_0_1_1__CircleRing` | 55 | 35 |
 | `FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano` | 67 | 44 |
 | `FusedAlgebra.Foundations.Lean_0_1_1__Independence` | 7 | 1 |
 | `FusedAlgebra.Foundations.Lean_0_1_8_1__SignSymmetricComposition` | 40 | 5 |
-| `FusedAlgebra.Foundations.Lean_0_1_8__Undo` | 19 | 1 |
+| `FusedAlgebra.Foundations.Lean_0_1_8__Undo` | 20 | 2 |
 | `FusedAlgebra.Foundations.Lean_0_1_9__Aggregate` | 69 | 14 |
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage` | 9 | 4 |
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring` | 32 | 15 |
@@ -328,7 +328,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 82 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField` | 4 | 0 |
 | `FusedAlgebra.Lean_0_1_2__Cube` | 7 | 2 |
-| `FusedAlgebra.Lean_0_1__Base` | 82 | 29 |
+| `FusedAlgebra.Lean_0_1__Base` | 93 | 37 |
 | `FusedAlgebra.Lean_0_2_1__Rungs` | 36 | 13 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3` | 106 | 27 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4` | 9 | 0 |
@@ -425,7 +425,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` | 63 | 14 |
 | `FusedAlgebra.Topics.Lean_7_1_1__SquareRootOfMinusOne` | 3 | 0 |
 | `FusedAlgebra.Topics.Lean_7_1_2__DialSweep` | 27 | 0 |
-| `FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra` | 54 | 4 |
+| `FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra` | 56 | 4 |
 | `FusedAlgebra.Topics.Lean_7_1_2__SquareTables` | 35 | 4 |
 | `FusedAlgebra.Topics.Lean_7_1_3__GroupsLie` | 49 | 1 |
 | `FusedAlgebra.Topics.Lean_7_1_4__Clifford` | 53 | 11 |
@@ -446,7 +446,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_2_6__Dynamics` | 30 | 2 |
 | `FusedAlgebra.Topics.Lean_7_2_7__MeasureProbability` | 32 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_8__Statistics` | 120 | 0 |
-| `FusedAlgebra.Topics.Lean_7_2_9__JetSolver` | 14 | 0 |
+| `FusedAlgebra.Topics.Lean_7_2_9__JetSolver` | 13 | 0 |
 | `FusedAlgebra.Topics.Lean_7_3_2__KnotTheory` | 44 | 5 |
 | `FusedAlgebra.Topics.Lean_7_4_2_1__TateDifferential` | 9 | 0 |
 | `FusedAlgebra.Topics.Lean_7_4_2_1__TateFormalLogarithm` | 9 | 0 |

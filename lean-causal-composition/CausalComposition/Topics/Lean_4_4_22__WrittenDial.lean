@@ -51,8 +51,20 @@ variable {R : Type} [CommRing R]
 /-- Do g, then f: x ↦ f.1 · (g.1 · x + g.2) + f.2. -/
 def comp (f g : R × R) : R × R := (f.1 * g.1, f.1 * g.2 + f.2)
 
-/-- The undo of f, given an inverse mi of its slope. -/
+/-- The undo of f, given an inverse mi of its slope. That it is one, from both sides, is `invertible`. -/
 def undo (f : R × R) (mi : R) : R × R := (mi, -(f.2 * mi))
+
+/-- **A straight map carried with its undo**, for doing one map after another: with mi the reciprocal of its slope, `undo f mi` brings back
+    the map that changes nothing, x ↦ 1·x + 0, whichever of the two is done first. The general undo is page 0.1's. -/
+def invertible (f : R × R) (mi : R) (slope_turned_over : f.1 * mi = 1) : InvertibleUnder comp (1, 0) f where
+  inverse := undo f mi
+  comp_inverse := by
+    show (f.1 * mi, f.1 * -(f.2 * mi) + f.2) = (1, 0)
+    rw [slope_turned_over, show f.1 * -(f.2 * mi) + f.2 = f.2 - f.2 * (f.1 * mi) by constructive_ring, slope_turned_over]
+    exact congrArg _ (by constructive_ring)
+  inverse_comp := by
+    show (mi * f.1, mi * f.2 + -(f.2 * mi)) = (1, 0)
+    rw [CommSemiring.mul_comm mi f.1, slope_turned_over]; exact congrArg _ (by constructive_ring)
 
 /-- 1. The dial of a composite is the content-weighted mean of the two dials. Do the
     element a1 of dial k1 (slope m1 = 1 + k1·a1), then the element a2 of dial k2 (slope

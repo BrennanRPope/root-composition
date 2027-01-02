@@ -16,6 +16,9 @@
   Mathlib's `Invertible` carries ⅟a and a graphics engine stores a transform together with its inverse. Because the
   undo is data, nothing has to be found or chosen: removing a known part is one composition.
 
+  Since Jan 2, 2027 it is the setting, for numbers on dial k, of one undo for any operation with a start, `InvertibleUnder` in the base
+  file (section 0b), which works from both sides and keeps order. Matrices, layer aggregates, straight maps and whole chains are others.
+
   1. **Removing a known part is deterministic, on every dial and every number system.** The undo is unique
      (`InvertibleOnDial.eq_inverse_of_comp_eq_zero`); composing with it cancels (`InvertibleOnDial.cancel_right`);
      the difference a ⊖ₖ b := a ∘ₖ (undo of b) gives a back (`comp_differenceOnDial`) and is the only value that
@@ -40,7 +43,7 @@
 
   Moves used: `Moves.shrink_undo` (the undo's slope is the reciprocal; at the wall the slope is 0, so no reciprocal),
   the operation's own rules (grouping, either order, zero).
-  New field: `InvertibleOnDial.inverse`.
+  Field: `InvertibleUnder.inverse`, read on a dial.
 
   Known mathematics throughout: the quasi-inverse of ring theory (Perlis 1942, Jacobson 1945; Mathlib
   `IsQuasiregular`), the inverse of an invertible affine map, relativistic velocity subtraction (dial −1/c²), the
@@ -64,51 +67,42 @@ variable {R : Type} [CommSemiring R]
     Plain words: a value together with the one value that cancels it: compose the two and you are back at 0, as if
     nothing happened. Its line, mirrored across y = x, is the undo's line.
     Formal: a ∘ₖ a⁻ = 0, with a⁻ (the field `inverse`) given as data, so nothing is chosen or searched for; the same
-    shape as Mathlib's `Invertible a` (which carries ⅟a for multiplication), here for the operation on dial k.
+    shape as Mathlib's `Invertible a` (which carries ⅟a for multiplication), here for the operation on dial k. It is `InvertibleUnder` with
+    the operation ∘ₖ and its identity 0. Order doesn't matter on a dial, so to build one the equation a ∘ₖ b = 0 is enough
+    (`InvertibleUnder.ofUndoesBehind`).
     Standard terms: inverse in a group (algebra); quasi-inverse, quasi-regular element (ring theory, Perlis and
     Jacobson; Mathlib `IsQuasiregular`); inverse of an affine map (geometry); a transform stored with its inverse
     (graphics); a reversible step with its undo recorded (computer science); the opposite boost (physics, dial −1/c²);
     the deflator (finance, dial 1). -/
-structure InvertibleOnDial (k a : R) where
-  /-- **inverse**: the undo of a on dial k.
-      Plain words: the value that cancels a: compose them and you get 0, the value that changes nothing.
-      Formal: the element a⁻ with a ∘ₖ a⁻ = 0; it is unique (`InvertibleOnDial.eq_inverse_of_comp_eq_zero`).
-      Standard terms: inverse element (group theory); quasi-inverse (ring theory); inverse transform (graphics). -/
-  inverse : R
-  /-- Composing a with its undo gives 0. -/
-  comp_inverse : circK k a inverse = 0
+abbrev InvertibleOnDial (k a : R) := InvertibleUnder (circK k) 0 a
 
 namespace InvertibleOnDial
 
 variable {k a b c : R}
 
+/-- Composing a with its undo gives 0. -/
+theorem comp_inverse (h : InvertibleOnDial k a) : circK k a h.inverse = 0 := InvertibleUnder.comp_inverse h
+
 /-- The undo cancels from either side: a⁻ ∘ₖ a = 0 (either order). -/
-theorem inverse_comp (h : InvertibleOnDial k a) : circK k h.inverse a = 0 := by
-  rw [circK_comm]; exact h.comp_inverse
+theorem inverse_comp (h : InvertibleOnDial k a) : circK k h.inverse a = 0 := InvertibleUnder.inverse_comp h
 
 /-- **The undo is unique**: anything that cancels a is its undo. -/
-theorem eq_inverse_of_comp_eq_zero (h : InvertibleOnDial k a) (hb : circK k a b = 0) : b = h.inverse := by
-  calc b = circK k b 0 := (circK_zero k b).symm
-    _ = circK k b (circK k a h.inverse) := by rw [h.comp_inverse]
-    _ = circK k (circK k b a) h.inverse := (circK_assoc k b a h.inverse).symm
-    _ = circK k (circK k a b) h.inverse := by rw [circK_comm k b a]
-    _ = circK k 0 h.inverse := by rw [hb]
-    _ = h.inverse := by rw [circK_comm, circK_zero]
+theorem eq_inverse_of_comp_eq_zero (h : InvertibleOnDial k a) (hb : circK k a b = 0) : b = h.inverse :=
+  h.eq_inverse_of_comp_right hb
 
 /-- **Cancelling a part that carries its undo**: a ∘ₖ c = b ∘ₖ c gives a = b. -/
-theorem cancel_right (hc : InvertibleOnDial k c) (h : circK k a c = circK k b c) : a = b := by
-  rw [← circK_zero k a, ← hc.comp_inverse, ← circK_assoc, h, circK_assoc, hc.comp_inverse, circK_zero]
+theorem cancel_right (hc : InvertibleOnDial k c) (h : circK k a c = circK k b c) : a = b := InvertibleUnder.cancel_right hc h
 
 /-- **Undoing the undo gives the element back**: the undo carries a as its own undo. -/
-def symm (h : InvertibleOnDial k a) : InvertibleOnDial k h.inverse := ⟨a, h.inverse_comp⟩
+def symm (h : InvertibleOnDial k a) : InvertibleOnDial k h.inverse := InvertibleUnder.symm h
 
 /-- 0 is its own undo. -/
-def zero (k : R) : InvertibleOnDial k (0 : R) := ⟨0, circK_zero k 0⟩
+def zero (k : R) : InvertibleOnDial k (0 : R) := .ofUndoesBehind 0 (circK_zero k 0)
 
-/-- **Undos compose**: the undo of a ∘ₖ b is a⁻ ∘ₖ b⁻. -/
+/-- **Undos compose**: the undo of a ∘ₖ b is a⁻ ∘ₖ b⁻. The undo of any composition runs backwards, b⁻ and then a⁻
+    (`InvertibleUnder.comp`); on a dial the two orders are the same number. -/
 def comp (ha : InvertibleOnDial k a) (hb : InvertibleOnDial k b) : InvertibleOnDial k (circK k a b) :=
-  ⟨circK k ha.inverse hb.inverse, by
-    rw [circK_circK_circK_comm, ha.comp_inverse, hb.comp_inverse, circK_zero]⟩
+  .ofUndoesBehind (circK k ha.inverse hb.inverse) (by rw [circK_comm k ha.inverse]; exact (InvertibleUnder.comp ha hb).comp_inverse)
 
 /-- **The undo's slope is the reciprocal slope**: (1 + k·a)(1 + k·a⁻) = 1 (the move shrink, read on the field). -/
 theorem slope_mul_slope_inverse (h : InvertibleOnDial k a) : (1 + k * a) * (1 + k * h.inverse) = 1 := by
@@ -126,8 +120,8 @@ def differenceOnDial (k a : R) (hb : InvertibleOnDial k b) : R := circK k a hb.i
 
 /-- **Putting the removed part back gives the whole**: (a ⊖ₖ b) ∘ₖ b = a. -/
 theorem comp_differenceOnDial {k b : R} (a : R) (hb : InvertibleOnDial k b) :
-    circK k (differenceOnDial k a hb) b = a := by
-  unfold differenceOnDial; rw [circK_assoc, hb.inverse_comp, circK_zero]
+    circK k (differenceOnDial k a hb) b = a :=
+  hb.inverse_comp_cancel_right a
 
 /-- **The difference is the only answer**: if x ∘ₖ b = a then x = a ⊖ₖ b. Removing a known part is deterministic. -/
 theorem eq_differenceOnDial_of_comp_eq {k a b x : R} (hb : InvertibleOnDial k b) (hx : circK k x b = a) :
@@ -182,15 +176,35 @@ end Semiring
 
 /-! ## 2. Rings: the undo exists exactly when the slope has a reciprocal -/
 
+section OrderKept
+variable {R : Type} [Ring R]
+
+/-- **From a reciprocal slope to the undo, where order may matter**: when c turns the slope 1 + k·a over from both sides, −a·c undoes a, and
+    nothing is divided.
+    Plain words: what is taken off makes a corner with a, and the two together have to take off as much as a put on. The reciprocal slope says
+    how much to take: a times it.
+    Formal: in any ring, with the dial k between the elements (any element of the ring), (1 + k·a)·c = 1 and c·(1 + k·a) = 1 give
+    a ∘ₖ (−a·c) = 0 = (−a·c) ∘ₖ a.
+    Settings: numbers, where one of the two equations is enough (`InvertibleOnDial.ofSlopeInverse`); matrices (page 7.1.2). -/
+def InvertibleUnder.ofSlopeInverse (k a c : R) (slope_turned_over : (1 + k * a) * c = 1) (turned_over_in_front : c * (1 + k * a) = 1) :
+    InvertibleUnder (circK k) 0 a where
+  inverse := -(a * c)
+  comp_inverse := by
+    have e : circK k a (-(a * c)) = a - a * ((1 + k * a) * c) := by unfold circK; constructive_noncomm_ring
+    rw [e, slope_turned_over]; constructive_noncomm_ring
+  inverse_comp := by
+    have e : circK k (-(a * c)) a = a - a * (c * (1 + k * a)) := by unfold circK; constructive_noncomm_ring
+    rw [e, turned_over_in_front]; constructive_noncomm_ring
+
+end OrderKept
+
 section Ring
 variable {R : Type} [CommRing R]
 
 /-- **From a reciprocal slope to the undo**: if (1 + k·a)·c = 1 then −a·c undoes a. No division by k.
     (Back again: `InvertibleOnDial.slope_mul_slope_inverse`.) -/
 def InvertibleOnDial.ofSlopeInverse (k a c : R) (hc : (1 + k * a) * c = 1) : InvertibleOnDial k a :=
-  ⟨-(a * c), by
-    have e : circK k a (-(a * c)) = a - a * ((1 + k * a) * c) := by unfold circK; constructive_ring
-    rw [e, hc]; constructive_ring⟩
+  InvertibleUnder.ofSlopeInverse k a c hc ((CommSemiring.mul_comm c _).trans hc)
 
 /-- **An undo exists exactly when the slope has a reciprocal** (Mathlib map: `wayBack_iff_isUnit`).
     Plain words: you can get back from a on dial k exactly when its line isn't squashed flat.
@@ -198,7 +212,7 @@ def InvertibleOnDial.ofSlopeInverse (k a c : R) (hc : (1 + k * a) * c = 1) : Inv
     Shape: a line has a mirror image across y = x that is a line of the same ring exactly when its slope can be
     turned upside down there. -/
 theorem exists_undo_iff_slope_unit (k a : R) : (∃ b, circK k a b = 0) ↔ ∃ c, (1 + k * a) * c = 1 :=
-  ⟨fun ⟨b, hb⟩ => ⟨1 + k * b, InvertibleOnDial.slope_mul_slope_inverse ⟨b, hb⟩⟩,
+  ⟨fun ⟨b, hb⟩ => ⟨1 + k * b, InvertibleOnDial.slope_mul_slope_inverse (.ofUndoesBehind b hb)⟩,
     fun ⟨c, hc⟩ => ⟨_, (InvertibleOnDial.ofSlopeInverse k a c hc).comp_inverse⟩⟩
 
 /-- **An element with an undo on every dial**: one that never meets a wall.
@@ -215,6 +229,15 @@ end Ring
 section Field
 variable {K : Type} [Field K]
 
+/-- **The undo on dial k in closed form**, −a/(1 + k·a).
+    Plain words: take a off and divide by the slope.
+    Formal: off the wall it is the undo that a carries (`inverse_ofSlopeNeZero_eq_div`). At the wall the formula still gives a number, 0, since
+    dividing by 0 gives 0 here, but there is no undo (`not_invertibleOnDial_at_wall`); so a proof carries the undo, and this is for
+    working it out.
+    Settings: −a on dial 0; −a/(1 + a) on dial 1 (`circInv`, page 0.1).
+    Standard terms: the circle minus of time scales; the inverse of the multiplicative formal group. -/
+def inverseOnDial (k a : K) : K := -a / (1 + k * a)
+
 /-- **The undo off the wall**: where the slope 1 + k·a is not 0, a carries the undo −a/(1 + k·a). -/
 def InvertibleOnDial.ofSlopeNeZero (k a : K) (h : 1 + k * a ≠ 0) : InvertibleOnDial k a :=
   InvertibleOnDial.ofSlopeInverse k a (1 + k * a)⁻¹ (Field.mul_inv_cancel h)
@@ -224,6 +247,10 @@ theorem inverse_ofSlopeNeZero_eq_div (k a : K) (h : 1 + k * a ≠ 0) :
     (InvertibleOnDial.ofSlopeNeZero k a h).inverse = -a / (1 + k * a) := by
   show -(a * (1 + k * a)⁻¹) = -a / (1 + k * a)
   rw [Field.div_eq_mul_inv]; constructive_ring
+
+/-- Off the wall, composing a with −a/(1 + k·a) gives 0. -/
+theorem circK_inverseOnDial (k a : K) (slope_nonzero : 1 + k * a ≠ 0) : circK k a (inverseOnDial k a) = 0 := by
+  rw [inverseOnDial, ← inverse_ofSlopeNeZero_eq_div k a slope_nonzero]; exact InvertibleOnDial.comp_inverse _
 
 /-- **The difference off the wall in closed form**: a ⊖ₖ b = (a − b)/(1 + k·b). -/
 theorem differenceOnDial_ofSlopeNeZero_eq_div (k a b : K) (h : 1 + k * b ≠ 0) :
@@ -237,7 +264,7 @@ theorem differenceOnDial_ofSlopeNeZero_eq_div (k a b : K) (h : 1 + k * b ≠ 0) 
 theorem no_undo_on_own_wall {a : K} (ha : a ≠ 0) : ¬ ∃ b, circK (-a⁻¹) a b = 0 := fun ⟨b, hb⟩ =>
   not_invertibleOnDial_at_wall (by
     calc 1 + -a⁻¹ * a = 1 - a * a⁻¹ := by constructive_ring
-      _ = 0 := by rw [Field.mul_inv_cancel ha]; constructive_ring) Field.zero_ne_one ⟨b, hb⟩
+      _ = 0 := by rw [Field.mul_inv_cancel ha]; constructive_ring) Field.zero_ne_one (.ofUndoesBehind b hb)
 
 /-- **In a field only 0 has an undo on every dial** (Mathlib map: `wayBack_every_dial_field`).
     Plain words: every other number has one dial it can't come back from.

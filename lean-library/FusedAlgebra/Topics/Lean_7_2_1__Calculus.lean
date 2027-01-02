@@ -201,8 +201,7 @@ theorem ftc_mslope (f : Nat → K) (h : ∀ k, 1 + f k ≠ 0) (n : Nat) :
   ftc f (mslope f) (fun k => (mslope_step f k (h k)).symm) n
 
 /-- Time-scale inverse ⊖p = −p/(1 + h·p): exists exactly off the wall. -/
-theorem ts_inverse (h p : K) (hp : 1 + h * p ≠ 0) : circK h p (-p / (1 + h * p)) = 0 := by
-  rw [← inverse_ofSlopeNeZero_eq_div h p hp]; exact InvertibleOnDial.comp_inverse _
+theorem ts_inverse (h p : K) (hp : 1 + h * p ≠ 0) : circK h p (-p / (1 + h * p)) = 0 := circK_inverseOnDial h p hp
 
 end Field
 

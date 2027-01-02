@@ -132,3 +132,17 @@ example : ¬ ClosesOn (BracketConstructiveReal.ofQ 5) (fun _ => (2 : Fraction)) 
   have aboveFive : 5 ≤ X.hi m := (BracketConstructiveReal.exact isFive).2 m
   have belowTwo : X.lo m ≤ 2 := (holdsTwo m).1
   constructive_linarith
+
+/-! ## The undo, one layer at a time -/
+
+-- Lengths 2 across (false) and 3 up (true), 5 for across and then up, and nothing else. On dial 1 the lengths undo to −2 and −3. Each pair then needs
+-- what the lengths make: across and then up −5 − 2·(−3) = 1, the other way round −3·(−2) = 6, across twice −2·(−2) = 4. Three letters,
+-- across, up, across: −(2·6 + 5·(−2)) = −2.
+private def smallWalk : LayerAggregates Int Bool where
+  entry | [false] => 2 | [true] => 3 | [false, true] => 5 | _ => 0
+  empty := rfl
+private def smallWalkUndone : LayerAggregates Int Bool := (smallWalk.invertible 1).inverse
+#guard [[], [false], [true], [false, true], [true, false], [false, false], [false, true, false]].map smallWalkUndone.entry = [0, -2, -3, 1, 6, 4, -2]
+-- From both sides, and on dial 2 across and then up is −5 − 2·2·(−3) = 7.
+#guard [[false, true], [true, false], [false, true, false]].map (compose 1 smallWalkUndone smallWalk).entry = [0, 0, 0]
+#guard (smallWalk.invertible 2).inverse.entry [false, true] = 7

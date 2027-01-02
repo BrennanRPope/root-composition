@@ -23,7 +23,7 @@ the chain itself in [`Lean_0_1__Base.lean`](../../../../lean-library/FusedAlgebr
 |---|---|---|---|
 | **composition** | a + b + (a crossed with b); on dial k the cross term is a·k·b, which for numbers is k·a·b | `composeWithCrossTerm cross a b`; on a dial `circK k a b` | the cross term, or the dial k |
 | **chain** | x₁ ∘ₖ x₂ ∘ₖ … ∘ₖ xₙ, each link still there | `chain k l` | `operation`, `identity`, `links`, read as `aggregate` |
-| **undo** | the b with a ∘ₖ b = 0 | `InvertibleOnDial k a` | `inverse` |
+| **undo** | the b that cancels a from both sides: a ∘ b = 0 and b ∘ a = 0 | `InvertibleUnder operation start a`; on a dial `InvertibleOnDial k a` ([0.1.8](../../../0__trunk/0_1_8__undo/README.md)) | `inverse` |
 | **affine map** | y = (1 + k·a)·x + a | `view_as_affine_map k a` | `Aff.slope`, `Aff.b` (the intercept) |
 | **pieces** | a list cut by a yes-or-no test or a key, and glued back | `partition_into_level_sets`, `restrict_to_cover`, `glue_pieces` | `Piece.patch`, `Piece.localSection` |
 | **limit** | two runs of fractions closing on one number | `Bracket` | `lo`, `hi`, `narrows` |
@@ -80,6 +80,11 @@ Three kinds of formula are left as they are, on purpose:
   acc ↦ acc·(1 + b) + b, which is Horner's step. Page [7.2.5](../../../7__pure-math/7_2_5__numerical-analysis/README.md) is about that form, because it is how a
   computer works a chain out, and `Numerical.hornerCirc_eq` proves that it gives acc ◯ the chain's aggregate. Written as a
   setting, the one multiply and one add would be out of sight.
+
+**One undo.** To undo a thing is to compose it with something that brings back the start. That asks nothing of the operation, so it too is
+defined once, `InvertibleUnder`, and numbers, matrices, layer aggregates, straight maps and whole chains are settings of it. It works from both
+sides, which is what makes it the only one. A chain is undone link by link, the last one first. [Page
+0.1.8](../../../0__trunk/0_1_8__undo/README.md) has the picture, the settings and what is close to an undo but stays apart.
 
 **A chain is not its aggregate.** Three words, one meaning each:
 
@@ -290,7 +295,7 @@ usually isn't needed: one of these says the step.
 | recognizing a composition from its slope | `eq_circK_of_slope_eq_mul`, or `eq_circ_of_one_add_eq_mul` on dial 1 | logarithms turn products into compositions (page 7.5.5); three weights and their duals (page 7.2.7) |
 | two values with the same slope | `eq_of_slope_eq`, on any dial that can be divided by | composing distributes over the shifted sum (page 0.4.3) |
 | a on the outside, b moving | the line of a at b, `Moves.compose_apply` | a stretch about the wall (page 1.2.5) |
-| four links pairing up | `circK_circK_circK_comm` | the undo of a composition (page 0.1.8) |
+| four links pairing up | `circK_circK_circK_comm` | the operation with mirrored negatives (page 0.1.8.1) |
 | dividing by the slope | `circK_div_slope`, and `circK_neg_one_div_one_sub` for odds | chances of independent events (pages 1.4.2, 7.2.7 and 8.2.3) |
 | the average of a composition | `StatFused.Ex_circK` | union, exclusive or and covariance (pages 7.2.7 and 7.2.8) |
 

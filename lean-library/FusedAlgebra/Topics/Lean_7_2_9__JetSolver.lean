@@ -19,8 +19,8 @@
     4. The operation (`rates_by_law`): stepping by relative rates r and s multiplies the values, and
        the product steps by the relative rate r ∘ₖ s = r + s + k·r·s.
     5. The steps of an equation y' = λy (over a field):
-       - the implicit step's slope is the lift of the operation's inverse (`backward_is_law_inverse`),
-         and the operation's inverse undoes the operation (`law_inv_cancel`) away from the wall;
+       - the implicit step's slope is the lift of the operation's inverse (`slope_inverseOnDial_neg_mul_one_sub_eq_one`),
+         and the undo undoes the operation (`CircleOp.circK_inverseOnDial`, page 0.1.8) away from the wall;
        - the explicit step is not undone by running time backwards (`forward_reversed`), the
          symmetric step is (`symmetric_reversed`).
 
@@ -76,18 +76,14 @@ end Ring
 section Field
 variable {K : Type} [Field K]
 
-/-- The operation's inverse with dial k (the div-minus): −a/(1 + k·a). -/
-def lawInv (k a : K) : K := -a / (1 + k * a)
+-- `lawInv` and `law_inv_cancel` (the undo on dial k, −a/(1 + k·a), and that it undoes off the wall): the same as
+-- `CircleOp.inverseOnDial` and `CircleOp.circK_inverseOnDial` of page 0.1.8, kept there (Jan 2, 2027).
 
-/-- The operation's inverse undoes the operation, everywhere off the wall 1 + k·a = 0. -/
-theorem law_inv_cancel (k a : K) (h : 1 + k * a ≠ 0) : circK k a (lawInv k a) = 0 := by
-  rw [lawInv, ← inverse_ofSlopeNeZero_eq_div k a h]; exact InvertibleOnDial.comp_inverse _
-
-/-- The implicit (backward) step y(t) = y(t + k) − k·λ·y(t + k) has slope 1/(1 − kλ); that slope
-    is the lift of the operation's inverse of −λ. -/
-theorem backward_is_law_inverse (k l : K) (h : 1 - k * l ≠ 0) :
-    (1 + k * lawInv k (-l)) * (1 - k * l) = 1 := by
-  unfold lawInv
+/-- The implicit (backward) step y(t) = y(t + k) − k·λ·y(t + k) has slope 1/(1 − kλ), which is
+    the slope of the undo of −λ on dial k. -/
+theorem slope_inverseOnDial_neg_mul_one_sub_eq_one (k l : K) (one_sub_nonzero : 1 - k * l ≠ 0) :
+    (1 + k * inverseOnDial k (-l)) * (1 - k * l) = 1 := by
+  unfold inverseOnDial
   constructive_arith
 
 /-- The symmetric step (half forward, half back, written here with the half step k) is undone by
