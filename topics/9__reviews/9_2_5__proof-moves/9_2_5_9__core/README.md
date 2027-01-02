@@ -83,7 +83,8 @@ Three kinds of formula are left as they are, on purpose:
 
 **One undo.** To undo a thing is to compose it with something that brings back the start. That asks nothing of the operation, so it too is
 defined once, `InvertibleUnder`, and numbers, matrices, layer aggregates, straight maps and whole chains are settings of it. It works from both
-sides, which is what makes it the only one. A chain is undone link by link, the last one first. [Page
+sides, which is what makes it the only one. A chain is undone link by link, the last one first. A link in the middle of a chain is
+taken out, or swapped for another, by one more link behind it ([page 0.1.9](../../../0__trunk/0_1_9__aggregate/README.md#an-event-in-the-middle-of-a-log)). [Page
 0.1.8](../../../0__trunk/0_1_8__undo/README.md) has the picture, the settings and what is close to an undo but stays apart.
 
 **A chain is not its aggregate.** Three words, one meaning each:

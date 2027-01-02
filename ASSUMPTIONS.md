@@ -328,7 +328,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts` | 82 | 2 |
 | `FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField` | 4 | 0 |
 | `FusedAlgebra.Lean_0_1_2__Cube` | 7 | 2 |
-| `FusedAlgebra.Lean_0_1__Base` | 93 | 37 |
+| `FusedAlgebra.Lean_0_1__Base` | 94 | 38 |
 | `FusedAlgebra.Lean_0_2_1__Rungs` | 36 | 13 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3` | 106 | 27 |
 | `FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4` | 9 | 0 |

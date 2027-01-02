@@ -26,4 +26,6 @@ PASS 25. octonions: the operation commutes False, groups False, so the record is
 PASS 26. list: the first part comes off on the left and the last on the right, each with one undo
 PASS 27. list: a middle part does not come off the total by an undo alone (miss: it needs its neighbours)
 PASS 28. tree: on octonions the two groupings of three parts differ, so the tree itself is the record
-28/28 checks pass
+PASS 29. list: one entry behind, built from the event and what came after it, takes a middle part out
+PASS 30. bag: where order doesn't matter, that entry is the event's own undo, whatever came after
+30/30 checks pass

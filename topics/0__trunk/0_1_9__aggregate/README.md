@@ -15,7 +15,7 @@ review by the maintainer. Parent: [0.1 Statement and axioms](../0_1_1__axioms/RE
 
 ![The grain of each dial, the aggregate as a carried pair, and a pole stepped over](aggregate.png)
 
-*Rebuild: `python3 figures.py` (writes the 256-colour aggregate.png).*
+*Rebuild: `python3 figures.py` (writes the 256-colour aggregate.png), and `python3 event_in_the_middle.py` for the picture of a log.*
 
 ## Why this page exists
 
@@ -137,13 +137,13 @@ order and grouping are choices.
   | The operation on these numbers | Record | What comes out cleanly |
   |---|---|---|
   | commutes and groups (fractions, complex pairs; every k and d) | a **bag** of parts (a list up to reordering) | any handful of parts; the rest is fixed by the bag, on every dial and on whole numbers, with no undo (`aggregate_of_perm_append`, `aggregate_rest_eq_of_perm_append`; checks 18) |
-  | groups but doesn't commute (quaternions; q ≠ 1) | a **list** of parts | the first part on the left and the last on the right, one undo each; a middle part comes out only by refolding what is left (checks 26, 27) |
-  | doesn't group (octonions) | a **tree**: his structural log | only whole branches (checks 25, 28) |
+  | groups but doesn't commute (quaternions; q ≠ 1) | a **list** of parts | the first part on the left and the last on the right, one undo each (check 26); a middle part by refolding what is left, or by [one entry added behind](#an-event-in-the-middle-of-a-log) when you know what came after it (checks 27, 29) |
+  | doesn't group (octonions) | a **tree**: the structural log | only whole branches (checks 25, 28) |
 
-  So his structural log was not the wrong record. It is the right one exactly where grouping fails, and there the
+  So the structural log was not the wrong record. It is the right one exactly where grouping fails, and there the
   narrow decomposition is forced by the numbers, not by the record. Where the operation commutes and groups, the
-  tree carries order and brackets the value doesn't depend on, and those are what limited him: the bag is the
-  lighter record that frees them.
+  tree carries order and brackets the value doesn't depend on, and those are what limited the earliest form: the bag is the
+  lighter record.
 - **The undo is a shortcut, not the method.** With the record, what is left is always the fold of what is left.
   The undo only saves that refold when you keep aggregates alone, and it needs the part removed to be off the wall
   (`aggregate_rest_eq_differenceOnDial`). At the wall the aggregate forgets the rest entirely, yet the bag still has it
@@ -154,6 +154,26 @@ order and grouping are choices.
   monoid, the free monoid and the free magma on the parts, and the aggregate is the fold out of each.
 - **Proved for any operation, checked on numbers:** the next section proves each row for any operation with the
   matching laws; that quaternions and octonions fall on the list and tree rows is checked on exact fractions only.
+
+### An event in the middle of a log
+
+![A log of three parts: before, event, after. One entry is added at the end, made of after undone, event undone and after. The middle cancels, and before and after are left. Below, where order doesn't matter, the entry is the event undone](event-in-the-middle.png)
+
+Say a log holds *before*, then an event, then *after*, and only its aggregate and the later entries are at hand. The event can still be taken out,
+by adding one entry at the end: walk back past the event, and then walk on again without it. The log keeps its history. An entry is
+added, and none is erased.
+
+| | What you need to know | The entry to add |
+|---|---|---|
+| **order matters** | the event, and what came after it | after⁻ ∘ event⁻ ∘ after |
+| **order doesn't matter** | the event | event⁻, since after⁻ and after cancel (check 30) |
+
+What came before is not needed in either case. The one thing to have is an undo for the event, and where order matters for what came after it too: behind a
+wall the aggregate no longer knows, and refolding the record is the way.
+
+This is one fact, `InvertibleUnder.tail_replaced_by_one_link_behind` on page 0.1: (before ∘ tail) ∘ (tail⁻ ∘ other) = before ∘ other, for any
+operation that groups. Its second input says how the log should have gone on, so the same fact also puts another event in the place of the
+first (other = another ∘ after) and puts in an event that arrived late (tail = after, other = event ∘ after).
 
 ## One compose and one decompose; the levels fall out
 
@@ -170,7 +190,7 @@ The grid is then a set of theorems, one for each law the dials make true:
 | Level | When | Compose becomes | Decompose becomes | Lean |
 |---|---|---|---|---|
 | tree | always | evaluate the tree | the branch and the tree with 0 in its place; nothing simpler | the definitions |
-| list | ∘ groups | fold the parts in order; brackets drop out | before ∘ branch ∘ after: an end comes off with one undo on its side, a middle part is fixed by its neighbours | `eval_eq_foldr_leaves`, `eval_fill_of_assoc` |
+| list | ∘ groups | fold the parts in order; brackets drop out | before ∘ branch ∘ after: an end comes off with one undo on its side, a middle part is fixed by its neighbours and comes off with one entry behind | `eval_eq_foldr_leaves`, `eval_fill_of_assoc`, `InvertibleUnder.tail_replaced_by_one_link_behind` |
 | bag | ∘ also ignores order | the same for any reordering of the parts | value = rest ∘ branch, for any branch anywhere | `eval_eq_of_perm_leaves`, `eval_fill_of_comm` |
 
 On the operation a ∘ₖ b itself, on every dial, the bag level holds: composing any record is the aggregate of its parts
@@ -260,4 +280,6 @@ On any commutative ring (fields only for the final division), choice-free:
   state, combine, final and inverse functions for user aggregates.
 - Reframing: one aggregate of the operation on both dials, with the division moved to the end, and a grain table
   that places every dial as a setting, a column, a swap or a result.
+- Known: taking an event out of the middle with one entry behind. The entry y⁻¹a⁻¹y is a conjugate of the event's inverse (group theory);
+  databases and accounting call such an entry compensating, and version control carries a revert past later changes the same way.
 - New: nothing claimed as new mathematics.

@@ -37,3 +37,25 @@ private def swapUndone : TwoByTwoMatrix Fraction := (TwoByTwoMatrix.invertibleOf
 private def steps : List (TwoByTwoMatrix Int × TwoByTwoMatrix Int) := [(⟨1, 1, 0, 1⟩, ⟨1, -1, 0, 1⟩), (⟨1, 0, 1, 1⟩, ⟨1, 0, -1, 1⟩)]
 #guard (InvertibleUnder.ofLinks (op := fun a b : TwoByTwoMatrix Int => a * b) (e := 1) Prod.fst Prod.snd steps (by decide)).inverse = ⟨1, -1, -1, 2⟩
 #guard (steps.map Prod.fst).foldr (· * ·) 1 * (steps.map Prod.snd).foldr (· * ·) 1 ≠ 1
+
+/-! ## An event taken out of the middle of a log
+
+The log is before = [[1, 1], [0, 1]], event = [[1, 0], [1, 1]], later = [[1, 2], [0, 1]], with the product [[2, 5], [1, 3]]. Without the event it is
+[[1, 3], [0, 1]]. Walking back past the event is later⁻¹ · event⁻¹ = [[3, −2], [−1, 1]]. -/
+
+private def before : TwoByTwoMatrix Int := ⟨1, 1, 0, 1⟩
+private def event : TwoByTwoMatrix Int := ⟨1, 0, 1, 1⟩
+private def later : TwoByTwoMatrix Int := ⟨1, 2, 0, 1⟩
+private def log : TwoByTwoMatrix Int := before * (event * later)
+private def tailUndone : TwoByTwoMatrix Int :=
+  (InvertibleUnder.ofLinks (op := fun a b : TwoByTwoMatrix Int => a * b) (e := 1) Prod.fst Prod.snd
+    [(event, ⟨1, 0, -1, 1⟩), (later, ⟨1, -2, 0, 1⟩)] (by decide)).inverse
+#guard log = ⟨2, 5, 1, 3⟩ ∧ tailUndone = ⟨3, -2, -1, 1⟩
+-- One entry behind takes the event out: back past it, and on again without it.
+#guard tailUndone * later = ⟨3, 4, -1, -1⟩ ∧ log * ⟨3, 4, -1, -1⟩ = ⟨1, 3, 0, 1⟩ ∧ before * later = ⟨1, 3, 0, 1⟩
+-- The event's own undo doesn't, since order matters here.
+#guard log * ⟨1, 0, -1, 1⟩ = ⟨-3, 5, -2, 3⟩
+-- Another event, [[1, 0], [2, 1]], in its place.
+#guard log * (tailUndone * (⟨1, 0, 2, 1⟩ * later)) = ⟨3, 7, 2, 5⟩ ∧ before * (⟨1, 0, 2, 1⟩ * later) = ⟨3, 7, 2, 5⟩
+-- A late event put in: back past `later` only, then the event, then `later` again.
+#guard before * later * (⟨1, -2, 0, 1⟩ * (event * later)) = log
