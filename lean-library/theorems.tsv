@@ -249,6 +249,8 @@ FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_eq_of_edgeHomo
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_pushLetter	propext
 FusedAlgebra.Foundations.Lean_0_1_9__Aggregate	CircleOp.wordValue_reduceWord	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.circle_operation_on_two_dials_equal_composition_beside_remainder	propext
+FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.distance_of_composition_from_value_without_undo_equal_product_of_distances	propext
+FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.evaluation_keeps_products_exactly_when_number_squares_as_unit_does	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.ext	
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.ext_iff	
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.finalize_mul	propext
@@ -264,6 +266,7 @@ FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.no
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.norm_times_norm_of_inverse_equal_one	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.one_mul	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.product_of_values_equal_composition_beside_remainder	propext
+FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.QuadraticNumber.toPair_ofPair_mul_ofPair	
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.composeOnTwoDials_eq_div	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.composeOnTwoDials_eq_finalize	propext
 FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber	CircleOp.composeOnTwoDials_zero_eq_circK	propext
@@ -1515,6 +1518,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBy
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turn_rise	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turn_rise_bound	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turn_room	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turnedSlope_eq_composeOnTwoDials	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turned_slope_second_order	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.turned_slope_second_order_bound	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.twelfth_turn	propext, Quot.sound
@@ -3990,6 +3994,7 @@ FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.units_circK	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wall_no_inverse	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wmul_assoc	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wmul_comm	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wmul_eq_mk	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.B_assoc	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.B_climb	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.B_comm	
@@ -4366,6 +4371,8 @@ FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig	SimpleLaws.unit_circle_closed	prope
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.complex_point	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.dual_point	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.four_norm	propext
+FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.mre_eq_mul_sub_mul_mul	propext
+FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.mu_eq_add_add_mul_mul	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.mul_assoc_re	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.mul_assoc_u	propext
 FusedAlgebra.Topics.Lean_0_4_2__NumberPlane	SimpleLaws.mul_comm_re	propext
@@ -4407,7 +4414,9 @@ FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.two_flips_turn	prope
 FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs	FlipsOnPairs.undo_is_inverse	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext	
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext_iff	
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complexNumber_mul_eq_toPair_mul	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complex_in_join	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.dualNumber_mul_eq_toPair_mul	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.dual_in_join	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.grassmann_in_join	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_complex	propext
@@ -4421,6 +4430,8 @@ FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.pcirc_eq_mk
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.plane_assoc	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.plane_comm	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.plane_lift	propext
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.pmul_eq_toPair_mul	propext
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_eq_norm	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_four	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_mul	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.quaternions_in_join	propext, Quot.sound
@@ -4582,11 +4593,11 @@ FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_not_rot_e1	propext
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_rot_e3	propext
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_volume_rule	propext
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.common_ghost	propext
-FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.complex_dual_reading	propext
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.complex_dual_reading	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.connected_only_common	propext
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.dual_to_complex_drops	propext
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.ghost_where_unpulled	propext
-FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.grain_readings	propext
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.grain_readings	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.idempotent_zero_or_one	propext
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.meet4_zero	propext
 FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.no_complex_to_dual	propext
@@ -4631,6 +4642,7 @@ FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_channel_rat	propext, Qu
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_ghost	propext
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_ghost_no_pull	propext
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.ucirc_eq_uadd_uadd_mk	
+FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.umul_eq_mk	propext
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_add	
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_mul	
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_one	
@@ -5950,6 +5962,7 @@ FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.theta_tan	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.theta_velocity	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tmul_assoc	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tmul_comm	propext
+FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tmul_eq_mk	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tnorm_mul	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.tnorm_one_theta	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.twist_example	propext
@@ -5982,6 +5995,7 @@ FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_form_split	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.circ_lift_tconj	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_assoc	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_comm	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.cmul_eq_mk	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.complex_no_zero_norm	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_discriminant	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_lift	propext
@@ -5989,23 +6003,23 @@ FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dial_sq	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.division_cases	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.division_only	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_circ	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_nilpotent	
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.dual_nilpotent	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.lift_tconj	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.mul_tconj	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_projector	
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_projector	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.omega_split	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.quaternion_no_zero_norm	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_bott_8	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_examples	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sig_shift_11	
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sphere_norm_identity	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.split_zero_divisor	
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.split_zero_divisor	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.sq_eq_zero'	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_chart_inverse	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_mul	propext
 FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.tconj_tconj	propext
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.theta_idem	
-FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.wall_zero_divisor	
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.theta_idem	propext
+FusedAlgebra.Topics.Lean_7_1_4__Clifford	CliffordW.wall_zero_divisor	propext
 FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog	PropertiesLog.copy_not_contains	
 FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog	PropertiesLog.divide_prod	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog	PropertiesLog.ext_equivalence	
@@ -6335,6 +6349,7 @@ FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.parity_curv
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.poincare_klein	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_assoc	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_comm	propext
+FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_eq_mk	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.rmul_one	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.sphere_closed	propext
 FusedAlgebra.Topics.Lean_7_2_4__DiffGeometry	DiffGeometry.stereo_gnomonic	propext
@@ -6595,6 +6610,7 @@ FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_figEight_D
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tangle_trefoil	
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_assoc	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_comm	propext
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_eq_mk	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_infT	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_lift	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.tsum_zeroT	propext
@@ -6604,6 +6620,7 @@ FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twists_close	propext, Quot
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.twists_on_circle	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.vstep_det	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.vstep_inv	propext
+FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.vsum_eq_mk	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.vsum_eq_swap	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.walls_merge	propext
 FusedAlgebra.Topics.Lean_7_3_2__KnotTheory	KnotTheory.weight_is_q_minus_one	propext
@@ -6918,6 +6935,7 @@ FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.union_grows	propext,
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.union_is_flipped_circ	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.union_rule	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.vadd_assoc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.vadd_eq_mk	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_4__InformationTheory	InfoFused.velocity_corners	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.bsc_from_union	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_5__InformationFull	InformationFull.channel_cascade	propext, Quot.sound

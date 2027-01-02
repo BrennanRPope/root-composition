@@ -1,3 +1,4 @@
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
@@ -61,9 +62,14 @@ set_option linter.unusedSimpArgs false
 section Defs
 variable {R : Type} [CommRing R]
 
-/-- Product on x + y·u with u² = p·u + q, stored as (x, y). -/
+/-- Product on x + y·u with u² = p·u + q, stored as (x, y): the numbers of dials p and −q (page 0.1.9). -/
 def umul (p q : R) (a b : R × R) : R × R :=
-  (a.1 * b.1 + q * (a.2 * b.2), a.1 * b.2 + a.2 * b.1 + p * (a.2 * b.2))
+  (CircleOp.QuadraticNumber.ofPair a * .ofPair b : CircleOp.QuadraticNumber p (-q)).toPair
+
+/-- The product, part by part. -/
+theorem umul_eq_mk (p q : R) (a b : R × R) :
+    umul p q a b = (a.1 * b.1 + q * (a.2 * b.2), a.1 * b.2 + a.2 * b.1 + p * (a.2 * b.2)) := by
+  rw [umul, CircleOp.QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- Sum on x + y·u. -/
 def uadd (a b : R × R) : R × R := (a.1 + b.1, a.2 + b.2)
@@ -139,7 +145,7 @@ end Defs
 set_option hygiene false in
 /-- Unfold this file's products, split pairs into parts, and let `constructive_ring` do each part (no choice). -/
 macro "gparts" : tactic =>
-  `(tactic| (simp only [GainLose.umul, GainLose.uadd, GainLose.ucirc_eq_uadd_uadd_mk, GainLose.down, GainLose.cmul,
+  `(tactic| (simp only [GainLose.umul_eq_mk, GainLose.uadd, GainLose.ucirc_eq_uadd_uadd_mk, GainLose.down, GainLose.cmul,
       GainLose.cconj, GainLose.dmul, GainLose.ell, GainLose.dread, GainLose.dnorm, GainLose.ccirc_eq_mk,
       GainLose.pmul, GainLose.syncRead, GainLose.antiRead, GainLose.qmul, GainLose.qi, GainLose.qj,
       Prod.mk.injEq] at *
@@ -165,19 +171,9 @@ theorem down_add (r : R) (a b : R × R) : down r (uadd a b) = down r a + down r 
 /-- The reading u ↦ r multiplies exactly when r is a root of u's own equation. -/
 theorem down_mul_iff (p q r : R) :
     (∀ a b : R × R, down r (umul p q a b) = down r a * down r b) ↔ r * r = p * r + q := by
-  constructor
-  · intro h
-    have e := h (0, 1) (0, 1)
-    simp only [down, umul] at e
-    calc r * r = (0 + 1 * r) * (0 + 1 * r) := by constructive_ring
-      _ = 0 * 0 + q * (1 * 1) + (0 * 1 + 1 * 0 + p * (1 * 1)) * r := e.symm
-      _ = p * r + q := by constructive_ring
-  · intro h a b
-    simp only [down, umul]
-    calc a.1 * b.1 + q * (a.2 * b.2) + (a.1 * b.2 + a.2 * b.1 + p * (a.2 * b.2)) * r
-        = a.1 * b.1 + (a.1 * b.2 + a.2 * b.1) * r + a.2 * b.2 * (p * r + q) := by constructive_ring
-      _ = a.1 * b.1 + (a.1 * b.2 + a.2 * b.1) * r + a.2 * b.2 * (r * r) := by rw [h]
-      _ = (a.1 + a.2 * r) * (b.1 + b.2 * r) := by constructive_ring
+  have same : p * r - -q = p * r + q := by constructive_ring
+  rw [← same, ← CircleOp.QuadraticNumber.evaluation_keeps_products_exactly_when_number_squares_as_unit_does]
+  exact ⟨fun keeps x y => keeps x.toPair y.toPair, fun keeps a b => keeps (.ofPair a) (.ofPair b)⟩
 
 /-- Such a reading keeps the operation. -/
 theorem down_circ (p q k r : R) (h : r * r = p * r + q) (a b : R × R) :
@@ -293,7 +289,7 @@ theorem scale_unit (e p q : R) (a b : R × R) :
     umul p q (a.1, e * a.2) (b.1, e * b.2)
       = ((umul (e * p) (e * e * q) a b).1, e * (umul (e * p) (e * e * q) a b).2) := by
   obtain ⟨a1, a2⟩ := a; obtain ⟨b1, b2⟩ := b
-  simp only [umul, Prod.mk.injEq]; constructor <;> constructive_ring
+  simp only [umul_eq_mk, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- The same at a doubling step: multiplying the new half by e carries the system with dial e²·s into the one with
     dial s. Lowering the strength along the new half alone is s going to 0, where the half becomes a ghost
@@ -447,7 +443,7 @@ theorem root2_no_channel (r : Moves.Fraction) : ¬ (r * r = 0 * r + 2) := fun h 
 
 /-- (λ − 1)² = (t − 2)·λ: the step direction is a ghost exactly at t = 2, no pull. -/
 theorem tick_ghost {R : Type} [CommRing R] (t : R) : umul t (-1) (-1, 1) (-1, 1) = (0, t - 2) := by
-  simp only [umul, Prod.mk.injEq]; constructor <;> constructive_ring
+  simp only [umul_eq_mk, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- With no pull (t = 2) the tick's ghost squares to zero. -/
 theorem tick_ghost_no_pull {R : Type} [CommRing R] : umul (2 : R) (-1) (-1, 1) (-1, 1) = (0, 0) := by

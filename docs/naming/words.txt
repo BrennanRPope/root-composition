@@ -343,6 +343,7 @@ disjoint
 dispersion
 displacement
 distance
+distances
 distinct
 distributes
 distribution

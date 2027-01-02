@@ -36,6 +36,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 
@@ -335,10 +336,17 @@ theorem velocity_corners (a b : Moves.Fraction) :
     (1 + a * b) + (a + b) = (1 + a) * (1 + b) ∧ (1 + a * b) - (a + b) = (1 - a) * (1 - b) := by
   constructor <;> constructive_ring
 
-/-- Velocity addition is associative, written on (numerator, denominator) pairs. -/
-def vadd (x y : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction := (x.1 * y.2 + y.1 * x.2, x.2 * y.2 + x.1 * y.1)
+/-- Velocity addition on (numerator, denominator) pairs: the product on dials 0 and −1, with the denominator as the plain part (page 0.1.9). -/
+def vadd (x y : Moves.Fraction × Moves.Fraction) : Moves.Fraction × Moves.Fraction :=
+  (.ofPair x.swap * .ofPair y.swap : CircleOp.QuadraticNumber (0 : Moves.Fraction) (-1)).toPair.swap
 
-theorem vadd_assoc (x y z : Moves.Fraction × Moves.Fraction) : vadd (vadd x y) z = vadd x (vadd y z) := by
-  simp only [vadd, Prod.mk.injEq]; constructor <;> constructive_ring
+/-- The sum, part by part. -/
+theorem vadd_eq_mk (x y : Moves.Fraction × Moves.Fraction) : vadd x y = (x.1 * y.2 + y.1 * x.2, x.2 * y.2 + x.1 * y.1) := by
+  simp only [vadd, CircleOp.QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.fst_swap, Prod.snd_swap, Prod.swap_prod_mk, Prod.mk.injEq]
+  constructor <;> constructive_ring
+
+/-- Velocity addition is associative. -/
+theorem vadd_assoc (x y z : Moves.Fraction × Moves.Fraction) : vadd (vadd x y) z = vadd x (vadd y z) :=
+  congrArg (fun w : CircleOp.QuadraticNumber (0 : Moves.Fraction) (-1) => w.toPair.swap) (CircleOp.QuadraticNumber.mul_assoc (.ofPair x.swap) (.ofPair y.swap) (.ofPair z.swap))
 
 end InfoFused

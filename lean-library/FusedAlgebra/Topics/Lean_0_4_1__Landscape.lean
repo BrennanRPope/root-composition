@@ -16,6 +16,7 @@
   and every statement is a denominator-free (cross-multiplied) polynomial identity.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LandscapeMap
@@ -60,20 +61,20 @@ theorem riccati_rate (p q a : Int) : (1 + p * a) * 1 - a * (-(q * a)) = 1 + p * 
     The lens M(x) = (1 − u x)/(1 − v x) turns the operation into multiplication: M(a ⊕ b) = M(a)·M(b). -/
 theorem rate_factors (u v a : Int) : 1 + (-(u + v)) * a + (u * v) * a * a = (1 - u * a) * (1 - v * a) := by constructive_ring
 
-/-- the lift, cross-multiplied: (D − u N)(1 − v a)(1 − v b) = (D − v N)(1 − u a)(1 − u b) -/
-theorem lens_lift (u v a b : Int) :
-    (den (u * v) a b - u * num (-(u + v)) a b) * ((1 - v * a) * (1 - v * b))
-      = (den (u * v) a b - v * num (-(u + v)) a b) * ((1 - u * a) * (1 - u * b)) := by
-  unfold num den circK; constructive_ring
-
-/-- the lift actually factors: D − u N = (1 − u a)(1 − u b), and the same with v -/
+/-- each wall splits the operation into a product (the general fact is on page 0.1.9): D − u N = (1 − u a)(1 − u b), and the same with v -/
 theorem lens_factor_u (u v a b : Int) :
-    den (u * v) a b - u * num (-(u + v)) a b = (1 - u * a) * (1 - u * b) := by
-  unfold num den circK; constructive_ring
+    den (u * v) a b - u * num (-(u + v)) a b = (1 - u * a) * (1 - u * b) :=
+  QuadraticNumber.distance_of_composition_from_value_without_undo_equal_product_of_distances u v a b
 
 theorem lens_factor_v (u v a b : Int) :
     den (u * v) a b - v * num (-(u + v)) a b = (1 - v * a) * (1 - v * b) := by
   rw [Int.mul_comm u v, Int.add_comm u v]; exact lens_factor_u v u a b
+
+/-- the lift, cross-multiplied: (D − u N)(1 − v a)(1 − v b) = (D − v N)(1 − u a)(1 − u b) -/
+theorem lens_lift (u v a b : Int) :
+    (den (u * v) a b - u * num (-(u + v)) a b) * ((1 - v * a) * (1 - v * b))
+      = (den (u * v) a b - v * num (-(u + v)) a b) * ((1 - u * a) * (1 - u * b)) := by
+  rw [lens_factor_u, lens_factor_v, Int.mul_comm]
 
 /-- the circle operation is the point u = −1, v = 0: walls at −1 and at infinity. Was: `multadd_point`. -/
 theorem circ_is_point_with_walls_at_neg_one_and_infinity (a b : Int) : num (-((-1) + 0)) a b = circ a b ∧ den ((-1) * 0) a b = 1 := by

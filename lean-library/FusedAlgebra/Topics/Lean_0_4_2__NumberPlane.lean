@@ -16,6 +16,7 @@
   LIBRARY NOTE: copied from simple-laws/lean/NumberPlane.lean (Nov 25) as Topics/Lean_0_4_2__NumberPlane.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Topics.Lean_0_4_1__Landscape
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -25,56 +26,63 @@ open CircleOp
 
 /-! ### 1. The number system at (k, q): a + b·u with u² = k·u − q -/
 
-/-- real part of (a + b u)(c + d u) -/
-def mre (q a b c d : Int) : Int := a * c - q * b * d
-/-- u-part of (a + b u)(c + d u) -/
-def mu (k a b c d : Int) : Int := a * d + b * c + k * b * d
+/-- real part of (a + b u)(c + d u), a number on two dials (page 0.1.9); k plays no part in it -/
+def mre (q a b c d : Int) : Int := (⟨a, b⟩ * ⟨c, d⟩ : QuadraticNumber 0 q).re
+/-- u-part of (a + b u)(c + d u); q plays no part in it -/
+def mu (k a b c d : Int) : Int := (⟨a, b⟩ * ⟨c, d⟩ : QuadraticNumber k 0).im
+
+theorem mre_eq_mul_sub_mul_mul (q a b c d : Int) : mre q a b c d = a * c - q * b * d := rfl
+theorem mu_eq_add_add_mul_mul (k a b c d : Int) : mu k a b c d = a * d + b * c + k * b * d := rfl
 
 /-- the multiplication really is "u² = k u − q": expand (a + b u)(c + d u) and replace u² -/
 theorem mul_rule (k q a b c d u : Int) (hu : u * u = k * u - q) :
     (a + b * u) * (c + d * u) = mre q a b c d + mu k a b c d * u := by
-  unfold mre mu
+  simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]
   have : (a + b * u) * (c + d * u) = a * c + (a * d + b * c) * u + b * d * (u * u) := by constructive_ring
   rw [this, hu]; constructive_ring
 
-theorem mul_comm_re (q a b c d : Int) : mre q a b c d = mre q c d a b := by unfold mre; constructive_ring
-theorem mul_comm_u (k a b c d : Int) : mu k a b c d = mu k c d a b := by unfold mu; constructive_ring
+theorem mul_comm_re (q a b c d : Int) : mre q a b c d = mre q c d a b :=
+  congrArg QuadraticNumber.re (QuadraticNumber.mul_comm (k := 0) (d := q) ⟨a, b⟩ ⟨c, d⟩)
+theorem mul_comm_u (k a b c d : Int) : mu k a b c d = mu k c d a b :=
+  congrArg QuadraticNumber.im (QuadraticNumber.mul_comm (k := k) (d := 0) ⟨a, b⟩ ⟨c, d⟩)
 
 /-- associativity, real part and u-part -/
 theorem mul_assoc_re (k q a b c d e f : Int) :
-    mre q (mre q a b c d) (mu k a b c d) e f = mre q a b (mre q c d e f) (mu k c d e f) := by
-  unfold mre mu; constructive_ring
+    mre q (mre q a b c d) (mu k a b c d) e f = mre q a b (mre q c d e f) (mu k c d e f) :=
+  show (⟨a, b⟩ * ⟨c, d⟩ * ⟨e, f⟩ : QuadraticNumber k q).re = (⟨a, b⟩ * (⟨c, d⟩ * ⟨e, f⟩) : QuadraticNumber k q).re
+  from congrArg QuadraticNumber.re (QuadraticNumber.mul_assoc ..)
 theorem mul_assoc_u (k q a b c d e f : Int) :
-    mu k (mre q a b c d) (mu k a b c d) e f = mu k a b (mre q c d e f) (mu k c d e f) := by
-  unfold mre mu; constructive_ring
+    mu k (mre q a b c d) (mu k a b c d) e f = mu k a b (mre q c d e f) (mu k c d e f) :=
+  show (⟨a, b⟩ * ⟨c, d⟩ * ⟨e, f⟩ : QuadraticNumber k q).im = (⟨a, b⟩ * (⟨c, d⟩ * ⟨e, f⟩) : QuadraticNumber k q).im
+  from congrArg QuadraticNumber.im (QuadraticNumber.mul_assoc ..)
 
 /-! ### 2. The main fact: the circle operation of tilted ones is the landscape law -/
 
 /-- (1 + x u)(1 + y u): its real part is the landscape denominator -/
 theorem tilted_re (q x y : Int) : mre q 1 x 1 y = LandscapeMap.den q x y := by
-  unfold mre LandscapeMap.den; constructive_ring
+  unfold LandscapeMap.den; simp only [mre_eq_mul_sub_mul_mul]; constructive_ring
 
 /-- ... and its u-part is the landscape numerator, x and y combined by the circle operation with dial k -/
 theorem tilted_u (k x y : Int) : mu k 1 x 1 y = LandscapeMap.num k x y := by
-  unfold mu LandscapeMap.num circK; constructive_ring
+  unfold LandscapeMap.num circK; simp only [mu_eq_add_add_mul_mul]; constructive_ring
 
 /-- at the circle operation's own point (k, q) = (1, 0) the unit is idempotent (u² = u) and the
     u-part is the plain circle operation, with real part 1: nothing to divide by -/
 theorem multadd_point_u (x y : Int) : mu 1 1 x 1 y = circ x y := by
-  unfold mu circ; constructive_ring
-theorem multadd_point_re (x y : Int) : mre 0 1 x 1 y = 1 := by unfold mre; constructive_ring
+  unfold circ; simp only [mu_eq_add_add_mul_mul]; constructive_ring
+theorem multadd_point_re (x y : Int) : mre 0 1 x 1 y = 1 := by simp only [mre_eq_mul_sub_mul_mul]; constructive_ring
 
 /-- the complex corner (0, 1), u = i: slopes add like tangents, (x + y)/(1 − x y) -/
 theorem complex_point (x y : Int) : mu 0 1 x 1 y = x + y ∧ mre 1 1 x 1 y = 1 - x * y := by
-  unfold mu mre; constructor <;> constructive_ring
+  simp only [mu_eq_add_add_mul_mul, mre_eq_mul_sub_mul_mul]; constructor <;> constructive_ring
 
 /-- the split corner (0, −1), u² = 1: velocity addition, (x + y)/(1 + x y) -/
 theorem split_point (x y : Int) : mu 0 1 x 1 y = x + y ∧ mre (-1) 1 x 1 y = 1 + x * y := by
-  unfold mu mre; constructor <;> constructive_ring
+  simp only [mu_eq_add_add_mul_mul, mre_eq_mul_sub_mul_mul]; constructor <;> constructive_ring
 
 /-- the dual corner (0, 0), u² = 0: Galileo's velocity addition, plain x + y over 1 -/
 theorem dual_point (x y : Int) : mu 0 1 x 1 y = x + y ∧ mre 0 1 x 1 y = 1 := by
-  unfold mu mre; constructor <;> constructive_ring
+  simp only [mu_eq_add_add_mul_mul, mre_eq_mul_sub_mul_mul]; constructor <;> constructive_ring
 
 /-! ### 3. The norm: each point's own Pythagoras -/
 
@@ -82,8 +90,8 @@ def norm (k q a b : Int) : Int := a * a + k * a * b + q * b * b
 
 /-- the norm multiplies (the generalized Brahmagupta–Fibonacci identity) -/
 theorem norm_of_product_equal_product_of_norms (k q a b c d : Int) :
-    norm k q (mre q a b c d) (mu k a b c d) = norm k q a b * norm k q c d := by
-  unfold norm mre mu; constructive_ring
+    norm k q (mre q a b c d) (mu k a b c d) = norm k q a b * norm k q c d :=
+  QuadraticNumber.norm_of_product_equal_product_of_norms (k := k) (d := q) ⟨a, b⟩ ⟨c, d⟩
 
 /-- the norm is the number times its conjugate: with ū = k − u, (a + b u)(a + b ū) = N -/
 theorem norm_conj (k q a b u : Int) (hu : u * u = k * u - q) :
@@ -134,7 +142,7 @@ theorem norm_multadd_tilted (x : Int) : norm 1 0 1 x = 1 + x := by unfold norm; 
 /-- the product of two tilted ones has norm (1 + x)(1 + y) = 1 + (x ◯ y) -/
 theorem norm_multadd_lift (x y : Int) :
     norm 1 0 (mre 0 1 x 1 y) (mu 1 1 x 1 y) = 1 + circ x y := by
-  unfold norm mre mu circ; constructive_ring
+  unfold norm circ; simp only [mre_eq_mul_sub_mul_mul, mu_eq_add_add_mul_mul]; constructive_ring
 
 /-- the unit circle N = 1 at the circle operation's point is the curve x ◯ y = 0, i.e. (1 + x)(1 + y) = 1:
     a hyperbola whose asymptotes are the walls x = −1 and y = −1 -/

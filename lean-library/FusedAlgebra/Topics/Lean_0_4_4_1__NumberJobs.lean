@@ -40,6 +40,9 @@
   algebra Cl(3,1) is the real 4 × 4 matrices, cited), and the sedenions' extra walls (0.4.4, N3).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
+import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_0_4_4_1__FlipsOnPairs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -105,10 +108,35 @@ theorem move_square (p q : R) :
 /-- The size of a value: x² + p·x·y − q·y², the value times its mirror. -/
 def psize (p q : R) (a : Pl R) : R := a.x * a.x + p * a.x * a.y - q * a.y * a.y
 
+/-! The same plane is a pair of dials, page 0.1.9's numbers x + y·ε with ε·ε = k·ε − d: take k = p and d = −q. Complex numbers sit
+at dials (0, 1) and dual numbers at (0, 0). Each keeps its own type; these facts say that the products, and the plane's size, agree. -/
+
+/-- **The plane of the move u·u = p·u + q is the numbers on dials p and −q.** -/
+theorem pmul_eq_toPair_mul (p q : R) (a b : Pl R) :
+    ((pmul p q a b).x, (pmul p q a b).y) = (.ofPair (a.x, a.y) * .ofPair (b.x, b.y) : QuadraticNumber p (-q)).toPair := by
+  rw [QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> simp only [pmul] <;> constructive_ring
+
+/-- The size on the plane is the norm on those two dials. -/
+theorem psize_eq_norm (p q : R) (a : Pl R) : psize p q a = (.ofPair (a.x, a.y) : QuadraticNumber p (-q)).norm := by
+  simp only [psize, QuadraticNumber.norm, QuadraticNumber.ofPair]; constructive_ring
+
+/-- **Complex numbers are the numbers on dials 0 and 1**: no first dial, and ε·ε = −1. -/
+theorem complexNumber_mul_eq_toPair_mul (z w : ComplexNumber R) :
+    ((z.mul w).re, (z.mul w).im) = (.ofPair (z.re, z.im) * .ofPair (w.re, w.im) : QuadraticNumber (0 : R) 1).toPair := by
+  rw [QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> simp only [ComplexNumber.mul] <;> constructive_ring
+
+/-- **Dual numbers are the numbers on dials 0 and 0**: ε·ε = 0. -/
+theorem dualNumber_mul_eq_toPair_mul (x y : Moves.InvariantDerivative.DualNumber R) :
+    ((x.mul y).value, (x.mul y).tangent)
+      = (.ofPair (x.value, x.tangent) * .ofPair (y.value, y.tangent) : QuadraticNumber (0 : R) 0).toPair := by
+  rw [QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]
+  constructor <;> simp only [Moves.InvariantDerivative.DualNumber.mul] <;> constructive_ring
+
 /-- Sizes multiply, on every plane. -/
 theorem psize_mul (p q : R) (a b : Pl R) :
     psize p q (pmul p q a b) = psize p q a * psize p q b := by
-  simp only [psize, pmul]; constructive_ring
+  rw [psize_eq_norm, psize_eq_norm, psize_eq_norm, pmul_eq_toPair_mul]
+  exact QuadraticNumber.norm_of_product_equal_product_of_norms _ _
 
 /-- Four times the size is a square minus Δ times a square. -/
 theorem psize_four (p q : R) (a : Pl R) :

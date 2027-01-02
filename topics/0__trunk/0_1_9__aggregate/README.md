@@ -104,6 +104,35 @@ On d = 0 the last two are one place: the norm is 1 + k·a, so a number at the wa
   (0, 0) and not 1: nothing undoes the speed of light.
 - Where the undo of a is there and points at a number, that number is −a/(1 + k·a), the same as on dial k. The second dial plays no part.
 
+**The same numbers on other pages.** Each page below keeps its own name and its own facts, and its product is this one with the dials filled in:
+
+| Product | Page | Dials (k, d) | What it is there |
+|---|---|---|---|
+| `tmul p q` | 7.1.3 | (p, q) | x + y·θ with θ² = p·θ − q |
+| `umul p q` | 0.4.4.5 | (p, −q) | x + y·u with u² = p·u + q |
+| `mre` and `mu` | 0.4.2 | any | the two parts of the product, one at a time |
+| `cmul κ` | 7.1.4 | (0, −κ) | x + y·e with e² = κ: a plane turned or boosted |
+| `rmul K` | 7.2.4 | (0, K) | turns of the conic t² + K·x² = 1 |
+| `wmul k` | 0.1.7 | (k, 0) | a value and its slope over a step k |
+| `tsum d` | 7.3.2 | (d, 0) | two tangles side by side |
+| `vsum d` | 7.3.2 | (d, 0), the two parts swapped | two tangles stacked |
+| `vadd` | 7.5.4 | (0, −1), the two parts swapped | adding velocities as top and bottom |
+
+Three products keep a type of their own, because many facts are stated on them, and each has a proved bridge on page
+[0.4.4.1](../0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md): the plane of a move (`pmul p q`, dials p and −q), complex numbers (dials 0 and 1)
+and dual numbers (dials 0 and 0).
+
+**Each value with no undo splits a composition into a product.** Sometimes a plain number r does what ε does, r·r = k·r − d. Putting r in the place of ε
+keeps products exactly then (`evaluateAt`, `evaluation_keeps_products_exactly_when_number_squares_as_unit_does`). On dials k = −(u + v) and d = u·v both
+−u and −v do it, and for u a product of values reads
+
+    (1 − d·ab) − u·(a ∘ₖ b) = (1 − u·a)·(1 − u·b)
+
+The norm of a is (1 − u·a)·(1 − v·a), so 1/u and 1/v are the values with no undo (several pages call these walls too). How far a value is from one of
+them multiplies when values compose. With u = 1 and v = 0 this is the rule that chances of surviving multiply. With u = 1 and v = −1
+it says how far below the speed of light two speeds leave you. The landscape's two factors (0.4.1), the curve family's (7.2.4), nerve inputs (8.2.7)
+and closing two tangles (7.3.2) all rest on it.
+
 **Letters.** The second dial d goes under the line as 1 − d·ab. Pages that write the unit as u·u = p·u + q have q = −d.
 
 ## Each operation beside its picture
@@ -270,6 +299,8 @@ On any commutative ring (fields only for the final division), choice-free:
   a ∘ₖ b over 1 − d·ab, and their composition on two dials (`composeOnTwoDials`) after the one division.
 - `QuadraticNumber.invertible`, `norm_times_norm_of_inverse_equal_one`, `inverse_of_value_equal_inverse_on_first_dial`,
   `composition_on_two_dials_groups_off_poles`: where the undo is, and where values group.
+- `evaluation_keeps_products_exactly_when_number_squares_as_unit_does`, `distance_of_composition_from_value_without_undo_equal_product_of_distances`: when a plain
+  number may stand in for ε, and how a composition splits there.
 - `aggregateState_append`, `aggregateState_perm`: the state splits anywhere and ignores order.
 - `aggregateState_det_zero`: on d = 0 the state is (1, (chain k l).aggregate).
 - `norm_of_product_equal_product_of_norms`, `norm_of_value_equal_generator`, `norm_of_aggregate_state_equal_product_of_generators`: norms multiply, an
@@ -293,9 +324,10 @@ On any commutative ring (fields only for the final division), choice-free:
   `aggregateState_perm`, `foldCirc_perm` and the matching append facts are now their cases.
 - **Duplicates, settled Dec 25, 2026**: topic pages no longer define their own copy of the operation run along a list; they
   read a chain's aggregate (page 9.2.5.9).
-  The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_of_product_equal_product_of_norms`; whole
-  numbers only and not choice-free) is the two-element case of the product on two dials.
+  The number-plane product of page 0.4.2 (`mre`, `mu`) is the product on two dials, one part at a time and on whole numbers.
 - **Duplicates, settled Jan 2, 2027**: (a + b + k·ab)/(1 − d·ab) was written out on five pages, each under the name `lens`; they now read `composeOnTwoDials`.
+  Nine products that left a dial open were written out too; they are now settings of `QuadraticNumber` (the table under [Two dials](#two-dials-a-number-system-then-one-reading)), and where
+  they group, commute or keep the norm, the general fact says so.
 
 ## Assumptions
 

@@ -20,6 +20,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_3_2__KnotTheory.lean; one exact twin of QDial removed (see the LIBRARY comment).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -37,10 +38,20 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [CommRing R]
 
-/-- Side-by-side sum of tangles (f₁, g₁) + (f₂, g₂). -/
-def tsum (d : R) (S T : R × R) : R × R := (S.1 * T.1, S.1 * T.2 + S.2 * T.1 + d * S.2 * T.2)
-/-- Stacked sum (S above T). -/
-def vsum (d : R) (S T : R × R) : R × R := (S.1 * T.2 + S.2 * T.1 + d * S.1 * T.1, S.2 * T.2)
+/-- Side-by-side sum of tangles (f₁, g₁) + (f₂, g₂): a product on dial d alone, f + g·ε with ε² = d·ε (page 0.1.9). -/
+def tsum (d : R) (S T : R × R) : R × R := (CircleOp.QuadraticNumber.ofPair S * .ofPair T : CircleOp.QuadraticNumber d 0).toPair
+
+/-- The sum, part by part. -/
+theorem tsum_eq_mk (d : R) (S T : R × R) : tsum d S T = (S.1 * T.1, S.1 * T.2 + S.2 * T.1 + d * S.2 * T.2) := by
+  rw [tsum, CircleOp.QuadraticNumber.toPair_ofPair_mul_ofPair, Prod.mk.injEq]; constructor <;> constructive_ring
+
+/-- Stacked sum (S above T): the same product with the two parts of each tangle swapped. -/
+def vsum (d : R) (S T : R × R) : R × R := (tsum d S.swap T.swap).swap
+
+/-- The stacked sum, part by part. -/
+theorem vsum_eq_mk (d : R) (S T : R × R) : vsum d S T = (S.1 * T.2 + S.2 * T.1 + d * S.1 * T.1, S.2 * T.2) := by
+  simp only [vsum, tsum_eq_mk, Prod.fst_swap, Prod.snd_swap, Prod.swap_prod_mk, Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
+
 /-- Denominator closure ⟨D(T)⟩: join the two left ends and the two right ends. -/
 def closeD (d : R) (T : R × R) : R := T.1 + d * T.2
 /-- Numerator closure ⟨N(T)⟩: join the two top ends and the two bottom ends. -/
@@ -50,25 +61,29 @@ def infT : R × R := (0, 1)
 /-- Rotating a tangle a quarter turn swaps [0] and [∞]. -/
 def swapT (T : R × R) : R × R := (T.2, T.1)
 
-theorem tsum_comm (d : R) (S T : R × R) : tsum d S T = tsum d T S := by
-  unfold tsum; congr 1 <;> constructive_ring
+theorem tsum_comm (d : R) (S T : R × R) : tsum d S T = tsum d T S :=
+  congrArg CircleOp.QuadraticNumber.toPair (CircleOp.QuadraticNumber.mul_comm (.ofPair S) (.ofPair T))
 
-theorem tsum_assoc (d : R) (S T U : R × R) : tsum d (tsum d S T) U = tsum d S (tsum d T U) := by
-  unfold tsum; congr 1 <;> constructive_arith
+theorem tsum_assoc (d : R) (S T U : R × R) : tsum d (tsum d S T) U = tsum d S (tsum d T U) :=
+  congrArg CircleOp.QuadraticNumber.toPair (CircleOp.QuadraticNumber.mul_assoc (.ofPair S) (.ofPair T) (.ofPair U))
 
 /-- [0] is the identity of tangle addition. -/
 theorem tsum_zeroT (d : R) (S : R × R) : tsum d S zeroT = S := by
-  unfold tsum zeroT; cases S; congr 1 <;> constructive_arith
+  unfold zeroT; simp only [tsum_eq_mk]; cases S; congr 1 <;> constructive_arith
 
 /-- The lift law is connected sum: closing a sum gives the product of the closures. -/
 theorem closure_of_tangle_sum_equal_product_of_closures (d : R) (S T : R × R) : closeD d (tsum d S T) = closeD d S * closeD d T := by
-  unfold closeD tsum; constructive_arith
+  have keeps := (CircleOp.QuadraticNumber.evaluation_keeps_products_exactly_when_number_squares_as_unit_does (k := d) (d := 0) d).2
+    (by constructive_ring) (.ofPair S) (.ofPair T)
+  have reads (T : R × R) : closeD d T = (CircleOp.QuadraticNumber.ofPair T : CircleOp.QuadraticNumber d 0).evaluateAt d :=
+    congrArg (T.1 + ·) (CommSemiring.mul_comm d T.2)
+  rw [reads, reads, reads]; exact keeps
 
 /-- The homogeneous form of the dial: the [∞]-part of a sum, times d, plus its [0]-part, is the
     product (f₁ + d g₁)(f₂ + d g₂): the weighted lift 1 + d·x with x = g/f, cleared of fractions. -/
 theorem tsum_lift (d : R) (S T : R × R) :
-    (tsum d S T).1 + d * (tsum d S T).2 = (S.1 + d * S.2) * (T.1 + d * T.2) := by
-  unfold tsum; constructive_arith
+    (tsum d S T).1 + d * (tsum d S T).2 = (S.1 + d * S.2) * (T.1 + d * T.2) :=
+  closure_of_tangle_sum_equal_product_of_closures d S T
 
 /-- The "circle-operation value" (called the "mult-add value" before 1.0) P − 1 of a closed diagram turns connected sum into ◯ exactly.
     (A relabelling: it is the lift of P(K # L) = P(K)·P(L).) -/
@@ -85,19 +100,19 @@ theorem closeD_wall (d : R) (S T : R × R) (h : closeD d S = 0) : closeD d (tsum
 
 /-- The second wall, x = ∞: adding [∞] leaves only [∞], carrying the closure ⟨D(S)⟩. -/
 theorem tsum_infT (d : R) (S : R × R) : tsum d S infT = (0, closeD d S) := by
-  unfold tsum infT closeD; congr 1 <;> constructive_arith
+  unfold infT closeD; simp only [tsum_eq_mk]; congr 1 <;> constructive_arith
 
 /-- Stacking is adding, turned a quarter: vsum = swap ∘ tsum ∘ swap. -/
 theorem vsum_eq_swap (d : R) (S T : R × R) : vsum d S T = swapT (tsum d (swapT S) (swapT T)) := by
-  unfold vsum tsum swapT; congr 1 <;> constructive_arith
+  unfold swapT; simp only [vsum_eq_mk]; simp only [tsum_eq_mk]; congr 1 <;> constructive_arith
 
 /-- So the numerator closure is the lift for stacking. -/
 theorem closeN_vsum (d : R) (S T : R × R) : closeN d (vsum d S T) = closeN d S * closeN d T := by
-  unfold closeN vsum; constructive_arith
+  unfold closeN; simp only [vsum_eq_mk]; constructive_arith
 
 /-- A loop on its own: [0] stacked on [0] is d·[0]. -/
 theorem stack_zero_zero (d : R) : vsum d (zeroT : R × R) zeroT = (d, 0) := by
-  unfold vsum zeroT; congr 1 <;> constructive_arith
+  unfold zeroT; simp only [vsum_eq_mk]; congr 1 <;> constructive_arith
 
 /-! ## 2. One crossing, n crossings: the q-dial (A·Ai = 1, Ai = A⁻¹) -/
 
@@ -127,7 +142,7 @@ theorem twist_formula (A Ai : R) (h : A * Ai = 1) (n : Nat) :
   | zero => show ((1 : R), (0 : R)) = _; rw [Semiring.pow_zero, QDial.qnum_zero]; congr 1; constructive_ring
   | succ n ih =>
     rw [twist, ih, QDial.qnum_succ, Semiring.pow_succ]
-    unfold tsum loopv tq; congr 1 <;> constructive_arith
+    unfold loopv tq; simp only [tsum_eq_mk]; congr 1 <;> constructive_arith
 
 /-- One crossing closed up is a kink: ⟨D(X)⟩ = −A⁻³. -/
 theorem kink (A Ai : R) (h : A * Ai = 1) : closeD (loopv A Ai) (A, Ai) = -(Ai * Ai * Ai) := by
@@ -202,7 +217,7 @@ variable {K : Type} [Field K]
 /-- In x = g/f, adding tangles is the circle operation with weight d. -/
 theorem ratio_dial (d : K) (S T : K × K) (hS : S.1 ≠ 0) (hT : T.1 ≠ 0) :
     (tsum d S T).2 / (tsum d S T).1 = circK d (S.2 / S.1) (T.2 / T.1) := by
-  unfold tsum circK; constructive_arith
+  unfold circK; simp only [tsum_eq_mk]; constructive_arith
 
 /-- The lift 1 + d·x is the closure, divided by the [0]-coefficient. -/
 theorem lift_is_closing (d : K) (T : K × K) (hT : T.1 ≠ 0) :
@@ -212,14 +227,14 @@ theorem lift_is_closing (d : K) (T : K × K) (hT : T.1 ≠ 0) :
 /-- Stacking is the same dial in z = f/g. -/
 theorem stack_dial (d : K) (S T : K × K) (hS : S.2 ≠ 0) (hT : T.2 ≠ 0) :
     (vsum d S T).1 / (vsum d S T).2 = circK d (S.1 / S.2) (T.1 / T.2) := by
-  unfold vsum circK; constructive_arith
+  unfold circK; simp only [vsum_eq_mk]; constructive_arith
 
 /-- One crossing added: y ↦ q·y + 1, with y = A²·g/f. -/
 theorem twist_step_y (A Ai : K) (h : A * Ai = 1) (S : K × K) (hS : S.1 ≠ 0) :
     A * A * (tsum (loopv A Ai) S (A, Ai)).2 / (tsum (loopv A Ai) S (A, Ai)).1 =
       tq Ai * (A * A * S.2 / S.1) + 1 := by
   have hA : A ≠ 0 := by intro e; rw [e] at h; constructive_arith
-  unfold tsum loopv tq; constructive_arith
+  unfold loopv tq; simp only [tsum_eq_mk]; constructive_arith
 
 /-- One crossing stacked: 1/y ↦ q⁻¹·(1/y) + 1 (the same step at 1/q, seen through 1/y). -/
 theorem stack_step_y (A Ai : K) (h : A * Ai = 1) (S : K × K) (hS : S.2 ≠ 0) :
@@ -227,7 +242,7 @@ theorem stack_step_y (A Ai : K) (h : A * Ai = 1) (S : K × K) (hS : S.2 ≠ 0) :
       tq A * (S.1 / (A * A * S.2)) + 1 := by
   have hA : A ≠ 0 := by intro e; rw [e] at h; constructive_arith
   have hAi : Ai ≠ 0 := by intro e; rw [e] at h; constructive_arith
-  unfold vsum loopv tq; constructive_arith
+  unfold loopv tq; simp only [vsum_eq_mk]; constructive_arith
 
 /-- The q-step is a rotation (|q| = 1) or scaling about its finite wall c = 1/(1 − q). -/
 theorem step_about_wall (q y : K) (hq : 1 - q ≠ 0) : q * y + 1 - 1 / (1 - q) = q * (y - 1 / (1 - q)) := by
@@ -254,7 +269,7 @@ theorem conway_add (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T : K
     A * A * (tsum (loopv A Ai) S T).2 / (tsum (loopv A Ai) S T).1 =
       A * A * S.2 / S.1 + A * A * T.2 / T.1 := by
   have h0 := loop_zero A Ai h e
-  rw [h0]; unfold tsum; constructive_arith
+  rw [h0]; simp only [tsum_eq_mk]; constructive_arith
 
 /-- ... and 1/F is additive under stacking. -/
 theorem conway_stack (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T : K × K)
@@ -263,7 +278,7 @@ theorem conway_stack (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T :
       S.1 / (A * A * S.2) + T.1 / (A * A * T.2) := by
   have hA : A ≠ 0 := by intro e'; rw [e'] at h; constructive_arith
   have h0 := loop_zero A Ai h e
-  rw [h0]; unfold vsum; constructive_arith
+  rw [h0]; simp only [vsum_eq_mk]; constructive_arith
 
 end Field
 

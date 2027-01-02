@@ -68,6 +68,12 @@ section Ring
 variable {R : Type} [CommRing R] {k d : R}
 attribute [local instance] Semiring.natCast Ring.intCast
 
+/-- **A bare pair read on dials k and d**: (x, y) is x + y·ε. Pages that write such numbers as plain pairs multiply them here. -/
+def ofPair (x : R × R) : QuadraticNumber k d := ⟨x.1, x.2⟩
+
+/-- The two parts as a bare pair. -/
+def toPair (x : QuadraticNumber k d) : R × R := (x.re, x.im)
+
 /-- A plain number, with nothing on ε. -/
 def ofScalar (r : R) : QuadraticNumber k d := ⟨r, 0⟩
 
@@ -100,6 +106,10 @@ instance : SMul Int (QuadraticNumber k d) := ⟨fun n x => ⟨(n : R) * x.re, (n
 
 theorem mul_re (x y : QuadraticNumber k d) : (x * y).re = x.re * y.re - d * x.im * y.im := rfl
 theorem mul_im (x y : QuadraticNumber k d) : (x * y).im = x.re * y.im + x.im * y.re + k * x.im * y.im := rfl
+
+/-- The product of two bare pairs, part by part. -/
+theorem toPair_ofPair_mul_ofPair (x y : R × R) : (ofPair x * ofPair y : QuadraticNumber k d).toPair
+    = (x.1 * y.1 - d * x.2 * y.2, x.1 * y.2 + x.2 * y.1 + k * x.2 * y.2) := rfl
 
 /-- Multiplying groups either way. -/
 protected theorem mul_assoc (x y z : QuadraticNumber k d) : x * y * z = x * (y * z) :=
@@ -163,7 +173,45 @@ theorem circle_operation_on_two_dials_equal_composition_beside_remainder (a b : 
   QuadraticNumber.ext (by show 0 + 0 + (0 * 0 - d * a * b) = -(d * a * b); constructive_ring)
     (by rw [circK_eq_add_add_mul]; show a + b + (0 * b + a * 0 + k * a * b) = a + b + k * a * b; constructive_ring)
 
-/-! ## 3. One norm, one conjugate, one undo -/
+/-! ## 3. Putting a number in the place of ε -/
+
+/-- **Put the number r in the place of ε**: re + im·ε becomes re + im·r.
+    Plain words: turn a number on two dials back into a plain number.
+    Formal: the evaluation re + im·ε ↦ re + im·r.
+    Standard terms: evaluation at r (algebra; Mathlib `QuadraticAlgebra.lift`).
+    Shape: slide the point (re, im) along the direction (−r, 1) to the plain axis. -/
+def evaluateAt (r : R) (x : QuadraticNumber k d) : R := x.re + x.im * r
+
+/-- **Evaluating keeps products exactly when r does what ε does**: r·r = k·r − d. -/
+theorem evaluation_keeps_products_exactly_when_number_squares_as_unit_does (r : R) :
+    (∀ x y : QuadraticNumber k d, (x * y).evaluateAt r = x.evaluateAt r * y.evaluateAt r) ↔ r * r = k * r - d := by
+  constructor
+  · intro keeps
+    calc r * r = (0 + 1 * r) * (0 + 1 * r) := by constructive_ring
+      _ = (0 * 0 - d * 1 * 1) + (0 * 1 + 1 * 0 + k * 1 * 1) * r := (keeps ⟨0, 1⟩ ⟨0, 1⟩).symm
+      _ = k * r - d := by constructive_ring
+  · intro squares x y
+    simp only [evaluateAt, mul_re, mul_im]
+    calc x.re * y.re - d * x.im * y.im + (x.re * y.im + x.im * y.re + k * x.im * y.im) * r
+        = x.re * y.re + (x.re * y.im + x.im * y.re) * r + x.im * y.im * (k * r - d) := by constructive_ring
+      _ = (x.re + x.im * r) * (y.re + y.im * r) := by rw [← squares]; constructive_ring
+
+/-- **Each value with no undo splits a composition into a product.** On dials k = −(u + v) and d = u·v the norm of a value is
+    (1 − u·a)(1 − v·a), so 1/u and 1/v are the values with no undo. Each factor alone keeps products: over the one bottom 1 − d·ab,
+    1 − u·(a ∘ₖ b) is (1 − u·a)(1 − u·b).
+    Plain words: how far a value is from one that can't be undone multiplies when values compose.
+    Formal: evaluating the values' pairs at −u, one of the two numbers that square as ε does.
+    Standard terms: the survival rule 1 − p (probability, u = 1 and v = 0); 1 − v/c (relativity, u = 1 and v = −1). -/
+theorem distance_of_composition_from_value_without_undo_equal_product_of_distances (u v a b : R) :
+    (1 - u * v * a * b) - u * circK (-(u + v)) a b = (1 - u * a) * (1 - u * b) := by
+  have split := (evaluation_keeps_products_exactly_when_number_squares_as_unit_does (k := -(u + v)) (d := u * v) (-u)).2
+    (by constructive_ring) (ofValue a) (ofValue b)
+  rw [product_of_values_equal_composition_beside_remainder] at split
+  calc _ = (1 - u * v * a * b) + circK (-(u + v)) a b * -u := by constructive_ring
+    _ = (1 + a * -u) * (1 + b * -u) := split
+    _ = _ := by constructive_ring
+
+/-! ## 4. One norm, one conjugate, one undo -/
 
 /-- **The norm on dials k and d.**
     Plain words: the one number a pair keeps when it is multiplied: norms multiply.
@@ -212,7 +260,7 @@ theorem norm_times_norm_of_inverse_equal_one {x : QuadraticNumber k d} (undone :
 
 end Ring
 
-/-! ## 4. Read as one value -/
+/-! ## 5. Read as one value -/
 
 section Field
 variable {K : Type} [Field K] {k d : K}
