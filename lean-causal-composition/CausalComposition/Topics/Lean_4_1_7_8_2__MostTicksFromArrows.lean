@@ -10,14 +10,17 @@
   ramp is the same at every moment, so both posts see the same number of turns in the same time. But a clock on the ground
   counts fewer ticks, so a crowd that rests there is too slow for the post. Only one that runs brings it enough turns.
 
-  The crowd rule, proposed and **under review** (docs/AXIOMS.md): a thing left to run on a level is a crowd of arrows, one at
-  every place, all alike for whoever goes along with it. Here it is a hypothesis, `AllAlikeForWhoRunsAlong`, and it says that
-  one thing. That the arrow turns with the ticks is another hypothesis, `TurnsWithTheTicks`, which the test already allows.
+  The crowd rule, proposed and **under review** (docs/AXIOMS.md), has two halves, both hypotheses. Arrow: a thing has an arrow at
+  each place and moment, read against the zero there. Alike: take a thing left alone on a level, and two places at one moment for
+  whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there. Here Alike is
+  said without links, as all arrows alike for whoever goes along, `AllAlikeForWhoRunsAlong`: the same rule, read from zeros that
+  fit (page 4.1.7.11). That the arrow turns with the ticks, Tick, is another hypothesis, `TurnsWithTheTicks`, under review too,
+  which the test already allows.
 
   What rests on what:
-    ground floor    there are arrows, one at each place and moment: the crowd itself, `crowd : V → K`
-    on it           the crowd rule, `AllAlikeForWhoRunsAlong` (no count, no turn)
-                    a tick turns the arrow, `TurnsAnArrow` and `TurnsWithTheTicks` (doesn't ask that arrows be alike)
+    ground floor    Arrow, one at each place and moment: the crowd itself, `crowd : V → K`
+    on it           Alike, `AllAlikeForWhoRunsAlong` (no count, no turn)
+                    Tick, `TurnsAnArrow` and `TurnsWithTheTicks` (doesn't ask that arrows be alike)
                     These two stand side by side. Neither takes the other as a hypothesis.
     on both         `arrows_run_only_balanced_roads`, which also has the arrows add down the ramp
 
@@ -52,11 +55,11 @@ structure TurnsAnArrow (turn : Fraction → K) : Prop where
   together : ∀ a b, turn (a + b) = turn a * turn b
   somewhere : ∃ share, turn share ≠ 1
 
-/-- **All alike for whoever runs along: the crowd rule, proposed and under review.** Plain words: there is an arrow at every place and moment. Whoever goes along with the thing finds, at each moment of theirs, the same arrow at every place. It names one level, and no second one, no road, no fall and no gain. It says nothing of how the arrow turns. For a thing at rest (the leg `tick`) it says that all arrows point the same way at each moment. Formally: crowd(event + side) = crowd(event) for a step (x, y) with leg.x·x = q·leg.y·y, which is one that takes the runner no time. -/
+/-- **All alike for whoever runs along: the crowd rule's Alike, proposed and under review, read from zeros that fit.** Page 4.1.7.11 says it along links, for any zeros. Plain words: there is an arrow at every place and moment. Whoever goes along with the thing finds, at each moment of theirs, the same arrow at every place. It names one level, and no second one, no road, no fall and no gain. It says nothing of how the arrow turns. For a thing at rest (the leg `tick`) it says that all arrows point the same way at each moment. Formally: crowd(event + side) = crowd(event) for a step (x, y) with leg.x·x = q·leg.y·y, which is one that takes the runner no time. -/
 def AllAlikeForWhoRunsAlong (q : Fraction) (leg : V) (crowd : V → K) : Prop :=
   ∀ event side : V, leg.x * side.x = q * (leg.y * side.y) → crowd ⟨event.x + side.x, event.y + side.y⟩ = crowd event
 
-/-- **The arrow turns with the ticks.** Plain words: along the leg the arrow turns by what the leg counts, and by a share of it for a share of the leg. It isn't part of the crowd rule. The test's table allows it ("how far one tick turns the arrow"). Formally: crowd(event + share·leg) = turn(share·mark(leg))·crowd(event). -/
+/-- **The arrow turns with the ticks: Tick, proposed and under review, read from zeros that fit.** Plain words: along the leg the arrow turns by what the leg counts, and by a share of it for a share of the leg. It isn't part of the crowd rule. The test's table allows it ("how far one tick turns the arrow"). Formally: crowd(event + share·leg) = turn(share·mark(leg))·crowd(event). -/
 def TurnsWithTheTicks (turn : Fraction → K) (mark : V → Fraction) (leg : V) (crowd : V → K) : Prop :=
   ∀ (event : V) (share : Fraction), crowd ⟨event.x + share * leg.x, event.y + share * leg.y⟩ = turn (share * mark leg) * crowd event
 

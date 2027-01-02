@@ -16,7 +16,7 @@
     - legs come in whole ticks, forth and back; the tick may be as short as one likes;
     - the thing spins against what doesn't, and carries the goal of each leg along (`carriedBySpin`); that a spin keeps distances is proved;
     - corners cost no ticks (page 4.1.7.1): `ticksForth` and `ticksBack` add up the legs and nothing more;
-    - for the arrow only: a tick turns it (`TurnsAnArrow` of page 4.1.7.8.2). That a thing has an arrow at all is put in, under review with the proposed crowd rule (docs/AXIOMS.md). The crowd rule itself isn't used.
+    - for the arrow only: a tick turns it (`TurnsAnArrow` of page 4.1.7.8.2). That a thing has an arrow at all is put in. These are Tick and Arrow, both under review, and Arrow is the first half of the proposed crowd rule (docs/AXIOMS.md). Its second half, Alike, isn't used.
 
   What isn't covered: a smooth curve is reached only by more and shorter legs, and no limit is taken. That roads of whole ticks come near every shape isn't proved; one is shown. The part that is the same both ways (speed over the ground, height, the spin's outward pull) isn't worked out, since it drops out.
 
@@ -406,7 +406,7 @@ theorem way_round_part_of_loop_of_two_roads (start : Place) (first second : List
   rw [one, two, three, four, OrderedFieldFacts.natCast_add, OrderedFieldFacts.natCast_add]
   simp only [OrderedFieldFacts.div_def]; constructive_ring
 
-/-- **The neutron's reading, in ticks.** Plain words: one neutron, two roads that part and meet. The part of the gap between their counts that changes sign with the way round is 2·q·spin·(the area between the roads), give or take what is left over. It is the same theorem as the clock's, for the loop that the two roads make. In ticks it holds for any two roads. Read of one neutron, it rests on *there are arrows*, which is put in and under review (docs/AXIOMS.md). -/
+/-- **The neutron's reading, in ticks.** Plain words: one neutron, two roads that part and meet. The part of the gap between their counts that changes sign with the way round is 2·q·spin·(the area between the roads), give or take what is left over. It is the same theorem as the clock's, for the loop that the two roads make. In ticks it holds for any two roads. Read of one neutron, it rests on *Arrow*, that a thing has one, which is put in and under review (docs/AXIOMS.md). -/
 theorem gap_of_two_roads_near_twice_spin_times_area {q spin timeOfTick spread bend : Fraction} (light : 0 < q) (bend_not_below_nought : 0 ≤ bend) (bend_at_most_one : bend ≤ 1) (spread_not_below_nought : 0 ≤ spread) (time_at_least_one : 1 ≤ timeOfTick) (spin_not_below_nought : 0 ≤ spin) {start : Place} {first second : List RoadLeg}
     (run_first : RunBothWays q spin timeOfTick spread bend start first) (run_second : RunBothWays q spin timeOfTick spread bend start second) (meet : endOfRoad start first = endOfRoad start second) :
     -leftover q spin timeOfTick spread bend start (loopOfTwoRoads start first second) ≤ (wayRoundPart first - wayRoundPart second) - 2 * q * spin * areaRound start (loopOfTwoRoads start first second) ∧
@@ -414,7 +414,7 @@ theorem gap_of_two_roads_near_twice_spin_times_area {q spin timeOfTick spread be
   rw [← way_round_part_of_loop_of_two_roads start first second]
   exact way_round_part_near_twice_spin_times_area light bend_not_below_nought bend_at_most_one spread_not_below_nought time_at_least_one spin_not_below_nought (joined_roads_run_both_ways run_first (by rw [meet]; exact road_run_backwards_runs_both_ways run_second))
 
-/-- **The neutron's reading, as an arrow.** A tick turns the arrow (`turn`, put in, and nothing about spin is in it). Run one road forth and the other back, or both the other way round: the arrow of the loop turns further by twice the way-round part. No second rule about spin comes in. Read of a neutron, it rests on *there are arrows*, which is put in and under review (docs/AXIOMS.md). -/
+/-- **The neutron's reading, as an arrow.** A tick turns the arrow (`turn`, put in, and nothing about spin is in it). Run one road forth and the other back, or both the other way round: the arrow of the loop turns further by twice the way-round part. No second rule about spin comes in. Read of a neutron, it rests on *Arrow*, that a thing has one, which is put in and under review (docs/AXIOMS.md). -/
 theorem arrow_turns_by_twice_the_way_round_part {K : Type} [Lean.Grind.CommRing K] {turn : Fraction → K} (turns : MostTicksFromArrows.TurnsAnArrow turn) (loop : List RoadLeg) :
     turn (ticksBack loop) = turn (ticksForth loop) * turn (2 * wayRoundPart loop) := by
   rw [← turns.together]; refine congrArg turn ?_

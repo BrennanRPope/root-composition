@@ -11,10 +11,11 @@
   `AgreesWithFastElectrons`. The first two are targets L5 and Q22 of Reality Check, said here in the project's own fractions;
   that they say the same is proved on the answer sheet, RootCompositionRealityCheck.lean.
 
-  It rests on the crowd rule, proposed and **under review** (docs/AXIOMS.md): a thing left to run on a level is a crowd of
-  arrows, one at every place, all alike for whoever goes along with it. That is `AllAlikeForWhoRunsAlong` of page 4.1.7.8.2,
-  used as it stands. That the arrow turns with the ticks is a hypothesis beside it, `TurnsWithTheTicks`. Why a tick turns the
-  arrow is open.
+  It rests on the crowd rule, proposed and **under review** (docs/AXIOMS.md): a thing has an arrow at each place and moment, and
+  for a thing left alone on a level they match for whoever goes along with it, one carried to the other along links. Here the
+  second half is `AllAlikeForWhoRunsAlong` of page 4.1.7.8.2, used as it stands: the same rule, read from zeros that fit (page
+  4.1.7.11, which also says the stripes for any zeros). That the arrow turns with the ticks, Tick, is a hypothesis beside it,
+  `TurnsWithTheTicks`, under review too. Why a tick turns the arrow is open.
 
   1. One crowd, read twice. `crowd_read_along_time`: followed, the crowd's arrow makes n ticks in the time x.
      `crowd_read_along_space`: at one moment the crowd is y/n ticks out of step for each step sideways.

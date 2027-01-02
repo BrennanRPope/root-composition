@@ -6,7 +6,7 @@
 
 *Picture:* lamps that blink together. Run past them, and they blink slower, and out of step, in a ripple. The slower blinking is relativity. The ripple is the quantum wave.
 
-**What this is.** An acceptance test: a test that rests on measurements, with pass and fail set down before it was tried. There is no hill here and no falling. One count of ticks must give two measured numbers, one for each side: how much slower a moving clock runs, and how far apart an electron's stripes are. **The test is passed, on every line, and five rivals are turned away.** It rests on the crowd rule, that a thing left to run is a crowd of arrows. That rule is proposed, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) and not adopted. Why a tick turns an arrow stays open. The physics is known, a pass was expected, and nothing here is a new prediction. The main file is [`Lean_4_1_7_9__LevelGroundTest.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_9__LevelGroundTest.lean). Parent: [4.1.7](../README.md).
+**What this is.** An acceptance test: a test that rests on measurements, with pass and fail set down before it was tried. There is no hill here and no falling. One count of ticks must give two measured numbers, one for each side: how much slower a moving clock runs, and how far apart an electron's stripes are. **The test is passed, on every line, and five rivals are turned away.** It rests on the crowd rule, that a thing left alone has an arrow at each place and that they match for whoever goes along with it. That rule is proposed, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) and not adopted. Why a tick turns an arrow stays open. The physics is known, a pass was expected, and nothing here is a new prediction. The main file is [`Lean_4_1_7_9__LevelGroundTest.lean`](../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_9__LevelGroundTest.lean). Parent: [4.1.7](../README.md).
 
 > **Names:** *tick* and *mark* are as on [4.1.7](../README.md). An *arrow* is quantum theory's phase, and a *crowd* has one at every place, as on [4.1.7.8.2](../4_1_7_8__two-target-test/4_1_7_8_2__most-ticks-from-arrows/README.md). The *stagger* is how many ticks the crowd is out of step for each step sideways. A *stripe* is one wavelength.
 
@@ -27,7 +27,7 @@ A thing that runs steadily goes a time x and a place y while its own clock makes
 
 *Nothing is left to adjust:* a crowd that keeps the rule, and turns with the ticks, has no other slowing and no other stagger (`crowd_has_one_slowing_and_one_stagger`).
 
-*Where the crowd rule does its work:* across space only. The slowing is 4.1.7's, and comes out for one arrow that is followed. That all arrows are alike for whoever runs along is what sets the stagger, and so the stripes.
+*Where the crowd rule does its work:* across space only, by its second half, *Alike.* The slowing is 4.1.7's, and comes out for one arrow that is followed. That all arrows are alike for whoever runs along is what sets the stagger, and so the stripes.
 
 ## 2. What is measured
 
@@ -48,8 +48,8 @@ In Lean the first two are `MeetsMovingClockTarget` and `MeetsSlowElectronTarget`
 | Piece | Standing |
 |---|---|
 | Legs come in whole ticks; every observer reads the same mark; the mark adds at rest; one speed of light | assumed on 4.1.7 |
-| **The crowd rule:** a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it | **proposed, under review**. It is what is on trial |
-| A tick turns the arrow, and one second of ticks turns it m·c²/h times | put in, beside the crowd rule and not part of it |
+| **The crowd rule.** *Arrow:* a thing has an arrow at each place and moment, read against the zero there. *Alike:* take a thing left alone on a level, and two places at one moment for whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there | **proposed, under review**. It is what is on trial |
+| *Tick:* carried along the road that a thing goes, its arrow turns with its own ticks. One second of ticks turns it m·c²/h times | put in, under review, beside the crowd rule and not part of it |
 | The electron's mass and charge, Planck's constant, light's speed | put in, measured |
 | A voltage V makes each tick take a = 1 + e·V/(m·c²) | put in. Known physics of energy |
 | Arrows staggered alike join alike, so that a stagger shows as stripes, and a crystal sends them back as it does any wave | put in (known: arrows add) |
@@ -58,8 +58,9 @@ In Lean the first two are `MeetsMovingClockTarget` and `MeetsSlowElectronTarget`
 
 This is how those rows are used in the proofs, where the words above leave it open:
 
-- *There are arrows.* The crowd rule's "one at every place" leans on it, and it is under review with the rule. In Lean, something is there: at some event the arrow can be cancelled from a product.
-- *A tick turns the arrow* by shares too, and along the whole crowd. Some number of ticks turns it all the way round.
+- *The words were older when the test was tried:* a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it. The proofs use those. [4.1.7.11](../4_1_7_11__crowd-rule-link-by-link/README.md) shows that on a level, read from zeros that fit, the two are the same, and says the stripes for any zeros (`stagger_along_links_on_a_level`).
+- *Arrow.* In Lean, something is there: at some event the arrow can be cancelled from a product.
+- *Tick:* the arrow turns by shares of a tick too, and along the whole crowd. Some number of ticks turns it all the way round.
 - One tick of a thing's own counts one. That is only a unit.
 
 ## 4. Pass, fail and rivals, set down beforehand

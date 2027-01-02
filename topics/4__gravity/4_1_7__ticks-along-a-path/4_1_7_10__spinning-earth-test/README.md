@@ -13,8 +13,8 @@
 - *Straight legs only.* The proof is for roads made of straight legs, as many as one likes. It isn't yet for smooth curves.
 - *A hidden "now" gets through.* If the whole universe had one true "now", at rest against the stars, with clocks slowed by moving through it, every number here would come out the same. Nothing measured on this page denies it. Only the adopted reading [*a hidden order*](../../../../docs/AXIOMS.md) does: of two steps far apart, neither is first.
 - *Two things are assumed and not explained:* why a tick turns the arrow, and why spin is judged against the stars.
-- *There are arrows* is put in, for the neutron and the atoms: a thing brings an arrow along each of its roads. No adopted text gives a thing arrows. *There are arrows* is [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule, so the quantum half of the pass rests on it. The clocks' half doesn't.
-- *The crowd of arrows isn't tested.* The crowd rule itself, that a thing has an arrow at every place and all are alike, isn't used.
+- *Arrow* and *Tick* are put in, for the neutron and the atoms: a thing brings an arrow along each of its roads, and carried along the road it turns with the thing's own ticks. No adopted text gives a thing arrows. *Arrow* is the first half of the crowd rule, and *Tick* stands beside that rule. Both are [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted), so the quantum half of the pass rests on them. The clocks' half doesn't.
+- *That the arrows are alike isn't tested.* The second half of the crowd rule, *Alike,* isn't used.
 
 > **Names:** *tick* is as on [4.1.7](../README.md), one step of a path's own count. An *arrow* is quantum theory's phase. A *leg* is a straight piece of a road. The *way-round part* of a count is half of what it makes going back less what it makes going forth.
 
@@ -52,8 +52,8 @@ In Lean:
 | Distances in space by Pythagoras | put in: 4.1.7 has one line of space |
 | Turning a corner costs no ticks | assumed on [4.1.7.1](../4_1_7_1__bent-paths/README.md), and borne out by muons in a ring |
 | **Not spinning means not turning against the stars** | **put in. The atoms check it; why it is so isn't explained** |
-| There are arrows: here, a thing brings one along each of its roads | put in, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted) with the crowd rule. That one needs an arrow at every place, which isn't asked here. [4.1.7.8](../4_1_7_8__two-target-test/README.md) and [4.1.7.9](../4_1_7_9__level-ground-test/README.md) rest on both |
-| **A tick turns the arrow**, m·c²/h times a second | **put in, on top of the row above; why isn't explained** |
+| *Arrow:* here, a thing brings one along each of its roads | put in, [under review](../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted). It is the first half of the crowd rule, which has an arrow at each place. That isn't asked here. [4.1.7.8](../4_1_7_8__two-target-test/README.md) and [4.1.7.9](../4_1_7_9__level-ground-test/README.md) rest on both |
+| ***Tick:*** carried along the road that a thing goes, its arrow turns with its own ticks, m·c²/h times a second | **put in, under review, on top of the row above; why isn't explained** |
 | Arrows from two roads add | put in (quantum theory's rule) |
 | **Crystals and lasers add nothing uneven of their own to the arrow** | **put in. For atoms it is disputed whether the arrow counts ticks at all**, or shows how they move against the laser light (Wolf et al. 2011, on [4.1.7.8](../4_1_7_8__two-target-test/README.md#3-what-may-be-used)) |
 | The neutron goes as fast on one road as on the other | to first order: the spin pushes sideways only |
@@ -121,7 +121,7 @@ The test would have been void if one of the first seven had got through all thre
 
 ## Assumptions
 
-- Those of the table in section 2. One of them, *there are arrows*, is under review.
+- Those of the table in section 2. Two of them, *Arrow* and *Tick*, are under review.
 - The legs are run both ways in the same times. Far below light's speed, and an even pace, are conditions in the theorem, with numbers.
 - The speeds that go into the leftover are read off the devices, and that last arithmetic is in the checks, not in Lean.
 - Nothing adopted rests on this page: no axiom, no core result, no row of [claims.csv](../../../../docs/claims.csv) and no Reality Check score.
@@ -130,7 +130,7 @@ The test would have been void if one of the first seven had got through all thre
 
 - Smooth curves: a limit, or a bound for a curve between two roads of straight legs.
 - A clock carried round, on the ground, in the air or in orbit, with a printed error of a few percent on the spin's share alone. It would sharpen the relativity side.
-- A crowd of arrows all alike round a spinning ring has to come back to itself, so its leftover has to be a whole number of turns. Superfluids step like that when they are spun (known). A test of that kind could put the crowd rule on trial.
+- A crowd of arrows all alike round a spinning ring has to come back to itself, so its leftover has to be a whole number of turns. Superfluids step like that when they are spun (known). A test of that kind could put the crowd rule's second half, *Alike,* on trial. As worded now, though, *Alike* is about a level and doesn't reach all the way round a spinning thing ([4.1.7.11](../4_1_7_11__crowd-rule-link-by-link/README.md#4-what-is-settled-and-what-stays-open)), so it would first have to be said how it goes on there.
 - Whether the *size* of the leftover can come from what the theory already says of loops: that a turn held round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 ## Files

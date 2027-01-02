@@ -8,7 +8,11 @@
 
 **What this is.** [The page before](../4_1_7_8_1__height-in-the-count/README.md) assumes that a thing left to run takes the road on which it counts the most ticks. Does that follow from quantum arrows, which turn with the ticks and add over the roads? **In part.** For the roads used there it comes out exactly, in Lean, once one more quantum rule is named:
 
-> **The crowd rule** (proposed, **[under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted)**). A thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it.
+> **The crowd rule** (proposed, **[under review](../../../../../docs/AXIOMS.md#under-review-proposed-axioms-not-adopted)**).
+> **Arrow.** A thing has an arrow at each place and moment, read against the zero there.
+> **Alike.** Take a thing left alone on a level, and two places at one moment for whoever goes along with it. Carried by any way of links from one to the other, its arrow matches the one there.
+
+This page was written with an older wording, without links: *a thing left to run on a level is a crowd of arrows, one at every place, all alike for whoever goes along with it*. [4.1.7.11](../../4_1_7_11__crowd-rule-link-by-link/README.md) shows that on a level, read from zeros that fit, the two are the same. So everything below stands for arrows read from such zeros, on each of the two levels by itself, and *all alike* is meant so.
 
 It is not an axiom, and nothing adopted rests on it. The physics is known. The main file is [`Lean_4_1_7_8_2__MostTicksFromArrows.lean`](../../../../../lean-causal-composition/CausalComposition/Topics/Lean_4_1_7_8_2__MostTicksFromArrows.lean). Parent: [4.1.7.8](../README.md).
 
@@ -20,17 +24,17 @@ It is not an axiom, and nothing adopted rests on it. The physics is known. The m
 
 | Floor | Piece | In Lean |
 |---|---|---|
-| Ground | **There are arrows:** a thing has an arrow at each place and each moment | the crowd itself, `crowd : V → K` |
-| First, side by side | **The crowd rule:** all alike for whoever goes along | `AllAlikeForWhoRunsAlong`, which takes a crowd and a leg, no count and no turn |
-| First, side by side | **A tick turns the arrow** | `TurnsAnArrow` and `TurnsWithTheTicks`, which take the turn and the count, and don't ask that arrows be alike |
+| Ground | ***Arrow:*** a thing has an arrow at each place and moment | the crowd itself, `crowd : V → K`, as read from zeros that fit |
+| First, side by side | ***Alike:*** all alike for whoever goes along | `AllAlikeForWhoRunsAlong`, which takes a crowd and a leg, no count and no turn |
+| First, side by side | ***Tick:*** along the road that a thing goes, its arrow turns with its own ticks | `TurnsAnArrow` and `TurnsWithTheTicks`, which take the turn and the count, and don't ask that arrows be alike |
 | Second, on both | **A thing runs only balanced roads,** and so the most ticks and the two targets | `arrows_run_only_balanced_roads`, which takes both, and with them that the arrows of all roads down the ramp add |
 
-Both pieces on the first floor need arrows, and neither needs the other. Arrows that all point one way and never turn keep the crowd rule and not the other. Arrows that turn with the ticks, but start out pointing every which way from place to place, do the reverse (both by hand). The ground floor is put in too, and is under review with the rule. No adopted text on [the axioms page](../../../../../docs/AXIOMS.md) gives a thing arrows. The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. A proposal under review, *an event's action turns the arrow*, is close to *a tick turns the arrow*. For whole ticks it would give it. For shares of a tick it wouldn't, so the two are kept apart.
+Both pieces on the first floor need arrows, and neither needs the other. Arrows that all point one way and never turn keep *Alike* and not *Tick*. Arrows that turn with the ticks, but start out pointing every which way from place to place, do the reverse (both by hand). The ground floor is put in too, and is under review with the rule. No adopted text on [the axioms page](../../../../../docs/AXIOMS.md) gives a thing arrows. The nearest are axiom 2b, by which each point has a turn and a size of its own, and claim C161, which reads a cell's value now and before as one arrow. By core result 2.9 such values are complex. But those are a point's, and a point isn't a particle. A proposal under review, *an event's action turns the arrow*, is close to *Tick*. For whole ticks it would give it, if a tick is an event, which is open. For shares of a tick it wouldn't, so the two are kept apart.
 
 | Step | Picture | Equation | Standing |
 |---|---|---|---|
-| All arrows alike for whoever goes along | a field of clocks set alike; seen from the ground, if it runs, they are staggered | crowd(event + step) = crowd(event) for a step that takes the runner no time | **the crowd rule, under review** (`AllAlikeForWhoRunsAlong`) |
-| Along the run the arrow turns with the ticks | the hand goes round | turned by count(tick) for each own tick | allowed in [the test](../README.md#3-what-may-be-used), and no part of the crowd rule (`TurnsWithTheTicks`) |
+| All arrows alike for whoever goes along | a field of clocks set alike; seen from the ground, if it runs, they are staggered | crowd(event + step) = crowd(event) for a step that takes the runner no time | ***Alike,* under review** (`AllAlikeForWhoRunsAlong`) |
+| Along the run the arrow turns with the ticks | the hand goes round | turned by count(tick) for each own tick | *Tick,* under review. Allowed in [the test](../README.md#3-what-may-be-used), and no part of the crowd rule (`TurnsWithTheTicks`) |
 | At a post | a running crowd brings more turns | turns in a time t: count(tick)·γ·t (`crowd_turns_at_a_post`) | follows |
 | Down the ramp the arrows of all roads add | each road brings the turn of a moment ago | sum turned = turned sum (`turning_is_kept_down_the_ramp`) | allowed in the test |
 | So | both posts see the same | count(high)·γ(high) = count(low)·γ(low) (`arrows_run_only_balanced_roads`) | follows, exactly |
@@ -86,12 +90,12 @@ Set down beforehand: a pass needed the allowed pieces alone; a part pass, one mo
 
 ## Assumptions
 
-- **There are arrows:** a thing has one at each place and each moment. Everything below rests on it.
-- **The crowd rule, proposed and under review:** all arrows alike for whoever goes along. Relatives are put in elsewhere as well: the smooth start of [4.1.7.5](../../4_1_7_5__near-zigzags-decide/README.md), and the even crowd of [3.4.2.3](../../../../3__quantum/3_4_2__quantum-action/3_4_2_3__middle-of-a-crowd/README.md) (for slow things and straight pulls). *An idealization:* a crowd over all places has one exact speed. A real thing's crowd is wide but bounded, with a small spread of speeds.
-- **Allowed in the test:** a tick turns the arrow by a set amount, here also by shares of a tick; arrows from different roads add.
+- ***Arrow,* proposed and under review:** a thing has an arrow at each place and moment. Everything below rests on it.
+- ***Alike,* proposed and under review:** all arrows alike for whoever goes along, read from zeros that fit. Relatives are put in elsewhere as well: the smooth start of [4.1.7.5](../../4_1_7_5__near-zigzags-decide/README.md), and the even crowd of [3.4.2.3](../../../../3__quantum/3_4_2__quantum-action/3_4_2_3__middle-of-a-crowd/README.md) (for slow things and straight pulls). *An idealization:* a crowd over all places has one exact speed. A real thing's crowd is wide but bounded, with a small spread of speeds.
+- **Allowed in the test:** *Tick,* under review too: a tick turns the arrow by a set amount, here also by shares of a tick. And arrows from different roads add.
 - **From 4.1.7:** its four assumptions.
 - **How arrows meet height:** the arrow turns with the count at its height. A road down the ramp multiplies an arrow by one fixed number. On the ground there is one crowd with one speed. Both posts go by one time.
-- **As on the page before:** the ramp is the same at every moment. Here that is asked of every road down it.
+- **As on the page before:** the ramp is the same at every moment. Here that is asked of every road down it, and said from zeros that fit on each level.
 - Something arrives: the arrows at the foot don't add to nought.
 - For the two targets: things fall as measured, and the neutron's arrow counts ticks as a clock does, which is put in by hand and [disputed](../README.md#3-what-may-be-used).
 
@@ -101,8 +105,7 @@ Set down beforehand: a pass needed the allowed pieces alone; a part pass, one mo
 - A reason why the arrows of a thing left alone come to be alike.
 - Which rule takes one from the turning at posts to where a thing is found.
 - How the rule goes with the adopted reading that a particle passes from point to neighbour.
-- How an arrow at one place is compared with one at another. By axiom 2b no zero is shared, so *all alike* says something only once that is given.
-- How the rule goes with finitely many points (axioms 1a and 2a). With an arrow at every place it can hold only as a limit.
+- How nearly the rule holds on finitely many points (axioms 1a and 2a). On [4.1.7.11](../../4_1_7_11__crowd-rule-link-by-link/README.md) it can be said there, but for few speeds. How an arrow at one place is compared with one at another, open here before, is settled on a level there.
 
 ## Files
 
