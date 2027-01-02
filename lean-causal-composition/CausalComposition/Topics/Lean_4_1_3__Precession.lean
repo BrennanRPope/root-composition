@@ -60,7 +60,10 @@ def Q.mul (a b : Q) : Q :=
 def Q.nsq (a : Q) : Moves.Fraction := a.w * a.w + a.x * a.x + a.y * a.y + a.z * a.z
 
 /-- The circle operation on quaternions: a ∘ₖ b = a + b + k·ab. -/
-def circ (k : Moves.Fraction) (a b : Q) : Q := Q.add (Q.add a b) (Q.smul k (Q.mul a b))
+def circ (k : Moves.Fraction) : Q → Q → Q := @CircleOp.composeWithCrossTerm Q ⟨Q.add⟩ fun a b => Q.smul k (Q.mul a b)
+
+/-- The operation in the named pieces of a quaternion. -/
+theorem circ_eq_add_add_smul_mul (k : Moves.Fraction) (a b : Q) : circ k a b = Q.add (Q.add a b) (Q.smul k (Q.mul a b)) := rfl
 
 /-- The lift 1 + k·a. -/
 def lift (k : Moves.Fraction) (a : Q) : Q := Q.add Q.one (Q.smul k a)
@@ -71,14 +74,14 @@ theorem Q.mul_assoc (a b c : Q) : Q.mul (Q.mul a b) c = Q.mul a (Q.mul b c) := b
 /-- The lift survives non-commutativity. -/
 theorem lift_circ (k : Moves.Fraction) (a b : Q) :
     lift k (circ k a b) = Q.mul (lift k a) (lift k b) := by
-  ext <;> simp [lift, circ, Q.add, Q.smul, Q.mul, Q.one] <;> constructive_ring
+  ext <;> simp [lift, circ_eq_add_add_smul_mul, Q.add, Q.smul, Q.mul, Q.one] <;> constructive_ring
 
 theorem circ_assoc (k : Moves.Fraction) (a b c : Q) :
     circ k (circ k a b) c = circ k a (circ k b c) := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
+  ext <;> simp [circ_eq_add_add_smul_mul, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 theorem circ_zero (k : Moves.Fraction) (a : Q) : circ k a ⟨0, 0, 0, 0⟩ = a := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
+  ext <;> simp [circ_eq_add_add_smul_mul, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 1. Swap = turn -/
 
@@ -91,7 +94,7 @@ theorem swap_is_turn (k : Moves.Fraction) (a b : Q) :
 /-- The swap's size is k times the commutator. -/
 theorem swap_diff (k : Moves.Fraction) (a b : Q) :
     Q.sub (circ k a b) (circ k b a) = Q.smul k (Q.sub (Q.mul a b) (Q.mul b a)) := by
-  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul] <;> constructive_ring
+  ext <;> simp [circ_eq_add_add_smul_mul, Q.add, Q.sub, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 2. The 90 degrees: the commutator of two directions is twice their cross product -/
 
@@ -109,7 +112,7 @@ theorem pure_commutator (a b c d e f : Moves.Fraction) :
 theorem swap_pure (k a b c d e f : Moves.Fraction) :
     Q.sub (circ k (pure a b c) (pure d e f)) (circ k (pure d e f) (pure a b c))
       = Q.smul (2 * k) (cross3 (pure a b c) (pure d e f)) := by
-  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul, cross3, pure] <;> constructive_ring
+  ext <;> simp [circ_eq_add_add_smul_mul, Q.add, Q.sub, Q.smul, Q.mul, cross3, pure] <;> constructive_ring
 
 /-- The cross product of u and v is at right angles to u. -/
 theorem cross_perp_left (u v : Q) : dot3 u (cross3 u v) = 0 := by
@@ -133,7 +136,7 @@ theorem swap_keeps_size (k : Moves.Fraction) (a b : Q) :
 
 theorem collinear_commute (k r s : Moves.Fraction) (c : Q) :
     circ k (Q.smul r c) (Q.smul s c) = circ k (Q.smul s c) (Q.smul r c) := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
+  ext <;> simp [circ_eq_add_add_smul_mul, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 5. Rodrigues: the corner splits into the plane dial (dot) and the tilt (cross) -/
 

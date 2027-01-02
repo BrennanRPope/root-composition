@@ -3442,7 +3442,8 @@ theorem tripled_symmetry_is_the_tetrahedron :
       orderProfile (sl23.map m3order) = [1, 1, 8, 6, 8] := by decide +kernel
 
 /-- The operation a ∘ₖ b = a + b + k·ab on Eisenstein numbers. -/
-def eisCirc (k a b : EisWhole) : EisWhole := eisAdd (eisAdd a b) (eisMul k (eisMul a b))
+def eisCirc (k : EisWhole) : EisWhole → EisWhole → EisWhole :=
+  @CircleOp.composeWithCrossTerm _ ⟨eisAdd⟩ fun a b => eisMul k (eisMul a b)
 
 /-- The dial λ = 1 − ω, the prime over 3. -/
 def lambdaDial : EisWhole := (1, -1)

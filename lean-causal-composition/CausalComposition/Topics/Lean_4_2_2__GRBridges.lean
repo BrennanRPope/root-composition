@@ -52,18 +52,21 @@ theorem boost_norm (b : Moves.Fraction) : (1 + b) * (1 - b) = 1 - b * b := by co
 open TwoByTwoMatrix (one add mul)
 
 /-- The sandwich circle operation: a + b + a·k·b. -/
-def sand (k a b : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := add (add a b) (mul (mul a k) b)
+def sand : TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int := CircleOp.circK
+theorem sand_eq_add_add_mul_mul (k a b : TwoByTwoMatrix Int) : sand k a b = add (add a b) (mul (mul a k) b) := rfl
 /-- The front-loaded circle operation: a + b + k·a·b. -/
-def front (k a b : TwoByTwoMatrix Int) : TwoByTwoMatrix Int := add (add a b) (mul k (mul a b))
+def front (k : TwoByTwoMatrix Int) : TwoByTwoMatrix Int → TwoByTwoMatrix Int → TwoByTwoMatrix Int :=
+  CircleOp.composeWithCrossTerm fun a b => mul k (mul a b)
+theorem front_eq_add_add_mul_mul (k a b : TwoByTwoMatrix Int) : front k a b = add (add a b) (mul k (mul a b)) := rfl
 
 /-- **The lift holds for every matrix weight k:** 1 + k(a ◯ b) = (1 + k a)(1 + k b). -/
 theorem sand_lift (k a b : TwoByTwoMatrix Int) :
     add one (mul k (sand k a b)) = mul (add one (mul k a)) (add one (mul k b)) := by
-  apply TwoByTwoMatrix.ext <;> simp [sand, add, mul, one] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp [sand_eq_add_add_mul_mul, add, mul, one] <;> constructive_ring
 
 /-- **The sandwich law is associative for every k.** -/
 theorem sand_assoc (k a b c : TwoByTwoMatrix Int) : sand k (sand k a b) c = sand k a (sand k b c) := by
-  apply TwoByTwoMatrix.ext <;> simp [sand, add, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp [sand_eq_add_add_mul_mul, add, mul] <;> constructive_ring
 
 /-- The front-loaded law fails associativity for a non-central weight (explicit witness). -/
 theorem front_not_assoc :
@@ -73,7 +76,7 @@ theorem front_not_assoc :
 /-- A central (scalar) weight makes the front-loaded law agree with the sandwich law. -/
 theorem front_eq_sand_scalar (s : Int) (a b : TwoByTwoMatrix Int) :
     front ⟨s, 0, 0, s⟩ a b = sand ⟨s, 0, 0, s⟩ a b := by
-  apply TwoByTwoMatrix.ext <;> simp [front, sand, add, mul] <;> constructive_ring
+  apply TwoByTwoMatrix.ext <;> simp [front_eq_add_add_mul_mul, sand_eq_add_add_mul_mul, add, mul] <;> constructive_ring
 
 /-! ## 3. Schur's factor -/
 

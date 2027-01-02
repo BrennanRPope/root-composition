@@ -377,7 +377,7 @@ inductive PolyTerm (R : Type) where
 
 variable {R : Type} [CommRing R]
 
-def circ (k a b : R) : R := a + b + k * a * b
+def circ : R → R → R → R := CircleOp.circK
 
 def OpTerm.eval (ρ : Nat → R) : OpTerm R → R
   | .var i => ρ i
@@ -400,7 +400,7 @@ theorem OpTerm.toPoly_eval (ρ : Nat → R) : ∀ t : OpTerm R, t.toPoly.eval ρ
   | .var _ => rfl
   | .num _ => rfl
   | .op k s t => by
-      simp only [OpTerm.toPoly, PolyTerm.eval, OpTerm.eval, circ, toPoly_eval ρ s, toPoly_eval ρ t]
+      simp only [OpTerm.toPoly, PolyTerm.eval, OpTerm.eval, circ, CircleOp.circK, toPoly_eval ρ s, toPoly_eval ρ t]
       constructive_arith
 
 /-- Every polynomial term is an operation term on dials 0 and 1 with the numbers 1 and −1:
@@ -415,10 +415,10 @@ theorem PolyTerm.toOp_eval (ρ : Nat → R) : ∀ p : PolyTerm R, p.toOp.eval ρ
   | .var _ => rfl
   | .num _ => rfl
   | .add s t => by
-      simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, toOp_eval ρ s, toOp_eval ρ t]
+      simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, CircleOp.circK, toOp_eval ρ s, toOp_eval ρ t]
       constructive_arith
   | .mul s t => by
-      simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, toOp_eval ρ s, toOp_eval ρ t]
+      simp only [PolyTerm.toOp, OpTerm.eval, PolyTerm.eval, circ, CircleOp.circK, toOp_eval ρ s, toOp_eval ρ t]
       constructive_arith
 
 /-- Uses only dials 0 and 1. -/
@@ -476,7 +476,7 @@ theorem wall_absorbs_term (ρ : Nat → Int) (i : Nat) (hi : ρ i = -1) :
       obtain ⟨⟨hk, hs⟩, ht⟩ := h1
       subst hk
       simp only [occurs, Bool.or_eq_true] at h2
-      simp only [OpTerm.eval, circ]
+      simp only [OpTerm.eval, circ, CircleOp.circK]
       rcases h2 with h | h
       · rw [wall_absorbs_term ρ i hi s hs h]; constructive_ring
       · rw [wall_absorbs_term ρ i hi t ht h]; constructive_ring

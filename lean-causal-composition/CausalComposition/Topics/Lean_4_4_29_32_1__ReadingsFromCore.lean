@@ -63,7 +63,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ReadingsFromCore
 open Lean.Grind
-open CircleOp.LawNonComm (circN)
+open CircleOp.LawNonComm (circN circN_eq_add_add_mul)
 
 set_option linter.unusedSectionVars false
 
@@ -94,7 +94,7 @@ theorem quarter_needs_value (k b : R) (hk : ∀ x : R, k * x = x * k)
     (h : ∀ a : R, 1 + k * circN k (circN k a b) b = -(1 + k * a)) :
     (1 + k * b) * (1 + k * b) = -1 := by
   have h0 := h 0
-  have z : circN k 0 b = b := by unfold circN; constructive_arith
+  have z : circN k 0 b = b := by simp only [circN_eq_add_add_mul]; constructive_arith
   rw [z, CircleOp.LawNonComm.lift k b b hk] at h0
   rw [h0]; constructive_arith
 
@@ -103,7 +103,7 @@ theorem quarter_needs_value (k b : R) (hk : ∀ x : R, k * x = x * k)
 theorem dial_on_rung (k : R) (S : R → Prop) (hsub : ∀ x y, S x → S y → S (x - y)) (h1 : S 1)
     (hcl : ∀ a b, S a → S b → S (circN k a b)) : S k := by
   have h2 := hsub _ _ (hsub _ _ (hcl 1 1 h1 h1) h1) h1
-  have e : circN k 1 1 - 1 - 1 = k := by unfold circN; constructive_arith
+  have e : circN k 1 1 - 1 - 1 = k := by simp only [circN_eq_add_add_mul]; constructive_arith
   rw [e] at h2; exact h2
 end Steps
 
@@ -161,7 +161,8 @@ section Plane
 /-- Complex numbers as integer pairs: product, sum, the operation at dial 1, and the quarter turn z ↦ i·z. -/
 def cmul (a b : Int × Int) : Int × Int := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + a.2 * b.1)
 def cadd (a b : Int × Int) : Int × Int := (a.1 + b.1, a.2 + b.2)
-def ccirc (a b : Int × Int) : Int × Int := cadd (cadd a b) (cmul a b)
+def ccirc : Int × Int → Int × Int → Int × Int := @CircleOp.composeWithCrossTerm _ ⟨cadd⟩ cmul
+theorem ccirc_eq_cadd_cadd_cmul (a b : Int × Int) : ccirc a b = cadd (cadd a b) (cmul a b) := rfl
 def turn (z : Int × Int) : Int × Int := cmul (0, 1) z
 
 /-- 3a. i·i = −1. -/
@@ -172,7 +173,7 @@ theorem i_clock_four : cmul (cmul (0, 1) (0, 1)) (cmul (0, 1) (0, 1)) = (1, 0) :
 
 /-- 3c. Composing with the value i − 1 multiplies every slope 1 + z by i: the quarter turn is a step. -/
 theorem i_step_turns (x y : Int) : cadd (1, 0) (ccirc (x, y) (-1, 1)) = cmul (cadd (1, 0) (x, y)) (0, 1) := by
-  simp only [cadd, ccirc, cmul, Prod.mk.injEq]; constructor <;> constructive_linarith_cases
+  simp only [ccirc_eq_cadd_cadd_cmul, cadd, cmul, Prod.mk.injEq]; constructor <;> constructive_linarith_cases
 
 /-- 3d. The quarter turn moves values along the operation but isn't one of its symmetries:
     i·(1 ∘ 1) ≠ (i·1) ∘ (i·1). -/
@@ -185,12 +186,12 @@ section Pair
 variable {R : Type} [CommRing R]
 
 /-- The operation on one-number values. -/
-def circ (k a b : R) : R := a + b + k * a * b
+def circ : R → R → R → R := CircleOp.circK
 
 /-- 4a. Side by side, a value at A is (a, 0) and one at B is (0, b); the operation works place by place, so
     across the cells it is a ∘ 0 = a and 0 ∘ b = b: the pair (a, b), a plain sum, whatever the dial. -/
 theorem side_by_side_flat (k a b : R) : circ k a 0 = a ∧ circ k 0 b = b := by
-  unfold circ; constructor <;> constructive_arith
+  unfold circ CircleOp.circK; constructor <;> constructive_arith
 
 /-- 4b. The meeting's curved part Re(x·y) = x₁y₁ − x₂y₂ is no straight-line function of the side-by-side
     record (x₁, x₂, y₁, y₂), even allowing a constant. -/
@@ -292,7 +293,7 @@ theorem J_sq : mul (mJ : TwoByTwoMatrix R) mJ = smul (-1) one := by
 theorem circ_stretch_gap (k a b d e f g : R) :
     sub (TwoByTwoMatrix.circK k (stretch a b d) (stretch e f g)) (TwoByTwoMatrix.circK k (stretch e f g) (stretch a b d))
       = smul (k * (b * (e - g) + f * (d - a))) mJ := by
-  simp only [sub, TwoByTwoMatrix.circK, add, mul, stretch, smul, mJ, TwoByTwoMatrix.mk.injEq]
+  simp only [sub, TwoByTwoMatrix.circK_eq_add_add_smul_mul, add, mul, stretch, smul, mJ, TwoByTwoMatrix.mk.injEq]
   refine ⟨by constructive_arith, by constructive_arith, by constructive_arith, by constructive_arith⟩
 
 -- 5h, every commutator has trace 0, is the shared matrix's `CircleOp.TwoByTwoMatrix.trace_mul_sub_mul_eq_zero`.
