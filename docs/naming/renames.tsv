@@ -612,7 +612,7 @@ math	CircleOp.QuadraticPair.normOnDials_mulOnDials	CircleOp.QuadraticNumber.norm
 math	CircleOp.QuadraticPair.normOnDials_ofValue	CircleOp.QuadraticNumber.norm_of_value_equal_generator	Jan 2, 2027	N(1 + x·ε) = 1 + k·x + d·x²
 math	CircleOp.normOnDials_aggregateState	CircleOp.norm_of_aggregate_state_equal_product_of_generators	Jan 2, 2027	the state's norm is the product of the elements' generators
 math	TwoBaseLetters.finalize_mulOnDials	CircleOp.QuadraticNumber.finalize_mul	Jan 2, 2027	read the product as one value, and it is the two values composed on the two dials
-math	ChebyshevCircle.powOnDials_unit	ChebyshevCircle.turns_on_unit_circle_equal_shadow_beside_count	Jan 2, 2027	an arrow on the circle turned n times is (Tₙ(re), im·Uₙ(re))
+math	ChebyshevCircle.powOnDials_unit	ChebyshevCircle.turns_on_unit_circle_equal_shadow_beside_height	Jan 2, 2027	an arrow on the circle turned n times is (Tₙ(re), im·Uₙ(re))
 math	ChebyshevCircle.normOnDials_shadow	ChebyshevCircle.norm_mk_one_eq_one	Jan 2, 2027	the arrow with shadow u is on the circle of the dial 1 − u²
 math	ChebyshevCircle.normOnDials_powOnDials_shadow	ChebyshevCircle.norm_pow_mk_one_eq_one	Jan 2, 2027	turning keeps the arrow on the circle
 math	ChebyshevCircle.normOnDials_arrow	ChebyshevCircle.norm_arrow	Jan 2, 2027	every arrow has length 1
@@ -629,4 +629,4 @@ physics	Genetics.lens_kosambi	Genetics.composeOnTwoDials_zero_neg_four_eq_add_di
 physics	NeuroScience.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
 physics	NeuroScience.lens_dial	NeuroScience.composeOnTwoDials_zero_eq_add_add_mul	Jan 2, 2027	with no second dial, two inputs compose on dial k: a + b + k·ab
 physics	NeuroScience.twoport_lens	NeuroScience.mul_add_mul_eq_composeOnTwoDials	Jan 2, 2027	two synapses on any passive network compose on two dials
-math	DialSweep.dial_lens	DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU	Jan 2, 2027	two dial matrices in a row are one, at the value composed on two dials
+math	DialSweep.dial_lens	DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU_of_one_sub_mul_ne_zero	Jan 2, 2027	two dial matrices in a row are one, at the value composed on two dials

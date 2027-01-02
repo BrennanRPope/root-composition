@@ -7,7 +7,7 @@
 
   **The view.** Put an arrow (u, y) on the unit circle and turn it n times by its own angle. Its shadow on the floor, which
   started at u, is now at Tₙ(u): Chebyshev's polynomial is "compose n times, look from the side". The height is y times the
-  running count Uₙ(u), Lucas's sequence with P = 2u, Q = 1 (`turns_on_unit_circle_equal_shadow_beside_count`). An arrow is a number (re, im) on the dials
+  running count Uₙ(u), Lucas's sequence with P = 2u, Q = 1 (`turns_on_unit_circle_equal_shadow_beside_height`). An arrow is a number (re, im) on the dials
   k = 0, d, and "on the circle" means its norm re² + d·im² is 1; nothing needs a square root or an angle, so the view
   works over every commutative ring.
 
@@ -74,7 +74,7 @@ theorem cheb_lucas_step (u : R) : ∀ n, cheb u (n + 1) = u * cheb u n - (1 - u 
     Formal: if re² + d·im² = 1 then (re, im)ⁿ = (Tₙ(re), im·Uₙ(re)) on dials 0 and d, in any commutative ring.
     Standard terms: Tₙ(cos θ) = cos nθ and sin nθ = sin θ·Uₙ₋₁(cos θ); de Moivre's formula at d = 1; solutions of Pell's
     equation at negative d. -/
-theorem turns_on_unit_circle_equal_shadow_beside_count {d : R} (w : QuadraticNumber 0 d) (norm_one : w.norm = 1) : ∀ n : Nat,
+theorem turns_on_unit_circle_equal_shadow_beside_height {d : R} (w : QuadraticNumber 0 d) (norm_one : w.norm = 1) : ∀ n : Nat,
     w ^ n = ⟨cheb w.re n, w.im * lucas (2 * w.re) 1 n⟩
   | 0 => QuadraticNumber.ext rfl (by show (0 : R) = w.im * 0; constructive_ring)
   | n + 1 => by
@@ -82,7 +82,7 @@ theorem turns_on_unit_circle_equal_shadow_beside_count {d : R} (w : QuadraticNum
     have hd : d * w.im * w.im = 1 - w.re * w.re := by
       calc d * w.im * w.im = w.norm - w.re * w.re := by unfold norm; constructive_ring
         _ = _ := by rw [norm_one]
-    rw [Semiring.pow_succ, turns_on_unit_circle_equal_shadow_beside_count w norm_one n, h1, h2]
+    rw [Semiring.pow_succ, turns_on_unit_circle_equal_shadow_beside_height w norm_one n, h1, h2]
     refine QuadraticNumber.ext ?_ (by simp only [mul_im]; constructive_ring)
     show cheb w.re n * w.re - d * (w.im * lucas (2 * w.re) 1 n) * w.im =
       w.re * cheb w.re n - (1 - w.re * w.re) * lucas (2 * w.re) 1 n
@@ -103,7 +103,7 @@ theorem norm_pow_mk_one_eq_one (u : R) : ∀ n : Nat, ((⟨u, 1⟩ : QuadraticNu
 theorem cheb_sq_add (u : R) (n : Nat) :
     cheb u n * cheb u n + (1 - u * u) * (lucas (2 * u) 1 n * lucas (2 * u) 1 n) = 1 := by
   have h := norm_pow_mk_one_eq_one u n
-  rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_mk_one_eq_one u) n] at h
+  rw [turns_on_unit_circle_equal_shadow_beside_height _ (norm_mk_one_eq_one u) n] at h
   refine Eq.trans ?_ h; unfold norm; dsimp only; constructive_ring
 
 /-- **Chebyshev's polynomials compose by multiplying their numbers**: Tₘ(Tₙ(u)) = Tₙₘ(u), for all m and n, in any
@@ -114,8 +114,8 @@ theorem cheb_sq_add (u : R) (n : Nat) :
     T₂ ∘ T₃ = T₆, `Dynamics.double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order`.) -/
 theorem cheb_cheb (u : R) (m n : Nat) : cheb (cheb u n) m = cheb u (n * m) := by
   have h := (pow_mul_R (⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)) n m).symm
-  rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_mk_one_eq_one u) (n * m), turns_on_unit_circle_equal_shadow_beside_count _ ?_ m] at h
-  · rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_mk_one_eq_one u) n] at h
+  rw [turns_on_unit_circle_equal_shadow_beside_height _ (norm_mk_one_eq_one u) (n * m), turns_on_unit_circle_equal_shadow_beside_height _ ?_ m] at h
+  · rw [turns_on_unit_circle_equal_shadow_beside_height _ (norm_mk_one_eq_one u) n] at h
     exact congrArg QuadraticNumber.re h
   · exact norm_pow_mk_one_eq_one u n
 
@@ -123,8 +123,8 @@ theorem cheb_cheb (u : R) (m n : Nat) : cheb (cheb u n) m = cheb u (n * m) := by
 theorem lucas_cheb (u : R) (m n : Nat) :
     lucas (2 * u) 1 (n * m) = lucas (2 * u) 1 n * lucas (2 * cheb u n) 1 m := by
   have h := (pow_mul_R (⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)) n m).symm
-  rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_mk_one_eq_one u) (n * m), turns_on_unit_circle_equal_shadow_beside_count _ ?_ m] at h
-  · rw [turns_on_unit_circle_equal_shadow_beside_count _ (norm_mk_one_eq_one u) n] at h
+  rw [turns_on_unit_circle_equal_shadow_beside_height _ (norm_mk_one_eq_one u) (n * m), turns_on_unit_circle_equal_shadow_beside_height _ ?_ m] at h
+  · rw [turns_on_unit_circle_equal_shadow_beside_height _ (norm_mk_one_eq_one u) n] at h
     have h := congrArg QuadraticNumber.im h
     dsimp only at h
     calc lucas (2 * u) 1 (n * m) = 1 * lucas (2 * u) 1 (n * m) := by constructive_ring

@@ -205,7 +205,7 @@ theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :
 
 /-- Composing on two dials comes out of the dial matrix: off the pole 1 − q·ab = 0,
     (I + aU)(I + bU) = (1 − q·ab)·(I + cU) with c = (a + b + k·ab)/(1 − q·ab). -/
-theorem mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU (k q a b : K) (off_pole : 1 - q * a * b ≠ 0) :
+theorem mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU_of_one_sub_mul_ne_zero (k q a b : K) (off_pole : 1 - q * a * b ≠ 0) :
     mul (add one (smul a (dialU k q))) (add one (smul b (dialU k q)))
       = smul (1 - q * a * b)
           (add one (smul ((a + b + k * a * b) / (1 - q * a * b)) (dialU k q))) := by

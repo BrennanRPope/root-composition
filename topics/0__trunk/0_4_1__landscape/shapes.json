@@ -1950,7 +1950,7 @@
      "src": "text"
     },
     {
-     "n": "DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU",
+     "n": "DialSweep.dial_lens",
      "s": "M2.mul (M2.add M2.one (M2.smul a (dialU k q))) (M2.add M2.one (M2.smul b (dialU k q))) = M2.smul (1 - q * a * b) (M2.add M2.one (M2.smul ((a + b + k * a * b) / (1 - q * a * b)) (dialU k q)))",
      "c": "hyper-squash",
      "b": "hyper",

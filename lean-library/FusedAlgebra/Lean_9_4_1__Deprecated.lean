@@ -1807,6 +1807,7 @@ deprecated_alias CircleOp.QuadraticPair.mulOnDials_ofValue := CircleOp.Quadratic
 deprecated_alias CircleOp.QuadraticPair.normOnDials_mulOnDials := CircleOp.QuadraticNumber.norm_of_product_equal_product_of_norms since "2027-01-02"
 deprecated_alias CircleOp.QuadraticPair.normOnDials_ofValue := CircleOp.QuadraticNumber.norm_of_value_equal_generator since "2027-01-02"
 deprecated_alias CircleOp.normOnDials_aggregateState := CircleOp.norm_of_aggregate_state_equal_product_of_generators since "2027-01-02"
+deprecated_alias DialSweep.dial_lens := DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU_of_one_sub_mul_ne_zero since "2027-01-02"
 deprecated_alias DialPointProcesses.lens := CircleOp.composeOnTwoDials on Moves.Fraction since "2027-01-02"
 deprecated_alias LogicSets.lens := CircleOp.composeOnTwoDials on Moves.Fraction since "2027-01-02"
 deprecated_alias StatFused.lens := CircleOp.composeOnTwoDials since "2027-01-02"
