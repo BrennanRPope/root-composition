@@ -1,4 +1,4 @@
-"""The picture for 5.1.1.1 (links that tick): five steps, each with its shape and its equation. Run by hand: python3 figures.py (needs Pillow)."""
+"""The picture for 5.1.1.1 (links that tick): the demands and what they leave, each with its shape and its equation. Run by hand: python3 figures.py (needs Pillow)."""
 import math
 import pathlib
 import sys
@@ -84,4 +84,4 @@ r = Row(4, "5. No direction is special", "next = 2·now − before\n            
 for d in SIDES: r.line([a, plus(a, d), plus(b, d), b], (150, 190, 235), 2)
 for d in SIDES: r.arrow(plus((0, 0), d, .1), plus((0, 0), d, .84), B, 4, .17)
 r.link(a, b)
-save_small(page, HERE / "lt1_five_steps.png")
+save_small(page, HERE / "lt1_what_the_demands_leave.png")

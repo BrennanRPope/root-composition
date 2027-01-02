@@ -6,7 +6,7 @@ import CausalComposition.Topics.Lean_5_1_1_1__LinksThatTick
 
 open LinksThatTick EvenHere
 
-/-- A point of a linkReadings, endless or wrapped, by its two places. -/
+/-- A point of a sheet, endless or wrapped, by its two places. -/
 private def pointAt {C : Type} (x y : C) : Fin 2 → C := fun direction => if direction = 0 then x else y
 
 private instance {n : Nat} {C : Type} [DecidableEq C] : DecidableEq (Fin n → C) := fun u v => decidable_of_iff (∀ i, u i = v i) ⟨funext, fun same i => congrFun same i⟩
@@ -95,3 +95,8 @@ example : ¬ KeepsOwnMotion (fun (_ : Int) (now : Link (Fin 2) Int → Int) link
 -- Links alone: every link at 5 stays at 5. With hands all at 3 and a weight of 2, 5 + 2 · (0 − 5) = −5. New zeros x · x + 10 · y move the hands too: the link along 0 gains 1, and −5 becomes −4.
 #guard linkTick 1 (5 : Int) (fun _ => 5) middleLink = 5 ∧ linkTickPulledByClocks 1 2 (fun _ => 3) (5 : Int) (fun _ => 5) middleLink = -5
 #guard linkTickPulledByClocks 1 2 (fun point => 3 + zeros point) 6 (fun link => 5 + zeroGap zeros link) middleLink = -4
+-- A rule whose zeros may be chosen anew at every tick: the tick with the links in time put back.
+example (strength : Int) : KeepsZerosOfEachTick fun before (now : Link (Fin 2) Int → Int) time_before time_now link => linkTick strength (before + zeroGap time_before link) now link + zeroGap time_now link := by
+  intro zero_before zero_now zero_next before now time_before time_now link
+  have level := pullTowardWaysRound_add_zeroGap zero_now now link
+  simp only [linkTick, level]; simp only [zeroGap]; constructive_ring

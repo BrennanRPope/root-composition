@@ -166,13 +166,13 @@ def shiftPoint (shift point : D → C) : D → C := fun other => point other + s
 /-- A link moved along with the grid. -/
 def shiftLink (shift : D → C) (link : Link D C) : Link D C := (shiftPoint shift link.1, link.2)
 
-/-- Two directions swapDirection. -/
+/-- Two directions traded. -/
 def swapDirection (first second direction : D) : D := if direction = first then second else if direction = second then first else direction
 
-/-- A point with two directions of the grid swapDirection. -/
+/-- A point with two directions of the grid traded. -/
 def swapPoint (first second : D) (point : D → C) : D → C := fun other => point (swapDirection first second other)
 
-/-- A link with two directions of the grid swapDirection. -/
+/-- A link with two directions of the grid traded. -/
 def swapLink (first second : D) (link : Link D C) : Link D C := (swapPoint first second link.1, swapDirection first second link.2)
 
 /-- A point seen in a mirror across one direction. -/
@@ -332,7 +332,7 @@ def NoHalfRound (R : Type) [CommRing R] : Prop := ∀ value : R, value + value =
 variable (no_half_round : NoHalfRound R)
 
 include no_half_round in
-/-- **No rest.** Plain words: read from its other end a link turns over, and a rest wouldn't. Formally: 2·P(0) = 0. -/
+/-- **No rest.** Plain words: read from its other end a link turns over, and a rest wouldn't. Formally: P(0) = −P(0), so 2·P(0) = 0, and P(0) = 0. -/
 theorem pullOf_zero (alike : LooksAlikeFromEverywhere update) (link : Link D C) : pullOf update (fun _ => 0) link = 0 := by
   have quiet : update 0 (fun _ => 0) link = 0 := by
     refine no_half_round _ ?_
@@ -1150,7 +1150,7 @@ end Squares
 
 /-! ## 13. The quantum side: a link's new zeros are an arrow's -/
 
-/-- **An arrow's own zero and a link's new zeros are one change.** -/
+/-- **An arrow's own zero and a link's new zeros are one change.** Plain words: choosing new zeros for the arrows at a link's ends is the change that new zeros make to what the link reads. Formally: turn(A + gap z) = turn(−z(x)) · turn(A) · turn(z(x + i)), at once from turn(a + b) = turn(a) · turn(b). -/
 theorem new_zeros_of_a_link_are_own_zeros_of_arrows_at_its_ends {K : Type} [CommRing K] {turn : R → K} (turn_zero : turn 0 = 1) (turn_add : ∀ a b, turn (a + b) = turn a * turn b) (zero : (D → C) → R) (reading : R) (link : Link D C) :
     turn (reading + zeroGap zero link) = ClockSync.relink ⟨fun point => turn (-zero point), fun point => turn (zero point), fun point => by rw [← turn_add, show zero point + -zero point = 0 by constructive_ring, turn_zero]⟩ (fun _ _ => turn reading) link.1 (forward link.1 link.2) := by
   show _ = turn (-zero link.1) * turn reading * turn (zero (forward link.1 link.2))

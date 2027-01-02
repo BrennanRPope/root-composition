@@ -108,35 +108,72 @@ for d, n, s in [(2, 4, F(1, 3)), (3, 3, F(2, 7))]:
                 ok &= square(c, x, i, j, n) == 2 * f - square(b, x, i, j, n) + s * sum(square(a, step(x, k, n, e), i, j, n) - f for k in range(d) for e in (1, -1))
 say("W1", ok, "what is left over round every square goes on as it went, and is pulled toward the same square one step over, each way in each direction")
 
-# M. Ways of shaking, by plane waves: how many, and how fast long ripples go. Speed in cells a tick.
-def curls(k, s):
-    f = np.array([np.exp(1j * q) - 1 for q in k]); return np.linalg.eigvalsh(s * ((abs(f) ** 2).sum() * np.eye(len(k)) - np.outer(f, f.conj())))
-ways = {d: [int((curls(rng.uniform(.2, 1, d), .1) > 1e-9).sum()) for _ in range(5)] for d in (2, 3, 4)}
-speed = max(abs(2 * math.asin(math.sqrt(curls(q * np.array(u) / np.linalg.norm(u), .25)[-1]) / 2) / q - .5) for q in (1e-3,) for u in ((1, 0, 0), (1, 1, 0), (1, 2, 3)))
-say("M1", all(set(v) == {d - 1} for d, v in ways.items()) and speed < 1e-6, f"a ripple shakes in {ways[2][0]}, {ways[3][0]}, {ways[4][0]} ways in 2, 3, 4 directions. Long ripples go at the root of the strength whichever way they run, within {speed:.0e}: the clocks' own top speed, if the strengths are the same")
-top = {d: max(curls(k, 1.)[-1] for k in itertools.product((0, math.pi / 2, math.pi), repeat=d)) for d in (2, 3)}
-say("M2", all(abs(top[d] - 4 * d) < 1e-9 for d in top), "the sharpest ripple needs strength times 4 times the number of directions to be at most 4, or it runs away: at most a half in two directions, a third in three, as for clocks")
+# M. Ripples, from the pull itself: lay a wave of one wave number on the links of the endless grid, and read what the pull makes of it.
+class Wave:
+    def __init__(self, k, i): self.k, self.i = k, i
+    def __getitem__(self, l): return np.exp(1j * np.dot(self.k, l[0])) if l[1] == self.i else 0j
 
-# K. What each condition is for: a rule with all the others, tried on the endless sheet round one link, or on a small grid.
-def order_hidden(rule, links, tries=200, modulus=None):
-    """N used near and far on one table: the two orders. rule reads (before, {link: value})."""
+
+def pulled_back(k):
+    """How hard each way of shaking is pulled back, for strength 1: minus the eigenvalues of the pull on waves of wave number k."""
+    d = len(k); m = np.array([[pull(Wave(k, i), ((0,) * d, j), d, None) for i in range(d)] for j in range(d)]); assert abs(m - m.conj().T).max() < 1e-12
+    return np.linalg.eigvalsh(-m)
+
+
+ways = {d: [int((pulled_back(rng.uniform(.2, 1, d)) > 1e-9).sum()) for _ in range(5)] for d in (2, 3, 4)}
+speed = max(abs(2 * math.asin(math.sqrt(.25 * pulled_back(q * np.array(u) / np.linalg.norm(u))[-1]) / 2) / q - .5) for q in (1e-3,) for u in ((1, 0, 0), (1, 1, 0), (1, 2, 3)))
+say("M1", all(set(v) == {d - 1} for d, v in ways.items()) and speed < 1e-6, f"a ripple shakes in {ways[2][0]}, {ways[3][0]}, {ways[4][0]} ways in 2, 3, 4 directions, and the last way isn't pulled back. With strength a quarter, long ripples go at a half, its root, whichever way they run, within {speed:.0e}")
+top = {(d, n): max(pulled_back(2 * math.pi * np.array(m) / n)[-1] for m in itertools.product(range(n), repeat=d)) for d in (2, 3) for n in (3, 4)}
+say("M2", all(abs(v - d * {3: 3, 4: 4}[n]) < 1e-9 for (d, n), v in top.items()), "a ripple runs away once strength times its pull back is over 4. The sharpest is pulled back by 4 for each direction on a grid four round, as on an endless one, so the strength is at most a half in two directions and a third in three. Three round there is none so sharp, and it is 3 for each direction")
+
+# K. The five demands, one rule at a time, on a sheet five points round. Each rule is written for any link, and each demand is tried on random readings.
+d, n = 2, 5; P = list(itertools.product(range(n), repeat=d)); LINKS = [(x, i) for x in P for i in range(d)]; ZERO = (0, 0)
+gap = lambda z, l: z[step(l[0], l[1], n)] - z[l[0]]
+turn = lambda x: tuple(reversed(x)); minus = lambda x, a: tuple(-v % n if j == a else v for j, v in enumerate(x))
+MOVES = [lambda l: ((step(step(l[0], 0, n, 2), 1, n), l[1]), 1), lambda l: ((turn(l[0]), 1 - l[1]), 1)] + [lambda l, a=a: ((step(minus(l[0], a), a, n, -1), a), -1) if l[1] == a else ((minus(l[0], a), l[1]), 1) for a in range(d)]
+
+
+def demands(rule, m=None, tries=12):
+    """Which of the five a rule (before, readings, link) breaks."""
+    same = (lambda a, b: (a - b) % m == 0) if m else (lambda a, b: a == b); new = lambda: random.randint(-4, 4); broken = set()
     for _ in range(tries):
-        reads = [None] + links; T = {(a, b): random.randint(-3, 3) for a in reads for b in reads}
-        N = lambda w: rule(w[None], {l: w[l] for l in links})
-        one = N({b: N({a: T[a, b] for a in reads}) for b in reads}); two = N({a: N({b: T[a, b] for b in reads}) for a in reads})
-        if (one - two) % modulus if modulus else one != two: return False
-    return True
-d, n = 2, None; me = ((0, 0), 0); ways2 = [w for _, w in squares(*me, d, n)]; links = [me] + sorted({l for w in ways2 for l, _ in w})
-left = lambda A: [sum(s * A[l] for l, s in w) - A[me] for w in ways2]
-go = lambda b, A: 2 * A[me] - b
-say("K1", order_hidden(lambda b, A: go(b, A) + 2 * sum(left(A)), links) and not order_hidden(lambda b, A: go(b, A) + sum(v ** 3 for v in left(A)), links) and not order_hidden(lambda b, A: go(b, A) + sum(abs(v) for v in left(A)), links),
-    "a hidden order: the straight pull hides it, each leftover cubed shows it, and so do sizes without signs")
-say("K2", order_hidden(lambda b, A: max(b, A[me]), links) and order_hidden(lambda b, A: A[me] + sum(left(A)), links), "own motion: the larger of before and now hides its order and keeps its own zero, and so does a link that forgets how it went. Neither goes on as it went")
-say("K3", order_hidden(lambda b, A: go(b, A) + sum(A[((0, e), 0)] - A[me] for e in (1, -1)), links), "own zero: the clocks' plain pull, toward the links beside it, hides its order. It changes with new zeros (the test file has the numbers)")
-z4 = lambda b, A: (go(b, A) + sum(left(A)) + 2) % 4
-say("K4", order_hidden(z4, links, modulus=4) and (-2) % 4 == 2, "half a round: with four steps to the round, a rest of 2 hides its order and is its own reverse")
-bent4 = lambda b, A: (go(b, A) + 2 * left(A)[0] * left(A)[1]) % 4
-say("K5", order_hidden(bent4, links, modulus=4), "and there a bent pull passes too: twice the product of the two leftovers. It looks the same in every mirror, since 2 is its own reverse")
+        A = {l: new() for l in LINKS}; b = new(); z = {x: new() for x in P}; l = random.choice(LINKS); u = rule(b, A, l); g = gap(z, l)
+        if not same(rule(b + g, {k: A[k] + gap(z, k) for k in A}, l), u + g): broken.add("own zero")
+        if not same(rule(b - g, A, l), u + g): broken.add("own motion")
+        near = {l} | {k for _, way in squares(*l, d, n) for k, _ in way}
+        if not same(rule(b, {k: A[k] if k in near else new() for k in A}, l), u): broken.add("near links")
+        for move in MOVES:
+            there, sign = move(l)
+            B = {}
+            for k in A: q, e = move(k); B[q] = e * A[k]
+            if not same(rule(sign * b, B, there), sign * u): broken.add("no special direction")
+        T = {(p, q): new() for p in [None] + LINKS for q in [None] + LINKS}; use = lambda w: rule(w[None], w, l); every = [None] + LINKS
+        if not same(use({q: use({p: T[p, q] for p in every}) for q in every}), use({p: use({q: T[p, q] for q in every}) for p in every})): broken.add("a hidden order")
+    return broken
+
+
+lefts = lambda A, l: [sum(s * A[k] for k, s in way) - A[l] for _, way in squares(*l, d, n)]
+go = lambda b, A, l: 2 * A[l] - b
+def long_loops(A, l):                     # round two squares in a row, along the link
+    x, i = l; j = 1 - i; y = step(x, i, n); r = 0
+    for e in (1, -1):
+        u = lambda p: A[p, j] if e == 1 else -A[step(p, j, n, -1), j]
+        r += u(x) + A[step(x, j, n, e), i] + A[step(y, j, n, e), i] - u(step(y, i, n)) - A[y, i] - A[l]
+        w = step(x, i, n, -1); r += u(w) + A[step(w, j, n, e), i] + A[step(x, j, n, e), i] - u(y) - A[w, i] - A[l]
+    return r
+ALONE = [("the tick, strength 2", lambda b, A, l: go(b, A, l) + 2 * sum(lefts(A, l)), set()),
+         ("toward the links beside it, as clocks do", lambda b, A, l: go(b, A, l) + sum(A[step(l[0], 1 - l[1], n, e), l[1]] - A[l] for e in (1, -1)), {"own zero"}),
+         ("forgets how it went", lambda b, A, l: A[l] + sum(lefts(A, l)), {"own motion"}),
+         ("each leftover cubed", lambda b, A, l: go(b, A, l) + sum(v ** 3 for v in lefts(A, l)), {"a hidden order"}),
+         ("longer loops too", lambda b, A, l: go(b, A, l) + long_loops(A, l), {"near links"}),
+         ("one side only", lambda b, A, l: go(b, A, l) + lefts(A, l)[0], {"no special direction"}),
+         ("a rest of 1", lambda b, A, l: go(b, A, l) + sum(lefts(A, l)) + 1, {"no special direction"})]
+found = {name: demands(rule) for name, rule, _ in ALONE}
+say("K1", all(found[name] == breaks for name, _, breaks in ALONE), "no one of the five is spare. What each rule breaks: " + "; ".join(f"{name}: {', '.join(sorted(v)) or 'nothing'}" for name, v in found.items()))
+rest = demands(lambda b, A, l: go(b, A, l) + sum(lefts(A, l)) + 2, 4); bent = demands(lambda b, A, l: go(b, A, l) + 2 * lefts(A, l)[0] * lefts(A, l)[1], 4)
+say("K2", not rest and not bent, "with four steps to the round, a rest of 2 breaks none of the five, and neither does twice the product of the two leftovers")
+odd = [demands(lambda b, A, l, c=c: go(b, A, l) + sum(lefts(A, l)) + c, 3) for c in (1, 2)] + [demands(lambda b, A, l, c=c: go(b, A, l) + c * lefts(A, l)[0] * lefts(A, l)[1], 3) for c in (1, 2)]
+say("K3", all(odd) and not demands(lambda b, A, l: go(b, A, l) + sum(lefts(A, l)), 3), "with three steps to the round, the tick breaks none, and every such rest and bent pull breaks one or more")
 
 # L. Links alone: let clocks' hands, read against the same zeros, pull on the links, and the links on them.
 def both(hb, h, b, A, n, s, w, c):

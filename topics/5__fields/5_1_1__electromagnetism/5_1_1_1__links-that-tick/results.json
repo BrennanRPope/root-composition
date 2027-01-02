@@ -1,6 +1,6 @@
 {
- "passed": 13,
- "of": 13,
+ "passed": 11,
+ "of": 11,
  "results": {
   "N1": true,
   "N2": true,
@@ -12,8 +12,6 @@
   "K1": true,
   "K2": true,
   "K3": true,
-  "K4": true,
-  "K5": true,
   "L1": true
  }
 }
