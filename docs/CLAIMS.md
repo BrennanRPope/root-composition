@@ -218,7 +218,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C103 | checked result | 2 | ready | reframing, bound, **forced fit** | On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagged axiom 5's momentum (now axiom 6's … | C03, C75, C100, C101 |
 | C110 | checked result | 2 | ready | reframing, **forced fit** | Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the squared order gap, … | C101, C103 |
 | C74 | checked result | 2 | draft | known, **forced fit** | With rulers composing like clocks at every order, the lift makes gravity's whole jet the exponential metric, equal to … | C02, C69 |
-| C144 | position | 1 | ready | reframing | Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 … | C115, C10, C33, C114 |
+| C144 | position | 1 | ready | reframing | Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 … | C115, C119, C121, C10, C33, C114 |
 | C25 | open | 3 | ready | unsure | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | C04, C05, C27, C28, C29 |
 | C26 | open | 3 | ready | unsure | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | C12 |
 
@@ -2229,13 +2229,13 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 slice as a cell's mass turn, the +1 slices as speed flips and their square-zero sum as a light ray, so the wave rule's −m² is that −1 slice and Klein–Gordon with a mass gap follows.
 
 - **What is proved, and what is only a reading:** Lean proves the algebra without the reading, built on the math side: lean-causal-composition/CausalComposition/Topics/Lean_4_4_20_1__MassReading.lean imports 0.4.4.1 and proves space_wave (G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m²) in three named steps, the last being NumberJobs.complex_in_join (the −1 slice). That the −1 slice is a cell's mass, and that the join is space's, is the reading.
-- **Would move up with:** A Lean theorem deriving the join from the operation's tensor product (3.3.3.3) and the mass turn's tick from axioms 2b and 2c without axiom 6, now core result 2.11, so the slices' physics jobs come from the axioms.
+- **Would move up with:** A Lean theorem deriving the join from the operation's tensor product (3.3.3.3) and the mass turn's tick from turns as multiplications (C119, from 2b) and a frame's tick as a turn (C121, under 2.11), so the slices' physics jobs come from the axioms.
 - **Page:** [4.4.20.1-S](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) A leaning helix: is a particle's speed the tilt of its clock? (write-up ready)
 - **Lean:** `LeaningHelix.Zigzag.space_wave`, `LeaningHelix.Zigzag.speed_mass_anticommute`, `LeaningHelix.Zigzag.speed_twice`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: reads the math result's slices as mass, speed and light; it restates a known structure (Dirac's equation in Majorana form) on the operation rather than explaining something new. *Hinges on:* Would rise to 2 if the join were derived from the tensor product (3.3.3.3) in Lean and axiom 6's flag came off by derivation.
-- **Uses:** C115, C10, C33, C114
-- **Sources and notes:** Split from C115 on Dec 17, 2026. Standard terms: Dyson's threefold way (1962: quantum theory over the real, complex or quaternion numbers); local tomography (Hardy and Wootters 2012) for the step that rules out real numbers; the Majorana form of Dirac's equation and Cl(3,1) ≅ M4(R) (Lounesto 2001) for the join. Physics supports, none needed by C115: axiom 6, now core result 2.11 (a pull is a meeting, its tick), the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition as the operation (C10), jet steps (C33) and the wall as light speed (C114).
+- **Uses:** C115, C119, C121, C10, C33, C114
+- **Sources and notes:** Split from C115 on Dec 17, 2026. Standard terms: Dyson's threefold way (1962: quantum theory over the real, complex or quaternion numbers); local tomography (Hardy and Wootters 2012) for the step that rules out real numbers; the Majorana form of Dirac's equation and Cl(3,1) ≅ M4(R) (Lounesto 2001) for the join. Physics supports, none needed by C115: turns as multiplications (axiom 6 until Dec 15, 2026; C119, from 2b) with a frame's tick as a turn (C121, under 2.11), the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition as the operation (C10), jet steps (C33) and the wall as light speed (C114).
 
 ## Open
 

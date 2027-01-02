@@ -108,10 +108,10 @@ Both are open. The second is where quantum theory and gravity would really meet.
 |---|---|
 | Complex values (C82) | turns are multiplications (C119, from axiom 2b) and core results 2.13 to 2.15 |
 | Threads, the ties between paths (C98) | the same |
-| Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. Its wording still names 2.11, and would need a second look |
+| Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. The reading also takes turns as multiplications (C119) and a frame's tick as a turn (C121), not the pull itself |
 | The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, before the change and after. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
 
-The first three never needed 2.11, so the change doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
+The first three never needed the pull itself, so the change doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
 
 ## How it was found
 

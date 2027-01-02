@@ -23,7 +23,7 @@ pieces = [  # (label, colour, results it holds up, results that only list it)
     ("Mathlib measures  (1 corollary, a limit)", CI, [3], []),
     ("real integrals, complex powers  (checked)", CI, [4], []),
     ("a full cycle for every prime  (cited)", CI, [4], []),
-    ("2.11, a pull is a meeting  (on a named reading)", PH, [5], []),
+    ("turns as multiplications, a frame's tick as a turn  (C119, C121)", PH, [5], []),
     ("speeds, jets, the light wall  (C10, C33, C114)", PH, [5], []),
 ]
 results = ["2.1 the lift", "2.2 lines y = mx + b", "2.3 number systems", "2.4 sets", "2.5 Fourier",
