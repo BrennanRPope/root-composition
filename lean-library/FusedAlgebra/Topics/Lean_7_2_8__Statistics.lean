@@ -32,9 +32,9 @@
      combines by the circle operation; the complement is the circle inverse in odds; pooling two
      opinions is velocity addition in ρ = 2p − 1.
   6. The dependence line.  Union under Ali–Mikhail–Haq dependence θ is the
-     landscape's lens law at k = −(1 + θ), q = θ: the lens laws with one wall
-     at certainty.  A lens law lets certainty absorb (a ⊙ 1 = 1) exactly when
-     k + q = −1, so this line is every lens law that can be an "or".  θ = 0 is independence, θ = −1 velocity addition, θ = 1 the
+     composition on two dials at k = −(1 + θ), d = θ: the pairs of dials with one wall
+     at certainty.  Certainty absorbs (a ⊙ 1 = 1) exactly when
+     k + d = −1, so this line is every pair of dials that can be an "or".  θ = 0 is independence, θ = −1 velocity addition, θ = 1 the
      cusp.
 
   Not here (needs real numbers or limits): the normal density, the limit in
@@ -45,6 +45,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -842,8 +843,8 @@ theorem complement_cancels (p : Moves.Fraction) (hp0 : p ≠ 0) (hp1 : p ≠ 1) 
 /-- Pooling two independent opinions from a flat prior. -/
 def pool (p q : Moves.Fraction) : Moves.Fraction := p * q / (p * q + (1 - p) * (1 - q))
 
-/-- In the coordinate ρ = 2p − 1 pooling is velocity addition, the lens law at
-    landscape point (0, −1), walls at ±1 (certainty). -/
+/-- In the coordinate ρ = 2p − 1 pooling is velocity addition, composing on the
+    dials (0, −1), walls at ±1 (certainty). -/
 theorem pool_velocity (p q : Moves.Fraction) (h : p * q + (1 - p) * (1 - q) ≠ 0) :
     2 * pool p q - 1 = ((2*p - 1) + (2*q - 1)) / (1 + (2*p - 1) * (2*q - 1)) := by
   unfold pool
@@ -861,20 +862,17 @@ theorem pool_odds (p q : Moves.Fraction) (hp : p ≠ 1) (hq : q ≠ 1) (h : p * 
   rw [e]; constructive_arith
 
 
-/-! # 6. The dependence line: lens laws with a wall at certainty -/
+/-! # 6. The dependence line: two dials with a wall at certainty -/
 
 /-- The Ali–Mikhail–Haq copula: P(both) for marginals u, v and dependence θ ∈ [−1, 1]. -/
 def amh (θ u v : Moves.Fraction) : Moves.Fraction := u * v / (1 - θ * (1 - u) * (1 - v))
 
-/-- The landscape's lens law at weight k and bend q, over any field. -/
-def lens {K : Type} [Lean.Grind.Field K] (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
-
-/-- **Union under AMH dependence is a lens law** at k = −(1 + θ), q = θ:
+/-- **Union under AMH dependence composes on two dials**, k = −(1 + θ) and d = θ:
     "neither happens" follows the AMH copula, so "at least one happens" is
     (p + q − (1 + θ)pq)/(1 − θpq). -/
-theorem amh_union_is_lens (θ p q : Moves.Fraction) (h : 1 - θ * p * q ≠ 0) :
-    1 - amh θ (1 - p) (1 - q) = lens (-(1 + θ)) θ p q := by
-  unfold amh lens
+theorem one_sub_amh_eq_composeOnTwoDials (θ p q : Moves.Fraction) (bottom_nonzero : 1 - θ * p * q ≠ 0) :
+    1 - amh θ (1 - p) (1 - q) = composeOnTwoDials (-(1 + θ)) θ p q := by
+  unfold amh; simp only [composeOnTwoDials_eq_div]
   have e : 1 - θ * (1 - (1 - p)) * (1 - (1 - q)) = 1 - θ * p * q := by constructive_ring
   rw [e]; constructive_arith
 
@@ -886,17 +884,17 @@ theorem amh_walls (θ x : Moves.Fraction) : 1 + (-(1 + θ)) * x + θ * (x * x) =
 /-- The lens M(x) = (1 − x)/(1 − θx) turns the operation into multiplication, so it is
     associative: two independent-looking "survivals" multiply in this coordinate. -/
 theorem amh_lens_multiplies (θ a b : Moves.Fraction) (h : 1 - θ * a * b ≠ 0) :
-    (1 - lens (-(1 + θ)) θ a b) * ((1 - θ * a) * (1 - θ * b)) =
-      (1 - a) * (1 - b) * (1 - θ * lens (-(1 + θ)) θ a b) := by
-  unfold lens; constructive_arith
+    (1 - composeOnTwoDials (-(1 + θ)) θ a b) * ((1 - θ * a) * (1 - θ * b)) =
+      (1 - a) * (1 - b) * (1 - θ * composeOnTwoDials (-(1 + θ)) θ a b) := by
+  simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- θ = 0: independence, the union rule a ◯[−1] b. -/
-theorem amh_independent (a b : Moves.Fraction) : lens (-(1 + 0)) 0 a b = circK (-1) a b := by
-  unfold lens circK; constructive_arith
+theorem amh_independent (a b : Moves.Fraction) : composeOnTwoDials (-(1 + 0)) 0 a b = circK (-1) a b := by
+  unfold circK; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- θ = −1: walls at ±1, velocity addition, the same law as pooling opinions. -/
-theorem amh_velocity (a b : Moves.Fraction) : lens (-(1 + -1)) (-1) a b = (a + b) / (1 + a * b) := by
-  unfold lens; constructive_arith
+theorem amh_velocity (a b : Moves.Fraction) : composeOnTwoDials (-(1 + -1)) (-1) a b = (a + b) / (1 + a * b) := by
+  simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- θ = 1: a double wall at certainty, the border parabola k² = 4q (the cusp). -/
 theorem amh_cusp : (-(1 + (1 : Moves.Fraction))) * (-(1 + 1)) = 4 * 1 := by constructive_ring
@@ -905,10 +903,10 @@ theorem amh_cusp : (-(1 + (1 : Moves.Fraction))) * (-(1 + 1)) = 4 * 1 := by cons
 theorem amh_line (θ : Moves.Fraction) : (-(1 + θ)) + θ = -1 := by constructive_ring
 
 /-- **Why the line.** An "or" law must let certainty swallow everything: a ⊙ 1 = 1.
-    A lens law does that exactly when k + q = −1, i.e. when it has a wall at 1. -/
+    Composing on two dials does that exactly when k + q = −1, i.e. when it has a wall at 1. -/
 theorem certainty_absorbs_iff (k q a : Moves.Fraction) (ha : a ≠ 0) (hd : 1 - q * a * 1 ≠ 0) :
-    lens k q a 1 = 1 ↔ k + q = -1 := by
-  unfold lens
+    composeOnTwoDials k q a 1 = 1 ↔ k + q = -1 := by
+  simp only [composeOnTwoDials_eq_div]
   constructor
   · intro h
     have h2 : a + 1 + k * a * 1 = 1 - q * a * 1 := by

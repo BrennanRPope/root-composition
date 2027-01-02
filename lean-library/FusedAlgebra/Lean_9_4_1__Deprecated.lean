@@ -24,6 +24,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
+import FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
 import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
@@ -1787,3 +1788,29 @@ deprecated_alias NumberRecipe.circ_zero := NumberRecipe.zero_composeWithCrossTer
 deprecated_alias JetSolver.lawInv := CircleOp.inverseOnDial since "2027-01-02"
 deprecated_alias JetSolver.law_inv_cancel := CircleOp.circK_inverseOnDial since "2027-01-02"
 deprecated_alias JetSolver.backward_is_law_inverse := JetSolver.slope_inverseOnDial_neg_mul_one_sub_eq_one since "2027-01-02"
+-- The pair with the dials passed in, now the number system that carries them in its type: an old `x : QuadraticPair R` is `x : QuadraticNumber k d`,
+-- and the old arguments k and d go. `QuadraticPair.mulOnDials k d x y` is `x * y` and `QuadraticPair.one` is `1`; both are instances now, with no
+-- constant for an alias to name. The old names on the circle (`ChebyshevCircle.powOnDials` and its facts) and `TwoBaseLetters.finalize_mulOnDials`
+-- came after release 0.13.0 and were in no release, so they have no line.
+deprecated_alias CircleOp.QuadraticPair := CircleOp.QuadraticNumber since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.re := CircleOp.QuadraticNumber.re since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.im := CircleOp.QuadraticNumber.im since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.ext := CircleOp.QuadraticNumber.ext since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.ext_iff := CircleOp.QuadraticNumber.ext_iff since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.ofValue := CircleOp.QuadraticNumber.ofValue since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.normOnDials := CircleOp.QuadraticNumber.norm since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.finalize := CircleOp.QuadraticNumber.finalize since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.mulOnDials_assoc := CircleOp.QuadraticNumber.mul_assoc since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.mulOnDials_comm := CircleOp.QuadraticNumber.mul_comm since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.one_mulOnDials := CircleOp.QuadraticNumber.one_mul since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.mulOnDials_ofValue := CircleOp.QuadraticNumber.product_of_values_equal_composition_beside_remainder since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.normOnDials_mulOnDials := CircleOp.QuadraticNumber.norm_of_product_equal_product_of_norms since "2027-01-02"
+deprecated_alias CircleOp.QuadraticPair.normOnDials_ofValue := CircleOp.QuadraticNumber.norm_of_value_equal_generator since "2027-01-02"
+deprecated_alias CircleOp.normOnDials_aggregateState := CircleOp.norm_of_aggregate_state_equal_product_of_generators since "2027-01-02"
+deprecated_alias DialSweep.dial_lens := DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU_of_one_sub_mul_ne_zero since "2027-01-02"
+deprecated_alias DialPointProcesses.lens := CircleOp.composeOnTwoDials on Moves.Fraction since "2027-01-02"
+deprecated_alias LogicSets.lens := CircleOp.composeOnTwoDials on Moves.Fraction since "2027-01-02"
+deprecated_alias StatFused.lens := CircleOp.composeOnTwoDials since "2027-01-02"
+deprecated_alias DialPointProcesses.tilt_lens := DialPointProcesses.ruler_circ_eq_composeOnTwoDials since "2027-01-02"
+deprecated_alias LogicSets.hamS_is_lens := LogicSets.hamS_eq_composeOnTwoDials since "2027-01-02"
+deprecated_alias StatFused.amh_union_is_lens := StatFused.one_sub_amh_eq_composeOnTwoDials since "2027-01-02"

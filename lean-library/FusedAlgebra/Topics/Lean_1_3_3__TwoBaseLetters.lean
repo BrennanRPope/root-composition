@@ -5,12 +5,12 @@
   Core Lean 4 only (no mathlib, no `sorry`, no real numbers, no choice). Page:
   topics/1__dials/1_3_3__q-deformation-dial/README.md (sections 1 to 4, and the border section).
 
-  **The question.** Deform the whole number n to [n] = 1 + q + … + q^(n−1), the q-number. Is the plane law's second
-  dial d this q? **The answer:** no. q is the line dial, q = 1 + k (`QDial.qnum_add_std`), and d is a second base.
+  **The question.** Deform the whole number n to [n] = 1 + q + … + q^(n−1), the q-number. Two dials k and d
+  compose two values as (a + b + k·ab)/(1 − d·ab). Is the second dial d this q? **The answer:** no. q is the line dial, q = 1 + k (`QDial.qnum_add_std`), and d is a second base.
 
   **The picture.** Climb from 1 by the same step again and again: multiply by 1 + x·ε, where ε·ε = k·ε − d. The running
-  pair (`aggregateState` of n copies of x) is a point on a turning, growing arrow, and its slope is the plane law's
-  running value (`finalize_aggregateState_replicate_add`). Write k = α + β and d = α·β. Then the arrow is a mix of two
+  pair (`aggregateState` of n copies of x) is a point on a turning, growing arrow, and its slope is the running
+  value of x composed with itself n times (`finalize_aggregateState_replicate_add`). Write k = α + β and d = α·β. Then the arrow is a mix of two
   plain growths with bases P = 1 + x·α and Q = 1 + x·β (`aggregateState_replicate_two_bases`). One of them stands still
   exactly when d = 0 (`det_zero_iff_base_one`), and what is left is one base, the q-number
   (`aggregateState_replicate_det_zero`).
@@ -31,7 +31,7 @@ import FusedAlgebra.Topics.Lean_2_2_8__ShapeDependencies
 
 namespace TwoBaseLetters
 
-open CircleOp CircleOp.QuadraticPair Lean.Grind QDial ShapeDependencies
+open CircleOp CircleOp.QuadraticNumber Lean.Grind QDial ShapeDependencies
 
 /-! ## 1. Letters on the line dial -/
 
@@ -97,8 +97,8 @@ theorem letter_map {S : Type} [CommRing S] (φ : R → S) (hmul : ∀ x y, φ (x
   unfold letter; rw [hmul, hpow, hpow]
 
 /-- **The pair that squares to k·ε − d is there to be used**: ε = (0, 1) on dials k and d. -/
-theorem epsilon_mul_self (k d : R) : mulOnDials k d ⟨0, 1⟩ ⟨0, 1⟩ = ⟨-d, k⟩ :=
-  QuadraticPair.ext (by simp only [mulOnDials]; constructive_ring) (by simp only [mulOnDials]; constructive_ring)
+theorem epsilon_mul_self (k d : R) : (⟨0, 1⟩ : QuadraticNumber k d) * ⟨0, 1⟩ = ⟨-d, k⟩ :=
+  QuadraticNumber.ext (by simp only [mul_re]; constructive_ring) (by simp only [mul_im]; constructive_ring)
 
 end Letters
 
@@ -110,18 +110,18 @@ variable {R : Type} [CommRing R]
 /-- Going round m + n times is going round m times and then n: the pairs multiply. -/
 theorem aggregateState_replicate_add (k d x : R) (m n : Nat) :
     aggregateState k d (List.replicate (m + n) x) =
-      mulOnDials k d (aggregateState k d (List.replicate m x)) (aggregateState k d (List.replicate n x)) := by
+      aggregateState k d (List.replicate m x) * aggregateState k d (List.replicate n x) := by
   rw [← List.replicate_append_replicate, aggregateState_append]
 
 /-- **One base when d = 0**: n steps of size x give the plain part 1 and the value x·[n] with q = 1 + k·x, the slope of x. -/
 theorem aggregateState_replicate_det_zero (k x : R) : ∀ n : Nat,
     aggregateState k 0 (List.replicate n x) = ⟨1, x * qnum (1 + k * x) n⟩
-  | 0 => QuadraticPair.ext rfl (by show (0 : R) = x * 0; constructive_ring)
+  | 0 => QuadraticNumber.ext rfl (by show (0 : R) = x * 0; constructive_ring)
   | n + 1 => by
-    show mulOnDials k 0 (ofValue x) (aggregateState k 0 (List.replicate n x)) = _
+    show ofValue x * aggregateState k 0 (List.replicate n x) = _
     rw [aggregateState_replicate_det_zero k x n, qnum_succ]
-    exact QuadraticPair.ext (by simp only [mulOnDials, ofValue]; constructive_ring)
-      (by simp only [mulOnDials, ofValue]; constructive_ring)
+    exact QuadraticNumber.ext (by simp only [mul_re, ofValue]; constructive_ring)
+      (by simp only [mul_im, ofValue]; constructive_ring)
 
 /-- **Two bases in general**: with k = α + β and d = α·β, n steps of size x are built from Pⁿ and Qⁿ, P = 1 + x·α and
     Q = 1 + x·β: (α − β)·im = Pⁿ − Qⁿ and (α − β)·re = α·Qⁿ − β·Pⁿ.
@@ -136,10 +136,10 @@ theorem aggregateState_replicate_two_bases (α β x : R) : ∀ n : Nat,
     exact ⟨by show (α - β) * 0 = _; constructive_ring, by show (α - β) * 1 = _; constructive_ring⟩
   | n + 1 => by
     obtain ⟨hB, hA⟩ := aggregateState_replicate_two_bases α β x n
-    show (α - β) * (mulOnDials _ _ (ofValue x) (aggregateState _ _ (List.replicate n x))).im = _ ∧
-      (α - β) * (mulOnDials _ _ (ofValue x) (aggregateState _ _ (List.replicate n x))).re = _
+    show (α - β) * (ofValue x * aggregateState (α + β) (α * β) (List.replicate n x)).im = _ ∧
+      (α - β) * (ofValue x * aggregateState (α + β) (α * β) (List.replicate n x)).re = _
     generalize aggregateState (α + β) (α * β) (List.replicate n x) = p at hA hB
-    simp only [mulOnDials, ofValue]
+    simp only [mul_re, mul_im, ofValue]
     rw [Semiring.pow_succ, Semiring.pow_succ]
     constructor
     · calc (α - β) * (1 * p.im + x * p.re + (α + β) * x * p.im)
@@ -154,49 +154,12 @@ end Orbit
 section Ratios
 variable {K : Type} [Field K]
 
-/-- **Multiply pairs, and their slopes add by the plane law**: read each pair as im/re, and the product reads
-    (u + v + k·u·v)/(1 − d·u·v).
-    Plain words: do the division before or after multiplying the pairs; the plane law is what makes both come out the same.
-    Formal: for x.re, y.re ≠ 0. When the product's plain part is 0, both sides are 0 by the convention t/0 = 0.
-    Shape: two arrows from the origin, turned one onto the other; the plane law is what their slopes do. -/
-theorem finalize_mulOnDials [DecidableEq K] (k d : K) {x y : QuadraticPair K} (hx : x.re ≠ 0) (hy : y.re ≠ 0) :
-    finalize (mulOnDials k d x y) =
-      (finalize x + finalize y + k * finalize x * finalize y) / (1 - d * finalize x * finalize y) := by
-  have hxi := OrderedFieldFacts.mul_inv_cancel _ hx
-  have hyi := OrderedFieldFacts.mul_inv_cancel _ hy
-  have hw : x.re⁻¹ * y.re⁻¹ ≠ 0 := OrderedFieldFacts.mul_ne_zero (OrderedFieldFacts.inv_ne_zero hx) (OrderedFieldFacts.inv_ne_zero hy)
-  have en : finalize x + finalize y + k * finalize x * finalize y =
-      (x.re * y.im + x.im * y.re + k * x.im * y.im) * (x.re⁻¹ * y.re⁻¹) := by
-    simp only [finalize, OrderedFieldFacts.div_def]
-    calc x.im * x.re⁻¹ + y.im * y.re⁻¹ + k * (x.im * x.re⁻¹) * (y.im * y.re⁻¹)
-        = x.im * x.re⁻¹ * 1 + 1 * (y.im * y.re⁻¹) + k * (x.im * x.re⁻¹) * (y.im * y.re⁻¹) := by constructive_ring
-      _ = x.im * x.re⁻¹ * (y.re * y.re⁻¹) + (x.re * x.re⁻¹) * (y.im * y.re⁻¹)
-            + k * (x.im * x.re⁻¹) * (y.im * y.re⁻¹) := by rw [hxi, hyi]
-      _ = _ := by constructive_ring
-  have ed : 1 - d * finalize x * finalize y = (x.re * y.re - d * x.im * y.im) * (x.re⁻¹ * y.re⁻¹) := by
-    simp only [finalize, OrderedFieldFacts.div_def]
-    calc 1 - d * (x.im * x.re⁻¹) * (y.im * y.re⁻¹)
-        = 1 * 1 - d * (x.im * x.re⁻¹) * (y.im * y.re⁻¹) := by constructive_ring
-      _ = (x.re * x.re⁻¹) * (y.re * y.re⁻¹) - d * (x.im * x.re⁻¹) * (y.im * y.re⁻¹) := by rw [hxi, hyi]
-      _ = _ := by constructive_ring
-  rw [en, ed]
-  show (x.re * y.im + x.im * y.re + k * x.im * y.im) / (x.re * y.re - d * x.im * y.im) = _
-  rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.inv_mul_rev]
-  generalize x.re⁻¹ * y.re⁻¹ = w at hw
-  calc _ = (x.re * y.im + x.im * y.re + k * x.im * y.im) * (x.re * y.re - d * x.im * y.im)⁻¹ * 1 := by constructive_ring
-    _ = (x.re * y.im + x.im * y.re + k * x.im * y.im) * (x.re * y.re - d * x.im * y.im)⁻¹ * (w * w⁻¹) := by
-        rw [OrderedFieldFacts.mul_inv_cancel _ hw]
-    _ = _ := by constructive_ring
-
-/-- **The climb adds by the plane law**: after m + n equal steps the value is the plane law of the values after m and
-    after n. -/
+/-- **The climb composes on the two dials**: after m + n equal steps the value is the values after m and after n, composed. -/
 theorem finalize_aggregateState_replicate_add [DecidableEq K] (k d x : K) (m n : Nat)
     (hm : (aggregateState k d (List.replicate m x)).re ≠ 0) (hn : (aggregateState k d (List.replicate n x)).re ≠ 0) :
-    finalize (aggregateState k d (List.replicate (m + n) x)) =
-      (finalize (aggregateState k d (List.replicate m x)) + finalize (aggregateState k d (List.replicate n x))
-        + k * finalize (aggregateState k d (List.replicate m x)) * finalize (aggregateState k d (List.replicate n x)))
-      / (1 - d * finalize (aggregateState k d (List.replicate m x)) * finalize (aggregateState k d (List.replicate n x))) := by
-  rw [aggregateState_replicate_add]; exact finalize_mulOnDials k d hm hn
+    (aggregateState k d (List.replicate (m + n) x)).finalize =
+      composeOnTwoDials k d (aggregateState k d (List.replicate m x)).finalize (aggregateState k d (List.replicate n x)).finalize := by
+  rw [aggregateState_replicate_add]; exact finalize_mul hm hn
 
 /-- **d is zero exactly when one base stands still**: for a step x ≠ 0, α·β = 0 iff 1 + x·α = 1 or 1 + x·β = 1. -/
 theorem det_zero_iff_base_one [DecidableEq K] (α β x : K) (hx : x ≠ 0) :

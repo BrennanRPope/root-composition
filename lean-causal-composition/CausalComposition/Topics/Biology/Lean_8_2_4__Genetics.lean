@@ -15,6 +15,7 @@
   statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Genetics
@@ -79,24 +80,21 @@ theorem haldane_unlinked (r : K) (h2 : (2 : K) ≠ 0) : circK (-2) r (1 / 2) = 1
   have e : (1 : K) / 2 = -1 / -2 := by constructive_arith
   rw [e, circK_wall (-2) r hk]
 
-/-- The lens law with dial k and denominator weight q. -/
-def lens (k q a b : K) : K := (a + b + k * a * b) / (1 - q * a * b)
-
 /-- **Unlinked absorbs exactly on the line 2k + q = −4.** -/
-theorem lens_unlinked (k q a : K) (h2 : (2 : K) ≠ 0) (hline : 2 * k + q = -4)
-    (hd : 1 - q * a * (1 / 2) ≠ 0) : lens k q a (1 / 2) = 1 / 2 := by
-  unfold lens
+theorem composeOnTwoDials_one_div_two_eq_one_div_two (k q a : K) (two_nonzero : (2 : K) ≠ 0) (on_line : 2 * k + q = -4)
+    (bottom_nonzero : 1 - q * a * (1 / 2) ≠ 0) : composeOnTwoDials k q a (1 / 2) = 1 / 2 := by
+  simp only [composeOnTwoDials_eq_div]
   have hq : q = -4 - 2 * k := by constructive_arith
   subst hq
   constructive_arith
 
-/-- Haldane is the lens law at (−2, 0). -/
-theorem lens_haldane (a b : K) : lens (-2) 0 a b = circK (-2) a b := by
-  unfold lens circK; constructive_arith
+/-- Haldane's rule has no second dial: (−2, 0) is the operation on dial −2. -/
+theorem composeOnTwoDials_neg_two_zero_eq_circK (a b : K) : composeOnTwoDials (-2) 0 a b = circK (-2) a b :=
+  composeOnTwoDials_zero_eq_circK (-2) a b
 
-/-- Kosambi's addition rule is the lens law at (0, −4). -/
-theorem lens_kosambi (a b : K) : lens 0 (-4) a b = (a + b) / (1 + 4 * a * b) := by
-  unfold lens; constructive_arith
+/-- Kosambi's addition rule composes on the dials (0, −4). -/
+theorem composeOnTwoDials_zero_neg_four_eq_add_div (a b : K) : composeOnTwoDials 0 (-4) a b = (a + b) / (1 + 4 * a * b) := by
+  simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- **Kosambi is plain ◯ after a change of variable.** With R = 2r and
     R₁₂ = (R₁ + R₂)/(1 + R₁R₂), the quantity 1 + w = (1 + R)/(1 − R) multiplies. -/

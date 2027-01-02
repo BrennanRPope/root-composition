@@ -475,6 +475,7 @@ fillings
 fills
 filter
 final
+finalize
 find
 finds
 fine
@@ -548,6 +549,7 @@ gears
 general
 generating
 generator
+generators
 gently
 genus
 geodetic
@@ -1000,6 +1002,7 @@ pointwise
 polar
 polarization
 pole
+poles
 polynomial
 polynomials
 position

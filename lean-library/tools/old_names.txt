@@ -114,10 +114,6 @@ ChebyshevCircle.level_real variables
 ChebyshevCircle.lucasEnergy name
 ChebyshevCircle.lucas_cheb name
 ChebyshevCircle.lucas_sq name
-ChebyshevCircle.normOnDials_powOnDials_shadow name
-ChebyshevCircle.normOnDials_shadow name
-ChebyshevCircle.powOnDials name
-ChebyshevCircle.powOnDials_unit name+variables
 ChebyshevCircle.times_scale variables
 ChebyshevCircle.zeros_real_inside variables
 CircFound.CircField.add_wall_ne variables
@@ -717,13 +713,6 @@ CircleOp.PendulumLeeYang.density_identity name+variables
 CircleOp.PendulumLeeYang.onsager_separatrix name
 CircleOp.PendulumLeeYang.ring_edge_amplitude name+variables
 CircleOp.PendulumLeeYang.ring_zero_pendulum name+variables
-CircleOp.QuadraticPair.finalize name
-CircleOp.QuadraticPair.mulOnDials name
-CircleOp.QuadraticPair.mulOnDials_assoc name
-CircleOp.QuadraticPair.mulOnDials_comm name
-CircleOp.QuadraticPair.mulOnDials_ofValue name
-CircleOp.QuadraticPair.normOnDials_mulOnDials name
-CircleOp.QuadraticPair.one_mulOnDials name
 CircleOp.ReducedWord.tail name+variables
 CircleOp.Riemann.elliptic_no_int_root name+variables
 CircleOp.Riemann.genus1_p5_elliptic name
@@ -939,7 +928,6 @@ CircleOp.fexp_iter name
 CircleOp.fexp_lift name
 CircleOp.fexp_sadd name
 CircleOp.fexp_tower name
-CircleOp.finalize_aggregateState_pair name
 CircleOp.foldCirc_perm variables
 CircleOp.foldr_append_of_assoc variables
 CircleOp.foldr_eq_of_perm variables
@@ -1317,7 +1305,6 @@ DialPointProcesses.shape_is_fano name
 DialPointProcesses.slots_full name+variables
 DialPointProcesses.sqL name
 DialPointProcesses.tilt_in_ruler name+variables
-DialPointProcesses.tilt_lens name+variables
 DialPointProcesses.two_fermion_copies name
 DialPointProcesses.varL name
 DialPointProcesses.var_append name
@@ -1337,7 +1324,6 @@ DialSweep.det_top variables
 DialSweep.dialU name
 DialSweep.dial_det name
 DialSweep.dial_det_eigen name
-DialSweep.dial_lens name+variables
 DialSweep.dial_product name
 DialSweep.kcirc name
 DialSweep.kcirc_lift name
@@ -2615,7 +2601,6 @@ LogicSets.fold_or_trues name
 LogicSets.fold_xor_trues name
 LogicSets.hamS name
 LogicSets.hamS_bits name+variables
-LogicSets.hamS_is_lens name
 LogicSets.hamS_miss name+variables
 LogicSets.hamS_odds variables
 LogicSets.hamT name
@@ -6078,7 +6063,6 @@ StatFused.amh_cusp name
 StatFused.amh_independent name
 StatFused.amh_lens_multiplies name+variables
 StatFused.amh_line name
-StatFused.amh_union_is_lens name+variables
 StatFused.amh_velocity name
 StatFused.amh_walls name
 StatFused.and_ind name+variables
@@ -6229,7 +6213,6 @@ TwoBaseLetters.aggregateState_replicate_two_bases name
 TwoBaseLetters.det_zero_iff_base_one name+variables
 TwoBaseLetters.epsilon_mul_self name
 TwoBaseLetters.finalize_aggregateState_replicate_add name+variables
-TwoBaseLetters.finalize_mulOnDials variables
 TwoBaseLetters.held_base_is_tangent name
 TwoBaseLetters.held_half name+variables
 TwoBaseLetters.letter_map variables

@@ -598,3 +598,35 @@ math	JetSolver.backward_is_law_inverse	JetSolver.slope_inverseOnDial_neg_mul_one
 math	CircleOp.InvertibleOnDial.inverse	CircleOp.InvertibleUnder.inverse	Jan 2, 2027	the undo an element carries, for any operation
 math	JetSolver.lawInv	CircleOp.inverseOnDial	Jan 2, 2027	the undo on dial k in closed form, −a/(1 + k·a)
 math	JetSolver.law_inv_cancel	CircleOp.circK_inverseOnDial	Jan 2, 2027	a ∘ₖ (−a/(1 + k·a)) = 0 off the wall
+math	CircleOp.QuadraticPair	CircleOp.QuadraticNumber	Jan 2, 2027	a number re + im·ε with ε² = k·ε − d; the two dials are now in the type
+math	CircleOp.QuadraticPair.ext	CircleOp.QuadraticNumber.ext	Jan 2, 2027	two numbers with the same two parts are equal
+math	CircleOp.QuadraticPair.ext_iff	CircleOp.QuadraticNumber.ext_iff	Jan 2, 2027	equal exactly when both parts are
+math	CircleOp.QuadraticPair.ofValue	CircleOp.QuadraticNumber.ofValue	Jan 2, 2027	the value x carried as 1 + x·ε
+math	CircleOp.QuadraticPair.normOnDials	CircleOp.QuadraticNumber.norm	Jan 2, 2027	re² + k·re·im + d·im²
+math	CircleOp.QuadraticPair.finalize	CircleOp.QuadraticNumber.finalize	Jan 2, 2027	read as one value, im/re
+math	CircleOp.QuadraticPair.mulOnDials_assoc	CircleOp.QuadraticNumber.mul_assoc	Jan 2, 2027	multiplying on two dials groups either way
+math	CircleOp.QuadraticPair.mulOnDials_comm	CircleOp.QuadraticNumber.mul_comm	Jan 2, 2027	multiplying on two dials ignores order
+math	CircleOp.QuadraticPair.one_mulOnDials	CircleOp.QuadraticNumber.one_mul	Jan 2, 2027	1 changes nothing
+math	CircleOp.QuadraticPair.mulOnDials_ofValue	CircleOp.QuadraticNumber.product_of_values_equal_composition_beside_remainder	Jan 2, 2027	(1 + a·ε)(1 + b·ε) = (1 − d·ab) + (a ∘ₖ b)·ε
+math	CircleOp.QuadraticPair.normOnDials_mulOnDials	CircleOp.QuadraticNumber.norm_of_product_equal_product_of_norms	Jan 2, 2027	norms multiply on two dials
+math	CircleOp.QuadraticPair.normOnDials_ofValue	CircleOp.QuadraticNumber.norm_of_value_equal_generator	Jan 2, 2027	N(1 + x·ε) = 1 + k·x + d·x²
+math	CircleOp.normOnDials_aggregateState	CircleOp.norm_of_aggregate_state_equal_product_of_generators	Jan 2, 2027	the state's norm is the product of the elements' generators
+math	TwoBaseLetters.finalize_mulOnDials	CircleOp.QuadraticNumber.finalize_mul	Jan 2, 2027	read the product as one value, and it is the two values composed on the two dials
+math	ChebyshevCircle.powOnDials_unit	ChebyshevCircle.turns_on_unit_circle_equal_shadow_beside_height	Jan 2, 2027	an arrow on the circle turned n times is (Tₙ(re), im·Uₙ(re))
+math	ChebyshevCircle.normOnDials_shadow	ChebyshevCircle.norm_mk_one_eq_one	Jan 2, 2027	the arrow with shadow u is on the circle of the dial 1 − u²
+math	ChebyshevCircle.normOnDials_powOnDials_shadow	ChebyshevCircle.norm_pow_mk_one_eq_one	Jan 2, 2027	turning keeps the arrow on the circle
+math	ChebyshevCircle.normOnDials_arrow	ChebyshevCircle.norm_arrow	Jan 2, 2027	every arrow has length 1
+math	DialPointProcesses.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
+math	LogicSets.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
+math	StatFused.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
+math	DialPointProcesses.tilt_lens	DialPointProcesses.ruler_circ_eq_composeOnTwoDials	Jan 2, 2027	tilts compose by the circle operation, and on two dials in the ruler
+math	LogicSets.hamS_is_lens	LogicSets.hamS_eq_composeOnTwoDials	Jan 2, 2027	a fuzzy "or" of the one-parameter family composes on the dials (γ − 2, 1 − γ)
+math	StatFused.amh_union_is_lens	StatFused.one_sub_amh_eq_composeOnTwoDials	Jan 2, 2027	at least one happens, under dependence θ, composes on the dials (−(1 + θ), θ)
+physics	Genetics.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
+physics	Genetics.lens_unlinked	Genetics.composeOnTwoDials_one_div_two_eq_one_div_two	Jan 2, 2027	1/2 absorbs on the line 2k + d = −4
+physics	Genetics.lens_haldane	Genetics.composeOnTwoDials_neg_two_zero_eq_circK	Jan 2, 2027	the dials (−2, 0) are the operation on dial −2
+physics	Genetics.lens_kosambi	Genetics.composeOnTwoDials_zero_neg_four_eq_add_div	Jan 2, 2027	the dials (0, −4) give (a + b)/(1 + 4ab)
+physics	NeuroScience.lens	CircleOp.composeOnTwoDials	Jan 2, 2027	composing two values on two dials, (a + b + k·ab)/(1 − d·ab)
+physics	NeuroScience.lens_dial	NeuroScience.composeOnTwoDials_zero_eq_add_add_mul	Jan 2, 2027	with no second dial, two inputs compose on dial k: a + b + k·ab
+physics	NeuroScience.twoport_lens	NeuroScience.mul_add_mul_eq_composeOnTwoDials	Jan 2, 2027	two synapses on any passive network compose on two dials
+math	DialSweep.dial_lens	DialSweep.mul_add_one_smul_dialU_eq_smul_add_one_smul_dialU_of_one_sub_mul_ne_zero	Jan 2, 2027	two dial matrices in a row are one, at the value composed on two dials

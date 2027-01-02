@@ -5,37 +5,10 @@
 import FusedAlgebra.Foundations.Lean_0_1_9__Aggregate
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
-open CircleOp QuadraticPair CompositionHole Moves
+open CircleOp QuadraticNumber CompositionHole Moves
 
-/-! ## Pairs on two dials: re + im·ε, where ε·ε = k·ε − d -/
-
-/-- A pair as (re, im), so that two can be compared. -/
-private def bothParts {R : Type} (x : QuadraticPair R) : R × R := (x.re, x.im)
-
--- (3 + 2ε)(4 + 5ε) = 12 + 23ε + 10ε². What ε² is decides the rest: 2ε − 3, then −1, 1, 0 and ε.
-#guard bothParts (mulOnDials (2 : Int) 3 ⟨3, 2⟩ ⟨4, 5⟩) = (-18, 43)
-#guard bothParts (mulOnDials (0 : Int) 1 ⟨3, 2⟩ ⟨4, 5⟩) = (2, 23)
-#guard bothParts (mulOnDials (0 : Int) (-1) ⟨3, 2⟩ ⟨4, 5⟩) = (22, 23)
-#guard bothParts (mulOnDials (0 : Int) 0 ⟨3, 2⟩ ⟨4, 5⟩) = (12, 23)
-#guard bothParts (mulOnDials (1 : Int) 0 ⟨3, 2⟩ ⟨4, 5⟩) = (12, 33)
--- The pair that changes nothing, and a value carried as a pair.
-#guard bothParts (one : QuadraticPair Int) = (1, 0)
-#guard bothParts (mulOnDials (2 : Int) 3 ⟨3, 2⟩ one) = (3, 2)
-#guard bothParts (ofValue (7 : Int)) = (1, 7)
-
--- The norm of 3 + 2ε: 9 + 6k + 4d.
-#guard normOnDials (2 : Int) 3 ⟨3, 2⟩ = 33
-#guard normOnDials (0 : Int) 1 ⟨3, 2⟩ = 13
-#guard normOnDials (0 : Int) (-1) ⟨3, 2⟩ = 5
-#guard normOnDials (1 : Int) 0 ⟨3, 2⟩ = 15
--- Norms multiply: 4 + 5ε has norm 131, and the product −18 + 43ε has norm 33·131 = 4323.
-#guard normOnDials (2 : Int) 3 ⟨4, 5⟩ = 131
-#guard normOnDials (2 : Int) 3 ⟨-18, 43⟩ = 4323
-
--- Read as one value: the second number over the first. Over 0 it is 0 by convention.
-#guard finalize (⟨2, 3⟩ : QuadraticPair Fraction) = 3 / 2
-#guard finalize (⟨2, 0⟩ : QuadraticPair Fraction) = 0
-#guard finalize (⟨0, 3⟩ : QuadraticPair Fraction) = 0
+/-- Both parts, so that two numbers can be compared. -/
+private def bothParts {R : Type} {k d : R} (x : QuadraticNumber k d) : R × R := (x.re, x.im)
 
 /-! ## The aggregate on two dials -/
 

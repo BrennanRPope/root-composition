@@ -15,7 +15,8 @@ review by the maintainer. Parent: [0.1 Statement and axioms](../0_1_1__axioms/RE
 
 ![The grain of each dial, the aggregate as a carried pair, and a pole stepped over](aggregate.png)
 
-*Rebuild: `python3 figures.py` (writes the 256-colour aggregate.png), and `python3 event_in_the_middle.py` for the picture of a log.*
+*Rebuild: `python3 figures.py` (writes the 256-colour aggregate.png), `python3 event_in_the_middle.py` for the picture of a log, and
+`python3 two_dials.py` for the picture of two dials.*
 
 ## Why this page exists
 
@@ -34,16 +35,16 @@ aggregate, this page). Nothing here adds a second operation.
 
    | Dial | One value attaches to | So in the aggregate it is |
    |---|---|---|
-   | k, trace dial | the law (one per system) | a setting of the operation; its size can be moved into the elements (x → k·x), leaving d/k² |
-   | d, determinant dial | the law | a setting of the operation |
-   | s, height | the law, used at row grain (along one axis) | a setting of the pair law |
-   | p, roundness (p = 2ˢ) | the same law, used at group grain (across the axes) | the same setting, applied after grouping |
+   | k, trace dial | the number system (one per system) | a setting of the numbers the operation runs on ([below](#two-dials-a-number-system-then-one-reading)); its size can be moved into the elements (x → k·x), leaving d/k². With d = 0 it is the operation's own dial |
+   | d, determinant dial | the number system (one per system) | the other setting of those numbers |
+   | s, height | the operation, used at row grain (along one axis) | a setting of how a pair composes |
+   | p, roundness (p = 2ˢ) | the same operation, used at group grain (across the axes) | the same setting, applied after grouping |
    | t, odds | one element | a column the aggregate runs over |
    | r, ratio | one piece | a column the aggregate runs over |
    | q, commutation factor | one swapped pair | appears only if the order matters; then the aggregate needs an ORDER BY |
    | D, zoom | one group | a result the aggregate hands back, not an input |
 
-   So the aggregate carries **no dial of its own**. The law's dials stay inside ∘; the per-element values are what it
+   So the aggregate carries **no dial of its own**. The dials k and d stay inside ∘ and the numbers it runs on; the per-element values are what it
    runs over; the per-group numbers are what it returns; how to group (the GROUP BY key) and, when q ≠ 1, the order
    are the aggregate's own structure, not dials.
 
@@ -73,6 +74,37 @@ aggregate, this page). Nothing here adds a second operation.
 
 5. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
    undo (`differenceOnDial_aggregate_cons`): SQL's moving-aggregate step for window functions.
+
+## Two dials: a number system, then one reading
+
+Is (a + b + k·ab)/(1 − d·ab) a second operation? No. **Two dials are the operation on dial 1, in the number system the two dials pick, followed by one
+reading.** The number system is the one where ε·ε = k·ε − d. Carry a number a as 1 + a·ε and multiply:
+
+    (1 + a·ε)·(1 + b·ε) = (1 − d·ab) + (a ∘ₖ b)·ε
+
+The ε part is the operation on dial k, unchanged, and d says how much falls back into the plain part. With 1 taken off each side the same line is the
+operation on dial 1 of a·ε and b·ε. So d belongs to the numbers and not to the operation: the two dials pick the numbers, as on page
+[0.4.4.1](../0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+
+![Two arrows are multiplied, and the product's line is followed to the upright line at 1, where the answer is read. Below, the three things that can stop: a product with no value, a number with no undo, and an undo that points at no number](two-dials.png)
+
+Three different things can stop, and the library keeps them apart:
+
+| Where | Condition | What stops | What goes on |
+|---|---|---|---|
+| a pole | 1 − d·ab = 0 | the product has no value, and grouping of values fails with it | multiplying |
+| no undo | 1 + k·a + d·a² has no reciprocal | nothing brings the number back to 1 | multiplying |
+| the wall of dial k | 1 + k·a = 0 | the undo points at no number | the undo itself, as a pair, when d ≠ 0 |
+
+On d = 0 the last two are one place: the norm is 1 + k·a, so a number at the wall has no undo at all. The second dial is what pulls them apart.
+
+- On (0, 1), composing 1, 1 and 2 as values gives 2 one way and −1/2 the other, since 1 ∘ 1 is at a pole and dividing by 0 gives 0 in Lean. The pairs
+  give one answer, −4 + 2·ε. So facts are proved on pairs, and a fact about values says which poles it stays off.
+- On (0, −1), the speed of light is 1, and its norm is 1 − 1 = 0. The value form still says that 1 and −1 cancel, by reading 0/0 as 0. Their pairs make
+  (0, 0) and not 1: nothing undoes the speed of light.
+- Where the undo of a is there and points at a number, that number is −a/(1 + k·a), the same as on dial k. The second dial plays no part.
+
+**Letters.** The second dial d goes under the line as 1 − d·ab. Pages that write the unit as u·u = p·u + q have q = −d.
 
 ## Each operation beside its picture
 
@@ -233,12 +265,14 @@ difference a ⊖ b (0.1.8) is the aggregates-only shortcut for decompose.
 
 On any commutative ring (fields only for the final division), choice-free:
 
-- `QuadraticPair.mulOnDials_assoc`, `mulOnDials_comm`, `one_mulOnDials`: the pairs form a commutative monoid.
-- `QuadraticPair.mulOnDials_ofValue`, `aggregateState_pair`, `finalize_aggregateState_pair`: two elements give the
-  plane law's numerator 1 − d·ab and denominator a ∘ₖ b, and the plane law after the one division.
+- `QuadraticNumber k d`: the numbers re + im·ε of two dials, a commutative ring, in a [file of their own](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_9__QuadraticNumber.lean) that lower pages can read.
+- `product_of_values_equal_composition_beside_remainder`, `aggregateState_pair`, `finalize_aggregateState_pair`: two elements give
+  a ∘ₖ b over 1 − d·ab, and their composition on two dials (`composeOnTwoDials`) after the one division.
+- `QuadraticNumber.invertible`, `norm_times_norm_of_inverse_equal_one`, `inverse_of_value_equal_inverse_on_first_dial`,
+  `composition_on_two_dials_groups_off_poles`: where the undo is, and where values group.
 - `aggregateState_append`, `aggregateState_perm`: the state splits anywhere and ignores order.
 - `aggregateState_det_zero`: on d = 0 the state is (1, (chain k l).aggregate).
-- `QuadraticPair.normOnDials_mulOnDials`, `normOnDials_ofValue`, `normOnDials_aggregateState`: norms multiply, an
+- `norm_of_product_equal_product_of_norms`, `norm_of_value_equal_generator`, `norm_of_aggregate_state_equal_product_of_generators`: norms multiply, an
   element's norm is the generator, the state's norm is the product of generators.
 - `differenceOnDial_aggregate_cons`: the undo slides the window.
 - `CompositionTree.eval`, `CompositionHole.rest`, `eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`,
@@ -260,7 +294,8 @@ On any commutative ring (fields only for the final division), choice-free:
 - **Duplicates, settled Dec 25, 2026**: topic pages no longer define their own copy of the operation run along a list; they
   read a chain's aggregate (page 9.2.5.9).
   The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_of_product_equal_product_of_norms`; whole
-  numbers only and not choice-free) is the two-element case of `mulOnDials`.
+  numbers only and not choice-free) is the two-element case of the product on two dials.
+- **Duplicates, settled Jan 2, 2027**: (a + b + k·ab)/(1 − d·ab) was written out on five pages, each under the name `lens`; they now read `composeOnTwoDials`.
 
 ## Assumptions
 
@@ -278,6 +313,8 @@ On any commutative ring (fields only for the final division), choice-free:
   Brahmagupta–Fibonacci identity in general form), the q-binomial count of inversions, and the classification of
   aggregate functions into distributive, algebraic and holistic (Gray et al., "Data cube", 1997), with PostgreSQL's
   state, combine, final and inverse functions for user aggregates.
+- Known: the numbers of two dials, their norm and conjugate, and where an inverse exists (any algebra textbook; Mathlib's `QuadraticAlgebra`). Ours is
+  one definition for the library's copies.
 - Reframing: one aggregate of the operation on both dials, with the division moved to the end, and a grain table
   that places every dial as a setting, a column, a swap or a result.
 - Known: taking an event out of the middle with one entry behind. The entry y⁻¹a⁻¹y is a conjugate of the event's inverse (group theory);
