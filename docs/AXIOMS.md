@@ -745,7 +745,7 @@ values together with the tick; that is now the core results above (C119, C121), 
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
 - **Assumptions of the physics:** finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
-  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026), meetings losing nothing (from that meeting; axiom 7c until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and losing nothing; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 2c and 3a, with the named reading *a hidden order*; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026), meetings losing nothing (from that meeting; axiom 7c until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and losing nothing; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed beyond the named readings of section 1: no length unit, no time direction, no
   shared clock.
 
 ## Under review: proposed axioms, not adopted
@@ -771,7 +771,7 @@ what core result 2.11 speaks of and rests on. It was proposed while 2.11 rested 
 - **Proposed 2.11 (under review)**, in two parts, the second built on the first:
   (1) *what a pull acts on:* the time each clock shows, in each way that the clocks can stand, and not an average over the ways.
   (2) *the squares are kept:* an update leaves K = Σ over clocks (now − before)² + Σ over links n·(stretch now)·(stretch before) as it was, from every start. Each link has one strength n, the same from both ends, and every clock counts the same in K.
-  With (1) alone, 2.11 would have no proof that the pull is straight.
+  With (1) and neither a hidden order nor (2), 2.11 would have no proof that the pull is straight.
 - *What would follow:* let an update keep each clock's own zero and motion (2b, 2c), and let no clock read how another stood before. Then it keeps the squares exactly when
   next = 2·now − before + Σ over neighbours n·(neighbour − now), on any finite net. So the pull is straight, and equal and opposite on each link.
   In Lean for whole numbers, strengths included. In three directions of space no whole-number strength but nought has a floor (3c), so there it rests on the same algebra and on checks with fractions.
@@ -856,7 +856,7 @@ one is. Its sentence 1 was adopted Dec 29, 2026, as the reading *what an event i
   - Whether clocks near a mass count fewer events, and by the right amount.
   - A travelling particle's own time. Both sentences speak of points. Where all points count at one rate, adding up the events of the points that a particle passes
     gives it the same age at every speed, and in known physics the traveller ages less.
-- *Page:* [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), with the arguments and the checks. Nothing on it is adopted.
+- *Page:* [3.3.3.4.40](../topics/3__quantum/3_3_3__entanglement/3_3_3_4__swap-the-reads/3_3_3_4_40__counted-events/README.md), with the arguments and the checks. Nothing else on it is adopted.
 
 **What would change in adopted text, if it were adopted**
 

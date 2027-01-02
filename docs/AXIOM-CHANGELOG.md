@@ -15,6 +15,18 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+## Jan 2, 2027: three sentences on the axioms page brought up to date
+
+- **What changed:** three sentences that say what rests on what, or what is adopted. No axiom, core result, named reading or proposal changes.
+  1. *Assumptions of the physics:* core result 2.11, a pull as a meeting with the neighbours, is now listed from 2b, 2c and 3a with the named reading *a hidden order*. It was still listed from 2b, 3a and 1b. "Nothing else is assumed" now says "beyond the named readings of section 1".
+  2. *The proposal on what a point's time is:* "Nothing on it is adopted" is now "Nothing else on it is adopted".
+  3. *The proposal on a pull on the time each clock shows:* 2.11 would have no proof that the pull is straight with part (1) "and neither a hidden order nor (2)". It said "with (1) alone".
+- **Why:** 2.11 has rested on *a hidden order* since Dec 29, 2026, and *what an event is* was adopted from that proposal (decided the same day). These sentences still said what held before.
+- **What it fixed:** the page no longer gives 2.11 two different bases, or its proposal page two different marks.
+- **What it broke or put at risk:** none known yet.
+- **Pages and claims affected:** docs/AXIOMS.md only. No row in docs/claims.csv, and no Lean.
+- **Commit:** this push.
+
 ## Jan 1, 2027: the crowd rule in new words, link by link, still under review
 
 - **What changed:** the wording of one proposal under review. Nothing is adopted. The axioms and the core results are what they were.
