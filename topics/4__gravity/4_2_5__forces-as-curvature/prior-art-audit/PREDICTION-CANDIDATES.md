@@ -34,7 +34,7 @@ Status key: **forced** = follows from the axioms with no extra choice; **chosen*
 | # | Candidate | Where | Status | What would decide it |
 |---|---|---|---|---|
 | C14 | Critical Poisson(1) survival gets a next term −(2/3)(log n)/n² (general: −(2·residue/σ²)(log n)/n²) | `parabolic-fingerprints/README.md:90` | Forced. The order is in print as an error bound; the constant wasn't found | Read Zolotarev 1957 and Jurayev 2020; exact iteration to large n |
-| C15 | Hirota soliton corner weights pass the holographic monogamy test | `bridge-survey/README.md:124` (P1) | Open | Check I₃ ≤ 0 for S(A) = log det(I + M_A), all positive Cauchy matrices |
+| C15 | Hirota soliton corner weights pass the holographic monogamy test | [bridge survey](../../../9__reviews/9_3_6__bridge-survey/README.md#p1-settled-soliton-corner-weights-never-pass) (P1) | **Settled Jan 2, 2027: no.** I₃ > 0 for every three solitons | Already decided: the test needs I₃ ≤ 0, and the difference is a polynomial with seven positive coefficients |
 | C16 | Kerr's ISCO factors like Schwarzschild's | `bridge-survey/README.md:125` (P2) | Open | Factor r² − 6Mr ± 8a√(Mr) − 3a² |
 | C17 | Free-fermion entanglement glues by ∘₋₁ at every cross-ratio | `bridge-survey/README.md:127` (P4) | Open | Two-interval free-fermion entropy formula |
 | C18 | κ-Minkowski spectral dimension is a two-wall curve | `bridge-survey/README.md:128` (P5) | Open | Fit the published curve |

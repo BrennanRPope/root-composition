@@ -1,0 +1,2 @@
+the difference is the page's seven terms: True ; terms in x, y, z: 7
+3,000 Cauchy matrices, exact: every ratio is above 1: True
