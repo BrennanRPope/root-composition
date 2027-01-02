@@ -155,6 +155,21 @@ theorem inverse_comp_cancel_right (h : InvertibleUnder op e a) (b : A) : op (op 
 theorem cancel_right (h : InvertibleUnder op e c) (same : op a c = op b c) : a = b := by
   rw [← h.comp_inverse_cancel_right a, same, h.comp_inverse_cancel_right]
 
+/-- **The tail of a chain is replaced by one more link behind it**, where order is kept.
+    Plain words: to change something in the middle of a log, walk back past it, and then walk on again the way it should have gone. Both go
+    into one new entry at the end of the log; no entry is erased. What came before plays no part.
+    Formal: when `tail` has an undo, (before ∘ tail) ∘ (tail⁻ ∘ other) = before ∘ other.
+    Picture: a path walked back to a fork and then along the other branch.
+    Recipes, for an event in the middle with `later` behind it: take the event out with tail = event ∘ later and other = later; put another
+    event in its place with other = another ∘ later; put a late one in with tail = later and other = event ∘ later. The tail's undo
+    comes from its links' (`InvertibleUnder.comp`, `InvertibleUnder.ofLinks`). Where order doesn't matter, what came later drops out, and the
+    event's own undo takes it out (`CircleOp.aggregate_rest_eq_differenceOnDial`, page 0.1.9).
+    Standard terms: for taking an event out, the added link y⁻¹a⁻¹y is a conjugate of the event's inverse (group theory); a compensating entry
+    (databases, accounting); a revert carried past later changes (version control). -/
+theorem tail_replaced_by_one_link_behind {tail : A} (undone : InvertibleUnder op e tail) (before other : A) :
+    op (op before tail) (op undone.inverse other) = op before other := by
+  rw [← Std.Associative.assoc (op := op), undone.comp_inverse_cancel_right]
+
 omit [Std.Associative op] [Std.LawfulIdentity op e] in
 /-- **Undoing the undo gives the thing back.** -/
 def symm (h : InvertibleUnder op e a) : InvertibleUnder op e h.inverse := ⟨a, h.inverse_comp, h.comp_inverse⟩

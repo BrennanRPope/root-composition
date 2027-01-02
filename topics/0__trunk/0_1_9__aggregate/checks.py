@@ -334,4 +334,13 @@ ys = [rand_cd(8) for _ in range(3)]
 check("tree: on octonions the two groupings of three parts differ, so the tree itself is the record",
       cd_circ(k, cd_circ(k, ys[0], ys[1]), ys[2]) != cd_circ(k, ys[0], cd_circ(k, ys[1], ys[2])))
 
+# 29-30. An event out of the middle with one entry added behind (Jan 2, 2027; Lean: InvertibleUnder.tail_replaced_by_one_link_behind).
+entry = cd_circ(k, cd_inv_circ(k, chain_cd(k, xs[1:])), chain_cd(k, xs[2:]))      # back past it, then on without it
+check("list: one entry behind, built from the event and what came after it, takes a middle part out",
+      cd_circ(k, total, entry) == chain_cd(k, [xs[0], xs[2], xs[3]]))
+zs = [rand_cd(2) for _ in range(4)]
+entry = cd_circ(k, cd_inv_circ(k, chain_cd(k, zs[1:])), chain_cd(k, zs[2:]))
+check("bag: where order doesn't matter, that entry is the event's own undo, whatever came after",
+      entry == cd_inv_circ(k, zs[1]) and cd_circ(k, chain_cd(k, zs), entry) == chain_cd(k, [zs[0], zs[2], zs[3]]))
+
 print(f"{sum(results)}/{len(results)} checks pass")

@@ -3546,6 +3546,7 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.eq_inverse_of_comp_right
 FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.inverse_comp	
 FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.inverse_comp_cancel_right	
 FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.ofLinks.both	propext
+FusedAlgebra.Lean_0_1__Base	CircleOp.InvertibleUnder.tail_replaced_by_one_link_behind	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_cons	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_mul_eq_prodL	
 FusedAlgebra.Lean_0_1__Base	CircleOp.aggregate_nil	
