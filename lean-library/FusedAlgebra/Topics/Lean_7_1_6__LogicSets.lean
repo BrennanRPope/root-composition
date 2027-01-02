@@ -28,6 +28,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
@@ -172,9 +173,6 @@ theorem one_time_pad (m : Moves.Fraction) : circK (-2) m (1 / 2) = 1 / 2 := by
 
 /-! ## 3. Fuzzy logic: Hamacher's family on the landscape -/
 
-/-- A landscape law F_{p,q}(a, b) = (a + b + p·ab)/(1 − q·ab). -/
-def lens (p q a b : Moves.Fraction) : Moves.Fraction := (a + b + p * a * b) / (1 - q * a * b)
-
 /-- Hamacher's t-conorm with parameter γ (Hamacher 1978). -/
 def hamS (γ a b : Moves.Fraction) : Moves.Fraction := (a + b + (γ - 2) * a * b) / (1 + (γ - 1) * a * b)
 
@@ -184,9 +182,9 @@ def hamT (γ a b : Moves.Fraction) : Moves.Fraction := a * b / (γ + (1 - γ) * 
 /-- Odds: x/(1 − x). -/
 def odds (x : Moves.Fraction) : Moves.Fraction := x / (1 - x)
 
-/-- Every Hamacher t-conorm is a landscape law, at p = γ − 2, q = 1 − γ. -/
-theorem hamS_is_lens (γ a b : Moves.Fraction) : hamS γ a b = lens (γ - 2) (1 - γ) a b := by
-  unfold hamS lens
+/-- Every Hamacher t-conorm composes on two dials, k = γ − 2 and d = 1 − γ. -/
+theorem hamS_eq_composeOnTwoDials (γ a b : Moves.Fraction) : hamS γ a b = composeOnTwoDials (γ - 2) (1 - γ) a b := by
+  unfold hamS; simp only [composeOnTwoDials_eq_div]
   have : 1 + (γ - 1) * a * b = 1 - (1 - γ) * a * b := by constructive_ring
   rw [this]
 
@@ -198,13 +196,13 @@ theorem ham_one (a b : Moves.Fraction) : hamS 1 a b = circK (-1) a b := by
   unfold hamS circK; constructive_arith
 
 /-- γ = 2 is the Einstein sum (a + b)/(1 + ab): relativity's point (0, −1). -/
-theorem ham_two (a b : Moves.Fraction) : hamS 2 a b = lens 0 (-1) a b := by
-  unfold hamS lens; constructive_arith
+theorem ham_two (a b : Moves.Fraction) : hamS 2 a b = composeOnTwoDials 0 (-1) a b := by
+  unfold hamS; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- γ = 0 sits at (−2, 1), on the border parabola p² = 4q (a double wall). -/
-theorem ham_zero_cusp : hamS 0 = lens (-2) 1 ∧ (-2 : Moves.Fraction) * (-2) = 4 * 1 := by
+theorem ham_zero_cusp : hamS 0 = composeOnTwoDials (-2) 1 ∧ (-2 : Moves.Fraction) * (-2) = 4 * 1 := by
   refine ⟨?_, by constructive_ring⟩
-  funext a b; unfold hamS lens; constructive_arith
+  funext a b; unfold hamS; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- The miss of a Hamacher t-conorm does not depend on γ:
     1 − S_γ(a, b) = (1 − a)(1 − b)/(1 + (γ − 1)ab). -/

@@ -190,7 +190,8 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_0_1_1__Independence` | 7 | 1 |
 | `FusedAlgebra.Foundations.Lean_0_1_8_1__SignSymmetricComposition` | 40 | 5 |
 | `FusedAlgebra.Foundations.Lean_0_1_8__Undo` | 20 | 2 |
-| `FusedAlgebra.Foundations.Lean_0_1_9__Aggregate` | 69 | 14 |
+| `FusedAlgebra.Foundations.Lean_0_1_9__Aggregate` | 61 | 12 |
+| `FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber` | 20 | 4 |
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage` | 9 | 4 |
 | `FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring` | 32 | 15 |
 | `FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept` | 26 | 3 |
@@ -376,7 +377,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_1_3_2__EllipticPendulum` | 7 | 0 |
 | `FusedAlgebra.Topics.Lean_1_3_2__PendulumLeeYang` | 5 | 0 |
 | `FusedAlgebra.Topics.Lean_1_3_3__SlopeWords` | 11 | 3 |
-| `FusedAlgebra.Topics.Lean_1_3_3__TwoBaseLetters` | 14 | 1 |
+| `FusedAlgebra.Topics.Lean_1_3_3__TwoBaseLetters` | 13 | 1 |
 | `FusedAlgebra.Topics.Lean_1_4_2__NegativeOdds` | 20 | 0 |
 | `FusedAlgebra.Topics.Lean_1_4_3__CornerWeights` | 12 | 0 |
 | `FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap` | 17 | 0 |
@@ -435,7 +436,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory` | 38 | 15 |
 | `FusedAlgebra.Topics.Lean_7_1_6__LogicSets` | 35 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_11__FourierBridge` | 16 | 0 |
-| `FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle` | 20 | 1 |
+| `FusedAlgebra.Topics.Lean_7_2_12__ChebyshevFromTheCircle` | 18 | 1 |
 | `FusedAlgebra.Topics.Lean_7_2_12__ZerosCounted` | 7 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_12__ZerosOnTheCircle` | 12 | 0 |
 | `FusedAlgebra.Topics.Lean_7_2_1__Calculus` | 29 | 3 |

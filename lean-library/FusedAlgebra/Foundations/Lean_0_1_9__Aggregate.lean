@@ -19,19 +19,19 @@
   What it adds is the second dial d, a ∘ b = (a + b + k·ab)/(1 − d·ab), and what changes there:
 
   1. **Carry a pair, divide once at the end.** Each element x becomes the pair (1, x), read as 1 + x·ε in the number
-     system with ε² = k·ε − d. Multiplying pairs is total, groups any way and ignores order
-     (`QuadraticPair.mulOnDials_assoc`, `_comm`, `one_mulOnDials`), so the running aggregate of a list (`aggregateState`)
-     splits at any point (`aggregateState_append`) and ignores order (`aggregateState_perm`). Two elements give the
-     plane law's numerator and denominator exactly (`aggregateState_pair`); the value is numerator over denominator,
-     taken once at the end (`QuadraticPair.finalize`, `finalize_aggregateState_pair`). This is SQL's AVG pattern:
+     system with ε² = k·ε − d (`QuadraticNumber`, in the file of that name). Multiplying pairs is total, groups any way and ignores order, since
+     these numbers are a commutative ring, so the running aggregate of a list (`aggregateState`)
+     splits at any point (`aggregateState_append`) and ignores order (`aggregateState_perm`). Two elements give the numerator and
+     the denominator of their composition exactly (`aggregateState_pair`); the value is numerator over denominator,
+     taken once at the end (`QuadraticNumber.finalize`, `finalize_aggregateState_pair`). This is SQL's AVG pattern:
      a state (sum, count) is carried and divided only at the end.
   2. **d = 0 needs no division.** With d = 0 the pair's first part stays 1 for the whole list and its second part is
      the dial-k aggregate `(chain k l).aggregate` (`aggregateState_det_zero`). In SQL's words: on d = 0 the aggregate is
      distributive (the running value is the answer), on d ≠ 0 it is algebraic (a fixed-size state and one final step).
   3. **The generator multiplies along the list.** The norm of the pair (1, x) is 1 + k·x + d·x², the operation's
-     generator (`QuadraticPair.normOnDials_ofValue`), and the norm of a product is the product of the norms
-     (`QuadraticPair.normOnDials_mulOnDials`), so the state's norm is the product of the elements' generators
-     (`normOnDials_aggregateState`).
+     generator (`QuadraticNumber.norm_ofValue`), and the norm of a product is the product of the norms
+     (`QuadraticNumber.norm_of_product_equal_product_of_norms`), so the state's norm is the product of the elements' generators
+     (`norm_aggregateState`).
   4. **The undo slides the window.** Taking the first element back out of a dial-k aggregate is one composition with its
      undo (`differenceOnDial_aggregate_cons`): the moving-aggregate step of SQL window functions.
   5. **Keep the bag, take any part back out.** A composed value alone splits in many ways (on dial 4, 110 = 2 ∘ 12 =
@@ -52,6 +52,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_0_1_8__Undo
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
 import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
@@ -79,113 +80,9 @@ theorem differenceOnDial_aggregate_cons {k a : R} (ha : InvertibleOnDial k a) (l
 
 end DialK
 
-/-! ## 2. Both dials: a pair in the number system ε² = k·ε − d -/
+open QuadraticNumber
 
-/-- **A pair in the number system with ε² = k·ε − d**: the value re + im·ε.
-    Plain words: two numbers carried together. An element x of the operation is carried as (1, x); combining
-    elements multiplies the pairs, and the value is read at the end as the second number over the first.
-    Formal: an element of the quadratic algebra R[ε]/(ε² − k·ε + d) (trace k, determinant d); the dials are passed to
-    the multiplication, not stored. Read as a point (re : im) of the projective line, it is homogeneous coordinates.
-    Standard terms: quadratic algebra (algebra; Mathlib `QuadraticAlgebra R (-d) k`, fields `re`, `im`); complex,
-    split-complex and dual numbers at (k, d) = (0, 1), (0, −1), (0, 0) (number systems); homogeneous coordinates
-    (projective geometry, graphics); aggregate state (SQL `STYPE`, a Spark aggregation buffer); accumulator
-    (computer science). -/
-@[ext]
-structure QuadraticPair (R : Type) where
-  /-- **re**: the plain part.
-      Plain words: the first number of the pair; for a running aggregate it is the denominator read at the end.
-      Formal: the coefficient of 1 in re + im·ε.
-      Standard terms: real part (complex numbers; Mathlib `QuadraticAlgebra.re`); weight coordinate w (homogeneous
-      coordinates); the count in SQL AVG's state. -/
-  re : R
-  /-- **im**: the ε part.
-      Plain words: the second number of the pair; for a running aggregate it is the numerator read at the end.
-      Formal: the coefficient of ε in re + im·ε.
-      Standard terms: imaginary part (complex numbers; Mathlib `QuadraticAlgebra.im`); the sum in SQL AVG's state. -/
-  im : R
-
-namespace QuadraticPair
-
-section Ring
-variable {R : Type} [CommRing R]
-
-/-- **Multiply two pairs on dials k and d.**
-    Plain words: multiply out (a + bε)(c + eε) and replace ε·ε by k·ε − d.
-    Formal: (a, b)·(c, e) = (a·c − d·b·e, a·e + b·c + k·b·e).
-    Standard terms: multiplication in the quadratic algebra (algebra); complex multiplication at (k, d) = (0, 1);
-    the combine function of the aggregate (SQL `COMBINEFUNC`). -/
-def mulOnDials (k d : R) (x y : QuadraticPair R) : QuadraticPair R :=
-  ⟨x.re * y.re - d * x.im * y.im, x.re * y.im + x.im * y.re + k * x.im * y.im⟩
-
-/-- **The pair (1, 0)**: the number 1, which changes nothing when multiplied in.
-    Plain words: the empty aggregate.
-    Formal: the unit 1 + 0·ε of the quadratic algebra.
-    Standard terms: identity element (algebra); the initial state (SQL `INITCOND`). -/
-def one : QuadraticPair R := ⟨1, 0⟩
-
-/-- **An element of the operation as a pair**: x becomes (1, x), the number 1 + x·ε.
-    Plain words: one row entering the aggregate.
-    Formal: x ↦ 1 + x·ε, the point (1 : x) of the projective line.
-    Standard terms: homogeneous coordinates of an affine point (projective geometry, graphics); the transition input
-    (SQL `SFUNC`). -/
-def ofValue (x : R) : QuadraticPair R := ⟨1, x⟩
-
-/-- Multiplying pairs groups either way. -/
-theorem mulOnDials_assoc (k d : R) (x y z : QuadraticPair R) :
-    mulOnDials k d (mulOnDials k d x y) z = mulOnDials k d x (mulOnDials k d y z) :=
-  QuadraticPair.ext (by simp only [mulOnDials]; constructive_ring) (by simp only [mulOnDials]; constructive_ring)
-
-/-- Multiplying pairs ignores order. -/
-theorem mulOnDials_comm (k d : R) (x y : QuadraticPair R) : mulOnDials k d x y = mulOnDials k d y x :=
-  QuadraticPair.ext (by simp only [mulOnDials]; constructive_ring) (by simp only [mulOnDials]; constructive_ring)
-
-/-- The pair (1, 0) changes nothing. -/
-theorem one_mulOnDials (k d : R) (x : QuadraticPair R) : mulOnDials k d one x = x :=
-  QuadraticPair.ext (by simp only [mulOnDials, one]; constructive_ring)
-    (by simp only [mulOnDials, one]; constructive_ring)
-
-/-- **Two elements multiply to the plane law's numerator and denominator.**
-    (1 + a·ε)(1 + b·ε) = (1 − d·ab) + (a + b + k·ab)·ε. -/
-theorem mulOnDials_ofValue (k d a b : R) :
-    mulOnDials k d (ofValue a) (ofValue b) = ⟨1 - d * a * b, circK k a b⟩ :=
-  QuadraticPair.ext (by simp only [mulOnDials, ofValue]; constructive_ring)
-    (by simp only [mulOnDials, ofValue, circK]; constructive_ring)
-
-/-- **The norm of a pair on dials k and d.**
-    Plain words: the one number a pair keeps when it is multiplied: norms multiply.
-    Formal: N(re + im·ε) = re² + k·re·im + d·im², the product of re + im·ε and its conjugate.
-    Standard terms: norm form (algebra; Mathlib `QuadraticAlgebra.norm`); the squared modulus at (k, d) = (0, 1);
-    the Minkowski interval at (0, −1); the determinant of the 2 × 2 matrix of multiplication by the pair. -/
-def normOnDials (k d : R) (x : QuadraticPair R) : R := x.re * x.re + k * x.re * x.im + d * x.im * x.im
-
-/-- **Norms multiply** (the Brahmagupta–Fibonacci identity in general form). -/
-theorem normOnDials_mulOnDials (k d : R) (x y : QuadraticPair R) :
-    normOnDials k d (mulOnDials k d x y) = normOnDials k d x * normOnDials k d y := by
-  simp only [normOnDials, mulOnDials]; constructive_ring
-
-/-- **The norm of an element's pair is the operation's generator**: N(1 + x·ε) = 1 + k·x + d·x². -/
-theorem normOnDials_ofValue (k d x : R) : normOnDials k d (ofValue x) = 1 + k * x + d * x * x := by
-  simp only [normOnDials, ofValue]; constructive_ring
-
-end Ring
-
-section Field
-variable {K : Type} [Field K]
-
-/-- **Read a pair as one value**: the ε part over the plain part.
-    Plain words: the one division, done at the end.
-    Formal: (re : im) ↦ im / re, the affine reading of a point of the projective line.
-    Standard terms: dehomogenisation, the perspective divide (projective geometry, graphics); the final function
-    (SQL `FINALFUNC`, as AVG divides sum by count). -/
-def finalize (x : QuadraticPair K) : K := x.im / x.re
-
-end Field
-
-end QuadraticPair
-
-open QuadraticPair
-
-/-! ## 3. The aggregate on both dials -/
+/-! ## 2. The aggregate on both dials -/
 
 section Aggregate
 variable {R : Type} [CommRing R]
@@ -195,28 +92,27 @@ variable {R : Type} [CommRing R]
     Formal: aggregateState k d [x₁, …, xₙ] = ∏ᵢ (1 + xᵢ·ε) in R[ε]/(ε² − k·ε + d).
     Standard terms: fold, reduce (computer science); the state of an aggregate function after its transition steps
     (SQL); the product of Möbius transformations fixing the same point (geometry). -/
-def aggregateState (k d : R) (l : List R) : QuadraticPair R := (Chain.mk (mulOnDials k d) one (l.map ofValue)).aggregate
+def aggregateState (k d : R) (l : List R) : QuadraticNumber k d := (Chain.mk (· * ·) 1 (l.map ofValue)).aggregate
 
 theorem aggregateState_cons (k d x : R) (l : List R) :
-    aggregateState k d (x :: l) = mulOnDials k d (ofValue x) (aggregateState k d l) := rfl
+    aggregateState k d (x :: l) = ofValue x * aggregateState k d l := rfl
 
 /-- **The state splits anywhere**: the state of a list run together is the product of the two states.
     Standard terms: the combine step (SQL `COMBINEFUNC`); merge of partial aggregates (map-reduce). -/
 theorem aggregateState_append (k d : R) (l l' : List R) :
-    aggregateState k d (l ++ l') = mulOnDials k d (aggregateState k d l) (aggregateState k d l') := by
+    aggregateState k d (l ++ l') = aggregateState k d l * aggregateState k d l' := by
   rw [aggregateState, List.map_append]
-  exact foldr_append_of_assoc (mulOnDials k d) one (mulOnDials_assoc k d) (one_mulOnDials k d) _ _
+  exact foldr_append_of_assoc (· * ·) 1 Semiring.mul_assoc Semiring.one_mul _ _
 
 /-- **The state ignores order**: any reshuffle of the list gives the same state. -/
 theorem aggregateState_perm (k d : R) {l l' : List R} (h : l.Perm l') :
     aggregateState k d l = aggregateState k d l' :=
-  foldr_eq_of_perm (mulOnDials k d) one (mulOnDials_assoc k d) (mulOnDials_comm k d) (h.map ofValue)
+  foldr_eq_of_perm (· * ·) 1 Semiring.mul_assoc CommSemiring.mul_comm (h.map ofValue)
 
-/-- **Two elements give the plane law, before its one division**: numerator a ∘ₖ b, denominator 1 − d·ab. -/
+/-- **Two elements give their composition, before its one division**: numerator a ∘ₖ b, denominator 1 − d·ab. -/
 theorem aggregateState_pair (k d a b : R) :
     aggregateState k d [a, b] = ⟨1 - d * a * b, circK k a b⟩ := by
-  rw [aggregateState_cons, aggregateState_cons, mulOnDials_comm k d (ofValue b)]
-  exact (congrArg (mulOnDials k d (ofValue a)) (one_mulOnDials k d (ofValue b))).trans (mulOnDials_ofValue k d a b)
+  rw [aggregateState_cons, aggregateState_cons, show aggregateState k d [] = 1 from rfl, Semiring.mul_one, product_of_values_equal_composition_beside_remainder]
 
 /-- **On d = 0 the aggregate needs no final division**: the plain part stays 1 and the ε part is the dial-k
     aggregate. The pair (1, r) goes with the aggregate r, and yield aggregate relation by stepwise relation (page
@@ -226,31 +122,30 @@ theorem aggregateState_pair (k d a b : R) :
     Standard terms: a distributive aggregate (SQL, data-cube literature: SUM, COUNT, MIN, MAX), against an algebraic
     one with a fixed-size state and a final step (AVG). -/
 theorem aggregateState_det_zero (k : R) (l : List R) : aggregateState k 0 l = ⟨1, (chain k l).aggregate⟩ :=
-  (Moves.map_aggregate_of_any_operation (op' := mulOnDials k 0) (e' := one) ofValue rfl (fun a b => by
-    rw [mulOnDials_ofValue]; exact QuadraticPair.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
+  (Moves.map_aggregate_of_any_operation (op' := fun x y : QuadraticNumber k 0 => x * y) (e' := 1) ofValue rfl (fun a b => by
+    rw [product_of_values_equal_composition_beside_remainder]; exact QuadraticNumber.ext (by simp only [ofValue]; constructive_ring) rfl) l).symm
 
 /-- **The state's norm is the product of the elements' generators**: N(state) = ∏ (1 + k·xᵢ + d·xᵢ²). -/
-theorem normOnDials_aggregateState (k d : R) :
-    ∀ l : List R, normOnDials k d (aggregateState k d l) = prodL (l.map (fun x => 1 + k * x + d * x * x)) := by
+theorem norm_aggregateState (k d : R) :
+    ∀ l : List R, (aggregateState k d l).norm = prodL (l.map (fun x => 1 + k * x + d * x * x)) := by
   intro l
-  have c := Moves.map_aggregate_of_any_operation (op := mulOnDials k d) (e := one) (op' := (· * ·)) (e' := 1) (normOnDials k d)
-    (by simp only [normOnDials, one]; constructive_ring) (normOnDials_mulOnDials k d) (l.map ofValue)
-  rw [aggregate_mul_eq_prodL, List.map_map] at c
-  exact c.trans (congrArg prodL (List.map_congr_left fun x _ => normOnDials_ofValue k d x))
+  have c := Moves.map_aggregate_of_any_operation (op := fun x y : QuadraticNumber k d => x * y) (e := 1) (op' := (· * ·)) (e' := 1) norm
+    (by show 1 * 1 + k * 1 * 0 + d * 0 * 0 = (1 : R); constructive_ring) norm_of_product_equal_product_of_norms (l.map ofValue)
+  rw [aggregate_mul_eq_prodL (R := R), List.map_map] at c
+  exact c.trans (congrArg prodL (List.map_congr_left fun x _ => norm_ofValue x))
 
 end Aggregate
 
 section AggregateField
 variable {K : Type} [Field K]
 
-/-- **The aggregate of two elements is the plane law**: finalize (state [a, b]) = (a + b + k·ab)/(1 − d·ab). -/
+/-- **The aggregate of two elements is their composition on two dials**: finalize (state [a, b]) = (a + b + k·ab)/(1 − d·ab). -/
 theorem finalize_aggregateState_pair (k d a b : K) :
-    finalize (aggregateState k d [a, b]) = (a + b + k * a * b) / (1 - d * a * b) := by
-  rw [aggregateState_pair, ← circK_eq_add_add_mul]; rfl
+    (aggregateState k d [a, b]).finalize = composeOnTwoDials k d a b := by rw [aggregateState_pair]; rfl
 
 end AggregateField
 
-/-! ## 4. Taking parts back out: the bag of parts is the record -/
+/-! ## 3. Taking parts back out: the bag of parts is the record -/
 
 section Bag
 variable {R : Type} [CommSemiring R]
@@ -293,7 +188,7 @@ variable {R : Type} [CommRing R]
 /-- **The two-dial state of a bag splits at any part** in the same way.
     Formal: bag ~ sub ++ rest gives aggregateState k d bag = aggregateState k d sub · aggregateState k d rest. -/
 theorem aggregateState_of_perm_append (k d : R) {bag sub rest : List R} (h : bag.Perm (sub ++ rest)) :
-    aggregateState k d bag = mulOnDials k d (aggregateState k d sub) (aggregateState k d rest) := by
+    aggregateState k d bag = aggregateState k d sub * aggregateState k d rest := by
   rw [aggregateState_perm k d h, aggregateState_append]
 
 end BagTwoDials

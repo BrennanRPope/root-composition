@@ -17,7 +17,7 @@
        is the Cayley transform of k·S.
     4. A matrix on the dial. For U = [[0, −q], [1, k]] (so U² = kU − qI):
        (I + aU)(I + bU) = (1 − q·ab)I + (a + b + k·ab)U, det(I + aU) = 1 + k·a + q·a².
-       This is the landscape lens law (a + b + k·ab)/(1 − q·ab), its walls are −1/eigenvalue,
+       This is composing on two dials, (a + b + k·ab)/(1 − q·ab) (page 0.1.9), its walls are −1/eigenvalue,
        its countries are the sign of k² − 4q = (λ₁ − λ₂)², and the "or" line k + q = −1 is
        "U has eigenvalue −1". The pure units U² = κI give rotations (κ = −1, tangent
        addition), shears (κ = 0, plain addition) and boosts (κ = 1, velocity addition, walls
@@ -203,7 +203,7 @@ theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : TwoByTwoMatrix K) :
   · intro h; constructive_arith
   · intro h; rw [h]; constructive_ring
 
-/-- The landscape lens law comes out of the dial matrix: off the wall 1 − q·ab ≠ 0,
+/-- Composing on two dials comes out of the dial matrix: off the pole 1 − q·ab = 0,
     (I + aU)(I + bU) = (1 − q·ab)·(I + cU) with c = (a + b + k·ab)/(1 − q·ab). -/
 theorem dial_lens (k q a b : K) (h : 1 - q * a * b ≠ 0) :
     mul (add one (smul a (dialU k q))) (add one (smul b (dialU k q)))

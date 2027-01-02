@@ -7,7 +7,7 @@
 
   **The view.** Put an arrow (u, y) on the unit circle and turn it n times by its own angle. Its shadow on the floor, which
   started at u, is now at Tₙ(u): Chebyshev's polynomial is "compose n times, look from the side". The height is y times the
-  running count Uₙ(u), Lucas's sequence with P = 2u, Q = 1 (`powOnDials_unit`). An arrow is a pair (re, im) on the dials
+  running count Uₙ(u), Lucas's sequence with P = 2u, Q = 1 (`pow_eq_cheb_and_lucas_of_norm_eq_one`). An arrow is a number (re, im) on the dials
   k = 0, d, and "on the circle" means its norm re² + d·im² is 1; nothing needs a square root or an angle, so the view
   works over every commutative ring.
 
@@ -38,7 +38,7 @@ import FusedAlgebra.Foundations.Lean_7_2_2__ComplexNumber
 
 namespace ChebyshevCircle
 
-open Moves.Limits CircleOp CircleOp.QuadraticPair CircleOp.E Lean.Grind Dynamics Patterns
+open Moves.Limits CircleOp CircleOp.QuadraticNumber CircleOp.E Lean.Grind Dynamics Patterns
 
 attribute [local instance] Semiring.natCast Ring.intCast
 
@@ -46,26 +46,6 @@ attribute [local instance] Semiring.natCast Ring.intCast
 
 section Ring
 variable {R : Type} [CommRing R]
-
-/-- A pair multiplied by itself n times on dials k and d. -/
-def powOnDials (k d : R) (w : QuadraticPair R) : Nat → QuadraticPair R
-  | 0 => one
-  | n + 1 => mulOnDials k d (powOnDials k d w n) w
-
-theorem powOnDials_add (k d : R) (w : QuadraticPair R) (m : Nat) : ∀ n,
-    powOnDials k d w (m + n) = mulOnDials k d (powOnDials k d w m) (powOnDials k d w n)
-  | 0 => by show powOnDials k d w m = mulOnDials k d _ one; rw [mulOnDials_comm, one_mulOnDials]
-  | n + 1 => by
-    show mulOnDials k d (powOnDials k d w (m + n)) w = mulOnDials k d _ (mulOnDials k d _ w)
-    rw [powOnDials_add k d w m n, mulOnDials_assoc]
-
-/-- Turning n times, m times over, is turning n·m times. -/
-theorem powOnDials_mul (k d : R) (w : QuadraticPair R) (n : Nat) : ∀ m,
-    powOnDials k d (powOnDials k d w n) m = powOnDials k d w (n * m)
-  | 0 => rfl
-  | m + 1 => by
-    show mulOnDials k d (powOnDials k d (powOnDials k d w n) m) _ = _
-    rw [powOnDials_mul k d w n m, Nat.mul_succ, powOnDials_add]
 
 /-- The two running counts step together: Tₙ₊₁ = u·Tₙ − (1 − u²)·Uₙ and Uₙ₊₁ = u·Uₙ + Tₙ, with U Lucas's sequence at
     P = 2u, Q = 1. Shape: one more turn, read on the floor and on the wall. -/
@@ -94,39 +74,37 @@ theorem cheb_lucas_step (u : R) : ∀ n, cheb u (n + 1) = u * cheb u n - (1 - u 
     Formal: if re² + d·im² = 1 then (re, im)ⁿ = (Tₙ(re), im·Uₙ(re)) on dials 0 and d, in any commutative ring.
     Standard terms: Tₙ(cos θ) = cos nθ and sin nθ = sin θ·Uₙ₋₁(cos θ); de Moivre's formula at d = 1; solutions of Pell's
     equation at negative d. -/
-theorem powOnDials_unit (d : R) (w : QuadraticPair R) (hw : normOnDials 0 d w = 1) : ∀ n,
-    powOnDials 0 d w n = ⟨cheb w.re n, w.im * lucas (2 * w.re) 1 n⟩
-  | 0 => QuadraticPair.ext rfl (by show (0 : R) = w.im * 0; constructive_ring)
+theorem pow_eq_cheb_and_lucas_of_norm_eq_one {d : R} (w : QuadraticNumber 0 d) (norm_one : w.norm = 1) : ∀ n : Nat,
+    w ^ n = ⟨cheb w.re n, w.im * lucas (2 * w.re) 1 n⟩
+  | 0 => QuadraticNumber.ext rfl (by show (0 : R) = w.im * 0; constructive_ring)
   | n + 1 => by
     obtain ⟨h1, h2⟩ := cheb_lucas_step w.re n
     have hd : d * w.im * w.im = 1 - w.re * w.re := by
-      calc d * w.im * w.im = normOnDials 0 d w - w.re * w.re := by unfold normOnDials; constructive_ring
-        _ = _ := by rw [hw]
-    show mulOnDials 0 d (powOnDials 0 d w n) w = _
-    rw [powOnDials_unit d w hw n, h1, h2]
-    refine QuadraticPair.ext ?_ (by simp only [mulOnDials]; constructive_ring)
+      calc d * w.im * w.im = w.norm - w.re * w.re := by unfold norm; constructive_ring
+        _ = _ := by rw [norm_one]
+    rw [Semiring.pow_succ, pow_eq_cheb_and_lucas_of_norm_eq_one w norm_one n, h1, h2]
+    refine QuadraticNumber.ext ?_ (by simp only [mul_im]; constructive_ring)
     show cheb w.re n * w.re - d * (w.im * lucas (2 * w.re) 1 n) * w.im =
       w.re * cheb w.re n - (1 - w.re * w.re) * lucas (2 * w.re) 1 n
     rw [← hd]; constructive_ring
 
 /-- The arrow with shadow u and height 1, on the dial d = 1 − u² that puts it on the circle. -/
-theorem normOnDials_shadow (u : R) : normOnDials 0 (1 - u * u) ⟨u, 1⟩ = 1 := by
+theorem norm_mk_one_eq_one (u : R) : (⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)).norm = 1 := by
   show u * u + 0 * u * 1 + (1 - u * u) * 1 * 1 = 1; constructive_ring
 
 /-- Turning keeps the arrow on the circle. -/
-theorem normOnDials_powOnDials_shadow (u : R) : ∀ n, normOnDials 0 (1 - u * u) (powOnDials 0 (1 - u * u) ⟨u, 1⟩ n) = 1
+theorem norm_pow_mk_one_eq_one (u : R) : ∀ n : Nat, ((⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)) ^ n).norm = 1
   | 0 => by show (1 : R) * 1 + 0 * 1 * 0 + (1 - u * u) * 0 * 0 = 1; constructive_ring
   | n + 1 => by
-    show normOnDials _ _ (mulOnDials _ _ _ _) = _
-    rw [normOnDials_mulOnDials, normOnDials_powOnDials_shadow u n, normOnDials_shadow]; constructive_ring
+    rw [Semiring.pow_succ, norm_of_product_equal_product_of_norms, norm_pow_mk_one_eq_one u n, norm_mk_one_eq_one]; constructive_ring
 
 /-- **The circle after n turns**: Tₙ(u)² + (1 − u²)·Uₙ(u)² = 1. The arrow never leaves the circle.
     Standard terms: Pell's equation for polynomials; cos² + sin² = 1. -/
 theorem cheb_sq_add (u : R) (n : Nat) :
     cheb u n * cheb u n + (1 - u * u) * (lucas (2 * u) 1 n * lucas (2 * u) 1 n) = 1 := by
-  have h := normOnDials_powOnDials_shadow u n
-  rw [powOnDials_unit _ _ (normOnDials_shadow u) n] at h
-  refine Eq.trans ?_ h; unfold normOnDials; dsimp only; constructive_ring
+  have h := norm_pow_mk_one_eq_one u n
+  rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_mk_one_eq_one u) n] at h
+  refine Eq.trans ?_ h; unfold norm; dsimp only; constructive_ring
 
 /-- **Chebyshev's polynomials compose by multiplying their numbers**: Tₘ(Tₙ(u)) = Tₙₘ(u), for all m and n, in any
     commutative ring.
@@ -135,23 +113,23 @@ theorem cheb_sq_add (u : R) (n : Nat) :
     Shape: zⁿ and then ()ᵐ is zⁿᵐ, seen in shadow. (Mathlib `Polynomial.Chebyshev.T_mul`; before this, core had
     T₂ ∘ T₃ = T₆, `Dynamics.double_and_triple_angle_polynomials_compose_to_sextuple_angle_in_either_order`.) -/
 theorem cheb_cheb (u : R) (m n : Nat) : cheb (cheb u n) m = cheb u (n * m) := by
-  have h := powOnDials_mul 0 (1 - u * u) ⟨u, 1⟩ n m
-  rw [powOnDials_unit _ _ (normOnDials_shadow u) (n * m), powOnDials_unit _ _ ?_ m] at h
-  · rw [powOnDials_unit _ _ (normOnDials_shadow u) n] at h
-    exact congrArg QuadraticPair.re h
-  · exact normOnDials_powOnDials_shadow u n
+  have h := (pow_mul_R (⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)) n m).symm
+  rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_mk_one_eq_one u) (n * m), pow_eq_cheb_and_lucas_of_norm_eq_one _ ?_ m] at h
+  · rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_mk_one_eq_one u) n] at h
+    exact congrArg QuadraticNumber.re h
+  · exact norm_pow_mk_one_eq_one u n
 
 /-- The heights compose along: Uₙₘ(u) = Uₙ(u)·Uₘ(Tₙ(u)). -/
 theorem lucas_cheb (u : R) (m n : Nat) :
     lucas (2 * u) 1 (n * m) = lucas (2 * u) 1 n * lucas (2 * cheb u n) 1 m := by
-  have h := powOnDials_mul 0 (1 - u * u) ⟨u, 1⟩ n m
-  rw [powOnDials_unit _ _ (normOnDials_shadow u) (n * m), powOnDials_unit _ _ ?_ m] at h
-  · rw [powOnDials_unit _ _ (normOnDials_shadow u) n] at h
-    have h := congrArg QuadraticPair.im h
+  have h := (pow_mul_R (⟨u, 1⟩ : QuadraticNumber 0 (1 - u * u)) n m).symm
+  rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_mk_one_eq_one u) (n * m), pow_eq_cheb_and_lucas_of_norm_eq_one _ ?_ m] at h
+  · rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_mk_one_eq_one u) n] at h
+    have h := congrArg QuadraticNumber.im h
     dsimp only at h
     calc lucas (2 * u) 1 (n * m) = 1 * lucas (2 * u) 1 (n * m) := by constructive_ring
       _ = _ := by rw [← h]; constructive_ring
-  · exact normOnDials_powOnDials_shadow u n
+  · exact norm_pow_mk_one_eq_one u n
 
 /-! ## 2. The arrows wind one way -/
 

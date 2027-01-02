@@ -475,6 +475,7 @@ fillings
 fills
 filter
 final
+finalize
 find
 finds
 fine
@@ -1000,6 +1001,7 @@ pointwise
 polar
 polarization
 pole
+poles
 polynomial
 polynomials
 position

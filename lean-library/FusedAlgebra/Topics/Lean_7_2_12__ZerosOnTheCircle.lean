@@ -23,7 +23,7 @@ namespace ChebyshevCircle
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.CosOfNumber Moves.Limits.Trig Moves.Limits.CosHalfPi
 open Moves.Limits.BracketConstructiveReals
-open CircleOp CircleOp.QuadraticPair Lean.Grind Dynamics Patterns
+open CircleOp CircleOp.QuadraticNumber Lean.Grind Dynamics Patterns
 
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α] [OrderedFieldFacts.WholeCeiling α]
@@ -35,12 +35,12 @@ def times (X : Bracket α) : Nat → Bracket α
   | n + 1 => add (times X n) X
 
 /-- The arrow at angle X: its shadow cos X and its height sin X. -/
-def arrow (X : Bracket α) : QuadraticPair (BracketConstructiveReal α) :=
+def arrow (X : Bracket α) : QuadraticNumber (0 : BracketConstructiveReal α) 1 :=
   ⟨BracketConstructiveReal.mk (cosOfNumber X), BracketConstructiveReal.mk (sinOfNumber X)⟩
 
 /-- Adding angles multiplies arrows, on dials 0 and 1. -/
-theorem arrow_add (X Y : Bracket α) : arrow (add X Y) = mulOnDials 0 1 (arrow X) (arrow Y) := by
-  refine QuadraticPair.ext ?_ ?_
+theorem arrow_add (X Y : Bracket α) : arrow (add X Y) = arrow X * arrow Y := by
+  refine QuadraticNumber.ext ?_ ?_
   · refine (BracketConstructiveReal.sound (cosOfNumber_add_equal X Y)).trans ?_
     show (arrow X).re * (arrow Y).re - (arrow X).im * (arrow Y).im = (arrow X).re * (arrow Y).re - 1 * (arrow X).im * (arrow Y).im
     constructive_ring
@@ -50,23 +50,23 @@ theorem arrow_add (X Y : Bracket α) : arrow (add X Y) = mulOnDials 0 1 (arrow X
     constructive_ring
 
 theorem arrow_congr {X Y : Bracket α} (h : X ≈ Y) : arrow X = arrow Y :=
-  QuadraticPair.ext (BracketConstructiveReal.sound (cosOfNumber_congr h)) (BracketConstructiveReal.sound (sinOfNumber_congr h))
+  QuadraticNumber.ext (BracketConstructiveReal.sound (cosOfNumber_congr h)) (BracketConstructiveReal.sound (sinOfNumber_congr h))
 
 /-- Every arrow has length 1. -/
-theorem normOnDials_arrow (X : Bracket α) : normOnDials 0 1 (arrow X) = 1 := by
+theorem norm_arrow (X : Bracket α) : (arrow X).norm = 1 := by
   refine Eq.trans ?_ (BracketConstructiveReal.sound (cos_sq_add_sin_sq_of_number X))
   show (arrow X).re * (arrow X).re + 0 * (arrow X).re * (arrow X).im + 1 * (arrow X).im * (arrow X).im =
     (arrow X).re * (arrow X).re + (arrow X).im * (arrow X).im
   constructive_ring
 
 /-- An arrow of length 1 that doubles to itself is the unit arrow. Shape: only no turn at all is unchanged by doing it twice. -/
-theorem eq_one_of_mul_self {R : Type} [CommRing R] {w : QuadraticPair R} (h : mulOnDials 0 1 w w = w)
-    (hn : normOnDials 0 1 w = 1) : w = one := by
+theorem eq_one_of_mul_self {R : Type} [CommRing R] {w : QuadraticNumber (0 : R) 1} (h : w * w = w)
+    (hn : w.norm = 1) : w = 1 := by
   obtain ⟨x, y⟩ := w
-  have h1 : x * x - 1 * y * y = x := congrArg QuadraticPair.re h
-  have h2 : x * y + y * x + 0 * y * y = y := congrArg QuadraticPair.im h
+  have h1 : x * x - 1 * y * y = x := congrArg QuadraticNumber.re h
+  have h2 : x * y + y * x + 0 * y * y = y := congrArg QuadraticNumber.im h
   have h3 : x * x + 0 * x * y + 1 * y * y = 1 := hn
-  refine QuadraticPair.ext ?_ ?_
+  refine QuadraticNumber.ext ?_ ?_
   · show x = 1
     calc x = x * (x * x + 0 * x * y + 1 * y * y) := by rw [h3]; constructive_ring
       _ = (x * x - 1 * y * y) * x + (x * y + y * x + 0 * y * y) * y := by constructive_ring
@@ -77,40 +77,39 @@ theorem eq_one_of_mul_self {R : Type} [CommRing R] {w : QuadraticPair R} (h : mu
       _ = (x * y + y * x + 0 * y * y) * x - (x * x - 1 * y * y) * y := by constructive_ring
       _ = 0 := by rw [h1, h2]; constructive_ring
 
-theorem arrow_zero : arrow (ofRat (0 : α)) = one :=
-  eq_one_of_mul_self ((arrow_add _ _).symm.trans (arrow_congr (add_zero _))) (normOnDials_arrow _)
+theorem arrow_zero : arrow (ofRat (0 : α)) = 1 :=
+  eq_one_of_mul_self ((arrow_add _ _).symm.trans (arrow_congr (add_zero _))) (norm_arrow _)
 
 /-- An arrow taken n times. -/
-theorem arrow_times (X : Bracket α) : ∀ n, arrow (times X n) = powOnDials 0 1 (arrow X) n
+theorem arrow_times (X : Bracket α) : ∀ n, arrow (times X n) = arrow X ^ n
   | 0 => arrow_zero
-  | n + 1 => by show arrow (add _ _) = mulOnDials _ _ _ _; rw [arrow_add, arrow_times X n]
+  | n + 1 => by rw [Semiring.pow_succ, ← arrow_times X n]; exact arrow_add _ _
 
 /-- **Tₙ(cos X) = cos(n·X)** for every constructive real X.
     Plain words: the shadow after n turns is the shadow at n times the angle.
     Shape: compose n times, look from the side. -/
 theorem cheb_cos (X : Bracket α) (n : Nat) :
     cheb (BracketConstructiveReal.mk (cosOfNumber X)) n = BracketConstructiveReal.mk (cosOfNumber (times X n)) := by
-  have h := congrArg QuadraticPair.re (arrow_times X n)
-  rw [powOnDials_unit 1 _ (normOnDials_arrow X)] at h
+  have h := congrArg QuadraticNumber.re (arrow_times X n)
+  rw [pow_eq_cheb_and_lucas_of_norm_eq_one _ (norm_arrow X)] at h
   exact h.symm
 
 /-- An odd number of quarter turns leaves no shadow. -/
 theorem cos_odd_quarter_turns : ∀ j : Nat,
     BracketConstructiveReal.mk (cosOfNumber (times (halfPi (α := α)) (2 * j + 1))) = 0 := by
-  have q : arrow (halfPi (α := α)) = ⟨0, 1⟩ := QuadraticPair.ext (BracketConstructiveReal.sound cos_halfPi_equal_zero)
+  have q : arrow (halfPi (α := α)) = ⟨0, 1⟩ := QuadraticNumber.ext (BracketConstructiveReal.sound cos_halfPi_equal_zero)
     (BracketConstructiveReal.sound sin_halfPi_equal_one)
-  have odd : ∀ j : Nat, ∃ s : BracketConstructiveReal α, powOnDials 0 1 ⟨0, 1⟩ (2 * j + 1) = ⟨0, s⟩ := by
+  have odd : ∀ j : Nat, ∃ s : BracketConstructiveReal α, (⟨0, 1⟩ : QuadraticNumber (0 : BracketConstructiveReal α) 1) ^ (2 * j + 1) = ⟨0, s⟩ := by
     intro j; induction j with
-    | zero => exact ⟨1, by show mulOnDials 0 1 one _ = _; rw [one_mulOnDials]⟩
+    | zero => exact ⟨1, (Semiring.pow_succ _ 0).trans ((congrArg (· * _) (Semiring.pow_zero _)).trans (Semiring.one_mul _))⟩
     | succ j ih =>
       obtain ⟨s, h⟩ := ih
       refine ⟨-s, ?_⟩
-      show mulOnDials 0 1 (mulOnDials 0 1 (powOnDials 0 1 _ (2 * j + 1)) _) _ = _
-      rw [h]
-      refine QuadraticPair.ext ?_ ?_ <;> (simp only [mulOnDials]; constructive_ring)
+      rw [show 2 * (j + 1) + 1 = 2 * j + 1 + 1 + 1 from rfl, Semiring.pow_succ, Semiring.pow_succ, h]
+      refine QuadraticNumber.ext ?_ ?_ <;> (simp only [mul_re, mul_im]; constructive_ring)
   intro j
   obtain ⟨s, h⟩ := odd j
-  have := congrArg QuadraticPair.re (arrow_times (halfPi (α := α)) (2 * j + 1))
+  have := congrArg QuadraticNumber.re (arrow_times (halfPi (α := α)) (2 * j + 1))
   rw [q, h] at this; exact this
 
 /-- **The zeros of Tₙ, listed from the circle**: if n times the angle X is an odd number of quarter turns, cos X is a zero of Tₙ.

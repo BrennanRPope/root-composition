@@ -919,9 +919,6 @@ Genetics.haldane_three name
 Genetics.haldane_unlinked name+variables
 Genetics.interference name
 Genetics.kosambi_lift name+variables
-Genetics.lens_haldane name
-Genetics.lens_kosambi name
-Genetics.lens_unlinked name+variables
 Genetics.reri name
 GravityProbeB.corner_is_second_order name
 GravityProbeB.factors_multiply variables
@@ -1276,14 +1273,12 @@ NeuroScience.clear_den name+variables
 NeuroScience.clear_num name+variables
 NeuroScience.factor_A name+variables
 NeuroScience.factor_B name+variables
-NeuroScience.lens_dial name
 NeuroScience.odds_vss name+variables
 NeuroScience.one_compartment name+variables
 NeuroScience.reversal_absorbs name+variables
 NeuroScience.soma_line name
 NeuroScience.soma_reversal_absorbs name+variables
 NeuroScience.twoport name+variables
-NeuroScience.twoport_lens name+variables
 NeuroScience.vss name
 NoSharedZero.conj name
 NoSharedZero.conj_not_mult name

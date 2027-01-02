@@ -21,7 +21,7 @@
   3. Superposition.  m independent copies of (k, K) are (k/m, m·K): the dial
      identity c·(a ◯ₖ b) = (c·a) ◯_{k/c} (c·b), and the variance matches.
   4. Tilting.  Weighting a mode's count by tᴺ moves its mean; in the ruler
-     x = (mean − μ)/Var the moves compose by the landscape lens law at
+     x = (mean − μ)/Var the moves compose on two dials (`CircleOp.composeOnTwoDials`) at
      p = 1 + 2s, q = s(1 + s), s = kμ, which always has p² − 4q = 1.
      s = 0 is the circle operation (called mult-add before 1.0), s = −1 the union of failures, s = −1/2 velocity
      addition with speed limit 2.
@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -197,10 +198,7 @@ theorem var_superpose (k c : Moves.Fraction) (hc : c ≠ 0) (l : List Moves.Frac
 theorem two_fermion_copies (x : Moves.Fraction) : (1 - x / 2) * (1 - x / 2) = (1 + (-1 / 2) * x) * (1 + (-1 / 2) * x) := by
   constructive_linarith
 
-/-! # 4. Tilting a mode: the landscape lens law -/
-
-/-- The landscape law (a + b + p·ab)/(1 − q·ab). -/
-def lens (p q a b : Moves.Fraction) : Moves.Fraction := (a + b + p * a * b) / (1 - q * a * b)
+/-! # 4. Tilting a mode: composing on two dials -/
 
 /-- The tilt ruler: tilt factor t = 1 + u (u composes by the circle operation), x = u/(1 − s·u). -/
 def ruler (s u : Moves.Fraction) : Moves.Fraction := u / (1 - s * u)
@@ -215,12 +213,12 @@ theorem tilt_in_ruler (k x t : Moves.Fraction) (hx : x ≠ 0) (hv : 1 + k * x �
   rw [e1]
   constructive_arith
 
-/-- Tilts compose by the circle operation in u, and by the lens law in the ruler:
-    p = 1 + 2s, q = s(1 + s). -/
-theorem tilt_lens (s u v : Moves.Fraction) (hu : 1 - s * u ≠ 0) (hv : 1 - s * v ≠ 0)
-    (huv : 1 - s * (u ◯ v) ≠ 0) :
-    ruler s (u ◯ v) = lens (1 + 2 * s) (s * (1 + s)) (ruler s u) (ruler s v) := by
-  unfold ruler lens circ at *
+/-- Tilts compose by the circle operation in u, and on two dials in the ruler:
+    k = 1 + 2s, d = s(1 + s). -/
+theorem ruler_circ_eq_composeOnTwoDials (s u v : Moves.Fraction) (left_nonzero : 1 - s * u ≠ 0) (right_nonzero : 1 - s * v ≠ 0)
+    (both_nonzero : 1 - s * (u ◯ v) ≠ 0) :
+    ruler s (u ◯ v) = composeOnTwoDials (1 + 2 * s) (s * (1 + s)) (ruler s u) (ruler s v) := by
+  unfold ruler circ at *; simp only [composeOnTwoDials_eq_div]
   constructive_arith
 
 /-- Every dial count lands on one parabola: p² − 4q = 1, two real walls. -/
@@ -241,17 +239,17 @@ theorem shape_is_fano (s : Moves.Fraction) : 1 + 2 * s = 2 * (1 + s) - 1 := by c
 theorem particle_hole (s : Moves.Fraction) : (1 + 2 * (-1 - s)) * (1 + 2 * (-1 - s)) = (1 + 2 * s) * (1 + 2 * s) := by constructive_ring
 
 /-- s = 0 (rare points, Poisson): the circle operation. Was: `empty_mode_multadd`. -/
-theorem empty_mode_is_circ (a b : Moves.Fraction) : lens (1 + 2 * 0) (0 * (1 + 0)) a b = a ◯ b := by
-  unfold lens circ; constructive_arith
+theorem empty_mode_is_circ (a b : Moves.Fraction) : composeOnTwoDials (1 + 2 * 0) (0 * (1 + 0)) a b = a ◯ b := by
+  unfold circ; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- s = −1 (a full fermion mode): the union of failures, k = −1 on the dial line. -/
-theorem full_mode_union (a b : Moves.Fraction) : lens (1 + 2 * (-1)) ((-1) * (1 + (-1))) a b = circK (-1) a b := by
-  unfold lens circK; constructive_arith
+theorem full_mode_union (a b : Moves.Fraction) : composeOnTwoDials (1 + 2 * (-1)) ((-1) * (1 + (-1))) a b = circK (-1) a b := by
+  unfold circK; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- s = −1/2 (a half-filled fermion mode): velocity addition with speed limit 2. -/
 theorem half_mode_velocity (a b : Moves.Fraction) :
-    lens (1 + 2 * (-1 / 2)) ((-1 / 2) * (1 + (-1 / 2))) a b = (a + b) / (1 + a * b / 4) := by
-  unfold lens
+    composeOnTwoDials (1 + 2 * (-1 / 2)) ((-1 / 2) * (1 + (-1 / 2))) a b = (a + b) / (1 + a * b / 4) := by
+  simp only [composeOnTwoDials_eq_div]
   have e1 : a + b + (1 + 2 * (-1 / 2)) * a * b = a + b := by constructive_linarith
   have e2 : 1 - (-1 / 2) * (1 + (-1 / 2)) * a * b = 1 + a * b / 4 := by constructive_linarith
   rw [e1, e2]

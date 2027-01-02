@@ -72,8 +72,9 @@ Three kinds of formula are left as they are, on purpose:
 - **A formula that another field wrote.** Two bound molecules, two drugs, two enzyme sites and two solitons each come with a
   formula from their own literature, 1 + a + b + ω·a·b or close to it. It stays in that form, and a theorem beside it says that it is the operation
   (`bind2_is_circK`, `ci_is_circK`, `Z2_dial`). Defining it as the operation would leave nothing to check.
-- **Composing on two dials,** (a + b + p·a·b)/(1 − q·a·b). It has a second number underneath, so it isn't a cross term. It is the
-  product of two pairs (`QuadraticPair.mulOnDials`), written out again on several pages (Next steps).
+- **Composing on two dials,** (a + b + k·a·b)/(1 − d·a·b). It has a second number underneath, so it isn't a cross term. It is the operation
+  on dial 1 run on other numbers, `QuadraticNumber k d`, and read once as a value, `composeOnTwoDials` ([page
+  0.1.9](../../../0__trunk/0_1_9__aggregate/README.md#two-dials-a-number-system-then-one-reading)). Some pages still write its product out (Next steps).
   `ChemRates.landNum` is the top half of that formula, kept beside its bottom half `landDen` so that second-order rates can be said
   without dividing. Alone, the top half is the operation (`Moves.Bridges.chemRates`), and it stays with the formula it is half of.
 - **The operation worked out one multiply-and-add at a time.** `Numerical.hornerCirc` takes in each link b by
@@ -379,8 +380,8 @@ reach two or all three chain moves and add an estimate.
 
 ## Next steps
 
-- **Composing on two dials, once.** (a + b + p·a·b)/(1 − q·a·b) is written out on several pages and as a product of pairs in
-  `QuadraticPair.mulOnDials`. One definition could serve them all.
+- **The product on two dials, once.** The five pages that wrote out (a + b + k·a·b)/(1 − d·a·b) now read `composeOnTwoDials`. The product of two
+  numbers on two dials is still written out on several pages, and they could read `QuadraticNumber`.
 - **Cancelling in place of an undo.** The closed-loop reading now asks only that composing with its first place can be cancelled, so
   whole numbers will do. The same could go for `aggregate_eq_iff_product_of_slopes_eq` (page 9.2.5.9.1) and
   `IsRecomposition.start_eq_of_place_eq` (page 9.2.5.9.1.2).

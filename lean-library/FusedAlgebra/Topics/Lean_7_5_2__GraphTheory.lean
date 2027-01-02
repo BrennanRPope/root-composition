@@ -5,13 +5,13 @@
   Companion page: ../index.html.  Numbers: ../checks.py.
   Core Lean 4.37 only (no mathlib), no `sorry`, standard axioms only.
   Intended library path: FusedAlgebra/Topics/Lean_7_5_2__GraphTheory.lean
-  Imports FusedAlgebra.Topics.Lean_7_2_8__Statistics for its landscape lens law `lens k q a b`
-  and the Ali–Mikhail–Haq copula `amh`.
+  Imports FusedAlgebra.Topics.Lean_7_2_8__Statistics for the Ali–Mikhail–Haq copula `amh`, and
+  FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber for composing on two dials, `composeOnTwoDials k d a b`.
 
   1. Potts / random-cluster bonds (edge weight v, Q colours). Two bonds in parallel
      join with weight v₁ ◯ v₂ (the circle operation); two in series with v₁v₂/(Q + v₁ + v₂).
      In the transmissivity t = v/(Q + v): series multiplies, t = t₁t₂, and parallel
-     is the landscape law F_{Q−2, 1−Q}, on the "or" line k + q = −1. Q = 1 is the
+     is composing on the dials (Q − 2, 1 − Q), on the "or" line k + q = −1. Q = 1 is the
      failure union (reliability), Q = 2 velocity addition (Ising, tanh), and the
      law is AMH union with θ = 1 − Q. Walls: a perfect bond t = 1, and the proper
      colouring bond v = −1, t = −1/(Q − 1).
@@ -34,12 +34,13 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
+import FusedAlgebra.Foundations.Lean_0_1_9__QuadraticNumber
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WrapAroundField
 
 namespace GraphTheory
 open CircleOp
-open StatFused (lens amh)
+open StatFused (amh)
 
 open scoped CircleOp
 
@@ -77,12 +78,12 @@ theorem series_tr (Q v₁ v₂ : Moves.Fraction) (h1 : Q + v₁ ≠ 0) (h2 : Q +
   have e : Q * (Q + v₁ + v₂) + v₁ * v₂ = (Q + v₁) * (Q + v₂) := by constructive_ring
   rw [e]; constructive_arith
 
-/-- **Parallel is a landscape law.** With tᵢ = vᵢ/(Q + vᵢ), the joined bond v₁ ◯ v₂ has
+/-- **Parallel composes on two dials.** With tᵢ = vᵢ/(Q + vᵢ), the joined bond v₁ ◯ v₂ has
     t = (t₁ + t₂ + (Q − 2)t₁t₂)/(1 − (1 − Q)t₁t₂) = F_{Q−2, 1−Q}(t₁, t₂). -/
 theorem parallel_tr (Q v₁ v₂ : Moves.Fraction) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0)
     (h : Q + (v₁ ◯ v₂) ≠ 0) (hQ : Q ≠ 0) :
-    tr Q (v₁ ◯ v₂) = lens (Q - 2) (1 - Q) (tr Q v₁) (tr Q v₂) := by
-  unfold tr lens
+    tr Q (v₁ ◯ v₂) = composeOnTwoDials (Q - 2) (1 - Q) (tr Q v₁) (tr Q v₂) := by
+  unfold tr; simp only [composeOnTwoDials_eq_div]
   have hp : (Q + v₁) * (Q + v₂) ≠ 0 := by constructive_arith
   have hn : v₁ / (Q + v₁) + v₂ / (Q + v₂) + (Q - 2) * (v₁ / (Q + v₁)) * (v₂ / (Q + v₂)) =
       Q * (v₁ ◯ v₂) / ((Q + v₁) * (Q + v₂)) := by
@@ -106,12 +107,12 @@ theorem parallel_lift (Q v : Moves.Fraction) (h : Q + v ≠ 0) (hQ : Q ≠ 0) :
   rw [e]; constructive_arith
 
 /-- Q = 1: percolation and reliability, the failure union a ◯₋₁ b. -/
-theorem q_one (a b : Moves.Fraction) : lens (1 - 2) (1 - 1) a b = circK (-1) a b := by
-  unfold lens circK; constructive_arith
+theorem q_one (a b : Moves.Fraction) : composeOnTwoDials (1 - 2) (1 - 1) a b = circK (-1) a b := by
+  unfold circK; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- Q = 2: Ising, velocity addition (tanh addition). -/
-theorem q_two (a b : Moves.Fraction) : lens (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := by
-  unfold lens; constructive_arith
+theorem q_two (a b : Moves.Fraction) : composeOnTwoDials (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := by
+  simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- Q = 0: the spanning-forest end, the cusp k² = 4q of the landscape. -/
 theorem q_zero_cusp : ((0 : Moves.Fraction) - 2) * (0 - 2) = 4 * (1 - 0) := by constructive_ring
@@ -119,15 +120,15 @@ theorem q_zero_cusp : ((0 : Moves.Fraction) - 2) * (0 - 2) = 4 * (1 - 0) := by c
 /-- **Potts parallel is AMH union**, with dependence θ = 1 − Q: the two bonds "fail"
     together like AMH-dependent events. -/
 theorem potts_is_amh (Q a b : Moves.Fraction) (h : 1 - (1 - Q) * a * b ≠ 0) :
-    lens (Q - 2) (1 - Q) a b = 1 - amh (1 - Q) (1 - a) (1 - b) := by
-  rw [StatFused.amh_union_is_lens (1 - Q) a b h]
+    composeOnTwoDials (Q - 2) (1 - Q) a b = 1 - amh (1 - Q) (1 - a) (1 - b) := by
+  rw [StatFused.one_sub_amh_eq_composeOnTwoDials (1 - Q) a b h]
   have e : (-(1 + (1 - Q))) = Q - 2 := by constructive_ring
   rw [e]
 
 /-- Wall 1: a perfect bond t = 1 swallows anything put in parallel with it. -/
 theorem perfect_bond_absorbs (Q a : Moves.Fraction) (h : 1 - (1 - Q) * a * 1 ≠ 0) :
-    lens (Q - 2) (1 - Q) a 1 = 1 := by
-  unfold lens at *; constructive_arith
+    composeOnTwoDials (Q - 2) (1 - Q) a 1 = 1 := by
+  simp only [composeOnTwoDials_eq_div] at *; constructive_arith
 
 /-- The proper-colouring bond v = −1 has t = −1/(Q − 1). -/
 theorem colouring_bond (Q : Moves.Fraction) : tr Q (-1) = -1 / (Q - 1) := by
@@ -136,8 +137,8 @@ theorem colouring_bond (Q : Moves.Fraction) : tr Q (-1) = -1 / (Q - 1) := by
 /-- Wall 2: that bond swallows anything in parallel (a forbidden pair stays forbidden). -/
 theorem colouring_wall_absorbs (Q a : Moves.Fraction) (h : Q - 1 ≠ 0)
     (hd : 1 - (1 - Q) * a * (-1 / (Q - 1)) ≠ 0) :
-    lens (Q - 2) (1 - Q) a (-1 / (Q - 1)) = -1 / (Q - 1) := by
-  unfold lens at *
+    composeOnTwoDials (Q - 2) (1 - Q) a (-1 / (Q - 1)) = -1 / (Q - 1) := by
+  simp only [composeOnTwoDials_eq_div] at *
   have e : 1 - (1 - Q) * a * (-1 / (Q - 1)) = 1 - a := by constructive_arith
   rw [e] at hd ⊢
   constructive_arith
@@ -190,16 +191,16 @@ theorem golden_point_witness : ∃ p : WrapAroundField.Wrap41,
   ⟨6, by decide, golden_fixed 6 (by decide), golden_slope 6 (by decide)⟩
 
 /-- The Potts diamond step at Q colours. -/
-def diamondQ {K : Type} [Lean.Grind.Field K] (Q t : K) : K := lens (Q - 2) (1 - Q) (t * t) (t * t)
+def diamondQ {K : Type} [Lean.Grind.Field K] (Q t : K) : K := composeOnTwoDials (Q - 2) (1 - Q) (t * t) (t * t)
 
 theorem diamondQ_one {K : Type} [Lean.Grind.Field K] (t : K) : diamondQ 1 t = diamond t := by
-  unfold diamondQ diamond lens circK; constructive_arith
+  unfold diamondQ diamond circK; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-- Ising (Q = 2): if t³ + t² + t = 1, the diamond step fixes t. Over any field, since no fraction solves the cubic;
     `ising_fixed_witness` is a point that does. Where 2 = 0 the cubic's only solution is t = 1, and the step's own
     denominator is 0 there, so 2 ≠ 0 is asked for. -/
 theorem ising_fixed {K : Type} [Lean.Grind.Field K] (t : K) (h2 : (2 : K) ≠ 0) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
-  unfold diamondQ lens
+  unfold diamondQ; simp only [composeOnTwoDials_eq_div]
   have h4 : t * t * (t * t) = 2 * t - 1 := by
     have e : t * t * (t * t) = t * (t * t * t) := by constructive_ring
     rw [e]
@@ -218,7 +219,7 @@ theorem ising_fixed_witness : ∃ t : WrapAroundField.Wrap41,
 
 /-- Three colours: the diamond fixed point is exactly 1/2. -/
 theorem three_state_fixed : diamondQ 3 (1 / 2) = (1 / 2 : Moves.Fraction) := by
-  unfold diamondQ lens; constructive_arith
+  unfold diamondQ; simp only [composeOnTwoDials_eq_div]; constructive_arith
 
 /-! # 4. Products: the strong product is the Kronecker circle operation -/
 
