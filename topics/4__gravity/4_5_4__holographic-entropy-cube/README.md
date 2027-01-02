@@ -61,7 +61,7 @@ entanglement wedge) becomes one piece, and mutual information turns on. That jum
 ![fig3](figures/fig3_contraction_map.png)
 
 The monogamy of mutual information, MMI: S_AB + S_BC + S_AC ≥ S_A + S_B + S_C + S_ABC, equivalently **I₃ ≤ 0**
-(Hayden, Headrick, Maloney 2011). It holds for every geometry and fails for many quantum states.
+(Hayden, Headrick, Maloney 2011). It holds for every minimal-cut geometry and fails for many quantum states.
 
 The proof (Bao et al. 2015): give each term on the left a bit and each term on the right a bit. Each region (A, B, C
 and the "rest of the universe" O) marks a corner on both cubes. If you can map the left 3-cube into the right 4-cube,

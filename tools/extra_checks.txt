@@ -89,3 +89,4 @@ topics/5__fields/5_3_1__fluid-substrate/check_colehopf_2d.py
 topics/5__fields/5_3_2__fluid-lens/examples.py
 topics/5__fields/5_3_2__fluid-lens/examples_swirl.py
 topics/5__fields/5_3_2__fluid-lens/examples_churn.py
+topics/9__reviews/9_3_6__bridge-survey/p1_check.py

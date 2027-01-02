@@ -134,6 +134,8 @@ Each entry says how solid it is (**proved in Lean**, **exact computation**, **nu
 
 16. **The Cayley map's miss on SU(3) is the cubic Casimir.** (1 + kA)(1 − kA)⁻¹ on su(3) lands in U(3) with det phase exactly −2·atan(k³ det H / (1 + k² tr H²/2)), A = iH, so it stays in SU(3) only on the cone det H = 0; SU(2) never misses because it has no d-symbol. *Open:* is Lemire–Popov–Reichstein's equivariant Cayley map for SL₃ this map with a correction cancelling det H? *Status:* exact identity, 23 numeric checks. *New?* Elementary; not found stated. [`topics/0__trunk/0_4_5__operation-across-lie-families/0_4_5_1__su3/`](../topics/0__trunk/0_4_5__operation-across-lie-families/0_4_5_1__su3/)
 
+17. **Soliton corner weights never obey monogamy of mutual information.** For three solitons with positive weights, set S(A) = log det(I + M_A), M the Cauchy matrix of the KdV tau function. Then I₃ = S₁ + S₂ + S₃ − S₁₂ − S₁₃ − S₂₃ + S₁₂₃ is always above 0, while a holographic entropy needs I₃ ≤ 0. The difference that decides it is a polynomial in the weights with seven terms, each with a positive coefficient. Only pair factors strictly between 0 and 1 are used, so it holds for any weights that come in pairs like that; with factors on both sides of 1 the sign can turn (exact example on the page). *Status:* exact identity, 4 checks, not in Lean. *New?* Elementary; not found stated in a short search. [`topics/9__reviews/9_3_6__bridge-survey/`](../topics/9__reviews/9_3_6__bridge-survey/README.md#p1-settled-soliton-corner-weights-never-pass)
+
 ### Known results, usefully reframed
 
 Known mathematics, but the one-picture reading may help someone teaching or connecting fields. No novelty is claimed.

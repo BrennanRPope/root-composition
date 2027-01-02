@@ -45,22 +45,43 @@ table = add(
     mul(x, x, y, z, r, union(p, q)), mul(x, y, y, z, q, union(p, r)), mul(x, y, z, z, p, union(q, r)),
     mul(x, x, y, y, z, q, r, a), mul(x, x, y, z, z, p, r, b), mul(x, y, y, z, z, p, q, c))
 same = add(difference, neg(table)) == Counter()
-print("the difference is the page's seven terms:", same, "; terms in x, y, z:", len({k[3:] for k in difference}))
+results = []
+
+
+def report(claim, holds):
+    results.append(holds)
+    print("PASS" if holds else "FAIL", claim)
+
+
+report("the top less the bottom is exactly the page's table, seven terms in x, y, z", same and len({k[3:] for k in difference}) == 7)
 
 
 def det(m):
     return sum((-1) ** j * m[0][j] * det([row[:j] + row[j + 1:] for row in m[1:]]) for j in range(len(m))) if m else Fraction(1)
 
 
-rng, least = random.Random(1), None
-for _ in range(3000):
+rng, tried, above, scaled = random.Random(1), 0, True, True
+while tried < 3000:
     k = [Fraction(n, rng.randint(1, 99)) for n in rng.sample(range(100, 999), 3)]
     if len(set(k)) < 3:
         continue
+    tried += 1
     w = [Fraction(rng.randint(1, 999), rng.randint(1, 999)) for _ in range(3)]
     m = [[w[j] * 2 * k[j] / (k[i] + k[j]) for j in range(3)] for i in range(3)]
     s = lambda *on: det([[int(i == j) + m[i][j] for j in on] for i in on])
-    ratio = s(0) * s(1) * s(2) * s(0, 1, 2) / (s(0, 1) * s(0, 2) * s(1, 2))
-    least = ratio if least is None else min(least, ratio)
-print("3,000 Cauchy matrices, exact: every ratio is above 1:", least > 1)
-assert same and least > 1
+    above &= s(0) * s(1) * s(2) * s(0, 1, 2) > s(0, 1) * s(0, 2) * s(1, 2)
+    # the symmetric form has c_i c_j / (k_i + k_j)^2 where this one has m_ij m_ji, and the same diagonal
+    scaled &= all(m[i][j] * m[j][i] == w[i] * 2 * k[i] * w[j] * 2 * k[j] / (k[i] + k[j]) ** 2 for i in range(3) for j in range(3))
+    scaled &= m[0][1] * m[1][2] * m[2][0] == m[1][0] * m[2][1] * m[0][2]
+report(f"{tried:,} random Cauchy matrices, in exact fractions: the ratio in the log is above 1 each time", above)
+report("their corner determinants are those of a symmetric matrix, sqrt(c_i c_j)/(k_i + k_j)", scaled)
+
+fa, fb, fc = Fraction(19, 100), Fraction(258, 100), Fraction(152, 100)  # pairs 12, 13, 23
+u, v, t = Fraction(776, 100), Fraction(5), Fraction(492, 100)
+pairs = (1 + u + v + fa * u * v) * (1 + u + t + fb * u * t) * (1 + v + t + fc * v * t)
+triple = 1 + u + v + t + fa * u * v + fb * u * t + fc * v * t + fa * fb * fc * u * v * t
+ratio = (1 + u) * (1 + v) * (1 + t) * triple / pairs
+report(f"pairs of both kinds can go below 0: the ratio is {ratio}, about {float(ratio):.3f}", ratio < 1)
+
+print(f"{sum(results)} of {len(results)} pass")
+assert all(results)

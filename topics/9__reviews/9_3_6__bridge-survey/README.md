@@ -151,9 +151,9 @@ Then I₃ = log of T₁T₂T₃T₁₂₃ / (T₁₂T₁₃T₂₃), and the top
 
 Every coefficient is positive for p, q, r strictly between 0 and 1. So I₃ > 0 for every set of three solitons, and the test, which needs I₃ ≤ 0, always fails.
 
-- **What it uses.** Only that the weights come in pairs, each pair factor strictly between 0 and 1. The Cauchy matrix itself isn't needed. The signs also stay positive when every pair factor is above 1 (put −p, −q, −r), so a sum below 0 needs pairs of both kinds.
-- **Another way to say it.** Up to a factor of two and a constant that cancels, log det(I + M) is the entropy of bell-shaped random variables with covariance I + M. I₃ > 0 then says that any two of them share less once the third is known.
-- **Checked** by expanding the identity in whole-number polynomials and, on 3,000 random Cauchy matrices, in exact fractions ([`p1_check.py`](p1_check.py) → [`p1_check_output.txt`](p1_check_output.txt)). Not in Lean.
+- **What it uses.** Only that the weights come in pairs, each pair factor strictly between 0 and 1. The Cauchy matrix itself isn't needed. The signs also stay positive when every pair factor is above 1 (put −p, −q, −r), so a sum below 0 needs pairs of both kinds. They can do it: pair factors 0.19, 2.58 and 1.52 (pairs 12, 13, 23) with weights 7.76, 5 and 4.92 make the ratio in the log 0.826, so I₃ < 0.
+- **Another way to say it.** Up to a factor of two and a constant that cancels, log det(I + M) is the entropy of bell-shaped random variables with covariance I + M, once M is made symmetric. Rescaling does that: with M_ij = √(cᵢcⱼ)/(κᵢ + κⱼ) every corner determinant is as before, and M is positive. I₃ > 0 then says that any two of them share less once the third is known.
+- **Checked** by expanding the identity in whole-number polynomials and, on 3,000 random Cauchy matrices, in exact fractions, with the mixed example above ([`p1_check.py`](p1_check.py) → [`p1_check_output.txt`](p1_check_output.txt)). Not in Lean.
 - **Known or new.** Elementary algebra. The statement wasn't found in print in a short search.
 
 ### Calibration predictions
