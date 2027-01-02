@@ -51,7 +51,8 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [CommRing R]
 
-/-- The undo of x on dial c, given an inverse xi of its lift 1 + c·x. -/
+/-- The undo of x on dial c, given an inverse xi of its slope 1 + c·x: the one that `InvertibleOnDial.ofSlopeInverse` carries (page 0.1.8),
+    written out. -/
 def undoK (x xi : R) : R := -(x * xi)
 
 /-- 1. Value and dial are the same kind of thing: the lift reads the same either way, and

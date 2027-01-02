@@ -236,7 +236,7 @@ theorem toDial_neg_comp_toDial {k x : K} (hx : InsideWalls k x) : circK k (toDia
 /-- **A relabelled number carries its undo**: the relabelled negative. This fills the field `inverse` of
     `InvertibleOnDial` (page 0.1.8) with toDial (−x), so "negative" and "undo" are one thing here. -/
 def undoOfToDial {k x : K} (hx : InsideWalls k x) : InvertibleOnDial k (toDial k x) :=
-  ⟨toDial k (-x), by rw [circK_comm]; exact toDial_neg_comp_toDial hx⟩
+  .ofUndoesBehind (toDial k (-x)) (by rw [circK_comm]; exact toDial_neg_comp_toDial hx)
 
 /-- x and −x cancel: x ⋆ (−x) = 0, for every x inside the walls. -/
 theorem signSymmetricComp_neg_self {k x : K} (hx : InsideWalls k x) : signSymmetricComp k x (-x) = 0 := by

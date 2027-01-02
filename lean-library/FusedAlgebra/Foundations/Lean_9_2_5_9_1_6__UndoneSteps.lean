@@ -92,11 +92,11 @@ theorem UnwindsTo.map_scale (c : R) {l l' : List (SignedStep R ι)} (h : Unwinds
     calc _ = c * c * ((a i - b i) * (d j - b j)) := by constructive_ring
       _ = _ := by rw [h]; constructive_ring
 
-/-- Turn every mark and run the chain backwards: the undo of a chain. -/
-def undoneChain (l : List (SignedStep R ι)) : List (SignedStep R ι) := (l.map fun s => (!s.1, s.2)).reverse
+/-- Turn every mark and run the chain backwards: every link undone, last first. -/
+def undoneChain : List (SignedStep R ι) → List (SignedStep R ι) := undoEveryLink fun s => (!s.1, s.2)
 
-theorem undoneChain_cons (s : SignedStep R ι) (l : List (SignedStep R ι)) : undoneChain (s :: l) = undoneChain l ++ [(!s.1, s.2)] := by
-  unfold undoneChain; rw [List.map_cons, List.reverse_cons]
+theorem undoneChain_cons (s : SignedStep R ι) (l : List (SignedStep R ι)) : undoneChain (s :: l) = undoneChain l ++ [(!s.1, s.2)] :=
+  undoEveryLink_cons _ s l
 
 /-- A chain after its own undo unwinds to nothing. -/
 theorem undoneChain_append_unwinds : ∀ (l m : List (SignedStep R ι)), UnwindsTo (undoneChain l ++ (l ++ m)) m
@@ -708,11 +708,7 @@ theorem reading_append_congr (m : List (SignedStep R ι)) {l l' : List (SignedSt
 /-- **A chain that unwinds to both**, made of the steps of the two and no others: the second, its undo, and the first. -/
 theorem unwinds_to_both_of_reading_eq (dirs : List ι) (hd : ∀ i, i ∈ dirs) {l l' : List (SignedStep R ι)} (h : reading l = reading l') :
     UnwindsTo (l' ++ (undoneChain l' ++ l)) l ∧ UnwindsTo (l' ++ (undoneChain l' ++ l)) l' := by
-  have own : undoneChain (undoneChain l') = l' := by
-    unfold undoneChain; rw [List.map_reverse, List.reverse_reverse, List.map_map]
-    exact (List.map_congr_left fun s _ => by
-      show (!(!s.1), s.2) = id s
-      rw [Bool.not_not]; rfl).trans (List.map_id _)
+  have own : undoneChain (undoneChain l') = l' := undoEveryLink_undoEveryLink (fun s => by rw [Bool.not_not]) l'
   refine ⟨?_, ?_⟩
   · have u := undoneChain_append_unwinds (undoneChain l') l
     rw [own] at u; exact u

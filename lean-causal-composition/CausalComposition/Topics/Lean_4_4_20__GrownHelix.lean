@@ -43,6 +43,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_9__ChainMoves
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_1_8__Undo
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
@@ -60,16 +61,12 @@ variable {R : Type} [CommSemiring R]
 
 /-- 1. Undoing respects the operation: if a' undoes a and b' undoes b, then a' ∘ b' undoes a ∘ b. -/
 theorem undo_comp (k a a' b b' : R) (ha : circK k a a' = 0) (hb : circK k b b' = 0) :
-    circK k (circK k a b) (circK k a' b') = 0 := by
-  rw [circK_assoc, ← circK_assoc k b a' b', circK_comm k b a', circK_assoc k a' b b', hb,
-    circK_zero, ha]
+    circK k (circK k a b) (circK k a' b') = 0 :=
+  (InvertibleOnDial.comp (.ofUndoesBehind a' ha) (.ofUndoesBehind b' hb)).comp_inverse
 
 /-- 2. The undo is unique: two undos of the same element are equal. -/
 theorem undo_unique (k a a' a'' : R) (h1 : circK k a a' = 0) (h2 : circK k a a'' = 0) :
-    a' = a'' := by
-  have : circK k (circK k a' a) a'' = a' := by
-    rw [circK_assoc, h2, circK_zero]
-  rw [← this, circK_comm k a' a, h1, CircleOp.zero_circK]
+    a' = a'' := InvertibleOnDial.eq_inverse_of_comp_eq_zero (.ofUndoesBehind a'' h2) h1
 
 /-- 5a. The self-writing rule in undo-free form, at one cell:
     `next ∘ prev = left ∘ right`. -/
@@ -85,10 +82,7 @@ theorem writes_mirror (k next prev left right : R) :
     two candidates for the previous entry that both obey the rule are equal. -/
 theorem writes_prev_unique (k next next' p q left right : R) (hn : circK k next next' = 0)
     (hp : writes k next p left right) (hq : writes k next q left right) : p = q := by
-  unfold writes at hp hq
-  have e : ∀ x, circK k next' (circK k next x) = x := fun x => by
-    rw [← circK_assoc, circK_comm k next' next, hn, CircleOp.zero_circK]
-  rw [← e p, ← e q, hp, hq]
+  exact (InvertibleUnder.ofUndoesBehind next' hn).cancel_right (by rw [circK_comm k p, circK_comm k q]; exact hp.trans hq.symm)
 
 /-- 7. Every `f(i − t) ∘ g(i + t)` solves the self-writing rule: one signal running each way
     at exactly one cell per row. -/
@@ -133,17 +127,10 @@ theorem fold_append (l r : List M) : fold (l ++ r) = fold l * fold r := by
 theorem fold_reverse_undo (l : List (M × M)) (h : ∀ p ∈ l, p.1 * p.2 = 1 ∧ p.2 * p.1 = 1) :
     fold (l.map Prod.fst) * fold ((l.reverse).map Prod.snd) = 1 ∧
     fold ((l.reverse).map Prod.snd) * fold (l.map Prod.fst) = 1 := by
-  induction l with
-  | nil => simp [fold, Semiring.one_mul]
-  | cons p ps ih =>
-    have hp := h p (List.mem_cons_self ..)
-    have ih := ih (fun q hq => h q (List.mem_cons_of_mem _ hq))
-    simp only [List.map_cons, List.reverse_cons, List.map_append, List.map_nil, fold_append, fold]
-    rw [Semiring.mul_one]
-    constructor
-    · rw [Semiring.mul_assoc, ← Semiring.mul_assoc (fold (List.map Prod.fst ps)), ih.1,
-        Semiring.one_mul, hp.1]
-    · rw [Semiring.mul_assoc, ← Semiring.mul_assoc p.2, hp.2, Semiring.one_mul, ih.2]
+  let undone := InvertibleUnder.ofLinks (op := fun a b : M => a * b) (e := 1) Prod.fst Prod.snd l h
+  have back : (l.reverse).map Prod.snd = undoEveryLink Prod.snd l := List.map_reverse
+  rw [back]; simp only [fold_eq_aggregate]
+  exact ⟨undone.comp_inverse, undone.inverse_comp⟩
 
 end Reverse
 

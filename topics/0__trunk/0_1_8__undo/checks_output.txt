@@ -1,0 +1,4 @@
+quaternions: of 40 values a, 40 have an undo from both sides, and it takes a off b ∘ a in 40
+octonions: of 40 values a, 40 have an undo from both sides, and it takes a off b ∘ a in 40
+sedenions: of 40 values a, 40 have an undo from both sides, and it takes a off b ∘ a in 0
+All checks passed.

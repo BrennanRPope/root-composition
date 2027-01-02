@@ -711,7 +711,7 @@ theorem wordValue_circK_eq_of_cancelEquiv {R : Type} [CommRing R] (k : R) (f : G
     (hu : ∀ g, InvertibleOnDial k (f g)) {w w' : List (G × Bool)} (h : CancelEquiv w w') :
     wordValue (circK k) 0 f (fun g => (hu g).inverse) w = wordValue (circK k) 0 f (fun g => (hu g).inverse) w' :=
   wordValue_eq_of_cancelEquiv (circK k) 0 f (fun g => (hu g).inverse) (circK_assoc k) (zero_circK k)
-    (fun g => (hu g).comp_inverse) (fun g => by rw [circK_comm k]; exact (hu g).comp_inverse) h
+    (fun g => (hu g).comp_inverse) (fun g => (hu g).inverse_comp) h
 
 /-- On dial k the aggregate of a word is the aggregate of the chain of its letters' values. -/
 theorem wordValue_circK_eq_aggregate {R : Type} [CommSemiring R] (k : R) (f undo : G → R) (w : List (G × Bool)) :
@@ -786,8 +786,8 @@ theorem EdgeHomotopic.append {w w' z z' : List (E × Bool)} (hw : EdgeHomotopic 
     (hz : EdgeHomotopic boundary z z') : EdgeHomotopic boundary (w ++ z) (w' ++ z') :=
   (EdgeHomotopic.append_right z hw).trans (EdgeHomotopic.append_left w' hz)
 
-/-- **The way back**: a word read backwards, each letter flipped. -/
-def reverseWord (w : List (E × Bool)) : List (E × Bool) := (w.map flipLetter).reverse
+/-- **The way back**: a word read backwards, each letter flipped; that is, every link undone, last first. -/
+def reverseWord : List (E × Bool) → List (E × Bool) := undoEveryLink flipLetter
 
 /-- **Every loop has an inverse class**: a word followed by itself backwards shrinks to the empty word. -/
 theorem EdgeHomotopic.append_reverseWord : ∀ w : List (E × Bool), EdgeHomotopic boundary (w ++ reverseWord w) []
@@ -795,8 +795,7 @@ theorem EdgeHomotopic.append_reverseWord : ∀ w : List (E × Bool), EdgeHomotop
   | x :: w => by
     have hw : EdgeHomotopic boundary (w ++ reverseWord w) [] := EdgeHomotopic.append_reverseWord w
     have e1 : x :: w ++ reverseWord (x :: w) = [x] ++ (w ++ reverseWord w) ++ [flipLetter x] := by
-      simp only [reverseWord, List.map_cons, List.reverse_cons, List.cons_append, List.nil_append,
-        List.append_assoc]
+      simp only [reverseWord, undoEveryLink_cons, List.cons_append, List.nil_append, List.append_assoc]
     rw [e1]
     have e2 := EdgeHomotopic.append_right [flipLetter x] (EdgeHomotopic.append_left [x] hw)
     refine e2.trans ?_
@@ -807,11 +806,7 @@ theorem EdgeHomotopic.append_reverseWord : ∀ w : List (E × Bool), EdgeHomotop
 theorem EdgeHomotopic.reverseWord_append (w : List (E × Bool)) : EdgeHomotopic boundary (reverseWord w ++ w) [] := by
   have h : EdgeHomotopic boundary (reverseWord w ++ reverseWord (reverseWord w)) [] :=
     EdgeHomotopic.append_reverseWord (reverseWord w)
-  have hr : reverseWord (reverseWord w) = w := by
-    simp only [reverseWord, List.map_reverse, List.reverse_reverse, List.map_map]
-    have : (flipLetter ∘ flipLetter : E × Bool → E × Bool) = id := by
-      funext y; exact flipLetter_flipLetter y
-    rw [this, List.map_id]
+  have hr : reverseWord (reverseWord w) = w := undoEveryLink_undoEveryLink flipLetter_flipLetter w
   rwa [hr] at h
 
 section FlatRule

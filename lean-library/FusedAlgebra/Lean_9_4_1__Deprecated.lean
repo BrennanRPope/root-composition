@@ -27,6 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
 import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
+import FusedAlgebra.Topics.Lean_7_2_9__JetSolver
 import FusedAlgebra.Topics.Lean_9_4_1__PathNames
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube
@@ -1783,3 +1784,6 @@ deprecated_alias NumberRecipe.Biadd.add_right := CircleOp.DistributesOverAdditio
 deprecated_alias NumberRecipe.circ_assoc_iff := NumberRecipe.composeWithCrossTerm_assoc_iff since "2027-01-02"
 deprecated_alias NumberRecipe.circ_comm_iff := NumberRecipe.composeWithCrossTerm_comm_iff since "2027-01-02"
 deprecated_alias NumberRecipe.circ_zero := NumberRecipe.zero_composeWithCrossTerm_and_composeWithCrossTerm_zero since "2027-01-02"
+deprecated_alias JetSolver.lawInv := CircleOp.inverseOnDial since "2027-01-02"
+deprecated_alias JetSolver.law_inv_cancel := CircleOp.circK_inverseOnDial since "2027-01-02"
+deprecated_alias JetSolver.backward_is_law_inverse := JetSolver.slope_inverseOnDial_neg_mul_one_sub_eq_one since "2027-01-02"

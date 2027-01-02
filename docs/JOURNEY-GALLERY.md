@@ -226,7 +226,7 @@ Page: [4.3-O](../topics/4__gravity/4_3__newton-g/README.md) · no claim row name
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n8-clock-r.svg" width="260" alt="The clock: E&#x27;s rho in gravity&#x27;s units is (ln r)/3, where r is the energy ratio per height step."> | The clock: E's rho in gravity's units is (ln r)/3, where r is the energy ratio per height step. `n8-clock-r.svg` |
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n9-design-audit.svg" width="260" alt="Design-rule audit of the first pass: base dials in, readings out."> | Design-rule audit of the first pass: base dials in, readings out. `n9-design-audit.svg` |
 
-### 4.5.4 · Free exploration: spacetime is the entanglement pattern that passes a hypercube test
+### 4.5.4 · Free exploration: entanglement, the shape of space, and the hypercube tests that holographic spaces pass
 
 Page: [4.5.4-O](../topics/4__gravity/4_5_4__holographic-entropy-cube/README.md) · no claim row names this page · first added 2026-11-30 · 5 pictures
 

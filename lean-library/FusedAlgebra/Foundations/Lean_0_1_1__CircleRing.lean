@@ -337,11 +337,9 @@ theorem way_back (a : R) (h : a ≠ wall) : ∃ b, circ a b = zero := ⟨back a,
 instance (a : R) : Decidable (a = wall) := is_wall a
 
 /-- Way backs are unique: if a ◯ b = 0 and a ◯ c = 0 then b = c. -/
-theorem way_back_unique {a b c : R} (hb : circ a b = zero) (hc : circ a c = zero) : b = c := by
-  calc b = circ zero b := (zero_circ b).symm
-    _ = circ (circ a c) b := by rw [hc]
-    _ = circ (circ a b) c := by rw [circ_assoc, circ_comm c b, ← circ_assoc]
-    _ = c := by rw [hb, zero_circ]
+theorem way_back_unique {a b c : R} (hb : circ a b = zero) (hc : circ a c = zero) : b = c :=
+  CircleOp.inverse_in_front_equal_inverse_behind ((circ_comm b zero).trans (zero_circ b)) (zero_circ c) (circ_assoc b a c)
+    ((circ_comm b a).trans hb) hc
 
 /-- Undoing the undo gives a back: back (back a) = a, one side of the wall at a time. -/
 theorem back_back (a : R) : back (back a) = a :=

@@ -5,14 +5,14 @@
 > **Names:** some words on this page (inverse, difference, field) also mean something else in standard math, physics or computing. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **What this is.** The undo of the operation a ∘ₖ b = a + b + k·ab, made one thing for every dial and every number
-system, in [lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean).
+system, and since Jan 2, 2027 a setting of one undo for any operation, order kept (item 6). In [lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean).
 Status: working; built choice-free and real-free on main's library. Core result
 [2.12](../../../docs/AXIOMS.md) since Dec 18, 2026; claim C145. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); axioms are listed only in
 [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
 ![The undo as the mirror line, the wall with none, and whole-number splits](undo.png)
 
-*Rebuild: `python3 figures.py` (writes the 256-colour undo.png).*
+*Rebuild: `python3 figures.py` (writes the 256-colour undo.png), and `python3 one_undo.py` for the picture in item 6.*
 
 ## Why this page exists
 
@@ -71,6 +71,43 @@ turn cancels a's, and their product lies on the flat axis, slope 0. The picture 
    the match with Mathlib's definition is on [page 9.1.4](../../9__reviews/9_1_4__mathlib-map/README.md) and needs
    Mathlib to state.
 
+6. **One undo for any operation** (Jan 2, 2027). The library had gathered more undos since: for matrices, for the layer aggregates of a walk, for a
+   loop walked backwards, for a log of steps, for straight maps. The [base file](../../../lean-library/FusedAlgebra/Lean_0_1__Base.lean) now says once what they
+   share, `InvertibleUnder`: a thing with the one that cancels it from both sides, for any operation with a start. Matrices, layer
+   aggregates and straight maps are settings of it, and `InvertibleOnDial k a` is its setting for numbers on dial k, with the same name and the
+   same facts. The loop walked backwards and the log of steps share something else: every link undone, the last one first (`undoEveryLink`). They cancel by
+   the rules of their own pages, for loops and for logs, and not as an equation with a start, so neither is a setting of `InvertibleUnder`.
+
+   ![Above, a square of side 1 with a column a put on at its right, and a strip b and the corner above the column taken off along the top: the two lower boxes that are left, one from the square and one from the column, are together as big as the square. Below, b, a and c in a row, bracketed two ways: once c is left and once b](one_undo.png)
+
+   Whatever the corner is, a ∘ b = 0 says that a + b + the corner of a and b = 0: b and the corner together take off as much as a
+   put on. Three ways of solving that are in the library:
+
+   | What is undone | How the equation is solved | Is there one? | Lean |
+   |---|---|---|---|
+   | numbers on a dial | divide by the slope: −a/(1 + k·a) | not at the wall | `InvertibleOnDial.ofSlopeNeZero`, in closed form `inverseOnDial` |
+   | any ring, matrices too | use a reciprocal c of the slope that is handed over: −a·c | not at the wall | `InvertibleUnder.ofSlopeInverse`, `TwoByTwoMatrix.invertibleOffWall` |
+   | layer aggregates of a walk | one layer at a time, since a layer's corner needs only the shorter ones | always | `LayerAggregates.invertible` |
+
+   *A chain of them* is undone link by link, the last one first (`undoEveryLink`, `InvertibleUnder.ofLinks`).
+
+   **Why both sides.** On numbers one side gives the other, because order doesn't matter. Where it does, one side is not enough to pin the undo down:
+   "drop the first entry of a list" is cancelled from one side by "put a 3 in front" and as well by "put a 7 in front". An undo from
+   both sides is the only one, and that takes one line (`inverse_in_front_equal_inverse_behind`), the lower half of the picture. Six proofs in the
+   library said it again for their own case, and now cite it. Where everything can be undone from one side, the other side comes
+   free (`InvertibleUnder.ofUndoForAll`).
+
+   **The undo of a ∘ b runs backwards,** b's undo and then a's (`InvertibleUnder.comp`). On a dial the two orders are the same number, so
+   `InvertibleOnDial.comp` keeps the order it had.
+
+   **What is close to an undo and stays apart:**
+   - *Cancelling.* On whole numbers only 0 has an undo, yet x ∘ₖ b = y ∘ₖ b still gives x = y (item 4). That is the weaker property.
+   - *An undo that doesn't cancel.* Taking a off something else needs the three to group. Sedenions don't group: in
+     [checks.py](checks.py), in exact fractions, each of 40 random values has an undo from both sides, and composing with it takes the value off
+     something else in none of them. With quaternions and octonions it does in all 40 each. That is a trial and not a proof.
+   - *The reciprocal of a power series,* which undoes a product and not the operation, and *taking off on two dials*, such as a relative speed.
+     The second has its own formula and is left for a later piece.
+
 ## Composing is deterministic, decomposing needs one choice
 
 This is the part that was hard in the theory's earliest form, and it splits cleanly in two.
@@ -97,7 +134,9 @@ above. The wall is the one place the operation loses information, like a dot pro
 
 ## Assumptions
 
-- The Lean statements assume only a commutative ring (or core `Nat` for the whole-number part, a field for the
+- The undo for any operation (item 6) asks that the operation groups and that its start changes nothing; the undo from a reciprocal slope
+  asks for a ring, whose products need not commute, and a reciprocal from both sides.
+- The Lean statements about a dial assume only a commutative ring (or core `Nat` for the whole-number part, a field for the
   division forms). No real numbers and no choice: the build's `#check_real_free` and `#check_choice_free` pass.
 - The whole-number splitting facts are quoted from page 7.4.5, proved there.
 - The reading "record the parts" is a design choice argued here, not a theorem.
@@ -110,6 +149,9 @@ above. The wall is the one place the operation loses information, like a dot pro
   transform with its inverse for the same reason.
 - Reframing: one undo for every dial and every number system, carried as a field, with whole-number removal in
   the same closed form as the fractional one.
+- Known: everything in item 6. A left and a right inverse are the same, inverses are unique, a product's inverse runs backwards, and a monoid
+  with right inverses is a group (any algebra textbook; Mathlib `left_inv_eq_right_inv`, `mul_inv_rev`, `List.prod_inv_reverse`). Ours is only the
+  arrangement: one definition for the library's undos.
 - New: nothing claimed as new mathematics.
 
 ## A view where negatives are undos
@@ -120,4 +162,8 @@ losses mirror each other. It changes nothing here.
 ## Duplicates and what is left
 
 The proof index ([docs/PROOF-INDEX.md](../../../docs/PROOF-INDEX.md)) now groups the older copies with this one and
-suggests keeping this one. None is deleted: making the dial-1 copies its k = 1 case is pending review by the maintainer.
+suggests keeping this one. None is deleted: whether the dial-1 copies `circInv` and `msub` become its k = 1 case is pending review by the maintainer. The
+recommendation is to leave them written out on page 0.1, since proofs across the library open them in one step, and two facts here already tie them
+to dial 1. The jet solver's own copy of −a/(1 + k·a) is now `inverseOnDial` here; its old name still
+works. Still on their own: the undo of values counted in steps (`StepCoords.undo`, page 4.4.29.32.1.4) and of values built from ◯ alone (`CircField.back`, page
+0.1.1, where it is an assumption of the page).
