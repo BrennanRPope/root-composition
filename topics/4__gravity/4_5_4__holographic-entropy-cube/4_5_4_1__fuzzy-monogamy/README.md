@@ -36,7 +36,7 @@ ferromagnetic Ising model is ≤ 0; (ii) the eight-pinning inequality
 
   Z(++++) Z(++−−) Z(+−+−) Z(+−−+) ≤ Z(+++−) Z(++−+) Z(+−++) Z(−+++).
 
-Why it matters here: monogamy is the rule that separates "has a geometric bulk" from "doesn't" in the holographic
+Why it matters here: monogamy is a rule that every state with a geometric bulk must obey, needed and not sufficient, in the holographic
 entropy cone (page 4.5.4, where I₃ is the corner sum at k = −1). It was known in the sharp limit (min cuts, classical
 gravity, D → ∞). This says the rule survives when the geometry is blurred into a thermal ensemble of walls, at any
 finite softness.

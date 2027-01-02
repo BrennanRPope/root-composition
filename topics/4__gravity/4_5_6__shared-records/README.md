@@ -49,7 +49,7 @@ old mathematics (Fréchet, Nikodym); reading it as one dial setting is ours.
 **This count is classical.** Entries are copied: any number of places can hold the same one. Entanglement can't be copied. Three
 facts keep the two apart.
 
-- *Geometry needs the other sign.* For a spacetime read from entropies, A must share at least as much with B and C together as
+- *Geometry needs the other sign.* For a spacetime read from entropies as holography does, A must share at least as much with B and C together as
   with each in turn ([4.5.4](../4_5_4__holographic-entropy-cube/README.md)). For copies it is the other way round, by exactly the
   entries all three hold (`shared_with_two`). Copies pass only when no entry is held three times (`no_triple_iff_shares_add`).
 - *One full partner.* A two-valued cell fully tied to B can't also be fully tied to C: with two values and three places two of
