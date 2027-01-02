@@ -1,32 +1,32 @@
-# Free exploration: spacetime is the entanglement pattern that passes a hypercube test
+# Free exploration: entanglement, the shape of space, and the hypercube tests that holographic spaces pass
 
 **Tree [4.5.4-O](../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges · also at 2.1
 
 > **Names:** some words or symbols on this page (rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 25, 2026. An open exploration of where the operation meets quantum gravity. Checks: `checks.py` → `checks_output.txt` (23/23 pass). Pictures: `figures.py` →
-`figures/`. Second pass: `checks2.py` → `checks2_output.txt`, pictures from `figures2.py`. Pushed Nov 25 as a draft (working folder `exploration/`). Marked DRAFT: the computations reproduce known results; the "ours" items below are
-readings and proposals, not theorems yet.
+Nov 25, 2026. An open exploration of where the operation meets quantum gravity. What places share, read as a distance in a log of meetings, is on [4.5.6](../4_5_6__shared-records/README.md). Checks: `checks.py` → `checks_output.txt` (23/23 pass). Pictures: `figures.py` →
+`figures/`. Second pass: `checks2.py` → `checks2_output.txt`, pictures from `figures2.py`. First written in the working folder `exploration/`. The computations reproduce known results; the "ours" items below are
+readings and proposals, except the two proofs of the third pass.
 
 ## The finding in two spoken sentences
 
-When a quantum system has a geometric spacetime behind it, the entanglement of its pieces sits on the corners of a
-hypercube, and our corner sum at k = −1 is exactly the quantity that tells "has a geometry" apart from "doesn't".
-And as of 2025 there is a proof that an entanglement rule holds for every geometry exactly when one hypercube can be
-mapped onto another without stretching a single edge, so in this corner of quantum gravity, proofs are maps between
+The entanglements of a quantum system's pieces sit on the corners of a hypercube, and where the system has a space behind
+it in the sense of holography, our corner sum at k = −1 over three pieces can't be above nought. That is a needed condition
+and not a sufficient one, and it is holography's: free fields in ordinary flat space can break it (Agón, Bueno and Casini 2021).
+In 2025 it was argued that an entanglement rule holds for every holographic geometry exactly when one hypercube can be
+mapped into another without stretching a single edge, so in this corner of quantum gravity, proofs are maps between
 cubes.
 
 ## Why this direction
 
 Three things point here.
 
-1. **It is the best-tested bridge between quantum mechanics and gravity.** Ryu–Takayanagi (2006) says that in a quantum system with a gravity
+1. **It is a bridge between quantum mechanics and gravity that has been worked out in great detail.** No measurement tests it. Ryu–Takayanagi (2006) says that in a quantum system with a gravity
    dual, the entanglement entropy of a region equals the area of the smallest surface in the curved spacetime that
    hangs off that region, divided by 4G. Quantum information on one side, geometry on the other, one equation.
    From it, people derived Einstein's equations themselves (linearized) from the first law of entanglement
    (Faulkner, Guica, Hartman, Myers, Van Raamsdonk 2013), and in 2019 its quantum version (the "island" formula)
-   solved the black-hole information paradox's Page curve. If quantum mechanics and general relativity meet anywhere
-   we can compute, it is here.
+   gave the Page curve of the black-hole information paradox.
 2. **Its natural coordinates are our cube.** With n regions, the entropies S_T of all the unions T are a function on
    the corners of the n-cube. The quantities that physicists actually use (mutual information, tripartite
    information I₃) are our n-fold cube sum with corner weight k^(rank−1), at k = −1.
@@ -87,8 +87,9 @@ reverse (check B).
 - Random 4-qubit states: 0.2% of typical (Haar) states and 13% of sparse states have I₃ > 0. The GHZ state has
   I₃ = +1 bit exactly; the W state +0.245. A perfect tensor (the 4-qutrit absolutely maximally entangled state, the
   building block of holographic codes) passes with I₃ = −2.
-- A state with I₃ > 0 cannot be the boundary of any classical geometry. GHZ-type entanglement (everyone correlated
-  through one shared bit) is the wrong shape for spacetime; perfect-tensor entanglement is the right one.
+- In holography, a state with I₃ > 0 cannot be the boundary of any classical geometry. GHZ-type entanglement (everyone
+  correlated through one shared bit) is the wrong shape for such a space, and perfect-tensor entanglement passes. This says
+  nothing against a space that isn't holography's kind: free fields in flat space can have I₃ > 0.
 
 ### Fig 5. The k = −1 sums are finite where single entropies are not
 
@@ -109,7 +110,7 @@ only the shared, geometric information.
 
 ## How it might bear on quantum gravity
 
-The open question "which quantum states have a spacetime?" has a partial, checkable answer: their entropy cube must
+The open question "which quantum states have a holographic spacetime?" has a partial, checkable answer: their entropy cube must
 pass every hypercube-contraction test. MMI is the first test (three regions), and five regions are fully mapped;
 for six regions, Hernández-Cuenca, Hubeny and Jia (2024) found more than 1,800 new inequalities. Each one is a
 statement about one Boolean cube mapping into another. A framework whose home is the hypercube, with a Lean library
@@ -117,8 +118,8 @@ that already proves finite cube facts, is suited to this work in a concrete way:
 so each inequality's proof is decidable by computation.
 
 This does not give a quantum theory of gravity. It gives a sharp necessary condition that any such theory's states
-must meet when they look classical, phrased in our cube's own terms, inside the one framework (holography) where
-quantum states and curved geometry are already known to be the same thing.
+must meet where holography applies, phrased in our cube's own terms. That quantum states and curved geometry are two
+descriptions of one thing there is a conjecture with strong support, not a proved fact.
 
 ## Already known vs new here
 
@@ -126,6 +127,7 @@ quantum states and curved geometry are already known to be the same thing.
 |---|---|---|
 | Entropy = minimal area / 4G | Known | Ryu & Takayanagi 2006 (hep-th/0603001) |
 | MMI, I₃ ≤ 0 for holographic states | Known | Hayden, Headrick, Maloney 2011 (arXiv:1107.2940) |
+| I₃ above nought for free fields in flat space | Known | Agón, Bueno, Casini 2021 (arXiv:2109.09179) |
 | Holographic entropy cone; contraction-map proof method | Known | Bao, Nezami, Ooguri, Stoica, Sully, Walter 2015 (arXiv:1505.07839) |
 | Five-region cone complete | Known | Hernández-Cuenca 2019 (arXiv:1903.09148) |
 | Over 1,800 new six-region inequalities | Known | Hernández-Cuenca, Hubeny, Jia, JHEP 08 (2024) 238 (arXiv:2309.06296) |
@@ -146,6 +148,16 @@ quantum states and curved geometry are already known to be the same thing.
    (Dong 2016), and the Tsallis form already composes by our ∘ₖ. A k-deformed MMI could be a lead or a dead end.
 3. Run our proof engine on a handful of the six-region inequalities and compare with the published contraction maps.
 
+## Assumptions
+
+These hold for the whole page; the third pass states its own beside each proof.
+
+- "Geometry" means a space in the sense of holography: the Ryu–Takayanagi formula, or its graph model (entropy = minimal cut, positive
+  weights). Nothing here is shown for a space that isn't of that kind, and holography is best understood for anti-de Sitter space, which isn't
+  the space we live in.
+- That every such geometry has a graph model is assumed, as in the 2025 paper.
+- The statements about random states and graphs are numerical, on the samples named. No measurement enters this page.
+
 ## Runners-up
 
 - **Gravity as the square of electromagnetism (Kerr–Schild double copy).** Schwarzschild's metric is flat space plus
@@ -159,7 +171,7 @@ quantum states and curved geometry are already known to be the same thing.
 # Second pass (Nov 25, evening): following it deeper
 
 The first pass was promising enough to follow further. Checks: `checks2.py` → `checks2_output.txt` (32/32 pass),
-helpers in `checks_lib.py`. Pictures: `figures2.py` → figures 7–12. Still DRAFT.
+helpers in `checks_lib.py`. Pictures: `figures2.py` → figures 7–12.
 
 ## The result in plain words
 
@@ -185,7 +197,7 @@ Bao, Furuya and Naskar, "On the completeness of contraction map proof method for
 - Their worked examples, a "deformed MMI" and a five-region candidate, have no contraction map in our search either
   (checks F). Our search also finds maps for the published five-region facets "MMI uplift" and "cyclic" (checks F).
 
-So in the first-pass text, "show" is now "argue", and the necessity result should be cited with these caveats.
+So the first-pass text says "argue" and not "show", and the necessity result should be cited with these caveats.
 
 ## Fig 7. The ladder: union rule → flip → height flow
 
@@ -257,9 +269,10 @@ at k = −1 and 0. Every other k spreads all of them out to every corner. So k =
 
 ![fig12](figures/fig12_ghz.png)
 
-Every entropy of an n-party GHZ state is 1 bit, so its entropy function is the all-ones product and its cube sum is
+Take n parties that share a GHZ state with one more party outside. Every entropy of the n parties is then 1 bit, so the entropy function is the all-ones product and its cube sum is
 the n-fold circle product 1 ∘ₖ 1 ∘ₖ … ∘ₖ 1 = ((1+k)ⁿ − 1)/k (the q-number [n] with q = 1 + k). Every n passes
-through the same point at k = −1, value 1: GHZ breaks the k = −1 test by exactly one bit at every size (check I4).
+through the same point at k = −1, value 1: GHZ breaks the k = −1 test by exactly one bit at every size (check I4). Without the party outside, the entropy of all n
+together is 0. Three parties that share a GHZ state with nobody else then have I₃ = 0, and the test doesn't see them.
 
 ## Did the cube-map proofs match our structure?
 
@@ -296,7 +309,7 @@ not show up.
 
 ---
 
-# Third pass (Nov 25, night): two proofs (DRAFT)
+# Third pass (Nov 25, night): two proofs
 
 **The result in plain words.** Both claims are now proved, not just argued. First, softened ("fuzzy") minimal cuts
 can never break the monogamy rule, at any softness and on any network with positive weights, so this piece of the

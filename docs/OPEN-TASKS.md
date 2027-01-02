@@ -351,7 +351,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [4.5.1.2](../topics/4__gravity/4_5_1__bridges-study/4_5_1_2__candidates/README.md) Bridges study, candidates C1 to C3 (Nov 28, 2026)
 - [4.5.1.3](../topics/4__gravity/4_5_1__bridges-study/4_5_1_3__helix-from-operation/README.md) Deriving the Kerr helix from the axioms (on the d dial)
 - [4.5.2](../topics/4__gravity/4_5_2__physics-bridges/README.md) Bridges between Root Composition Theory and the major physics theories
-- [4.5.4](../topics/4__gravity/4_5_4__holographic-entropy-cube/README.md) Free exploration: spacetime is the entanglement pattern that passes a hypercube test
+- [4.5.4](../topics/4__gravity/4_5_4__holographic-entropy-cube/README.md) Free exploration: entanglement, the shape of space, and the hypercube tests that holographic spaces pass
 - [4.5.4.1](../topics/4__gravity/4_5_4__holographic-entropy-cube/4_5_4_1__fuzzy-monogamy/README.md) Fuzzy monogamy: a soft minimal cut still obeys monogamy of mutual information (Dec 17, 2026)
 - [4.5.5](../topics/4__gravity/4_5_5__spin-networks/README.md) Penrose's spin networks: from angles to distances
 - [4.5.5.1](../topics/4__gravity/4_5_5__spin-networks/4_5_5_1__one-dial/README.md) Why only one complex dial?

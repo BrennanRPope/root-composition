@@ -11,7 +11,7 @@ print should be tried against the main goals, quantum gravity and the theory of 
 corner-sum threshold is tried this way first, then the other facts found, and then the Millennium Prize problems.
 
 **The result in plain words.** One fact opens a lead worth following: **fuzzy monogamy** (softened minimal cuts never
-break the monogamy rule). It says a rule that signals a geometric spacetime survives at finite bond dimension, in the
+break the monogamy rule). It says a rule that every holographic spacetime obeys survives at finite bond dimension, in the
 annealed sense, and our new numerics show it also holds on average for real random tensor networks while single samples
 break it. The **corner-sum threshold** grew into something sharper than before: from five regions on it tells geometric
 states from other quantum states (a "geometry window" between −0.382 and −0.354), but the numbers are read off two
