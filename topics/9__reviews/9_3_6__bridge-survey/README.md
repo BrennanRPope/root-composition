@@ -6,7 +6,7 @@
 
 Nov 26, 2026. Root Composition Theory (formerly Hypercube Composition Theory; a ∘ₖ b = a + b + k·ab, with the determinant dial d, formerly the plane dial).
 
-**The result in two sentences.** Across all the pages there are about 739 distinct bridges into 20 fields: 338 land on results the write-ups name as known, 247 are our own reading of known pieces, 92 were tested and failed, and 62 are marked possibly new, of which about 20 join two fields (the rest are new small results inside one field). Grouping the results by shape turned up 16 more bridges no page had named, and the strongest bridge the map predicts but nobody has checked is that Hirota's soliton corner weights should pass the same "has a geometry" test as holographic entanglement (P1 below).
+**The result in two sentences.** Across all the pages there are about 739 distinct bridges into 20 fields: 338 land on results the write-ups name as known, 247 are our own reading of known pieces, 92 were tested and failed, and 62 are marked possibly new, of which about 20 join two fields (the rest are new small results inside one field). Grouping the results by shape turned up 16 more bridges no page had named, and the bridge the map predicted most strongly, that Hirota's soliton corner weights pass the corner sum test that every holographic geometry has to pass, has since been checked: they never do (P1 below).
 
 The verdicts are each write-up's own, gathered from the pages in the shared folder and the repo; this survey did no new literature search, and it cites earlier checks instead of redoing them. The count of 739 comes from 780 rows after merging repeats that two folders filed separately, so it is approximate: split bridges more finely or more coarsely and it moves by a few dozen.
 
@@ -119,19 +119,44 @@ The grouping also shows three gaps. The cross-polytope holds no science laws at 
 
 ## 6. Bridges the map predicts, written down before checking
 
-The map's shape suggests where bridges should exist. Each prediction below comes from a hub that already reaches two fields with exact, known bridges, so the missing link has a definite form. None has been checked or looked up. Each states the test that would settle it.
+The map's shape suggests where bridges should exist. Each prediction below comes from a hub that already reaches two fields with exact, known bridges, so the missing link has a definite form. None had been checked or looked up when this list was written. Each states the test that would settle it. P1 has been settled since, and the answer is no; the picture shows the list as it was written.
 
 ![Five predicted bridges, each with its two sides, the part of the framework that predicts it, and the test.](figures/fig6-predictions.png)
 
 | # | Prediction | Why the map predicts it | The test |
 |---|---|---|---|
-| **P1** | Hirota's soliton corner weights pass the holographic "has a geometry" test. | The cube's corners hold two exact known bridges: soliton tau functions (det(I + tM) with a Cauchy matrix) and the holographic entropy test (the corner sum at k = −1). They have never been put together. | Take S(A) = log det(I + M_A) over subsets A of solitons; check that the k = −1 corner sum obeys monogamy of mutual information (I₃ ≤ 0) for every positive Cauchy matrix. A yes, or a clean counterexample, settles it. |
+| **P1** | Hirota's soliton corner weights pass the corner sum test that every holographic geometry has to pass (a needed condition, not a sufficient one). | The cube's corners hold two exact known bridges: soliton tau functions (det(I + tM) with a Cauchy matrix) and the holographic entropy test (the corner sum at k = −1). They have never been put together. | Take S(A) = log det(I + M_A) over subsets A of solitons; check that the k = −1 corner sum obeys monogamy of mutual information (I₃ ≤ 0) for every positive Cauchy matrix. A yes, or a clean counterexample, settles it. **Settled Jan 2, 2027: no.** I₃ > 0 always; proof below. |
 | P2 | Kerr's innermost stable orbit factors like Schwarzschild's: a river factor times (1 − (2v)²), with v the frame-dragged orbital speed. | N2 holds for every static round spacetime, and the swap rule already gives frame dragging (gravity-from-theory). | Factor the Kerr ISCO condition r² − 6Mr ± 8a√(Mr) − 3a² and see whether it splits that way. |
 | P3 | Two qubit filtering measurements in a row leave a turn of the Bloch vector equal to the area of their triangle on the Bloch ball, with sign set by d = −1. | The ball is relativity's velocity space (simplex page), the swap rule gives Thomas–Wigner turns there, and filtering measurements act on the Bloch ball. | Apply two non-commuting filters K = √E, extract the leftover rotation, compare with the hyperbolic triangle area. |
 | P4 | Free-fermion entanglement glues by ∘₋₁ at every cross-ratio, not only where holography does. | Fermions sit at k = −1 in the point-process table, and AdS₃ gluing sits at k = −1 too (figure 3). | Check x(A, B₁B₂) = x₁ ∘₋₁ x₂ in the free-fermion two-interval entropy formula. |
 | P5 | The spectral dimension of κ-Minkowski space is a two-wall curve that composes by velocity addition, with its wall at the Planck energy. | κ-Poincaré is the dial at k = −1/E_Planck with its wall at maximum momentum, and N7 found the same two-wall shape in other dimension-flow curves. | Take the published κ-Minkowski spectral-dimension curve and test whether it is a two-wall Möbius curve. |
 
-**The strongest is P1.** It joins the two largest clusters of exact, known bridges through one shared object, at one dial value, and the answer is a sharp yes or no.
+**The strongest was P1.** It joined the two largest clusters of exact, known bridges through one shared object, at one dial value, and the answer was to be a sharp yes or no. It is no, shown next.
+
+### P1 settled: soliton corner weights never pass
+
+Take three solitons with weights x, y, z > 0 and pair factors 1 − p, 1 − q, 1 − r, each strictly between 0 and 1. For a soliton pair the factor is ((κ₁ − κ₂)/(κ₁ + κ₂))². Write T for the corner sums, so S(A) = log T(A):
+
+- T₁ = 1 + x, and likewise T₂ and T₃;
+- T₁₂ = 1 + x + y + (1 − p)xy, and likewise T₁₃ with q and T₂₃ with r;
+- T₁₂₃ = 1 + x + y + z + (1 − p)xy + (1 − q)xz + (1 − r)yz + (1 − p)(1 − q)(1 − r)xyz.
+
+Then I₃ = log of T₁T₂T₃T₁₂₃ / (T₁₂T₁₃T₂₃), and the top less the bottom is exactly
+
+| Terms | Coefficients |
+|---|---|
+| xyz | pq + pr + qr − pqr |
+| x²yz, xy²z, xyz² | r(p + q − pq), q(p + r − pr), p(q + r − qr) |
+| x²y²z, x²yz², xy²z² | qr(1 − p), pr(1 − q), pq(1 − r) |
+
+Every coefficient is positive for p, q, r strictly between 0 and 1. So I₃ > 0 for every set of three solitons, and the test, which needs I₃ ≤ 0, always fails.
+
+- **What it uses.** Only that the weights come in pairs, each pair factor strictly between 0 and 1. The Cauchy matrix itself isn't needed. The signs also stay positive when every pair factor is above 1 (put −p, −q, −r), so a sum below 0 needs pairs of both kinds. They can do it: pair factors 0.19, 2.58 and 1.52 (pairs 12, 13, 23) with weights 7.76, 5 and 4.92 make the ratio in the log 0.826, so I₃ < 0.
+- **Another way to say it.** Up to a factor of two and a constant that cancels, log det(I + M) is the entropy of bell-shaped random variables with covariance I + M, once M is made symmetric. Rescaling does that: with M_ij = √(cᵢcⱼ)/(κᵢ + κⱼ) every corner determinant is as before, and M is positive. I₃ > 0 then says that any two of them share less once the third is known.
+- **Checked** by expanding the identity in whole-number polynomials and, on 3,000 random Cauchy matrices, in exact fractions, with the mixed example above ([`p1_check.py`](p1_check.py) → [`p1_check_output.txt`](p1_check_output.txt)). Not in Lean.
+- **Known or new.** Elementary algebra. The statement wasn't found in print in a short search.
+
+### Calibration predictions
 
 Three calibration predictions are included because the map predicts them and they are almost certainly known. If they turn out known, that is evidence the map points the right way:
 
@@ -166,3 +191,4 @@ The [prior-art audit](../../4__gravity/4_2_5__forces-as-curvature/prior-art-audi
 - `bridges.csv`: all 780 rows, with our side, their side, field, the part of the framework, verdict, cited source, folders and a repeat flag.
 - `raw/`: the three sweeps (physics, pure math, shapes and applied) and `shape-grouping.md`, the full shape-grouping notes.
 - `merge.py`, `figures.py`: the merge and the six pictures.
+- `p1_check.py`, `p1_check_output.txt`: P1's identity and its test on Cauchy matrices.

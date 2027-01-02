@@ -1,0 +1,5 @@
+PASS the top less the bottom is exactly the page's table, seven terms in x, y, z
+PASS 3,000 random Cauchy matrices, in exact fractions: the ratio in the log is above 1 each time
+PASS their corner determinants are those of a symmetric matrix, sqrt(c_i c_j)/(k_i + k_j)
+PASS pairs of both kinds can go below 0: the ratio is 8558335401104/10356103583595, about 0.826
+4 of 4 pass
