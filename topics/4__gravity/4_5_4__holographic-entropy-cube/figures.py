@@ -1,11 +1,13 @@
 """Labeled pictures for the exploration. Reads results.json (run checks.py first)."""
-import json, math, itertools
+import json, math, itertools, pathlib, sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Arc, Polygon
 from functools import lru_cache
+sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 R = json.load(open("results.json"))
 FIG = "figures/"
@@ -46,7 +48,7 @@ ax.text(0.72, -0.48, "I₃ = S$_A$+S$_B$+S$_C$ − S$_{AB}$−S$_{AC}$−S$_{BC}
         bbox=dict(boxstyle="round", fc="#f4f4f4", ec="#cccccc"))
 ax.text(1.75, 1.55, "blue = odd corners (+)\nred = even corners (−)", fontsize=10, color=GRAY)
 ax.set_xlim(-0.45, 2.05); ax.set_ylim(-0.8, 1.75); ax.axis("off")
-fig.tight_layout(); fig.savefig(FIG + "fig1_entropy_cube.png"); plt.close(fig)
+fig.tight_layout(); save_small(fig, FIG + "fig1_entropy_cube.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- fig 2: RT surfaces in the hyperbolic disk
 def geod(t1, t2, eps=1e-3):
@@ -116,7 +118,7 @@ poly = np.concatenate([np.exp(1j * th1), inner, np.exp(1j * th2), outer[::-1]])
 axs[2].add_patch(Polygon(np.c_[poly.real, poly.imag], color=GRAY, alpha=0.18))
 fig.suptitle("Fig 2. Ryu–Takayanagi in the hyperbolic disk (a slice of anti-de Sitter space): "
              "entanglement entropy = area of the minimal surface", fontsize=13, y=0.99)
-fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG + "fig2_rt_disk.png"); plt.close(fig)
+fig.tight_layout(rect=(0, 0, 1, 0.92)); save_small(fig, FIG + "fig2_rt_disk.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- fig 3: the contraction map proof of MMI, and the failure of its reverse
 fig, axs = plt.subplots(1, 2, figsize=(14, 6.4))
@@ -142,7 +144,7 @@ ax.set_title("(a) MMI: S$_{AB}$+S$_{BC}$+S$_{AC}$ ≥ S$_A$+S$_B$+S$_C$+S$_{ABC}
              "Domain: 3-cube, bits = (AB, BC, AC).  Image bits = (A, B, C, ABC)\n"
              "The one and only contraction: all four inner corners go to 0001", fontsize=11)
 ax.text(0.7, -0.62, "Every one of the 12 edges lands on an edge of the image 4-cube.\n"
-        "No edge is stretched, so every bulk geometry obeys MMI.", ha="center", fontsize=10,
+        "No edge is stretched, so every minimal-cut geometry obeys MMI.", ha="center", fontsize=10,
         bbox=dict(boxstyle="round", fc="#f4f4f4", ec="#cccccc"))
 ax.set_xlim(-0.45, 2.0); ax.set_ylim(-0.85, 1.7); ax.axis("off")
 
@@ -162,13 +164,13 @@ for v in V:
 ax.set_title("(b) The reverse (false) inequality. Shown: its image 3-cube, bits (AB, BC, AC).\n"
              "The domain corner 0001 (only the ABC bit on) is one step from A, B, C and O,\n"
              "so its image must be one step from all four colored corners. None is.", fontsize=11)
-ax.text(0.7, -0.62, "So an edge must stretch. Bao–Furuya–Naskar (2025): a stretched edge\n"
-        "builds a bulk geometry that breaks the inequality.", ha="center", fontsize=10,
+ax.text(0.7, -0.62, "So an edge must stretch. Bao, Furuya and Naskar (2025) argue that\n"
+        "a stretched edge gives a geometry that breaks the inequality.", ha="center", fontsize=10,
         bbox=dict(boxstyle="round", fc="#f4f4f4", ec="#cccccc"))
 ax.set_xlim(-0.45, 2.0); ax.set_ylim(-0.85, 1.7); ax.axis("off")
-fig.suptitle("Fig 3. Proof by hypercube: an entropy inequality holds for every geometry exactly when "
-             "one cube maps onto another without stretching an edge", fontsize=13)
-fig.tight_layout(); fig.savefig(FIG + "fig3_contraction_map.png"); plt.close(fig)
+fig.suptitle("Fig 3. Proof by hypercube: an entropy inequality holds for every minimal-cut geometry "
+             "if one cube maps into another without stretching an edge", fontsize=13)
+fig.tight_layout(); save_small(fig, FIG + "fig3_contraction_map.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- fig 4: who passes the cube test
 fig, ax = plt.subplots(figsize=(11, 5.6))
@@ -184,15 +186,15 @@ for i, (lab, x, col) in enumerate(data):
     ax.text(1.62, i, f"{viol:.1f}% break MMI", va="center", fontsize=10, color=RED if viol > 0 else GREEN)
 ax.axvline(0, color="black", lw=1.5)
 ax.axvspan(0, 1.55, color=RED, alpha=0.06)
-ax.text(0.75, 3.55, "I₃ > 0: no geometry\ncan carry this pattern", ha="center", color=RED, fontsize=10)
+ax.text(0.75, 3.55, "I₃ > 0: no classical\nholographic geometry", ha="center", color=RED, fontsize=10)
 ax.text(-2.0, 3.55, "I₃ ≤ 0 (MMI)", ha="center", color=GREEN, fontsize=10)
 for name, val, col in [("GHZ", R["D_named"]["GHZ"], RED), ("W", R["D_named"]["W"], RED)]:
     ax.plot(val, 2.5, marker="v", ms=11, color=col); ax.text(val, 2.72, name, ha="center", color=col, weight="bold")
 ax.set_yticks(range(4)); ax.set_yticklabels([d[0] for d in data])
-ax.set_xlim(-4.1, 2.4); ax.set_ylim(-0.6, 3.95)
+ax.set_xlim(-4.1, 2.8); ax.set_ylim(-0.6, 3.95)
 ax.set_xlabel("tripartite information I₃ (the k = −1 corner sum), in bits or area units (clipped at −4)")
-ax.set_title("Fig 4. Geometric entropies (min cuts, AdS geodesics) never cross zero;\nquantum states can, and then no geometry can carry them")
-fig.tight_layout(); fig.savefig(FIG + "fig4_who_passes.png"); plt.close(fig)
+ax.set_title("Fig 4. Minimal cuts and AdS geodesics never cross zero. Some quantum states do,\nand those have no classical holographic geometry")
+fig.tight_layout(); save_small(fig, FIG + "fig4_who_passes.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- fig 5: cutoff
 sw = R["E_sweep"]
@@ -206,7 +208,7 @@ ax.axhline(0, color="black", lw=0.8)
 ax.set_xlabel("log(1/cutoff)  →  finer and finer resolution at the boundary")
 ax.set_ylabel("entropy (units of c/6)")
 ax.set_title("Fig 5. Single corners diverge; the k = −1 corner sums do not")
-ax.legend(fontsize=9.5, loc="upper left"); fig.tight_layout(); fig.savefig(FIG + "fig5_cutoff.png"); plt.close(fig)
+ax.legend(fontsize=9.5, loc="upper left"); fig.tight_layout(); save_small(fig, FIG + "fig5_cutoff.png"); plt.close(fig)
 
 # ---------------------------------------------------------------- fig 6: why k = -1
 k = np.linspace(-2.2, 1.2, 300)
@@ -219,5 +221,5 @@ ax.axvline(-1, color=RED, ls="--"); ax.axhline(0, color="black", lw=0.8)
 ax.text(-1.05, 9, "k = −1:\nthe only zero", ha="right", color=RED)
 ax.set_ylim(-4, 14); ax.set_xlabel("dial k"); ax.set_ylabel("cube sum of a one-body entropy")
 ax.set_title("Fig 6. Only at k = −1 does the cube sum forget\nthe per-region (cutoff) pieces")
-ax.legend(fontsize=9.5); fig.tight_layout(); fig.savefig(FIG + "fig6_why_k_minus_1.png"); plt.close(fig)
+ax.legend(fontsize=9.5); fig.tight_layout(); save_small(fig, FIG + "fig6_why_k_minus_1.png"); plt.close(fig)
 print("figures written")

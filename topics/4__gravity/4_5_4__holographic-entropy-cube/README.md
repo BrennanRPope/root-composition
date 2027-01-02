@@ -78,7 +78,7 @@ corrections below for the exact scope).
 The same search finds the map for the five-region cyclic inequality (a 5-cube into a 6-cube) and finds none for its
 reverse (check B).
 
-### Fig 4. The test separates geometric states from quantum ones
+### Fig 4. Holographic geometries always pass the test, and some quantum states fail it
 
 ![fig4](figures/fig4_who_passes.png)
 
