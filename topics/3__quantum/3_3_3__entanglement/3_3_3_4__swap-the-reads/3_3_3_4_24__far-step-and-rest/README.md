@@ -111,7 +111,7 @@ Both are open. The second is where quantum theory and gravity would really meet.
 | Mass as a turn (C144) | the number systems, core result 2.3 (C115): that is all its Lean uses. The reading also takes turns as multiplications (C119) and a frame's tick as a turn (C121), not the pull itself |
 | The clock net's sine pull | a modelling choice of the clock-net pages. A bent pull on single readings shows its order, so 2.11 rules it out for them, before the change and after. On arrows it is a straight pull, and holding the arrow's length is what shows the order ([3.3.3.4.23](../3_3_3_4_23__sine-pull-on-arrows/README.md)) |
 
-The first three never needed the pull itself, so the change doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
+The first two never needed 2.11, and the third needs it only for a frame's tick, so the change doesn't touch them. Everything else that names 2.11 uses the pull's form, which stays: axiom 3c's floor, a frame's tick as a turn, clusters keeping a common motion, and the ticks of [3.3.3.4.17](../3_3_3_4_17__the-tick-mixes-arrows/README.md) to 3.3.3.4.20.
 
 ## How it was found
 
